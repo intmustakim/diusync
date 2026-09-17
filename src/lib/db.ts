@@ -1,0 +1,628 @@
+import { useEffect, useMemo, useState } from "react";
+import {
+  ref,
+  onValue,
+  set,
+  update,
+  remove,
+  push,
+  get,
+  serverTimestamp,
+} from "firebase/database";
+import { db } from "./firebase";
+import { DEFAULT_SITE_CONFIG } from "./defaults";
+import type {
+  ClassEntry,
+  RoutineVersion,
+  RoutineVersionMeta,
+  SiteConfig,
+  UploadedDocument,
+  Contributor,
+} from "./types";
+import { dayIndex, sortBatches, sortSections, timeToMinutes } from "./normalize";
+import { DEFAULT_DEPARTMENT, type Department } from "./departments";
+
+function deepMerge<T>(base: T, override: unknown): T {
+  if (override === null || override === undefined) return base;
+  if (Array.isArray(base) || typeof base !== "object") return override as T;
+  if (typeof override !== "object") return base;
+  const out: Record<string, unknown> = { ...(base as Record<string, unknown>) };
+  for (const [key, value] of Object.entries(override as Record<string, unknown>)) {
+    const baseValue = (base as Record<string, unknown>)[key];
+    out[key] =
+      baseValue && typeof baseValue === "object" && !Array.isArray(baseValue)
+        ? deepMerge(baseValue, value)
+        : value;
+  }
+  return out as T;
+}
+
+/** Generic realtime subscription to a database path. */
+export function useDbValue<T>(path: string | null): {
+  data: T | null;
+  loading: boolean;
+  error: string | null;
+} {
+  const [data, setData] = useState<T | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!path) {
+      setData(null);
+      setLoading(false);
+      return;
+    }
+    setLoading(true);
+    const unsubscribe = onValue(
+      ref(db, path),
+      (snapshot) => {
+        setData((snapshot.val() as T) ?? null);
+        setError(null);
+        setLoading(false);
+      },
+      (err) => {
+        setError(err.message);
+        setLoading(false);
+      },
+    );
+    return () => unsubscribe();
+  }, [path]);
+
+  return { data, loading, error };
+}
+
+export function useSiteConfig(): { config: SiteConfig; loading: boolean; error: string | null } {
+  const { data, loading, error } = useDbValue<Partial<SiteConfig>>("siteConfig");
+  const config = useMemo(() => {
+    const merged = deepMerge(DEFAULT_SITE_CONFIG, data);
+    
+    // Auto-migrate legacy AI wording
+    if (merged.features) {
+      merged.features = merged.features.map(f => {
+        if (f.title === "AI-Powered" || f.title.includes("AI")) {
+          return {
+            title: "Algorithm-Powered Parsing",
+            description: "Routine documents are read, structured, and verified automatically by our advanced parsing algorithms."
+          };
+        }
+        return f;
+      });
+    }
+    
+    return merged as SiteConfig;
+  }, [data]);
+
+  return { config, loading, error };
+}
+
+/** Every department that has been added in the control room. */
+export function useDepartments(): { departments: Department[]; loading: boolean } {
+  const { data, loading } = useDbValue<Record<string, Omit<Department, "id">>>(
+    "departments",
+  );
+  const departments = useMemo(() => {
+    const list = Object.entries(data ?? {}).map(([id, value]) => ({
+      id,
+      name: value?.name ?? id,
+      shortName: value?.shortName ?? "",
+      order: value?.order ?? 0,
+    }));
+    if (list.length === 0) return [DEFAULT_DEPARTMENT];
+    return list.sort(
+      (a, b) => (a.order ?? 0) - (b.order ?? 0) || a.name.localeCompare(b.name),
+    );
+  }, [data]);
+  return { departments, loading };
+}
+
+export function useActiveVersionId(
+  department: string = DEFAULT_DEPARTMENT.id,
+): { versionId: string | null; loading: boolean } {
+  const { data, loading } = useDbValue<string>(department ? `routines/active/${department}` : null);
+  const { data: legacy, loading: legacyLoading } = useDbValue<string>(
+    "routines/activeVersion",
+  );
+  const isDefault = department === DEFAULT_DEPARTMENT.id;
+  
+  if (!department) {
+    return { versionId: null, loading: false };
+  }
+
+  return {
+    versionId: data ?? (isDefault ? legacy : null),
+    loading: loading || (isDefault && legacyLoading),
+  };
+}
+
+/** The exam routine currently pinned for a department (if any). */
+export function useActiveExamVersionId(
+  department: string = DEFAULT_DEPARTMENT.id,
+): { versionId: string | null; loading: boolean } {
+  const { data, loading } = useDbValue<string>(department ? `routines/activeExam/${department}` : null);
+  if (!department) return { versionId: null, loading: false };
+  return { versionId: data ?? null, loading };
+}
+
+/** A clock that ticks every minute, so the exam window can expire on its own. */
+function useNow(intervalMs = 30000): number {
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    const timer = setInterval(() => setNow(Date.now()), intervalMs);
+    return () => clearInterval(timer);
+  }, [intervalMs]);
+  return now;
+}
+
+/**
+ * What the public site should show for a department.
+ *
+ * While an exam routine is pinned and its last exam has not finished yet, the
+ * exam routine wins. The moment the last exam ends, the class routine comes
+ * back automatically.
+ */
+export function useLiveRoutine(department: string = DEFAULT_DEPARTMENT.id): {
+  versionId: string | null;
+  kind: "class" | "exam";
+  examEndsAt: number | null;
+  examLabel: string | null;
+  loading: boolean;
+} {
+  const { versionId: classId, loading } = useActiveVersionId(department);
+  const { versionId: examId, loading: examLoading } = useActiveExamVersionId(department);
+  const { data: examMeta } = useDbValue<RoutineVersionMeta>(
+    examId ? `routines/versions/${examId}/metadata` : null,
+  );
+  const { data: classMeta } = useDbValue<RoutineVersionMeta>(
+    classId ? `routines/versions/${classId}/metadata` : null,
+  );
+  const now = useNow();
+
+  const examLive =
+    !!examId &&
+    examMeta?.hidden !== true &&
+    (!examMeta?.examEndsAt || now < examMeta.examEndsAt);
+
+  if (examLive) {
+    return {
+      versionId: examId,
+      kind: "exam",
+      examEndsAt: examMeta?.examEndsAt ?? null,
+      examLabel: examMeta?.examTerm === "final" ? "Final exam" : "Mid exam",
+      loading: examLoading,
+    };
+  }
+
+  return {
+    versionId: classMeta?.hidden === true ? null : classId,
+    kind: "class",
+    examEndsAt: null,
+    examLabel: null,
+    loading: loading || examLoading,
+  };
+}
+
+/**
+ * The version the public site should show: the active one, unless an admin
+ * has hidden it. Exam routines take over automatically while they are running.
+ */
+export function useLiveVersionId(
+  department: string = DEFAULT_DEPARTMENT.id,
+): { versionId: string | null; loading: boolean } {
+  const { versionId, loading } = useLiveRoutine(department);
+  return { versionId, loading };
+}
+
+export function useVersionsMeta(department?: string): {
+  versions: RoutineVersionMeta[];
+  loading: boolean;
+} {
+  const { data, loading } = useDbValue<Record<string, RoutineVersion>>(
+    "routines/versions",
+  );
+  const versions = useMemo(() => {
+    if (!data) return [];
+    return Object.entries(data)
+      .map(([id, version]) => ({ ...(version.metadata ?? {}), id }) as RoutineVersionMeta)
+      .filter((version) =>
+        department
+          ? (version.department ?? DEFAULT_DEPARTMENT.id) === department
+          : true,
+      )
+      .sort((a, b) => (b.uploadedAt ?? 0) - (a.uploadedAt ?? 0));
+  }, [data, department]);
+  return { versions, loading };
+}
+
+/** Global statistics calculated from all active routines across all departments. */
+export function useGlobalStats(): {
+  totalBatches: number;
+  totalSections: number;
+  loading: boolean;
+} {
+  const { data: activeData, loading: activeLoading } = useDbValue<Record<string, string>>("routines/active");
+  const { data: activeExamData, loading: examLoading } = useDbValue<Record<string, string>>("routines/activeExam");
+  const { data: versionsData, loading: versionsLoading } = useDbValue<Record<string, RoutineVersion>>("routines/versions");
+  
+  const stats = useMemo(() => {
+    let totalBatches = 0;
+    let totalSections = 0;
+    
+    if (versionsData) {
+      // Find all live version IDs (combining active and activeExam, similar to useLiveRoutine logic)
+      const liveVersionIds = new Set<string>();
+      
+      // Default department legacy support
+      const legacyActive = (activeData as any)?.activeVersion as string | undefined;
+      if (legacyActive && !activeData?.[DEFAULT_DEPARTMENT.id]) {
+        liveVersionIds.add(legacyActive);
+      }
+      
+      if (activeData) {
+        Object.values(activeData).forEach(id => {
+          if (typeof id === 'string') liveVersionIds.add(id);
+        });
+      }
+      
+      if (activeExamData) {
+        Object.values(activeExamData).forEach(id => {
+          if (typeof id === 'string') {
+             const meta = versionsData[id]?.metadata;
+             // If exam is live and not expired
+             if (meta && !meta.hidden && (!meta.examEndsAt || Date.now() < meta.examEndsAt)) {
+                 liveVersionIds.add(id);
+             }
+          }
+        });
+      }
+      
+      for (const id of liveVersionIds) {
+        const meta = versionsData[id]?.metadata;
+        if (meta && !meta.hidden) {
+           totalBatches += (meta.batchCount || 0);
+           totalSections += (meta.sectionCount || 0);
+        }
+      }
+    }
+    
+    return { totalBatches, totalSections };
+  }, [activeData, activeExamData, versionsData]);
+
+  return { 
+    totalBatches: stats.totalBatches, 
+    totalSections: stats.totalSections, 
+    loading: activeLoading || examLoading || versionsLoading 
+  };
+}
+
+export function useGlobalLiveVersionIds(): {
+  versionIds: string[];
+  loading: boolean;
+} {
+  const { data: activeData, loading: activeLoading } = useDbValue<Record<string, string>>("routines/active");
+  const { data: activeExamData, loading: examLoading } = useDbValue<Record<string, string>>("routines/activeExam");
+  const { data: versionsData, loading: versionsLoading } = useDbValue<Record<string, RoutineVersion>>("routines/versions");
+
+  const versionIds = useMemo(() => {
+    const liveVersionIds = new Set<string>();
+    
+    // Default department legacy support
+    const legacyActive = (activeData as any)?.activeVersion as string | undefined;
+    if (legacyActive && !activeData?.[DEFAULT_DEPARTMENT.id]) {
+      liveVersionIds.add(legacyActive);
+    }
+    
+    if (activeData) {
+      Object.values(activeData).forEach(id => {
+        if (typeof id === 'string') liveVersionIds.add(id);
+      });
+    }
+    
+    if (activeExamData) {
+      Object.values(activeExamData).forEach(id => {
+        if (typeof id === 'string') {
+            const meta = versionsData?.[id]?.metadata;
+            if (meta && !meta.hidden && (!meta.examEndsAt || Date.now() < meta.examEndsAt)) {
+                liveVersionIds.add(id);
+            }
+        }
+      });
+    }
+
+    const finalIds = [];
+    for (const id of liveVersionIds) {
+      const meta = versionsData?.[id]?.metadata;
+      if (meta && !meta.hidden) {
+        finalIds.push(id);
+      }
+    }
+    return finalIds;
+  }, [activeData, activeExamData, versionsData]);
+
+  return { versionIds, loading: activeLoading || examLoading || versionsLoading };
+}
+
+/** Directory of batches -> sections for a version. */
+export function useDirectory(versionId: string | null): {
+  directory: Record<string, string[]>;
+  loading: boolean;
+} {
+  const { data, loading } = useDbValue<
+    Record<string, { sections: Record<string, unknown> }>
+  >(versionId ? `routines/versions/${versionId}/batches` : null);
+
+  const directory = useMemo(() => {
+    const out: Record<string, string[]> = {};
+    if (!data) return out;
+    for (const batch of sortBatches(Object.keys(data))) {
+      out[batch] = sortSections(Object.keys(data[batch]?.sections ?? {}));
+    }
+    return out;
+  }, [data]);
+
+  return { directory, loading };
+}
+
+export function useTeachers(): { teachers: any[]; loading: boolean } {
+  const { data, loading } = useDbValue<Record<string, any>>("teachers");
+  const teachers = useMemo(() => {
+    if (!data) return [];
+    return Object.entries(data).map(([id, value]) => ({ ...value, id }));
+  }, [data]);
+  return { teachers, loading };
+}
+
+export function useContributors(): { contributors: Contributor[]; loading: boolean } {
+  const { data, loading } = useDbValue<Record<string, Omit<Contributor, "id">>>("contributors");
+  const contributors = useMemo(() => {
+    if (!data) return [];
+    return Object.entries(data).map(([id, value]) => ({ ...value, id }) as Contributor);
+  }, [data]);
+  return { contributors, loading };
+}
+
+export function useClasses(
+  versionId: string | null,
+  batch: string | null,
+  section: string | null,
+): { classes: ClassEntry[]; loading: boolean; exists: boolean } {
+  const path =
+    versionId && batch && section
+      ? `routines/versions/${versionId}/batches/${batch}/sections/${section}/classes`
+      : null;
+  const { data, loading } = useDbValue<Record<string, ClassEntry>>(path);
+
+  const classes = useMemo(() => {
+    if (!data) return [];
+    return Object.entries(data)
+      .map(([id, value]) => ({ ...value, id }))
+      .sort(
+        (a, b) =>
+          dayIndex(a.day) - dayIndex(b.day) ||
+          timeToMinutes(a.startTime) - timeToMinutes(b.startTime),
+      );
+  }, [data]);
+
+  return { classes, loading, exists: !!data };
+}
+
+/** Every class in a version, across all batches and sections. */
+export function useAllClasses(versionId: string | null): {
+  classes: ClassEntry[];
+  loading: boolean;
+} {
+  const { data, loading } = useDbValue<
+    Record<string, { sections?: Record<string, { classes?: Record<string, ClassEntry> }> }>
+  >(versionId ? `routines/versions/${versionId}/batches` : null);
+
+  const classes = useMemo(() => {
+    if (!data) return [];
+    const out: ClassEntry[] = [];
+    for (const [batch, batchNode] of Object.entries(data)) {
+      for (const [section, sectionNode] of Object.entries(batchNode?.sections ?? {})) {
+        for (const [id, entry] of Object.entries(sectionNode?.classes ?? {})) {
+          out.push({ ...entry, id, batch: entry.batch ?? batch, section: entry.section ?? section });
+        }
+      }
+    }
+    return out.sort(
+      (a, b) =>
+        dayIndex(a.day) - dayIndex(b.day) ||
+        timeToMinutes(a.startTime) - timeToMinutes(b.startTime),
+    );
+  }, [data]);
+
+  return { classes, loading };
+}
+
+/** Every class across multiple versions. */
+export function useAllGlobalClasses(versionIds: string[]): {
+  classes: ClassEntry[];
+  loading: boolean;
+} {
+  const { data, loading } = useDbValue<Record<string, RoutineVersion>>("routines/versions");
+
+  const classes = useMemo(() => {
+    if (!data) return [];
+    const out: ClassEntry[] = [];
+    for (const vid of versionIds) {
+      const version = data[vid];
+      if (!version) continue;
+      const batches = version.batches ?? {};
+      for (const [batch, batchNode] of Object.entries(batches)) {
+        for (const [section, sectionNode] of Object.entries((batchNode as any)?.sections ?? {})) {
+          for (const [id, entry] of Object.entries((sectionNode as any)?.classes ?? {})) {
+            out.push({ 
+              ...(entry as any), 
+              id, 
+              batch: (entry as any).batch ?? batch, 
+              section: (entry as any).section ?? section,
+              department: version.metadata?.department || undefined
+            });
+          }
+        }
+      }
+    }
+    return out.sort(
+      (a, b) =>
+        dayIndex(a.day) - dayIndex(b.day) ||
+        timeToMinutes(a.startTime) - timeToMinutes(b.startTime),
+    );
+  }, [data, versionIds]);
+
+  return { classes, loading };
+}
+
+export function useDocuments(): { documents: UploadedDocument[]; loading: boolean } {
+  const { data, loading } = useDbValue<Record<string, UploadedDocument>>("documents");
+  const documents = useMemo(() => {
+    if (!data) return [];
+    return Object.entries(data)
+      .map(([id, value]) => ({ ...value, id }))
+      .sort((a, b) => (b.uploadedAt ?? 0) - (a.uploadedAt ?? 0));
+  }, [data]);
+  return { documents, loading };
+}
+
+export function useCollection<T extends { id: string }>(path: string): {
+  items: T[];
+  loading: boolean;
+} {
+  const { data, loading } = useDbValue<Record<string, Omit<T, "id">>>(path);
+  const items = useMemo(() => {
+    if (!data) return [];
+    return Object.entries(data).map(([id, value]) => ({ ...(value as object), id }) as T);
+  }, [data]);
+  return { items, loading };
+}
+
+/* ------------------------------ writers ------------------------------ */
+
+export const dbWrite = {
+  setSiteConfig: (partial: Record<string, unknown>) =>
+    update(ref(db, "siteConfig"), partial),
+  setSiteSection: (section: string, value: unknown) =>
+    set(ref(db, `siteConfig/${section}`), value),
+  setActiveVersion: async (
+    versionId: string,
+    department: string = DEFAULT_DEPARTMENT.id,
+  ) => {
+    await set(ref(db, `routines/active/${department}`), versionId);
+    if (department === DEFAULT_DEPARTMENT.id) {
+      await set(ref(db, "routines/activeVersion"), versionId);
+    }
+  },
+  clearActiveVersion: async (department: string = DEFAULT_DEPARTMENT.id) => {
+    await remove(ref(db, `routines/active/${department}`));
+    if (department === DEFAULT_DEPARTMENT.id) {
+      await remove(ref(db, "routines/activeVersion"));
+    }
+  },
+  setActiveExamVersion: (
+    versionId: string,
+    department: string = DEFAULT_DEPARTMENT.id,
+  ) => set(ref(db, `routines/activeExam/${department}`), versionId),
+  clearActiveExamVersion: (department: string = DEFAULT_DEPARTMENT.id) =>
+    remove(ref(db, `routines/activeExam/${department}`)),
+  saveDepartment: (id: string, value: Omit<Department, "id">) =>
+    set(ref(db, `departments/${id}`), value),
+  deleteDepartment: (id: string) => remove(ref(db, `departments/${id}`)),
+  setVersionHidden: (versionId: string, hidden: boolean) =>
+    update(ref(db, `routines/versions/${versionId}/metadata`), { hidden }),
+  updateVersionMeta: (versionId: string, partial: Partial<RoutineVersionMeta>) =>
+    update(ref(db, `routines/versions/${versionId}/metadata`), partial),
+  deleteVersion: (versionId: string) => remove(ref(db, `routines/versions/${versionId}`)),
+  saveClass: (
+    versionId: string,
+    batch: string,
+    section: string,
+    entry: Omit<ClassEntry, "id"> & { id?: string },
+  ) => {
+    const base = `routines/versions/${versionId}/batches/${batch}/sections/${section}/classes`;
+    const id = entry.id ?? (push(ref(db, base)).key as string);
+    const { id: _ignored, ...rest } = entry;
+    // @ts-expect-error unused variable
+    void _ignored;
+    // Missing values must be stored as null — the database rejects undefined.
+    const clean = Object.fromEntries(
+      Object.entries({ ...rest, batch, section }).map(([key, value]) => [
+        key,
+        value === undefined ? null : value,
+      ]),
+    );
+    return set(ref(db, `${base}/${id}`), clean);
+  },
+  deleteClass: (versionId: string, batch: string, section: string, id: string) =>
+    remove(
+      ref(
+        db,
+        `routines/versions/${versionId}/batches/${batch}/sections/${section}/classes/${id}`,
+      ),
+    ),
+  addSection: (versionId: string, batch: string, section: string) =>
+    update(
+      ref(db, `routines/versions/${versionId}/batches/${batch}/sections/${section}`),
+      { createdAt: serverTimestamp() },
+    ),
+  deleteSection: (versionId: string, batch: string, section: string) =>
+    remove(ref(db, `routines/versions/${versionId}/batches/${batch}/sections/${section}`)),
+  deleteBatch: (versionId: string, batch: string) =>
+    remove(ref(db, `routines/versions/${versionId}/batches/${batch}`)),
+  upsertItem: (path: string, id: string | null, value: Record<string, unknown>) => {
+    const key = id ?? (push(ref(db, path)).key as string);
+    return set(ref(db, `${path}/${key}`), value);
+  },
+  deleteItem: (path: string, id: string) => remove(ref(db, `${path}/${id}`)),
+  saveDocument: (id: string, value: Partial<UploadedDocument>) =>
+    update(ref(db, `documents/${id}`), value),
+  /** Stores an extracted (not yet published) routine so nothing is re-read by AI. */
+  saveDraft: (documentId: string, draft: unknown) =>
+    set(ref(db, `drafts/${documentId}`), { savedAt: Date.now(), draft }),
+  deleteDraft: (documentId: string) => remove(ref(db, `drafts/${documentId}`)),
+  /** Reading jobs survive a page close: progress is stored and picked up again. */
+  saveJob: (documentId: string, value: unknown) =>
+    set(ref(db, `jobs/${documentId}`), value),
+  updateJob: (documentId: string, partial: Record<string, unknown>) =>
+    update(ref(db, `jobs/${documentId}`), partial),
+  deleteJob: (documentId: string) => remove(ref(db, `jobs/${documentId}`)),
+  newKey: (path: string) => push(ref(db, path)).key as string,
+  saveTeachers: (teachers: { initial: string; name: string; email?: string; department?: string; number?: string; designation?: string }[]) => {
+    const updates: Record<string, unknown> = {};
+    teachers.forEach((t) => {
+        if (!t.initial) return;
+        const initial = t.initial.replace(/\./g, "").toUpperCase();
+        const deptStr = (t.department || "unknown").toLowerCase().replace(/[^a-z0-9]/g, "");
+        const id = `${deptStr}_${initial}`;
+        updates[`teachers/${id}`] = t;
+    });
+    return update(ref(db), updates);
+  },
+  deleteTeachers: (ids: string[]) => {
+    const updates: Record<string, unknown> = {};
+    ids.forEach((id) => {
+      updates[`teachers/${id}`] = null;
+    });
+    return update(ref(db), updates);
+  },
+  readOnce: async <T>(path: string): Promise<T | null> => {
+    const snapshot = await get(ref(db, path));
+    return (snapshot.val() as T) ?? null;
+  },
+  saveContributor: (contributor: Omit<Contributor, "id"> & { id?: string }) => {
+    const id = contributor.id || (push(ref(db, "contributors")).key as string);
+    const { id: _, ...rest } = contributor;
+    // @ts-expect-error unused variable
+    void _;
+    
+    // Missing values must be stored as null — the database rejects undefined.
+    const clean = Object.fromEntries(
+      Object.entries({ ...rest, id }).map(([key, value]) => [
+        key,
+        value === undefined ? null : value,
+      ]),
+    );
+    
+    return set(ref(db, `contributors/${id}`), clean);
+  },
+  deleteContributor: (id: string) => remove(ref(db, `contributors/${id}`)),
+};

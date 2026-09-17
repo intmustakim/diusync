@@ -1,0 +1,288 @@
+export type DayName =
+  | "Sunday"
+  | "Monday"
+  | "Tuesday"
+  | "Wednesday"
+  | "Thursday"
+  | "Friday"
+  | "Saturday";
+
+export const DAY_ORDER: DayName[] = [
+  "Sunday",
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+  "Saturday",
+];
+
+/** Class routine or exam routine (mid / final). */
+export type RoutineType = "class" | "exam";
+export type ExamTerm = "mid" | "final";
+
+export interface ClassEntry {
+  id: string;
+  day: DayName | string;
+  date?: string | null;
+  startTime: string | null;
+  endTime: string | null;
+
+  courseCode: string | null;
+  courseName: string | null;
+  major?: string | null;
+
+  /** Resolved full name from faculty DB — never set by parser */
+  teacher: string | null;
+  /** Raw Teacher column value from Excel — always the faculty initial/code */
+  teacherInitials?: string | null;
+  /** Canonical alias for teacherInitials — raw Teacher cell preserved verbatim */
+  facultyCode?: string | null;
+
+  room: string | null;
+  rawRoom?: string | null;
+
+  batch: string;
+  section: string;
+  labSection?: string | null;
+  department?: string;
+
+  confidence?: number;
+  status?: 
+    | "approved"
+    | "pending"
+    | "rejected"
+    | "PARSED"
+    | "UNPARSED"
+    | "MISSING_FACULTY"
+    | "MISSING_ROOM"
+    | "MISSING_TIME"
+    | "MULTI_ROOM_CONFLICT"
+    | "CONFLICT";
+
+  /** Full source traceability from SWE V2 parser */
+  source?: {
+    sheet?: string;
+    classCell?: string;
+    courseCell?: string;
+    teacherCell?: string;
+    timeHeaderCell?: string;
+    /** @deprecated use classCell */ roomCell?: string;
+    /** @deprecated use teacherCell */ facultyCell?: string;
+    timeCell?: string;
+  };
+
+  /** Raw cell values before normalization — for admin debug view */
+  raw?: {
+    class?: string;
+    course?: string;
+    teacher?: string;
+  };
+
+  /** Structured time detail */
+  time?: {
+    original: string;
+    start: string;
+    end: string;
+  } | null;
+
+  sourcePage?: number | null;
+}
+
+/** Validation report returned by the parser, shown in the dashboard. */
+export interface ParseReport {
+  total_course_cells: number;
+  records_extracted: number;
+  parsed: number;
+  unparsed: number;
+  missing_faculty: number;
+  missing_room: number;
+  missing_time: number;
+  conflicts: number;
+  source_coverage: number;  // percentage 0-100
+  batch_count: number;
+  section_count: number;
+}
+
+export interface RoutineVersionMeta {
+  id: string;
+  semester: string;
+  academicYear: string;
+  uploadedAt: number;
+  uploadedBy: string;
+  sourceDocument?: string | null;
+  status: "draft" | "published" | "archived";
+  isActive: boolean;
+  /** Department this routine belongs to. */
+  department?: string;
+  departmentName?: string;
+  effectiveFrom?: string;
+  /** When true the version stays saved but is not shown to students. */
+  hidden?: boolean;
+  label?: string;
+  /** Class routine (default) or exam routine. */
+  routineType?: RoutineType;
+  examTerm?: ExamTerm;
+  /** Millisecond timestamp when the last exam finishes. */
+  examEndsAt?: number | null;
+  batchCount?: number;
+  sectionCount?: number;
+}
+
+export interface SectionData {
+  classes: Record<string, ClassEntry>;
+}
+
+export interface RoutineVersion {
+  metadata: RoutineVersionMeta;
+  batches: Record<string, { sections: Record<string, SectionData> }>;
+}
+
+export interface Course {
+  id: string;
+  courseCode: string;
+  courseName: string;
+  shortName?: string;
+  department?: string;
+  active?: boolean;
+}
+
+export interface Teacher {
+  id: string;
+  name: string;
+  initial: string;
+  email?: string;
+  number?: string;
+  designation?: string;
+  department?: string;
+  active?: boolean;
+  imageUrl?: string;
+}
+
+export interface Room {
+  id: string;
+  roomNumber: string;
+  building?: string;
+  floor?: string;
+  capacity?: string;
+  active?: boolean;
+}
+
+export interface Contributor {
+  id: string;
+  name: string;
+  role: string;
+  imageUrl?: string;
+  githubUrl?: string;
+  linkedinUrl?: string;
+  portfolioUrl?: string;
+  isLead?: boolean;
+  description?: string;
+}
+
+export interface UploadedDocument {
+  id: string;
+  filename: string;
+  fileType: string;
+  size: number;
+  uploadedAt: number;
+  uploadedBy: string;
+  storagePath?: string;
+  downloadURL?: string;
+  department?: string;
+  status: "uploaded" | "processing" | "extracted" | "published" | "failed";
+  error?: string | null;
+  routineVersionId?: string | null;
+  pages?: number | null;
+  method?: string;
+  /** Class routine or exam routine chosen at upload time. */
+  routineType?: RoutineType;
+  examTerm?: ExamTerm;
+}
+
+export interface SiteConfig {
+  branding: {
+    siteName: string;
+    university: string;
+    department: string;
+    motto: string;
+    logoUrl: string;
+    posterLogoUrl?: string;
+    faviconUrl: string;
+    creditText?: string;
+  };
+  homepage: {
+    eyebrow: string;
+    heading: string;
+    highlight: string;
+    subtitle: string;
+    ctaText: string;
+    heroImageUrl: string;
+  };
+  search: {
+    placeholder: string;
+    examples: string[];
+  };
+  features: { title: string; description: string }[];
+  routine: {
+    title: string;
+    subtitle: string;
+    notice: string;
+    footerNotice: string;
+  };
+  footer: {
+    heading: string;
+    description: string;
+    links: { label: string; url: string }[];
+    copyright: string;
+  };
+  messages: {
+    loading: string;
+    notFound: string;
+    noRoutine: string;
+    error: string;
+    aiProcessing: string;
+    freeToday: string;
+  };
+  about: { title: string; description: string };
+  contact: { title: string; email: string; phone: string };
+  seo: {
+    title: string;
+    description: string;
+    ogTitle: string;
+    ogDescription: string;
+  };
+  theme: {
+    primary: string;
+    secondary: string;
+    accent: string;
+    background: string;
+    foreground: string;
+    radius: string;
+  };
+  announcement: string;
+}
+
+export interface ExtractedClass {
+  day: string | null;
+  date?: string | null;
+  startTime: string | null;
+  endTime: string | null;
+  courseCode: string | null;
+  courseName: string | null;
+  major?: string | null;
+  teacher: string | null;
+  room: string | null;
+  confidence?: number;
+}
+
+export interface ExtractionResult {
+  department: string | null;
+  university: string | null;
+  semester: string | null;
+  academicYear: string | null;
+  batches: {
+    batch: string | number;
+    sections: { section: string; classes: ExtractedClass[] }[];
+  }[];
+}

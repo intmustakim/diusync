@@ -1,0 +1,366 @@
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import {
+  FileText,
+  LayoutDashboard,
+  LogOut,
+  Palette,
+  ScanSearch,
+  Settings,
+  Table2,
+  Layers,
+  Type,
+  Menu,
+  X,
+  Activity,
+  Grid,
+  Database,
+  Users,
+  Building2,
+} from "lucide-react";
+import type { User } from "firebase/auth";
+import { adminAuth } from "@/lib/auth";
+import { DocumentsPanel } from "./DocumentsPanel";
+import { ReviewPanel } from "./ReviewPanel";
+import { RoutineManagerPanel } from "./RoutineManagerPanel";
+import { ContentPanel } from "./ContentPanel";
+import { AppearancePanel } from "./AppearancePanel";
+import { VersionsPanel } from "./VersionsPanel";
+import { DepartmentsPanel } from "./DepartmentsPanel";
+import { ParserLibraryPanel } from "./ParserLibrary";
+import { FacultyPanel } from "./FacultyPanel";
+import { ContributorsPanel } from "./ContributorsPanel";
+import { AdminButton, Card, Panel, Stat } from "./ui";
+import {
+  useActiveVersionId,
+  useDbValue,
+  useDepartments,
+  useDirectory,
+  useDocuments,
+  useVersionsMeta,
+} from "@/lib/db";
+import { findDepartment } from "@/lib/departments";
+import { useAnalytics } from "@/lib/analytics";
+import { aiProviderStatus } from "@/lib/ai.functions";
+import { draftStore, useDraft } from "@/lib/admin-store";
+
+export const TABS = [
+  { key: "dashboard", label: "Dashboard", icon: LayoutDashboard },
+  { key: "documents", label: "Documents", icon: FileText },
+  { key: "review", label: "AI Review", icon: ScanSearch },
+  { key: "routine", label: "Routine Manager", icon: Table2 },
+  { key: "versions", label: "Versions", icon: Layers },
+  { key: "parser", label: "Parser Library", icon: Grid },
+  { key: "faculty", label: "Faculty Info", icon: Database },
+  { key: "departments", label: "Departments", icon: Building2 },
+  { key: "contributors", label: "Contributors", icon: Users },
+  { key: "content", label: "Content", icon: Type },
+  { key: "appearance", label: "Appearance & SEO", icon: Palette },
+  { key: "settings", label: "Settings", icon: Settings },
+] as const;
+
+export type TabKey = (typeof TABS)[number]["key"];
+
+export const TAB_KEYS = TABS.map((tab) => tab.key) as readonly string[];
+
+export function isTabKey(value: string): value is TabKey {
+  return TAB_KEYS.includes(value);
+}
+
+export function AdminShell({ tab, user }: { tab: TabKey; user: User }) {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const { draft, documentId } = useDraft();
+
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [tab]);
+
+  const nav = (
+    <nav className="flex-1 space-y-1 overflow-y-auto">
+      {TABS.map(({ key, label, icon: Icon }) => (
+        <Link
+          key={key}
+          href={`/main/system/${key}`}
+          className={`flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm font-medium transition-colors ${
+            tab === key ? "bg-primary text-primary-foreground" : "hover:bg-secondary"
+          }`}
+        >
+          <Icon className="h-4 w-4 shrink-0" />
+          <span className="truncate">{label}</span>
+        </Link>
+      ))}
+    </nav>
+  );
+
+  return (
+    <div className="flex min-h-screen bg-secondary/40">
+      <aside className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col border-r border-border bg-card p-4 lg:flex">
+        <p className="px-2 text-sm font-bold">Control Room</p>
+        <p className="truncate px-2 text-xs text-muted-foreground">{user.email}</p>
+        <div className="mt-5 flex flex-1 flex-col">{nav}</div>
+        <div className="space-y-2 pt-3">
+          <Link href="/" className="block rounded-lg px-3 py-2 text-sm hover:bg-secondary">
+            View public site
+          </Link>
+          <AdminButton variant="ghost" onClick={() => void adminAuth.signOut()}>
+            <LogOut className="h-4 w-4" /> Sign out
+          </AdminButton>
+        </div>
+      </aside>
+
+      <div className="min-w-0 flex-1">
+        <div className="sticky top-0 z-30 grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 border-b border-border bg-card px-3 py-2 lg:hidden">
+          <button
+            type="button"
+            aria-label="Open menu"
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((open) => !open)}
+            className="rounded-lg border border-border p-2"
+          >
+            <Menu className="h-4 w-4" />
+          </button>
+          <span className="truncate text-sm font-semibold">
+            {TABS.find((item) => item.key === tab)?.label}
+          </span>
+          <button
+            type="button"
+            aria-label="Sign out"
+            onClick={() => void adminAuth.signOut()}
+            className="rounded-lg border border-border p-2"
+          >
+            <LogOut className="h-4 w-4" />
+          </button>
+        </div>
+
+        {menuOpen ? (
+          <div className="fixed inset-0 z-40 lg:hidden">
+            <button
+              type="button"
+              aria-label="Close menu"
+              onClick={() => setMenuOpen(false)}
+              className="absolute inset-0 bg-black/40"
+            />
+            <div className="absolute top-0 left-0 flex h-full w-64 max-w-[85%] flex-col bg-card p-4 shadow-xl">
+              <div className="flex items-center justify-between">
+                <span className="text-sm font-bold">Control Room</span>
+                <button
+                  type="button"
+                  aria-label="Close menu"
+                  onClick={() => setMenuOpen(false)}
+                  className="rounded-lg border border-border p-1.5"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+              <p className="mt-1 truncate text-xs text-muted-foreground">{user.email}</p>
+              <div className="mt-4 flex flex-1 flex-col">{nav}</div>
+              <Link
+                href="/"
+                className="mt-2 rounded-lg px-3 py-2 text-sm hover:bg-secondary"
+              >
+                View public site
+              </Link>
+            </div>
+          </div>
+        ) : null}
+
+        <main className="mx-auto w-full max-w-5xl p-4 sm:p-6 lg:p-8">
+          {tab === "dashboard" ? <Dashboard /> : null}
+          {tab === "documents" ? (
+            <DocumentsPanel
+              user={user}
+              onDraft={(nextDraft, nextDocumentId) =>
+                draftStore.set(nextDraft, nextDocumentId)
+              }
+            />
+          ) : null}
+          {tab === "review" ? (
+            <ReviewPanel
+              key={draft ? "draft" : "empty"}
+              draft={draft}
+              documentId={documentId}
+              userLabel={user.email ?? user.uid}
+              onPublished={() => draftStore.clear()}
+              onDiscard={() => draftStore.clear()}
+            />
+          ) : null}
+          {tab === "routine" ? <RoutineManagerPanel /> : null}
+          {tab === "versions" ? <VersionsPanel /> : null}
+          {tab === "parser" ? <ParserLibraryPanel /> : null}
+          {tab === "faculty" ? <FacultyPanel /> : null}
+          {tab === "departments" ? <DepartmentsPanel /> : null}
+          {tab === "contributors" ? <ContributorsPanel /> : null}
+          {tab === "content" ? <ContentPanel /> : null}
+          {tab === "appearance" ? <AppearancePanel /> : null}
+          {tab === "settings" ? (
+            <SettingsPanel email={user.email ?? ""} uid={user.uid} />
+          ) : null}
+        </main>
+      </div>
+    </div>
+  );
+}
+
+function Dashboard() {
+  const { departments } = useDepartments();
+  const [selected, setSelected] = useState<string | null>(null);
+  const department = findDepartment(departments, selected);
+  const { versionId } = useActiveVersionId(department.id);
+  const { versions } = useVersionsMeta(department.id);
+  const { directory } = useDirectory(versionId);
+  const { documents } = useDocuments();
+  const analytics = useAnalytics();
+  const { data: batchesNode } = useDbValue<Record<string, unknown>>(
+    versionId ? `routines/versions/${versionId}/batches` : null,
+  );
+
+  let classCount = 0;
+  if (batchesNode) {
+    for (const batch of Object.values(batchesNode) as Record<string, unknown>[]) {
+      const sections = (batch?.["sections"] ?? {}) as Record<string, { classes?: object }>;
+      for (const section of Object.values(sections)) {
+        classCount += Object.keys(section?.classes ?? {}).length;
+      }
+    }
+  }
+
+  const sectionCount = Object.values(directory).reduce(
+    (total, sections) => total + sections.length,
+    0,
+  );
+  const live = versions.find((version) => version.id === versionId);
+
+  return (
+    <Panel title="Dashboard" description="Live routine and visitor activity.">
+      <div className="flex flex-wrap gap-2">
+        {departments.map((item) => (
+          <button
+            key={item.id}
+            onClick={() => setSelected(item.id)}
+            className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
+              item.id === department.id
+                ? "bg-primary text-primary-foreground"
+                : "border border-border bg-card hover:bg-secondary"
+            }`}
+          >
+            {item.shortName || item.name}
+          </button>
+        ))}
+      </div>
+
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <Stat label="Total viewers" value={analytics.totalViews.toLocaleString()} />
+        <Stat label="Viewers today" value={analytics.todayViews.toLocaleString()} />
+        <Stat label="Unique people today" value={analytics.todayVisitors.toLocaleString()} />
+        <Stat label="Reading right now" value={analytics.onlineNow.toLocaleString()} />
+      </div>
+
+      <Card>
+        <h2 className="flex items-center gap-2 text-sm font-semibold">
+          <Activity className="h-4 w-4 text-primary" />
+          Last 7 days
+        </h2>
+        {analytics.recent.length === 0 ? (
+          <p className="mt-3 text-sm text-muted-foreground">No visits recorded yet.</p>
+        ) : (
+          <ul className="mt-3 space-y-2">
+            {analytics.recent.map((day) => {
+              const max = Math.max(...analytics.recent.map((item) => item.views), 1);
+              return (
+                <li
+                  key={day.date}
+                  className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 text-xs"
+                >
+                  <span className="w-20 shrink-0 font-medium">{day.date}</span>
+                  <span className="h-2 rounded-full bg-secondary">
+                    <span
+                      className="block h-2 rounded-full bg-primary"
+                      style={{ width: `${Math.round((day.views / max) * 100)}%` }}
+                    />
+                  </span>
+                  <span className="shrink-0 text-muted-foreground">
+                    {day.views} views · {day.visitors} people
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </Card>
+
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <Stat label="Batches" value={Object.keys(directory).length} />
+        <Stat label="Sections" value={sectionCount} />
+        <Stat label="Classes" value={classCount} />
+        <Stat label="Documents" value={documents.length} />
+      </div>
+
+      <Card>
+        <h2 className="text-sm font-semibold">Live routine</h2>
+        <p className="mt-2 text-sm break-words text-muted-foreground">
+          {live
+            ? `${live.semester || live.id} — published ${new Date(live.uploadedAt).toLocaleString()} by ${live.uploadedBy}${live.hidden ? " (currently hidden from students)" : ""}`
+            : "No routine is live yet. Upload an official document to publish one."}
+        </p>
+      </Card>
+    </Panel>
+  );
+}
+
+function SettingsPanel({ email, uid }: { email: string; uid: string }) {
+  const [status, setStatus] = useState<string>("Checking...");
+
+  useEffect(() => {
+    aiProviderStatus()
+      .then((result) =>
+        setStatus(
+          result.configured
+            ? `Connected`
+            : "Not configured — add an AI key to enable document extraction.",
+        ),
+      )
+      .catch(() => setStatus("Unavailable"));
+  }, []);
+
+  return (
+    <Panel title="Settings" description="Account and processing information.">
+      <Card className="space-y-2 text-sm">
+        <p className="break-words">
+          <span className="text-muted-foreground">Signed in as: </span>
+          <span className="font-semibold">{email}</span>
+        </p>
+        <p className="break-all">
+          <span className="text-muted-foreground">Account ID: </span>
+          <span className="font-mono text-xs">{uid}</span>
+        </p>
+        <p className="break-words flex items-center gap-2 flex-wrap">
+          <span className="text-muted-foreground">Document reader: </span>
+          <span className="font-semibold">{status}</span>
+          {status === "Connected" && (
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-primary/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-primary shadow-[0_0_10px_rgba(var(--primary),0.2)]">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75"></span>
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-primary"></span>
+              </span>
+              Algorithmic Engine · Deterministic Core v3.0
+            </span>
+          )}
+        </p>
+      </Card>
+      <Card>
+        <h2 className="text-sm font-semibold">Change password</h2>
+        <p className="mt-2 text-sm text-muted-foreground">
+          A reset link will be sent to {email}.
+        </p>
+        <div className="mt-3">
+          <AdminButton
+            variant="ghost"
+            onClick={() => void adminAuth.resetPassword(email)}
+          >
+            Send reset email
+          </AdminButton>
+        </div>
+      </Card>
+    </Panel>
+  );
+}

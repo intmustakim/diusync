@@ -1,0 +1,265 @@
+import { useState } from "react";
+import { Card, Panel, AdminButton, Field } from "./ui";
+import { toast } from "sonner";
+import { useContributors, dbWrite } from "@/lib/db";
+import { Code, Briefcase, UserX, Edit2, Loader2 } from "lucide-react";
+
+export function ContributorsPanel() {
+  const { contributors, loading } = useContributors();
+  const [modalOpen, setModalOpen] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [uploadingImage, setUploadingImage] = useState(false);
+  
+  const [formData, setFormData] = useState({
+    id: "",
+    name: "",
+    role: "",
+    description: "",
+    imageUrl: "",
+    githubUrl: "",
+    linkedinUrl: "",
+    portfolioUrl: "",
+    isLead: false,
+  });
+
+  const openModal = (contributor?: typeof formData) => {
+    if (contributor) {
+      setFormData(contributor);
+    } else {
+      setFormData({ id: "", name: "", role: "", description: "", imageUrl: "", githubUrl: "", linkedinUrl: "", portfolioUrl: "", isLead: false });
+    }
+    setModalOpen(true);
+  };
+
+  const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    setUploadingImage(true);
+    const formDataObj = new FormData();
+    formDataObj.append("image", file);
+
+    try {
+      const res = await fetch("https://api.imgbb.com/1/upload?key=d16f9e2279ed67d44e6531987b56a995", {
+        method: "POST",
+        body: formDataObj,
+      });
+      const data = await res.json();
+      if (data.success) {
+        setFormData(prev => ({ ...prev, imageUrl: data.data.url }));
+        toast.success("Image uploaded successfully");
+      } else {
+        toast.error("Failed to upload image: " + data.error?.message);
+      }
+    } catch (err: any) {
+      toast.error("Error uploading image");
+    } finally {
+      setUploadingImage(false);
+      // Reset input
+      e.target.value = '';
+    }
+  };
+
+  const handleSave = async () => {
+    const name = formData.name || "";
+    const role = formData.role || "";
+    if (!name.trim() || !role.trim()) {
+      toast.error("Name and role are required");
+      return;
+    }
+    
+    setSaving(true);
+    try {
+      await dbWrite.saveContributor(formData);
+      toast.success("Contributor saved successfully");
+      setModalOpen(false);
+      setFormData({ id: "", name: "", role: "", description: "", imageUrl: "", githubUrl: "", linkedinUrl: "", portfolioUrl: "", isLead: false });
+    } catch (err: any) {
+      toast.error("Failed to add contributor: " + err.message);
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleDelete = async (id: string, name: string) => {
+    if (!confirm(`Are you sure you want to remove ${name}?`)) return;
+    try {
+      await dbWrite.deleteContributor(id);
+      toast.success("Contributor removed");
+    } catch (err: any) {
+      toast.error("Failed to remove contributor: " + err.message);
+    }
+  };
+
+  return (
+    <Panel
+      title="Developers & Contributors"
+      description="Manage the list of contributors shown on the About page."
+    >
+      <div className="flex justify-end mb-6">
+        <AdminButton onClick={() => openModal()}>Add Contributor</AdminButton>
+      </div>
+
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {loading ? (
+          <div className="col-span-full py-12 flex justify-center text-muted-foreground">
+            <Loader2 className="h-6 w-6 animate-spin" />
+          </div>
+        ) : contributors.length === 0 ? (
+          <div className="col-span-full py-12 text-center text-muted-foreground border rounded-xl border-dashed">
+            No contributors added yet.
+          </div>
+        ) : (
+          contributors.map((contributor) => (
+            <Card key={contributor.id} className="flex flex-col">
+              <div className="flex items-start justify-between gap-4">
+                <div className="flex items-center gap-3">
+                  <div className="h-12 w-12 rounded-full overflow-hidden bg-secondary border">
+                    {contributor.imageUrl ? (
+                      <img src={contributor.imageUrl} alt={contributor.name} className="w-full h-full object-cover" />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center font-bold text-muted-foreground bg-primary/10 text-lg uppercase">
+                        {(contributor.name || "?").charAt(0)}
+                      </div>
+                    )}
+                  </div>
+                  <div>
+                    <h3 className="font-semibold text-sm leading-none flex items-center gap-2">
+                      {contributor.name}
+                      {contributor.isLead && (
+                        <span className="text-[10px] bg-primary/20 text-primary px-1.5 py-0.5 rounded-sm">Lead</span>
+                      )}
+                    </h3>
+                    <p className="text-xs text-muted-foreground mt-1">{contributor.role}</p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-1">
+                  <button 
+                    onClick={() => openModal({
+                      id: contributor.id,
+                      name: contributor.name || "",
+                      role: contributor.role || "",
+                      description: contributor.description || "",
+                      imageUrl: contributor.imageUrl || "",
+                      githubUrl: contributor.githubUrl || "",
+                      linkedinUrl: contributor.linkedinUrl || "",
+                      portfolioUrl: contributor.portfolioUrl || "",
+                      isLead: contributor.isLead || false
+                    })}
+                    className="text-muted-foreground hover:text-foreground p-1 rounded-md transition-colors"
+                    aria-label="Edit contributor"
+                  >
+                    <Edit2 className="h-4 w-4" />
+                  </button>
+                  <button 
+                    onClick={() => handleDelete(contributor.id, contributor.name)}
+                    className="text-muted-foreground hover:text-destructive p-1 rounded-md transition-colors"
+                    aria-label="Remove contributor"
+                  >
+                    <UserX className="h-4 w-4" />
+                  </button>
+                </div>
+              </div>
+              
+              <div className="flex items-center gap-2 mt-4 pt-4 border-t border-border/50 text-muted-foreground">
+                {contributor.githubUrl ? (
+                  <a href={contributor.githubUrl} target="_blank" rel="noreferrer" className="hover:text-foreground">
+                    <Code className="h-4 w-4" />
+                  </a>
+                ) : null}
+                {contributor.linkedinUrl ? (
+                  <a href={contributor.linkedinUrl} target="_blank" rel="noreferrer" className="hover:text-foreground text-[#0077b5]">
+                    <Briefcase className="h-4 w-4" />
+                  </a>
+                ) : null}
+                {!contributor.githubUrl && !contributor.linkedinUrl && (
+                  <span className="text-xs">No links provided</span>
+                )}
+              </div>
+            </Card>
+          ))
+        )}
+      </div>
+
+      {modalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+          <Card className="w-full max-w-md space-y-4 max-h-[90vh] overflow-y-auto">
+            <h2 className="text-lg font-bold">{formData.id ? "Edit Contributor" : "Add Contributor"}</h2>
+            <div className="space-y-3">
+              <label className="flex items-center gap-2 text-sm font-medium cursor-pointer">
+                <input 
+                  type="checkbox" 
+                  checked={formData.isLead} 
+                  onChange={e => setFormData({...formData, isLead: e.target.checked})} 
+                  className="rounded border-border" 
+                />
+                Is Lead Developer?
+              </label>
+              
+              <Field label="Name" value={formData.name} onChange={v => setFormData({...formData, name: v})} placeholder="e.g. John Doe" />
+              <Field label="Role" value={formData.role} onChange={v => setFormData({...formData, role: v})} placeholder="e.g. UI Designer" />
+              
+              {formData.isLead && (
+                <div className="space-y-1">
+                  <label className="text-xs font-medium text-muted-foreground">Description (For Lead Developer)</label>
+                  <textarea 
+                    value={formData.description}
+                    onChange={e => setFormData({...formData, description: e.target.value})}
+                    placeholder="Short bio about the lead developer..."
+                    className="w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring min-h-[80px]"
+                  />
+                </div>
+              )}
+              
+              <div className="space-y-1">
+                <label className="text-xs font-medium text-muted-foreground">Image</label>
+                <div className="flex gap-2">
+                  <div className="relative flex-1">
+                    <input 
+                      type="text" 
+                      value={formData.imageUrl} 
+                      onChange={e => setFormData({...formData, imageUrl: e.target.value})}
+                      placeholder="Image URL or upload..."
+                      className="w-full rounded-md border border-input bg-transparent px-3 py-1.5 text-sm shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+                    />
+                  </div>
+                  <div className="relative overflow-hidden shrink-0">
+                    <AdminButton type="button" disabled={uploadingImage} variant="outline" className="px-3 h-[34px]">
+                      {uploadingImage ? <Loader2 className="h-4 w-4 animate-spin" /> : "Upload"}
+                    </AdminButton>
+                    <input 
+                      type="file" 
+                      accept="image/*"
+                      onChange={handleImageUpload}
+                      disabled={uploadingImage}
+                      className="absolute inset-0 opacity-0 cursor-pointer w-full h-full" 
+                    />
+                  </div>
+                </div>
+                {formData.imageUrl && (
+                  <div className="mt-2 h-16 w-16 rounded-md overflow-hidden border">
+                    <img src={formData.imageUrl} alt="Preview" className="h-full w-full object-cover" />
+                  </div>
+                )}
+              </div>
+              
+              <Field label="Portfolio URL (optional)" value={formData.portfolioUrl} onChange={v => setFormData({...formData, portfolioUrl: v})} placeholder="https://mustakim.iam.bd" />
+              
+              <div className="grid grid-cols-2 gap-3">
+                <Field label="GitHub URL (optional)" value={formData.githubUrl} onChange={v => setFormData({...formData, githubUrl: v})} placeholder="https://github.com/..." />
+                <Field label="LinkedIn URL (optional)" value={formData.linkedinUrl} onChange={v => setFormData({...formData, linkedinUrl: v})} placeholder="https://linkedin.com/in/..." />
+              </div>
+            </div>
+            <div className="flex justify-end gap-2 pt-2">
+              <AdminButton variant="ghost" onClick={() => setModalOpen(false)}>Cancel</AdminButton>
+              <AdminButton onClick={handleSave} disabled={saving}>
+                {saving ? <Loader2 className="h-4 w-4 animate-spin mr-2 inline" /> : null}
+                Save Contributor
+              </AdminButton>
+            </div>
+          </Card>
+        </div>
+      )}
+    </Panel>
+  );
+}

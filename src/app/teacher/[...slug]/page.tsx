@@ -1,0 +1,276 @@
+"use client";
+import { useMemo, use } from "react";
+import Link from "next/link";
+import { GraduationCap, AlertTriangle } from "lucide-react";
+import { SiteHeader } from "@/components/SiteHeader";
+import { useTrackVisit } from "@/lib/analytics";
+import { SiteFooter } from "@/components/SiteFooter";
+import { RoutineView } from "@/components/RoutineView";
+import { RoutineGrid } from "@/components/RoutineGrid";
+import { ExportBar } from "@/components/ExportBar";
+import { Card, CardContent } from "@/components/ui/card";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Mail, Phone, Building } from "lucide-react";
+import {
+  useGlobalLiveVersionIds,
+  useAllGlobalClasses,
+  useDbValue,
+  useSiteConfig,
+  useTeachers,
+} from "@/lib/db";
+import { classesForTeacher, collectTeachers, teacherKey } from "@/lib/teachers";
+import type { RoutineVersionMeta, Teacher } from "@/lib/types";
+
+export default function UnifiedTeacherRoutinePage({ params }: { params: Promise<{ slug: string[] }> }) {
+  const unwrappedParams = use(params);
+  
+  // slug[0] = dept, slug[1] = initials (if length == 2)
+  // slug[0] = initials (if length == 1)
+  const isGlobal = unwrappedParams.slug.length === 1;
+  const deptParam = isGlobal ? null : unwrappedParams.slug[0];
+  const initialsParam = isGlobal ? unwrappedParams.slug[0] : unwrappedParams.slug[1];
+  
+  // Try to extract initial if it was passed as dept-initials
+  const actualInitials = initialsParam.includes('-') ? initialsParam.split('-').pop()! : initialsParam;
+  
+  // We use actualInitials for filtering, not the combined key
+  const key = teacherKey(actualInitials, deptParam);
+
+  const { config } = useSiteConfig();
+  useTrackVisit();
+  
+  const { versionIds, loading: versionLoading } = useGlobalLiveVersionIds();
+  const { classes: allClasses, loading } = useAllGlobalClasses(versionIds);
+  
+  // Just take the first version meta for semester info if needed
+  const { data: meta } = useDbValue<RoutineVersionMeta>(
+    versionIds.length > 0 ? `routines/versions/${versionIds[0]}/metadata` : null,
+  );
+
+  const { teachers: fullTeachers, loading: teachersLoading } = useTeachers();
+  const teachers = useMemo(() => collectTeachers(allClasses), [allClasses]);
+  const summaryTeacher = teachers.find((item) => item.key === key || teacherKey(item.initials) === teacherKey(actualInitials));
+  
+  const dbTeacher = fullTeachers.find((item) => {
+    const itemInitialKey = item.initial?.replace(/[^a-z0-9]+/gi, "").toLowerCase();
+    const wantedInitialKey = teacherKey(actualInitials);
+    if (itemInitialKey !== wantedInitialKey) return false;
+    
+    // If we have a department parameter, we must enforce department match
+    if (deptParam && item.department) {
+      const itemDept = item.department.toLowerCase().replace(/[^a-z0-9]+/g, "");
+      const wantedDept = deptParam.toLowerCase().replace(/[^a-z0-9]+/g, "");
+      if (itemDept !== wantedDept && item.department.toLowerCase() !== wantedDept) return false;
+    }
+    return true;
+  }) as Teacher | undefined;
+  
+  // Filter classes if dept is provided, else get all
+  const rawClasses = useMemo(() => classesForTeacher(allClasses, actualInitials, deptParam), [allClasses, actualInitials, deptParam]);
+  const classes = rawClasses; // classesForTeacher already filters by department if passed
+
+  const initials = summaryTeacher?.initials ?? dbTeacher?.initial ?? initialsParam.toUpperCase();
+  const name = dbTeacher?.name ?? summaryTeacher?.name ?? "";
+  const designation = dbTeacher?.designation ?? "";
+  const email = dbTeacher?.email ?? "";
+  const phone = dbTeacher?.number ?? "";
+  const teacherDept = dbTeacher?.department ?? summaryTeacher?.department ?? (deptParam ? deptParam.toUpperCase() : "");
+  
+  const semester = meta?.semester ?? "";
+  const busy = loading || versionLoading || teachersLoading;
+  const notFound = !busy && classes.length === 0 && !dbTeacher;
+
+  return (
+    <div className="flex min-h-screen flex-col">
+      <SiteHeader />
+
+      <main className="mx-auto w-full max-w-6xl flex-1 px-3 py-8 sm:px-4 sm:py-10">
+        <section className="overflow-hidden rounded-3xl border border-border bg-navy text-navy-foreground shadow-[var(--shadow-lift)]">
+          <div className="hero-glow px-4 py-8 text-center sm:px-6 sm:py-10">
+            <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-white/10">
+              {config.branding.logoUrl ? (
+                <img
+                  src={config.branding.logoUrl}
+                  alt={`${config.branding.university} logo`}
+                  className="h-8 w-8 object-contain"
+                />
+              ) : (
+                <GraduationCap className="h-6 w-6" />
+              )}
+            </span>
+            <h1 className="mt-4 text-xl font-bold sm:text-3xl">
+              {config.branding.university}
+            </h1>
+            <p className="mt-1 text-sm opacity-80">{teacherDept ? `Department of ${teacherDept}` : "Faculty Member"}</p>
+            <p className="mt-6 text-2xl font-bold sm:text-4xl">
+              Teacher Routine{semester ? `, ${semester}` : ""}
+            </p>
+            <p className="mt-5 text-[11px] font-semibold tracking-[0.3em] opacity-75 sm:text-xs">
+              {config.branding.motto}
+            </p>
+          </div>
+        </section>
+
+        {/* Premium Faculty Profile Card */}
+        <div className="mt-8">
+          <Card className="group relative overflow-hidden border-border/40 bg-card/40 shadow-xl backdrop-blur-md transition-all hover:border-border/60 hover:shadow-2xl sm:rounded-[2rem]">
+            {/* Subtle Gradient Background */}
+            <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-accent/10 opacity-50" />
+            
+            <CardContent className="relative p-8 sm:p-10">
+              <div className="flex flex-col items-center gap-8 md:flex-row md:items-start md:gap-10">
+                
+                {/* Avatar with Ring */}
+                <div className="relative shrink-0">
+                  <div className="absolute -inset-0.5 animate-pulse rounded-full bg-gradient-to-tr from-primary to-accent opacity-30 blur" />
+                  <Avatar className="relative h-28 w-28 border-4 border-background shadow-lg sm:h-36 sm:w-36">
+                    <AvatarImage 
+                      src={`/api/faculty-image?dept=${teacherDept}&name=${encodeURIComponent(name || "")}&designation=${encodeURIComponent(designation || "")}`} 
+                      alt={name || initials}
+                      className="object-cover" 
+                    />
+                    <AvatarFallback className="bg-gradient-to-br from-primary/20 to-accent/20 text-3xl font-extrabold text-primary sm:text-5xl">
+                      {initials}
+                    </AvatarFallback>
+                  </Avatar>
+                  <div className="absolute -bottom-2 -right-2 flex h-8 w-8 items-center justify-center rounded-full border-2 border-background bg-primary text-primary-foreground shadow-sm">
+                    <GraduationCap className="h-4 w-4" />
+                  </div>
+                </div>
+
+                {/* Info Section */}
+                <div className="flex flex-1 flex-col items-center text-center md:items-start md:text-left">
+                  <h2 className="bg-gradient-to-br from-foreground to-foreground/70 bg-clip-text text-3xl font-extrabold tracking-tight text-transparent sm:text-4xl">
+                    {name && name !== initials ? name : `Teacher ${initials}`}
+                  </h2>
+                  
+                  {designation && (
+                    <p className="mt-2 text-base font-medium text-primary/80 sm:text-lg">
+                      {designation}
+                    </p>
+                  )}
+                  
+                  <div className="mt-6 flex w-full flex-wrap justify-center gap-3 md:justify-start">
+                    {email && (
+                      <div className="group/item flex items-center gap-2.5 rounded-full border border-border/50 bg-background/50 px-4 py-2 text-sm backdrop-blur transition-colors hover:border-primary/30 hover:bg-primary/5">
+                        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary/10 text-primary">
+                          <Mail className="h-3.5 w-3.5" />
+                        </span>
+                        <a href={`mailto:${email}`} className="truncate font-medium hover:text-primary">
+                          {email}
+                        </a>
+                      </div>
+                    )}
+                    {phone && (
+                      <div className="group/item flex items-center gap-2.5 rounded-full border border-border/50 bg-background/50 px-4 py-2 text-sm backdrop-blur transition-colors hover:border-primary/30 hover:bg-primary/5">
+                        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary/10 text-primary">
+                          <Phone className="h-3.5 w-3.5" />
+                        </span>
+                        <a href={`tel:${phone}`} className="font-medium hover:text-primary">
+                          {phone}
+                        </a>
+                      </div>
+                    )}
+                    {teacherDept && (
+                      <div className="flex items-center gap-2.5 rounded-full border border-border/50 bg-background/50 px-4 py-2 text-sm backdrop-blur">
+                        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-accent/20 text-accent-foreground">
+                          <Building className="h-3.5 w-3.5" />
+                        </span>
+                        <span className="truncate font-medium">{teacherDept}</span>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+
+        <div className="mt-6 flex flex-wrap gap-2 text-xs">
+          {[
+            ["Department", teacherDept || (deptParam ? deptParam.toUpperCase() : "All")],
+            ["Teacher", initials],
+            ["Classes", String(classes.length)],
+            ["Semester", semester || "—"],
+          ].map(([label, value]) => (
+            <span
+              key={label}
+              className="rounded-lg border border-border bg-card px-3 py-1.5"
+            >
+              <span className="text-muted-foreground">{label}: </span>
+              <span className="font-semibold">{value}</span>
+            </span>
+          ))}
+        </div>
+
+        <div className="mt-6">
+          <ExportBar
+            classes={classes}
+            batch="All"
+            section="All"
+            semester={semester}
+            university={config.branding.university}
+            department={teacherDept ? `Department of ${teacherDept}` : "Faculty Member"}
+            motto={config.branding.motto}
+            notice={config.routine.notice}
+            teacher={initials}
+            teacherDetails={{ name, designation, email, number: phone, department: teacherDept }}
+            creditText={config.branding.creditText}
+            logoUrl={config.branding.posterLogoUrl || config.branding.logoUrl}
+            {...(meta?.effectiveFrom ? { effectiveFrom: meta.effectiveFrom } : {})}
+          />
+        </div>
+
+        <div className="mt-8">
+          {busy ? (
+            <p className="text-sm text-muted-foreground">{config.messages.loading}</p>
+          ) : notFound ? (
+            <div className="rounded-2xl border border-border bg-card p-8 text-center">
+              <AlertTriangle className="mx-auto h-6 w-6 text-warning" />
+              <p className="mt-3 text-sm font-semibold">
+                No classes found for {initials}{deptParam ? ` in ${deptParam}` : ""}.
+              </p>
+              <p className="mt-1 text-sm text-muted-foreground">Available teachers:</p>
+              <div className="mt-4 flex flex-wrap justify-center gap-2">
+                {teachers.map((item) => (
+                  <Link
+                    key={item.key}
+                    href={`/teacher/${item.key}`}
+                    className="rounded-lg border border-border px-3 py-1.5 text-sm font-semibold hover:border-primary hover:bg-secondary"
+                  >
+                    {item.initials}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          ) : (
+            <div className="space-y-8">
+              {classes.length > 0 ? (
+                <>
+                  <RoutineGrid classes={classes} showSection />
+                  <RoutineView
+                    classes={classes}
+                    emptyMessage={config.messages.noRoutine}
+                    freeTodayMessage={config.messages.freeToday}
+                  />
+                </>
+              ) : (
+                <div className="rounded-2xl border border-border bg-card p-8 text-center text-muted-foreground">
+                  <p>No classes assigned for this semester.</p>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+
+        {config.routine.notice ? (
+          <p className="mt-8 rounded-xl border border-border bg-secondary/50 p-4 text-sm text-muted-foreground">
+            {config.routine.notice}
+          </p>
+        ) : null}
+      </main>
+
+      <SiteFooter />
+    </div>
+  );
+}

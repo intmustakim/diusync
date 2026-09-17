@@ -1,0 +1,81 @@
+import { NextResponse } from 'next/server';
+import { execFile } from 'child_process';
+import { promisify } from 'util';
+import path from 'path';
+import os from 'os';
+import fs from 'fs/promises';
+import crypto from 'crypto';
+
+const execFileAsync = promisify(execFile);
+
+export async function POST(request: Request) {
+  try {
+    const formData = await request.formData();
+    const file = formData.get('file') as File;
+    const department = formData.get('department') as string;
+
+    if (!file) {
+      return NextResponse.json({ error: 'No file uploaded' }, { status: 400 });
+    }
+
+    const buffer = Buffer.from(await file.arrayBuffer());
+    const tempDir = os.tmpdir();
+    const originalName = file.name || 'document.pdf';
+    const ext = path.extname(originalName) || '.pdf';
+    const tempFilePath = path.join(tempDir, `diu_routine_${crypto.randomUUID()}${ext}`);
+    
+    await fs.writeFile(tempFilePath, buffer);
+
+    // Run Python parser
+    const pythonExecutable = path.join(process.cwd(), 'parser_engine', '.venv', 'Scripts', 'python.exe');
+    const cliScript = path.join(process.cwd(), 'parser_engine', 'cli.py');
+    
+    let stdoutData = '';
+    
+    try {
+      const { stdout } = await execFileAsync(pythonExecutable, [cliScript, tempFilePath, department || "Auto Detect"], {
+        maxBuffer: 1024 * 1024 * 50 // 50 MB buffer for large JSON
+      });
+      stdoutData = stdout;
+    } catch (execError: any) {
+      console.error('Python execution error:', execError);
+      
+      // Attempt to parse stderr or stdout if Python threw an explicit error
+      let errMsg = execError.message;
+      if (execError.stdout) {
+         try {
+           const parsed = JSON.parse(execError.stdout);
+           errMsg = parsed.error || errMsg;
+         } catch(e) {}
+      }
+      
+      await fs.unlink(tempFilePath).catch(() => {});
+      return NextResponse.json({ error: errMsg }, { status: 500 });
+    }
+    
+    await fs.unlink(tempFilePath).catch(() => {});
+
+    // Parse the JSON returned by the Python script
+    let parsedResult;
+    try {
+      parsedResult = JSON.parse(stdoutData);
+    } catch (parseError) {
+      console.error("JSON Parse Error on Python output:", stdoutData.substring(0, 500));
+      return NextResponse.json({ error: 'Failed to parse engine output as JSON' }, { status: 500 });
+    }
+
+    if (parsedResult.error) {
+      return NextResponse.json({ error: parsedResult.error }, { status: 400 });
+    }
+
+    // Optionally map the requested department if Auto Detect
+    if (parsedResult.department && department !== 'Auto Detect') {
+      parsedResult.department = department;
+    }
+
+    return NextResponse.json(parsedResult);
+  } catch (err: any) {
+    console.error('SWE V3 parser route error:', err);
+    return NextResponse.json({ error: err.message ?? 'Unknown parser error' }, { status: 500 });
+  }
+}
