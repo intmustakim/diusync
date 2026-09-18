@@ -1,8 +1,11 @@
 import { Tag, ExternalLink } from "lucide-react";
 import type { SiteConfig } from "@/lib/types";
+import { usePreferences } from "@/lib/preferences";
 
 export function PromotionSection({ promotion }: { promotion: Required<SiteConfig>["promotion"] }) {
-  if (!promotion || !promotion.enabled) return null;
+  const { minimalMode } = usePreferences();
+  
+  if (!promotion || !promotion.enabled || minimalMode) return null;
 
   return (
     <div className="mx-auto mt-12 w-full max-w-4xl px-4 sm:mt-16">

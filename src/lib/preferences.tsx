@@ -5,8 +5,10 @@ import React, { createContext, useContext, useEffect, useState } from "react";
 interface PreferencesState {
   eyeComfort: boolean;
   fontScale: number; // 1 to 100
+  minimalMode: boolean;
   setEyeComfort: (value: boolean) => void;
   setFontScale: (value: number) => void;
+  setMinimalMode: (value: boolean) => void;
 }
 
 const PreferencesContext = createContext<PreferencesState | undefined>(undefined);
@@ -14,6 +16,7 @@ const PreferencesContext = createContext<PreferencesState | undefined>(undefined
 export function PreferencesProvider({ children }: { children: React.ReactNode }) {
   const [eyeComfort, setEyeComfort] = useState(false);
   const [fontScale, setFontScale] = useState(50); // 50 is default (1.0x scale)
+  const [minimalMode, setMinimalMode] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
 
   // Load from localStorage on mount
@@ -21,9 +24,11 @@ export function PreferencesProvider({ children }: { children: React.ReactNode })
     try {
       const savedEyeComfort = localStorage.getItem("pref_eyeComfort");
       const savedFontScale = localStorage.getItem("pref_fontScale");
+      const savedMinimalMode = localStorage.getItem("pref_minimalMode");
       
       if (savedEyeComfort !== null) setEyeComfort(savedEyeComfort === "true");
       if (savedFontScale !== null) setFontScale(parseInt(savedFontScale, 10));
+      if (savedMinimalMode !== null) setMinimalMode(savedMinimalMode === "true");
     } catch (e) {
       console.warn("Failed to load preferences from localStorage", e);
     }
@@ -36,10 +41,11 @@ export function PreferencesProvider({ children }: { children: React.ReactNode })
     try {
       localStorage.setItem("pref_eyeComfort", eyeComfort.toString());
       localStorage.setItem("pref_fontScale", fontScale.toString());
+      localStorage.setItem("pref_minimalMode", minimalMode.toString());
     } catch (e) {
       console.warn("Failed to save preferences to localStorage", e);
     }
-  }, [eyeComfort, fontScale, isLoaded]);
+  }, [eyeComfort, fontScale, minimalMode, isLoaded]);
 
   // Apply visual effects
   useEffect(() => {
@@ -65,10 +71,17 @@ export function PreferencesProvider({ children }: { children: React.ReactNode })
     const baseFontSize = 16 * scale;
     html.style.fontSize = `${baseFontSize}px`;
 
-  }, [eyeComfort, fontScale]);
+    // Apply minimal mode class
+    if (minimalMode) {
+      html.classList.add("minimal-mode");
+    } else {
+      html.classList.remove("minimal-mode");
+    }
+
+  }, [eyeComfort, fontScale, minimalMode]);
 
   return (
-    <PreferencesContext.Provider value={{ eyeComfort, fontScale, setEyeComfort, setFontScale }}>
+    <PreferencesContext.Provider value={{ eyeComfort, fontScale, minimalMode, setEyeComfort, setFontScale, setMinimalMode }}>
       {children}
     </PreferencesContext.Provider>
   );

@@ -17,7 +17,7 @@ interface SettingsDrawerProps {
 
 export function SettingsDrawer({ isOpen, onClose }: SettingsDrawerProps) {
   const { theme, setTheme } = useTheme();
-  const { eyeComfort, setEyeComfort, fontScale, setFontScale } = usePreferences();
+  const { eyeComfort, setEyeComfort, fontScale, setFontScale, minimalMode, setMinimalMode } = usePreferences();
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -120,6 +120,25 @@ export function SettingsDrawer({ isOpen, onClose }: SettingsDrawerProps) {
                   <Switch 
                     checked={eyeComfort} 
                     onCheckedChange={setEyeComfort}
+                  />
+                </div>
+              </div>
+
+              {/* Minimal Mode */}
+              <div className="space-y-4">
+                <div className="flex items-center justify-between p-4 rounded-2xl bg-card border border-border/40 shadow-sm">
+                  <div className="flex items-center gap-3">
+                    <div className="p-2.5 rounded-xl bg-orange-500/10 text-orange-500">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
+                    </div>
+                    <div>
+                      <h3 className="font-semibold leading-none mb-1">Minimal Mode</h3>
+                      <p className="text-xs text-muted-foreground">Simplify the interface</p>
+                    </div>
+                  </div>
+                  <Switch 
+                    checked={minimalMode} 
+                    onCheckedChange={setMinimalMode}
                   />
                 </div>
               </div>

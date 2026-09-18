@@ -152,3 +152,12 @@
 @utility text-balance-title {
   text-wrap: balance;
 }
+
+/* Minimal Mode Overrides */
+html.minimal-mode .surface-grid {
+  background-image: none !important;
+}
+
+html.minimal-mode .hero-glow {
+  background: none !important;
+}
