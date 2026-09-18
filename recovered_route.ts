@@ -54,8 +54,8 @@ export async function POST(request: Request) {
           if (r.faculty_initials === "TBA") status = "MISSING_FACULTY";
           
           // Map Python TimeSlot to frontend expectations
-          let startTime = r.time_slot.start_time;
-          let endTime = r.time_slot.end_time;
+          const startTime = r.time_slot.start_time;
+          const endTime = r.time_slot.end_time;
           
           // Check for conflicts
           const conflict = result.validation_errors.find((err: any) => 

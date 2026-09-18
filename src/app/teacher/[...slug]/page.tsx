@@ -20,6 +20,8 @@ import {
 } from "@/lib/db";
 import { classesForTeacher, collectTeachers, teacherKey } from "@/lib/teachers";
 import type { RoutineVersionMeta, Teacher } from "@/lib/types";
+import { usePersonalization } from "@/hooks/use-personalization";
+import { Bookmark, BookmarkCheck } from "lucide-react";
 
 export default function UnifiedTeacherRoutinePage({ params }: { params: Promise<{ slug: string[] }> }) {
   const unwrappedParams = use(params);
@@ -79,6 +81,23 @@ export default function UnifiedTeacherRoutinePage({ params }: { params: Promise<
   const semester = meta?.semester ?? "";
   const busy = loading || versionLoading || teachersLoading;
   const notFound = !busy && classes.length === 0 && !dbTeacher;
+
+  const { savedTeacher, saveTeacher, isLoaded } = usePersonalization();
+  const isSaved = isLoaded && 
+    savedTeacher?.initials === initials && 
+    savedTeacher?.department === (teacherDept || null);
+    
+  const toggleSave = () => {
+    if (isSaved) {
+      saveTeacher(null);
+    } else {
+      saveTeacher({
+        department: teacherDept || null,
+        initials,
+        name
+      });
+    }
+  };
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -186,7 +205,7 @@ export default function UnifiedTeacherRoutinePage({ params }: { params: Promise<
           </Card>
         </div>
 
-        <div className="mt-6 flex flex-wrap gap-2 text-xs">
+        <div className="mt-6 flex flex-wrap items-center gap-2 text-xs">
           {[
             ["Department", teacherDept || (deptParam ? deptParam.toUpperCase() : "All")],
             ["Teacher", initials],
@@ -201,6 +220,20 @@ export default function UnifiedTeacherRoutinePage({ params }: { params: Promise<
               <span className="font-semibold">{value}</span>
             </span>
           ))}
+          
+          {isLoaded && (
+            <button
+              onClick={toggleSave}
+              className={`ml-auto flex items-center gap-1.5 rounded-lg border px-3 py-1.5 font-semibold transition-colors ${
+                isSaved
+                  ? "border-primary bg-primary/10 text-primary hover:bg-primary/20"
+                  : "border-border bg-card text-muted-foreground hover:bg-secondary hover:text-foreground"
+              }`}
+            >
+              {isSaved ? <BookmarkCheck className="h-4 w-4" /> : <Bookmark className="h-4 w-4" />}
+              {isSaved ? "Saved as My Profile" : "Save as My Profile"}
+            </button>
+          )}
         </div>
 
         <div className="mt-6">

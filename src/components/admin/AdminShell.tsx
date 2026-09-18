@@ -17,6 +17,8 @@ import {
   Database,
   Users,
   Building2,
+  Hammer,
+  Tag,
 } from "lucide-react";
 import type { User } from "firebase/auth";
 import { adminAuth } from "@/lib/auth";
@@ -28,8 +30,11 @@ import { AppearancePanel } from "./AppearancePanel";
 import { VersionsPanel } from "./VersionsPanel";
 import { DepartmentsPanel } from "./DepartmentsPanel";
 import { ParserLibraryPanel } from "./ParserLibrary";
+import { MenuSectionsPanel } from "./MenuSectionsPanel";
 import { FacultyPanel } from "./FacultyPanel";
 import { ContributorsPanel } from "./ContributorsPanel";
+import { MaintenancePanel } from "./MaintenancePanel";
+import { PromotionPanel } from "./PromotionPanel";
 import { AdminButton, Card, Panel, Stat } from "./ui";
 import {
   useActiveVersionId,
@@ -54,8 +59,11 @@ export const TABS = [
   { key: "faculty", label: "Faculty Info", icon: Database },
   { key: "departments", label: "Departments", icon: Building2 },
   { key: "contributors", label: "Contributors", icon: Users },
+  { key: "menu-manager", label: "Menu Manager", icon: Menu },
   { key: "content", label: "Content", icon: Type },
   { key: "appearance", label: "Appearance & SEO", icon: Palette },
+  { key: "maintenance", label: "Maintenance", icon: Hammer },
+  { key: "promotion", label: "Promotion", icon: Tag },
   { key: "settings", label: "Settings", icon: Settings },
 ] as const;
 
@@ -188,10 +196,13 @@ export function AdminShell({ tab, user }: { tab: TabKey; user: User }) {
           {tab === "versions" ? <VersionsPanel /> : null}
           {tab === "parser" ? <ParserLibraryPanel /> : null}
           {tab === "faculty" ? <FacultyPanel /> : null}
-          {tab === "departments" ? <DepartmentsPanel /> : null}
+          { tab === "departments" ? <DepartmentsPanel /> : null}
           {tab === "contributors" ? <ContributorsPanel /> : null}
+          {tab === "menu-manager" ? <MenuSectionsPanel /> : null}
           {tab === "content" ? <ContentPanel /> : null}
           {tab === "appearance" ? <AppearancePanel /> : null}
+          {tab === "maintenance" ? <MaintenancePanel /> : null}
+          {tab === "promotion" ? <PromotionPanel /> : null}
           {tab === "settings" ? (
             <SettingsPanel email={user.email ?? ""} uid={user.uid} />
           ) : null}

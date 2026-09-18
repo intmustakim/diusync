@@ -2,23 +2,25 @@ import { useSiteConfig } from "@/lib/db";
 import { VisitorStats } from "@/components/VisitorStats";
 import { GraduationCap, Heart } from "lucide-react";
 
-export function SiteFooter() {
+export function SiteFooter({ showVisitorStats = false }: { showVisitorStats?: boolean }) {
   const { config } = useSiteConfig();
   const links = Array.isArray(config.footer.links) ? config.footer.links : [];
 
   return (
-    <footer className="mt-20 relative overflow-hidden border-t border-border/50 bg-gradient-to-b from-background to-secondary/20">
+    <footer className="mt-10 sm:mt-20 relative overflow-hidden border-t border-border/50 bg-gradient-to-b from-background to-secondary/20 pb-6 sm:pb-0">
       {/* Decorative subtle glow */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[300px] bg-primary/5 blur-[120px] rounded-full pointer-events-none" />
 
-      <div className="mx-auto max-w-6xl px-4 pt-16 relative z-10">
-        <VisitorStats />
-      </div>
+      {showVisitorStats && (
+        <div className="mx-auto max-w-6xl px-4 pt-10 pb-20 sm:pt-16 relative z-10">
+          <VisitorStats />
+        </div>
+      )}
       
-      <div className="mx-auto flex flex-col md:flex-row justify-center max-w-6xl gap-12 md:gap-32 px-4 py-16 relative z-10">
+      <div className="mx-auto hidden sm:flex flex-col md:flex-row justify-center max-w-6xl gap-12 md:gap-32 px-4 py-16 relative z-10">
         
         {/* Brand & Description */}
-        <div className="space-y-4">
+        <div className="hidden sm:block space-y-4">
           <div className="flex items-center gap-3">
             <div className="h-12 w-12 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/20 shadow-sm shrink-0">
               <img suppressHydrationWarning src={config.branding.logoUrl || "/favicon.ico"} className="h-7 w-7 object-contain" alt="Logo" 
@@ -35,13 +37,13 @@ export function SiteFooter() {
           <p className="max-w-sm text-sm text-muted-foreground leading-relaxed">
             {config.footer.description}
           </p>
-          <div className="pt-2">
+          <div className="hidden sm:block pt-2">
             <span className="inline-block px-3 py-1 bg-destructive/10 text-destructive text-[10px] font-bold uppercase tracking-wider rounded border border-destructive/20">
               Unofficial Platform
             </span>
           </div>
           
-          <div className="pt-2">
+          <div className="hidden sm:block pt-2">
             <span className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest text-primary shadow-sm backdrop-blur transition-colors hover:bg-primary/10">
               <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75"></span>
@@ -53,7 +55,7 @@ export function SiteFooter() {
         </div>
         
         {/* Quick Links */}
-        <div className="space-y-4">
+        <div className="hidden sm:block space-y-4">
           <h3 className="text-sm font-bold tracking-wider uppercase text-foreground">Quick Links</h3>
           <ul className="space-y-3 text-sm">
             <li>
@@ -71,11 +73,16 @@ export function SiteFooter() {
                 Faculty Information
               </a>
             </li>
+            <li>
+              <a href="/empty-rooms" className="text-muted-foreground transition-colors hover:text-primary hover:translate-x-1 inline-block duration-200">
+                Empty Rooms
+              </a>
+            </li>
           </ul>
         </div>
       </div>
       
-      <div className="relative z-10 border-t border-border/40 bg-card px-4 py-6">
+      <div className="hidden sm:block relative z-10 border-t border-border/40 bg-card px-4 py-6">
         <div className="mx-auto max-w-6xl flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
           <p className="text-center sm:text-left font-medium">
             {config.footer.copyright}

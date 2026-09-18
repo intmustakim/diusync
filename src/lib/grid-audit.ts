@@ -57,7 +57,7 @@ export function auditDraftClasses(classes: DraftClass[], source: string): AuditR
     if (code) checks.push(haystack.includes(code));
     const room = squash(entry.room);
     if (room) checks.push(haystack.includes(room));
-    const teacher = squash(entry.teacher);
+    const teacher = squash(entry.teacherInitials || entry.teacher);
     if (teacher.length >= 2) checks.push(haystack.includes(teacher));
 
     const proven = checks.length > 0 && checks.every(Boolean);
@@ -83,17 +83,50 @@ export function auditDraftClasses(classes: DraftClass[], source: string): AuditR
       unverified += 1;
     }
     confidence = Math.round(confidence * 100) / 100;
+    
+    // Conflict detection
+    let isConflict = false;
+    if (entry.day && entry.startTime && entry.endTime) {
+      const startMinutes = timeToMinutes(entry.startTime);
+      const endMinutes = timeToMinutes(entry.endTime);
+      
+      for (const other of classes) {
+        if (other.id === entry.id) continue;
+        if (other.day !== entry.day) continue;
+        if (!other.startTime || !other.endTime) continue;
+        
+        const otherStart = timeToMinutes(other.startTime);
+        const otherEnd = timeToMinutes(other.endTime);
+        
+        const overlap = Math.max(startMinutes, otherStart) < Math.min(endMinutes, otherEnd);
+        if (overlap) {
+          const sameRoom = entry.room && other.room && squash(entry.room) === squash(other.room);
+          const sameTeacher = (entry.teacherInitials && other.teacherInitials && squash(entry.teacherInitials) === squash(other.teacherInitials)) || 
+                              (entry.teacher && other.teacher && squash(entry.teacher) === squash(other.teacher));
+          
+          if (sameRoom || sameTeacher) {
+            isConflict = true;
+            break;
+          }
+        }
+      }
+    }
+
+    let status: DraftClass["status"] | "CONFLICT" = entry.status === "rejected"
+      ? entry.status
+      : confidence >= 0.9
+        ? "approved"
+        : "pending";
+        
+    if (isConflict) {
+      status = "CONFLICT";
+    }
 
     return {
       ...entry,
       labSection,
       confidence,
-      status:
-        entry.status === "rejected"
-          ? entry.status
-          : confidence >= 0.9
-            ? ("approved" as const)
-            : ("pending" as const),
+      status: status as DraftClass["status"],
     };
   });
 

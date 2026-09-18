@@ -140,9 +140,8 @@ export function ContributorsPanel() {
                       name: contributor.name || "",
                       role: contributor.role || "",
                       description: contributor.description || "",
-                      imageUrl: contributor.imageUrl || "",
-                      githubUrl: contributor.githubUrl || "",
                       linkedinUrl: contributor.linkedinUrl || "",
+                      githubUrl: contributor.githubUrl || "",
                       portfolioUrl: contributor.portfolioUrl || "",
                       isLead: contributor.isLead || false
                     })}
@@ -161,7 +160,7 @@ export function ContributorsPanel() {
                 </div>
               </div>
               
-              <div className="flex items-center gap-2 mt-4 pt-4 border-t border-border/50 text-muted-foreground">
+              <div className="flex items-center gap-2 text-muted-foreground mt-2 text-xs">
                 {contributor.githubUrl ? (
                   <a href={contributor.githubUrl} target="_blank" rel="noreferrer" className="hover:text-foreground">
                     <Code className="h-4 w-4" />
@@ -173,7 +172,7 @@ export function ContributorsPanel() {
                   </a>
                 ) : null}
                 {!contributor.githubUrl && !contributor.linkedinUrl && (
-                  <span className="text-xs">No links provided</span>
+                  <span className="opacity-50">No links added</span>
                 )}
               </div>
             </Card>
@@ -247,7 +246,7 @@ export function ContributorsPanel() {
               
               <div className="grid grid-cols-2 gap-3">
                 <Field label="GitHub URL (optional)" value={formData.githubUrl} onChange={v => setFormData({...formData, githubUrl: v})} placeholder="https://github.com/..." />
-                <Field label="LinkedIn URL (optional)" value={formData.linkedinUrl} onChange={v => setFormData({...formData, linkedinUrl: v})} placeholder="https://linkedin.com/in/..." />
+                <Field label="LinkedIn URL (optional)" value={formData.linkedinUrl} onChange={v => setFormData({...formData, linkedinUrl: v})} placeholder="https://linkedin.com/..." />
               </div>
             </div>
             <div className="flex justify-end gap-2 pt-2">

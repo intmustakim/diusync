@@ -8,6 +8,8 @@ import { Carousel, CarouselContent, CarouselItem } from "@/components/ui/carouse
 import { useTrackVisit } from "@/lib/analytics";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SearchBox } from "@/components/SearchBox";
+import { PromotionSection } from "@/components/PromotionSection";
+import { MaintenanceOverlay } from "@/components/MaintenanceOverlay";
 import {
   useLiveRoutine,
   useAllClasses,
@@ -19,6 +21,8 @@ import {
 } from "@/lib/db";
 import { findDepartment } from "@/lib/departments";
 import { collectTeachers } from "@/lib/teachers";
+import { usePersonalization } from "@/hooks/use-personalization";
+import { UserCircle2, Bookmark } from "lucide-react";
 
 const ICONS = [Code2, Search, Building2, ShieldCheck, Smartphone, Zap];
 
@@ -36,6 +40,7 @@ export default function Home() {
   const batches = Object.keys(directory);
   
   const { totalBatches, totalSections } = useGlobalStats();
+  const { savedRoutine, savedTeacher, isLoaded } = usePersonalization();
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -77,8 +82,56 @@ export default function Home() {
               {config.homepage.subtitle}
             </motion.p>
 
-            <motion.div
-              initial={{ opacity: 0, y: 18 }}
+            {isLoaded && (savedRoutine || savedTeacher) && (
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.18 }}
+                className="mx-auto mt-8 flex max-w-2xl flex-col sm:flex-row items-center justify-center gap-4"
+              >
+                {savedRoutine && (
+                  <Link 
+                    href={`/routine/${savedRoutine.department}/${savedRoutine.batch}/${savedRoutine.section.replace('-', '/')}`}
+                    className="group flex w-full sm:w-auto items-center gap-3 rounded-2xl border border-primary/30 bg-primary/5 px-5 py-3 hover:bg-primary/10 transition-colors hover:border-primary/50 shadow-sm"
+                  >
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/20 text-primary">
+                      <Bookmark className="h-5 w-5" />
+                    </div>
+                    <div className="text-left">
+                      <p className="text-xs font-semibold text-primary">Jump to My Routine</p>
+                      <p className="text-sm font-bold text-foreground">
+                        Batch {savedRoutine.batch} • {savedRoutine.section.replace('-', ' ')}
+                      </p>
+                    </div>
+                  </Link>
+                )}
+                {savedTeacher && (
+                  <Link 
+                    href={`/teacher/${savedTeacher.department ? `${savedTeacher.department}/` : ''}${savedTeacher.initials}`}
+                    className="group flex w-full sm:w-auto items-center gap-3 rounded-2xl border border-accent/30 bg-accent/5 px-5 py-3 hover:bg-accent/10 transition-colors hover:border-accent/50 shadow-sm"
+                  >
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent/20 text-accent-foreground">
+                      <UserCircle2 className="h-5 w-5" />
+                    </div>
+                    <div className="text-left">
+                      <p className="text-xs font-semibold text-accent-foreground">Jump to My Profile</p>
+                      <p className="text-sm font-bold text-foreground">
+                        {savedTeacher.name || `Teacher ${savedTeacher.initials}`}
+                      </p>
+                    </div>
+                  </Link>
+                )}
+              </motion.div>
+            )}
+
+            <MaintenanceOverlay
+              enabled={config.maintenance?.enabled ?? false}
+              title={config.maintenance?.title ?? "Under Maintenance"}
+              message={config.maintenance?.message ?? ""}
+              timerEndsAt={config.maintenance?.timerEndsAt}
+            >
+              <motion.div
+                initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.15 }}
               className="mx-auto mt-10 max-w-3xl text-left"
@@ -154,6 +207,7 @@ export default function Home() {
                 <ArrowRight className="h-4 w-4" />
               </Link>
             ) : null}
+            </MaintenanceOverlay>
           </div>
         </section>
 
@@ -192,9 +246,13 @@ export default function Home() {
             </CarouselContent>
           </Carousel>
         </section>
+
+        {config.promotion ? (
+          <PromotionSection promotion={config.promotion} />
+        ) : null}
       </main>
 
-      <SiteFooter />
+      <SiteFooter showVisitorStats={true} />
     </div>
   );
 }

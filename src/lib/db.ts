@@ -18,6 +18,9 @@ import type {
   SiteConfig,
   UploadedDocument,
   Contributor,
+  MenuSection,
+  MenuLink,
+  Note,
 } from "./types";
 import { dayIndex, sortBatches, sortSections, timeToMinutes } from "./normalize";
 import { DEFAULT_DEPARTMENT, type Department } from "./departments";
@@ -496,7 +499,32 @@ export function useCollection<T extends { id: string }>(path: string): {
   return { items, loading };
 }
 
+export function useMenuSections(): { menuSections: MenuSection[]; loading: boolean } {
+  const { data, loading } = useDbValue<Record<string, Omit<MenuSection, "id">>>("menuSections");
+  const menuSections = useMemo(() => {
+    if (!data) return [];
+    return Object.entries(data)
+      .map(([id, value]) => ({ ...(value as object), id }) as MenuSection)
+      .sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+  }, [data]);
+  return { menuSections, loading };
+}
+
 /* ------------------------------ writers ------------------------------ */
+
+export function useNotes(deviceId: string | null): {
+  notes: Note[];
+  loading: boolean;
+} {
+  const { data, loading } = useDbValue<Record<string, Note>>(deviceId ? `notes/${deviceId}` : null);
+  const notes = useMemo(() => {
+    if (!data) return [];
+    return Object.entries(data)
+      .map(([id, value]) => ({ ...(value as object), id }) as Note)
+      .sort((a, b) => b.updatedAt - a.updatedAt);
+  }, [data]);
+  return { notes, loading };
+}
 
 export const dbWrite = {
   setSiteConfig: (partial: Record<string, unknown>) =>
@@ -625,4 +653,36 @@ export const dbWrite = {
     return set(ref(db, `contributors/${id}`), clean);
   },
   deleteContributor: (id: string) => remove(ref(db, `contributors/${id}`)),
+
+  saveMenuSection: (section: Omit<MenuSection, "id"> & { id?: string }) => {
+    const id = section.id || (push(ref(db, "menuSections")).key as string);
+    const { id: _, ...rest } = section;
+    void _;
+    
+    const clean = Object.fromEntries(
+      Object.entries({ ...rest, id }).map(([key, value]) => [
+        key,
+        value === undefined ? null : value,
+      ]),
+    );
+    
+    return set(ref(db, `menuSections/${id}`), clean);
+  },
+  deleteMenuSection: (id: string) => remove(ref(db, `menuSections/${id}`)),
+
+  saveNote: (deviceId: string, note: Omit<Note, "id"> & { id?: string }) => {
+    const id = note.id || (push(ref(db, `notes/${deviceId}`)).key as string);
+    const { id: _, ...rest } = note;
+    void _;
+
+    const clean = Object.fromEntries(
+      Object.entries({ ...rest, id }).map(([key, value]) => [
+        key,
+        value === undefined ? null : value,
+      ]),
+    );
+
+    return set(ref(db, `notes/${deviceId}/${id}`), clean);
+  },
+  deleteNote: (deviceId: string, noteId: string) => remove(ref(db, `notes/${deviceId}/${noteId}`)),
 };

@@ -34,7 +34,7 @@ export function SiteHeader() {
           </span>
         </Link>
 
-        <nav className="flex items-center gap-2">
+        <nav className="flex items-center gap-4">
           <ThemeToggle />
         </nav>
       </div>

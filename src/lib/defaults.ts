@@ -99,5 +99,21 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
     foreground: "",
     radius: "",
   },
+  maintenance: {
+    enabled: false,
+    title: "Under Maintenance",
+    message: "We are currently uploading a new version of the routine. Please check back soon.",
+    timerEndsAt: null,
+  },
+  promotion: {
+    enabled: false,
+    imageUrl: "",
+    primaryBadge: "",
+    secondaryBadge: "",
+    title: "",
+    description: "",
+    buttonText: "",
+    buttonLink: "",
+  },
   announcement: "",
 };

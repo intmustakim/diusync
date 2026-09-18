@@ -260,6 +260,22 @@ export interface SiteConfig {
     foreground: string;
     radius: string;
   };
+  maintenance?: {
+    enabled: boolean;
+    title: string;
+    message: string;
+    timerEndsAt?: number | null; // Milliseconds timestamp
+  };
+  promotion?: {
+    enabled: boolean;
+    imageUrl: string;
+    primaryBadge: string;
+    secondaryBadge: string;
+    title: string;
+    description: string;
+    buttonText: string;
+    buttonLink: string;
+  };
   announcement: string;
 }
 
@@ -285,4 +301,28 @@ export interface ExtractionResult {
     batch: string | number;
     sections: { section: string; classes: ExtractedClass[] }[];
   }[];
+}
+
+export interface MenuLink {
+  id: string;
+  title: string;
+  description: string;
+  url: string;
+  iconName: string;
+  colorCode: string;
+}
+
+export interface MenuSection {
+  id: string;
+  title: string;
+  order: number;
+  links: MenuLink[];
+}
+
+export interface Note {
+  id: string;
+  title: string;
+  content: string; // HTML string
+  updatedAt: number;
+  createdAt: number;
 }

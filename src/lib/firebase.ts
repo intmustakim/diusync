@@ -3,30 +3,14 @@ import { getAuth, type Auth } from "firebase/auth";
 import { getDatabase, type Database } from "firebase/database";
 import { getStorage, type FirebaseStorage } from "firebase/storage";
 
-/**
- * Firebase configuration. Values can be overridden with Vite env variables
- * (see .env.example) so the same code can be deployed to another project.
- * Blank/placeholder env values are ignored so an empty variable on a hosting
- * provider can never break sign-in with "invalid-api-key".
- */
-const env = import.meta.env as Record<string, string | undefined>;
-
-const pick = (key: string, fallback: string): string => {
-  const value = env[key];
-  return typeof value === "string" && value.trim().length > 0 ? value.trim() : fallback;
-};
-
 export const firebaseConfig: FirebaseOptions = {
-  apiKey: pick("VITE_FIREBASE_API_KEY", "AIzaSyDBtVNyiNqWmpUGraWy5ZrrxaUg-byaX74"),
-  authDomain: pick("VITE_FIREBASE_AUTH_DOMAIN", "diu-routinee.firebaseapp.com"),
-  databaseURL: pick(
-    "VITE_FIREBASE_DATABASE_URL",
-    "https://diu-routinee-default-rtdb.firebaseio.com",
-  ),
-  projectId: pick("VITE_FIREBASE_PROJECT_ID", "diu-routinee"),
-  storageBucket: pick("VITE_FIREBASE_STORAGE_BUCKET", "diu-routinee.firebasestorage.app"),
-  messagingSenderId: pick("VITE_FIREBASE_MESSAGING_SENDER_ID", "296557746564"),
-  appId: pick("VITE_FIREBASE_APP_ID", "1:296557746564:web:ff452dd0ab3245c5a325d1"),
+  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY || process.env.VITE_FIREBASE_API_KEY || "AIzaSyDBtVNyiNqWmpUGraWy5ZrrxaUg-byaX74",
+  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN || process.env.VITE_FIREBASE_AUTH_DOMAIN || "diu-routinee.firebaseapp.com",
+  databaseURL: process.env.NEXT_PUBLIC_FIREBASE_DATABASE_URL || process.env.VITE_FIREBASE_DATABASE_URL || "https://diu-routinee-default-rtdb.firebaseio.com",
+  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID || process.env.VITE_FIREBASE_PROJECT_ID || "diu-routinee",
+  storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET || process.env.VITE_FIREBASE_STORAGE_BUCKET || "diu-routinee.firebasestorage.app",
+  messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID || process.env.VITE_FIREBASE_MESSAGING_SENDER_ID || "296557746564",
+  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID || process.env.VITE_FIREBASE_APP_ID || "1:296557746564:web:ff452dd0ab3245c5a325d1",
 };
 
 let appInstance: FirebaseApp | undefined;

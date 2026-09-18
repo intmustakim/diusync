@@ -18,6 +18,8 @@ import {
 } from "@/lib/db";
 import { findDepartment } from "@/lib/departments";
 import type { RoutineVersionMeta } from "@/lib/types";
+import { usePersonalization } from "@/hooks/use-personalization";
+import { Bookmark, BookmarkCheck } from "lucide-react";
 
 export default function RoutinePage({ params }: { params: Promise<{ dept: string, batch: string, slug: string[] }> }) {
   const unwrappedParams = use(params);
@@ -61,6 +63,24 @@ export default function RoutinePage({ params }: { params: Promise<{ dept: string
   const lastUpdated = meta?.uploadedAt
     ? new Date(meta.uploadedAt).toLocaleDateString()
     : "—";
+
+  const { savedRoutine, saveRoutine, isLoaded } = usePersonalization();
+  const isSaved = isLoaded && 
+    savedRoutine?.department === department.id && 
+    savedRoutine?.batch === batch && 
+    savedRoutine?.section === sectionKey;
+    
+  const toggleSave = () => {
+    if (isSaved) {
+      saveRoutine(null);
+    } else {
+      saveRoutine({
+        department: department.id,
+        batch,
+        section: sectionKey
+      });
+    }
+  };
 
   // When a section is missing (e.g. they typed /41/A or /41/CS), we filter options.
   // If they typed A, we want to suggest CS-A, DS-A.
@@ -109,26 +129,44 @@ export default function RoutinePage({ params }: { params: Promise<{ dept: string
             <p className="mt-5 text-[11px] font-semibold tracking-[0.3em] opacity-75 sm:text-xs">
               {config.branding.motto}
             </p>
+            {lastUpdated !== "—" && (
+              <p className="mt-2 text-[10px] opacity-60">
+                Last Updated: {lastUpdated}
+              </p>
+            )}
           </div>
         </section>
 
-        <div className="mt-6 flex flex-wrap gap-2 text-xs">
-          {[
-            ["Department", department.name],
-            ["Batch", batch],
-            ...(displayMajor ? [["Major", displayMajor]] : []),
-            ["Section", displaySection],
-            ["Semester", semester || "—"],
-            ["Last Updated", lastUpdated],
-          ].map(([label, value]) => (
-            <span
-              key={label}
-              className="rounded-lg border border-border bg-card px-3 py-1.5"
+        <div className="mt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="flex-1 w-full">
+            <ExportBar
+              classes={classes}
+              batch={batch}
+              section={sectionKey}
+              semester={semester}
+              university={config.branding.university}
+              department={`Department of ${department.name}`}
+              motto={config.branding.motto}
+              notice={config.routine.notice}
+              creditText={config.branding.creditText}
+              logoUrl={config.branding.posterLogoUrl || config.branding.logoUrl}
+              {...(meta?.effectiveFrom ? { effectiveFrom: meta.effectiveFrom } : {})}
+            />
+          </div>
+          
+          {isLoaded && (
+            <button
+              onClick={toggleSave}
+              className={`w-full sm:w-auto flex-shrink-0 flex items-center justify-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-semibold transition-all ${
+                isSaved
+                  ? "border-primary bg-primary/10 text-primary hover:bg-primary/20 shadow-[0_0_15px_rgba(var(--primary),0.1)]"
+                  : "border-border bg-card text-muted-foreground hover:bg-secondary hover:text-foreground shadow-sm"
+              }`}
             >
-              <span className="text-muted-foreground">{label}: </span>
-              <span className="font-semibold">{value}</span>
-            </span>
-          ))}
+              {isSaved ? <BookmarkCheck className="h-4 w-4" /> : <Bookmark className="h-4 w-4" />}
+              {isSaved ? "Saved as My Routine" : "Save as My Routine"}
+            </button>
+          )}
         </div>
 
         {routineKind === "exam" ? (
@@ -140,22 +178,6 @@ export default function RoutinePage({ params }: { params: Promise<{ dept: string
           </div>
         ) : null}
 
-
-        <div className="mt-6">
-          <ExportBar
-            classes={classes}
-            batch={batch}
-            section={sectionKey}
-            semester={semester}
-            university={config.branding.university}
-            department={`Department of ${department.name}`}
-            motto={config.branding.motto}
-            notice={config.routine.notice}
-            creditText={config.branding.creditText}
-            logoUrl={config.branding.posterLogoUrl || config.branding.logoUrl}
-            {...(meta?.effectiveFrom ? { effectiveFrom: meta.effectiveFrom } : {})}
-          />
-        </div>
 
         <div className="mt-8">
           {loading || versionLoading ? (

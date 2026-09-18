@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { ref as storageRef, uploadBytesResumable, getDownloadURL } from "firebase/storage";
 import { ref as dbRef, set } from "firebase/database";
 import { toast } from "sonner";
@@ -91,6 +92,7 @@ export function DocumentsPanel({
   user: User;
   onDraft: (draft: Draft, documentId: string) => void;
 }) {
+  const router = useRouter();
   const { documents } = useDocuments();
   const { departments } = useDepartments();
   const { data: jobs } = useDbValue<Record<string, ReadingJob>>("jobs");
@@ -129,7 +131,7 @@ export function DocumentsPanel({
     if (!pending) return;
     toast.info(`Resuming ${pending.filename}...`);
     void runJob(pending);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+     
   }, [jobs]);
 
   const run = async (file: File) => {
@@ -298,10 +300,13 @@ export function DocumentsPanel({
       setStep(STEPS.length);
       toast.success("Extraction complete. Validation passed. Ready for review.");
       
-      // Clear staged file to show the document list instead of opening ReviewPanel directly
+      onDraft(draft, documentId);
+
+      // Clear staged file to show the document list and navigate to review panel
       setTimeout(() => {
         setStagedFile(null);
-      }, 2000);
+        router.push('/main/system/review');
+      }, 1500);
       
     } catch (caught) {
       const message = friendlyMessage(caught);
@@ -544,6 +549,7 @@ function DocumentDetail({
   onClose: () => void;
   onDraft?: (draft: Draft, documentId: string) => void;
 }) {
+  const router = useRouter();
   const status = document.status;
   const failed = status === "failed";
 
@@ -671,6 +677,7 @@ function DocumentDetail({
                   const data = await dbWrite.readOnce<{ draft: Draft }>(`drafts/${document.id}`);
                   if (data && data.draft) {
                     onDraft(data.draft, document.id);
+                    router.push('/main/system/review');
                   } else {
                     toast.error("Draft not found. You may need to re-extract.");
                   }

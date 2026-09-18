@@ -113,7 +113,7 @@ export async function GET(req: NextRequest) {
 }
 
 function getTokens(name: string) {
-  let cleaned = name.toLowerCase();
+  const cleaned = name.toLowerCase();
   const words = cleaned.split(/[^a-z]+/);
   const skip = new Set(["dr", "prof", "professor", "md", "mr", "mrs", "ms", "mst", "engr", "phd"]);
   

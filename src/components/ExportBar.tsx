@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { toast } from "sonner";
-import { Download, FileImage, Printer, Share2 } from "lucide-react";
+import { Download, FileImage, Printer, Share2, CalendarPlus } from "lucide-react";
 import type { ClassEntry } from "@/lib/types";
 import { renderRoutinePoster } from "@/lib/poster";
+import { generateICS } from "@/lib/ics";
 
 export function ExportBar({
   classes,
@@ -100,6 +101,55 @@ export function ExportBar({
     }
   };
 
+  const downloadIcs = () => {
+    setBusy("ics");
+    try {
+      const icsData = generateICS(classes, batch, section);
+      const blob = new Blob([icsData], { type: "text/calendar;charset=utf-8" });
+      const link = document.createElement("a");
+      link.download = `${fileBase}.ics`;
+      link.href = URL.createObjectURL(blob);
+      link.click();
+      window.setTimeout(() => URL.revokeObjectURL(link.href), 1_000);
+    } catch (err: any) {
+      console.error(err);
+      toast.error(err.message || "Could not create calendar file.");
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  const print = async () => {
+    setBusy("print");
+    try {
+      const canvas = await poster();
+      const dataUrl = canvas.toDataURL("image/png");
+      const win = window.open("", "_blank");
+      if (!win) throw new Error("Could not open print window. Please allow popups.");
+      win.document.write(`
+        <html>
+          <head>
+            <title>Print Routine</title>
+            <style>
+              @page { size: landscape; margin: 0; }
+              body { margin: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+              img { max-width: 100%; max-height: 100vh; object-fit: contain; }
+            </style>
+          </head>
+          <body>
+            <img src="${dataUrl}" onload="window.print(); window.close();" />
+          </body>
+        </html>
+      `);
+      win.document.close();
+    } catch (err: any) {
+      console.error(err);
+      toast.error(err.message || "Could not print the routine.");
+    } finally {
+      setBusy(null);
+    }
+  };
+
   const share = async () => {
     const url = window.location.href;
     const title = teacher
@@ -118,24 +168,28 @@ export function ExportBar({
   };
 
   const buttonClass =
-    "inline-flex items-center gap-2 rounded-lg border border-border bg-card px-3.5 py-2 text-sm font-medium transition-colors hover:bg-secondary disabled:opacity-60";
+    "flex-shrink-0 inline-flex items-center justify-center gap-2 rounded-xl border border-border/50 bg-secondary/20 px-4 py-2.5 text-[13px] font-semibold transition-colors hover:bg-secondary hover:border-border disabled:opacity-60 snap-start";
 
   return (
-    <div className="flex flex-wrap gap-2 print:hidden">
+    <div className="flex overflow-x-auto sm:flex-wrap gap-2 sm:gap-3 print:hidden pb-2 sm:pb-0 snap-x [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
       <button className={buttonClass} onClick={downloadImage} disabled={busy !== null}>
-        <FileImage className="h-4 w-4" />
-        {busy === "image" ? "Rendering..." : "Download Image"}
+        <FileImage className="h-4 w-4 opacity-70" />
+        {busy === "image" ? "Rendering..." : "Save Image"}
       </button>
       <button className={buttonClass} onClick={downloadPdf} disabled={busy !== null}>
-        <Download className="h-4 w-4" />
-        {busy === "pdf" ? "Rendering..." : "Download PDF"}
+        <Download className="h-4 w-4 opacity-70" />
+        {busy === "pdf" ? "Rendering..." : "Save PDF"}
+      </button>
+      <button className={buttonClass} onClick={downloadIcs} disabled={busy !== null}>
+        <CalendarPlus className="h-4 w-4 opacity-70" />
+        {busy === "ics" ? "Processing..." : "Add to Calendar"}
       </button>
       <button className={buttonClass} onClick={() => window.print()}>
-        <Printer className="h-4 w-4" />
+        <Printer className="h-4 w-4 opacity-70" />
         Print
       </button>
       <button className={buttonClass} onClick={share}>
-        <Share2 className="h-4 w-4" />
+        <Share2 className="h-4 w-4 opacity-70" />
         Share
       </button>
     </div>
