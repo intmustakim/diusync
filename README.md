@@ -12,7 +12,7 @@ This repository contains the Next.js frontend (App Router) and the Python Server
 - **Authentication:** Firebase Auth (Admin only)
 - **Hosting:** Vercel
 
-## Local Development Setup
+## Local Development Setup 
 
 ### 1. Frontend Setup
 ```bash
