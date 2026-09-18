@@ -20,28 +20,44 @@ export function usePersonalization() {
   const [isLoaded, setIsLoaded] = useState(false);
 
   useEffect(() => {
-    try {
-      const routine = localStorage.getItem("diu_routine_saved_student");
-      if (routine) {
-        setSavedRoutine(JSON.parse(routine));
-      }
-      
-      const teacher = localStorage.getItem("diu_routine_saved_teacher");
-      if (teacher) {
-        setSavedTeacher(JSON.parse(teacher));
-      }
+    const loadState = () => {
+      try {
+        const routine = localStorage.getItem("diu_routine_saved_student");
+        if (routine) {
+          setSavedRoutine(JSON.parse(routine));
+        } else {
+          setSavedRoutine(null);
+        }
+        
+        const teacher = localStorage.getItem("diu_routine_saved_teacher");
+        if (teacher) {
+          setSavedTeacher(JSON.parse(teacher));
+        } else {
+          setSavedTeacher(null);
+        }
 
-      let storedDeviceId = localStorage.getItem("diu_routine_device_id");
-      if (!storedDeviceId) {
-        storedDeviceId = uuidv4();
-        localStorage.setItem("diu_routine_device_id", storedDeviceId);
+        let storedDeviceId = localStorage.getItem("diu_routine_device_id");
+        if (!storedDeviceId) {
+          storedDeviceId = uuidv4();
+          localStorage.setItem("diu_routine_device_id", storedDeviceId);
+        }
+        setDeviceId(storedDeviceId);
+      } catch (e) {
+        console.error("Failed to load personalization from localStorage", e);
+      } finally {
+        setIsLoaded(true);
       }
-      setDeviceId(storedDeviceId);
-    } catch (e) {
-      console.error("Failed to load personalization from localStorage", e);
-    } finally {
-      setIsLoaded(true);
-    }
+    };
+
+    loadState();
+
+    window.addEventListener("personalization_update", loadState);
+    window.addEventListener("storage", loadState);
+
+    return () => {
+      window.removeEventListener("personalization_update", loadState);
+      window.removeEventListener("storage", loadState);
+    };
   }, []);
 
   const saveRoutine = (routine: SavedRoutine | null) => {
@@ -51,6 +67,7 @@ export function usePersonalization() {
       localStorage.removeItem("diu_routine_saved_student");
     }
     setSavedRoutine(routine);
+    window.dispatchEvent(new Event("personalization_update"));
   };
 
   const saveTeacher = (teacher: SavedTeacher | null) => {
@@ -60,6 +77,7 @@ export function usePersonalization() {
       localStorage.removeItem("diu_routine_saved_teacher");
     }
     setSavedTeacher(teacher);
+    window.dispatchEvent(new Event("personalization_update"));
   };
 
   return {

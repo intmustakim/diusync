@@ -1,6 +1,6 @@
 {
-  "name": "DIU Routine",
-  "short_name": "Routine",
+  "name": "DIUSync",
+  "short_name": "DIUSync",
   "description": "Smart class routines for Daffodil International University.",
   "start_url": "/",
   "display": "standalone",

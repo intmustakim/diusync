@@ -5,7 +5,7 @@ export function generateICS(classes: ClassEntry[], batch: string, section: strin
   
   let ics = "BEGIN:VCALENDAR\n";
   ics += "VERSION:2.0\n";
-  ics += `PRODID:-//DIU Routine//Batch ${batch} Section ${section}//EN\n`;
+  ics += `PRODID:-//DIUSync//Batch ${batch} Section ${section}//EN\n`;
 
   for (const entry of classes) {
     if (!entry.startTime || !entry.endTime) continue;

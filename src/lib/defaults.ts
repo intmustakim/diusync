@@ -3,7 +3,7 @@ import type { SiteConfig } from "./types";
 /** Emergency fallback only — the real content lives in Firebase Realtime Database. */
 export const DEFAULT_SITE_CONFIG: SiteConfig = {
   branding: {
-    siteName: "DIU Class Routine",
+    siteName: "DIUSync",
     university: "Daffodil International University",
     department: "All Departments",
     motto: "LEARN | BUILD | GROW",
@@ -64,7 +64,7 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
     footerNotice: "",
   },
   footer: {
-    heading: "DIU Routine Portal",
+    heading: "DIUSync Portal",
     description: "An independent, community-driven class routine portal for DIU students.",
     links: [],
     copyright: "© Built for the students of DIU. Not officially affiliated with Daffodil International University.",
@@ -84,10 +84,10 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
   },
   contact: { title: "Contact", email: "", phone: "" },
   seo: {
-    title: "DIU Class Routine — Search Your Department, Batch & Section",
+    title: "DIUSync — Search Your Department, Batch & Section",
     description:
       "Search the Daffodil International University class routine for any department by batch, section or teacher.",
-    ogTitle: "DIU Class Routine — All Departments",
+    ogTitle: "DIUSync — All Departments",
     ogDescription:
       "Find your DIU class routine instantly by department, batch, section or teacher.",
   },

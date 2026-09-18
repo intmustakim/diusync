@@ -1,4 +1,4 @@
-# DIU Routine Platform
+# DIUSync Platform
 
 A complete academic data processing and publishing platform for Daffodil International University. 
 

@@ -6,13 +6,40 @@ import { cn } from "@/lib/utils";
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
 export const metadata: Metadata = {
-  title: "DIU Routine",
-  description: "Your Academic Schedule, Simplified.",
+  title: {
+    default: "DIUSync - DIU Routine & Academic Dashboard",
+    template: "%s | DIUSync"
+  },
+  description: "Smart class routines, academic dashboard, faculty info, and empty rooms for Daffodil International University.",
+  keywords: ["DIU", "DIU ROUTINE", "diu routine", "diuroutine", "diu-routine", "diusync", "diu sync", "diu-sync", "Daffodil International University", "DIU class schedule", "DIU academic"],
+  authors: [{ name: "DIUSync" }],
+  creator: "DIUSync",
+  publisher: "DIUSync",
+  metadataBase: new URL("https://diusync.vercel.app"), // Placeholder, update to actual domain
+  alternates: {
+    canonical: '/',
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: "https://diusync.vercel.app",
+    title: "DIUSync - DIU Routine & Academic Dashboard",
+    description: "Smart class routines, academic dashboard, faculty info, and empty rooms for Daffodil International University.",
+    siteName: "DIUSync",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "DIUSync - DIU Routine & Academic Dashboard",
+    description: "Smart class routines, academic dashboard, faculty info, and empty rooms for Daffodil International University.",
+  },
   manifest: "/manifest.json",
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
-    title: "DIU Routine",
+    title: "DIUSync",
+  },
+  verification: {
+    google: "YOUR_GOOGLE_SEARCH_CONSOLE_VERIFICATION_CODE", // Replace this later
   },
 };
 import { ThemeProvider } from "@/components/theme-provider";
