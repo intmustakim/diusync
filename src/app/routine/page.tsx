@@ -4,12 +4,13 @@ import { useState, useMemo } from "react";
 import { motion } from "framer-motion";
 import { RefreshCw, Settings, Download, MapPin, User, Users, Coffee } from "lucide-react";
 import { usePersonalization } from "@/hooks/use-personalization";
-import { useLiveRoutine, useAllClasses, useDepartments } from "@/lib/db";
+import { useLiveRoutine, useAllClasses, useDepartments, useLiveVersionId, useDirectory, useDbValue } from "@/lib/db";
+import { type RoutineVersionMeta } from "@/lib/types";
 import { findDepartment } from "@/lib/departments";
 import { SiteHeader } from "@/components/SiteHeader";
+import { NotesEmptyMascot } from "@/components/notes/NotesEmptyMascot";
 import { DAY_ORDER, type ClassEntry } from "@/lib/types";
 import { formatTime, timeToMinutes, dayIndex } from "@/lib/normalize";
-import Image from "next/image";
 import Link from "next/link";
 
 function getWeekDates(startDate = new Date()) {
@@ -34,10 +35,18 @@ export default function RoutinePage() {
   const [setupSection, setSetupSection] = useState("");
 
   const { departments } = useDepartments();
-  const department = savedRoutine ? findDepartment(departments, savedRoutine.department) : null;
+
+  const { versionId: setupVersionId } = useLiveVersionId(setupDept || "swe");
+  const { directory: setupDirectory } = useDirectory(setupVersionId);
+  const setupBatches = setupDirectory ? Object.keys(setupDirectory).sort((a,b) => b.localeCompare(a, undefined, {numeric: true})) : [];
+  const setupSections = setupBatch && setupDirectory ? (setupDirectory[setupBatch] || []).sort() : [];
   
-  const { versionId, examLabel } = useLiveRoutine(department?.id ?? "");
-  const { classes } = useAllClasses(versionId);
+  // For the active saved routine view
+  const { versionId: myVersionId } = useLiveVersionId(savedRoutine?.department || "swe");
+  const { data: myVersionMeta } = useDbValue<RoutineVersionMeta>(myVersionId ? `routines/versions/${myVersionId}/metadata` : null);
+
+  const department = findDepartment(departments, savedRoutine?.department || null);
+  const { classes } = useAllClasses(myVersionId);
 
   const myClasses = useMemo(() => {
     if (!savedRoutine) return [];
@@ -112,7 +121,11 @@ export default function RoutinePage() {
                 <select 
                   className="w-full bg-[#1e1f22] border-0 rounded-xl p-3 text-white focus:ring-2 focus:ring-[#5865f2] outline-none"
                   value={setupDept}
-                  onChange={e => setSetupDept(e.target.value)}
+                  onChange={e => {
+                    setSetupDept(e.target.value);
+                    setSetupBatch("");
+                    setSetupSection("");
+                  }}
                 >
                   <option value="">Select Department</option>
                   {departments.map(d => (
@@ -123,24 +136,35 @@ export default function RoutinePage() {
               
               <div>
                 <label className="text-xs font-bold text-[#b5bac1] uppercase tracking-wider mb-2 block">Batch</label>
-                <input 
-                  type="text"
-                  placeholder="e.g. 60"
+                <select 
                   className="w-full bg-[#1e1f22] border-0 rounded-xl p-3 text-white focus:ring-2 focus:ring-[#5865f2] outline-none"
                   value={setupBatch}
-                  onChange={e => setSetupBatch(e.target.value)}
-                />
+                  onChange={e => {
+                    setSetupBatch(e.target.value);
+                    setSetupSection("");
+                  }}
+                  disabled={!setupDept || setupBatches.length === 0}
+                >
+                  <option value="">Select Batch</option>
+                  {setupBatches.map(b => (
+                    <option key={b} value={b}>{b}</option>
+                  ))}
+                </select>
               </div>
 
               <div>
                 <label className="text-xs font-bold text-[#b5bac1] uppercase tracking-wider mb-2 block">Section</label>
-                <input 
-                  type="text"
-                  placeholder="e.g. A"
+                <select 
                   className="w-full bg-[#1e1f22] border-0 rounded-xl p-3 text-white focus:ring-2 focus:ring-[#5865f2] outline-none"
                   value={setupSection}
                   onChange={e => setSetupSection(e.target.value)}
-                />
+                  disabled={!setupBatch || setupSections.length === 0}
+                >
+                  <option value="">Select Section</option>
+                  {setupSections.map(s => (
+                    <option key={s} value={s}>{s}</option>
+                  ))}
+                </select>
               </div>
 
               <button 
@@ -168,9 +192,11 @@ export default function RoutinePage() {
           <div>
             <div className="flex items-center gap-2">
               <h1 className="text-2xl font-black tracking-tight text-white">Class Routine</h1>
-              <span className="bg-[#5865f2] text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
-                Fall 2026
-              </span>
+              {myVersionMeta?.semester && (
+                <span className="bg-[#5865f2] text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
+                  {myVersionMeta.semester}
+                </span>
+              )}
             </div>
             <p className="text-[#b5bac1] text-xs font-semibold mt-1">
               Dept. of {department?.name || savedRoutine.department}
@@ -237,7 +263,9 @@ export default function RoutinePage() {
               <div className="bg-[#2b2d31] rounded-3xl p-4 px-5 flex items-center justify-between shadow-sm">
                 <div>
                   <h3 className="text-[13px] font-black text-white tracking-wide">Showing: My Schedule</h3>
-                  <p className="text-[11px] font-bold text-[#22c55e] mt-0.5">Effective From: 12 September, 2026</p>
+                  {myVersionMeta?.effectiveFrom && (
+                    <p className="text-[11px] font-bold text-[#22c55e] mt-0.5">Effective From: {myVersionMeta.effectiveFrom}</p>
+                  )}
                 </div>
                 <div className="flex items-center gap-3">
                   <div className="w-9 h-9 rounded-full bg-[#313338] flex items-center justify-center text-lg">
@@ -254,16 +282,9 @@ export default function RoutinePage() {
             <div className="px-4 space-y-4">
               {todaysClasses.length === 0 ? (
                 <motion.div initial={{opacity:0, scale:0.95}} animate={{opacity:1, scale:1}} className="py-10 flex flex-col items-center justify-center text-center">
-                  <Image 
-                    src="/polar-bear.jpg" 
-                    alt="Relax, off day" 
-                    width={220} 
-                    height={220}
-                    className="mb-6 object-contain mix-blend-screen"
-                    unoptimized
-                  />
-                  <h2 className="text-2xl font-black text-white mb-2 tracking-tight">Today's your off day</h2>
-                  <p className="text-[#949ba4] text-sm font-medium">No classes on today. Chill and enjoy!</p>
+                  <NotesEmptyMascot />
+                  <h2 className="text-xl font-black mt-6">RELAXX, IT'S OFF DAY</h2>
+                  <p className="text-[#949ba4] text-sm font-semibold mt-2 max-w-[200px]">Go grab a coffee and enjoy your free time!</p>
                 </motion.div>
               ) : (
                 todaysClasses.map((c, idx) => {
