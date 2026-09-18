@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { formatTime, timeToMinutes, dayIndex } from "@/lib/normalize";
 import type { ClassEntry, Teacher } from "@/lib/types";
-import { MapPin, RefreshCw, Coffee, Download } from "lucide-react";
+import { MapPin, RefreshCw, Coffee, Download, Settings } from "lucide-react";
 import { RelaxMascot } from "./RelaxMascot";
 import { RoutineGrid } from "@/components/RoutineGrid"; 
 import { motion, AnimatePresence } from "framer-motion";
