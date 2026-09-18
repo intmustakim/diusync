@@ -70,7 +70,7 @@ export default function Home() {
             "@type": "Organization",
             "name": "DIUSync",
             "url": "https://diusync.com/",
-            "logo": "https://i.ibb.co/mFNWJmYW/favicon.png",
+            "logo": "https://i.ibb.co/2YNMx5Nt/0d0936ac-fda2-4dd3-81ee-f70561418b42.png",
             "sameAs": []
           }),
         }}

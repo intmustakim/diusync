@@ -7,9 +7,9 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
     university: "Daffodil International University",
     department: "All Departments",
     motto: "LEARN | BUILD | GROW",
-    logoUrl: "https://i.ibb.co/mFNWJmYW/favicon.png",
+    logoUrl: "https://i.ibb.co/2YNMx5Nt/0d0936ac-fda2-4dd3-81ee-f70561418b42.png",
     posterLogoUrl: "",
-    faviconUrl: "https://i.ibb.co/mFNWJmYW/favicon.png",
+    faviconUrl: "https://i.ibb.co/2YNMx5Nt/0d0936ac-fda2-4dd3-81ee-f70561418b42.png",
     creditText: "",
   },
   homepage: {
