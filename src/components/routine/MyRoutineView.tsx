@@ -66,7 +66,7 @@ export function MyRoutineView({
     return dates;
   }, [today.getTime()]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const selectedDayName = selectedDate.toLocaleDateString("en-US", { weekday: "short" });
+  const selectedDayName = selectedDate.toLocaleDateString("en-US", { weekday: "long" });
   
   const dailyClasses = useMemo(() => {
     return classes
