@@ -98,7 +98,7 @@ export function MyRoutineView({
   }, [dailyClasses]);
 
   return (
-    <div className="w-full max-w-lg mx-auto bg-[#1a1b23] min-h-screen text-slate-200 pb-12 font-sans">
+    <div className="w-full max-w-lg mx-auto bg-[#1a1b23] min-h-screen text-slate-200 pb-24 font-sans">
       {/* Header */}
       <header className="px-5 pt-6 pb-4">
         <div className="flex items-start justify-between">
