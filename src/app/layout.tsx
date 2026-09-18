@@ -48,7 +48,7 @@ import { VersionNotifier } from "@/components/VersionNotifier";
 import { MobileNav } from "@/components/MobileNav";
 import { PreferencesProvider } from "@/lib/preferences";
 import { GlobalHeader } from "@/components/GlobalHeader";
-import NextTopLoader from "nextjs-toploader";
+import { SplashScreen } from "@/components/SplashScreen";
 
 export default function RootLayout({
   children,
@@ -64,7 +64,6 @@ export default function RootLayout({
           inter.variable
         )}
       >
-        <NextTopLoader color="hsl(var(--primary))" showSpinner={false} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -101,13 +100,15 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <PreferencesProvider>
-            <div className="flex min-h-screen flex-col">
-              <GlobalHeader />
-              <main className="flex-1">{children}</main>
-            </div>
-            <MobileNav />
-            <Toaster />
-            <VersionNotifier />
+            <SplashScreen>
+              <div className="flex min-h-screen flex-col">
+                <GlobalHeader />
+                <main className="flex-1">{children}</main>
+              </div>
+              <MobileNav />
+              <Toaster />
+              <VersionNotifier />
+            </SplashScreen>
           </PreferencesProvider>
         </ThemeProvider>
       </body>
