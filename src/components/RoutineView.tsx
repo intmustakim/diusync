@@ -4,6 +4,7 @@ import { CalendarDays, Clock, BookOpen, School, Presentation } from "lucide-reac
 import type { ClassEntry } from "@/lib/types";
 import { DAY_ORDER } from "@/lib/types";
 import { dayIndex, formatTime, timeToMinutes, todayName } from "@/lib/normalize";
+import { usePreferences } from "@/lib/preferences";
 
 function groupByDay(classes: ClassEntry[]) {
   const groups = new Map<string, ClassEntry[]>();
@@ -32,6 +33,7 @@ export function RoutineView({
 }) {
   const [mode, setMode] = useState<"today" | "weekly">("weekly");
   const today = todayName();
+  const { minimalMode } = usePreferences();
 
   const visible = useMemo(
     () =>
@@ -45,17 +47,13 @@ export function RoutineView({
 
   return (
     <section>
-      <div className="mb-5 inline-flex rounded-xl border border-border bg-card p-1">
+      <div className={`mb-5 inline-flex ${minimalMode ? 'border-b border-border space-x-4' : 'rounded-xl border border-border bg-card p-1'}`}>
         {(["today", "weekly"] as const).map((option) => (
           <button
             key={option}
             onClick={() => setMode(option)}
             aria-pressed={mode === option}
-            className={`rounded-lg px-5 py-2 text-sm font-semibold capitalize transition-colors ${
-              mode === option
-                ? "bg-primary text-primary-foreground"
-                : "text-muted-foreground hover:text-foreground"
-            }`}
+            className={`${minimalMode ? 'pb-2 border-b-2 text-sm font-semibold capitalize transition-colors ' + (mode === option ? 'border-primary text-foreground' : 'border-transparent text-muted-foreground hover:text-foreground') : 'rounded-lg px-5 py-2 text-sm font-semibold capitalize transition-colors ' + (mode === option ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground')}`}
           >
             {option}
           </button>
@@ -73,10 +71,10 @@ export function RoutineView({
       ) : (
         <>
           {/* Desktop table */}
-          <div className="hidden overflow-hidden rounded-2xl border border-border bg-card shadow-[var(--shadow-soft)] md:block">
+          <div className={`hidden overflow-hidden md:block ${minimalMode ? 'border-y border-border' : 'rounded-2xl border border-border bg-card shadow-[var(--shadow-soft)]'}`}>
             <table className="w-full border-collapse text-left">
               <thead>
-                <tr className="bg-navy text-navy-foreground">
+                <tr className={minimalMode ? 'border-b border-border bg-muted/30 text-muted-foreground' : 'bg-navy text-navy-foreground'}>
                   <th className="px-5 py-4 text-xs font-semibold tracking-widest uppercase">
                     Day
                   </th>
@@ -98,8 +96,8 @@ export function RoutineView({
                     return (
                     <tr
                       key={entry.id}
-                      className={`border-t border-border align-top ${
-                        String(entry.day) === today ? "bg-accent/40" : ""
+                      className={`border-b border-border align-top ${
+                        String(entry.day) === today ? (minimalMode ? "bg-muted/10 font-bold" : "bg-accent/40") : ""
                       } ${isWarning ? "bg-red-500/10" : ""}`}
                     >
                       <td className="px-5 py-4">
@@ -145,7 +143,7 @@ export function RoutineView({
                         )}
                       </td>
                       <td className="px-5 py-4">
-                        <span className={`inline-flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-semibold ${isWarning ? "bg-red-500/20 text-red-600" : "bg-secondary"}`}>
+                        <span className={`inline-flex items-center gap-2 px-3 py-1.5 text-sm font-semibold rounded-lg ${isWarning ? "bg-red-500/20 text-red-600" : "bg-secondary"}`}>
                           <School className="h-4 w-4 text-primary" />
                           {entry.rawRoom || entry.room || "—"}
                         </span>
@@ -173,7 +171,7 @@ export function RoutineView({
                       initial={{ opacity: 0, y: 8 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.25, delay: index * 0.03 }}
-                      className="rounded-2xl border border-border bg-card p-4 shadow-[var(--shadow-soft)]"
+                      className={minimalMode ? 'border-b border-border py-4' : 'rounded-2xl border border-border bg-card p-4 shadow-[var(--shadow-soft)]'}
                     >
                       <p className="flex items-center gap-2 text-sm font-semibold text-primary">
                         <Clock className="h-4 w-4" />
@@ -194,14 +192,14 @@ export function RoutineView({
                         {(() => {
                           const fac = (entry as any).facultyCode ?? entry.teacherInitials ?? entry.teacher;
                           return fac ? (
-                            <span className="inline-flex items-center gap-1.5 rounded-md bg-secondary px-2.5 py-1 font-medium">
+                            <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 font-medium rounded-md bg-secondary`}>
                               <Presentation className="h-3.5 w-3.5" />
                               {fac}
                             </span>
                           ) : null;
                         })()}
                         {(entry.rawRoom || entry.room) ? (
-                          <span className="inline-flex items-center gap-1.5 rounded-md bg-secondary px-2.5 py-1 font-medium">
+                          <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 font-medium rounded-md bg-secondary`}>
                             <School className="h-3.5 w-3.5" />
                             Room {entry.rawRoom || entry.room}
                           </span>

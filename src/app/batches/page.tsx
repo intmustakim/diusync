@@ -2,7 +2,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { Layers, UserRound } from "lucide-react";
-import { SiteHeader } from "@/components/SiteHeader";
+
 import { useTrackVisit } from "@/lib/analytics";
 import { SiteFooter } from "@/components/SiteFooter";
 import {
@@ -29,7 +29,7 @@ export default function Batches() {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <SiteHeader />
+
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-10 sm:py-14">
         <h1 className="text-2xl font-bold sm:text-4xl">Batch overview</h1>
         <p className="mt-2 text-sm text-muted-foreground">

@@ -47,6 +47,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { VersionNotifier } from "@/components/VersionNotifier";
 import { MobileNav } from "@/components/MobileNav";
 import { PreferencesProvider } from "@/lib/preferences";
+import { GlobalHeader } from "@/components/GlobalHeader";
 
 export default function RootLayout({
   children,
@@ -99,6 +100,7 @@ export default function RootLayout({
         >
           <PreferencesProvider>
             <div className="flex min-h-screen flex-col">
+              <GlobalHeader />
               <main className="flex-1">{children}</main>
             </div>
             <MobileNav />

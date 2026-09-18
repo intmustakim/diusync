@@ -1,20 +1,24 @@
+"use client";
+
 import { useState } from "react";
 import Link from "next/link";
 import { GraduationCap, Bell, Settings } from "lucide-react";
 import { useSiteConfig, useBroadcasts } from "@/lib/db";
+import { usePreferences } from "@/lib/preferences";
 import { NotificationsDrawer } from "./NotificationsDrawer";
 import { SettingsDrawer } from "./SettingsDrawer";
 
 export function SiteHeader() {
   const { config } = useSiteConfig();
   const { broadcasts } = useBroadcasts();
+  const { minimalMode } = usePreferences();
   const activeBroadcasts = broadcasts.filter(b => b.active);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-border/40 bg-background/70 backdrop-blur-xl shadow-sm transition-all duration-300">
+      <header className={`sticky top-0 z-40 transition-all duration-300 ${minimalMode ? 'bg-background border-b border-border' : 'border-b border-border/40 bg-background/70 backdrop-blur-xl shadow-sm'}`}>
         {config.announcement ? (
           <div className="bg-primary px-4 py-1.5 text-center text-[11px] font-bold tracking-wider text-primary-foreground uppercase shadow-sm">
             {config.announcement}

@@ -1,5 +1,5 @@
 "use client";
-import { SiteHeader } from "@/components/SiteHeader";
+
 import { useTrackVisit } from "@/lib/analytics";
 import { SiteFooter } from "@/components/SiteFooter";
 import { useSiteConfig, useContributors } from "@/lib/db";
@@ -23,8 +23,8 @@ export default function About() {
   useTrackVisit();
 
   return (
-    <div className="flex min-h-screen flex-col bg-background">
-      <SiteHeader />
+    <div className="flex min-h-screen flex-col">
+
       
       {/* Hero Section */}
       <section className="relative overflow-hidden border-b border-border/40 bg-secondary/20 pt-24 pb-16">

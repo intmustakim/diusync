@@ -3,7 +3,7 @@
 import { useMemo, useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Search, Mail, Phone, User, GraduationCap, Building2 } from "lucide-react";
-import { SiteHeader } from "@/components/SiteHeader";
+
 import { SiteFooter } from "@/components/SiteFooter";
 import { useTeachers, useDepartments } from "@/lib/db";
 import type { Teacher } from "@/lib/types";
@@ -82,8 +82,8 @@ export default function FacultyPage() {
   const loading = teachersLoading || deptsLoading;
 
   return (
-    <div className="flex min-h-screen flex-col bg-background">
-      <SiteHeader />
+    <div className="flex min-h-screen flex-col">
+
 
       <main className="flex-1">
         <section className="relative border-b border-border/40 overflow-hidden">

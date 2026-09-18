@@ -135,26 +135,26 @@ export function MyRoutineView({
   }, [dailyClasses]);
 
   return (
-    <div className="w-full max-w-5xl mx-auto min-h-screen pb-24 font-sans relative overflow-hidden bg-[#1a1b23]">
+    <div className="w-full max-w-5xl mx-auto min-h-screen pb-24 font-sans relative overflow-hidden bg-background">
       <div className="relative z-10" id="routine-capture-area">
         {/* Header */}
         <header className="px-5 pt-8 pb-6">
           <div className="flex items-start justify-between">
             <div>
-              <h1 className="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-white to-white/70 flex items-center gap-3">
+              <h1 className="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-foreground to-foreground/70 flex items-center gap-3">
                 My Routine
                 {semester && (
-                  <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-white/10 text-white uppercase tracking-wider border border-white/20 shadow-[0_0_15px_rgba(255,255,255,0.1)] backdrop-blur-md">
+                  <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-foreground/10 text-foreground uppercase tracking-wider border border-border/70 shadow-[0_0_15px_rgba(0,0,0,0.1)] backdrop-blur-md">
                     {semester}
                   </span>
                 )}
               </h1>
-              <p className="text-sm text-white/50 mt-1.5 font-medium">Dept. of {departmentName}</p>
+              <p className="text-sm text-muted-foreground mt-1.5 font-medium">Dept. of {departmentName}</p>
             </div>
             <div className="flex items-center gap-3">
               <button 
                 onClick={onRefresh}
-                className="w-10 h-10 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-md flex items-center justify-center text-white/70 hover:bg-white/10 hover:text-white transition-all shadow-lg"
+                className="w-10 h-10 rounded-2xl bg-foreground/5 border border-border/50 backdrop-blur-md flex items-center justify-center text-muted-foreground hover:bg-foreground/10 hover:text-foreground transition-all shadow-lg"
               >
                 <RefreshCw className="w-4 h-4" />
               </button>
@@ -164,23 +164,23 @@ export function MyRoutineView({
 
         {/* Tabs & Settings */}
         <div className="px-5 flex items-center gap-3 mb-8">
-          <div className="flex-1 bg-white/5 border border-white/10 p-1.5 rounded-[20px] backdrop-blur-xl flex max-w-sm">
+          <div className="flex-1 bg-foreground/5 border border-border/50 p-1.5 rounded-[20px] backdrop-blur-xl flex max-w-sm">
             <button
               onClick={() => setMode("daily")}
-              className={`flex-1 py-2.5 text-sm font-bold rounded-2xl transition-all duration-300 ${mode === "daily" ? "bg-white text-black shadow-lg" : "text-white/50 hover:text-white/80"}`}
+              className={`flex-1 py-2.5 text-sm font-bold rounded-2xl transition-all duration-300 ${mode === "daily" ? "bg-foreground text-background shadow-lg" : "text-muted-foreground hover:text-muted-foreground"}`}
             >
               Daily
             </button>
             <button
               onClick={() => setMode("weekly")}
-              className={`flex-1 py-2.5 text-sm font-bold rounded-2xl transition-all duration-300 ${mode === "weekly" ? "bg-white text-black shadow-lg" : "text-white/50 hover:text-white/80"}`}
+              className={`flex-1 py-2.5 text-sm font-bold rounded-2xl transition-all duration-300 ${mode === "weekly" ? "bg-foreground text-background shadow-lg" : "text-muted-foreground hover:text-muted-foreground"}`}
             >
               Weekly
             </button>
           </div>
           <button 
             onClick={onSettings}
-            className="w-[52px] h-[52px] flex-shrink-0 bg-white/5 border border-white/10 backdrop-blur-xl rounded-[20px] flex items-center justify-center text-white/60 hover:bg-white/10 hover:text-white transition-all shadow-lg"
+            className="w-[52px] h-[52px] flex-shrink-0 bg-foreground/5 border border-border/50 backdrop-blur-xl rounded-[20px] flex items-center justify-center text-muted-foreground hover:bg-foreground/10 hover:text-foreground transition-all shadow-lg"
           >
             <Settings className="w-5 h-5" />
           </button>
@@ -208,12 +208,12 @@ export function MyRoutineView({
                         onClick={() => setSelectedDate(d)}
                         className={`flex-shrink-0 snap-center flex flex-col items-center justify-center w-[56px] h-[80px] rounded-[22px] transition-all duration-300 ${
                           isSelected 
-                            ? "bg-gradient-to-br from-indigo-500 to-purple-600 text-white shadow-[0_8px_20px_-6px_rgba(99,102,241,0.5)] border border-white/20 scale-105" 
-                            : "bg-white/5 text-white/50 hover:bg-white/10 border border-transparent"
+                            ? "bg-gradient-to-br from-indigo-500 to-purple-600 text-white shadow-[0_8px_20px_-6px_rgba(99,102,241,0.5)] border border-border/70 scale-105" 
+                            : "bg-foreground/5 text-muted-foreground hover:bg-foreground/10 border border-transparent"
                         }`}
                       >
-                        <span className={`text-[24px] font-black leading-none mb-1 ${isSelected ? "text-white" : "text-white/80"}`}>{dayNum}</span>
-                        <span className={`text-[11px] font-bold tracking-wider ${isSelected ? "text-white/80" : "text-white/40"}`}>{dayStr}</span>
+                        <span className={`text-[24px] font-black leading-none mb-1 ${isSelected ? "text-white" : "text-muted-foreground"}`}>{dayNum}</span>
+                        <span className={`text-[11px] font-bold tracking-wider ${isSelected ? "text-white/80" : "text-muted-foreground/80"}`}>{dayStr}</span>
                       </button>
                     );
                   })}
@@ -224,7 +224,7 @@ export function MyRoutineView({
               <div className="px-5 mb-5">
                 <div className="flex items-center justify-between">
                   <div>
-                    <h2 className="text-[13px] font-extrabold text-white/60 tracking-wider uppercase">Showing Schedule</h2>
+                    <h2 className="text-[13px] font-extrabold text-muted-foreground tracking-wider uppercase">Showing Schedule</h2>
                     {effectiveFrom && (
                       <p className="text-[11px] text-emerald-400 mt-1 font-semibold flex items-center gap-1">
                         <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
@@ -235,7 +235,7 @@ export function MyRoutineView({
                   <button 
                     onClick={handleDownload} 
                     disabled={isDownloading}
-                    className="w-10 h-10 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-white/70 transition-all backdrop-blur-md disabled:opacity-50"
+                    className="w-10 h-10 rounded-full bg-foreground/5 hover:bg-foreground/10 border border-border/50 flex items-center justify-center text-muted-foreground transition-all backdrop-blur-md disabled:opacity-50"
                   >
                     {isDownloading ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}
                   </button>
@@ -251,32 +251,32 @@ export function MyRoutineView({
                     className="mt-12 text-center"
                   >
                     <RelaxMascot />
-                    <h3 className="text-xl font-black text-white mt-6 tracking-tight">It's your off day!</h3>
-                    <p className="text-sm text-white/50 mt-2 font-medium">No classes scheduled for today. Take a breather.</p>
+                    <h3 className="text-xl font-black text-foreground mt-6 tracking-tight">It's your off day!</h3>
+                    <p className="text-sm text-muted-foreground mt-2 font-medium">No classes scheduled for today. Take a breather.</p>
                   </motion.div>
                 ) : (
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     {dailyWithBreaks.map((item, idx) => {
                       if (item.type === 'break') {
                         return (
-                          <div key={`break-${idx}`} className="flex h-[88px] relative overflow-hidden rounded-[28px] border border-white/10 bg-white/[0.02] backdrop-blur-sm md:col-span-1">
-                            <div className="w-[90px] flex flex-col items-center justify-center border-r border-white/10 relative">
-                               <div className="absolute inset-0 bg-gradient-to-b from-transparent via-white/5 to-transparent opacity-50" />
-                               <span className="text-[11px] font-black text-white/40">{formatTime(item.start)}</span>
-                               <div className="w-1 h-4 bg-white/10 my-1 rounded-full" />
-                               <span className="text-[11px] font-black text-white/40">{formatTime(item.end)}</span>
+                          <div key={`break-${idx}`} className="flex h-[88px] relative overflow-hidden rounded-[28px] border border-border/50 bg-foreground/[0.02] backdrop-blur-sm md:col-span-1">
+                            <div className="w-[90px] flex flex-col items-center justify-center border-r border-border/50 relative">
+                               <div className="absolute inset-0 bg-gradient-to-b from-transparent via-foreground/5 to-transparent opacity-50" />
+                               <span className="text-[11px] font-black text-muted-foreground/80">{formatTime(item.start)}</span>
+                               <div className="w-1 h-4 bg-foreground/10 my-1 rounded-full" />
+                               <span className="text-[11px] font-black text-muted-foreground/80">{formatTime(item.end)}</span>
                             </div>
                             <div className="flex-1 px-5 flex items-center justify-between">
                                <div className="flex items-center gap-3.5">
-                                  <div className="w-11 h-11 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center shadow-inner">
-                                     <Coffee className="w-5 h-5 text-white/60" />
+                                  <div className="w-11 h-11 rounded-2xl bg-foreground/5 border border-border/50 flex items-center justify-center shadow-inner">
+                                     <Coffee className="w-5 h-5 text-muted-foreground" />
                                   </div>
                                   <div>
-                                     <p className="text-sm font-black text-white tracking-wide">Break Time</p>
-                                     <p className="text-[11px] text-white/40 mt-0.5 font-medium">Time to recharge!</p>
+                                     <p className="text-sm font-black text-foreground tracking-wide">Break Time</p>
+                                     <p className="text-[11px] text-muted-foreground/80 mt-0.5 font-medium">Time to recharge!</p>
                                   </div>
                                </div>
-                               <div className="bg-white/10 border border-white/10 px-3 py-1.5 rounded-full text-[10px] font-bold text-white/70 shadow-sm">
+                               <div className="bg-foreground/10 border border-border/50 px-3 py-1.5 rounded-full text-[10px] font-bold text-muted-foreground shadow-sm">
                                  {item.duration}
                                </div>
                             </div>
@@ -294,7 +294,7 @@ export function MyRoutineView({
                           initial={{ opacity: 0, y: 10 }}
                           animate={{ opacity: 1, y: 0 }}
                           transition={{ delay: idx * 0.05 }}
-                          className="flex h-[132px] relative overflow-hidden rounded-[32px] group bg-white/5 border border-white/10 backdrop-blur-xl shadow-[0_8px_30px_rgb(0,0,0,0.12)]"
+                          className="flex h-[132px] relative overflow-hidden rounded-[32px] group bg-foreground/5 border border-border/50 backdrop-blur-xl shadow-[0_8px_30px_rgb(0,0,0,0.12)]"
                         >
                           {/* Left Time Column with Gradient */}
                           <div className={`w-[90px] flex-shrink-0 flex flex-col items-center justify-center bg-gradient-to-b ${gradient} text-white relative`}>
@@ -307,12 +307,12 @@ export function MyRoutineView({
                           {/* Right Detail Column */}
                           <div className="flex-1 p-4 sm:p-5 flex flex-col justify-between relative overflow-hidden">
                             <div className="flex justify-between items-start gap-2">
-                              <h3 className="text-[15px] sm:text-base font-black text-white leading-tight pr-2 drop-shadow-sm line-clamp-2">
+                              <h3 className="text-[15px] sm:text-base font-black text-foreground leading-tight pr-2 drop-shadow-sm line-clamp-2">
                                 {entry.courseName || entry.courseCode}
                               </h3>
-                              <div className="flex items-center gap-1.5 flex-shrink-0 bg-white/5 px-2.5 py-1 rounded-full border border-white/10">
-                                <MapPin className="w-3.5 h-3.5 text-white/50" />
-                                <span className="text-[12px] font-bold text-white/80">{entry.rawRoom || entry.room}</span>
+                              <div className="flex items-center gap-1.5 flex-shrink-0 bg-foreground/5 px-2.5 py-1 rounded-full border border-border/50">
+                                <MapPin className="w-3.5 h-3.5 text-muted-foreground" />
+                                <span className="text-[12px] font-bold text-muted-foreground">{entry.rawRoom || entry.room}</span>
                               </div>
                             </div>
                             
@@ -320,15 +320,15 @@ export function MyRoutineView({
                                {((entry as any).facultyCode || entry.teacherInitials) && (
                                  <button 
                                    onClick={() => setSelectedTeacher({ initials: (entry as any).facultyCode || entry.teacherInitials, color: gradient, departmentId: entry.department || departmentId })}
-                                   className="flex-shrink-0 bg-white/10 hover:bg-white/20 transition-colors border border-white/10 px-3 py-1.5 rounded-xl flex items-center gap-1.5 shadow-sm active:scale-95"
+                                   className="flex-shrink-0 bg-foreground/10 hover:bg-foreground/20 transition-colors border border-border/50 px-3 py-1.5 rounded-xl flex items-center gap-1.5 shadow-sm active:scale-95"
                                  >
-                                   <span className="text-[11px] font-black text-white/90 uppercase tracking-wider">
+                                   <span className="text-[11px] font-black text-foreground/90 uppercase tracking-wider">
                                      {(entry as any).facultyCode || entry.teacherInitials}
                                    </span>
                                  </button>
                                )}
-                               <div className="flex-shrink-0 bg-white/5 border border-white/10 px-3 py-1.5 rounded-xl flex items-center gap-1.5">
-                                   <span className="text-[11px] font-bold text-white/50 uppercase tracking-wider whitespace-nowrap">
+                               <div className="flex-shrink-0 bg-foreground/5 border border-border/50 px-3 py-1.5 rounded-xl flex items-center gap-1.5">
+                                   <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider whitespace-nowrap">
                                      {entry.batch}-{entry.section}{entry.labSection ? `(${entry.labSection})` : ''}
                                    </span>
                                </div>
@@ -357,7 +357,7 @@ export function MyRoutineView({
               <div className="mb-5">
                 <div className="flex items-center justify-between">
                   <div>
-                    <h2 className="text-[13px] font-extrabold text-white/60 tracking-wider uppercase">Showing Schedule</h2>
+                    <h2 className="text-[13px] font-extrabold text-muted-foreground tracking-wider uppercase">Showing Schedule</h2>
                     {effectiveFrom && (
                       <p className="text-[11px] text-emerald-400 mt-1 font-semibold flex items-center gap-1">
                         <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
@@ -368,14 +368,14 @@ export function MyRoutineView({
                   <button 
                     onClick={handleDownload} 
                     disabled={isDownloading}
-                    className="w-10 h-10 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-white/70 transition-all backdrop-blur-md disabled:opacity-50"
+                    className="w-10 h-10 rounded-full bg-foreground/5 hover:bg-foreground/10 border border-border/50 flex items-center justify-center text-muted-foreground transition-all backdrop-blur-md disabled:opacity-50"
                   >
                     {isDownloading ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}
                   </button>
                 </div>
               </div>
 
-              <div className="rounded-[32px] border border-white/10 bg-white/5 backdrop-blur-xl overflow-hidden shadow-2xl">
+              <div className="rounded-[32px] border border-border/50 bg-foreground/5 backdrop-blur-xl overflow-hidden shadow-2xl">
                  <div className="p-3 sm:p-5">
                     <RoutineGrid classes={classes} showSection={false} />
                  </div>

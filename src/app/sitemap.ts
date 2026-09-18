@@ -44,5 +44,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 0.4,
     },
+    {
+      url: 'https://diusync.vercel.app/routine/my-routine',
+      lastModified: new Date(),
+      changeFrequency: 'always',
+      priority: 0.9,
+    },
   ]
 }

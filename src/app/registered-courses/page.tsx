@@ -40,7 +40,7 @@ export default function RegisteredCoursesPage() {
   const isLoading = !isLoaded || versionLoading || classesLoading;
 
   return (
-    <div className="flex flex-col min-h-screen bg-background text-foreground pb-24">
+    <div className="flex flex-col min-h-screen pb-24">
       <div className="px-6 pt-10 pb-4 flex items-center gap-4">
         <Link href="/menu" className="p-2 -ml-2 rounded-full hover:bg-secondary/50 transition-colors">
            <ArrowLeft className="h-5 w-5" />

@@ -39,14 +39,14 @@ export default function MyRoutinePage() {
   // If still loading personalization or if there's no saved routine (before redirect happens), return a blank screen or loader
   if (!isLoaded || !savedRoutine) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#0a0a0f]">
+      <div className="flex min-h-screen items-center justify-center">
         <div className="h-8 w-8 animate-spin rounded-full border-4 border-blue-600 border-t-transparent" />
       </div>
     );
   }
 
   return (
-    <div className="bg-[#0a0a0f] min-h-screen">
+    <div className="flex flex-col min-h-screen">
       {loading ? (
         <div className="flex h-screen items-center justify-center">
           <div className="h-8 w-8 animate-spin rounded-full border-4 border-blue-600 border-t-transparent" />

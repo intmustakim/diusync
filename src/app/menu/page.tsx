@@ -40,7 +40,7 @@ export default function MenuPage() {
   const { menuSections } = useMenuSections();
 
   return (
-    <div className="flex flex-col min-h-screen bg-background text-foreground pb-24">
+    <div className="flex flex-col min-h-screen pb-24">
       {/* Header */}
       <div className="px-6 pt-10 pb-4 flex items-center justify-between">
         <h1 className="text-xl font-extrabold tracking-tight">Explore</h1>

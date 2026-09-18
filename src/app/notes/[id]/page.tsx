@@ -63,14 +63,14 @@ export default function NoteEditPage({ params }: { params: Promise<{ id: string 
 
   if (!isLoaded || (loading && !isNew)) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-background">
+      <div className="flex min-h-screen items-center justify-center">
         <div className="h-8 w-8 animate-spin rounded-full border-2 border-primary border-t-transparent" />
       </div>
     );
   }
 
   return (
-    <div className="flex flex-col min-h-screen bg-background text-foreground relative">
+    <div className="flex flex-col min-h-screen relative">
       {/* Header */}
       <div className="px-4 pt-10 pb-4 flex items-center justify-between z-10 bg-background/80 backdrop-blur-md sticky top-0 border-b border-border/10">
         <div className="flex items-center gap-2">

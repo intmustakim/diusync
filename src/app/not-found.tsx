@@ -12,7 +12,7 @@ export default function NotFound() {
   }, [])
 
   return (
-    <div className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-background text-foreground">
+    <div className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden">
       {/* Dynamic Background Elements */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
         <motion.div 

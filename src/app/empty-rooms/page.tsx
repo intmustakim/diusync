@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { SiteHeader } from "@/components/SiteHeader";
+
 import { SiteFooter } from "@/components/SiteFooter";
 import { useGlobalLiveVersionIds, useAllGlobalClasses, useSiteConfig } from "@/lib/db";
 import { DAY_ORDER } from "@/lib/types";
@@ -74,7 +74,7 @@ export default function EmptyRoomsPage() {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <SiteHeader />
+
 
       <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-8 sm:py-12">
         <div className="text-center mb-10">

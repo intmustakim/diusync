@@ -154,6 +154,12 @@
 }
 
 /* Minimal Mode Overrides */
+html.minimal-mode {
+  --radius: 0rem;
+  --shadow-soft: none;
+  --shadow-lift: none;
+}
+
 html.minimal-mode .surface-grid {
   background-image: none !important;
 }

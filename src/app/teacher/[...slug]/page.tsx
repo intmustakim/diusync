@@ -2,7 +2,7 @@
 import { useMemo, use } from "react";
 import Link from "next/link";
 import { GraduationCap, AlertTriangle } from "lucide-react";
-import { SiteHeader } from "@/components/SiteHeader";
+
 import { useTrackVisit } from "@/lib/analytics";
 import { SiteFooter } from "@/components/SiteFooter";
 import { RoutineView } from "@/components/RoutineView";
@@ -101,7 +101,7 @@ export default function UnifiedTeacherRoutinePage({ params }: { params: Promise<
 
   return (
     <div className="flex min-h-screen flex-col">
-      <SiteHeader />
+
 
       <main className="mx-auto w-full max-w-6xl flex-1 px-3 py-8 sm:px-4 sm:py-10">
         <section className="overflow-hidden rounded-3xl border border-border bg-navy text-navy-foreground shadow-[var(--shadow-lift)]">
