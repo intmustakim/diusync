@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { usePersonalization } from "@/hooks/use-personalization";
-import { useClasses, useDbValue, useDepartments, useLiveRoutine, useSiteConfig } from "@/lib/db";
+import { useClasses, useDbValue, useDepartments, useLiveRoutine, useTeachers } from "@/lib/db";
 import { findDepartment } from "@/lib/departments";
 import type { RoutineVersionMeta } from "@/lib/types";
 import { MyRoutineView } from "@/components/routine/MyRoutineView";
@@ -34,18 +34,19 @@ export default function MyRoutinePage() {
   );
   
   const { classes, loading } = useClasses(versionId, batch, sectionKey);
+  const { teachers } = useTeachers();
 
   // If still loading personalization or if there's no saved routine (before redirect happens), return a blank screen or loader
   if (!isLoaded || !savedRoutine) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#1a1b23]">
+      <div className="flex min-h-screen items-center justify-center bg-[#0a0a0f]">
         <div className="h-8 w-8 animate-spin rounded-full border-4 border-blue-600 border-t-transparent" />
       </div>
     );
   }
 
   return (
-    <div className="bg-[#1a1b23] min-h-screen">
+    <div className="bg-[#0a0a0f] min-h-screen">
       {loading ? (
         <div className="flex h-screen items-center justify-center">
           <div className="h-8 w-8 animate-spin rounded-full border-4 border-blue-600 border-t-transparent" />
@@ -56,6 +57,7 @@ export default function MyRoutinePage() {
           departmentName={department.name}
           semester={meta?.semester || ""}
           effectiveFrom={meta?.effectiveFrom || (meta?.uploadedAt ? new Date(meta.uploadedAt).toLocaleDateString() : undefined)}
+          teachers={teachers}
           onRefresh={() => window.location.reload()}
           onSettings={() => router.push("/menu")}
         />
