@@ -58,7 +58,7 @@ export function BroadcastPanel() {
     <Panel
       title="Broadcast Messages"
       description="Send and manage notifications to all users."
-      action={
+      actions={
         <button
           onClick={() => setIsEditing({ type: "info", active: true })}
           className="flex items-center gap-2 rounded-xl bg-blue-500/20 px-4 py-2 text-sm font-bold text-blue-400 hover:bg-blue-500/30"
