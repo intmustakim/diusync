@@ -13,7 +13,7 @@ interface TeacherProfilePopupProps {
 export function TeacherProfilePopup({ teacherInitials, teachers, onClose }: TeacherProfilePopupProps) {
   // Find the teacher by initials, defaulting to a placeholder if not found
   const teacher = teachers.find(
-    (t) => t.initial.toLowerCase() === teacherInitials.toLowerCase()
+    (t) => t.initial?.toLowerCase() === teacherInitials?.toLowerCase()
   );
 
   const name = teacher?.name || "Unknown Teacher";

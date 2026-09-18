@@ -99,7 +99,7 @@ export function MyRoutineView({
   }, [dailyClasses]);
 
   return (
-    <div className="w-full max-w-lg mx-auto min-h-screen pb-24 font-sans relative overflow-hidden bg-[#0a0a0f]">
+    <div className="w-full max-w-5xl mx-auto min-h-screen pb-24 font-sans relative overflow-hidden bg-[#0a0a0f]">
       {/* Immersive Background */}
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[40%] bg-purple-600/30 blur-[120px] rounded-full mix-blend-screen" />
@@ -134,7 +134,7 @@ export function MyRoutineView({
 
         {/* Tabs & Settings */}
         <div className="px-5 flex items-center gap-3 mb-8">
-          <div className="flex-1 bg-white/5 border border-white/10 p-1.5 rounded-[20px] backdrop-blur-xl flex">
+          <div className="flex-1 bg-white/5 border border-white/10 p-1.5 rounded-[20px] backdrop-blur-xl flex max-w-sm">
             <button
               onClick={() => setMode("daily")}
               className={`flex-1 py-2.5 text-sm font-bold rounded-2xl transition-all duration-300 ${mode === "daily" ? "bg-white text-black shadow-lg" : "text-white/50 hover:text-white/80"}`}
@@ -167,7 +167,7 @@ export function MyRoutineView({
             >
               {/* Date Strip */}
               <div className="px-5 mb-6">
-                <div className="flex justify-between items-center">
+                <div className="flex justify-start md:justify-center items-center gap-3 overflow-x-auto pb-3 snap-x scrollbar-hide">
                   {dateStrip.map((d, i) => {
                     const isSelected = d.toDateString() === selectedDate.toDateString();
                     const dayNum = d.getDate();
@@ -176,14 +176,14 @@ export function MyRoutineView({
                       <button
                         key={i}
                         onClick={() => setSelectedDate(d)}
-                        className={`flex flex-col items-center justify-center w-[52px] h-[76px] rounded-[22px] transition-all duration-300 ${
+                        className={`flex-shrink-0 snap-center flex flex-col items-center justify-center w-[56px] h-[80px] rounded-[22px] transition-all duration-300 ${
                           isSelected 
-                            ? "bg-gradient-to-br from-indigo-500 to-purple-600 text-white shadow-[0_8px_20px_-6px_rgba(99,102,241,0.5)] border border-white/20" 
+                            ? "bg-gradient-to-br from-indigo-500 to-purple-600 text-white shadow-[0_8px_20px_-6px_rgba(99,102,241,0.5)] border border-white/20 scale-105" 
                             : "bg-white/5 text-white/50 hover:bg-white/10 border border-transparent"
                         }`}
                       >
-                        <span className={`text-[22px] font-black leading-none mb-1 ${isSelected ? "text-white" : "text-white/80"}`}>{dayNum}</span>
-                        <span className={`text-[10px] font-bold tracking-wider ${isSelected ? "text-white/80" : "text-white/40"}`}>{dayStr}</span>
+                        <span className={`text-[24px] font-black leading-none mb-1 ${isSelected ? "text-white" : "text-white/80"}`}>{dayNum}</span>
+                        <span className={`text-[11px] font-bold tracking-wider ${isSelected ? "text-white/80" : "text-white/40"}`}>{dayStr}</span>
                       </button>
                     );
                   })}
@@ -209,7 +209,7 @@ export function MyRoutineView({
               </div>
 
               {/* Classes List */}
-              <div className="px-5 space-y-4">
+              <div className="px-5">
                 {dailyWithBreaks.length === 0 ? (
                   <motion.div 
                     initial={{ opacity: 0, scale: 0.9 }}
@@ -221,87 +221,89 @@ export function MyRoutineView({
                     <p className="text-sm text-white/50 mt-2 font-medium">No classes scheduled for today. Take a breather.</p>
                   </motion.div>
                 ) : (
-                  dailyWithBreaks.map((item, idx) => {
-                    if (item.type === 'break') {
-                      return (
-                        <div key={`break-${idx}`} className="flex h-[88px] relative overflow-hidden rounded-[28px] border border-white/10 bg-white/[0.02] backdrop-blur-sm">
-                          <div className="w-[90px] flex flex-col items-center justify-center border-r border-white/10 relative">
-                             <div className="absolute inset-0 bg-gradient-to-b from-transparent via-white/5 to-transparent opacity-50" />
-                             <span className="text-[11px] font-black text-white/40">{formatTime(item.start)}</span>
-                             <div className="w-1 h-4 bg-white/10 my-1 rounded-full" />
-                             <span className="text-[11px] font-black text-white/40">{formatTime(item.end)}</span>
-                          </div>
-                          <div className="flex-1 px-5 flex items-center justify-between">
-                             <div className="flex items-center gap-3.5">
-                                <div className="w-11 h-11 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center shadow-inner">
-                                   <Coffee className="w-5 h-5 text-white/60" />
-                                </div>
-                                <div>
-                                   <p className="text-sm font-black text-white tracking-wide">Break Time</p>
-                                   <p className="text-[11px] text-white/40 mt-0.5 font-medium">Time to recharge!</p>
-                                </div>
-                             </div>
-                             <div className="bg-white/10 border border-white/10 px-3 py-1.5 rounded-full text-[10px] font-bold text-white/70 shadow-sm">
-                               {item.duration}
-                             </div>
-                          </div>
-                        </div>
-                      );
-                    }
-
-                    const entry = item.data as ClassEntry;
-                    const cIndex = idx % GRADIENTS.length;
-                    const gradient = GRADIENTS[cIndex];
-
-                    return (
-                      <motion.div 
-                        key={entry.id} 
-                        initial={{ opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: idx * 0.05 }}
-                        className="flex h-[132px] relative overflow-hidden rounded-[32px] group bg-white/5 border border-white/10 backdrop-blur-xl shadow-[0_8px_30px_rgb(0,0,0,0.12)]"
-                      >
-                        {/* Left Time Column with Gradient */}
-                        <div className={`w-[90px] flex flex-col items-center justify-center bg-gradient-to-b ${gradient} text-white relative`}>
-                          <div className="absolute inset-0 bg-black/10" />
-                          <span className="text-[11px] font-black relative z-10 drop-shadow-md">{formatTime(entry.startTime)}</span>
-                          <div className="w-1.5 h-6 bg-white/40 my-2 rounded-full relative z-10 shadow-inner" />
-                          <span className="text-[11px] font-black relative z-10 drop-shadow-md">{formatTime(entry.endTime)}</span>
-                        </div>
-                        
-                        {/* Right Detail Column */}
-                        <div className="flex-1 p-5 flex flex-col justify-between relative">
-                          <div className="flex justify-between items-start gap-2">
-                            <h3 className="text-base font-black text-white leading-tight pr-4 drop-shadow-sm">
-                              {entry.courseName || entry.courseCode}
-                            </h3>
-                            <div className="flex flex-col items-end flex-shrink-0 bg-white/5 p-2 rounded-2xl border border-white/10">
-                              <MapPin className="w-4 h-4 text-white/50 mb-1" />
-                              <span className="text-[13px] font-black text-white">{entry.rawRoom || entry.room}</span>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {dailyWithBreaks.map((item, idx) => {
+                      if (item.type === 'break') {
+                        return (
+                          <div key={`break-${idx}`} className="flex h-[88px] relative overflow-hidden rounded-[28px] border border-white/10 bg-white/[0.02] backdrop-blur-sm md:col-span-1">
+                            <div className="w-[90px] flex flex-col items-center justify-center border-r border-white/10 relative">
+                               <div className="absolute inset-0 bg-gradient-to-b from-transparent via-white/5 to-transparent opacity-50" />
+                               <span className="text-[11px] font-black text-white/40">{formatTime(item.start)}</span>
+                               <div className="w-1 h-4 bg-white/10 my-1 rounded-full" />
+                               <span className="text-[11px] font-black text-white/40">{formatTime(item.end)}</span>
+                            </div>
+                            <div className="flex-1 px-5 flex items-center justify-between">
+                               <div className="flex items-center gap-3.5">
+                                  <div className="w-11 h-11 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center shadow-inner">
+                                     <Coffee className="w-5 h-5 text-white/60" />
+                                  </div>
+                                  <div>
+                                     <p className="text-sm font-black text-white tracking-wide">Break Time</p>
+                                     <p className="text-[11px] text-white/40 mt-0.5 font-medium">Time to recharge!</p>
+                                  </div>
+                               </div>
+                               <div className="bg-white/10 border border-white/10 px-3 py-1.5 rounded-full text-[10px] font-bold text-white/70 shadow-sm">
+                                 {item.duration}
+                               </div>
                             </div>
                           </div>
-                          
-                          <div className="flex items-center gap-2 mt-auto">
-                             {((entry as any).facultyCode || entry.teacherInitials) && (
-                               <button 
-                                 onClick={() => setSelectedTeacher((entry as any).facultyCode || entry.teacherInitials)}
-                                 className="bg-white/10 hover:bg-white/20 transition-colors border border-white/10 px-3 py-1.5 rounded-xl flex items-center gap-1.5 shadow-sm active:scale-95"
-                               >
-                                 <span className="text-[11px] font-black text-white/90 uppercase tracking-wider">
-                                   {(entry as any).facultyCode || entry.teacherInitials}
-                                 </span>
-                               </button>
-                             )}
-                             <div className="bg-white/5 border border-white/10 px-3 py-1.5 rounded-xl flex items-center gap-1.5">
-                                 <span className="text-[11px] font-bold text-white/50 uppercase tracking-wider">
-                                   {entry.batch}-{entry.section}{entry.labSection ? `(${entry.labSection})` : ''}
-                                 </span>
-                             </div>
+                        );
+                      }
+
+                      const entry = item.data as ClassEntry;
+                      const cIndex = idx % GRADIENTS.length;
+                      const gradient = GRADIENTS[cIndex];
+
+                      return (
+                        <motion.div 
+                          key={entry.id} 
+                          initial={{ opacity: 0, y: 10 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{ delay: idx * 0.05 }}
+                          className="flex h-[132px] relative overflow-hidden rounded-[32px] group bg-white/5 border border-white/10 backdrop-blur-xl shadow-[0_8px_30px_rgb(0,0,0,0.12)]"
+                        >
+                          {/* Left Time Column with Gradient */}
+                          <div className={`w-[90px] flex-shrink-0 flex flex-col items-center justify-center bg-gradient-to-b ${gradient} text-white relative`}>
+                            <div className="absolute inset-0 bg-black/10" />
+                            <span className="text-[11px] font-black relative z-10 drop-shadow-md text-center px-1">{formatTime(entry.startTime)}</span>
+                            <div className="w-1.5 h-6 bg-white/40 my-2 rounded-full relative z-10 shadow-inner" />
+                            <span className="text-[11px] font-black relative z-10 drop-shadow-md text-center px-1">{formatTime(entry.endTime)}</span>
                           </div>
-                        </div>
-                      </motion.div>
-                    );
-                  })
+                          
+                          {/* Right Detail Column */}
+                          <div className="flex-1 p-4 sm:p-5 flex flex-col justify-between relative overflow-hidden">
+                            <div className="flex justify-between items-start gap-2">
+                              <h3 className="text-[15px] sm:text-base font-black text-white leading-tight pr-2 drop-shadow-sm line-clamp-2">
+                                {entry.courseName || entry.courseCode}
+                              </h3>
+                              <div className="flex flex-col items-end flex-shrink-0 bg-white/5 p-2 rounded-2xl border border-white/10">
+                                <MapPin className="w-4 h-4 text-white/50 mb-1" />
+                                <span className="text-[12px] sm:text-[13px] font-black text-white">{entry.rawRoom || entry.room}</span>
+                              </div>
+                            </div>
+                            
+                            <div className="flex items-center gap-2 mt-auto overflow-x-auto no-scrollbar">
+                               {((entry as any).facultyCode || entry.teacherInitials) && (
+                                 <button 
+                                   onClick={() => setSelectedTeacher((entry as any).facultyCode || entry.teacherInitials)}
+                                   className="flex-shrink-0 bg-white/10 hover:bg-white/20 transition-colors border border-white/10 px-3 py-1.5 rounded-xl flex items-center gap-1.5 shadow-sm active:scale-95"
+                                 >
+                                   <span className="text-[11px] font-black text-white/90 uppercase tracking-wider">
+                                     {(entry as any).facultyCode || entry.teacherInitials}
+                                   </span>
+                                 </button>
+                               )}
+                               <div className="flex-shrink-0 bg-white/5 border border-white/10 px-3 py-1.5 rounded-xl flex items-center gap-1.5">
+                                   <span className="text-[11px] font-bold text-white/50 uppercase tracking-wider whitespace-nowrap">
+                                     {entry.batch}-{entry.section}{entry.labSection ? `(${entry.labSection})` : ''}
+                                   </span>
+                               </div>
+                            </div>
+                          </div>
+                        </motion.div>
+                      );
+                    })}
+                  </div>
                 )}
               </div>
             </motion.div>
