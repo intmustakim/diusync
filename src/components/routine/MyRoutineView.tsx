@@ -3,11 +3,12 @@
 import { useMemo, useState } from "react";
 import { formatTime, timeToMinutes, dayIndex } from "@/lib/normalize";
 import type { ClassEntry, Teacher } from "@/lib/types";
-import { Settings, Download, MapPin, RefreshCw, Coffee } from "lucide-react";
+import { MapPin, RefreshCw, Coffee, Download } from "lucide-react";
 import { RelaxMascot } from "./RelaxMascot";
 import { RoutineGrid } from "@/components/RoutineGrid"; 
 import { motion, AnimatePresence } from "framer-motion";
 import { TeacherProfilePopup } from "./TeacherProfilePopup";
+import html2canvas from "html2canvas";
 
 function groupByDay(classes: ClassEntry[]) {
   const groups = new Map<string, ClassEntry[]>();
@@ -51,7 +52,22 @@ export function MyRoutineView({
   onSettings?: () => void;
 }) {
   const [mode, setMode] = useState<"daily" | "weekly">("daily");
-  const [selectedTeacher, setSelectedTeacher] = useState<string | null>(null);
+  const [selectedTeacher, setSelectedTeacher] = useState<{ initials: string, color: string } | null>(null);
+  
+  const handleDownload = async () => {
+    const element = document.getElementById("routine-capture-area");
+    if (!element) return;
+    try {
+      const canvas = await html2canvas(element, { backgroundColor: "#1a1b23", scale: 2 });
+      const dataUrl = canvas.toDataURL("image/png");
+      const link = document.createElement("a");
+      link.download = `diu-routine-${departmentName}-${semester}.png`;
+      link.href = dataUrl;
+      link.click();
+    } catch (err) {
+      console.error("Failed to download routine", err);
+    }
+  };
   
   const today = new Date();
   const [selectedDate, setSelectedDate] = useState(today);
@@ -99,14 +115,8 @@ export function MyRoutineView({
   }, [dailyClasses]);
 
   return (
-    <div className="w-full max-w-5xl mx-auto min-h-screen pb-24 font-sans relative overflow-hidden bg-[#0a0a0f]">
-      {/* Immersive Background */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[40%] bg-purple-600/30 blur-[120px] rounded-full mix-blend-screen" />
-        <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[40%] bg-blue-600/20 blur-[120px] rounded-full mix-blend-screen" />
-      </div>
-
-      <div className="relative z-10">
+    <div className="w-full max-w-5xl mx-auto min-h-screen pb-24 font-sans relative overflow-hidden bg-[#1a1b23]">
+      <div className="relative z-10" id="routine-capture-area">
         {/* Header */}
         <header className="px-5 pt-8 pb-6">
           <div className="flex items-start justify-between">
@@ -202,7 +212,7 @@ export function MyRoutineView({
                       </p>
                     )}
                   </div>
-                  <button className="w-10 h-10 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-white/70 transition-all backdrop-blur-md">
+                  <button onClick={handleDownload} className="w-10 h-10 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-white/70 transition-all backdrop-blur-md">
                     <Download className="w-4 h-4" />
                   </button>
                 </div>
@@ -276,16 +286,16 @@ export function MyRoutineView({
                               <h3 className="text-[15px] sm:text-base font-black text-white leading-tight pr-2 drop-shadow-sm line-clamp-2">
                                 {entry.courseName || entry.courseCode}
                               </h3>
-                              <div className="flex flex-col items-end flex-shrink-0 bg-white/5 p-2 rounded-2xl border border-white/10">
-                                <MapPin className="w-4 h-4 text-white/50 mb-1" />
-                                <span className="text-[12px] sm:text-[13px] font-black text-white">{entry.rawRoom || entry.room}</span>
+                              <div className="flex items-center gap-1.5 flex-shrink-0 bg-white/5 px-2.5 py-1 rounded-full border border-white/10">
+                                <MapPin className="w-3.5 h-3.5 text-white/50" />
+                                <span className="text-[12px] font-bold text-white/80">{entry.rawRoom || entry.room}</span>
                               </div>
                             </div>
                             
                             <div className="flex items-center gap-2 mt-auto overflow-x-auto no-scrollbar">
                                {((entry as any).facultyCode || entry.teacherInitials) && (
                                  <button 
-                                   onClick={() => setSelectedTeacher((entry as any).facultyCode || entry.teacherInitials)}
+                                   onClick={() => setSelectedTeacher({ initials: (entry as any).facultyCode || entry.teacherInitials, color: gradient })}
                                    className="flex-shrink-0 bg-white/10 hover:bg-white/20 transition-colors border border-white/10 px-3 py-1.5 rounded-xl flex items-center gap-1.5 shadow-sm active:scale-95"
                                  >
                                    <span className="text-[11px] font-black text-white/90 uppercase tracking-wider">
@@ -331,7 +341,7 @@ export function MyRoutineView({
                       </p>
                     )}
                   </div>
-                  <button className="w-10 h-10 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-white/70 transition-all backdrop-blur-md">
+                  <button onClick={handleDownload} className="w-10 h-10 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-white/70 transition-all backdrop-blur-md">
                     <Download className="w-4 h-4" />
                   </button>
                 </div>
@@ -351,7 +361,8 @@ export function MyRoutineView({
       <AnimatePresence>
         {selectedTeacher && teachers && (
           <TeacherProfilePopup 
-            teacherInitials={selectedTeacher}
+            teacherInitials={selectedTeacher.initials}
+            colorClass={selectedTeacher.color}
             teachers={teachers}
             onClose={() => setSelectedTeacher(null)}
           />
