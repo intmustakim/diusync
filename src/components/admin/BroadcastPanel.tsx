@@ -1,0 +1,209 @@
+import { useState } from "react";
+import { Plus, Trash2, Edit2, CheckCircle2, XCircle, Info, AlertTriangle } from "lucide-react";
+import { useBroadcasts, dbWrite } from "@/lib/db";
+import { Card, Panel } from "./ui";
+import type { Broadcast } from "@/lib/types";
+
+export function BroadcastPanel() {
+  const { broadcasts, loading } = useBroadcasts();
+  const [isEditing, setIsEditing] = useState<Partial<Broadcast> | null>(null);
+
+  const handleSave = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!isEditing || !isEditing.title || !isEditing.message) return;
+
+    try {
+      await dbWrite.saveBroadcast({
+        title: isEditing.title,
+        message: isEditing.message,
+        type: isEditing.type || "info",
+        createdAt: isEditing.createdAt || Date.now(),
+        active: isEditing.active ?? true,
+        ...(isEditing.id ? { id: isEditing.id } : {}),
+      });
+      setIsEditing(null);
+    } catch (err) {
+      console.error("Failed to save broadcast:", err);
+      alert("Failed to save broadcast");
+    }
+  };
+
+  const handleDelete = async (id: string) => {
+    if (!confirm("Are you sure you want to delete this broadcast?")) return;
+    try {
+      await dbWrite.deleteBroadcast(id);
+    } catch (err) {
+      console.error("Failed to delete broadcast:", err);
+      alert("Failed to delete broadcast");
+    }
+  };
+
+  const toggleActive = async (broadcast: Broadcast) => {
+    try {
+      await dbWrite.saveBroadcast({
+        ...broadcast,
+        active: !broadcast.active,
+      });
+    } catch (err) {
+      console.error("Failed to toggle broadcast status:", err);
+      alert("Failed to toggle broadcast status");
+    }
+  };
+
+  if (loading) {
+    return <div className="p-8 text-center text-white/50">Loading broadcasts...</div>;
+  }
+
+  return (
+    <Panel
+      title="Broadcast Messages"
+      description="Send and manage notifications to all users."
+      action={
+        <button
+          onClick={() => setIsEditing({ type: "info", active: true })}
+          className="flex items-center gap-2 rounded-xl bg-blue-500/20 px-4 py-2 text-sm font-bold text-blue-400 hover:bg-blue-500/30"
+        >
+          <Plus className="h-4 w-4" />
+          New Broadcast
+        </button>
+      }
+    >
+      <div className="space-y-4">
+        {isEditing && (
+          <form onSubmit={handleSave} className="space-y-4 rounded-xl border border-border/50 bg-[#16181d] p-6">
+            <h3 className="text-lg font-bold text-white">
+              {isEditing.id ? "Edit Broadcast" : "New Broadcast"}
+            </h3>
+            
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div className="space-y-2">
+                <label className="text-sm font-medium text-white/70">Title</label>
+                <input
+                  required
+                  type="text"
+                  value={isEditing.title || ""}
+                  onChange={(e) => setIsEditing({ ...isEditing, title: e.target.value })}
+                  className="w-full rounded-xl border border-white/10 bg-black/20 px-4 py-2 text-white placeholder:text-white/20 focus:border-blue-500/50 focus:outline-none"
+                  placeholder="e.g. System Maintenance"
+                />
+              </div>
+
+              <div className="space-y-2">
+                <label className="text-sm font-medium text-white/70">Type</label>
+                <select
+                  value={isEditing.type || "info"}
+                  onChange={(e) => setIsEditing({ ...isEditing, type: e.target.value as any })}
+                  className="w-full rounded-xl border border-white/10 bg-black/20 px-4 py-2 text-white focus:border-blue-500/50 focus:outline-none"
+                >
+                  <option value="info">Info</option>
+                  <option value="success">Success</option>
+                  <option value="warning">Warning</option>
+                </select>
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <label className="text-sm font-medium text-white/70">Message</label>
+              <textarea
+                required
+                value={isEditing.message || ""}
+                onChange={(e) => setIsEditing({ ...isEditing, message: e.target.value })}
+                rows={3}
+                className="w-full rounded-xl border border-white/10 bg-black/20 px-4 py-2 text-white placeholder:text-white/20 focus:border-blue-500/50 focus:outline-none"
+                placeholder="Message content..."
+              />
+            </div>
+
+            <div className="flex items-center gap-2">
+              <input
+                type="checkbox"
+                id="active"
+                checked={isEditing.active ?? true}
+                onChange={(e) => setIsEditing({ ...isEditing, active: e.target.checked })}
+                className="h-4 w-4 rounded border-gray-300 bg-gray-100 text-blue-600 focus:ring-2 focus:ring-blue-500"
+              />
+              <label htmlFor="active" className="text-sm font-medium text-white/70">
+                Active (Users will see this immediately)
+              </label>
+            </div>
+
+            <div className="flex justify-end gap-3 pt-4">
+              <button
+                type="button"
+                onClick={() => setIsEditing(null)}
+                className="rounded-xl px-4 py-2 text-sm font-bold text-white/50 hover:bg-white/5 hover:text-white"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                className="rounded-xl bg-blue-600 px-4 py-2 text-sm font-bold text-white hover:bg-blue-700"
+              >
+                Save Broadcast
+              </button>
+            </div>
+          </form>
+        )}
+
+        <div className="grid gap-4">
+          {broadcasts.length === 0 ? (
+            <div className="rounded-xl border border-white/5 bg-white/5 p-8 text-center text-sm text-white/40">
+              No broadcasts found. Click "New Broadcast" to create one.
+            </div>
+          ) : (
+            broadcasts.map((b) => (
+              <Card key={b.id} className={`flex items-start justify-between gap-4 p-5 ${b.active ? 'border-white/10' : 'border-white/5 opacity-60'}`}>
+                <div className="flex items-start gap-4">
+                  <div className={`mt-1 rounded-full p-2 ${
+                    b.type === 'info' ? 'bg-blue-500/20 text-blue-400' :
+                    b.type === 'warning' ? 'bg-amber-500/20 text-amber-400' :
+                    'bg-emerald-500/20 text-emerald-400'
+                  }`}>
+                    {b.type === 'info' ? <Info className="h-5 w-5" /> :
+                     b.type === 'warning' ? <AlertTriangle className="h-5 w-5" /> :
+                     <CheckCircle2 className="h-5 w-5" />}
+                  </div>
+                  <div>
+                    <h4 className="font-bold text-white">{b.title}</h4>
+                    <p className="mt-1 text-sm text-white/60">{b.message}</p>
+                    <div className="mt-2 flex items-center gap-3 text-[11px] font-medium text-white/40">
+                      <span>{new Date(b.createdAt).toLocaleString()}</span>
+                      <span>•</span>
+                      <span className={b.active ? 'text-emerald-400' : 'text-amber-400'}>
+                        {b.active ? 'Active' : 'Inactive'}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex flex-col gap-2 sm:flex-row">
+                  <button
+                    onClick={() => toggleActive(b)}
+                    className="flex items-center gap-2 rounded-lg p-2 text-white/50 hover:bg-white/5 hover:text-white"
+                    title={b.active ? 'Deactivate' : 'Activate'}
+                  >
+                    {b.active ? <XCircle className="h-4 w-4" /> : <CheckCircle2 className="h-4 w-4" />}
+                  </button>
+                  <button
+                    onClick={() => setIsEditing(b)}
+                    className="flex items-center gap-2 rounded-lg p-2 text-blue-400/50 hover:bg-blue-500/10 hover:text-blue-400"
+                    title="Edit"
+                  >
+                    <Edit2 className="h-4 w-4" />
+                  </button>
+                  <button
+                    onClick={() => handleDelete(b.id)}
+                    className="flex items-center gap-2 rounded-lg p-2 text-red-400/50 hover:bg-red-500/10 hover:text-red-400"
+                    title="Delete"
+                  >
+                    <Trash2 className="h-4 w-4" />
+                  </button>
+                </div>
+              </Card>
+            ))
+          )}
+        </div>
+      </div>
+    </Panel>
+  );
+}

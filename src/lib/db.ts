@@ -237,6 +237,18 @@ export function useVersionsMeta(department?: string): {
   return { versions, loading };
 }
 
+export function useBroadcasts(): {
+  broadcasts: Broadcast[];
+  loading: boolean;
+} {
+  const { data, loading } = useDbValue<Record<string, Broadcast>>("broadcasts");
+  const broadcasts = useMemo(() => {
+    if (!data) return [];
+    return Object.values(data).sort((a, b) => b.createdAt - a.createdAt);
+  }, [data]);
+  return { broadcasts, loading };
+}
+
 /** Global statistics calculated from all active routines across all departments. */
 export function useGlobalStats(): {
   totalBatches: number;
@@ -717,6 +729,21 @@ export const dbWrite = {
   saveAdmin: (uid: string, data: Record<string, unknown>) => {
     return set(ref(db, `admins/${uid}`), data);
   },
+  saveBroadcast: (broadcast: Omit<Broadcast, "id"> & { id?: string }) => {
+    const id = broadcast.id || (push(ref(db, "broadcasts")).key as string);
+    const { id: _, ...rest } = broadcast;
+    void _;
+
+    const clean = Object.fromEntries(
+      Object.entries({ ...rest, id }).map(([key, value]) => [
+        key,
+        value === undefined ? null : value,
+      ]),
+    );
+
+    return set(ref(db, `broadcasts/${id}`), clean);
+  },
+  deleteBroadcast: (id: string) => remove(ref(db, `broadcasts/${id}`)),
   deleteAdmin: (uid: string) => {
     return remove(ref(db, `admins/${uid}`));
   },

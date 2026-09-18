@@ -20,6 +20,7 @@ import {
   Hammer,
   Tag,
   ShieldCheck,
+  Radio,
 } from "lucide-react";
 import type { User } from "firebase/auth";
 import { adminAuth, type AdminRole } from "@/lib/auth";
@@ -36,6 +37,7 @@ import { FacultyPanel } from "./FacultyPanel";
 import { ContributorsPanel } from "./ContributorsPanel";
 import { MaintenancePanel } from "./MaintenancePanel";
 import { PromotionPanel } from "./PromotionPanel";
+import { BroadcastPanel } from "./BroadcastPanel";
 import UsersPanel from "./UsersPanel";
 import { AdminButton, Card, Panel, Stat } from "./ui";
 import {
@@ -67,6 +69,7 @@ export const TABS = [
   { key: "maintenance", label: "Maintenance", icon: Hammer },
   { key: "promotion", label: "Promotion", icon: Tag },
   { key: "users", label: "Admins & Users", icon: ShieldCheck },
+  { key: "broadcasts", label: "Broadcasts", icon: Radio },
   { key: "settings", label: "Settings", icon: Settings },
 ] as const;
 
@@ -89,7 +92,7 @@ export function AdminShell({ tab, user, role }: { tab: TabKey; user: User, role:
   // Which tabs require fullControl? (everything except routine, documents, versions, dashboard, faculty, review)
   const fullControlRequiredTabs = [
     "parser", "departments", "contributors", "menu-manager", 
-    "content", "appearance", "maintenance", "promotion", "settings"
+    "content", "appearance", "maintenance", "promotion", "broadcasts", "settings"
   ];
 
   const visibleTabs = TABS.filter((t) => {
@@ -222,6 +225,7 @@ export function AdminShell({ tab, user, role }: { tab: TabKey; user: User, role:
           {tab === "maintenance" && (role.fullControl || role.canManageAdmins) ? <MaintenancePanel /> : null}
           {tab === "promotion" && (role.fullControl || role.canManageAdmins) ? <PromotionPanel /> : null}
           {tab === "users" && role.canManageAdmins ? <UsersPanel /> : null}
+          {tab === "broadcasts" && (role.fullControl || role.canManageAdmins) ? <BroadcastPanel /> : null}
           {tab === "settings" && (role.fullControl || role.canManageAdmins) ? (
             <SettingsPanel email={user.email ?? ""} uid={user.uid} />
           ) : null}
