@@ -136,10 +136,10 @@ export function SettingsDrawer({ isOpen, onClose }: SettingsDrawerProps) {
                   </div>
                 </div>
 
-                <div className="p-6 rounded-2xl bg-[#141620] border border-border/10 shadow-inner">
+                <div className="p-6 rounded-2xl bg-slate-100 dark:bg-[#141620] border border-border/10 shadow-inner">
                   <div className="flex justify-between items-center mb-6">
-                    <Label className="text-xs font-bold tracking-wider text-muted-foreground uppercase">Font Size</Label>
-                    <div className="px-3 py-1 bg-indigo-500/20 text-indigo-400 rounded-lg text-sm font-semibold">
+                    <Label className="text-xs font-bold tracking-wider text-slate-500 dark:text-muted-foreground uppercase">Font Size</Label>
+                    <div className="px-3 py-1 bg-indigo-500/10 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 rounded-lg text-sm font-semibold">
                       {fontScale}%
                     </div>
                   </div>
@@ -151,15 +151,15 @@ export function SettingsDrawer({ isOpen, onClose }: SettingsDrawerProps) {
                       min={1} 
                       step={1}
                       onValueChange={(vals) => setFontScale(vals[0])}
-                      className="py-4 cursor-pointer [&_[role=slider]]:bg-indigo-500 [&_[role=slider]]:border-indigo-500 [&_[role=slider]]:h-5 [&_[role=slider]]:w-5 [&_[role=slider]]:shadow-[0_0_10px_rgba(99,102,241,0.5)] [&_[role=track]]:bg-slate-800 [&_[role=track]]:h-2 [&_[data-orientation=horizontal]_>_span_>_span]:bg-indigo-500"
+                      className="py-4 cursor-pointer [&_[role=slider]]:bg-indigo-500 [&_[role=slider]]:border-indigo-500 [&_[role=slider]]:h-5 [&_[role=slider]]:w-5 [&_[role=slider]]:shadow-[0_0_10px_rgba(99,102,241,0.5)] [&_[role=track]]:bg-slate-300 dark:[&_[role=track]]:bg-slate-800 [&_[role=track]]:h-2 [&_[data-orientation=horizontal]_>_span_>_span]:bg-indigo-500"
                     />
                     
                     {/* Tick marks */}
                     <div className="flex justify-between mt-2 px-[4px]">
                       {[1, 25, 50, 75, 100].map(tick => (
                         <div key={tick} className="flex flex-col items-center">
-                          <div className="h-2 w-[1px] bg-slate-600 mb-1"></div>
-                          <span className="text-[10px] text-slate-400 font-medium">{tick}</span>
+                          <div className="h-2 w-[1px] bg-slate-300 dark:bg-slate-600 mb-1"></div>
+                          <span className="text-[10px] text-slate-500 dark:text-slate-400 font-medium">{tick}</span>
                         </div>
                       ))}
                     </div>

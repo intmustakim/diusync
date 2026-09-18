@@ -6,7 +6,7 @@ export function PromotionSection({ promotion }: { promotion: Required<SiteConfig
 
   return (
     <div className="mx-auto mt-12 w-full max-w-4xl px-4 sm:mt-16">
-      <div className="overflow-hidden rounded-[2rem] border border-border/50 bg-[#1C1E26] shadow-2xl">
+      <div className="overflow-hidden rounded-[2rem] border border-border/50 bg-white dark:bg-[#1C1E26] shadow-2xl">
         {/* Banner Image */}
         {promotion.imageUrl && (
           <div className="w-full">
@@ -39,12 +39,12 @@ export function PromotionSection({ promotion }: { promotion: Required<SiteConfig
           {/* Text Content */}
           <div className="mb-6 space-y-3">
             {promotion.title && (
-              <h2 className="text-lg font-bold tracking-tight text-white sm:text-xl">
+              <h2 className="text-lg font-bold tracking-tight text-slate-900 dark:text-white sm:text-xl">
                 {promotion.title}
               </h2>
             )}
             {promotion.description && (
-              <p className="text-sm leading-relaxed text-gray-300 sm:text-base max-w-3xl">
+              <p className="text-sm leading-relaxed text-slate-600 dark:text-gray-300 sm:text-base max-w-3xl">
                 {promotion.description}
               </p>
             )}
