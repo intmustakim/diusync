@@ -55,6 +55,7 @@ export default function MyRoutinePage() {
         <MyRoutineView 
           classes={classes}
           departmentName={department.name}
+          departmentId={department.id}
           batch={batch}
           section={sectionKey}
           semester={meta?.semester || ""}

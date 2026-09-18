@@ -38,6 +38,7 @@ const GRADIENTS = [
 export function MyRoutineView({
   classes,
   departmentName,
+  departmentId,
   batch,
   section,
   semester,
@@ -48,6 +49,7 @@ export function MyRoutineView({
 }: {
   classes: ClassEntry[];
   departmentName: string;
+  departmentId: string;
   batch?: string;
   section?: string;
   semester: string;
@@ -57,7 +59,7 @@ export function MyRoutineView({
   onSettings?: () => void;
 }) {
   const [mode, setMode] = useState<"daily" | "weekly">("daily");
-  const [selectedTeacher, setSelectedTeacher] = useState<{ initials: string, color: string } | null>(null);
+  const [selectedTeacher, setSelectedTeacher] = useState<{ initials: string, color: string, departmentId?: string } | null>(null);
   const [isDownloading, setIsDownloading] = useState(false);
   
   const handleDownload = async () => {
@@ -317,7 +319,7 @@ export function MyRoutineView({
                             <div className="flex items-center gap-2 mt-auto overflow-x-auto no-scrollbar">
                                {((entry as any).facultyCode || entry.teacherInitials) && (
                                  <button 
-                                   onClick={() => setSelectedTeacher({ initials: (entry as any).facultyCode || entry.teacherInitials, color: gradient })}
+                                   onClick={() => setSelectedTeacher({ initials: (entry as any).facultyCode || entry.teacherInitials, color: gradient, departmentId: entry.department || departmentId })}
                                    className="flex-shrink-0 bg-white/10 hover:bg-white/20 transition-colors border border-white/10 px-3 py-1.5 rounded-xl flex items-center gap-1.5 shadow-sm active:scale-95"
                                  >
                                    <span className="text-[11px] font-black text-white/90 uppercase tracking-wider">
@@ -388,6 +390,7 @@ export function MyRoutineView({
         {selectedTeacher && teachers && (
           <TeacherProfilePopup 
             teacherInitials={selectedTeacher.initials}
+            departmentId={selectedTeacher.departmentId}
             colorClass={selectedTeacher.color}
             teachers={teachers}
             onClose={() => setSelectedTeacher(null)}

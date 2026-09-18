@@ -6,16 +6,26 @@ import type { Teacher } from "@/lib/types";
 
 interface TeacherProfilePopupProps {
   teacherInitials: string;
+  departmentId?: string;
   colorClass?: string;
   teachers: Teacher[];
   onClose: () => void;
 }
 
-export function TeacherProfilePopup({ teacherInitials, colorClass = "from-purple-500 to-indigo-600", teachers, onClose }: TeacherProfilePopupProps) {
-  // Find the teacher by initials, defaulting to a placeholder if not found
-  const teacher = teachers.find(
-    (t) => t.initial?.toLowerCase() === teacherInitials?.toLowerCase()
-  );
+export function TeacherProfilePopup({ teacherInitials, departmentId, colorClass = "from-purple-500 to-indigo-600", teachers, onClose }: TeacherProfilePopupProps) {
+  // Find the teacher by initials and department first
+  let teacher = departmentId 
+    ? teachers.find(
+        (t) => t.initial?.toLowerCase() === teacherInitials?.toLowerCase() && t.department?.toLowerCase() === departmentId.toLowerCase()
+      )
+    : undefined;
+
+  // Fallback to just matching initials if no department match
+  if (!teacher) {
+    teacher = teachers.find(
+      (t) => t.initial?.toLowerCase() === teacherInitials?.toLowerCase()
+    );
+  }
 
   const name = teacher?.name || "Unknown Teacher";
   const designation = teacher?.designation || "Lecturer";
