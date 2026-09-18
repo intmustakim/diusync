@@ -48,6 +48,7 @@ import { VersionNotifier } from "@/components/VersionNotifier";
 import { MobileNav } from "@/components/MobileNav";
 import { PreferencesProvider } from "@/lib/preferences";
 import { GlobalHeader } from "@/components/GlobalHeader";
+import NextTopLoader from "nextjs-toploader";
 
 export default function RootLayout({
   children,
@@ -63,6 +64,7 @@ export default function RootLayout({
           inter.variable
         )}
       >
+        <NextTopLoader color="hsl(var(--primary))" showSpinner={false} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
