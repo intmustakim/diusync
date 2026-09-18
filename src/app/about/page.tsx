@@ -144,32 +144,42 @@ export default function About() {
 
               {/* Dynamic Contributors (excluding leads) */}
               {contributors.filter(c => !c.isLead).map((contributor) => (
-                <div key={contributor.id} className="bg-card border border-border/50 rounded-2xl p-6 shadow-sm flex flex-col sm:flex-row gap-6 items-center sm:items-start hover:border-border transition-colors">
-                  <div className="h-20 w-20 shrink-0 rounded-full overflow-hidden border border-border bg-secondary flex items-center justify-center text-2xl font-bold text-muted-foreground">
+                <div key={contributor.id} className="group relative bg-card border border-border/50 hover:border-primary/30 rounded-3xl p-6 sm:p-8 shadow-sm hover:shadow-xl hover:shadow-primary/5 active:scale-[0.98] transition-all duration-300 flex flex-col sm:flex-row gap-6 sm:gap-8 items-center sm:items-start overflow-hidden">
+                  <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full blur-[50px] pointer-events-none group-hover:bg-primary/10 transition-colors duration-500" />
+                  
+                  <div className="relative h-24 w-24 sm:h-28 sm:w-28 shrink-0 rounded-[1.5rem] overflow-hidden border-2 border-background bg-secondary shadow-md flex items-center justify-center text-4xl font-black text-muted-foreground transition-transform duration-500 group-hover:-translate-y-1 group-hover:shadow-lg">
                     {contributor.imageUrl ? (
-                      <img src={contributor.imageUrl} alt={contributor.name} className="h-full w-full object-cover" />
+                      <img src={contributor.imageUrl} alt={contributor.name} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" />
                     ) : (
                       (contributor.name || "?").charAt(0).toUpperCase()
                     )}
                   </div>
-                  <div className="text-center sm:text-left flex-1">
-                    <div className="inline-block px-2.5 py-0.5 rounded-full bg-secondary text-secondary-foreground text-xs font-medium mb-2">
+                  
+                  <div className="text-center sm:text-left flex-1 z-10 pt-1">
+                    <div className="inline-block px-3 py-1 rounded-full bg-secondary border border-border/50 text-secondary-foreground text-[10px] sm:text-xs font-bold tracking-wider uppercase mb-3 shadow-sm">
                       {contributor.role}
                     </div>
-                    <h3 className="text-lg font-bold mb-3">{contributor.name}</h3>
-                    <div className="flex items-center justify-center sm:justify-start gap-3">
+                    <h3 className="text-xl sm:text-2xl font-bold mb-2 group-hover:text-primary transition-colors">{contributor.name}</h3>
+                    
+                    {contributor.description && (
+                      <p className="text-sm text-muted-foreground mb-4 leading-relaxed line-clamp-3 italic">
+                        "{contributor.description}"
+                      </p>
+                    )}
+                    
+                    <div className="flex flex-wrap items-center justify-center sm:justify-start gap-3 mt-auto pt-2">
                       {contributor.githubUrl && (
-                        <a href={contributor.githubUrl} target="_blank" rel="noreferrer" className="text-muted-foreground hover:text-foreground transition-colors p-1 bg-secondary/50 rounded-md">
+                        <a href={contributor.githubUrl} target="_blank" rel="noreferrer" className="flex items-center justify-center h-10 w-10 text-muted-foreground hover:text-foreground hover:bg-secondary border border-transparent hover:border-border rounded-xl transition-all shadow-sm hover:shadow-md">
                           <Code className="h-4 w-4" />
                         </a>
                       )}
                       {contributor.linkedinUrl && (
-                        <a href={contributor.linkedinUrl} target="_blank" rel="noreferrer" className="text-[#0077b5] hover:opacity-80 transition-opacity p-1 bg-[#0077b5]/10 rounded-md">
+                        <a href={contributor.linkedinUrl} target="_blank" rel="noreferrer" className="flex items-center justify-center h-10 w-10 text-[#0077b5] bg-[#0077b5]/5 hover:bg-[#0077b5]/10 border border-transparent hover:border-[#0077b5]/20 rounded-xl transition-all shadow-sm hover:shadow-md">
                           <Briefcase className="h-4 w-4" />
                         </a>
                       )}
                       {contributor.portfolioUrl && (
-                        <a href={contributor.portfolioUrl} target="_blank" rel="noreferrer" className="text-primary hover:opacity-80 transition-opacity p-1 bg-primary/10 rounded-md">
+                        <a href={contributor.portfolioUrl} target="_blank" rel="noreferrer" className="flex items-center justify-center h-10 w-10 text-primary bg-primary/5 hover:bg-primary/10 border border-transparent hover:border-primary/20 rounded-xl transition-all shadow-sm hover:shadow-md">
                           <ExternalLink className="h-4 w-4" />
                         </a>
                       )}
