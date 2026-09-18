@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: '*',
       allow: '/',
     },
-    sitemap: 'https://diusync.vercel.app/sitemap.xml',
+    sitemap: 'https://diusync.com/sitemap.xml',
   }
 }

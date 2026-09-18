@@ -15,14 +15,14 @@ export const metadata: Metadata = {
   authors: [{ name: "DIUSync" }],
   creator: "DIUSync",
   publisher: "DIUSync",
-  metadataBase: new URL("https://diusync.vercel.app"), // Placeholder, update to actual domain
+  metadataBase: new URL("https://diusync.com"), // Placeholder, update to actual domain
   alternates: {
     canonical: '/',
   },
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://diusync.vercel.app",
+    url: "https://diusync.com",
     title: "DIUSync - DIU Routine & Academic Dashboard",
     description: "Smart class routines, academic dashboard, faculty info, and empty rooms for Daffodil International University.",
     siteName: "DIUSync",
@@ -70,10 +70,10 @@ export default function RootLayout({
               "@context": "https://schema.org",
               "@type": "WebSite",
               "name": "DIUSync",
-              "url": "https://diusync.vercel.app/",
+              "url": "https://diusync.com/",
               "potentialAction": {
                 "@type": "SearchAction",
-                "target": "https://diusync.vercel.app/batches",
+                "target": "https://diusync.com/batches",
                 "query-input": "required name=search_term_string"
               }
             }),
@@ -86,7 +86,7 @@ export default function RootLayout({
               "@context": "https://schema.org",
               "@type": "Organization",
               "name": "DIUSync",
-              "url": "https://diusync.vercel.app/",
+              "url": "https://diusync.com/",
               "logo": "https://i.ibb.co/mFNWJmYW/favicon.png",
               "sameAs": []
             }),

@@ -3,49 +3,49 @@ import { MetadataRoute } from 'next'
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
-      url: 'https://diusync.vercel.app',
+      url: 'https://diusync.com',
       lastModified: new Date(),
       changeFrequency: 'daily',
       priority: 1,
     },
     {
-      url: 'https://diusync.vercel.app/batches',
+      url: 'https://diusync.com/batches',
       lastModified: new Date(),
       changeFrequency: 'daily',
       priority: 0.8,
     },
     {
-      url: 'https://diusync.vercel.app/faculty',
+      url: 'https://diusync.com/faculty',
       lastModified: new Date(),
       changeFrequency: 'weekly',
       priority: 0.8,
     },
     {
-      url: 'https://diusync.vercel.app/empty-rooms',
+      url: 'https://diusync.com/empty-rooms',
       lastModified: new Date(),
       changeFrequency: 'always',
       priority: 0.9,
     },
     {
-      url: 'https://diusync.vercel.app/menu',
+      url: 'https://diusync.com/menu',
       lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.5,
     },
     {
-      url: 'https://diusync.vercel.app/notes',
+      url: 'https://diusync.com/notes',
       lastModified: new Date(),
       changeFrequency: 'daily',
       priority: 0.7,
     },
     {
-      url: 'https://diusync.vercel.app/registered-courses',
+      url: 'https://diusync.com/registered-courses',
       lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.4,
     },
     {
-      url: 'https://diusync.vercel.app/routine/my-routine',
+      url: 'https://diusync.com/routine/my-routine',
       lastModified: new Date(),
       changeFrequency: 'always',
       priority: 0.9,

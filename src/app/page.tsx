@@ -53,10 +53,10 @@ export default function Home() {
             "@context": "https://schema.org",
             "@type": "WebSite",
             "name": "DIUSync",
-            "url": "https://diusync.vercel.app/",
+            "url": "https://diusync.com/",
             "potentialAction": {
               "@type": "SearchAction",
-              "target": "https://diusync.vercel.app/batches",
+              "target": "https://diusync.com/batches",
               "query-input": "required name=search_term_string"
             }
           }),
@@ -69,7 +69,7 @@ export default function Home() {
             "@context": "https://schema.org",
             "@type": "Organization",
             "name": "DIUSync",
-            "url": "https://diusync.vercel.app/",
+            "url": "https://diusync.com/",
             "logo": "https://i.ibb.co/mFNWJmYW/favicon.png",
             "sameAs": []
           }),
