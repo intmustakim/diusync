@@ -61,6 +61,35 @@ export default function RootLayout({
           inter.variable
         )}
       >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              "name": "DIUSync",
+              "url": "https://diusync.vercel.app/",
+              "potentialAction": {
+                "@type": "SearchAction",
+                "target": "https://diusync.vercel.app/batches",
+                "query-input": "required name=search_term_string"
+              }
+            }),
+          }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "Organization",
+              "name": "DIUSync",
+              "url": "https://diusync.vercel.app/",
+              "logo": "https://i.ibb.co/mFNWJmYW/favicon.png",
+              "sameAs": []
+            }),
+          }}
+        />
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
