@@ -39,7 +39,7 @@ export function PromotionSection({ promotion }: { promotion: Required<SiteConfig
           {/* Text Content */}
           <div className="mb-6 space-y-3">
             {promotion.title && (
-              <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+              <h2 className="text-xl font-bold tracking-tight text-white sm:text-2xl">
                 {promotion.title}
               </h2>
             )}
