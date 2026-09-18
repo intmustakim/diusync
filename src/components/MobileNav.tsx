@@ -10,7 +10,11 @@ export function MobileNav() {
   const pathname = usePathname();
   const { savedRoutine, savedTeacher } = usePersonalization();
 
-  const routineHref = "/routine";
+  const routineHref = savedRoutine 
+    ? `/routine/my-routine`
+    : savedTeacher
+      ? `/teacher/${encodeURIComponent(savedTeacher.department || "all")}/${encodeURIComponent(savedTeacher.initials)}`
+      : "/batches";
 
   const navItems = [
     { name: "Dashboard", href: "/", icon: LayoutGrid },

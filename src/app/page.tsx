@@ -120,7 +120,7 @@ export default function Home() {
               >
                 {savedRoutine && (
                   <Link 
-                    href={`/routine/${savedRoutine.department}/${savedRoutine.batch}/${savedRoutine.section.replace('-', '/')}`}
+                    href={`/routine/my-routine`}
                     className="group flex w-full sm:w-auto items-center gap-3 rounded-2xl border border-primary/30 bg-primary/5 px-5 py-3 hover:bg-primary/10 transition-colors hover:border-primary/50 shadow-sm"
                   >
                     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/20 text-primary">
