@@ -36,16 +36,16 @@ export default function RoutinePage() {
 
   const { departments } = useDepartments();
 
-  const { versionId: setupVersionId } = useLiveVersionId(setupDept || "swe");
+  const setupDepartmentObj = findDepartment(departments, setupDept || null);
+  const { versionId: setupVersionId } = useLiveVersionId(setupDepartmentObj?.id || "swe");
   const { directory: setupDirectory } = useDirectory(setupVersionId);
   const setupBatches = setupDirectory ? Object.keys(setupDirectory).sort((a,b) => b.localeCompare(a, undefined, {numeric: true})) : [];
   const setupSections = setupBatch && setupDirectory ? (setupDirectory[setupBatch] || []).sort() : [];
   
   // For the active saved routine view
-  const { versionId: myVersionId } = useLiveVersionId(savedRoutine?.department || "swe");
-  const { data: myVersionMeta } = useDbValue<RoutineVersionMeta>(myVersionId ? `routines/versions/${myVersionId}/metadata` : null);
-
   const department = findDepartment(departments, savedRoutine?.department || null);
+  const { versionId: myVersionId } = useLiveVersionId(department?.id || "swe");
+  const { data: myVersionMeta } = useDbValue<RoutineVersionMeta>(myVersionId ? `routines/versions/${myVersionId}/metadata` : null);
   const { classes } = useAllClasses(myVersionId);
 
   const myClasses = useMemo(() => {
