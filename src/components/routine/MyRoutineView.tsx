@@ -197,7 +197,7 @@ export function MyRoutineView({
             >
               {/* Date Strip */}
               <div className="px-5 mb-6">
-                <div className="flex justify-start md:justify-center items-center gap-3 overflow-x-auto pb-3 snap-x scrollbar-hide">
+                <div className="flex justify-start md:justify-center items-center gap-3 overflow-x-auto pt-2 pb-3 snap-x scrollbar-hide">
                   {dateStrip.map((d, i) => {
                     const isSelected = d.toDateString() === selectedDate.toDateString();
                     const dayNum = d.getDate();
