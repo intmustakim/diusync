@@ -4,7 +4,7 @@ import { useState, useMemo } from "react";
 import { motion } from "framer-motion";
 import { RefreshCw, Settings, Download, MapPin, User, Users, Coffee } from "lucide-react";
 import { usePersonalization } from "@/hooks/use-personalization";
-import { useLiveRoutine, useAllClasses, useDepartments, useLiveVersionId, useDirectory, useDbValue } from "@/lib/db";
+import { useLiveRoutine, useClasses, useDepartments, useLiveVersionId, useDirectory, useDbValue } from "@/lib/db";
 import { type RoutineVersionMeta } from "@/lib/types";
 import { findDepartment } from "@/lib/departments";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -46,18 +46,7 @@ export default function RoutinePage() {
   const department = findDepartment(departments, savedRoutine?.department || null);
   const { versionId: myVersionId } = useLiveVersionId(department?.id || "swe");
   const { data: myVersionMeta } = useDbValue<RoutineVersionMeta>(myVersionId ? `routines/versions/${myVersionId}/metadata` : null);
-  const { classes } = useAllClasses(myVersionId);
-
-  const myClasses = useMemo(() => {
-    if (!savedRoutine) return [];
-    return classes.filter(
-      (c) =>
-        c.batch === savedRoutine.batch &&
-        (c.section === savedRoutine.section ||
-          c.labSection === savedRoutine.section ||
-          savedRoutine.section.startsWith(c.section))
-    );
-  }, [classes, savedRoutine]);
+  const { classes: myClasses } = useClasses(myVersionId, savedRoutine?.batch || null, savedRoutine?.section || null);
 
   const [mode, setMode] = useState<"daily" | "weekly">("daily");
   
