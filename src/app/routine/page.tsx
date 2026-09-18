@@ -64,6 +64,17 @@ export default function RoutinePage() {
              .sort((a, b) => timeToMinutes(a.startTime) - timeToMinutes(b.startTime));
   }, [myClasses, selectedDayDbName]);
 
+  // Find unique timeslots for the weekly view
+  const timeSlots = useMemo(() => {
+    const slots = new Set<string>();
+    myClasses.forEach(c => {
+      slots.add(`${c.startTime}-${c.endTime}`);
+    });
+    return Array.from(slots).sort((a, b) => {
+      return timeToMinutes(a.split("-")[0]) - timeToMinutes(b.split("-")[0]);
+    });
+  }, [myClasses]);
+
   const handleSave = () => {
     if (setupDept && setupBatch && setupSection) {
       saveRoutine({
@@ -146,16 +157,6 @@ export default function RoutinePage() {
     );
   }
 
-  // Find unique timeslots for the weekly view
-  const timeSlots = useMemo(() => {
-    const slots = new Set<string>();
-    myClasses.forEach(c => {
-      slots.add(`${c.startTime}-${c.endTime}`);
-    });
-    return Array.from(slots).sort((a, b) => {
-      return timeToMinutes(a.split("-")[0]) - timeToMinutes(b.split("-")[0]);
-    });
-  }, [myClasses]);
 
   return (
     <div className="flex min-h-screen flex-col bg-[#1e1f22] text-white font-sans selection:bg-[#5865f2]/30">
