@@ -7,7 +7,7 @@ import { useAdminAuth } from "@/lib/auth";
 
 export default function SystemTab({ params }: { params: Promise<{ tab: string }> }) {
   const { tab } = use(params);
-  const { user, isAdmin, loading } = useAdminAuth();
+  const { user, isAdmin, role, loading } = useAdminAuth();
   const router = useRouter();
 
   useEffect(() => {
@@ -27,5 +27,5 @@ export default function SystemTab({ params }: { params: Promise<{ tab: string }>
   if (!isAdmin) return <AdminLogin denied uid={user.uid} />;
   if (!isTabKey(tab)) return null;
 
-  return <AdminShell tab={tab} user={user} />;
+  return <AdminShell tab={tab} user={user} role={role!} />;
 }

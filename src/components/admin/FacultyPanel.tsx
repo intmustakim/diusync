@@ -1,15 +1,28 @@
 import { useRef, useState } from "react";
 import { Card, Panel, AdminButton, Field } from "./ui";
-import { UploadCloud, Search, Loader2 } from "lucide-react";
+import { UploadCloud, Search, Loader2, Plus, Trash2, Mail, Phone, Link2 } from "lucide-react";
 import { toast } from "sonner";
 import { useTeachers, dbWrite, useDepartments } from "@/lib/db";
-import { SelectField } from "./ui";
+import { findDepartment } from "@/lib/departments";
+import type { Teacher } from "@/lib/types";
+import type { AdminRole } from "@/lib/auth";
 
-export function FacultyPanel() {
+const emptyDraft = {
+  initials: "",
+  name: "",
+  designation: "",
+  email: "",
+  phone: "",
+  personalWebsite: "",
+};
+
+export function FacultyPanel({ role }: { role: AdminRole }) {
   const [search, setSearch] = useState("");
   const [filterDept, setFilterDept] = useState("");
   const { teachers, loading } = useTeachers();
-  const { departments } = useDepartments();
+  const { departments: allDepartments } = useDepartments();
+  const departments = allDepartments.filter(d => role.fullControl || role.departments?.includes(d.id));
+  const [departmentId, setDepartmentId] = useState<string | null>(null);
   const [uploading, setUploading] = useState(false);
   const [syncing, setSyncing] = useState(false);
   const [uploadDept, setUploadDept] = useState("");

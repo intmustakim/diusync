@@ -14,6 +14,7 @@ import { detectConflicts } from "@/lib/routine-build";
 import { DAY_ORDER } from "@/lib/types";
 import type { ClassEntry } from "@/lib/types";
 import { AdminButton, Card, Field, Panel } from "./ui";
+import type { AdminRole } from "@/lib/auth";
 
 const emptyDraft = {
   day: "Saturday",
@@ -25,9 +26,11 @@ const emptyDraft = {
   room: "",
 };
 
-export function RoutineManagerPanel() {
-  const { departments } = useDepartments();
+export function RoutineManagerPanel({ role }: { role: AdminRole }) {
+  const { departments: allDepartments } = useDepartments();
+  const departments = allDepartments.filter(d => role.fullControl || role.departments?.includes(d.id));
   const [departmentId, setDepartmentId] = useState<string | null>(null);
+
   const department = findDepartment(departments, departmentId);
   const { versionId } = useActiveVersionId(department.id);
   const { versions } = useVersionsMeta(department.id);
@@ -67,25 +70,37 @@ export function RoutineManagerPanel() {
         <label htmlFor="routine-manager-department" className="text-sm font-medium">
           Department
         </label>
-        <select
-          id="routine-manager-department"
-          value={department.id}
-          onChange={(event) => {
-            setDepartmentId(event.target.value);
-            setBatch(null);
-            setSection(null);
-          }}
-          className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm sm:max-w-sm"
-        >
-          {departments.map((item) => (
-            <option key={item.id} value={item.id}>
-              {item.shortName ? `${item.shortName} — ${item.name}` : item.name}
-            </option>
-          ))}
-        </select>
+        {departments.length === 0 ? (
+          <p className="text-sm text-muted-foreground">You don't have access to any departments.</p>
+        ) : (
+          <select
+            id="routine-manager-department"
+            value={department.id}
+            onChange={(event) => {
+              setDepartmentId(event.target.value);
+              setBatch(null);
+              setSection(null);
+            }}
+            className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm sm:max-w-sm"
+          >
+            {departments.map((item) => (
+              <option key={item.id} value={item.id}>
+                {item.shortName ? `${item.shortName} — ${item.name}` : item.name}
+              </option>
+            ))}
+          </select>
+        )}
       </div>
     </Card>
   );
+
+  if (departments.length === 0) {
+    return (
+      <Panel title="Routine Manager">
+        {departmentPicker}
+      </Panel>
+    );
+  }
 
   if (!versionId) {
     return (

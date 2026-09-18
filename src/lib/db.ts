@@ -510,6 +510,34 @@ export function useMenuSections(): { menuSections: MenuSection[]; loading: boole
   return { menuSections, loading };
 }
 
+export interface AdminUserRecord {
+  id: string;
+  email?: string;
+  canManageAdmins?: boolean;
+  fullControl?: boolean;
+  departments?: string[];
+  createdAt?: number;
+}
+
+export function useAdminUsers(): { admins: AdminUserRecord[]; loading: boolean } {
+  const { data, loading } = useDbValue<Record<string, any>>("admins");
+  const admins = useMemo(() => {
+    if (!data) return [];
+    return Object.entries(data).map(([id, value]) => {
+      if (typeof value === "object" && value !== null) {
+        return { ...value, id } as AdminUserRecord;
+      }
+      // Legacy true value
+      return {
+        id,
+        canManageAdmins: true,
+        fullControl: true,
+      } as AdminUserRecord;
+    });
+  }, [data]);
+  return { admins, loading };
+}
+
 /* ------------------------------ writers ------------------------------ */
 
 export function useNotes(deviceId: string | null): {
@@ -685,4 +713,11 @@ export const dbWrite = {
     return set(ref(db, `notes/${deviceId}/${id}`), clean);
   },
   deleteNote: (deviceId: string, noteId: string) => remove(ref(db, `notes/${deviceId}/${noteId}`)),
+  
+  saveAdmin: (uid: string, data: Record<string, unknown>) => {
+    return set(ref(db, `admins/${uid}`), data);
+  },
+  deleteAdmin: (uid: string) => {
+    return remove(ref(db, `admins/${uid}`));
+  },
 };

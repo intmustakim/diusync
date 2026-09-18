@@ -19,9 +19,10 @@ import {
   Building2,
   Hammer,
   Tag,
+  ShieldCheck,
 } from "lucide-react";
 import type { User } from "firebase/auth";
-import { adminAuth } from "@/lib/auth";
+import { adminAuth, type AdminRole } from "@/lib/auth";
 import { DocumentsPanel } from "./DocumentsPanel";
 import { ReviewPanel } from "./ReviewPanel";
 import { RoutineManagerPanel } from "./RoutineManagerPanel";
@@ -35,6 +36,7 @@ import { FacultyPanel } from "./FacultyPanel";
 import { ContributorsPanel } from "./ContributorsPanel";
 import { MaintenancePanel } from "./MaintenancePanel";
 import { PromotionPanel } from "./PromotionPanel";
+import UsersPanel from "./UsersPanel";
 import { AdminButton, Card, Panel, Stat } from "./ui";
 import {
   useActiveVersionId,
@@ -64,6 +66,7 @@ export const TABS = [
   { key: "appearance", label: "Appearance & SEO", icon: Palette },
   { key: "maintenance", label: "Maintenance", icon: Hammer },
   { key: "promotion", label: "Promotion", icon: Tag },
+  { key: "users", label: "Admins & Users", icon: ShieldCheck },
   { key: "settings", label: "Settings", icon: Settings },
 ] as const;
 
@@ -75,7 +78,7 @@ export function isTabKey(value: string): value is TabKey {
   return TAB_KEYS.includes(value);
 }
 
-export function AdminShell({ tab, user }: { tab: TabKey; user: User }) {
+export function AdminShell({ tab, user, role }: { tab: TabKey; user: User, role: AdminRole }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const { draft, documentId } = useDraft();
 
@@ -83,9 +86,21 @@ export function AdminShell({ tab, user }: { tab: TabKey; user: User }) {
     setMenuOpen(false);
   }, [tab]);
 
+  // Which tabs require fullControl? (everything except routine, documents, versions, dashboard, faculty, review)
+  const fullControlRequiredTabs = [
+    "parser", "departments", "contributors", "menu-manager", 
+    "content", "appearance", "maintenance", "promotion", "settings"
+  ];
+
+  const visibleTabs = TABS.filter((t) => {
+    if (t.key === "users") return role.canManageAdmins;
+    if (fullControlRequiredTabs.includes(t.key)) return role.fullControl || role.canManageAdmins;
+    return true;
+  });
+
   const nav = (
     <nav className="flex-1 space-y-1 overflow-y-auto">
-      {TABS.map(({ key, label, icon: Icon }) => (
+      {visibleTabs.map(({ key, label, icon: Icon }) => (
         <Link
           key={key}
           href={`/main/system/${key}`}
@@ -102,16 +117,16 @@ export function AdminShell({ tab, user }: { tab: TabKey; user: User }) {
 
   return (
     <div className="flex min-h-screen bg-secondary/40">
-      <aside className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col border-r border-border bg-card p-4 lg:flex">
-        <p className="px-2 text-sm font-bold">Control Room</p>
+      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-border bg-card p-4 lg:flex shadow-sm">
+        <p className="px-2 text-sm font-bold tracking-tight">Control Room</p>
         <p className="truncate px-2 text-xs text-muted-foreground">{user.email}</p>
-        <div className="mt-5 flex flex-1 flex-col">{nav}</div>
-        <div className="space-y-2 pt-3">
-          <Link href="/" className="block rounded-lg px-3 py-2 text-sm hover:bg-secondary">
+        <div className="mt-5 flex flex-1 flex-col overflow-hidden">{nav}</div>
+        <div className="space-y-1.5 pt-1.5 mt-auto border-t border-border/50">
+          <Link href="/" className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm hover:bg-secondary text-muted-foreground hover:text-foreground transition-colors">
             View public site
           </Link>
-          <AdminButton variant="ghost" onClick={() => void adminAuth.signOut()}>
-            <LogOut className="h-4 w-4" /> Sign out
+          <AdminButton variant="ghost" className="w-full justify-start text-muted-foreground hover:text-foreground" onClick={() => void adminAuth.signOut()}>
+            <LogOut className="h-4 w-4 mr-2" /> Sign out
           </AdminButton>
         </div>
       </aside>
@@ -123,7 +138,7 @@ export function AdminShell({ tab, user }: { tab: TabKey; user: User }) {
             aria-label="Open menu"
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen((open) => !open)}
-            className="rounded-lg border border-border p-2"
+            className="rounded-lg border border-border p-2 hover:bg-secondary transition-colors"
           >
             <Menu className="h-4 w-4" />
           </button>
@@ -134,7 +149,7 @@ export function AdminShell({ tab, user }: { tab: TabKey; user: User }) {
             type="button"
             aria-label="Sign out"
             onClick={() => void adminAuth.signOut()}
-            className="rounded-lg border border-border p-2"
+            className="rounded-lg border border-border p-2 hover:bg-secondary transition-colors text-destructive"
           >
             <LogOut className="h-4 w-4" />
           </button>
@@ -146,37 +161,40 @@ export function AdminShell({ tab, user }: { tab: TabKey; user: User }) {
               type="button"
               aria-label="Close menu"
               onClick={() => setMenuOpen(false)}
-              className="absolute inset-0 bg-black/40"
+              className="absolute inset-0 bg-black/40 backdrop-blur-sm transition-opacity"
             />
             <div className="absolute top-0 left-0 flex h-full w-64 max-w-[85%] flex-col bg-card p-4 shadow-xl">
               <div className="flex items-center justify-between">
-                <span className="text-sm font-bold">Control Room</span>
+                <span className="text-sm font-bold tracking-tight">Control Room</span>
                 <button
                   type="button"
                   aria-label="Close menu"
                   onClick={() => setMenuOpen(false)}
-                  className="rounded-lg border border-border p-1.5"
+                  className="rounded-lg border border-border p-1.5 hover:bg-secondary transition-colors"
                 >
                   <X className="h-4 w-4" />
                 </button>
               </div>
               <p className="mt-1 truncate text-xs text-muted-foreground">{user.email}</p>
-              <div className="mt-4 flex flex-1 flex-col">{nav}</div>
-              <Link
-                href="/"
-                className="mt-2 rounded-lg px-3 py-2 text-sm hover:bg-secondary"
-              >
-                View public site
-              </Link>
+              <div className="mt-5 flex flex-1 flex-col overflow-hidden">{nav}</div>
+              <div className="pt-1.5 mt-auto border-t border-border/50">
+                <Link
+                  href="/"
+                  className="flex items-center gap-2 w-full rounded-lg px-3 py-2 text-sm text-muted-foreground hover:bg-secondary hover:text-foreground transition-colors"
+                >
+                  View public site
+                </Link>
+              </div>
             </div>
           </div>
         ) : null}
 
         <main className="mx-auto w-full max-w-5xl p-4 sm:p-6 lg:p-8">
-          {tab === "dashboard" ? <Dashboard /> : null}
+          {tab === "dashboard" ? <Dashboard role={role} /> : null}
           {tab === "documents" ? (
             <DocumentsPanel
               user={user}
+              role={role}
               onDraft={(nextDraft, nextDocumentId) =>
                 draftStore.set(nextDraft, nextDocumentId)
               }
@@ -192,18 +210,19 @@ export function AdminShell({ tab, user }: { tab: TabKey; user: User }) {
               onDiscard={() => draftStore.clear()}
             />
           ) : null}
-          {tab === "routine" ? <RoutineManagerPanel /> : null}
+          {tab === "routine" ? <RoutineManagerPanel role={role} /> : null}
           {tab === "versions" ? <VersionsPanel /> : null}
-          {tab === "parser" ? <ParserLibraryPanel /> : null}
-          {tab === "faculty" ? <FacultyPanel /> : null}
-          { tab === "departments" ? <DepartmentsPanel /> : null}
-          {tab === "contributors" ? <ContributorsPanel /> : null}
-          {tab === "menu-manager" ? <MenuSectionsPanel /> : null}
-          {tab === "content" ? <ContentPanel /> : null}
-          {tab === "appearance" ? <AppearancePanel /> : null}
-          {tab === "maintenance" ? <MaintenancePanel /> : null}
-          {tab === "promotion" ? <PromotionPanel /> : null}
-          {tab === "settings" ? (
+          {tab === "parser" && (role.fullControl || role.canManageAdmins) ? <ParserLibraryPanel /> : null}
+          {tab === "faculty" ? <FacultyPanel role={role} /> : null}
+          {tab === "departments" && (role.fullControl || role.canManageAdmins) ? <DepartmentsPanel /> : null}
+          {tab === "contributors" && (role.fullControl || role.canManageAdmins) ? <ContributorsPanel /> : null}
+          {tab === "menu-manager" && (role.fullControl || role.canManageAdmins) ? <MenuSectionsPanel /> : null}
+          {tab === "content" && (role.fullControl || role.canManageAdmins) ? <ContentPanel /> : null}
+          {tab === "appearance" && (role.fullControl || role.canManageAdmins) ? <AppearancePanel /> : null}
+          {tab === "maintenance" && (role.fullControl || role.canManageAdmins) ? <MaintenancePanel /> : null}
+          {tab === "promotion" && (role.fullControl || role.canManageAdmins) ? <PromotionPanel /> : null}
+          {tab === "users" && role.canManageAdmins ? <UsersPanel /> : null}
+          {tab === "settings" && (role.fullControl || role.canManageAdmins) ? (
             <SettingsPanel email={user.email ?? ""} uid={user.uid} />
           ) : null}
         </main>
@@ -212,10 +231,15 @@ export function AdminShell({ tab, user }: { tab: TabKey; user: User }) {
   );
 }
 
-function Dashboard() {
-  const { departments } = useDepartments();
+function Dashboard({ role }: { role: AdminRole }) {
+  const { departments: allDepartments } = useDepartments();
+  const departments = allDepartments.filter(d => role.fullControl || role.departments?.includes(d.id));
   const [selected, setSelected] = useState<string | null>(null);
-  const department = findDepartment(departments, selected);
+  
+  // Need to ensure the default department is available if none selected
+  const initialSelected = departments.find(d => d.id === selected) ? selected : (departments[0]?.id || null);
+  const department = findDepartment(departments, initialSelected);
+  
   const { versionId } = useActiveVersionId(department.id);
   const { versions } = useVersionsMeta(department.id);
   const { directory } = useDirectory(versionId);
@@ -244,6 +268,9 @@ function Dashboard() {
   return (
     <Panel title="Dashboard" description="Live routine and visitor activity.">
       <div className="flex flex-wrap gap-2">
+        {departments.length === 0 && (
+          <p className="text-sm text-muted-foreground">You don't have access to any departments.</p>
+        )}
         {departments.map((item) => (
           <button
             key={item.id}

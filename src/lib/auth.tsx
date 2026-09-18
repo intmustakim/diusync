@@ -9,9 +9,16 @@ import {
 import { get, ref } from "firebase/database";
 import { auth, db } from "./firebase";
 
+export interface AdminRole {
+  canManageAdmins: boolean;
+  fullControl: boolean;
+  departments: string[];
+}
+
 export interface AdminState {
   user: User | null;
   isAdmin: boolean;
+  role: AdminRole | null;
   loading: boolean;
 }
 
@@ -23,33 +30,61 @@ export function useAdminAuth(): AdminState {
   const [state, setState] = useState<AdminState>({
     user: null,
     isAdmin: false,
+    role: null,
     loading: true,
   });
 
   useEffect(() => {
     return onAuthStateChanged(auth, async (user) => {
       if (!user) {
-        setState({ user: null, isAdmin: false, loading: false });
+        setState({ user: null, isAdmin: false, role: null, loading: false });
         return;
       }
       let isAdmin = false;
+      let role: AdminRole | null = null;
       try {
         const snapshot = await get(ref(db, `admins/${user.uid}`));
-        isAdmin = snapshot.exists() && snapshot.val() !== false;
+        if (snapshot.exists() && snapshot.val() !== false) {
+          isAdmin = true;
+          const val = snapshot.val();
+          
+          if (typeof val === "object") {
+            role = {
+              canManageAdmins: !!val.canManageAdmins,
+              fullControl: !!val.fullControl,
+              departments: Array.isArray(val.departments) ? val.departments : [],
+            };
+          } else {
+            // Legacy fallback (val === true)
+            role = {
+              canManageAdmins: true,
+              fullControl: true,
+              departments: [],
+            };
+          }
+        }
       } catch {
         isAdmin = false;
       }
+      
       if (!isAdmin) {
         // Fallback: the rules themselves are the real boundary. If the admin
         // list is unreadable, probe write access to a scratch node.
         try {
           const probe = await get(ref(db, "admin/settings"));
           isAdmin = probe.exists();
+          if (isAdmin) {
+            role = {
+              canManageAdmins: true,
+              fullControl: true,
+              departments: [],
+            };
+          }
         } catch {
           isAdmin = false;
         }
       }
-      setState({ user, isAdmin, loading: false });
+      setState({ user, isAdmin, role, loading: false });
     });
   }, []);
 

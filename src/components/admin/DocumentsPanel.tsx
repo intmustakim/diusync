@@ -85,19 +85,27 @@ interface ReadingJob {
   updatedAt: number;
 }
 
+import type { AdminRole } from "@/lib/auth";
+
 export function DocumentsPanel({
   user,
+  role,
   onDraft,
 }: {
   user: User;
+  role: AdminRole;
   onDraft: (draft: Draft, documentId: string) => void;
 }) {
   const router = useRouter();
   const { documents } = useDocuments();
-  const { departments } = useDepartments();
   const { data: jobs } = useDbValue<Record<string, ReadingJob>>("jobs");
+  const { departments: allDepartments } = useDepartments();
+  const departments = allDepartments.filter(d => role.fullControl || role.departments?.includes(d.id));
   const [departmentId, setDepartmentId] = useState<string | null>(null);
-  const department = findDepartment(departments, departmentId);
+  
+  // Try to default to a department the user has access to
+  const initialDepartmentId = departments.find(d => d.id === departmentId) ? departmentId : (departments.length > 0 ? departments[0].id : null);
+  const department = findDepartment(departments, initialDepartmentId);
   const [routineType, setRoutineType] = useState<RoutineType>("class");
   const [examTerm, setExamTerm] = useState<ExamTerm>("mid");
   const [step, setStep] = useState(-1);
@@ -329,19 +337,23 @@ export function DocumentsPanel({
             <label htmlFor="document-department" className="text-sm font-medium">
               Department for this document
             </label>
-            <select
-              id="document-department"
-              value={departmentId || ""}
-              onChange={(event) => setDepartmentId(event.target.value)}
-              className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
-            >
-              <option value="">Auto Detect (Recommended)</option>
-              {departments.map((item) => (
-                <option key={item.id} value={item.id}>
-                  {item.shortName ? `${item.shortName} — ${item.name}` : item.name}
-                </option>
-              ))}
-            </select>
+            {departments.length === 0 ? (
+              <p className="text-sm text-muted-foreground">You don't have access to any departments.</p>
+            ) : (
+              <select
+                id="document-department"
+                value={departmentId || ""}
+                onChange={(event) => setDepartmentId(event.target.value)}
+                className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
+              >
+                <option value="">Auto Detect (Recommended)</option>
+                {departments.map((item) => (
+                  <option key={item.id} value={item.id}>
+                    {item.shortName ? `${item.shortName} — ${item.name}` : item.name}
+                  </option>
+                ))}
+              </select>
+            )}
           </div>
 
           <div className="flex flex-col gap-2">
