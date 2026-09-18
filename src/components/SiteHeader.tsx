@@ -2,15 +2,15 @@ import { useState } from "react";
 import Link from "next/link";
 import { GraduationCap, Bell, Settings } from "lucide-react";
 import { useSiteConfig, useBroadcasts } from "@/lib/db";
-import { ThemeToggle } from "./theme-toggle";
-import { HeaderDrawer, DrawerTab } from "./HeaderDrawer";
+import { NotificationsDrawer } from "./NotificationsDrawer";
+import { SettingsDrawer } from "./SettingsDrawer";
 
 export function SiteHeader() {
   const { config } = useSiteConfig();
   const { broadcasts } = useBroadcasts();
   const activeBroadcasts = broadcasts.filter(b => b.active);
-  const [drawerOpen, setDrawerOpen] = useState(false);
-  const [drawerTab, setDrawerTab] = useState<DrawerTab>("notifications");
+  const [notificationsOpen, setNotificationsOpen] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
 
   return (
     <>
@@ -43,10 +43,7 @@ export function SiteHeader() {
 
           <nav className="flex items-center gap-2">
             <button
-              onClick={() => {
-                setDrawerTab("notifications");
-                setDrawerOpen(true);
-              }}
+              onClick={() => setNotificationsOpen(true)}
               className="relative rounded-full p-2 text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
             >
               <Bell className="h-5 w-5" />
@@ -56,26 +53,22 @@ export function SiteHeader() {
               )}
             </button>
             <button
-              onClick={() => {
-                setDrawerTab("settings");
-                setDrawerOpen(true);
-              }}
+              onClick={() => setSettingsOpen(true)}
               className="rounded-full p-2 text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
             >
               <Settings className="h-5 w-5" />
             </button>
-            <div className="ml-2 border-l border-border/40 pl-4">
-              <ThemeToggle />
-            </div>
           </nav>
         </div>
       </header>
       
-      <HeaderDrawer 
-        isOpen={drawerOpen} 
-        onClose={() => setDrawerOpen(false)} 
-        activeTab={drawerTab} 
-        setActiveTab={setDrawerTab} 
+      <NotificationsDrawer 
+        isOpen={notificationsOpen} 
+        onClose={() => setNotificationsOpen(false)} 
+      />
+      <SettingsDrawer
+        isOpen={settingsOpen}
+        onClose={() => setSettingsOpen(false)}
       />
     </>
   );
