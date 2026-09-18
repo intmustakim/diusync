@@ -55,6 +55,8 @@ export default function MyRoutinePage() {
         <MyRoutineView 
           classes={classes}
           departmentName={department.name}
+          batch={batch}
+          section={sectionKey}
           semester={meta?.semester || ""}
           effectiveFrom={meta?.effectiveFrom || (meta?.uploadedAt ? new Date(meta.uploadedAt).toLocaleDateString() : undefined)}
           teachers={teachers}

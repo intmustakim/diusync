@@ -3,12 +3,13 @@
 import { useMemo, useState } from "react";
 import { formatTime, timeToMinutes, dayIndex } from "@/lib/normalize";
 import type { ClassEntry, Teacher } from "@/lib/types";
+
 import { MapPin, RefreshCw, Coffee, Download, Settings } from "lucide-react";
 import { RelaxMascot } from "./RelaxMascot";
 import { RoutineGrid } from "@/components/RoutineGrid"; 
 import { motion, AnimatePresence } from "framer-motion";
 import { TeacherProfilePopup } from "./TeacherProfilePopup";
-import { toPng } from "html-to-image";
+import { renderRoutinePoster } from "@/lib/poster";
 
 function groupByDay(classes: ClassEntry[]) {
   const groups = new Map<string, ClassEntry[]>();
@@ -45,6 +46,8 @@ export function MyRoutineView({
 }: {
   classes: ClassEntry[];
   departmentName: string;
+  batch?: string;
+  section?: string;
   semester: string;
   effectiveFrom?: string;
   teachers?: Teacher[];
@@ -53,25 +56,32 @@ export function MyRoutineView({
 }) {
   const [mode, setMode] = useState<"daily" | "weekly">("daily");
   const [selectedTeacher, setSelectedTeacher] = useState<{ initials: string, color: string } | null>(null);
+  const [isDownloading, setIsDownloading] = useState(false);
   
   const handleDownload = async () => {
-    const element = document.getElementById("routine-capture-area");
-    if (!element) return;
+    if (isDownloading) return;
+    setIsDownloading(true);
     try {
-      const dataUrl = await toPng(element, { 
-        backgroundColor: "#1a1b23", 
-        pixelRatio: 2,
-        style: {
-          // Reset any transforms that might mess up capture
-          transform: 'none',
-        }
+      const canvas = await renderRoutinePoster({
+        classes,
+        batch: batch || "",
+        section: section || "",
+        semester,
+        university: "DIUSync",
+        department: `Department of ${departmentName}`,
+        motto: "Commit to Excellence",
+        notice: "",
+        effectiveFrom,
       });
+      const dataUrl = canvas.toDataURL("image/png");
       const link = document.createElement("a");
-      link.download = `diu-routine-${departmentName}-${semester}.png`;
+      link.download = `routine-${batch || 'my'}-${section || 'routine'}.png`;
       link.href = dataUrl;
       link.click();
     } catch (err) {
       console.error("Failed to download routine", err);
+    } finally {
+      setIsDownloading(false);
     }
   };
   
@@ -218,8 +228,12 @@ export function MyRoutineView({
                       </p>
                     )}
                   </div>
-                  <button onClick={handleDownload} className="w-10 h-10 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-white/70 transition-all backdrop-blur-md">
-                    <Download className="w-4 h-4" />
+                  <button 
+                    onClick={handleDownload} 
+                    disabled={isDownloading}
+                    className="w-10 h-10 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-white/70 transition-all backdrop-blur-md disabled:opacity-50"
+                  >
+                    {isDownloading ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}
                   </button>
                 </div>
               </div>
@@ -347,8 +361,12 @@ export function MyRoutineView({
                       </p>
                     )}
                   </div>
-                  <button onClick={handleDownload} className="w-10 h-10 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-white/70 transition-all backdrop-blur-md">
-                    <Download className="w-4 h-4" />
+                  <button 
+                    onClick={handleDownload} 
+                    disabled={isDownloading}
+                    className="w-10 h-10 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-white/70 transition-all backdrop-blur-md disabled:opacity-50"
+                  >
+                    {isDownloading ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}
                   </button>
                 </div>
               </div>
