@@ -38,6 +38,8 @@ const GRADIENTS = [
 export function MyRoutineView({
   classes,
   departmentName,
+  batch,
+  section,
   semester,
   effectiveFrom,
   teachers,
