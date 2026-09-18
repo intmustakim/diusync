@@ -8,7 +8,7 @@ import { RelaxMascot } from "./RelaxMascot";
 import { RoutineGrid } from "@/components/RoutineGrid"; 
 import { motion, AnimatePresence } from "framer-motion";
 import { TeacherProfilePopup } from "./TeacherProfilePopup";
-import html2canvas from "html2canvas";
+import { toPng } from "html-to-image";
 
 function groupByDay(classes: ClassEntry[]) {
   const groups = new Map<string, ClassEntry[]>();
@@ -58,8 +58,14 @@ export function MyRoutineView({
     const element = document.getElementById("routine-capture-area");
     if (!element) return;
     try {
-      const canvas = await html2canvas(element, { backgroundColor: "#1a1b23", scale: 2 });
-      const dataUrl = canvas.toDataURL("image/png");
+      const dataUrl = await toPng(element, { 
+        backgroundColor: "#1a1b23", 
+        pixelRatio: 2,
+        style: {
+          // Reset any transforms that might mess up capture
+          transform: 'none',
+        }
+      });
       const link = document.createElement("a");
       link.download = `diu-routine-${departmentName}-${semester}.png`;
       link.href = dataUrl;
