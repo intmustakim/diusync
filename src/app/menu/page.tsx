@@ -74,18 +74,38 @@ export default function MenuPage() {
             <p className="text-[11px] font-medium text-muted-foreground mt-1">Your thoughts</p>
           </Link>
 
-          {/* Faculty Info (Spans 1 col, 1 row) */}
-          <Link
-            href="/faculty"
-            className="group relative overflow-hidden rounded-[24px] bg-card border border-border/40 p-5 shadow-sm active:scale-95 transition-all duration-300"
-          >
-            <div className="absolute -right-10 -top-10 w-32 h-32 bg-amber-500/20 blur-2xl group-hover:bg-amber-500/30 transition-all duration-500" />
-            <div className="w-12 h-12 rounded-[16px] bg-amber-500/10 border border-amber-500/20 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
-              <Contact className="text-amber-500 h-6 w-6" />
-            </div>
-            <h3 className="font-black text-foreground text-lg leading-none">Faculty</h3>
-            <p className="text-[11px] font-medium text-muted-foreground mt-1">Directory</p>
-          </Link>
+          {/* Faculty Options (Spans 1 col, 1 row) */}
+          <div className="flex flex-col gap-3 h-full">
+            {/* Login as Faculty */}
+            <Link
+              href="/control-room"
+              className="flex-1 group relative overflow-hidden rounded-[20px] bg-card border border-border/40 p-4 shadow-sm active:scale-95 transition-all duration-300 flex items-center gap-3"
+            >
+              <div className="absolute -right-6 -top-6 w-20 h-20 bg-amber-500/20 blur-xl group-hover:bg-amber-500/30 transition-all duration-500" />
+              <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex shrink-0 items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                <UserCheck className="text-amber-500 h-5 w-5" />
+              </div>
+              <div className="flex-1 min-w-0">
+                <h3 className="font-black text-foreground text-[14px] leading-tight truncate">Login</h3>
+                <p className="text-[10px] font-medium text-muted-foreground mt-0.5 truncate">As Faculty</p>
+              </div>
+            </Link>
+
+            {/* Faculty Directory */}
+            <Link
+              href="/faculty"
+              className="flex-1 group relative overflow-hidden rounded-[20px] bg-card border border-border/40 p-4 shadow-sm active:scale-95 transition-all duration-300 flex items-center gap-3"
+            >
+              <div className="absolute -right-6 -top-6 w-20 h-20 bg-blue-500/20 blur-xl group-hover:bg-blue-500/30 transition-all duration-500" />
+              <div className="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex shrink-0 items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                <Contact className="text-blue-500 h-5 w-5" />
+              </div>
+              <div className="flex-1 min-w-0">
+                <h3 className="font-black text-foreground text-[14px] leading-tight truncate">Directory</h3>
+                <p className="text-[10px] font-medium text-muted-foreground mt-0.5 truncate">Faculty List</p>
+              </div>
+            </Link>
+          </div>
 
           {/* Attendance Tracker (Spans 2 cols) */}
           <Link
