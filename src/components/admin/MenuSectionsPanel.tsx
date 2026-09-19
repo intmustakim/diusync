@@ -14,6 +14,10 @@ import {
   MapPin, Map, Navigation, Heart, Star, Award, Shield, Zap,
   Coffee, Music, Camera, Image, Settings, ShoppingCart
 } from "lucide-react";
+import { 
+  FaFacebook, FaInstagram, FaTwitter, FaLinkedin, FaGithub, 
+  FaYoutube, FaDiscord, FaTwitch, FaSlack, FaTrello, FaFigma 
+} from "react-icons/fa";
 import { dbWrite, useMenuSections } from "@/lib/db";
 import { AdminButton, Card, Field, Panel } from "./ui";
 import { MenuSection, MenuLink } from "@/lib/types";
@@ -25,6 +29,7 @@ const AVAILABLE_ICONS = [
   "Building2", "Network", "Database", "Globe", "Briefcase", "Server", "Cloud",
   "Monitor", "Smartphone", "Laptop", "Video",
   "MessagesSquare", "MessageCircle", "Mail", "Phone",
+  "Facebook", "Twitter", "Instagram", "Linkedin", "Github", "Youtube", "Discord", "Twitch", "Figma", "Slack", "Trello",
   "Link", "MapPin", "Map", "Navigation", "Heart", "Star", "Award", "Shield", "Zap",
   "Coffee", "Music", "Camera", "Image", "Settings", "ShoppingCart"
 ];
@@ -36,7 +41,12 @@ const IconMap: Record<string, any> = {
   Monitor, Smartphone, Laptop, Video,
   MessagesSquare, MessageCircle, Mail, Phone,
   Link: LinkIcon, MapPin, Map, Navigation, Heart, Star, Award, Shield, Zap,
-  Coffee, Music, Camera, Image, Settings, ShoppingCart
+  Coffee, Music, Camera, Image, Settings, ShoppingCart,
+  // Social Media
+  Facebook: FaFacebook, Instagram: FaInstagram, Twitter: FaTwitter,
+  Linkedin: FaLinkedin, Github: FaGithub, Youtube: FaYoutube,
+  Discord: FaDiscord, Twitch: FaTwitch, Slack: FaSlack, 
+  Trello: FaTrello, Figma: FaFigma
 };
 
 // Predefined tailwind color combinations for the icons

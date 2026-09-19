@@ -14,8 +14,12 @@ import {
   Link as LinkIcon, MapPin, Map, Navigation, Heart, Star, Award, Shield, Zap,
   Coffee, Music, Camera, Image, Settings, ShoppingCart,
   // Other menu page specific
-  Compass, UserCheck, Contact
+  Compass, UserCheck, Contact, CheckCircle2, ChevronRight
 } from "lucide-react";
+import { 
+  FaFacebook, FaInstagram, FaTwitter, FaLinkedin, FaGithub, 
+  FaYoutube, FaDiscord, FaTwitch, FaSlack, FaTrello, FaFigma 
+} from "react-icons/fa";
 import { useMenuSections } from "@/lib/db";
 import { InstallPWAButton } from "@/components/InstallPWAButton";
 import { motion } from "framer-motion";
@@ -27,7 +31,12 @@ const IconMap: Record<string, any> = {
   Monitor, Smartphone, Laptop, Video,
   MessagesSquare, MessageCircle, Mail, Phone,
   Link: LinkIcon, MapPin, Map, Navigation, Heart, Star, Award, Shield, Zap,
-  Coffee, Music, Camera, Image, Settings, ShoppingCart
+  Coffee, Music, Camera, Image, Settings, ShoppingCart,
+  // Social Media
+  Facebook: FaFacebook, Instagram: FaInstagram, Twitter: FaTwitter,
+  Linkedin: FaLinkedin, Github: FaGithub, Youtube: FaYoutube,
+  Discord: FaDiscord, Twitch: FaTwitch, Slack: FaSlack, 
+  Trello: FaTrello, Figma: FaFigma
 };
 
 export default function MenuPage() {
