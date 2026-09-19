@@ -44,6 +44,7 @@ export default function NotesPage() {
             <Cloud className="h-4 w-4 text-primary" />
           </div>
         </div>
+      </div>
 
       {/* Search */}
       <div className="px-6 py-4 sticky top-[72px] bg-background/80 backdrop-blur-xl z-10">
