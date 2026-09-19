@@ -2,40 +2,34 @@
 
 import Link from "next/link";
 import {
-  FileText,
-  UserCheck,
-  Contact,
-  CheckCircle2,
-  ChevronRight,
-  ListTodo,
-  GraduationCap,
-  Network,
-  Building2,
-  BookOpen,
-  FileQuestion,
-  FileSearch,
-  Link as LinkIcon,
-  Library,
-  Calendar,
-  CheckSquare,
-  MapPin,
-  Video,
-  LayoutDashboard,
-  Database,
-  Globe,
-  Briefcase,
-  MessagesSquare,
-  Compass,
+  // Academics & Tools
+  GraduationCap, BookOpen, Library, FileText, FileQuestion, FileSearch,
+  CheckSquare, ListTodo, Calendar, LayoutDashboard,
+  // Organization & Tech
+  Building2, Network, Database, Globe, Briefcase, Server, Cloud,
+  Monitor, Smartphone, Laptop, Video,
+  // Social & Communication
+  MessagesSquare, MessageCircle, Mail, Phone,
+  Facebook, Twitter, Instagram, Linkedin, Github, Youtube, Discord, Twitch, Figma, Slack, Trello,
+  // UI & Utility
+  Link as LinkIcon, MapPin, Map, Navigation, Heart, Star, Award, Shield, Zap,
+  Coffee, Music, Camera, Image, Settings, Tool, ShoppingCart,
+  // Other menu page specific
+  Compass, UserCheck, Contact
 } from "lucide-react";
 import { useMenuSections } from "@/lib/db";
 import { InstallPWAButton } from "@/components/InstallPWAButton";
 import { motion } from "framer-motion";
 
 const IconMap: Record<string, any> = {
-  GraduationCap, Network, Building2, BookOpen, FileQuestion, 
-  FileSearch, Link: LinkIcon, Library, Calendar, CheckSquare, 
-  ListTodo, MapPin, Video, LayoutDashboard, Database, 
-  Globe, Briefcase, MessagesSquare
+  GraduationCap, BookOpen, Library, FileText, FileQuestion, FileSearch,
+  CheckSquare, ListTodo, Calendar, LayoutDashboard,
+  Building2, Network, Database, Globe, Briefcase, Server, Cloud,
+  Monitor, Smartphone, Laptop, Video,
+  MessagesSquare, MessageCircle, Mail, Phone,
+  Facebook, Twitter, Instagram, Linkedin, Github, Youtube, Discord, Twitch, Figma, Slack, Trello,
+  Link: LinkIcon, MapPin, Map, Navigation, Heart, Star, Award, Shield, Zap,
+  Coffee, Music, Camera, Image, Settings, Tool, ShoppingCart
 };
 
 export default function MenuPage() {

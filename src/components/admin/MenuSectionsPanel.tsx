@@ -1,17 +1,46 @@
 import { useState } from "react";
 import { toast } from "sonner";
-import { LayoutList, Link as LinkIcon, Plus, Trash2, Pencil, ChevronDown, ChevronUp } from "lucide-react";
+import { 
+  LayoutList, Link as LinkIcon, Plus, Trash2, Pencil, ChevronDown, ChevronUp,
+  // Academics & Tools
+  GraduationCap, BookOpen, Library, FileText, FileQuestion, FileSearch,
+  CheckSquare, ListTodo, Calendar, LayoutDashboard,
+  // Organization & Tech
+  Building2, Network, Database, Globe, Briefcase, Server, Cloud,
+  Monitor, Smartphone, Laptop, Video,
+  // Social & Communication
+  MessagesSquare, MessageCircle, Mail, Phone,
+  Facebook, Twitter, Instagram, Linkedin, Github, Youtube, Discord, Twitch, Figma, Slack, Trello,
+  // UI & Utility
+  MapPin, Map, Navigation, Heart, Star, Award, Shield, Zap,
+  Coffee, Music, Camera, Image, Settings, Tool, ShoppingCart
+} from "lucide-react";
 import { dbWrite, useMenuSections } from "@/lib/db";
 import { AdminButton, Card, Field, Panel } from "./ui";
 import { MenuSection, MenuLink } from "@/lib/types";
 
 // Predefined available icons for the menu links
 const AVAILABLE_ICONS = [
-  "GraduationCap", "Network", "Building2", "BookOpen", "FileQuestion", 
-  "FileSearch", "Link", "Library", "Calendar", "CheckSquare", 
-  "ListTodo", "MapPin", "Video", "LayoutDashboard", "Database", 
-  "Globe", "Briefcase", "MessagesSquare"
+  "GraduationCap", "BookOpen", "Library", "FileText", "FileQuestion", "FileSearch",
+  "CheckSquare", "ListTodo", "Calendar", "LayoutDashboard",
+  "Building2", "Network", "Database", "Globe", "Briefcase", "Server", "Cloud",
+  "Monitor", "Smartphone", "Laptop", "Video",
+  "MessagesSquare", "MessageCircle", "Mail", "Phone",
+  "Facebook", "Twitter", "Instagram", "Linkedin", "Github", "Youtube", "Discord", "Twitch", "Figma", "Slack", "Trello",
+  "Link", "MapPin", "Map", "Navigation", "Heart", "Star", "Award", "Shield", "Zap",
+  "Coffee", "Music", "Camera", "Image", "Settings", "Tool", "ShoppingCart"
 ];
+
+const IconMap: Record<string, any> = {
+  GraduationCap, BookOpen, Library, FileText, FileQuestion, FileSearch,
+  CheckSquare, ListTodo, Calendar, LayoutDashboard,
+  Building2, Network, Database, Globe, Briefcase, Server, Cloud,
+  Monitor, Smartphone, Laptop, Video,
+  MessagesSquare, MessageCircle, Mail, Phone,
+  Facebook, Twitter, Instagram, Linkedin, Github, Youtube, Discord, Twitch, Figma, Slack, Trello,
+  Link: LinkIcon, MapPin, Map, Navigation, Heart, Star, Award, Shield, Zap,
+  Coffee, Music, Camera, Image, Settings, Tool, ShoppingCart
+};
 
 // Predefined tailwind color combinations for the icons
 const AVAILABLE_COLORS = [
@@ -239,26 +268,39 @@ export function MenuSectionsPanel() {
                     <Field label="Description (Optional)" value={linkDesc} onChange={setLinkDesc} placeholder="e.g. Access your student dashboard" />
                   </div>
                   
-                  <div className="grid sm:grid-cols-2 gap-4 mb-4">
-                    <div>
-                      <label className="mb-1.5 block text-xs font-semibold text-muted-foreground">Icon</label>
-                      <select 
-                        value={linkIcon} 
-                        onChange={(e) => setLinkIcon(e.target.value)}
-                        className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm shadow-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
-                      >
-                        {AVAILABLE_ICONS.map(i => <option key={i} value={i}>{i}</option>)}
-                      </select>
-                    </div>
-                    <div>
-                      <label className="mb-1.5 block text-xs font-semibold text-muted-foreground">Color Theme</label>
-                      <select 
-                        value={linkColor} 
-                        onChange={(e) => setLinkColor(e.target.value)}
-                        className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm shadow-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
-                      >
-                        {AVAILABLE_COLORS.map(c => <option key={c.class} value={c.class}>{c.name}</option>)}
-                      </select>
+                  <div className="mb-4">
+                    <label className="mb-1.5 block text-xs font-semibold text-muted-foreground">Color Theme</label>
+                    <select 
+                      value={linkColor} 
+                      onChange={(e) => setLinkColor(e.target.value)}
+                      className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm shadow-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+                    >
+                      {AVAILABLE_COLORS.map(c => <option key={c.class} value={c.class}>{c.name}</option>)}
+                    </select>
+                  </div>
+                  
+                  <div className="mb-4">
+                    <label className="mb-1.5 block text-xs font-semibold text-muted-foreground">Icon</label>
+                    <div className="flex flex-wrap gap-2 max-h-48 overflow-y-auto p-3 border border-border rounded-lg bg-background/50">
+                      {AVAILABLE_ICONS.map(i => {
+                        const IconComponent = IconMap[i] || LinkIcon;
+                        return (
+                          <button
+                            key={i}
+                            type="button"
+                            onClick={() => setLinkIcon(i)}
+                            className={`p-2 rounded-md flex items-center gap-2 transition-all border ${
+                              linkIcon === i 
+                                ? "bg-primary border-primary text-primary-foreground" 
+                                : "bg-card border-transparent hover:border-border text-muted-foreground"
+                            }`}
+                            title={i}
+                          >
+                            <IconComponent className="h-4 w-4 shrink-0" />
+                            <span className="text-xs truncate max-w-[100px]">{i}</span>
+                          </button>
+                        );
+                      })}
                     </div>
                   </div>
 
