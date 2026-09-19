@@ -8,6 +8,8 @@ export function InstallPWAButton() {
   const [isInstallable, setIsInstallable] = useState(false);
   const [isIOS, setIsIOS] = useState(false);
 
+  const [isStandalone, setIsStandalone] = useState(false);
+
   useEffect(() => {
     // Check if device is iOS
     const userAgent = window.navigator.userAgent.toLowerCase();
@@ -25,9 +27,10 @@ export function InstallPWAButton() {
 
     window.addEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
 
-    // Also check if already installed
-    if (window.matchMedia('(display-mode: standalone)').matches) {
+    // Also check if already installed or running as standalone
+    if (window.matchMedia('(display-mode: standalone)').matches || (window.navigator as any).standalone === true) {
       setIsInstallable(false);
+      setIsStandalone(true);
     }
 
     return () => {
@@ -62,6 +65,10 @@ export function InstallPWAButton() {
   // If we only want to show it when it's technically installable, we can return null.
   // But since users might want to see the button to get iOS instructions, we can render it.
   
+  if (isStandalone) {
+    return null;
+  }
+
   return (
     <button
       onClick={handleInstallClick}
