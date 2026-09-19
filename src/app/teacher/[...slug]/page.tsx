@@ -205,6 +205,7 @@ export default function UnifiedTeacherRoutinePage({ params }: { params: Promise<
           </Card>
         </div>
 
+        {/* Metadata Pills */}
         <div className="mt-6 flex flex-wrap items-center gap-2 text-xs">
           {[
             ["Department", teacherDept || (deptParam ? deptParam.toUpperCase() : "All")],
@@ -214,44 +215,47 @@ export default function UnifiedTeacherRoutinePage({ params }: { params: Promise<
           ].map(([label, value]) => (
             <span
               key={label}
-              className="rounded-lg border border-border bg-card px-3 py-1.5"
+              className="rounded-lg border border-border bg-card px-3 py-1.5 shadow-sm"
             >
               <span className="text-muted-foreground">{label}: </span>
               <span className="font-semibold">{value}</span>
             </span>
           ))}
+        </div>
+
+        {/* Action Bar (Matches Section Routine) */}
+        <div className="mt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="flex-1 w-full">
+            <ExportBar
+              classes={classes}
+              batch="All"
+              section="All"
+              semester={semester}
+              university={config.branding.university}
+              department={teacherDept ? `Department of ${teacherDept}` : "Faculty Member"}
+              motto={config.branding.motto}
+              notice={config.routine.notice}
+              teacher={initials}
+              teacherDetails={{ name, designation, email, number: phone, department: teacherDept }}
+              creditText={config.branding.creditText}
+              logoUrl={config.branding.posterLogoUrl || config.branding.logoUrl}
+              {...(meta?.effectiveFrom ? { effectiveFrom: meta.effectiveFrom } : {})}
+            />
+          </div>
           
           {isLoaded && (
             <button
               onClick={toggleSave}
-              className={`ml-auto flex items-center gap-1.5 rounded-lg border px-3 py-1.5 font-semibold transition-colors ${
+              className={`w-full sm:w-auto flex-shrink-0 flex items-center justify-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-semibold transition-all ${
                 isSaved
-                  ? "border-primary bg-primary/10 text-primary hover:bg-primary/20"
-                  : "border-border bg-card text-muted-foreground hover:bg-secondary hover:text-foreground"
+                  ? "border-primary bg-primary/10 text-primary hover:bg-primary/20 shadow-[0_0_15px_rgba(var(--primary),0.1)]"
+                  : "border-border bg-card text-muted-foreground hover:bg-secondary hover:text-foreground shadow-sm"
               }`}
             >
               {isSaved ? <BookmarkCheck className="h-4 w-4" /> : <Bookmark className="h-4 w-4" />}
               {isSaved ? "Saved as My Profile" : "Save as My Profile"}
             </button>
           )}
-        </div>
-
-        <div className="mt-6">
-          <ExportBar
-            classes={classes}
-            batch="All"
-            section="All"
-            semester={semester}
-            university={config.branding.university}
-            department={teacherDept ? `Department of ${teacherDept}` : "Faculty Member"}
-            motto={config.branding.motto}
-            notice={config.routine.notice}
-            teacher={initials}
-            teacherDetails={{ name, designation, email, number: phone, department: teacherDept }}
-            creditText={config.branding.creditText}
-            logoUrl={config.branding.posterLogoUrl || config.branding.logoUrl}
-            {...(meta?.effectiveFrom ? { effectiveFrom: meta.effectiveFrom } : {})}
-          />
         </div>
 
         <div className="mt-8">
