@@ -12,7 +12,7 @@ import {
   MessagesSquare, MessageCircle, Mail, Phone,
   // UI & Utility
   MapPin, Map, Navigation, Heart, Star, Award, Shield, Zap,
-  Coffee, Music, Camera, Image, Settings, Tool, ShoppingCart
+  Coffee, Music, Camera, Image, Settings, ShoppingCart
 } from "lucide-react";
 import { dbWrite, useMenuSections } from "@/lib/db";
 import { AdminButton, Card, Field, Panel } from "./ui";
@@ -26,7 +26,7 @@ const AVAILABLE_ICONS = [
   "Monitor", "Smartphone", "Laptop", "Video",
   "MessagesSquare", "MessageCircle", "Mail", "Phone",
   "Link", "MapPin", "Map", "Navigation", "Heart", "Star", "Award", "Shield", "Zap",
-  "Coffee", "Music", "Camera", "Image", "Settings", "Tool", "ShoppingCart"
+  "Coffee", "Music", "Camera", "Image", "Settings", "ShoppingCart"
 ];
 
 const IconMap: Record<string, any> = {
@@ -36,7 +36,7 @@ const IconMap: Record<string, any> = {
   Monitor, Smartphone, Laptop, Video,
   MessagesSquare, MessageCircle, Mail, Phone,
   Link: LinkIcon, MapPin, Map, Navigation, Heart, Star, Award, Shield, Zap,
-  Coffee, Music, Camera, Image, Settings, Tool, ShoppingCart
+  Coffee, Music, Camera, Image, Settings, ShoppingCart
 };
 
 // Predefined tailwind color combinations for the icons

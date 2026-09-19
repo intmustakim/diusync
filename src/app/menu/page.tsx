@@ -12,7 +12,7 @@ import {
   MessagesSquare, MessageCircle, Mail, Phone,
   // UI & Utility
   Link as LinkIcon, MapPin, Map, Navigation, Heart, Star, Award, Shield, Zap,
-  Coffee, Music, Camera, Image, Settings, Tool, ShoppingCart,
+  Coffee, Music, Camera, Image, Settings, ShoppingCart,
   // Other menu page specific
   Compass, UserCheck, Contact
 } from "lucide-react";
@@ -27,7 +27,7 @@ const IconMap: Record<string, any> = {
   Monitor, Smartphone, Laptop, Video,
   MessagesSquare, MessageCircle, Mail, Phone,
   Link: LinkIcon, MapPin, Map, Navigation, Heart, Star, Award, Shield, Zap,
-  Coffee, Music, Camera, Image, Settings, Tool, ShoppingCart
+  Coffee, Music, Camera, Image, Settings, ShoppingCart
 };
 
 export default function MenuPage() {
