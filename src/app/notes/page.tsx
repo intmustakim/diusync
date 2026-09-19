@@ -8,6 +8,7 @@ import { useNotes } from "@/lib/db";
 import { formatDistanceToNow } from "date-fns";
 import { motion, AnimatePresence } from "framer-motion";
 import { NotesEmptyMascot } from "@/components/notes/NotesEmptyMascot";
+import { TypoBackground } from "@/components/ui/TypoBackground";
 
 export default function NotesPage() {
   const { deviceId, isLoaded } = usePersonalization();
@@ -21,7 +22,7 @@ export default function NotesPage() {
 
   if (!isLoaded || loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center">
+      <div className="flex min-h-screen items-center justify-center bg-background">
         <div className="h-8 w-8 animate-spin rounded-full border-2 border-primary border-t-transparent" />
       </div>
     );
@@ -43,7 +44,6 @@ export default function NotesPage() {
             <Cloud className="h-4 w-4 text-primary" />
           </div>
         </div>
-      </div>
 
       {/* Search */}
       <div className="px-6 py-4 sticky top-[72px] bg-background/80 backdrop-blur-xl z-10">
@@ -59,7 +59,6 @@ export default function NotesPage() {
             onChange={(e) => setSearchQuery(e.target.value)}
           />
         </div>
-      </div>
 
       {/* Note List / Empty State */}
       <div className="px-6 flex-1 flex flex-col pt-2">

@@ -10,6 +10,7 @@ import { RoutineGrid } from "@/components/RoutineGrid";
 import { motion, AnimatePresence } from "framer-motion";
 import { TeacherProfilePopup } from "./TeacherProfilePopup";
 import { renderRoutinePoster } from "@/lib/poster";
+import { TypoBackground } from "@/components/ui/TypoBackground";
 
 function groupByDay(classes: ClassEntry[]) {
   const groups = new Map<string, ClassEntry[]>();
