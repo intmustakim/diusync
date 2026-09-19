@@ -27,6 +27,7 @@ import {
   MessagesSquare,
 } from "lucide-react";
 import { useMenuSections } from "@/lib/db";
+import { InstallPWAButton } from "@/components/InstallPWAButton";
 
 // Helper to map string icon names to Lucide components
 const IconMap: Record<string, any> = {
@@ -147,6 +148,9 @@ export default function MenuPage() {
             </div>
           </div>
         ))}
+
+        {/* PWA Download App Button */}
+        <InstallPWAButton />
         
       </div>
     </div>
