@@ -10,7 +10,6 @@ import {
   Monitor, Smartphone, Laptop, Video,
   // Social & Communication
   MessagesSquare, MessageCircle, Mail, Phone,
-  Facebook, Twitter, Instagram, Linkedin, Github, Youtube, Discord, Twitch, Figma, Slack, Trello,
   // UI & Utility
   Link as LinkIcon, MapPin, Map, Navigation, Heart, Star, Award, Shield, Zap,
   Coffee, Music, Camera, Image, Settings, Tool, ShoppingCart,
@@ -27,7 +26,6 @@ const IconMap: Record<string, any> = {
   Building2, Network, Database, Globe, Briefcase, Server, Cloud,
   Monitor, Smartphone, Laptop, Video,
   MessagesSquare, MessageCircle, Mail, Phone,
-  Facebook, Twitter, Instagram, Linkedin, Github, Youtube, Discord, Twitch, Figma, Slack, Trello,
   Link: LinkIcon, MapPin, Map, Navigation, Heart, Star, Award, Shield, Zap,
   Coffee, Music, Camera, Image, Settings, Tool, ShoppingCart
 };
