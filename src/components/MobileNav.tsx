@@ -19,7 +19,6 @@ export function MobileNav() {
   const navItems = [
     { name: "Dashboard", href: "/", icon: LayoutGrid },
     { name: "Routine", href: routineHref, icon: CalendarClock },
-    { name: "Academics", href: "/faculty", icon: BookOpenText },
     { name: "Rooms", href: "/empty-rooms", icon: Map },
   ];
 
