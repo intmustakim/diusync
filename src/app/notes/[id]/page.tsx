@@ -72,7 +72,7 @@ export default function NoteEditPage({ params }: { params: Promise<{ id: string 
   return (
     <div className="flex flex-col min-h-screen relative">
       {/* Header */}
-      <div className="px-4 pt-10 pb-4 flex items-center justify-between z-10 bg-background/80 backdrop-blur-md sticky top-0 border-b border-border/10">
+      <div className="px-4 pt-2 pb-4 flex items-center justify-between z-10 bg-background/80 backdrop-blur-md sticky top-0 border-b border-border/10">
         <div className="flex items-center gap-2">
           <button 
             onClick={() => router.back()} 

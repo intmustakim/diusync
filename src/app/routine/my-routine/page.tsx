@@ -72,19 +72,19 @@ export default function MyRoutinePage() {
     <div className="flex flex-col min-h-screen">
       {/* Profile Toggle (if both exist) */}
       {savedRoutine && savedTeacher && (
-        <div className="w-full bg-background p-2 border-b flex justify-center sticky top-0 z-50">
-          <div className="flex bg-secondary/50 rounded-xl p-1 backdrop-blur-md">
+        <div className="w-full bg-background/85 backdrop-blur-3xl p-3 border-b border-border/10 flex justify-center sticky top-0 z-50">
+          <div className="flex bg-card border border-border/40 shadow-sm rounded-2xl p-1.5 backdrop-blur-md w-full max-w-[300px]">
             <button 
               onClick={() => setActiveProfile("student")} 
-              className={`px-4 py-1.5 text-sm font-semibold rounded-lg transition-all ${activeProfile === "student" ? "bg-background shadow text-foreground" : "text-muted-foreground hover:text-foreground"}`}
+              className={`flex-1 py-1.5 text-[13px] font-bold rounded-xl transition-all duration-300 ${activeProfile === "student" ? "bg-primary text-primary-foreground shadow-md" : "text-muted-foreground hover:text-foreground hover:bg-secondary/50"}`}
             >
-              Student Routine
+              Student
             </button>
             <button 
               onClick={() => setActiveProfile("teacher")} 
-              className={`px-4 py-1.5 text-sm font-semibold rounded-lg transition-all ${activeProfile === "teacher" ? "bg-background shadow text-foreground" : "text-muted-foreground hover:text-foreground"}`}
+              className={`flex-1 py-1.5 text-[13px] font-bold rounded-xl transition-all duration-300 ${activeProfile === "teacher" ? "bg-primary text-primary-foreground shadow-md" : "text-muted-foreground hover:text-foreground hover:bg-secondary/50"}`}
             >
-              Teacher Routine
+              Teacher
             </button>
           </div>
         </div>

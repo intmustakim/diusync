@@ -1,18 +1,20 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ChevronDown, X, Phone, Mail } from "lucide-react";
+import { X, Phone, Mail, User } from "lucide-react";
 import type { Teacher } from "@/lib/types";
+
+import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 
 interface TeacherProfilePopupProps {
   teacherInitials: string;
   departmentId?: string;
-  colorClass?: string;
+  colorClass?: string; // Kept for prop compatibility but unused in UI
   teachers: Teacher[];
   onClose: () => void;
 }
 
-export function TeacherProfilePopup({ teacherInitials, departmentId, colorClass = "from-purple-500 to-indigo-600", teachers, onClose }: TeacherProfilePopupProps) {
+export function TeacherProfilePopup({ teacherInitials, departmentId, teachers, onClose }: TeacherProfilePopupProps) {
   // Find the teacher by initials and department first
   let teacher = departmentId 
     ? teachers.find(
@@ -31,9 +33,10 @@ export function TeacherProfilePopup({ teacherInitials, departmentId, colorClass 
   const designation = teacher?.designation || "Lecturer";
   const phone = teacher?.number || "Not available";
   const email = teacher?.email || "Not available";
+  const dept = teacher?.department || departmentId || "swe";
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
       {/* Backdrop */}
       <motion.div 
         initial={{ opacity: 0 }}
@@ -48,32 +51,32 @@ export function TeacherProfilePopup({ teacherInitials, departmentId, colorClass 
         initial={{ opacity: 0, scale: 0.95, y: 20 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.95, y: 20 }}
-        className={`relative w-full max-w-sm bg-gradient-to-br ${colorClass} rounded-[32px] p-5 shadow-2xl overflow-hidden font-sans text-white border border-white/20`}
+        className="relative w-full max-w-sm bg-card rounded-[32px] p-5 shadow-2xl overflow-hidden font-sans border border-border/40"
       >
         {/* Header */}
         <div className="flex items-start justify-between mb-6">
           <div className="flex items-center gap-3">
-            <div className="w-14 h-14 bg-white/20 rounded-full flex items-center justify-center shadow-inner border border-white/30 backdrop-blur-md">
-              <span className="text-xl font-bold text-white drop-shadow-md">
+            <Avatar className="h-14 w-14 border border-border">
+              <AvatarImage 
+                src={teacher?.imageUrl || `/api/faculty-image?dept=${encodeURIComponent(dept)}&name=${encodeURIComponent(name)}`} 
+                alt={name} 
+                className="object-cover" 
+              />
+              <AvatarFallback className="bg-primary/10 text-xl font-bold text-primary">
                 {teacherInitials.toUpperCase()}
-              </span>
-            </div>
+              </AvatarFallback>
+            </Avatar>
             <div>
-              <h2 className="font-bold text-lg leading-tight drop-shadow-md">{name}</h2>
-              <p className="text-white/80 text-xs font-bold tracking-wide uppercase drop-shadow-sm">{designation}</p>
+              <h2 className="font-bold text-lg leading-tight text-card-foreground">{name}</h2>
+              <p className="text-muted-foreground text-xs font-bold tracking-wide uppercase mt-0.5">{designation}</p>
             </div>
           </div>
           <div className="flex items-center gap-2">
             <button 
-              className="w-8 h-8 rounded-full bg-black/10 flex items-center justify-center hover:bg-black/20 transition-colors backdrop-blur-md border border-white/10"
-            >
-              <ChevronDown className="w-5 h-5 text-white" />
-            </button>
-            <button 
               onClick={onClose}
-              className="w-8 h-8 rounded-full bg-black/10 flex items-center justify-center hover:bg-black/20 transition-colors backdrop-blur-md border border-white/10"
+              className="w-8 h-8 rounded-full bg-secondary flex items-center justify-center hover:bg-secondary/80 transition-colors border border-border/40"
             >
-              <X className="w-5 h-5 text-white" />
+              <X className="w-5 h-5 text-muted-foreground" />
             </button>
           </div>
         </div>
@@ -81,20 +84,20 @@ export function TeacherProfilePopup({ teacherInitials, departmentId, colorClass 
         {/* Info Cards */}
         <div className="space-y-3 mb-6">
           {/* Phone */}
-          <div className="bg-black/10 backdrop-blur-md border border-white/10 rounded-2xl p-4 flex items-center gap-4">
-            <Phone className="w-5 h-5 text-white/90" />
+          <div className="bg-secondary/30 border border-border/40 rounded-2xl p-4 flex items-center gap-4">
+            <Phone className="w-5 h-5 text-primary" />
             <div>
-              <p className="text-[11px] font-bold text-white/60 mb-0.5 uppercase tracking-wide">Phone</p>
-              <p className="text-sm font-black text-white">{phone}</p>
+              <p className="text-[11px] font-bold text-muted-foreground mb-0.5 uppercase tracking-wide">Phone</p>
+              <p className="text-sm font-black text-card-foreground">{phone}</p>
             </div>
           </div>
           
           {/* Email */}
-          <div className="bg-black/10 backdrop-blur-md border border-white/10 rounded-2xl p-4 flex items-center gap-4">
-            <Mail className="w-5 h-5 text-white/90" />
+          <div className="bg-secondary/30 border border-border/40 rounded-2xl p-4 flex items-center gap-4">
+            <Mail className="w-5 h-5 text-primary" />
             <div className="min-w-0 flex-1">
-              <p className="text-[11px] font-bold text-white/60 mb-0.5 uppercase tracking-wide">Email</p>
-              <p className="text-sm font-black text-white truncate">{email}</p>
+              <p className="text-[11px] font-bold text-muted-foreground mb-0.5 uppercase tracking-wide">Email</p>
+              <p className="text-sm font-black text-card-foreground truncate">{email}</p>
             </div>
           </div>
         </div>
@@ -103,13 +106,13 @@ export function TeacherProfilePopup({ teacherInitials, departmentId, colorClass 
         <div className="flex items-center gap-3">
           <button 
             onClick={() => phone !== "Not available" && (window.location.href = `tel:${phone}`)}
-            className="flex-1 bg-white hover:bg-white/90 text-black py-3.5 rounded-2xl font-black text-sm transition-colors shadow-lg"
+            className="flex-1 bg-primary hover:bg-primary/90 text-primary-foreground py-3.5 rounded-2xl font-black text-sm transition-colors shadow-sm"
           >
             Call
           </button>
           <button 
             onClick={() => email !== "Not available" && (window.location.href = `mailto:${email}`)}
-            className="flex-1 bg-black/20 hover:bg-black/30 backdrop-blur-md border border-white/20 text-white py-3.5 rounded-2xl font-black text-sm transition-colors shadow-lg"
+            className="flex-1 bg-secondary hover:bg-secondary/80 border border-border/40 text-secondary-foreground py-3.5 rounded-2xl font-black text-sm transition-colors shadow-sm"
           >
             Email
           </button>

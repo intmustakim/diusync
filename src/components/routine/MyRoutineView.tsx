@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { formatTime, timeToMinutes, dayIndex } from "@/lib/normalize";
 import type { ClassEntry, Teacher } from "@/lib/types";
 
-import { MapPin, RefreshCw, Coffee, Download, Settings } from "lucide-react";
+import { MapPin, RefreshCw, Coffee, Download, Settings, ChevronDown } from "lucide-react";
 import { RelaxMascot } from "./RelaxMascot";
 import { RoutineGrid } from "@/components/RoutineGrid"; 
 import { motion, AnimatePresence } from "framer-motion";
@@ -91,13 +91,14 @@ export function MyRoutineView({
   
   const today = new Date();
   const [selectedDate, setSelectedDate] = useState(today);
+  const [isDatePickerOpen, setIsDatePickerOpen] = useState(false);
 
   const dateStrip = useMemo(() => {
     const dates = [];
     const current = new Date(today);
     current.setDate(current.getDate() - 2);
     
-    for (let i = 0; i < 7; i++) {
+    for (let i = 0; i < 6; i++) {
       dates.push(new Date(current));
       current.setDate(current.getDate() + 1);
     }
@@ -135,208 +136,222 @@ export function MyRoutineView({
   }, [dailyClasses]);
 
   return (
-    <div className="w-full max-w-5xl mx-auto min-h-screen pb-24 font-sans relative overflow-hidden bg-background">
-      <div className="relative z-10" id="routine-capture-area">
-        {/* Header */}
-        <header className="px-5 pt-8 pb-6">
-          <div className="flex items-start justify-between">
-            <div>
-              <h1 className="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-foreground to-foreground/70 flex items-center gap-3">
-                My Routine
-                {semester && (
-                  <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-foreground/10 text-foreground uppercase tracking-wider border border-border/70 shadow-[0_0_15px_rgba(0,0,0,0.1)] backdrop-blur-md">
-                    {semester}
-                  </span>
-                )}
-              </h1>
-              <p className="text-sm text-muted-foreground mt-1.5 font-medium">{subtitle}</p>
-            </div>
-            <div className="flex items-center gap-3">
-              <button 
-                onClick={onRefresh}
-                className="w-10 h-10 rounded-2xl bg-foreground/5 border border-border/50 backdrop-blur-md flex items-center justify-center text-muted-foreground hover:bg-foreground/10 hover:text-foreground transition-all shadow-lg"
-              >
-                <RefreshCw className="w-4 h-4" />
-              </button>
-            </div>
+    <div className="w-full max-w-3xl mx-auto min-h-screen pb-32 font-sans relative bg-background selection:bg-primary/20">
+      
+      {/* Super Minimal Header */}
+      <header className="px-6 pt-2 pb-4">
+        <div className="flex items-start justify-between">
+          <div className="flex flex-col gap-1">
+             <span className="text-muted-foreground font-bold tracking-widest uppercase text-[10px]">
+               {subtitle} {semester ? `• ${semester}` : ''}
+             </span>
+             <h1 className="text-[42px] font-black tracking-tighter leading-[0.9] text-foreground">
+               Routine
+             </h1>
+             {effectiveFrom && (
+               <span className="text-[11px] font-medium text-muted-foreground mt-1">
+                 Effective from: {effectiveFrom}
+               </span>
+             )}
           </div>
-        </header>
-
-        {/* Tabs & Settings */}
-        <div className="px-5 flex items-center gap-3 mb-8">
-          <div className="flex-1 bg-foreground/5 border border-border/50 p-1.5 rounded-[20px] backdrop-blur-xl flex max-w-sm">
-            <button
-              onClick={() => setMode("daily")}
-              className={`flex-1 py-2.5 text-sm font-bold rounded-2xl transition-all duration-300 ${mode === "daily" ? "bg-foreground text-background shadow-lg" : "text-muted-foreground hover:text-muted-foreground"}`}
+          <div className="flex items-center gap-2">
+            <button 
+              onClick={onRefresh}
+              className="w-10 h-10 rounded-full flex items-center justify-center text-muted-foreground hover:bg-secondary active:scale-95 transition-all"
             >
-              Daily
+              <RefreshCw className="w-5 h-5" />
             </button>
-            <button
-              onClick={() => setMode("weekly")}
-              className={`flex-1 py-2.5 text-sm font-bold rounded-2xl transition-all duration-300 ${mode === "weekly" ? "bg-foreground text-background shadow-lg" : "text-muted-foreground hover:text-muted-foreground"}`}
+            <button 
+              onClick={handleDownload}
+              disabled={isDownloading}
+              className="w-10 h-10 rounded-full flex items-center justify-center text-muted-foreground hover:bg-secondary active:scale-95 transition-all disabled:opacity-50"
             >
-              Weekly
+              {isDownloading ? <RefreshCw className="w-5 h-5 animate-spin" /> : <Download className="w-5 h-5" />}
             </button>
           </div>
-          <button 
-            onClick={onSettings}
-            className="w-[52px] h-[52px] flex-shrink-0 bg-foreground/5 border border-border/50 backdrop-blur-xl rounded-[20px] flex items-center justify-center text-muted-foreground hover:bg-foreground/10 hover:text-foreground transition-all shadow-lg"
-          >
-            <Settings className="w-5 h-5" />
-          </button>
         </div>
 
+        {/* Minimal Mode Toggle */}
+        <div className="mt-8 flex gap-6 border-b border-border/40 pb-4 relative">
+          <button
+            onClick={() => setMode("daily")}
+            className={`text-sm font-black tracking-wide transition-all ${mode === "daily" ? "text-foreground" : "text-muted-foreground hover:text-foreground/80"}`}
+          >
+            DAILY
+          </button>
+          <button
+            onClick={() => setMode("weekly")}
+            className={`text-sm font-black tracking-wide transition-all ${mode === "weekly" ? "text-foreground" : "text-muted-foreground hover:text-foreground/80"}`}
+          >
+            WEEKLY
+          </button>
+          
+          <div 
+            className={`absolute bottom-[-1px] h-0.5 bg-foreground transition-all duration-300 ${mode === 'daily' ? 'left-0 w-[42px]' : 'left-[66px] w-[58px]'}`} 
+          />
+        </div>
+      </header>
+
+      {/* Main Content Area */}
+      <div className="relative z-10" id="routine-capture-area">
         {mode === "daily" && (
           <AnimatePresence mode="wait">
             <motion.div
               key="daily-view"
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -15 }}
-              transition={{ duration: 0.3, ease: "easeOut" }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.3 }}
             >
-              {/* Date Strip */}
-              <div className="px-5 mb-6">
-                <div className="flex justify-start md:justify-center items-center gap-3 overflow-x-auto pt-2 pb-3 snap-x scrollbar-hide">
-                  {dateStrip.map((d, i) => {
-                    const isSelected = d.toDateString() === selectedDate.toDateString();
-                    const dayNum = d.getDate();
-                    const dayStr = d.toLocaleDateString("en-US", { weekday: "short" }).toUpperCase();
-                    return (
-                      <button
-                        key={i}
-                        onClick={() => setSelectedDate(d)}
-                        className={`flex-shrink-0 snap-center flex flex-col items-center justify-center w-[56px] h-[80px] rounded-[22px] transition-all duration-300 ${
-                          isSelected 
-                            ? "bg-gradient-to-br from-indigo-500 to-purple-600 text-white shadow-[0_8px_20px_-6px_rgba(99,102,241,0.5)] border border-border/70 scale-105" 
-                            : "bg-foreground/5 text-muted-foreground hover:bg-foreground/10 border border-transparent"
-                        }`}
-                      >
-                        <span className={`text-[24px] font-black leading-none mb-1 ${isSelected ? "text-white" : "text-muted-foreground"}`}>{dayNum}</span>
-                        <span className={`text-[11px] font-bold tracking-wider ${isSelected ? "text-white/80" : "text-muted-foreground/80"}`}>{dayStr}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Schedule Header */}
-              <div className="px-5 mb-5">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <h2 className="text-[13px] font-extrabold text-muted-foreground tracking-wider uppercase">Showing Schedule</h2>
-                    {effectiveFrom && (
-                      <p className="text-[11px] text-emerald-400 mt-1 font-semibold flex items-center gap-1">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                        Effective: {effectiveFrom}
-                      </p>
-                    )}
+              {/* Massive Typographic Date Picker */}
+              <div className="px-6 py-4 relative">
+                <button 
+                  onClick={() => setIsDatePickerOpen(!isDatePickerOpen)}
+                  className="flex items-end gap-3 group active:scale-95 transition-all"
+                >
+                  <span className="text-[56px] font-black tracking-tighter leading-none text-foreground group-hover:text-primary transition-colors">
+                    {selectedDate.getDate()}
+                  </span>
+                  <div className="flex flex-col items-start pb-2">
+                    <span className="text-xl font-bold leading-none text-muted-foreground">{selectedDate.toLocaleDateString("en-US", { month: "short" })}</span>
+                    <span className="text-sm font-black uppercase tracking-widest text-primary flex items-center gap-1">
+                      {selectedDayName} <ChevronDown className={`w-3 h-3 transition-transform ${isDatePickerOpen ? 'rotate-180' : ''}`} />
+                    </span>
                   </div>
-                  <button 
-                    onClick={handleDownload} 
-                    disabled={isDownloading}
-                    className="w-10 h-10 rounded-full bg-foreground/5 hover:bg-foreground/10 border border-border/50 flex items-center justify-center text-muted-foreground transition-all backdrop-blur-md disabled:opacity-50"
-                  >
-                    {isDownloading ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}
-                  </button>
-                </div>
+                </button>
+
+                <AnimatePresence>
+                  {isDatePickerOpen && (
+                    <motion.div 
+                      initial={{ opacity: 0, y: -10, height: 0 }}
+                      animate={{ opacity: 1, y: 0, height: "auto" }}
+                      exit={{ opacity: 0, y: -10, height: 0 }}
+                      className="overflow-hidden mt-4 -mx-2"
+                    >
+                      <div className="grid grid-cols-6 gap-2 pb-4 pt-2 px-2">
+                        {dateStrip.map((d, i) => {
+                          const isSelected = d.toDateString() === selectedDate.toDateString();
+                          return (
+                            <button
+                              key={i}
+                              onClick={() => {
+                                setSelectedDate(d);
+                                setIsDatePickerOpen(false);
+                              }}
+                              className={`flex flex-col items-center justify-center aspect-square rounded-[14px] transition-all duration-300 border ${
+                                isSelected 
+                                  ? "bg-foreground text-background border-foreground scale-105 shadow-md" 
+                                  : "bg-transparent text-muted-foreground border-border/40 hover:bg-secondary hover:border-border/60"
+                              }`}
+                            >
+                              <span className="text-xl font-black mb-0.5">{d.getDate()}</span>
+                              <span className="text-[9px] font-bold uppercase tracking-widest">{d.toLocaleDateString("en-US", { weekday: "short" })}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
 
-              {/* Classes List */}
-              <div className="px-5">
+              {/* Glowing Timeline View */}
+              <div className="px-6 pb-8 pt-4">
                 {dailyWithBreaks.length === 0 ? (
                   <motion.div 
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    className="mt-12 text-center"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    className="mt-12 flex flex-col items-center justify-center text-center"
                   >
                     <RelaxMascot />
-                    <h3 className="text-xl font-black text-foreground mt-6 tracking-tight">It's your off day!</h3>
-                    <p className="text-sm text-muted-foreground mt-2 font-medium">No classes scheduled for today. Take a breather.</p>
+                    <h3 className="text-2xl font-black text-foreground mt-8 tracking-tighter">Day Off</h3>
+                    <p className="text-sm text-muted-foreground mt-2 font-medium max-w-[200px]">Nothing scheduled. Enjoy the silence.</p>
                   </motion.div>
                 ) : (
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {dailyWithBreaks.map((item, idx) => {
-                      if (item.type === 'break') {
-                        return (
-                          <div key={`break-${idx}`} className="flex h-[88px] relative overflow-hidden rounded-[28px] border border-border/50 bg-foreground/[0.02] backdrop-blur-sm md:col-span-1">
-                            <div className="w-[90px] flex flex-col items-center justify-center border-r border-border/50 relative">
-                               <div className="absolute inset-0 bg-gradient-to-b from-transparent via-foreground/5 to-transparent opacity-50" />
-                               <span className="text-[11px] font-black text-muted-foreground/80">{formatTime(item.start)}</span>
-                               <div className="w-1 h-4 bg-foreground/10 my-1 rounded-full" />
-                               <span className="text-[11px] font-black text-muted-foreground/80">{formatTime(item.end)}</span>
-                            </div>
-                            <div className="flex-1 px-5 flex items-center justify-between">
-                               <div className="flex items-center gap-3.5">
-                                  <div className="w-11 h-11 rounded-2xl bg-foreground/5 border border-border/50 flex items-center justify-center shadow-inner">
-                                     <Coffee className="w-5 h-5 text-muted-foreground" />
-                                  </div>
-                                  <div>
-                                     <p className="text-sm font-black text-foreground tracking-wide">Break Time</p>
-                                     <p className="text-[11px] text-muted-foreground/80 mt-0.5 font-medium">Time to recharge!</p>
-                                  </div>
-                               </div>
-                               <div className="bg-foreground/10 border border-border/50 px-3 py-1.5 rounded-full text-[10px] font-bold text-muted-foreground shadow-sm">
-                                 {item.duration}
-                               </div>
-                            </div>
-                          </div>
-                        );
-                      }
+                  <div className="relative pl-4">
+                    {/* The glowing vertical timeline axis */}
+                    <div className="absolute left-[27px] top-4 bottom-4 w-1 bg-gradient-to-b from-primary/50 via-purple-500/50 to-primary/50 rounded-full blur-[2px]" />
+                    <div className="absolute left-[28px] top-4 bottom-4 w-[2px] bg-border/50 rounded-full" />
 
-                      const entry = item.data as ClassEntry;
-                      const cIndex = idx % GRADIENTS.length;
-                      const gradient = GRADIENTS[cIndex];
+                    <div className="flex flex-col gap-8">
+                      {dailyWithBreaks.map((item, idx) => {
+                        if (item.type === 'break') {
+                          return (
+                            <div key={`break-${idx}`} className="relative pl-12">
+                              {/* Timeline Node */}
+                              <div className="absolute left-[6px] top-1/2 -translate-y-1/2 w-4 h-4 bg-background border-2 border-border/80 rounded-full z-10 flex items-center justify-center">
+                                <div className="w-1.5 h-1.5 bg-muted-foreground/50 rounded-full" />
+                              </div>
 
-                      return (
-                        <motion.div 
-                          key={entry.id} 
-                          initial={{ opacity: 0, y: 10 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          transition={{ delay: idx * 0.05 }}
-                          className="flex h-[132px] relative overflow-hidden rounded-[32px] group bg-foreground/5 border border-border/50 backdrop-blur-xl shadow-[0_8px_30px_rgb(0,0,0,0.12)]"
-                        >
-                          {/* Left Time Column with Gradient */}
-                          <div className={`w-[90px] flex-shrink-0 flex flex-col items-center justify-center bg-gradient-to-b ${gradient} text-white relative`}>
-                            <div className="absolute inset-0 bg-black/10" />
-                            <span className="text-[11px] font-black relative z-10 drop-shadow-md text-center px-1">{formatTime(entry.startTime)}</span>
-                            <div className="w-1.5 h-6 bg-white/40 my-2 rounded-full relative z-10 shadow-inner" />
-                            <span className="text-[11px] font-black relative z-10 drop-shadow-md text-center px-1">{formatTime(entry.endTime)}</span>
-                          </div>
-                          
-                          {/* Right Detail Column */}
-                          <div className="flex-1 p-4 sm:p-5 flex flex-col justify-between relative overflow-hidden">
-                            <div className="flex justify-between items-start gap-2">
-                              <h3 className="text-[15px] sm:text-base font-black text-foreground leading-tight pr-2 drop-shadow-sm line-clamp-2">
-                                {entry.courseName || entry.courseCode}
-                              </h3>
-                              <div className="flex items-center gap-1.5 flex-shrink-0 bg-foreground/5 px-2.5 py-1 rounded-full border border-border/50">
-                                <MapPin className="w-3.5 h-3.5 text-muted-foreground" />
-                                <span className="text-[12px] font-bold text-muted-foreground">{entry.rawRoom || entry.room}</span>
+                              <div className="flex items-center gap-4 py-2 opacity-60 grayscale">
+                                <div className="bg-secondary p-3 rounded-[1.5rem]">
+                                  <Coffee className="w-5 h-5 text-muted-foreground" />
+                                </div>
+                                <div>
+                                  <span className="text-xs font-black text-muted-foreground tracking-widest uppercase">{item.duration} Break</span>
+                                </div>
                               </div>
                             </div>
-                            
-                            <div className="flex items-center gap-2 mt-auto overflow-x-auto no-scrollbar">
-                               {((entry as any).facultyCode || entry.teacherInitials) && (
-                                 <button 
-                                   onClick={() => setSelectedTeacher({ initials: (entry as any).facultyCode || entry.teacherInitials, color: gradient, departmentId: entry.department || departmentId })}
-                                   className="flex-shrink-0 bg-foreground/10 hover:bg-foreground/20 transition-colors border border-border/50 px-3 py-1.5 rounded-xl flex items-center gap-1.5 shadow-sm active:scale-95"
-                                 >
-                                   <span className="text-[11px] font-black text-foreground/90 uppercase tracking-wider">
-                                     {(entry as any).facultyCode || entry.teacherInitials}
-                                   </span>
-                                 </button>
-                               )}
-                               <div className="flex-shrink-0 bg-foreground/5 border border-border/50 px-3 py-1.5 rounded-xl flex items-center gap-1.5">
-                                   <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider whitespace-nowrap">
-                                     {entry.batch}-{entry.section}{entry.labSection ? `(${entry.labSection})` : ''}
-                                   </span>
-                               </div>
+                          );
+                        }
+
+                        const entry = item.data as ClassEntry;
+                        const cIndex = idx % GRADIENTS.length;
+                        const gradient = GRADIENTS[cIndex];
+
+                        return (
+                          <motion.div 
+                            key={entry.id} 
+                            initial={{ opacity: 0, x: -10 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{ delay: idx * 0.05 }}
+                            className="relative pl-12 group"
+                          >
+                            {/* Glowing Timeline Node */}
+                            <div className="absolute left-[6px] top-3 w-4 h-4 bg-background border-[3px] border-primary rounded-full z-10 flex items-center justify-center group-hover:scale-125 transition-transform">
+                              <div className={`absolute inset-0 bg-gradient-to-r ${gradient} blur-[6px] opacity-60 rounded-full`} />
                             </div>
-                          </div>
-                        </motion.div>
-                      );
-                    })}
+
+                            <div className="flex flex-col gap-1 pt-1.5">
+                              {/* Time Range */}
+                              <div className="text-[12px] font-black text-muted-foreground tracking-widest uppercase flex items-center gap-2">
+                                {formatTime(entry.startTime)} <span className="text-border/50 font-normal">—</span> {formatTime(entry.endTime)}
+                              </div>
+                              
+                              {/* Course Name (Massive Typography) */}
+                              <h3 className="text-[22px] sm:text-[26px] font-black text-foreground leading-[1.1] tracking-tight mt-1 mb-3">
+                                {entry.courseName || entry.courseCode}
+                              </h3>
+                              
+                              {/* Meta Details Row */}
+                              <div className="flex flex-wrap items-center gap-2">
+                                <div className="flex items-center gap-1.5 bg-secondary px-3 py-1.5 rounded-full">
+                                  <MapPin className="w-3.5 h-3.5 text-primary" />
+                                  <span className="text-[11px] font-bold text-foreground">{entry.rawRoom || entry.room}</span>
+                                </div>
+                                
+                                {((entry as any).facultyCode || entry.teacherInitials) && (
+                                  <button 
+                                    onClick={() => setSelectedTeacher({ initials: (entry as any).facultyCode || entry.teacherInitials, color: gradient, departmentId: entry.department || departmentId })}
+                                    className="flex items-center gap-1.5 bg-secondary hover:bg-foreground hover:text-background transition-colors px-3 py-1.5 rounded-full active:scale-95 group/teacher"
+                                  >
+                                    <span className="text-[11px] font-black uppercase tracking-widest group-hover/teacher:text-background">
+                                      {(entry as any).facultyCode || entry.teacherInitials}
+                                    </span>
+                                  </button>
+                                )}
+
+                                <div className="bg-secondary px-3 py-1.5 rounded-full">
+                                    <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-widest">
+                                      {entry.batch}-{entry.section}{entry.labSection ? `(${entry.labSection})` : ''}
+                                    </span>
+                                </div>
+                              </div>
+                            </div>
+                          </motion.div>
+                        );
+                      })}
+                    </div>
                   </div>
                 )}
               </div>
@@ -348,35 +363,20 @@ export function MyRoutineView({
           <AnimatePresence mode="wait">
             <motion.div
               key="weekly-view"
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -15 }}
-              transition={{ duration: 0.3, ease: "easeOut" }}
-              className="px-5"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.3 }}
+              className="px-6 pt-4 pb-8"
             >
-              <div className="mb-5">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <h2 className="text-[13px] font-extrabold text-muted-foreground tracking-wider uppercase">Showing Schedule</h2>
-                    {effectiveFrom && (
-                      <p className="text-[11px] text-emerald-400 mt-1 font-semibold flex items-center gap-1">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                        Effective: {effectiveFrom}
-                      </p>
-                    )}
-                  </div>
-                  <button 
-                    onClick={handleDownload} 
-                    disabled={isDownloading}
-                    className="w-10 h-10 rounded-full bg-foreground/5 hover:bg-foreground/10 border border-border/50 flex items-center justify-center text-muted-foreground transition-all backdrop-blur-md disabled:opacity-50"
-                  >
-                    {isDownloading ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}
-                  </button>
+              <div className="mb-6 flex items-center justify-between">
+                <div>
+                  <h2 className="text-[12px] font-black text-muted-foreground/80 tracking-widest uppercase">Weekly Overview</h2>
                 </div>
               </div>
 
-              <div className="rounded-[32px] border border-border/50 bg-foreground/5 backdrop-blur-xl overflow-hidden shadow-2xl">
-                 <div className="p-3 sm:p-5">
+              <div className="rounded-[2rem] border border-border/40 bg-card overflow-hidden">
+                 <div className="p-1">
                     <RoutineGrid classes={classes} showSection={false} />
                  </div>
               </div>

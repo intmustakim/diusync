@@ -25,11 +25,12 @@ import {
   Globe,
   Briefcase,
   MessagesSquare,
+  Compass,
 } from "lucide-react";
 import { useMenuSections } from "@/lib/db";
 import { InstallPWAButton } from "@/components/InstallPWAButton";
+import { motion } from "framer-motion";
 
-// Helper to map string icon names to Lucide components
 const IconMap: Record<string, any> = {
   GraduationCap, Network, Building2, BookOpen, FileQuestion, 
   FileSearch, Link: LinkIcon, Library, Calendar, CheckSquare, 
@@ -41,116 +42,153 @@ export default function MenuPage() {
   const { menuSections } = useMenuSections();
 
   return (
-    <div className="flex flex-col min-h-screen pb-24">
+    <div className="flex flex-col min-h-screen pb-32 bg-background relative overflow-hidden">
+      {/* Background Ambient Glow */}
+      <div className="fixed top-0 left-1/2 -translate-x-1/2 w-full h-[50vh] bg-primary/5 blur-[120px] rounded-full pointer-events-none" />
+
       {/* Header */}
-      <div className="px-6 pt-10 pb-4 flex items-center justify-between">
-        <h1 className="text-xl font-extrabold tracking-tight">Explore</h1>
-        <div className="h-8 w-8 rounded-full bg-primary/10 flex items-center justify-center border border-primary/20">
-          <GraduationCap className="h-4 w-4 text-primary" />
+      <div className="px-6 pt-2 pb-6 flex items-center justify-between z-10 sticky top-0 bg-background/60 backdrop-blur-2xl border-b border-border/5">
+        <div>
+          <h1 className="text-[32px] font-black tracking-tight leading-none text-foreground flex items-center gap-2">
+            Explore <Compass className="w-6 h-6 text-primary" />
+          </h1>
+          <p className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground mt-1">Discover Everything</p>
         </div>
       </div>
 
-      <div className="px-4 flex flex-col gap-6 mt-2">
-        {/* Top Cards - Glassmorphism style instead of solid colors */}
+      <div className="px-5 flex flex-col gap-4 mt-6 z-10">
+        
+        {/* Premium Bento Grid - Top Section */}
         <div className="grid grid-cols-2 gap-3">
-          {/* Notes */}
+          
+          {/* Notes (Spans 1 col, 1 row) */}
           <Link
             href="/notes"
-            className="flex flex-col justify-between bg-card border border-border/50 rounded-2xl p-3 h-28 relative overflow-hidden group shadow-sm hover:border-primary/50 active:scale-[0.98] transition-all duration-200"
+            className="group relative overflow-hidden rounded-[24px] bg-card border border-border/40 p-5 shadow-sm active:scale-95 transition-all duration-300"
           >
-            <div className="absolute -right-4 -top-4 w-16 h-16 bg-indigo-500/10 rounded-full blur-xl group-hover:bg-indigo-500/20 transition-colors" />
-            <div className="bg-indigo-500/10 w-9 h-9 rounded-xl flex items-center justify-center border border-indigo-500/20">
-              <FileText className="text-indigo-500 h-4 w-4" />
+            <div className="absolute -right-10 -top-10 w-32 h-32 bg-purple-500/20 blur-2xl group-hover:bg-purple-500/30 transition-all duration-500" />
+            <div className="w-12 h-12 rounded-[16px] bg-purple-500/10 border border-purple-500/20 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+              <FileText className="text-purple-500 h-6 w-6" />
             </div>
-            <span className="font-semibold text-foreground text-xs">Notes</span>
+            <h3 className="font-black text-foreground text-lg leading-none">Notes</h3>
+            <p className="text-[11px] font-medium text-muted-foreground mt-1">Your thoughts</p>
           </Link>
 
-          {/* Faculty Info */}
+          {/* Faculty Info (Spans 1 col, 1 row) */}
           <Link
             href="/faculty"
-            className="flex flex-col justify-between bg-card border border-border/50 rounded-2xl p-3 h-28 relative overflow-hidden group shadow-sm hover:border-primary/50 active:scale-[0.98] transition-all duration-200"
+            className="group relative overflow-hidden rounded-[24px] bg-card border border-border/40 p-5 shadow-sm active:scale-95 transition-all duration-300"
           >
-            <div className="absolute -right-4 -top-4 w-16 h-16 bg-amber-500/10 rounded-full blur-xl group-hover:bg-amber-500/20 transition-colors" />
-            <div className="bg-amber-500/10 w-9 h-9 rounded-xl flex items-center justify-center border border-amber-500/20">
-              <Contact className="text-amber-500 h-4 w-4" />
+            <div className="absolute -right-10 -top-10 w-32 h-32 bg-amber-500/20 blur-2xl group-hover:bg-amber-500/30 transition-all duration-500" />
+            <div className="w-12 h-12 rounded-[16px] bg-amber-500/10 border border-amber-500/20 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+              <Contact className="text-amber-500 h-6 w-6" />
             </div>
-            <span className="font-semibold text-foreground text-xs leading-tight">Faculty</span>
+            <h3 className="font-black text-foreground text-lg leading-none">Faculty</h3>
+            <p className="text-[11px] font-medium text-muted-foreground mt-1">Directory</p>
+          </Link>
+
+          {/* Attendance Tracker (Spans 2 cols) */}
+          <Link
+            href="#"
+            className="col-span-2 group relative overflow-hidden rounded-[24px] bg-gradient-to-br from-primary/10 to-primary/5 border border-primary/20 p-5 flex items-center justify-between active:scale-[0.98] transition-all duration-300"
+          >
+            <div className="absolute right-0 top-0 w-1/2 h-full bg-gradient-to-l from-primary/10 to-transparent blur-xl" />
+            <div className="flex items-center gap-4 relative z-10">
+              <div className="w-12 h-12 rounded-[16px] bg-primary/20 flex items-center justify-center group-hover:scale-110 transition-transform duration-300 shadow-[0_0_15px_rgba(var(--primary),0.3)]">
+                <CheckCircle2 className="text-primary h-6 w-6" />
+              </div>
+              <div>
+                <h3 className="font-black text-foreground text-lg">Attendance</h3>
+                <p className="text-[12px] font-medium text-muted-foreground">Track your performance</p>
+              </div>
+            </div>
+            <div className="w-8 h-8 rounded-full bg-background/50 flex items-center justify-center backdrop-blur-sm relative z-10">
+              <ChevronRight className="text-primary h-4 w-4 group-hover:translate-x-1 transition-transform" />
+            </div>
+          </Link>
+
+          {/* Registered Courses (Spans 2 cols) */}
+          <Link
+            href="/registered-courses"
+            className="col-span-2 group relative overflow-hidden rounded-[24px] bg-card border border-border/40 p-5 flex items-center justify-between active:scale-[0.98] transition-all duration-300"
+          >
+            <div className="flex items-center gap-4">
+              <div className="w-12 h-12 rounded-[16px] bg-blue-500/10 border border-blue-500/20 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                <ListTodo className="text-blue-500 h-6 w-6" />
+              </div>
+              <div>
+                <h3 className="font-black text-foreground text-lg">My Courses</h3>
+                <p className="text-[12px] font-medium text-muted-foreground">Manage your schedule</p>
+              </div>
+            </div>
+            <div className="w-8 h-8 rounded-full bg-secondary flex items-center justify-center group-hover:bg-blue-500/10 transition-colors">
+              <ChevronRight className="text-muted-foreground group-hover:text-blue-500 h-4 w-4 transition-colors" />
+            </div>
           </Link>
         </div>
 
-        {/* Attendance Banner - Premium gradient line style */}
-        <Link
-          href="#"
-          className="relative bg-card border border-border/50 hover:border-primary/40 active:scale-[0.98] transition-all duration-200 rounded-2xl p-4 flex items-center gap-4 overflow-hidden group"
-        >
-          <div className="absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-primary to-purple-500" />
-          <div className="bg-primary/10 w-10 h-10 rounded-full flex items-center justify-center shrink-0">
-            <CheckCircle2 className="text-primary h-5 w-5" />
-          </div>
-          <div className="flex-1">
-            <h3 className="font-bold text-foreground text-sm">Attendance Tracker</h3>
-            <p className="text-muted-foreground text-[11px] mt-0.5">Track your class and view statistics</p>
-          </div>
-          <ChevronRight className="text-muted-foreground h-4 w-4 group-hover:translate-x-1 transition-transform" />
-        </Link>
+        {/* Dynamic Sections */}
+        <div className="mt-4 flex flex-col gap-6">
+          {menuSections.map((section, sIdx) => (
+            <motion.div 
+              key={section.id} 
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: sIdx * 0.1 }}
+            >
+              <div className="flex items-center gap-3 mb-4 px-1">
+                <div className="h-px flex-1 bg-border/40" />
+                <h2 className="text-[10px] font-black uppercase tracking-widest text-muted-foreground text-center">
+                  {section.title}
+                </h2>
+                <div className="h-px flex-1 bg-border/40" />
+              </div>
 
-        {/* My Schedule Section */}
-        <div className="mt-1">
-          <h2 className="text-xs font-bold uppercase tracking-wider text-muted-foreground px-1 mb-3">My Schedule</h2>
-          <div className="bg-card border border-border/50 rounded-2xl overflow-hidden shadow-sm">
-            <Link href="/registered-courses" className="flex items-center gap-4 p-4 hover:bg-secondary/40 active:scale-[0.98] transition-all duration-200">
-              <div className="bg-blue-500/10 p-2 rounded-lg">
-                <ListTodo className="h-5 w-5 text-blue-500" />
+              <div className="grid grid-cols-2 gap-3">
+                {(!section.links || section.links.length === 0) ? (
+                  <div className="col-span-2 p-6 bg-card border border-border/40 rounded-[24px] text-center">
+                    <p className="text-sm text-muted-foreground font-medium italic">Coming Soon</p>
+                  </div>
+                ) : (
+                  section.links.map((link, idx) => {
+                    const IconComponent = IconMap[link.iconName] || LinkIcon;
+                    const isOdd = section.links!.length % 2 !== 0;
+                    const isLast = idx === section.links!.length - 1;
+                    const spanClass = (isOdd && isLast) ? "col-span-2" : "col-span-1";
+
+                    return (
+                      <a
+                        key={link.id}
+                        href={link.url}
+                        target={link.url.startsWith("http") ? "_blank" : undefined}
+                        rel={link.url.startsWith("http") ? "noopener noreferrer" : undefined}
+                        className={`${spanClass} group bg-card border border-border/40 rounded-[24px] p-4 flex flex-col justify-between active:scale-[0.98] transition-all hover:border-primary/30 min-h-[110px]`}
+                      >
+                        <div className="flex justify-between items-start mb-2">
+                          <div className={`p-2 rounded-xl ${link.colorCode} group-hover:scale-110 transition-transform duration-300`}>
+                            <IconComponent className="h-5 w-5" />
+                          </div>
+                          <ChevronRight className="h-4 w-4 text-muted-foreground/30 group-hover:text-muted-foreground transition-colors" />
+                        </div>
+                        <div>
+                          <h3 className="font-bold text-foreground text-[14px] leading-tight">{link.title}</h3>
+                          {link.description && (
+                            <p className="text-muted-foreground text-[10px] font-medium mt-1 line-clamp-1">{link.description}</p>
+                          )}
+                        </div>
+                      </a>
+                    );
+                  })
+                )}
               </div>
-              <div className="flex-1">
-                <h3 className="font-semibold text-foreground text-[14px]">Registered Courses</h3>
-                <p className="text-muted-foreground text-[11px] mt-0.5">Manage courses in your schedule</p>
-              </div>
-              <ChevronRight className="text-border h-4 w-4" />
-            </Link>
-          </div>
+            </motion.div>
+          ))}
         </div>
 
-        {/* Dynamic Sections (replaces Academic Tools) */}
-        {menuSections.map((section) => (
-          <div key={section.id} className="mt-1">
-            <h2 className="text-xs font-bold uppercase tracking-wider text-muted-foreground px-1 mb-3">
-              {section.title}
-            </h2>
-            <div className="bg-card border border-border/50 rounded-2xl overflow-hidden shadow-sm flex flex-col divide-y divide-border/50">
-              {(!section.links || section.links.length === 0) ? (
-                <div className="p-4 text-xs text-muted-foreground italic">No links available.</div>
-              ) : (
-                section.links.map((link) => {
-                  const IconComponent = IconMap[link.iconName] || LinkIcon;
-                  return (
-                    <a
-                      key={link.id}
-                      href={link.url}
-                      target={link.url.startsWith("http") ? "_blank" : undefined}
-                      rel={link.url.startsWith("http") ? "noopener noreferrer" : undefined}
-                      className="flex items-center gap-4 p-4 hover:bg-secondary/40 active:scale-[0.98] transition-all duration-200"
-                    >
-                      <div className={`p-2 rounded-lg ${link.colorCode}`}>
-                        <IconComponent className="h-5 w-5" />
-                      </div>
-                      <div className="flex-1">
-                        <h3 className="font-semibold text-foreground text-[14px]">{link.title}</h3>
-                        {link.description && (
-                          <p className="text-muted-foreground text-[11px] mt-0.5">{link.description}</p>
-                        )}
-                      </div>
-                      <ChevronRight className="text-border h-4 w-4" />
-                    </a>
-                  );
-                })
-              )}
-            </div>
-          </div>
-        ))}
-
         {/* PWA Download App Button */}
-        <InstallPWAButton />
+        <div className="mt-4">
+           <InstallPWAButton />
+        </div>
         
       </div>
     </div>
