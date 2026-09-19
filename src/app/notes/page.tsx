@@ -60,6 +60,7 @@ export default function NotesPage() {
             onChange={(e) => setSearchQuery(e.target.value)}
           />
         </div>
+      </div>
 
       {/* Note List / Empty State */}
       <div className="px-6 flex-1 flex flex-col pt-2">
