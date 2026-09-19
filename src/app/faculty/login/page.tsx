@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { auth, db } from "@/lib/firebase";
-import { GoogleAuthProvider, signInWithPopup, signOut } from "firebase/auth";
+import { GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut } from "firebase/auth";
 import { ref, get } from "firebase/database";
 import { Teacher } from "@/lib/types";
 import { LogIn, ArrowRight, XCircle, CheckCircle2, User, Clock, Phone, CalendarCheck } from "lucide-react";
@@ -19,12 +19,20 @@ export default function FacultyLoginPage() {
 
   // Check if already logged in and verified
   useEffect(() => {
-    const checkUser = async () => {
-      const user = auth.currentUser;
-      if (user && user.email) {
-        verifyFacultyEmail(user.email);
+    const checkRedirect = async () => {
+      try {
+        const result = await getRedirectResult(auth);
+        if (result?.user?.email) {
+          // Verification will happen in onAuthStateChanged
+          console.log("Redirect login successful");
+        }
+      } catch (error) {
+        console.error("Redirect login failed:", error);
+        setAuthState("idle");
       }
     };
+    checkRedirect();
+
     // Let Firebase auth state initialize first
     const unsubscribe = auth.onAuthStateChanged((user) => {
       if (user && user.email) {
@@ -38,13 +46,25 @@ export default function FacultyLoginPage() {
     try {
       setAuthState("loading");
       const provider = new GoogleAuthProvider();
-      const result = await signInWithPopup(auth, provider);
       
-      if (result.user.email) {
-        await verifyFacultyEmail(result.user.email);
+      // Check if we are in a PWA or mobile environment
+      const isPWA = window.matchMedia('(display-mode: standalone)').matches || 
+                    (window.navigator as any).standalone || 
+                    document.referrer.includes('android-app://');
+      const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+
+      if (isPWA || isMobile) {
+        // Use redirect for PWAs and Mobile as popups are often blocked or problematic
+        await signInWithRedirect(auth, provider);
       } else {
-        setAuthState("denied");
-        setErrorMsg("Failed to retrieve email from Google.");
+        // Desktop can use popup
+        const result = await signInWithPopup(auth, provider);
+        if (result.user.email) {
+          await verifyFacultyEmail(result.user.email);
+        } else {
+          setAuthState("denied");
+          setErrorMsg("Failed to retrieve email from Google.");
+        }
       }
     } catch (error: any) {
       console.error("Login failed:", error);
