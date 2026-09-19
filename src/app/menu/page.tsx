@@ -41,85 +41,109 @@ export default function MenuPage() {
   const { menuSections } = useMenuSections();
 
   return (
-    <div className="flex flex-col min-h-screen pb-24">
+    <div className="flex flex-col min-h-screen pb-24 bg-background">
       {/* Header */}
-      <div className="px-6 pt-10 pb-4 flex items-center justify-between">
-        <h1 className="text-xl font-extrabold tracking-tight">Explore</h1>
-        <div className="h-8 w-8 rounded-full bg-primary/10 flex items-center justify-center border border-primary/20">
-          <GraduationCap className="h-4 w-4 text-primary" />
+      <div className="px-5 pt-10 pb-6 flex items-center justify-between sticky top-0 z-40 bg-background/80 backdrop-blur-xl border-b border-border/10">
+        <div>
+          <h1 className="text-2xl font-extrabold tracking-tight text-foreground">Explore</h1>
+          <p className="text-sm text-muted-foreground font-medium mt-0.5">Quick access to everything</p>
+        </div>
+        <div className="h-10 w-10 rounded-[14px] bg-primary/10 flex items-center justify-center border border-primary/20 shadow-inner">
+          <LayoutDashboard className="h-5 w-5 text-primary" />
         </div>
       </div>
 
-      <div className="px-4 flex flex-col gap-6 mt-2">
-        {/* Top Cards - Glassmorphism style instead of solid colors */}
-        <div className="grid grid-cols-2 gap-3">
-          {/* Notes */}
-          <Link
-            href="/notes"
-            className="flex flex-col justify-between bg-card border border-border/50 rounded-2xl p-3 h-28 relative overflow-hidden group shadow-sm hover:border-primary/50 active:scale-[0.98] transition-all duration-200"
-          >
-            <div className="absolute -right-4 -top-4 w-16 h-16 bg-indigo-500/10 rounded-full blur-xl group-hover:bg-indigo-500/20 transition-colors" />
-            <div className="bg-indigo-500/10 w-9 h-9 rounded-xl flex items-center justify-center border border-indigo-500/20">
-              <FileText className="text-indigo-500 h-4 w-4" />
-            </div>
-            <span className="font-semibold text-foreground text-xs">Notes</span>
-          </Link>
-
-          {/* Faculty Info */}
-          <Link
-            href="/faculty"
-            className="flex flex-col justify-between bg-card border border-border/50 rounded-2xl p-3 h-28 relative overflow-hidden group shadow-sm hover:border-primary/50 active:scale-[0.98] transition-all duration-200"
-          >
-            <div className="absolute -right-4 -top-4 w-16 h-16 bg-amber-500/10 rounded-full blur-xl group-hover:bg-amber-500/20 transition-colors" />
-            <div className="bg-amber-500/10 w-9 h-9 rounded-xl flex items-center justify-center border border-amber-500/20">
-              <Contact className="text-amber-500 h-4 w-4" />
-            </div>
-            <span className="font-semibold text-foreground text-xs leading-tight">Faculty</span>
-          </Link>
-        </div>
-
-        {/* Attendance Banner - Premium gradient line style */}
-        <Link
-          href="#"
-          className="relative bg-card border border-border/50 hover:border-primary/40 active:scale-[0.98] transition-all duration-200 rounded-2xl p-4 flex items-center gap-4 overflow-hidden group"
-        >
-          <div className="absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-primary to-purple-500" />
-          <div className="bg-primary/10 w-10 h-10 rounded-full flex items-center justify-center shrink-0">
-            <CheckCircle2 className="text-primary h-5 w-5" />
-          </div>
-          <div className="flex-1">
-            <h3 className="font-bold text-foreground text-sm">Attendance Tracker</h3>
-            <p className="text-muted-foreground text-[11px] mt-0.5">Track your class and view statistics</p>
-          </div>
-          <ChevronRight className="text-muted-foreground h-4 w-4 group-hover:translate-x-1 transition-transform" />
-        </Link>
-
-        {/* My Schedule Section */}
-        <div className="mt-1">
-          <h2 className="text-xs font-bold uppercase tracking-wider text-muted-foreground px-1 mb-3">My Schedule</h2>
-          <div className="bg-card border border-border/50 rounded-2xl overflow-hidden shadow-sm">
-            <Link href="/registered-courses" className="flex items-center gap-4 p-4 hover:bg-secondary/40 active:scale-[0.98] transition-all duration-200">
-              <div className="bg-blue-500/10 p-2 rounded-lg">
-                <ListTodo className="h-5 w-5 text-blue-500" />
+      <div className="px-5 flex flex-col gap-8 mt-6">
+        
+        {/* Top Bento Box Section */}
+        <div>
+          <h2 className="text-[11px] font-extrabold uppercase tracking-widest text-muted-foreground mb-3 pl-1">Dashboard</h2>
+          
+          <div className="grid grid-cols-2 gap-3">
+            {/* Notes */}
+            <Link
+              href="/notes"
+              className="col-span-1 flex flex-col justify-between bg-card/40 backdrop-blur-xl border border-border/40 rounded-[24px] p-4 h-[120px] relative overflow-hidden group shadow-sm hover:shadow-md hover:border-indigo-500/30 transition-all active:scale-[0.98]"
+            >
+              <div className="absolute -right-4 -top-4 w-20 h-20 bg-indigo-500/10 rounded-full blur-2xl group-hover:bg-indigo-500/20 transition-colors" />
+              <div className="bg-background/80 w-10 h-10 rounded-[14px] flex items-center justify-center border border-border/50 shadow-sm relative z-10">
+                <FileText className="text-indigo-500 h-5 w-5" />
               </div>
-              <div className="flex-1">
-                <h3 className="font-semibold text-foreground text-[14px]">Registered Courses</h3>
-                <p className="text-muted-foreground text-[11px] mt-0.5">Manage courses in your schedule</p>
+              <div className="relative z-10">
+                <span className="font-bold text-foreground text-sm block">Notes</span>
+                <span className="text-[10px] text-muted-foreground font-medium">Your personal docs</span>
               </div>
-              <ChevronRight className="text-border h-4 w-4" />
+            </Link>
+
+            {/* Faculty Info */}
+            <Link
+              href="/faculty"
+              className="col-span-1 flex flex-col justify-between bg-card/40 backdrop-blur-xl border border-border/40 rounded-[24px] p-4 h-[120px] relative overflow-hidden group shadow-sm hover:shadow-md hover:border-amber-500/30 transition-all active:scale-[0.98]"
+            >
+              <div className="absolute -right-4 -top-4 w-20 h-20 bg-amber-500/10 rounded-full blur-2xl group-hover:bg-amber-500/20 transition-colors" />
+              <div className="bg-background/80 w-10 h-10 rounded-[14px] flex items-center justify-center border border-border/50 shadow-sm relative z-10">
+                <Contact className="text-amber-500 h-5 w-5" />
+              </div>
+              <div className="relative z-10">
+                <span className="font-bold text-foreground text-sm block">Faculty</span>
+                <span className="text-[10px] text-muted-foreground font-medium">Find teachers</span>
+              </div>
+            </Link>
+
+            {/* Attendance Banner */}
+            <Link
+              href="#"
+              className="col-span-2 relative bg-card/40 backdrop-blur-xl border border-border/40 hover:border-emerald-500/30 hover:shadow-md active:scale-[0.98] transition-all rounded-[24px] p-4 flex items-center gap-4 overflow-hidden group shadow-sm"
+            >
+              <div className="absolute -right-10 -bottom-10 w-32 h-32 bg-emerald-500/10 rounded-full blur-3xl group-hover:bg-emerald-500/20 transition-colors" />
+              
+              <div className="bg-background/80 w-12 h-12 rounded-[16px] flex items-center justify-center border border-border/50 shadow-sm relative z-10 shrink-0">
+                <CheckCircle2 className="text-emerald-500 h-6 w-6" />
+              </div>
+              
+              <div className="flex-1 relative z-10">
+                <h3 className="font-bold text-foreground text-sm">Attendance Tracker</h3>
+                <p className="text-muted-foreground text-[11px] font-medium mt-0.5">Track your class stats</p>
+              </div>
+              
+              <div className="w-8 h-8 rounded-full bg-background/50 flex items-center justify-center relative z-10 group-hover:bg-background border border-border/30 transition-colors">
+                <ChevronRight className="text-muted-foreground h-4 w-4 group-hover:text-foreground transition-colors" />
+              </div>
             </Link>
           </div>
         </div>
 
-        {/* Dynamic Sections (replaces Academic Tools) */}
+        {/* My Schedule Section */}
+        <div>
+          <h2 className="text-[11px] font-extrabold uppercase tracking-widest text-muted-foreground mb-3 pl-1">Academics</h2>
+          <div className="flex flex-col gap-2">
+            <Link 
+              href="/registered-courses" 
+              className="group flex items-center gap-4 p-4 rounded-[24px] bg-card/30 backdrop-blur-lg border border-border/30 hover:border-blue-500/30 hover:bg-card/60 transition-all active:scale-[0.98] shadow-sm hover:shadow-md"
+            >
+              <div className="bg-blue-500/10 p-3 rounded-[16px] border border-blue-500/20 group-hover:bg-blue-500/20 transition-colors">
+                <ListTodo className="h-5 w-5 text-blue-500" />
+              </div>
+              <div className="flex-1">
+                <h3 className="font-bold text-foreground text-[14px]">Registered Courses</h3>
+                <p className="text-muted-foreground text-[11px] font-medium mt-0.5">Manage courses in your schedule</p>
+              </div>
+              <ChevronRight className="text-muted-foreground/50 h-4 w-4 group-hover:text-foreground transition-colors group-hover:translate-x-1" />
+            </Link>
+          </div>
+        </div>
+
+        {/* Dynamic Sections */}
         {menuSections.map((section) => (
-          <div key={section.id} className="mt-1">
-            <h2 className="text-xs font-bold uppercase tracking-wider text-muted-foreground px-1 mb-3">
+          <div key={section.id}>
+            <h2 className="text-[11px] font-extrabold uppercase tracking-widest text-muted-foreground mb-3 pl-1">
               {section.title}
             </h2>
-            <div className="bg-card border border-border/50 rounded-2xl overflow-hidden shadow-sm flex flex-col divide-y divide-border/50">
+            <div className="flex flex-col gap-2">
               {(!section.links || section.links.length === 0) ? (
-                <div className="p-4 text-xs text-muted-foreground italic">No links available.</div>
+                <div className="p-4 text-xs text-muted-foreground italic bg-secondary/20 rounded-[20px] text-center border border-border/20">
+                  No links available.
+                </div>
               ) : (
                 section.links.map((link) => {
                   const IconComponent = IconMap[link.iconName] || LinkIcon;
@@ -129,18 +153,20 @@ export default function MenuPage() {
                       href={link.url}
                       target={link.url.startsWith("http") ? "_blank" : undefined}
                       rel={link.url.startsWith("http") ? "noopener noreferrer" : undefined}
-                      className="flex items-center gap-4 p-4 hover:bg-secondary/40 active:scale-[0.98] transition-all duration-200"
+                      className="group flex items-center gap-4 p-4 rounded-[24px] bg-card/30 backdrop-blur-lg border border-border/30 hover:border-primary/20 hover:bg-card/60 transition-all active:scale-[0.98] shadow-sm hover:shadow-md"
                     >
-                      <div className={`p-2 rounded-lg ${link.colorCode}`}>
-                        <IconComponent className="h-5 w-5" />
+                      <div className={`p-3 rounded-[16px] border border-border/10 transition-colors ${link.colorCode.replace('bg-', 'bg-opacity-10 bg-').replace('text-', 'text-')}`}>
+                         {/* Fallback to primary styling if color code parsing isn't perfect */}
+                        <div className="bg-primary/10 absolute inset-0 rounded-[16px] opacity-0 group-hover:opacity-100 transition-opacity -z-10" />
+                        <IconComponent className={`h-5 w-5 ${link.colorCode.includes('text-') ? link.colorCode.split(' ').find(c => c.startsWith('text-')) : 'text-primary'}`} />
                       </div>
                       <div className="flex-1">
-                        <h3 className="font-semibold text-foreground text-[14px]">{link.title}</h3>
+                        <h3 className="font-bold text-foreground text-[14px]">{link.title}</h3>
                         {link.description && (
-                          <p className="text-muted-foreground text-[11px] mt-0.5">{link.description}</p>
+                          <p className="text-muted-foreground text-[11px] font-medium mt-0.5">{link.description}</p>
                         )}
                       </div>
-                      <ChevronRight className="text-border h-4 w-4" />
+                      <ChevronRight className="text-muted-foreground/50 h-4 w-4 group-hover:text-foreground transition-colors group-hover:translate-x-1" />
                     </a>
                   );
                 })
@@ -149,8 +175,10 @@ export default function MenuPage() {
           </div>
         ))}
 
-        {/* PWA Download App Button */}
-        <InstallPWAButton />
+        {/* App Install Area */}
+        <div className="mt-4 mb-8">
+          <InstallPWAButton />
+        </div>
         
       </div>
     </div>

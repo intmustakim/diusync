@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { formatTime, timeToMinutes, dayIndex } from "@/lib/normalize";
 import type { ClassEntry, Teacher } from "@/lib/types";
 
-import { MapPin, RefreshCw, Coffee, Download, Settings } from "lucide-react";
+import { MapPin, RefreshCw, Coffee, Download, Settings, ChevronRight, BookOpen } from "lucide-react";
 import { RelaxMascot } from "./RelaxMascot";
 import { RoutineGrid } from "@/components/RoutineGrid"; 
 import { motion, AnimatePresence } from "framer-motion";
@@ -26,6 +26,14 @@ function groupByDay(classes: ClassEntry[]) {
       ),
     }));
 }
+
+const ACCENT_COLORS = [
+  "bg-pink-500",
+  "bg-violet-500",
+  "bg-blue-500",
+  "bg-emerald-500",
+  "bg-amber-500",
+];
 
 const GRADIENTS = [
   "from-pink-500 to-rose-500",
@@ -137,54 +145,58 @@ export function MyRoutineView({
   return (
     <div className="w-full max-w-5xl mx-auto min-h-screen pb-24 font-sans relative overflow-hidden bg-background">
       <div className="relative z-10" id="routine-capture-area">
-        {/* Header */}
-        <header className="px-5 pt-8 pb-6">
+        {/* Modern Glassmorphic Header */}
+        <header className="sticky top-0 z-40 bg-background/60 backdrop-blur-2xl border-b border-border/20 px-5 pt-8 pb-4 mb-6">
           <div className="flex items-start justify-between">
             <div>
-              <h1 className="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-foreground to-foreground/70 flex items-center gap-3">
+              <h1 className="text-3xl font-extrabold text-foreground tracking-tight flex items-center gap-2">
                 My Routine
                 {semester && (
-                  <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-foreground/10 text-foreground uppercase tracking-wider border border-border/70 shadow-[0_0_15px_rgba(0,0,0,0.1)] backdrop-blur-md">
+                  <span className="text-[10px] font-bold px-2.5 py-1 rounded-full bg-primary/10 text-primary uppercase tracking-wider">
                     {semester}
                   </span>
                 )}
               </h1>
-              <p className="text-sm text-muted-foreground mt-1.5 font-medium">{subtitle}</p>
+              <p className="text-sm text-muted-foreground mt-1 font-medium">{subtitle}</p>
             </div>
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2">
               <button 
                 onClick={onRefresh}
-                className="w-10 h-10 rounded-2xl bg-foreground/5 border border-border/50 backdrop-blur-md flex items-center justify-center text-muted-foreground hover:bg-foreground/10 hover:text-foreground transition-all shadow-lg"
+                className="w-10 h-10 rounded-full bg-secondary/50 hover:bg-secondary flex items-center justify-center text-muted-foreground transition-colors active:scale-95"
               >
                 <RefreshCw className="w-4 h-4" />
               </button>
+              <button 
+                onClick={onSettings}
+                className="w-10 h-10 rounded-full bg-secondary/50 hover:bg-secondary flex items-center justify-center text-muted-foreground transition-colors active:scale-95"
+              >
+                <Settings className="w-4 h-4" />
+              </button>
             </div>
           </div>
-        </header>
 
-        {/* Tabs & Settings */}
-        <div className="px-5 flex items-center gap-3 mb-8">
-          <div className="flex-1 bg-foreground/5 border border-border/50 p-1.5 rounded-[20px] backdrop-blur-xl flex max-w-sm">
-            <button
-              onClick={() => setMode("daily")}
-              className={`flex-1 py-2.5 text-sm font-bold rounded-2xl transition-all duration-300 ${mode === "daily" ? "bg-foreground text-background shadow-lg" : "text-muted-foreground hover:text-muted-foreground"}`}
-            >
-              Daily
-            </button>
-            <button
-              onClick={() => setMode("weekly")}
-              className={`flex-1 py-2.5 text-sm font-bold rounded-2xl transition-all duration-300 ${mode === "weekly" ? "bg-foreground text-background shadow-lg" : "text-muted-foreground hover:text-muted-foreground"}`}
-            >
-              Weekly
-            </button>
+          {/* Animated Segmented Control */}
+          <div className="mt-6 flex items-center gap-2 bg-secondary/30 p-1.5 rounded-2xl w-full max-w-sm">
+            {(["daily", "weekly"] as const).map((tab) => (
+              <button
+                key={tab}
+                onClick={() => setMode(tab)}
+                className="relative flex-1 py-2.5 text-sm font-bold rounded-xl transition-colors z-10 capitalize"
+              >
+                {mode === tab && (
+                  <motion.div
+                    layoutId="activeTab"
+                    className="absolute inset-0 bg-background shadow-sm rounded-xl border border-border/30"
+                    transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
+                  />
+                )}
+                <span className={`relative z-20 ${mode === tab ? "text-foreground" : "text-muted-foreground hover:text-foreground/80"}`}>
+                  {tab}
+                </span>
+              </button>
+            ))}
           </div>
-          <button 
-            onClick={onSettings}
-            className="w-[52px] h-[52px] flex-shrink-0 bg-foreground/5 border border-border/50 backdrop-blur-xl rounded-[20px] flex items-center justify-center text-muted-foreground hover:bg-foreground/10 hover:text-foreground transition-all shadow-lg"
-          >
-            <Settings className="w-5 h-5" />
-          </button>
-        </div>
+        </header>
 
         {mode === "daily" && (
           <AnimatePresence mode="wait">
@@ -195,25 +207,32 @@ export function MyRoutineView({
               exit={{ opacity: 0, y: -15 }}
               transition={{ duration: 0.3, ease: "easeOut" }}
             >
-              {/* Date Strip */}
-              <div className="px-5 mb-6">
-                <div className="flex justify-start md:justify-center items-center gap-3 overflow-x-auto pt-2 pb-3 snap-x scrollbar-hide">
+              {/* Minimalist Date Strip */}
+              <div className="px-5 mb-8">
+                <div className="flex justify-start md:justify-center items-center gap-4 overflow-x-auto pb-4 snap-x scrollbar-hide">
                   {dateStrip.map((d, i) => {
                     const isSelected = d.toDateString() === selectedDate.toDateString();
                     const dayNum = d.getDate();
-                    const dayStr = d.toLocaleDateString("en-US", { weekday: "short" }).toUpperCase();
+                    const dayStr = d.toLocaleDateString("en-US", { weekday: "short" }).charAt(0);
                     return (
                       <button
                         key={i}
                         onClick={() => setSelectedDate(d)}
-                        className={`flex-shrink-0 snap-center flex flex-col items-center justify-center w-[56px] h-[80px] rounded-[22px] transition-all duration-300 ${
-                          isSelected 
-                            ? "bg-gradient-to-br from-indigo-500 to-purple-600 text-white shadow-[0_8px_20px_-6px_rgba(99,102,241,0.5)] border border-border/70 scale-105" 
-                            : "bg-foreground/5 text-muted-foreground hover:bg-foreground/10 border border-transparent"
-                        }`}
+                        className={`flex-shrink-0 snap-center flex flex-col items-center justify-center w-12 h-16 rounded-full transition-all duration-300 relative group`}
                       >
-                        <span className={`text-[24px] font-black leading-none mb-1 ${isSelected ? "text-white" : "text-muted-foreground"}`}>{dayNum}</span>
-                        <span className={`text-[11px] font-bold tracking-wider ${isSelected ? "text-white/80" : "text-muted-foreground/80"}`}>{dayStr}</span>
+                        {isSelected && (
+                          <motion.div 
+                            layoutId="dateHighlight"
+                            className="absolute inset-0 bg-primary/10 rounded-full border border-primary/20"
+                          />
+                        )}
+                        <span className={`text-xs font-bold mb-1 relative z-10 ${isSelected ? "text-primary" : "text-muted-foreground"}`}>{dayStr}</span>
+                        <span className={`text-lg font-black leading-none relative z-10 ${isSelected ? "text-foreground" : "text-muted-foreground"}`}>{dayNum}</span>
+                        
+                        {/* Dot indicator for today */}
+                        {d.toDateString() === today.toDateString() && !isSelected && (
+                          <div className="absolute -bottom-1 w-1 h-1 rounded-full bg-primary/50" />
+                        )}
                       </button>
                     );
                   })}
@@ -221,13 +240,13 @@ export function MyRoutineView({
               </div>
 
               {/* Schedule Header */}
-              <div className="px-5 mb-5">
+              <div className="px-5 mb-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <h2 className="text-[13px] font-extrabold text-muted-foreground tracking-wider uppercase">Showing Schedule</h2>
+                    <h2 className="text-sm font-extrabold text-foreground">Today's Timeline</h2>
                     {effectiveFrom && (
-                      <p className="text-[11px] text-emerald-400 mt-1 font-semibold flex items-center gap-1">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                      <p className="text-[11px] text-muted-foreground mt-0.5 font-medium flex items-center gap-1.5">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500/80 animate-pulse" />
                         Effective: {effectiveFrom}
                       </p>
                     )}
@@ -235,18 +254,19 @@ export function MyRoutineView({
                   <button 
                     onClick={handleDownload} 
                     disabled={isDownloading}
-                    className="w-10 h-10 rounded-full bg-foreground/5 hover:bg-foreground/10 border border-border/50 flex items-center justify-center text-muted-foreground transition-all backdrop-blur-md disabled:opacity-50"
+                    className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 text-primary hover:bg-primary/20 transition-colors disabled:opacity-50 text-xs font-bold"
                   >
-                    {isDownloading ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}
+                    {isDownloading ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Download className="w-3.5 h-3.5" />}
+                    Save Poster
                   </button>
                 </div>
               </div>
 
-              {/* Classes List */}
+              {/* Classes List - Vertical Timeline Style */}
               <div className="px-5">
                 {dailyWithBreaks.length === 0 ? (
                   <motion.div 
-                    initial={{ opacity: 0, scale: 0.9 }}
+                    initial={{ opacity: 0, scale: 0.95 }}
                     animate={{ opacity: 1, scale: 1 }}
                     className="mt-12 text-center"
                   >
@@ -255,83 +275,84 @@ export function MyRoutineView({
                     <p className="text-sm text-muted-foreground mt-2 font-medium">No classes scheduled for today. Take a breather.</p>
                   </motion.div>
                 ) : (
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="flex flex-col gap-3">
                     {dailyWithBreaks.map((item, idx) => {
                       if (item.type === 'break') {
                         return (
-                          <div key={`break-${idx}`} className="flex h-[88px] relative overflow-hidden rounded-[28px] border border-border/50 bg-foreground/[0.02] backdrop-blur-sm md:col-span-1">
-                            <div className="w-[90px] flex flex-col items-center justify-center border-r border-border/50 relative">
-                               <div className="absolute inset-0 bg-gradient-to-b from-transparent via-foreground/5 to-transparent opacity-50" />
-                               <span className="text-[11px] font-black text-muted-foreground/80">{formatTime(item.start)}</span>
-                               <div className="w-1 h-4 bg-foreground/10 my-1 rounded-full" />
-                               <span className="text-[11px] font-black text-muted-foreground/80">{formatTime(item.end)}</span>
+                          <div key={`break-${idx}`} className="flex items-center gap-4 py-3 pl-4 relative group">
+                            {/* Dotted connection line */}
+                            <div className="absolute left-[29px] top-0 bottom-0 border-l-2 border-dashed border-border/40 -z-10 group-hover:border-primary/20 transition-colors" />
+                            <div className="w-8 h-8 rounded-full bg-secondary/80 backdrop-blur-sm border border-border/50 flex items-center justify-center shrink-0">
+                               <Coffee className="w-3.5 h-3.5 text-muted-foreground" />
                             </div>
-                            <div className="flex-1 px-5 flex items-center justify-between">
-                               <div className="flex items-center gap-3.5">
-                                  <div className="w-11 h-11 rounded-2xl bg-foreground/5 border border-border/50 flex items-center justify-center shadow-inner">
-                                     <Coffee className="w-5 h-5 text-muted-foreground" />
-                                  </div>
-                                  <div>
-                                     <p className="text-sm font-black text-foreground tracking-wide">Break Time</p>
-                                     <p className="text-[11px] text-muted-foreground/80 mt-0.5 font-medium">Time to recharge!</p>
-                                  </div>
-                               </div>
-                               <div className="bg-foreground/10 border border-border/50 px-3 py-1.5 rounded-full text-[10px] font-bold text-muted-foreground shadow-sm">
-                                 {item.duration}
-                               </div>
+                            <div className="flex-1 border-b border-dashed border-border/40 pb-2">
+                               <p className="text-xs font-bold text-muted-foreground tracking-widest uppercase">Break • {item.duration}</p>
                             </div>
                           </div>
                         );
                       }
 
                       const entry = item.data as ClassEntry;
-                      const cIndex = idx % GRADIENTS.length;
+                      const cIndex = idx % ACCENT_COLORS.length;
+                      const accentColor = ACCENT_COLORS[cIndex];
                       const gradient = GRADIENTS[cIndex];
 
                       return (
                         <motion.div 
                           key={entry.id} 
-                          initial={{ opacity: 0, y: 10 }}
-                          animate={{ opacity: 1, y: 0 }}
+                          initial={{ opacity: 0, x: -10 }}
+                          animate={{ opacity: 1, x: 0 }}
                           transition={{ delay: idx * 0.05 }}
-                          className="flex h-[132px] relative overflow-hidden rounded-[32px] group bg-foreground/5 border border-border/50 backdrop-blur-xl shadow-[0_8px_30px_rgb(0,0,0,0.12)]"
+                          className="flex gap-4 group"
                         >
-                          {/* Left Time Column with Gradient */}
-                          <div className={`w-[90px] flex-shrink-0 flex flex-col items-center justify-center bg-gradient-to-b ${gradient} text-white relative`}>
-                            <div className="absolute inset-0 bg-black/10" />
-                            <span className="text-[11px] font-black relative z-10 drop-shadow-md text-center px-1">{formatTime(entry.startTime)}</span>
-                            <div className="w-1.5 h-6 bg-white/40 my-2 rounded-full relative z-10 shadow-inner" />
-                            <span className="text-[11px] font-black relative z-10 drop-shadow-md text-center px-1">{formatTime(entry.endTime)}</span>
+                          {/* Timeline Time Indicators */}
+                          <div className="flex flex-col items-end justify-between py-4 min-w-[50px] shrink-0">
+                            <span className="text-[11px] font-extrabold text-foreground">{formatTime(entry.startTime)}</span>
+                            <div className="w-px h-full bg-border/40 my-2 mx-auto" />
+                            <span className="text-[11px] font-extrabold text-muted-foreground">{formatTime(entry.endTime)}</span>
                           </div>
-                          
-                          {/* Right Detail Column */}
-                          <div className="flex-1 p-4 sm:p-5 flex flex-col justify-between relative overflow-hidden">
-                            <div className="flex justify-between items-start gap-2">
-                              <h3 className="text-[15px] sm:text-base font-black text-foreground leading-tight pr-2 drop-shadow-sm line-clamp-2">
-                                {entry.courseName || entry.courseCode}
-                              </h3>
-                              <div className="flex items-center gap-1.5 flex-shrink-0 bg-foreground/5 px-2.5 py-1 rounded-full border border-border/50">
-                                <MapPin className="w-3.5 h-3.5 text-muted-foreground" />
-                                <span className="text-[12px] font-bold text-muted-foreground">{entry.rawRoom || entry.room}</span>
-                              </div>
-                            </div>
+
+                          {/* Class Card */}
+                          <div className="flex-1 relative overflow-hidden rounded-[24px] bg-card/40 backdrop-blur-xl border border-border/40 hover:border-border/80 transition-colors shadow-sm hover:shadow-md">
+                            {/* Accent Line */}
+                            <div className={`absolute left-0 top-0 bottom-0 w-1 ${accentColor}`} />
                             
-                            <div className="flex items-center gap-2 mt-auto overflow-x-auto no-scrollbar">
-                               {((entry as any).facultyCode || entry.teacherInitials) && (
-                                 <button 
-                                   onClick={() => setSelectedTeacher({ initials: (entry as any).facultyCode || entry.teacherInitials, color: gradient, departmentId: entry.department || departmentId })}
-                                   className="flex-shrink-0 bg-foreground/10 hover:bg-foreground/20 transition-colors border border-border/50 px-3 py-1.5 rounded-xl flex items-center gap-1.5 shadow-sm active:scale-95"
-                                 >
-                                   <span className="text-[11px] font-black text-foreground/90 uppercase tracking-wider">
-                                     {(entry as any).facultyCode || entry.teacherInitials}
-                                   </span>
-                                 </button>
-                               )}
-                               <div className="flex-shrink-0 bg-foreground/5 border border-border/50 px-3 py-1.5 rounded-xl flex items-center gap-1.5">
-                                   <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider whitespace-nowrap">
-                                     {entry.batch}-{entry.section}{entry.labSection ? `(${entry.labSection})` : ''}
-                                   </span>
-                               </div>
+                            <div className="p-4 sm:p-5 flex flex-col h-full pl-6">
+                              <div className="flex justify-between items-start gap-3">
+                                <div>
+                                  <div className="flex items-center gap-2 mb-1.5">
+                                    <span className="bg-secondary px-2 py-0.5 rounded text-[10px] font-bold text-muted-foreground uppercase tracking-wider">
+                                      {entry.courseCode}
+                                    </span>
+                                    <span className="text-[10px] font-bold text-muted-foreground uppercase flex items-center gap-1">
+                                      <BookOpen className="w-3 h-3" />
+                                      {entry.batch}-{entry.section}{entry.labSection ? `(${entry.labSection})` : ''}
+                                    </span>
+                                  </div>
+                                  <h3 className="text-[15px] sm:text-base font-black text-foreground leading-snug line-clamp-2">
+                                    {entry.courseName || entry.courseCode}
+                                  </h3>
+                                </div>
+                              </div>
+                              
+                              <div className="flex items-center justify-between mt-4">
+                                <div className="flex items-center gap-1.5 flex-shrink-0 bg-background/50 px-2.5 py-1.5 rounded-xl border border-border/30">
+                                  <MapPin className="w-3.5 h-3.5 text-primary" />
+                                  <span className="text-xs font-bold text-foreground">{entry.rawRoom || entry.room}</span>
+                                </div>
+
+                                {((entry as any).facultyCode || entry.teacherInitials) && (
+                                  <button 
+                                    onClick={() => setSelectedTeacher({ initials: (entry as any).facultyCode || entry.teacherInitials, color: gradient, departmentId: entry.department || departmentId })}
+                                    className="flex items-center gap-1 hover:bg-secondary/50 px-2 py-1 rounded-lg transition-colors group/teacher"
+                                  >
+                                    <span className="text-xs font-black text-muted-foreground group-hover/teacher:text-foreground transition-colors uppercase tracking-wider">
+                                      {(entry as any).facultyCode || entry.teacherInitials}
+                                    </span>
+                                    <ChevronRight className="w-3.5 h-3.5 text-muted-foreground/50 group-hover/teacher:translate-x-0.5 transition-transform" />
+                                  </button>
+                                )}
+                              </div>
                             </div>
                           </div>
                         </motion.div>
@@ -354,28 +375,19 @@ export function MyRoutineView({
               transition={{ duration: 0.3, ease: "easeOut" }}
               className="px-5"
             >
-              <div className="mb-5">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <h2 className="text-[13px] font-extrabold text-muted-foreground tracking-wider uppercase">Showing Schedule</h2>
-                    {effectiveFrom && (
-                      <p className="text-[11px] text-emerald-400 mt-1 font-semibold flex items-center gap-1">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                        Effective: {effectiveFrom}
-                      </p>
-                    )}
-                  </div>
-                  <button 
+              <div className="mb-5 flex justify-between items-center">
+                <h2 className="text-sm font-extrabold text-foreground">Weekly Overview</h2>
+                <button 
                     onClick={handleDownload} 
                     disabled={isDownloading}
-                    className="w-10 h-10 rounded-full bg-foreground/5 hover:bg-foreground/10 border border-border/50 flex items-center justify-center text-muted-foreground transition-all backdrop-blur-md disabled:opacity-50"
+                    className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 text-primary hover:bg-primary/20 transition-colors disabled:opacity-50 text-xs font-bold"
                   >
-                    {isDownloading ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}
-                  </button>
-                </div>
+                    {isDownloading ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Download className="w-3.5 h-3.5" />}
+                    Save Poster
+                </button>
               </div>
 
-              <div className="rounded-[32px] border border-border/50 bg-foreground/5 backdrop-blur-xl overflow-hidden shadow-2xl">
+              <div className="rounded-[24px] border border-border/40 bg-card/40 backdrop-blur-xl overflow-hidden shadow-sm">
                  <div className="p-3 sm:p-5">
                     <RoutineGrid classes={classes} showSection={false} />
                  </div>
