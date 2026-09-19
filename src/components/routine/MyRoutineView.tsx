@@ -37,7 +37,7 @@ const GRADIENTS = [
 
 export function MyRoutineView({
   classes,
-  departmentName,
+  subtitle,
   departmentId,
   batch,
   section,
@@ -48,7 +48,7 @@ export function MyRoutineView({
   onSettings,
 }: {
   classes: ClassEntry[];
-  departmentName: string;
+  subtitle: string;
   departmentId: string;
   batch?: string;
   section?: string;
@@ -72,7 +72,7 @@ export function MyRoutineView({
         section: section || "",
         semester,
         university: "DIUSync",
-        department: `Department of ${departmentName}`,
+        department: subtitle,
         motto: "Commit to Excellence",
         notice: "",
         effectiveFrom,
@@ -149,7 +149,7 @@ export function MyRoutineView({
                   </span>
                 )}
               </h1>
-              <p className="text-sm text-muted-foreground mt-1.5 font-medium">Dept. of {departmentName}</p>
+              <p className="text-sm text-muted-foreground mt-1.5 font-medium">{subtitle}</p>
             </div>
             <div className="flex items-center gap-3">
               <button 

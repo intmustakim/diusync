@@ -1,63 +1,106 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { usePersonalization } from "@/hooks/use-personalization";
-import { useClasses, useDbValue, useDepartments, useLiveRoutine, useTeachers } from "@/lib/db";
+import { useClasses, useDbValue, useDepartments, useLiveRoutine, useTeachers, useGlobalLiveVersionIds, useAllGlobalClasses } from "@/lib/db";
 import { findDepartment } from "@/lib/departments";
+import { classesForTeacher } from "@/lib/teachers";
 import type { RoutineVersionMeta } from "@/lib/types";
 import { MyRoutineView } from "@/components/routine/MyRoutineView";
 import { useTrackVisit } from "@/lib/analytics";
 
 export default function MyRoutinePage() {
   const router = useRouter();
-  const { savedRoutine, isLoaded } = usePersonalization();
+  const { savedRoutine, savedTeacher, isLoaded } = usePersonalization();
   const { departments } = useDepartments();
   useTrackVisit();
 
-  // Redirect if no routine is saved once personalization is loaded
-  useEffect(() => {
-    if (isLoaded && !savedRoutine) {
-      router.replace("/batches");
-    }
-  }, [isLoaded, savedRoutine, router]);
+  const [activeProfile, setActiveProfile] = useState<"student" | "teacher">("student");
 
+  useEffect(() => {
+    if (isLoaded) {
+      if (!savedRoutine && !savedTeacher) {
+        router.replace("/batches");
+      } else if (savedTeacher && !savedRoutine) {
+        setActiveProfile("teacher");
+      } else if (savedRoutine && !savedTeacher) {
+        setActiveProfile("student");
+      } else if (savedRoutine && savedTeacher) {
+        // If both exist, we stick to the default "student", but the user can toggle
+      }
+    }
+  }, [isLoaded, savedRoutine, savedTeacher, router]);
+
+  // STUDENT DATA
   const deptId = savedRoutine?.department || "swe";
   const batch = savedRoutine?.batch || "";
   const sectionKey = savedRoutine?.section || "";
-
   const department = findDepartment(departments, deptId);
-  const { versionId } = useLiveRoutine(department.id);
-  
+  const { versionId: studentVersionId } = useLiveRoutine(department.id);
+  const { classes: studentClasses, loading: studentLoading } = useClasses(studentVersionId, batch, sectionKey);
+
+  // TEACHER DATA
+  const { versionIds, loading: versionLoading } = useGlobalLiveVersionIds();
+  const { classes: allGlobalClasses, loading: globalLoading } = useAllGlobalClasses(versionIds);
+  const teacherClasses = useMemo(() => {
+    if (!savedTeacher) return [];
+    return classesForTeacher(allGlobalClasses, savedTeacher.initials, savedTeacher.department || null);
+  }, [allGlobalClasses, savedTeacher]);
+
+  const activeVersionId = activeProfile === "student" ? studentVersionId : (versionIds.length > 0 ? versionIds[0] : null);
   const { data: meta } = useDbValue<RoutineVersionMeta>(
-    versionId ? `routines/versions/${versionId}/metadata` : null,
+    activeVersionId ? `routines/versions/${activeVersionId}/metadata` : null
   );
-  
-  const { classes, loading } = useClasses(versionId, batch, sectionKey);
+
   const { teachers } = useTeachers();
 
-  // If still loading personalization or if there's no saved routine (before redirect happens), return a blank screen or loader
-  if (!isLoaded || !savedRoutine) {
+  if (!isLoaded || (!savedRoutine && !savedTeacher)) {
     return (
       <div className="flex min-h-screen items-center justify-center">
-        <div className="h-8 w-8 animate-spin rounded-full border-4 border-blue-600 border-t-transparent" />
+        <div className="h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent" />
       </div>
     );
   }
 
+  const loading = activeProfile === "student" ? studentLoading : (versionLoading || globalLoading);
+  const activeClasses = activeProfile === "student" ? studentClasses : teacherClasses;
+  const subtitle = activeProfile === "student" ? `Dept. of ${department.name}` : (savedTeacher?.name || `Teacher ${savedTeacher?.initials}`);
+  const activeDeptId = activeProfile === "student" ? department.id : (savedTeacher?.department || "all");
+
   return (
     <div className="flex flex-col min-h-screen">
+      {/* Profile Toggle (if both exist) */}
+      {savedRoutine && savedTeacher && (
+        <div className="w-full bg-background p-2 border-b flex justify-center sticky top-0 z-50">
+          <div className="flex bg-secondary/50 rounded-xl p-1 backdrop-blur-md">
+            <button 
+              onClick={() => setActiveProfile("student")} 
+              className={`px-4 py-1.5 text-sm font-semibold rounded-lg transition-all ${activeProfile === "student" ? "bg-background shadow text-foreground" : "text-muted-foreground hover:text-foreground"}`}
+            >
+              Student Routine
+            </button>
+            <button 
+              onClick={() => setActiveProfile("teacher")} 
+              className={`px-4 py-1.5 text-sm font-semibold rounded-lg transition-all ${activeProfile === "teacher" ? "bg-background shadow text-foreground" : "text-muted-foreground hover:text-foreground"}`}
+            >
+              Teacher Routine
+            </button>
+          </div>
+        </div>
+      )}
+
       {loading ? (
         <div className="flex h-screen items-center justify-center">
-          <div className="h-8 w-8 animate-spin rounded-full border-4 border-blue-600 border-t-transparent" />
+          <div className="h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent" />
         </div>
       ) : (
         <MyRoutineView 
-          classes={classes}
-          departmentName={department.name}
-          departmentId={department.id}
-          batch={batch}
-          section={sectionKey}
+          classes={activeClasses}
+          subtitle={subtitle}
+          departmentId={activeDeptId}
+          batch={activeProfile === "student" ? batch : undefined}
+          section={activeProfile === "student" ? sectionKey : undefined}
           semester={meta?.semester || ""}
           effectiveFrom={meta?.effectiveFrom || (meta?.uploadedAt ? new Date(meta.uploadedAt).toLocaleDateString() : undefined)}
           teachers={teachers}
