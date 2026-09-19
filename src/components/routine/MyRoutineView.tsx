@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { formatTime, timeToMinutes, dayIndex } from "@/lib/normalize";
 import type { ClassEntry, Teacher } from "@/lib/types";
 
-import { MapPin, RefreshCw, Coffee, Download, Settings, ChevronDown } from "lucide-react";
+import { MapPin, RefreshCw, Coffee, Download, Settings, ChevronDown, Clock } from "lucide-react";
 import { RelaxMascot } from "./RelaxMascot";
 import { RoutineGrid } from "@/components/RoutineGrid"; 
 import { motion, AnimatePresence } from "framer-motion";
@@ -135,6 +135,73 @@ export function MyRoutineView({
     }
     return result;
   }, [dailyClasses]);
+
+  const sectionTeacherInitials = useMemo(() => {
+    const initials = new Set<string>();
+    classes.forEach(c => {
+      const init = (c as any).facultyCode || c.teacherInitials;
+      if (init) {
+        initials.add(init.replace(/[^a-z0-9]+/gi, "").toLowerCase());
+      }
+    });
+    return Array.from(initials);
+  }, [classes]);
+
+  const counselingForToday = useMemo(() => {
+    if (!teachers) return [];
+    
+    const ALL_TIME_SLOTS = [
+      "08:30 AM - 10:00 AM",
+      "08:30 AM - 09:30 AM",
+      "09:30 AM - 10:30 AM",
+      "10:00 AM - 11:30 AM",
+      "10:30 AM - 11:30 AM",
+      "11:30 AM - 12:30 PM",
+      "11:30 AM - 01:00 PM",
+      "12:30 PM - 01:30 PM",
+      "01:00 PM - 02:30 PM",
+      "01:30 PM - 02:30 PM",
+      "02:30 PM - 04:00 PM",
+      "02:30 PM - 03:30 PM",
+      "03:30 PM - 04:30 PM",
+      "04:00 PM - 05:30 PM",
+      "04:30 PM - 05:30 PM",
+    ];
+
+    const results = [];
+    for (const teacher of teachers) {
+      if (!teacher.initial) continue;
+      const normalizedInitial = teacher.initial.replace(/[^a-z0-9]+/gi, "").toLowerCase();
+      if (!sectionTeacherInitials.includes(normalizedInitial)) continue;
+      
+      let rawHours = teacher.counselingHours;
+      if (!rawHours) continue;
+      
+      let hoursArr: any[] = [];
+      if (Array.isArray(rawHours)) {
+         hoursArr = rawHours;
+      } else {
+         hoursArr = Object.values(rawHours);
+      }
+      
+      const dayHours = hoursArr.filter(h => h.day === selectedDayName).map(h => h.time);
+
+      if (dayHours.length > 0) {
+        const sortedHours = [...dayHours].sort((a, b) => {
+          let idxA = ALL_TIME_SLOTS.indexOf(a);
+          let idxB = ALL_TIME_SLOTS.indexOf(b);
+          if (idxA === -1) idxA = 999;
+          if (idxB === -1) idxB = 999;
+          return idxA - idxB;
+        });
+        results.push({
+          initial: teacher.initial,
+          hours: sortedHours
+        });
+      }
+    }
+    return results;
+  }, [teachers, sectionTeacherInitials, selectedDayName]);
 
   return (
     <div className="w-full max-w-3xl mx-auto min-h-screen pb-32 font-sans relative bg-background selection:bg-primary/20">
@@ -352,6 +419,34 @@ export function MyRoutineView({
                           </motion.div>
                         );
                       })}
+                    </div>
+                  </div>
+                )}
+                
+                {/* COUNSELING HOURS SECTION */}
+                {counselingForToday.length > 0 && (
+                  <div className="mt-12 px-2 pb-6">
+                    <h2 className="text-[12px] font-black text-muted-foreground/80 tracking-widest uppercase mb-4">Today's Counseling Hours</h2>
+                    <div className="flex flex-col gap-3">
+                      {counselingForToday.map((teacherData, idx) => (
+                        <div key={idx} className="flex items-center gap-3 w-full">
+                          <div className="w-[80px] shrink-0 bg-secondary/80 rounded-[14px] p-3 border border-border/40 shadow-sm flex items-center justify-center">
+                            <span className="font-black text-sm text-primary tracking-widest">{teacherData.initial}</span>
+                          </div>
+                          
+                          <div className="flex-1 overflow-x-auto hide-scrollbar flex items-center gap-2 pr-4 snap-x">
+                            {teacherData.hours.map((time, tIdx) => (
+                              <div 
+                                key={tIdx} 
+                                className="snap-start shrink-0 bg-background/50 backdrop-blur-sm border border-border/50 rounded-[14px] px-4 py-3 flex items-center gap-2 hover:border-primary/30 transition-colors"
+                              >
+                                <Clock className="w-4 h-4 text-muted-foreground" />
+                                <span className="text-sm font-bold text-foreground whitespace-nowrap">{time}</span>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      ))}
                     </div>
                   </div>
                 )}

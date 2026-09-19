@@ -147,6 +147,12 @@ export interface Course {
   active?: boolean;
 }
 
+export interface CounselingHour {
+  id: string;
+  day: string;
+  time: string; // e.g. "08:30 am - 10:00 am"
+}
+
 export interface Teacher {
   id: string;
   name: string;
@@ -157,6 +163,8 @@ export interface Teacher {
   department?: string;
   active?: boolean;
   imageUrl?: string;
+  counselingEnabled?: boolean;
+  counselingHours?: CounselingHour[];
 }
 
 export interface Room {

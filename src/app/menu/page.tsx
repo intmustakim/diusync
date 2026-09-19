@@ -78,18 +78,18 @@ export default function MenuPage() {
           {/* Faculty Options (Spans 1 col, 1 row) */}
           <div className="flex flex-col gap-3 h-full">
             {/* Login as Faculty */}
-            <Link
-              href="/control-room"
+            <Link 
+              href="/faculty/login"
               className="flex-1 group relative overflow-hidden rounded-[20px] bg-card border border-border/40 p-4 shadow-sm active:scale-95 transition-all duration-300 flex items-center gap-3"
             >
-              <div className="absolute -right-6 -top-6 w-20 h-20 bg-amber-500/20 blur-xl group-hover:bg-amber-500/30 transition-all duration-500" />
-              <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex shrink-0 items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                <UserCheck className="text-amber-500 h-5 w-5" />
+              <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
+                <UserCheck className="w-5 h-5 text-primary" />
               </div>
-              <div className="flex-1 min-w-0">
-                <h3 className="font-black text-foreground text-[14px] leading-tight truncate">Login</h3>
-                <p className="text-[10px] font-medium text-muted-foreground mt-0.5 truncate">As Faculty</p>
+              <div className="text-left">
+                <h3 className="font-bold text-foreground text-sm leading-tight group-hover:text-primary transition-colors">Login as</h3>
+                <p className="text-xs text-muted-foreground font-medium">Faculty</p>
               </div>
+              <div className="absolute top-0 right-0 w-16 h-16 bg-primary/5 rounded-bl-full translate-x-8 -translate-y-8 group-hover:scale-150 transition-transform duration-500 ease-out" />
             </Link>
 
             {/* Faculty Directory */}

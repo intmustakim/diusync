@@ -11,6 +11,7 @@ import { ExportBar } from "@/components/ExportBar";
 import { Card, CardContent } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Mail, Phone, Building } from "lucide-react";
+import { CounselingViewer } from "@/components/faculty/CounselingViewer";
 import {
   useGlobalLiveVersionIds,
   useAllGlobalClasses,
@@ -53,19 +54,47 @@ export default function UnifiedTeacherRoutinePage({ params }: { params: Promise<
   const teachers = useMemo(() => collectTeachers(allClasses), [allClasses]);
   const summaryTeacher = teachers.find((item) => item.key === key || teacherKey(item.initials) === teacherKey(actualInitials));
   
-  const dbTeacher = fullTeachers.find((item) => {
+  const matchingDbTeachers = fullTeachers.filter((item) => {
     const itemInitialKey = item.initial?.replace(/[^a-z0-9]+/gi, "").toLowerCase();
     const wantedInitialKey = teacherKey(actualInitials);
-    if (itemInitialKey !== wantedInitialKey) return false;
+    return itemInitialKey === wantedInitialKey;
+  }) as Teacher[];
+
+  const effectiveDept = deptParam || summaryTeacher?.department;
+  
+  let dbTeacher = matchingDbTeachers.find(item => {
+    if (!effectiveDept) return true; // Fallback if no department context exists
+    if (!item.department) return false;
     
-    // If we have a department parameter, we must enforce department match
-    if (deptParam && item.department) {
-      const itemDept = item.department.toLowerCase().replace(/[^a-z0-9]+/g, "");
-      const wantedDept = deptParam.toLowerCase().replace(/[^a-z0-9]+/g, "");
-      if (itemDept !== wantedDept && item.department.toLowerCase() !== wantedDept) return false;
-    }
-    return true;
-  }) as Teacher | undefined;
+    const a = item.department.toLowerCase().replace(/[^a-z0-9]/g, "");
+    const b = effectiveDept.toLowerCase().replace(/[^a-z0-9]/g, "");
+    
+    if (a === b) return true;
+    if (a.includes(b) || b.includes(a)) return true;
+    
+    const getAcronym = (s: string) => s.split(/[\s_-]+/).filter(w=>w).map(w => w[0]).join('').toLowerCase();
+    const acA = getAcronym(item.department);
+    const acB = getAcronym(effectiveDept);
+    
+    if (acA && acA === b) return true;
+    if (acB && acB === a) return true;
+    if (acA && acB && acA === acB) return true;
+
+    // specific common fallbacks
+    const isCSE = (s: string) => ["cse", "computerscience", "computerscienceandengineering"].includes(s);
+    const isSWE = (s: string) => ["swe", "software", "softwareengineering"].includes(s);
+    
+    if (isCSE(a) && isCSE(b)) return true;
+    if (isSWE(a) && isSWE(b)) return true;
+
+    return false;
+  });
+
+  // If strict matching failed but there is only ONE teacher with this initial in the DB, 
+  // it is highly likely to be the correct one (database and routine department names just didn't align at all).
+  if (!dbTeacher && matchingDbTeachers.length === 1) {
+    dbTeacher = matchingDbTeachers[0];
+  }
   
   // Filter classes if dept is provided, else get all
   const rawClasses = useMemo(() => classesForTeacher(allClasses, actualInitials, deptParam), [allClasses, actualInitials, deptParam]);
@@ -144,7 +173,7 @@ export default function UnifiedTeacherRoutinePage({ params }: { params: Promise<
                   <div className="absolute -inset-0.5 animate-pulse rounded-full bg-gradient-to-tr from-primary to-accent opacity-30 blur" />
                   <Avatar className="relative h-28 w-28 border-4 border-background shadow-lg sm:h-36 sm:w-36">
                     <AvatarImage 
-                      src={`/api/faculty-image?dept=${teacherDept}&name=${encodeURIComponent(name || "")}&designation=${encodeURIComponent(designation || "")}`} 
+                      src={dbTeacher?.imageUrl || `/api/faculty-image?dept=${teacherDept}&name=${encodeURIComponent(name || "")}&designation=${encodeURIComponent(designation || "")}`} 
                       alt={name || initials}
                       className="object-cover" 
                     />
@@ -282,15 +311,21 @@ export default function UnifiedTeacherRoutinePage({ params }: { params: Promise<
             </div>
           ) : (
             <div className="space-y-8">
+              {classes.length > 0 && <RoutineGrid classes={classes} showSection />}
+              
+              {dbTeacher && (
+                <CounselingViewer 
+                  enabled={dbTeacher.counselingEnabled} 
+                  hours={dbTeacher.counselingHours} 
+                />
+              )}
+              
               {classes.length > 0 ? (
-                <>
-                  <RoutineGrid classes={classes} showSection />
-                  <RoutineView
-                    classes={classes}
-                    emptyMessage={config.messages.noRoutine}
-                    freeTodayMessage={config.messages.freeToday}
-                  />
-                </>
+                <RoutineView
+                  classes={classes}
+                  emptyMessage={config.messages.noRoutine}
+                  freeTodayMessage={config.messages.freeToday}
+                />
               ) : (
                 <div className="rounded-2xl border border-border bg-card p-8 text-center text-muted-foreground">
                   <p>No classes assigned for this semester.</p>

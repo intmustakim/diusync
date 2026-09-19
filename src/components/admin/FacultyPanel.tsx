@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { Card, Panel, AdminButton, Field } from "./ui";
+import { Card, Panel, AdminButton, Field, SelectField } from "./ui";
 import { UploadCloud, Search, Loader2, Plus, Trash2, Mail, Phone, Link2 } from "lucide-react";
 import { toast } from "sonner";
 import { useTeachers, dbWrite, useDepartments } from "@/lib/db";
