@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { getToken, onMessage } from "firebase/messaging";
-import { messaging } from "@/lib/firebase";
+import { getToken, onMessage, getMessaging } from "firebase/messaging";
+import { getFirebaseApp } from "@/lib/firebase";
 import { toast } from "sonner";
 import { usePersonalization } from "@/hooks/use-personalization";
 import { Button } from "@/components/ui/button";
@@ -28,6 +28,9 @@ export function NotificationManager() {
   useEffect(() => {
     if (permission === "granted" && typeof window !== "undefined") {
       try {
+        const app = getFirebaseApp();
+        const messaging = getMessaging(app);
+
         navigator.serviceWorker.ready.then((registration) => {
           getToken(messaging, {
             vapidKey: process.env.NEXT_PUBLIC_FIREBASE_VAPID_KEY,
@@ -72,8 +75,9 @@ export function NotificationManager() {
             icon: "/favicon.ico",
           });
         });
-      } catch (error) {
+      } catch (error: any) {
         console.error("FCM Error:", error);
+        toast.error("Push Init Error: " + error.message);
       }
     }
   }, [permission]);
