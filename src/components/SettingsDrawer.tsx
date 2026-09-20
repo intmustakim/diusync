@@ -157,35 +157,6 @@ export function SettingsDrawer({ isOpen, onClose }: SettingsDrawerProps) {
               </div>
 
 
-              {/* Push Notifications */}
-              <div className="space-y-4">
-                <div className="flex items-center justify-between p-4 rounded-2xl bg-card border border-border/40 shadow-sm">
-                  <div className="flex items-center gap-3">
-                    <div className="p-2.5 rounded-xl bg-blue-500/10 text-blue-500">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
-                    </div>
-                    <div>
-                      <h3 className="font-semibold leading-none mb-1">Class Reminders</h3>
-                      <p className="text-xs text-muted-foreground">Notify 15 mins before class</p>
-                    </div>
-                  </div>
-                  <Switch 
-                    checked={Notification.permission === 'granted'} 
-                    onCheckedChange={async (checked) => {
-                      if (checked) {
-                        const perm = await Notification.requestPermission();
-                        if (perm === 'granted') {
-                          // The NotificationManager component handles token generation and subscription implicitly
-                          window.location.reload(); 
-                        }
-                      } else {
-                        alert("Please disable notifications from your browser settings.");
-                      }
-                    }}
-                  />
-                </div>
-              </div>
-
 
               {/* Font Size Settings */}
               <div className="space-y-4">

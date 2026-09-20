@@ -40,21 +40,14 @@ export function NotificationManager() {
               const res = await fetch("/api/subscribe", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ token, savedRoutine }),
+                body: JSON.stringify({ token }),
               });
               if (res.ok) {
                 console.log("Subscribed to broadcasts");
               } else {
-                let errorMessage = "Unknown error";
-                try {
-                  const data = await res.json();
-                  errorMessage = data.error || errorMessage;
-                } catch (parseError) {
-                  // Fallback if the response is not valid JSON
-                  errorMessage = res.statusText || "Server returned non-JSON response";
-                }
-                console.error("Subscription failed:", errorMessage);
-                toast.error("Failed to subscribe to notifications: " + errorMessage);
+                const data = await res.json();
+                console.error("Subscription failed:", data.error);
+                toast.error("Failed to subscribe to notifications: " + data.error);
               }
             } catch (e) {
               console.error("Failed to subscribe:", e);

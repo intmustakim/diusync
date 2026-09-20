@@ -3,7 +3,7 @@ import { adminMessaging } from '@/lib/firebase-admin';
 
 export async function POST(request: Request) {
   try {
-    const { token, savedRoutine } = await request.json();
+    const { token } = await request.json();
 
     if (!token) {
       return NextResponse.json({ error: 'Token is required' }, { status: 400 });
@@ -21,18 +21,9 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Subscription failed' }, { status: 500 });
     }
 
-    const { adminDb } = await import('@/lib/firebase-admin');
-    if (adminDb && savedRoutine) {
-      await adminDb.ref(`subscribers/${token}`).set({
-        ...savedRoutine,
-        updatedAt: new Date().toISOString()
-      });
-    }
-
     return NextResponse.json({ success: true, message: 'Subscribed successfully' });
   } catch (error: any) {
     console.error('Subscription error:', error);
-    const errorDetails = error?.message || error?.toString() || 'Unknown error';
-    return NextResponse.json({ error: `Server Error: ${errorDetails}` }, { status: 500 });
+    return NextResponse.json({ error: error.message || 'Internal Server Error' }, { status: 500 });
   }
 }
