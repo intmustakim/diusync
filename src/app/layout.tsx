@@ -65,6 +65,7 @@ import { LanguageProvider } from "@/lib/i18n/context";
 import { GlobalHeader } from "@/components/GlobalHeader";
 import { SplashScreen } from "@/components/SplashScreen";
 import { NotificationManager } from "@/components/NotificationManager";
+import { GoogleTranslate } from "@/components/GoogleTranslate";
 
 export default function RootLayout({
   children,
@@ -109,21 +110,7 @@ export default function RootLayout({
             }),
           }}
         />
-        <div id="google_translate_element" style={{ display: "none" }}></div>
-        <script
-          type="text/javascript"
-          dangerouslySetInnerHTML={{
-            __html: `
-              function googleTranslateElementInit() {
-                new google.translate.TranslateElement({pageLanguage: 'en', includedLanguages: 'bn,en', autoDisplay: false}, 'google_translate_element');
-              }
-            `,
-          }}
-        />
-        <script
-          type="text/javascript"
-          src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"
-        />
+        <GoogleTranslate />
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
