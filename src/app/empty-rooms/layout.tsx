@@ -1,10 +1,14 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Find Empty Rooms - DIU Routine | DIUSync",
-  description: "Find empty classrooms instantly across Daffodil International University campus.",
+  title: "Empty Rooms",
+  description: "Find available and empty classrooms instantly across Daffodil International University (DIU) campus.",
 };
 
-export default function Layout({ children }: { children: React.ReactNode }) {
-  return <>{children}</>;
+export default function EmptyRoomsLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return children;
 }

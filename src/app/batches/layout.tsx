@@ -1,10 +1,14 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "All Batches & Sections Routine - DIUSync",
-  description: "Browse class routines for all batches and sections across Daffodil International University.",
+  title: "Class Batches",
+  description: "Browse all class schedules and routines by batch and section at Daffodil International University (DIU).",
 };
 
-export default function Layout({ children }: { children: React.ReactNode }) {
-  return <>{children}</>;
+export default function BatchesLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return children;
 }

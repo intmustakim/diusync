@@ -10,12 +10,17 @@ export const metadata: Metadata = {
     default: "DIUSync - DIU Routine & Academic Dashboard",
     template: "%s | DIUSync"
   },
-  description: "Smart class routines, academic dashboard, faculty info, and empty rooms for Daffodil International University.",
-  keywords: ["DIU", "DIU ROUTINE", "diu routine", "diuroutine", "diu-routine", "diusync", "diu sync", "diu-sync", "Daffodil International University", "DIU class schedule", "DIU academic"],
+  description: "Smart class routines, academic dashboard, faculty info, empty rooms, and student counseling hours for Daffodil International University (DIU).",
+  keywords: [
+    "DIU", "DIU ROUTINE", "diu routine", "diuroutine", "diu-routine", 
+    "diusync", "diu sync", "diu-sync", "Daffodil International University", 
+    "DIU class schedule", "DIU academic", "DIU faculty", "DIU empty rooms", 
+    "DIU smart routine", "DIU student portal", "Daffodil varsity routine"
+  ],
   authors: [{ name: "DIUSync" }],
   creator: "DIUSync",
   publisher: "DIUSync",
-  metadataBase: new URL("https://diusync.com"), // Placeholder, update to actual domain
+  metadataBase: new URL("https://diusync.com"),
   alternates: {
     canonical: '/',
   },
@@ -24,13 +29,22 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://diusync.com",
     title: "DIUSync - DIU Routine & Academic Dashboard",
-    description: "Smart class routines, academic dashboard, faculty info, and empty rooms for Daffodil International University.",
+    description: "Smart class routines, academic dashboard, faculty info, empty rooms, and student counseling hours for Daffodil International University.",
     siteName: "DIUSync",
+    images: [
+      {
+        url: "https://i.ibb.co/2YNMx5Nt/0d0936ac-fda2-4dd3-81ee-f70561418b42.png",
+        width: 1200,
+        height: 630,
+        alt: "DIUSync - DIU Routine & Academic Dashboard",
+      }
+    ]
   },
   twitter: {
     card: "summary_large_image",
     title: "DIUSync - DIU Routine & Academic Dashboard",
-    description: "Smart class routines, academic dashboard, faculty info, and empty rooms for Daffodil International University.",
+    description: "Smart class routines, academic dashboard, faculty info, empty rooms, and student counseling hours for Daffodil International University.",
+    images: ["https://i.ibb.co/2YNMx5Nt/0d0936ac-fda2-4dd3-81ee-f70561418b42.png"],
   },
   manifest: "/manifest.json",
   appleWebApp: {
@@ -39,7 +53,7 @@ export const metadata: Metadata = {
     title: "DIUSync",
   },
   verification: {
-    google: "YOUR_GOOGLE_SEARCH_CONSOLE_VERIFICATION_CODE", // Replace this later
+    google: "YOUR_GOOGLE_SEARCH_CONSOLE_VERIFICATION_CODE",
   },
 };
 import { ThemeProvider } from "@/components/theme-provider";
