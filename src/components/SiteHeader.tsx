@@ -106,6 +106,17 @@ export function SiteHeader() {
               {savedTeacher ? <LayoutDashboard className="w-4 h-4" /> : <UserCheck className="w-4 h-4" />}
               <span>{savedTeacher ? "Faculty Portal" : "Faculty Login"}</span>
             </Link>
+
+            <Link 
+              href="/menu"
+              className={cn(
+                "px-4 py-2 rounded-full text-sm font-medium transition-colors flex items-center gap-2",
+                pathname === "/menu" ? "bg-background text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
+              )}
+            >
+              <Settings2 className="w-4 h-4" />
+              <span>Menu</span>
+            </Link>
           </nav>
 
           <nav className="flex items-center gap-2">
