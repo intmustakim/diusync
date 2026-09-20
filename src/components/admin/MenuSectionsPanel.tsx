@@ -12,7 +12,7 @@ import {
   MessagesSquare, MessageCircle, Mail, Phone,
   // UI & Utility
   MapPin, Map, Navigation, Heart, Star, Award, Shield, Zap,
-  Coffee, Music, Camera, Image, Settings, ShoppingCart
+  Coffee, Music, Camera, Image, Settings, ShoppingCart, Calculator, Droplet, Activity
 } from "lucide-react";
 import { 
   FaFacebook, FaInstagram, FaTwitter, FaLinkedin, FaGithub, 
@@ -31,7 +31,7 @@ const AVAILABLE_ICONS = [
   "MessagesSquare", "MessageCircle", "Mail", "Phone",
   "Facebook", "Twitter", "Instagram", "Linkedin", "Github", "Youtube", "Discord", "Twitch", "Figma", "Slack", "Trello",
   "Link", "MapPin", "Map", "Navigation", "Heart", "Star", "Award", "Shield", "Zap",
-  "Coffee", "Music", "Camera", "Image", "Settings", "ShoppingCart"
+  "Coffee", "Music", "Camera", "Image", "Settings", "ShoppingCart", "Calculator", "Droplet", "Activity"
 ];
 
 const IconMap: Record<string, any> = {
@@ -41,7 +41,7 @@ const IconMap: Record<string, any> = {
   Monitor, Smartphone, Laptop, Video,
   MessagesSquare, MessageCircle, Mail, Phone,
   Link: LinkIcon, MapPin, Map, Navigation, Heart, Star, Award, Shield, Zap,
-  Coffee, Music, Camera, Image, Settings, ShoppingCart,
+  Coffee, Music, Camera, Image, Settings, ShoppingCart, Calculator, Droplet, Activity,
   // Social Media
   Facebook: FaFacebook, Instagram: FaInstagram, Twitter: FaTwitter,
   Linkedin: FaLinkedin, Github: FaGithub, Youtube: FaYoutube,
@@ -75,6 +75,7 @@ export function MenuSectionsPanel() {
   const [linkUrl, setLinkUrl] = useState("");
   const [linkIcon, setLinkIcon] = useState(AVAILABLE_ICONS[0]);
   const [linkColor, setLinkColor] = useState(AVAILABLE_COLORS[0].class);
+  const [linkSize, setLinkSize] = useState<"short" | "long">("short");
   const [editingLinkId, setEditingLinkId] = useState<string | null>(null);
 
   const addSection = async () => {
@@ -107,6 +108,7 @@ export function MenuSectionsPanel() {
       setLinkUrl(linkToEdit.url);
       setLinkIcon(linkToEdit.iconName);
       setLinkColor(linkToEdit.colorCode);
+      setLinkSize(linkToEdit.size || "short");
     } else {
       setEditingLinkId(null);
       setLinkTitle("");
@@ -114,6 +116,7 @@ export function MenuSectionsPanel() {
       setLinkUrl("");
       setLinkIcon(AVAILABLE_ICONS[0]);
       setLinkColor(AVAILABLE_COLORS[0].class);
+      setLinkSize("short");
     }
   };
 
@@ -130,6 +133,7 @@ export function MenuSectionsPanel() {
       url: linkUrl.trim(),
       iconName: linkIcon,
       colorCode: linkColor,
+      size: linkSize,
     };
 
     let updatedLinks = section.links || [];
@@ -155,6 +159,21 @@ export function MenuSectionsPanel() {
       links: updatedLinks,
     });
     toast.success("Link removed.");
+  };
+
+  const moveLink = async (section: MenuSection, index: number, direction: -1 | 1) => {
+    const newIndex = index + direction;
+    const links = [...(section.links || [])];
+    if (newIndex < 0 || newIndex >= links.length) return;
+
+    const temp = links[index];
+    links[index] = links[newIndex];
+    links[newIndex] = temp;
+
+    await dbWrite.saveMenuSection({
+      ...section,
+      links,
+    });
   };
 
   const moveSection = async (index: number, direction: -1 | 1) => {
@@ -239,24 +258,33 @@ export function MenuSectionsPanel() {
                 {(!section.links || section.links.length === 0) ? (
                   <p className="text-xs text-muted-foreground italic">No links in this section yet.</p>
                 ) : (
-                  section.links.map(link => (
+                  section.links.map((link, linkIndex) => (
                     <div key={link.id} className="flex items-center justify-between p-3 rounded-lg border border-border bg-secondary/20">
                       <div className="flex items-center gap-3">
                         <div className={`p-2 rounded-lg ${link.colorCode}`}>
                            <LinkIcon className="h-4 w-4" />
                         </div>
                         <div>
-                           <p className="font-semibold text-sm">{link.title}</p>
+                           <p className="font-semibold text-sm">
+                             {link.title}
+                             {link.size === "long" && <span className="ml-2 text-[10px] bg-primary/20 text-primary px-1.5 py-0.5 rounded uppercase font-bold tracking-wider">Long</span>}
+                           </p>
                            <p className="text-xs text-muted-foreground">{link.url}</p>
                         </div>
                       </div>
                       <div className="flex items-center gap-2">
-                         <AdminButton variant="ghost" onClick={() => openLinkEditor(section.id, link)}>
+                        <AdminButton variant="ghost" onClick={() => moveLink(section, linkIndex, -1)} disabled={linkIndex === 0}>
+                           <ChevronUp className="h-4 w-4" />
+                        </AdminButton>
+                        <AdminButton variant="ghost" onClick={() => moveLink(section, linkIndex, 1)} disabled={linkIndex === section.links!.length - 1}>
+                           <ChevronDown className="h-4 w-4" />
+                        </AdminButton>
+                        <AdminButton variant="secondary" onClick={() => openLinkEditor(section.id, link)}>
                            <Pencil className="h-4 w-4" />
-                         </AdminButton>
-                         <AdminButton variant="ghost" onClick={() => deleteLink(section, link.id)}>
-                           <Trash2 className="h-4 w-4 text-destructive" />
-                         </AdminButton>
+                        </AdminButton>
+                        <AdminButton variant="danger" onClick={() => void deleteLink(section, link.id)}>
+                           <Trash2 className="h-4 w-4" />
+                        </AdminButton>
                       </div>
                     </div>
                   ))
@@ -275,6 +303,18 @@ export function MenuSectionsPanel() {
                     <Field label="Description (Optional)" value={linkDesc} onChange={setLinkDesc} placeholder="e.g. Access your student dashboard" />
                   </div>
                   
+                  <div className="mb-4">
+                    <label className="mb-1.5 block text-xs font-semibold text-muted-foreground">Link Size</label>
+                    <select 
+                      value={linkSize} 
+                      onChange={(e) => setLinkSize(e.target.value as "short" | "long")}
+                      className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm shadow-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+                    >
+                      <option value="short">Short (Half Width)</option>
+                      <option value="long">Long (Full Width)</option>
+                    </select>
+                  </div>
+
                   <div className="mb-4">
                     <label className="mb-1.5 block text-xs font-semibold text-muted-foreground">Color Theme</label>
                     <select 

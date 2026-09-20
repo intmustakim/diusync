@@ -21,6 +21,7 @@ import {
   Tag,
   ShieldCheck,
   Radio,
+  Heart,
 } from "lucide-react";
 import type { User } from "firebase/auth";
 import { adminAuth, type AdminRole } from "@/lib/auth";
@@ -39,6 +40,7 @@ import { MaintenancePanel } from "./MaintenancePanel";
 import { PromotionPanel } from "./PromotionPanel";
 import { BroadcastPanel } from "./BroadcastPanel";
 import UsersPanel from "./UsersPanel";
+import { BloodDonorsPanel } from "./BloodDonorsPanel";
 import { AdminButton, Card, Panel, Stat } from "./ui";
 import {
   useActiveVersionId,
@@ -53,25 +55,42 @@ import { useAnalytics } from "@/lib/analytics";
 import { aiProviderStatus } from "@/lib/ai.functions";
 import { draftStore, useDraft } from "@/lib/admin-store";
 
-export const TABS = [
-  { key: "dashboard", label: "Dashboard", icon: LayoutDashboard },
-  { key: "documents", label: "Documents", icon: FileText },
-  { key: "review", label: "AI Review", icon: ScanSearch },
-  { key: "routine", label: "Routine Manager", icon: Table2 },
-  { key: "versions", label: "Versions", icon: Layers },
-  { key: "parser", label: "Parser Library", icon: Grid },
-  { key: "faculty", label: "Faculty Info", icon: Database },
-  { key: "departments", label: "Departments", icon: Building2 },
-  { key: "contributors", label: "Contributors", icon: Users },
-  { key: "menu-manager", label: "Menu Manager", icon: Menu },
-  { key: "content", label: "Content", icon: Type },
-  { key: "appearance", label: "Appearance & SEO", icon: Palette },
-  { key: "maintenance", label: "Maintenance", icon: Hammer },
-  { key: "promotion", label: "Promotion", icon: Tag },
-  { key: "users", label: "Admins & Users", icon: ShieldCheck },
-  { key: "broadcasts", label: "Broadcasts", icon: Radio },
-  { key: "settings", label: "Settings", icon: Settings },
-] as const;
+export type TabItem = {
+  key: string;
+  label: string;
+  icon: any;
+  section?: string;
+};
+
+export const TABS: TabItem[] = [
+  // Overview
+  { key: "dashboard", label: "Dashboard", icon: LayoutDashboard, section: "Overview" },
+  { key: "documents", label: "Documents", icon: FileText, section: "Overview" },
+  { key: "review", label: "AI Review", icon: ScanSearch, section: "Overview" },
+  
+  // Routine Data
+  { key: "routine", label: "Routine Manager", icon: Table2, section: "Routine Data" },
+  { key: "versions", label: "Versions", icon: Layers, section: "Routine Data" },
+  { key: "parser", label: "Parser Library", icon: Grid, section: "Routine Data" },
+  { key: "faculty", label: "Faculty Info", icon: Database, section: "Routine Data" },
+  { key: "departments", label: "Departments", icon: Building2, section: "Routine Data" },
+  
+  // Content & Features
+  { key: "menu-manager", label: "Menu Manager", icon: Menu, section: "Content & Features" },
+  { key: "content", label: "Content", icon: Type, section: "Content & Features" },
+  { key: "donors", label: "Blood Donors", icon: Heart, section: "Content & Features" },
+  
+  // Community
+  { key: "contributors", label: "Contributors", icon: Users, section: "Community" },
+  { key: "broadcasts", label: "Broadcasts", icon: Radio, section: "Community" },
+  { key: "promotion", label: "Promotion", icon: Tag, section: "Community" },
+  
+  // System Admin
+  { key: "users", label: "Admins & Users", icon: ShieldCheck, section: "System Admin" },
+  { key: "appearance", label: "Appearance & SEO", icon: Palette, section: "System Admin" },
+  { key: "maintenance", label: "Maintenance", icon: Hammer, section: "System Admin" },
+  { key: "settings", label: "Settings", icon: Settings, section: "System Admin" },
+];
 
 export type TabKey = (typeof TABS)[number]["key"];
 
@@ -92,7 +111,7 @@ export function AdminShell({ tab, user, role }: { tab: TabKey; user: User, role:
   // Which tabs require fullControl? (everything except routine, documents, versions, dashboard, faculty, review)
   const fullControlRequiredTabs = [
     "parser", "departments", "contributors", "menu-manager", 
-    "content", "appearance", "maintenance", "promotion", "broadcasts", "settings"
+    "content", "donors", "appearance", "maintenance", "promotion", "broadcasts", "settings"
   ];
 
   const visibleTabs = TABS.filter((t) => {
@@ -101,19 +120,35 @@ export function AdminShell({ tab, user, role }: { tab: TabKey; user: User, role:
     return true;
   });
 
+  const groupedTabs = visibleTabs.reduce((acc, tab) => {
+    const section = tab.section || "Other";
+    if (!acc[section]) acc[section] = [];
+    acc[section].push(tab);
+    return acc;
+  }, {} as Record<string, typeof visibleTabs>);
+
   const nav = (
-    <nav className="flex-1 space-y-1 overflow-y-auto">
-      {visibleTabs.map(({ key, label, icon: Icon }) => (
-        <Link
-          key={key}
-          href={`/main/system/${key}`}
-          className={`flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm font-medium transition-colors ${
-            tab === key ? "bg-primary text-primary-foreground" : "hover:bg-secondary"
-          }`}
-        >
-          <Icon className="h-4 w-4 shrink-0" />
-          <span className="truncate">{label}</span>
-        </Link>
+    <nav className="flex-1 space-y-4 overflow-y-auto pr-2 pb-4">
+      {Object.entries(groupedTabs).map(([section, tabs]) => (
+        <div key={section} className="space-y-1">
+          <p className="px-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground/70 mb-2">
+            {section}
+          </p>
+          {tabs.map(({ key, label, icon: Icon }) => (
+            <Link
+              key={key}
+              href={`/main/system/${key}`}
+              className={`flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm font-medium transition-colors ${
+                tab === key 
+                  ? "bg-primary text-primary-foreground shadow-sm" 
+                  : "text-muted-foreground hover:bg-secondary hover:text-foreground"
+              }`}
+            >
+              <Icon className="h-4 w-4 shrink-0" />
+              <span className="truncate">{label}</span>
+            </Link>
+          ))}
+        </div>
       ))}
     </nav>
   );
@@ -221,6 +256,7 @@ export function AdminShell({ tab, user, role }: { tab: TabKey; user: User, role:
           {tab === "contributors" && (role.fullControl || role.canManageAdmins) ? <ContributorsPanel /> : null}
           {tab === "menu-manager" && (role.fullControl || role.canManageAdmins) ? <MenuSectionsPanel /> : null}
           {tab === "content" && (role.fullControl || role.canManageAdmins) ? <ContentPanel /> : null}
+          {tab === "donors" && (role.fullControl || role.canManageAdmins) ? <BloodDonorsPanel /> : null}
           {tab === "appearance" && (role.fullControl || role.canManageAdmins) ? <AppearancePanel /> : null}
           {tab === "maintenance" && (role.fullControl || role.canManageAdmins) ? <MaintenancePanel /> : null}
           {tab === "promotion" && (role.fullControl || role.canManageAdmins) ? <PromotionPanel /> : null}

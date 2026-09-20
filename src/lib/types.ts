@@ -318,6 +318,7 @@ export interface MenuLink {
   url: string;
   iconName: string;
   colorCode: string;
+  size?: "short" | "long";
 }
 
 export interface MenuSection {

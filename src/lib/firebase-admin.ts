@@ -1,5 +1,6 @@
 import { initializeApp, getApps, cert } from 'firebase-admin/app';
 import { getMessaging } from 'firebase-admin/messaging';
+import { getDatabase } from 'firebase-admin/database';
 
 // Initialize Firebase Admin SDK
 if (getApps().length === 0) {
@@ -11,8 +12,14 @@ if (getApps().length === 0) {
     } else {
       const serviceAccount = JSON.parse(serviceAccountString);
       
+      // Fix private_key newlines (Vercel and local envs often double-escape them)
+      if (serviceAccount.private_key) {
+        serviceAccount.private_key = serviceAccount.private_key.replace(/\\n/g, '\n');
+      }
+      
       initializeApp({
         credential: cert(serviceAccount),
+        databaseURL: "https://diu-routinee-default-rtdb.firebaseio.com",
       });
       
       console.log('Firebase Admin SDK initialized successfully');
@@ -23,3 +30,4 @@ if (getApps().length === 0) {
 }
 
 export const adminMessaging = getApps().length > 0 ? getMessaging() : null;
+export const adminDb = getApps().length > 0 ? getDatabase() : null;

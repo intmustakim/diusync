@@ -12,7 +12,7 @@ import {
   MessagesSquare, MessageCircle, Mail, Phone,
   // UI & Utility
   Link as LinkIcon, MapPin, Map, Navigation, Heart, Star, Award, Shield, Zap,
-  Coffee, Music, Camera, Image, Settings, ShoppingCart,
+  Coffee, Music, Camera, Image, Settings, ShoppingCart, Calculator, Droplet, Activity,
   // Other menu page specific
   Compass, UserCheck, Contact, CheckCircle2, ChevronRight
 } from "lucide-react";
@@ -32,7 +32,7 @@ const IconMap: Record<string, any> = {
   Monitor, Smartphone, Laptop, Video,
   MessagesSquare, MessageCircle, Mail, Phone,
   Link: LinkIcon, MapPin, Map, Navigation, Heart, Star, Award, Shield, Zap,
-  Coffee, Music, Camera, Image, Settings, ShoppingCart,
+  Coffee, Music, Camera, Image, Settings, ShoppingCart, Calculator, Droplet, Activity,
   // Social Media
   Facebook: FaFacebook, Instagram: FaInstagram, Twitter: FaTwitter,
   Linkedin: FaLinkedin, Github: FaGithub, Youtube: FaYoutube,
@@ -152,6 +152,8 @@ export default function MenuPage() {
               <ChevronRight className="text-muted-foreground group-hover:text-blue-500 h-4 w-4 transition-colors" />
             </div>
           </Link>
+
+
         </div>
 
         {/* Dynamic Sections */}
@@ -179,9 +181,7 @@ export default function MenuPage() {
                 ) : (
                   section.links.map((link, idx) => {
                     const IconComponent = IconMap[link.iconName] || LinkIcon;
-                    const isOdd = section.links!.length % 2 !== 0;
-                    const isLast = idx === section.links!.length - 1;
-                    const spanClass = (isOdd && isLast) ? "col-span-2" : "col-span-1";
+                    const spanClass = link.size === "long" ? "col-span-2" : "col-span-1";
 
                     return (
                       <a

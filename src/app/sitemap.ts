@@ -67,6 +67,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.6,
+    },
+    {
+      url: 'https://diusync.com/cgpa',
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.8,
+    },
+    {
+      url: 'https://diusync.com/blood-donors',
+      lastModified: new Date(),
+      changeFrequency: 'daily',
+      priority: 0.8,
     }
   ]
 }
