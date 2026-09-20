@@ -19,6 +19,8 @@ export function BroadcastPanel() {
         type: isEditing.type || "info",
         createdAt: isEditing.createdAt || Date.now(),
         active: isEditing.active ?? true,
+        link: isEditing.link,
+        image: isEditing.image,
         ...(isEditing.id ? { id: isEditing.id } : {}),
       });
       
@@ -31,6 +33,8 @@ export function BroadcastPanel() {
             body: JSON.stringify({
               title: isEditing.title,
               body: isEditing.message,
+              link: isEditing.link,
+              image: isEditing.image,
             }),
           });
         } catch (pushErr) {
@@ -130,6 +134,30 @@ export function BroadcastPanel() {
                 className="w-full rounded-xl border border-input bg-background px-4 py-2 text-foreground placeholder:text-muted-foreground focus:border-blue-500/50 focus:outline-none"
                 placeholder="Message content..."
               />
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div className="space-y-2">
+                <label className="text-sm font-medium text-muted-foreground">Action Link (Optional)</label>
+                <input
+                  type="url"
+                  value={isEditing.link || ""}
+                  onChange={(e) => setIsEditing({ ...isEditing, link: e.target.value })}
+                  className="w-full rounded-xl border border-input bg-background px-4 py-2 text-foreground placeholder:text-muted-foreground focus:border-blue-500/50 focus:outline-none"
+                  placeholder="https://example.com"
+                />
+              </div>
+
+              <div className="space-y-2">
+                <label className="text-sm font-medium text-muted-foreground">Image URL (Optional)</label>
+                <input
+                  type="url"
+                  value={isEditing.image || ""}
+                  onChange={(e) => setIsEditing({ ...isEditing, image: e.target.value })}
+                  className="w-full rounded-xl border border-input bg-background px-4 py-2 text-foreground placeholder:text-muted-foreground focus:border-blue-500/50 focus:outline-none"
+                  placeholder="https://example.com/image.png"
+                />
+              </div>
             </div>
 
             <div className="flex items-center gap-2">

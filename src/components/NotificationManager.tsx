@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-
+import { getToken, onMessage, getMessaging } from "firebase/messaging";
+import { getFirebaseApp } from "@/lib/firebase";
 import { toast } from "sonner";
 import { usePersonalization } from "@/hooks/use-personalization";
 import { Button } from "@/components/ui/button";
@@ -23,6 +24,62 @@ export function NotificationManager() {
     }
   }, []);
 
+  // Set up Firebase Cloud Messaging (For Admin Updates / Routine Updates)
+  useEffect(() => {
+    if (permission === "granted" && typeof window !== "undefined") {
+      try {
+        const app = getFirebaseApp();
+        const messaging = getMessaging(app);
+
+        getToken(messaging, {
+          vapidKey: process.env.NEXT_PUBLIC_FIREBASE_VAPID_KEY,
+        }).then(async (token) => {
+          if (token) {
+            console.log("FCM Token retrieved. Subscribing to topic...");
+            try {
+              const res = await fetch("/api/subscribe", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ token, savedRoutine }),
+              });
+              if (res.ok) {
+                console.log("Subscribed to broadcasts");
+              } else {
+                let errorMessage = "Unknown error";
+                try {
+                  const data = await res.json();
+                  errorMessage = data.error || errorMessage;
+                } catch (parseError) {
+                  // Fallback if the response is not valid JSON
+                  errorMessage = res.statusText || "Server returned non-JSON response";
+                }
+                console.error("Subscription failed:", errorMessage);
+                toast.error("Failed to subscribe to notifications: " + errorMessage);
+              }
+            } catch (e) {
+              console.error("Failed to subscribe:", e);
+            }
+          } else {
+            console.warn("No registration token available. Request permission to generate one.");
+          }
+        }).catch((err) => {
+          console.error("FCM Token error:", err);
+          toast.error("FCM Token Error: " + err.message);
+        });
+        
+        onMessage(messaging, (payload) => {
+          console.log("Message received. ", payload);
+          toast(payload.notification?.title || "New Update", {
+            description: payload.notification?.body,
+            duration: 10000,
+          });
+        });
+      } catch (error: any) {
+        console.error("FCM Error:", error);
+        toast.error("Push Init Error: " + error.message);
+      }
+    }
+  }, [permission]);
 
   // Local Class Reminder System (Checks every minute)
   useEffect(() => {
