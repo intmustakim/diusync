@@ -65,7 +65,6 @@ import { LanguageProvider } from "@/lib/i18n/context";
 import { GlobalHeader } from "@/components/GlobalHeader";
 import { SplashScreen } from "@/components/SplashScreen";
 import { NotificationManager } from "@/components/NotificationManager";
-import { GoogleTranslate } from "@/components/GoogleTranslate";
 
 export default function RootLayout({
   children,
@@ -110,7 +109,6 @@ export default function RootLayout({
             }),
           }}
         />
-        <GoogleTranslate />
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
