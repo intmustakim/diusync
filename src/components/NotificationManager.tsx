@@ -31,36 +31,33 @@ export function NotificationManager() {
         const app = getFirebaseApp();
         const messaging = getMessaging(app);
 
-        navigator.serviceWorker.ready.then((registration) => {
-          getToken(messaging, {
-            vapidKey: process.env.NEXT_PUBLIC_FIREBASE_VAPID_KEY,
-            serviceWorkerRegistration: registration,
-          }).then(async (token) => {
-            if (token) {
-              console.log("FCM Token retrieved. Subscribing to topic...");
-              try {
-                const res = await fetch("/api/subscribe", {
-                  method: "POST",
-                  headers: { "Content-Type": "application/json" },
-                  body: JSON.stringify({ token }),
-                });
-                if (res.ok) {
-                  console.log("Subscribed to broadcasts");
-                } else {
-                  const data = await res.json();
-                  console.error("Subscription failed:", data.error);
-                  toast.error("Failed to subscribe to notifications: " + data.error);
-                }
-              } catch (e) {
-                console.error("Failed to subscribe:", e);
+        getToken(messaging, {
+          vapidKey: process.env.NEXT_PUBLIC_FIREBASE_VAPID_KEY,
+        }).then(async (token) => {
+          if (token) {
+            console.log("FCM Token retrieved. Subscribing to topic...");
+            try {
+              const res = await fetch("/api/subscribe", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ token }),
+              });
+              if (res.ok) {
+                console.log("Subscribed to broadcasts");
+              } else {
+                const data = await res.json();
+                console.error("Subscription failed:", data.error);
+                toast.error("Failed to subscribe to notifications: " + data.error);
               }
-            } else {
-              console.warn("No registration token available. Request permission to generate one.");
+            } catch (e) {
+              console.error("Failed to subscribe:", e);
             }
-          }).catch((err) => {
-            console.error("FCM Token error:", err);
-            toast.error("FCM Token Error: " + err.message);
-          });
+          } else {
+            console.warn("No registration token available. Request permission to generate one.");
+          }
+        }).catch((err) => {
+          console.error("FCM Token error:", err);
+          toast.error("FCM Token Error: " + err.message);
         });
         
         onMessage(messaging, (payload) => {
