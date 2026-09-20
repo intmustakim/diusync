@@ -28,7 +28,7 @@ export function MobileNav() {
 
   return (
     <>
-      <div className="sm:hidden fixed bottom-[14px] left-1/2 -translate-x-1/2 z-50 pb-safe w-full max-w-[320px]">
+      <div className="md:hidden fixed bottom-[14px] left-1/2 -translate-x-1/2 z-50 pb-safe w-full max-w-[320px]">
         <div className="flex h-[60px] w-full items-center justify-between px-6 rounded-[30px] border border-black/5 dark:border-white/10 bg-background/80 dark:bg-[#121214]/80 backdrop-blur-2xl shadow-[0_8px_32px_rgba(0,0,0,0.1)] dark:shadow-[0_8px_32px_rgba(0,0,0,0.5)]">
           {navItems.map((item) => {
             const Icon = item.icon;
