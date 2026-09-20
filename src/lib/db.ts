@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { useLanguage } from "./i18n/context";
 import {
   ref,
   onValue,
@@ -77,6 +78,8 @@ export function useDbValue<T>(path: string | null): {
 
 export function useSiteConfig(): { config: SiteConfig; loading: boolean; error: string | null } {
   const { data, loading, error } = useDbValue<Partial<SiteConfig>>("siteConfig");
+  const { t } = useLanguage();
+  
   const config = useMemo(() => {
     const merged = deepMerge(DEFAULT_SITE_CONFIG, data);
     
@@ -92,9 +95,19 @@ export function useSiteConfig(): { config: SiteConfig; loading: boolean; error: 
         return f;
       });
     }
+
+    // Translate texts if available in translations
+    merged.branding.university = t(merged.branding.university);
+    merged.branding.motto = t(merged.branding.motto);
+    merged.homepage.heading = t(merged.homepage.heading);
+    merged.homepage.subtitle = t(merged.homepage.subtitle);
+    merged.homepage.ctaText = t(merged.homepage.ctaText);
+    merged.homepage.highlight = t(merged.homepage.highlight);
+    merged.search.placeholder = t(merged.search.placeholder);
+    merged.about.description = t(merged.about.description);
     
     return merged as SiteConfig;
-  }, [data]);
+  }, [data, t]);
 
   return { config, loading, error };
 }

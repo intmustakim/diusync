@@ -80,43 +80,6 @@ export function SettingsDrawer({ isOpen, onClose }: SettingsDrawerProps) {
             </div>
 
             <div className="flex-1 overflow-y-auto p-6 space-y-8">
-              {/* Language Settings */}
-              <div className="space-y-4">
-                <div className="flex items-center justify-between p-4 rounded-2xl bg-card border border-border/40 shadow-sm">
-                  <div className="flex items-center gap-3">
-                    <div className="p-2.5 rounded-xl bg-pink-500/10 text-pink-500 font-bold">
-                      অ/A
-                    </div>
-                    <div>
-                      <h3 className="font-semibold leading-none mb-1">{t('language')}</h3>
-                      <p className="text-xs text-muted-foreground">{t('languageDescription')}</p>
-                    </div>
-                  </div>
-                  <div className="flex bg-muted rounded-full p-1 border border-border/50">
-                    <button
-                      onClick={() => setLanguage('en')}
-                      className={`px-3 py-1 text-xs font-medium rounded-full transition-all ${
-                        language === 'en' 
-                          ? 'bg-background text-foreground shadow-sm' 
-                          : 'text-muted-foreground hover:text-foreground'
-                      }`}
-                    >
-                      ENG
-                    </button>
-                    <button
-                      onClick={() => setLanguage('bn')}
-                      className={`px-3 py-1 text-xs font-medium rounded-full transition-all ${
-                        language === 'bn' 
-                          ? 'bg-background text-foreground shadow-sm' 
-                          : 'text-muted-foreground hover:text-foreground'
-                      }`}
-                    >
-                      BN
-                    </button>
-                  </div>
-                </div>
-              </div>
-
               {/* Theme Settings */}
               <div className="space-y-4">
                 <div className="flex items-center gap-3">
@@ -192,6 +155,44 @@ export function SettingsDrawer({ isOpen, onClose }: SettingsDrawerProps) {
                   />
                 </div>
               </div>
+
+              {/* Language Settings */}
+              <div className="space-y-4">
+                <div className="flex items-center justify-between p-4 rounded-2xl bg-card border border-border/40 shadow-sm">
+                  <div className="flex items-center gap-3">
+                    <div className="p-2.5 rounded-xl bg-pink-500/10 text-pink-500 font-bold">
+                      অ/A
+                    </div>
+                    <div>
+                      <h3 className="font-semibold leading-none mb-1">{t('language')}</h3>
+                      <p className="text-xs text-muted-foreground">{t('languageDescription')}</p>
+                    </div>
+                  </div>
+                  <div className="flex bg-muted rounded-full p-1 border border-border/50">
+                    <button
+                      onClick={() => setLanguage('en')}
+                      className={`px-3 py-1 text-xs font-medium rounded-full transition-all ${
+                        language === 'en' 
+                          ? 'bg-background text-foreground shadow-sm' 
+                          : 'text-muted-foreground hover:text-foreground'
+                      }`}
+                    >
+                      ENG
+                    </button>
+                    <button
+                      onClick={() => setLanguage('bn')}
+                      className={`px-3 py-1 text-xs font-medium rounded-full transition-all ${
+                        language === 'bn' 
+                          ? 'bg-background text-foreground shadow-sm' 
+                          : 'text-muted-foreground hover:text-foreground'
+                      }`}
+                    >
+                      BN
+                    </button>
+                  </div>
+                </div>
+              </div>
+
 
               {/* Font Size Settings */}
               <div className="space-y-4">
