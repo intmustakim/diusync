@@ -22,10 +22,10 @@ export async function POST(request: Request) {
       },
       webpush: {
         fcmOptions: {
-          link: link || '/',
+          link: link || 'https://www.diusync.com',
         },
         notification: {
-          icon: '/favicon.ico',
+          icon: '/icon-512x512.png',
           ...(image ? { image } : {})
         },
       },
