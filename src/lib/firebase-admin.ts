@@ -1,7 +1,8 @@
-import * as admin from 'firebase-admin';
+import { initializeApp, getApps, cert } from 'firebase-admin/app';
+import { getMessaging } from 'firebase-admin/messaging';
 
 // Initialize Firebase Admin SDK
-if (!admin.apps.length) {
+if (getApps().length === 0) {
   try {
     const serviceAccountString = process.env.FIREBASE_SERVICE_ACCOUNT;
     
@@ -10,8 +11,8 @@ if (!admin.apps.length) {
     } else {
       const serviceAccount = JSON.parse(serviceAccountString);
       
-      admin.initializeApp({
-        credential: admin.credential.cert(serviceAccount),
+      initializeApp({
+        credential: cert(serviceAccount),
       });
       
       console.log('Firebase Admin SDK initialized successfully');
@@ -21,4 +22,4 @@ if (!admin.apps.length) {
   }
 }
 
-export const adminMessaging = admin.apps.length ? admin.messaging() : null;
+export const adminMessaging = getApps().length > 0 ? getMessaging() : null;
