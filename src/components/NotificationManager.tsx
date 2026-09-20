@@ -46,7 +46,6 @@ export function NotificationManager() {
                 }
               } else {
                 console.log("Successfully subscribed to notifications");
-                toast.success("Successfully subscribed to notifications!");
               }
             } catch (error) {
               console.error("Fetch error:", error);
