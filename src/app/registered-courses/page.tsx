@@ -41,14 +41,14 @@ export default function RegisteredCoursesPage() {
 
   return (
     <div className="flex flex-col min-h-screen pb-24">
-      <div className="px-6 pt-10 pb-4 flex items-center gap-4">
+      <div className="px-6 pt-10 pb-4 flex items-center gap-4 max-w-4xl mx-auto w-full">
         <Link href="/menu" className="p-2 -ml-2 rounded-full hover:bg-secondary/50 transition-colors">
            <ArrowLeft className="h-5 w-5" />
         </Link>
         <h1 className="text-xl font-extrabold tracking-tight">Registered Courses</h1>
       </div>
 
-      <div className="px-6 mt-2">
+      <div className="px-6 mt-2 max-w-4xl mx-auto w-full">
         {isLoading ? (
           <div className="flex flex-col items-center justify-center py-20 text-muted-foreground">
              <div className="h-8 w-8 rounded-full border-2 border-primary border-t-transparent animate-spin mb-4" />

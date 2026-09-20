@@ -73,38 +73,40 @@ export default function NoteEditPage({ params }: { params: Promise<{ id: string 
     <div className="flex flex-col min-h-screen relative">
       {/* Header */}
       <div className="px-4 pt-2 pb-4 flex items-center justify-between z-10 bg-background/80 backdrop-blur-md sticky top-0 border-b border-border/10">
-        <div className="flex items-center gap-2">
-          <button 
-            onClick={() => router.back()} 
-            className="p-2 -ml-2 rounded-full hover:bg-secondary/50 transition-colors"
-          >
-             <ArrowLeft className="h-5 w-5" />
-          </button>
-          <div className="text-sm font-medium text-muted-foreground">
-             {isNew ? "New Note" : "Edit Note"}
-          </div>
-        </div>
-        <div className="flex items-center gap-1">
-          {!isNew && (
+        <div className="max-w-4xl mx-auto w-full flex items-center justify-between">
+          <div className="flex items-center gap-2">
             <button 
-              onClick={handleDelete}
-              className="p-2 text-destructive hover:bg-destructive/10 rounded-full transition-colors"
+              onClick={() => router.back()} 
+              className="p-2 -ml-2 rounded-full hover:bg-secondary/50 transition-colors"
             >
-              <Trash2 className="h-5 w-5" />
+               <ArrowLeft className="h-5 w-5" />
             </button>
-          )}
-          <button 
-            onClick={handleSave}
-            disabled={isSaving || (!title && !content) || (content === "<p></p>")}
-            className="p-2 text-primary hover:bg-primary/10 rounded-full transition-colors disabled:opacity-50"
-          >
-            <Check className="h-5 w-5" />
-          </button>
+            <div className="text-sm font-medium text-muted-foreground">
+               {isNew ? "New Note" : "Edit Note"}
+            </div>
+          </div>
+          <div className="flex items-center gap-1">
+            {!isNew && (
+              <button 
+                onClick={handleDelete}
+                className="p-2 text-destructive hover:bg-destructive/10 rounded-full transition-colors"
+              >
+                <Trash2 className="h-5 w-5" />
+              </button>
+            )}
+            <button 
+              onClick={handleSave}
+              disabled={isSaving || (!title && !content) || (content === "<p></p>")}
+              className="p-2 text-primary hover:bg-primary/10 rounded-full transition-colors disabled:opacity-50"
+            >
+              <Check className="h-5 w-5" />
+            </button>
+          </div>
         </div>
       </div>
 
       {/* Editor Area */}
-      <div className="flex-1 flex flex-col pt-2">
+      <div className="flex-1 flex flex-col pt-2 max-w-4xl mx-auto w-full">
         <div className="px-6 mb-2">
           <input
             type="text"

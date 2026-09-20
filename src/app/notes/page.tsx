@@ -32,22 +32,24 @@ export default function NotesPage() {
     <div className="flex flex-col min-h-screen pb-32 bg-background relative">
       {/* Header */}
       <div className="px-6 pt-2 pb-4 flex items-center justify-between sticky top-0 bg-background/80 backdrop-blur-xl z-20 border-b border-border/10">
-        <div className="flex items-center gap-3">
-          <div>
-            <h1 className="text-[28px] font-black tracking-tight leading-none text-foreground">Notes</h1>
-            <p className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground mt-1">Your thoughts</p>
+        <div className="max-w-4xl mx-auto w-full flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <div>
+              <h1 className="text-[28px] font-black tracking-tight leading-none text-foreground">Notes</h1>
+              <p className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground mt-1">Your thoughts</p>
+            </div>
           </div>
-        </div>
-        <div>
-          {/* Sync Status Icon */}
-          <div className="bg-primary/10 p-2.5 rounded-full border border-primary/20">
-            <Cloud className="h-4 w-4 text-primary" />
+          <div>
+            {/* Sync Status Icon */}
+            <div className="bg-primary/10 p-2.5 rounded-full border border-primary/20">
+              <Cloud className="h-4 w-4 text-primary" />
+            </div>
           </div>
         </div>
       </div>
 
       {/* Search */}
-      <div className="px-6 py-4 sticky top-[72px] bg-background/80 backdrop-blur-xl z-10">
+      <div className="px-6 py-4 sticky top-[72px] bg-background/80 backdrop-blur-xl z-10 max-w-4xl mx-auto w-full">
         <div className="relative group">
           <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
             <Search className="h-4 w-4 text-muted-foreground group-focus-within:text-primary transition-colors" />
@@ -63,7 +65,7 @@ export default function NotesPage() {
       </div>
 
       {/* Note List / Empty State */}
-      <div className="px-6 flex-1 flex flex-col pt-2">
+      <div className="px-6 flex-1 flex flex-col pt-2 max-w-4xl mx-auto w-full">
         <AnimatePresence mode="popLayout">
           {notes.length === 0 ? (
             <motion.div 
