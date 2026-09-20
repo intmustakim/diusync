@@ -3,7 +3,7 @@
 import { useTrackVisit } from "@/lib/analytics";
 import { SiteFooter } from "@/components/SiteFooter";
 import { useSiteConfig, useContributors } from "@/lib/db";
-import { Brain, Search, Shield, Code, Briefcase, ExternalLink, Info, BookOpen, Map, Settings, Bell, Download, MonitorSmartphone, GraduationCap, CalendarClock, UserCheck } from "lucide-react";
+import { Brain, Search, Shield, Code, Briefcase, ExternalLink, Info, BookOpen, Map, Settings, Bell, Download, MonitorSmartphone, GraduationCap, CalendarClock, UserCheck, Droplet, Calculator, Link as LinkIcon } from "lucide-react";
 
 function FeatureCard({ icon: Icon, title, description }: { icon: any, title: string, description: string }) {
   return (
@@ -191,6 +191,58 @@ export default function About() {
                     <ul className="list-disc list-inside space-y-1 ml-2">
                       <li>Click the <span className="text-foreground font-semibold">Settings (Gear)</span> icon in the bottom menu (or top navigation). Here you can toggle between <strong>Light Mode</strong> and <strong>Dark Mode</strong>, or reset your local data cache if things act weird.</li>
                       <li>Click the <span className="text-foreground font-semibold">Bell</span> icon to view <strong>Broadcast Notifications</strong> from the admins (like unexpected holidays, exam schedules, etc).</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+              {/* Feature 7 */}
+              <div className="flex flex-col md:flex-row gap-8 bg-background p-8 rounded-3xl border border-border/50 shadow-sm hover:shadow-md transition-shadow">
+                <div className="shrink-0 flex items-center justify-center h-16 w-16 rounded-2xl bg-red-500/10 text-red-500 border border-red-500/20">
+                  <Droplet className="h-8 w-8" />
+                </div>
+                <div>
+                  <h3 className="text-2xl font-bold mb-3">7. Blood Donors</h3>
+                  <div className="space-y-3 text-muted-foreground leading-relaxed">
+                    <p><strong>Goal:</strong> Find blood donors in emergency situations quickly.</p>
+                    <ul className="list-disc list-inside space-y-1 ml-2">
+                      <li>Go to the <span className="text-foreground font-semibold">Blood Donors</span> page from the main menu.</li>
+                      <li>You can search for donors by their blood group, location, or department.</li>
+                      <li>You can also register yourself as a blood donor to help others in need!</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              {/* Feature 8 */}
+              <div className="flex flex-col md:flex-row gap-8 bg-background p-8 rounded-3xl border border-border/50 shadow-sm hover:shadow-md transition-shadow">
+                <div className="shrink-0 flex items-center justify-center h-16 w-16 rounded-2xl bg-blue-500/10 text-blue-500 border border-blue-500/20">
+                  <Calculator className="h-8 w-8" />
+                </div>
+                <div>
+                  <h3 className="text-2xl font-bold mb-3">8. CGPA Calculator</h3>
+                  <div className="space-y-3 text-muted-foreground leading-relaxed">
+                    <p><strong>Goal:</strong> Calculate and track your semester CGPA effortlessly.</p>
+                    <ul className="list-disc list-inside space-y-1 ml-2">
+                      <li>Open the <span className="text-foreground font-semibold">CGPA Calculator</span> from the menu.</li>
+                      <li>Add your courses, credits, and expected or achieved grades.</li>
+                      <li>The calculator instantly updates your total CGPA for the semester.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              {/* Feature 9 */}
+              <div className="flex flex-col md:flex-row gap-8 bg-background p-8 rounded-3xl border border-border/50 shadow-sm hover:shadow-md transition-shadow">
+                <div className="shrink-0 flex items-center justify-center h-16 w-16 rounded-2xl bg-indigo-500/10 text-indigo-500 border border-indigo-500/20">
+                  <LinkIcon className="h-8 w-8" />
+                </div>
+                <div>
+                  <h3 className="text-2xl font-bold mb-3">9. Quick Links</h3>
+                  <div className="space-y-3 text-muted-foreground leading-relaxed">
+                    <p><strong>Goal:</strong> Access all essential university portals from one place.</p>
+                    <ul className="list-disc list-inside space-y-1 ml-2">
+                      <li>No need to bookmark multiple DIU websites. The <span className="text-foreground font-semibold">Quick Links</span> section has everything.</li>
+                      <li>Directly jump to the Student Portal, BLC, Smart DIU, and other important university resources.</li>
                     </ul>
                   </div>
                 </div>
