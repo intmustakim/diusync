@@ -69,7 +69,7 @@ export function BroadcastPanel() {
   };
 
   if (loading) {
-    return <div className="p-8 text-center text-white/50">Loading broadcasts...</div>;
+    return <div className="p-8 text-center text-muted-foreground">Loading broadcasts...</div>;
   }
 
   return (
@@ -79,7 +79,7 @@ export function BroadcastPanel() {
       actions={
         <button
           onClick={() => setIsEditing({ type: "info", active: true })}
-          className="flex items-center gap-2 rounded-xl bg-blue-500/20 px-4 py-2 text-sm font-bold text-blue-400 hover:bg-blue-500/30"
+          className="flex items-center gap-2 rounded-xl bg-blue-500/10 px-4 py-2 text-sm font-bold text-blue-600 dark:text-blue-400 hover:bg-blue-500/20"
         >
           <Plus className="h-4 w-4" />
           New Broadcast
@@ -88,30 +88,30 @@ export function BroadcastPanel() {
     >
       <div className="space-y-4">
         {isEditing && (
-          <form onSubmit={handleSave} className="space-y-4 rounded-xl border border-border/50 bg-[#16181d] p-6">
-            <h3 className="text-lg font-bold text-white">
+          <form onSubmit={handleSave} className="space-y-4 rounded-xl border border-border bg-card p-6">
+            <h3 className="text-lg font-bold text-foreground">
               {isEditing.id ? "Edit Broadcast" : "New Broadcast"}
             </h3>
             
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-2">
-                <label className="text-sm font-medium text-white/70">Title</label>
+                <label className="text-sm font-medium text-muted-foreground">Title</label>
                 <input
                   required
                   type="text"
                   value={isEditing.title || ""}
                   onChange={(e) => setIsEditing({ ...isEditing, title: e.target.value })}
-                  className="w-full rounded-xl border border-white/10 bg-black/20 px-4 py-2 text-white placeholder:text-white/20 focus:border-blue-500/50 focus:outline-none"
+                  className="w-full rounded-xl border border-input bg-background px-4 py-2 text-foreground placeholder:text-muted-foreground focus:border-blue-500/50 focus:outline-none"
                   placeholder="e.g. System Maintenance"
                 />
               </div>
 
               <div className="space-y-2">
-                <label className="text-sm font-medium text-white/70">Type</label>
+                <label className="text-sm font-medium text-muted-foreground">Type</label>
                 <select
                   value={isEditing.type || "info"}
                   onChange={(e) => setIsEditing({ ...isEditing, type: e.target.value as any })}
-                  className="w-full rounded-xl border border-white/10 bg-black/20 px-4 py-2 text-white focus:border-blue-500/50 focus:outline-none"
+                  className="w-full rounded-xl border border-input bg-background px-4 py-2 text-foreground focus:border-blue-500/50 focus:outline-none"
                 >
                   <option value="info">Info</option>
                   <option value="success">Success</option>
@@ -121,13 +121,13 @@ export function BroadcastPanel() {
             </div>
 
             <div className="space-y-2">
-              <label className="text-sm font-medium text-white/70">Message</label>
+              <label className="text-sm font-medium text-muted-foreground">Message</label>
               <textarea
                 required
                 value={isEditing.message || ""}
                 onChange={(e) => setIsEditing({ ...isEditing, message: e.target.value })}
                 rows={3}
-                className="w-full rounded-xl border border-white/10 bg-black/20 px-4 py-2 text-white placeholder:text-white/20 focus:border-blue-500/50 focus:outline-none"
+                className="w-full rounded-xl border border-input bg-background px-4 py-2 text-foreground placeholder:text-muted-foreground focus:border-blue-500/50 focus:outline-none"
                 placeholder="Message content..."
               />
             </div>
@@ -138,9 +138,9 @@ export function BroadcastPanel() {
                 id="active"
                 checked={isEditing.active ?? true}
                 onChange={(e) => setIsEditing({ ...isEditing, active: e.target.checked })}
-                className="h-4 w-4 rounded border-gray-300 bg-gray-100 text-blue-600 focus:ring-2 focus:ring-blue-500"
+                className="h-4 w-4 rounded border-input bg-background text-blue-600 focus:ring-2 focus:ring-blue-500"
               />
-              <label htmlFor="active" className="text-sm font-medium text-white/70">
+              <label htmlFor="active" className="text-sm font-medium text-muted-foreground">
                 Active (Users will see this immediately)
               </label>
             </div>
@@ -149,7 +149,7 @@ export function BroadcastPanel() {
               <button
                 type="button"
                 onClick={() => setIsEditing(null)}
-                className="rounded-xl px-4 py-2 text-sm font-bold text-white/50 hover:bg-white/5 hover:text-white"
+                className="rounded-xl px-4 py-2 text-sm font-bold text-muted-foreground hover:bg-muted hover:text-foreground"
               >
                 Cancel
               </button>
@@ -165,29 +165,29 @@ export function BroadcastPanel() {
 
         <div className="grid gap-4">
           {broadcasts.length === 0 ? (
-            <div className="rounded-xl border border-white/5 bg-white/5 p-8 text-center text-sm text-white/40">
+            <div className="rounded-xl border border-border bg-muted/50 p-8 text-center text-sm text-muted-foreground">
               No broadcasts found. Click "New Broadcast" to create one.
             </div>
           ) : (
             broadcasts.map((b) => (
-              <Card key={b.id} className={`flex items-start justify-between gap-4 p-5 ${b.active ? 'border-white/10' : 'border-white/5 opacity-60'}`}>
+              <Card key={b.id} className={`flex items-start justify-between gap-4 p-5 ${b.active ? 'border-border' : 'border-border/50 opacity-60'}`}>
                 <div className="flex items-start gap-4">
                   <div className={`mt-1 rounded-full p-2 ${
-                    b.type === 'info' ? 'bg-blue-500/20 text-blue-400' :
-                    b.type === 'warning' ? 'bg-amber-500/20 text-amber-400' :
-                    'bg-emerald-500/20 text-emerald-400'
+                    b.type === 'info' ? 'bg-blue-500/10 text-blue-600 dark:bg-blue-500/20 dark:text-blue-400' :
+                    b.type === 'warning' ? 'bg-amber-500/10 text-amber-600 dark:bg-amber-500/20 dark:text-amber-400' :
+                    'bg-emerald-500/10 text-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-400'
                   }`}>
                     {b.type === 'info' ? <Info className="h-5 w-5" /> :
                      b.type === 'warning' ? <AlertTriangle className="h-5 w-5" /> :
                      <CheckCircle2 className="h-5 w-5" />}
                   </div>
                   <div>
-                    <h4 className="font-bold text-white">{b.title}</h4>
-                    <p className="mt-1 text-sm text-white/60">{b.message}</p>
-                    <div className="mt-2 flex items-center gap-3 text-[11px] font-medium text-white/40">
+                    <h4 className="font-bold text-foreground">{b.title}</h4>
+                    <p className="mt-1 text-sm text-muted-foreground">{b.message}</p>
+                    <div className="mt-2 flex items-center gap-3 text-[11px] font-medium text-muted-foreground/70">
                       <span>{new Date(b.createdAt).toLocaleString()}</span>
                       <span>•</span>
-                      <span className={b.active ? 'text-emerald-400' : 'text-amber-400'}>
+                      <span className={b.active ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400'}>
                         {b.active ? 'Active' : 'Inactive'}
                       </span>
                     </div>
@@ -197,21 +197,21 @@ export function BroadcastPanel() {
                 <div className="flex flex-col gap-2 sm:flex-row">
                   <button
                     onClick={() => toggleActive(b)}
-                    className="flex items-center gap-2 rounded-lg p-2 text-white/50 hover:bg-white/5 hover:text-white"
+                    className="flex items-center gap-2 rounded-lg p-2 text-muted-foreground hover:bg-muted hover:text-foreground"
                     title={b.active ? 'Deactivate' : 'Activate'}
                   >
                     {b.active ? <XCircle className="h-4 w-4" /> : <CheckCircle2 className="h-4 w-4" />}
                   </button>
                   <button
                     onClick={() => setIsEditing(b)}
-                    className="flex items-center gap-2 rounded-lg p-2 text-blue-400/50 hover:bg-blue-500/10 hover:text-blue-400"
+                    className="flex items-center gap-2 rounded-lg p-2 text-blue-600/70 hover:bg-blue-500/10 hover:text-blue-600 dark:text-blue-400/70 dark:hover:text-blue-400"
                     title="Edit"
                   >
                     <Edit2 className="h-4 w-4" />
                   </button>
                   <button
                     onClick={() => handleDelete(b.id)}
-                    className="flex items-center gap-2 rounded-lg p-2 text-red-400/50 hover:bg-red-500/10 hover:text-red-400"
+                    className="flex items-center gap-2 rounded-lg p-2 text-red-600/70 hover:bg-red-500/10 hover:text-red-600 dark:text-red-400/70 dark:hover:text-red-400"
                     title="Delete"
                   >
                     <Trash2 className="h-4 w-4" />
