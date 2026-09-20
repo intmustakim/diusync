@@ -6,10 +6,17 @@ import { messaging } from "@/lib/firebase";
 import { toast } from "sonner";
 import { usePersonalization } from "@/hooks/use-personalization";
 import { Button } from "@/components/ui/button";
+import { useClasses, useLiveRoutine, useDepartments } from "@/lib/db";
+import { findDepartment } from "@/lib/departments";
 
 export function NotificationManager() {
   const { savedRoutine } = usePersonalization();
   const [permission, setPermission] = useState<NotificationPermission>("default");
+  
+  const { departments } = useDepartments();
+  const department = savedRoutine ? findDepartment(departments, savedRoutine.department) : null;
+  const { versionId } = useLiveRoutine(department?.id || null);
+  const { classes: studentClasses } = useClasses(versionId, savedRoutine?.batch || null, savedRoutine?.section || null);
 
   useEffect(() => {
     if (typeof window !== "undefined" && "Notification" in window) {
@@ -44,16 +51,16 @@ export function NotificationManager() {
 
   // Local Class Reminder System (Checks every minute)
   useEffect(() => {
-    if (permission !== "granted" || !savedRoutine) return;
+    if (permission !== "granted" || !savedRoutine || !studentClasses.length) return;
 
     const checkClasses = () => {
       const now = new Date();
-      const currentDay = now.toLocaleDateString("en-US", { weekday: "long" }) as keyof typeof savedRoutine.classes;
-      const todaysClasses = savedRoutine.classes[currentDay] || [];
+      const currentDay = now.toLocaleDateString("en-US", { weekday: "long" });
+      const todaysClasses = studentClasses.filter(cls => cls.day === currentDay);
 
       todaysClasses.forEach((cls) => {
         // Parse class time (e.g. "08:30 AM")
-        const timeMatch = cls.time.match(/(\d+):(\d+)\s+(AM|PM)/);
+        const timeMatch = cls.startTime.match(/(\d+):(\d+)\s+(AM|PM)/);
         if (!timeMatch) return;
 
         let hours = parseInt(timeMatch[1]);
@@ -89,7 +96,7 @@ export function NotificationManager() {
     checkClasses();
     const interval = setInterval(checkClasses, 60 * 1000);
     return () => clearInterval(interval);
-  }, [permission, savedRoutine]);
+  }, [permission, savedRoutine, studentClasses]);
 
   const requestPermission = async () => {
     try {
