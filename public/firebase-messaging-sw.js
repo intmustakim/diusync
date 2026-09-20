@@ -18,35 +18,3 @@ messaging.onBackgroundMessage(function(payload) {
   // Do not call self.registration.showNotification here if the payload contains
   // a 'notification' object, because Firebase Web SDK automatically displays it.
 });
-
-self.addEventListener('notificationclick', function(event) {
-  console.log('[firebase-messaging-sw.js] Notification click received.');
-  event.notification.close();
-
-  // Extract link from FCM payload
-  let urlToOpen = 'https://www.diusync.com';
-  if (event.notification.data && event.notification.data.FCM_MSG) {
-    const fcmMsg = event.notification.data.FCM_MSG;
-    if (fcmMsg.webpush && fcmMsg.webpush.fcmOptions && fcmMsg.webpush.fcmOptions.link) {
-      urlToOpen = fcmMsg.webpush.fcmOptions.link;
-    } else if (fcmMsg.notification && fcmMsg.notification.click_action) {
-      urlToOpen = fcmMsg.notification.click_action;
-    }
-  }
-
-  event.waitUntil(
-    clients.matchAll({ type: 'window', includeUncontrolled: true }).then((windowClients) => {
-      // Check if there is already a window/tab open with the target URL
-      for (let i = 0; i < windowClients.length; i++) {
-        const client = windowClients[i];
-        if (client.url === urlToOpen && 'focus' in client) {
-          return client.focus();
-        }
-      }
-      // If not, open a new window
-      if (clients.openWindow) {
-        return clients.openWindow(urlToOpen);
-      }
-    })
-  );
-});
