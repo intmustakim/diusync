@@ -1,6 +1,7 @@
 import { useSiteConfig } from "@/lib/db";
 import { VisitorStats } from "@/components/VisitorStats";
-import { GraduationCap, Heart } from "lucide-react";
+import { GraduationCap, Heart, CalendarClock, Contact, Map, Users } from "lucide-react";
+import Link from "next/link";
 
 export function SiteFooter({ showVisitorStats = false }: { showVisitorStats?: boolean }) {
   const { config } = useSiteConfig();
@@ -55,30 +56,37 @@ export function SiteFooter({ showVisitorStats = false }: { showVisitorStats?: bo
         </div>
         
         {/* Quick Links */}
-        <div className="hidden sm:block space-y-4">
-          <h3 className="text-sm font-bold tracking-wider uppercase text-foreground">Quick Links</h3>
-          <ul className="space-y-3 text-sm">
-            <li>
-              <a href="/batches" className="text-muted-foreground transition-colors hover:text-primary hover:translate-x-1 inline-block duration-200">
-                Class Routine
-              </a>
-            </li>
-            <li>
-              <a href="/about" className="text-muted-foreground transition-colors hover:text-primary hover:translate-x-1 inline-block duration-200">
-                About &amp; Developers
-              </a>
-            </li>
-            <li>
-              <a href="/faculty" className="text-muted-foreground transition-colors hover:text-primary hover:translate-x-1 inline-block duration-200">
-                Faculty Information
-              </a>
-            </li>
-            <li>
-              <a href="/empty-rooms" className="text-muted-foreground transition-colors hover:text-primary hover:translate-x-1 inline-block duration-200">
-                Empty Rooms
-              </a>
-            </li>
-          </ul>
+        <div className="hidden sm:block space-y-5">
+          <h3 className="text-sm font-bold tracking-wider uppercase text-foreground flex items-center gap-2">
+            <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
+            Quick Links
+          </h3>
+          <div className="grid grid-cols-2 gap-3 min-w-[340px]">
+            <Link href="/batches" className="group flex items-center gap-3 p-3 rounded-2xl border border-border/50 bg-background/50 hover:bg-primary/5 hover:border-primary/20 transition-all duration-300 shadow-sm hover:shadow-md">
+              <div className="p-2.5 rounded-xl bg-primary/10 text-primary group-hover:scale-110 transition-transform">
+                <CalendarClock className="h-4 w-4" />
+              </div>
+              <span className="text-sm font-semibold text-muted-foreground group-hover:text-foreground transition-colors">Routine</span>
+            </Link>
+            <Link href="/faculty" className="group flex items-center gap-3 p-3 rounded-2xl border border-border/50 bg-background/50 hover:bg-blue-500/5 hover:border-blue-500/20 transition-all duration-300 shadow-sm hover:shadow-md">
+              <div className="p-2.5 rounded-xl bg-blue-500/10 text-blue-500 group-hover:scale-110 transition-transform">
+                <Contact className="h-4 w-4" />
+              </div>
+              <span className="text-sm font-semibold text-muted-foreground group-hover:text-foreground transition-colors">Faculty</span>
+            </Link>
+            <Link href="/empty-rooms" className="group flex items-center gap-3 p-3 rounded-2xl border border-border/50 bg-background/50 hover:bg-orange-500/5 hover:border-orange-500/20 transition-all duration-300 shadow-sm hover:shadow-md">
+              <div className="p-2.5 rounded-xl bg-orange-500/10 text-orange-500 group-hover:scale-110 transition-transform">
+                <Map className="h-4 w-4" />
+              </div>
+              <span className="text-sm font-semibold text-muted-foreground group-hover:text-foreground transition-colors">Rooms</span>
+            </Link>
+            <Link href="/about" className="group flex items-center gap-3 p-3 rounded-2xl border border-border/50 bg-background/50 hover:bg-purple-500/5 hover:border-purple-500/20 transition-all duration-300 shadow-sm hover:shadow-md">
+              <div className="p-2.5 rounded-xl bg-purple-500/10 text-purple-500 group-hover:scale-110 transition-transform">
+                <Users className="h-4 w-4" />
+              </div>
+              <span className="text-sm font-semibold text-muted-foreground group-hover:text-foreground transition-colors">Developers</span>
+            </Link>
+          </div>
         </div>
       </div>
       
