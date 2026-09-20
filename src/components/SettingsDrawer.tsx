@@ -44,26 +44,37 @@ export function SettingsDrawer({ isOpen, onClose }: SettingsDrawerProps) {
             onClick={onClose}
             className="fixed inset-0 bg-background/80 backdrop-blur-sm z-[100]"
           />
-          <motion.div
-            initial={{ y: "100%" }}
-            animate={{ y: 0 }}
-            exit={{ y: "100%" }}
-            transition={{ type: "spring", damping: 25, stiffness: 200 }}
-            className="fixed bottom-0 left-0 right-0 z-[101] flex flex-col bg-background border-t border-border/50 rounded-t-3xl shadow-2xl overflow-hidden max-h-[90vh]"
-          >
-            {/* Handle Bar */}
-            <div className="flex justify-center pt-3 pb-1">
-              <div className="h-1.5 w-12 rounded-full bg-muted-foreground/20" />
-            </div>
+          {/* Responsive Wrapper */}
+          <div className="fixed inset-0 z-[101] flex items-end justify-center md:items-center pointer-events-none">
+            {/* Drawer / Modal */}
+            <motion.div
+              initial={{ y: "100%", opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              exit={{ y: "100%", opacity: 0 }}
+              transition={{ type: "spring", damping: 25, stiffness: 200 }}
+              className="pointer-events-auto flex w-full md:max-w-md flex-col bg-background border-t md:border border-border/50 rounded-t-3xl md:rounded-3xl shadow-2xl overflow-hidden max-h-[90vh] md:max-h-[85vh] relative"
+            >
+              {/* Handle (Mobile Only) */}
+              <div className="flex justify-center pt-3 pb-1 md:hidden">
+                <div className="h-1.5 w-12 rounded-full bg-muted-foreground/20" />
+              </div>
 
             <div className="flex items-center justify-between px-6 py-4 border-b border-border/10">
               <h2 className="text-xl font-bold tracking-tight">Settings</h2>
-              <button
-                onClick={onClose}
-                className="rounded-full p-2 bg-muted/50 hover:bg-muted text-muted-foreground transition-colors"
-              >
-                <X className="h-5 w-5" />
-              </button>
+              <div className="flex items-center">
+                <button
+                  onClick={onClose}
+                  className="hidden md:flex rounded-full p-2 bg-muted/50 hover:bg-muted text-muted-foreground transition-colors"
+                >
+                  <X className="h-5 w-5" />
+                </button>
+                <button
+                  onClick={onClose}
+                  className="md:hidden rounded-full p-2 bg-muted/50 hover:bg-muted text-muted-foreground transition-colors"
+                >
+                  <X className="h-5 w-5" />
+                </button>
+              </div>
             </div>
 
             <div className="flex-1 overflow-y-auto p-6 space-y-8">
@@ -206,6 +217,7 @@ export function SettingsDrawer({ isOpen, onClose }: SettingsDrawerProps) {
 
             </div>
           </motion.div>
+          </div>
         </>
       )}
     </AnimatePresence>

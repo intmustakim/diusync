@@ -37,18 +37,20 @@ export function NotificationsDrawer({ isOpen, onClose }: NotificationsDrawerProp
             className="fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm"
           />
 
-          {/* Drawer */}
-          <motion.div
-            initial={{ y: "100%" }}
-            animate={{ y: 0 }}
-            exit={{ y: "100%" }}
-            transition={{ type: "spring", damping: 25, stiffness: 200 }}
-            className="fixed inset-x-0 bottom-0 z-[101] flex flex-col rounded-t-[32px] bg-background border-t border-border/50 shadow-2xl max-h-[80vh]"
-          >
-            {/* Handle */}
-            <div className="flex w-full items-center justify-center pt-4 pb-2">
-              <div className="h-1.5 w-12 rounded-full bg-border/80" />
-            </div>
+          {/* Responsive Wrapper */}
+          <div className="fixed inset-0 z-[101] flex items-end justify-center md:items-center pointer-events-none">
+            {/* Drawer / Modal */}
+            <motion.div
+              initial={{ y: "100%", opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              exit={{ y: "100%", opacity: 0 }}
+              transition={{ type: "spring", damping: 25, stiffness: 200 }}
+              className="pointer-events-auto flex w-full md:max-w-md flex-col bg-background border-t md:border border-border/50 rounded-t-[32px] md:rounded-[32px] shadow-2xl max-h-[85vh] md:max-h-[80vh] overflow-hidden"
+            >
+              {/* Handle (Mobile Only) */}
+              <div className="flex w-full items-center justify-center pt-4 pb-2 md:hidden">
+                <div className="h-1.5 w-12 rounded-full bg-border/80" />
+              </div>
 
             {/* Header */}
             <div className="flex items-center justify-between px-6 pb-4 pt-2 border-b border-border/40">
@@ -61,12 +63,20 @@ export function NotificationsDrawer({ isOpen, onClose }: NotificationsDrawerProp
                   </span>
                 )}
               </h2>
-              <button
-                onClick={onClose}
-                className="rounded-full p-2 text-muted-foreground hover:bg-muted hover:text-foreground"
-              >
-                <X className="h-5 w-5" />
-              </button>
+              <div className="flex items-center">
+                <button
+                  onClick={onClose}
+                  className="hidden md:flex rounded-full p-2 bg-muted/50 hover:bg-muted text-muted-foreground transition-colors"
+                >
+                  <X className="h-5 w-5" />
+                </button>
+                <button
+                  onClick={onClose}
+                  className="md:hidden rounded-full p-2 text-muted-foreground hover:bg-muted hover:text-foreground"
+                >
+                  <X className="h-5 w-5" />
+                </button>
+              </div>
             </div>
 
             {/* Content Area */}
@@ -109,6 +119,7 @@ export function NotificationsDrawer({ isOpen, onClose }: NotificationsDrawerProp
               </div>
             </div>
           </motion.div>
+          </div>
         </>
       )}
     </AnimatePresence>
