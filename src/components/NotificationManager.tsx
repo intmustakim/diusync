@@ -28,15 +28,13 @@ export function NotificationManager() {
           if (token) {
             console.log("FCM Token retrieved. Subscribing to topic...");
             try {
-              const res = await fetch("/api/subscribe", {
+              const res = await fetch("/api/fcm/register", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ token }),
               });
-              
-              if (res.ok) {
-                console.log("Subscribed to broadcasts");
-              } else {
+
+              if (!res.ok) {
                 const text = await res.text();
                 try {
                   const data = JSON.parse(text);
@@ -46,9 +44,13 @@ export function NotificationManager() {
                   console.error("Subscription failed with text:", text);
                   toast.error("Failed to subscribe to notifications.");
                 }
+              } else {
+                console.log("Successfully subscribed to notifications");
+                toast.success("Successfully subscribed to notifications!");
               }
-            } catch (e) {
-              console.error("Failed to subscribe:", e);
+            } catch (error) {
+              console.error("Fetch error:", error);
+              toast.error("Failed to send subscription request.");
             }
           } else {
             console.warn("No registration token available. Request permission to generate one.");
