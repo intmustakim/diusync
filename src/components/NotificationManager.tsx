@@ -28,8 +28,25 @@ export function NotificationManager() {
   useEffect(() => {
     if (permission === "granted" && typeof window !== "undefined") {
       try {
-        // In a real app, you would pass your VAPID key here
-        // getToken(messaging, { vapidKey: "YOUR_VAPID_KEY" })
+        // Try to get token without vapidKey first (uses default config).
+        // If it fails in production, you should add vapidKey: "YOUR_VAPID_KEY"
+        getToken(messaging).then(async (token) => {
+          if (token) {
+            console.log("FCM Token retrieved. Subscribing to topic...");
+            try {
+              await fetch("/api/subscribe", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ token }),
+              });
+              console.log("Subscribed to broadcasts");
+            } catch (e) {
+              console.error("Failed to subscribe:", e);
+            }
+          }
+        }).catch((err) => {
+          console.error("FCM Token error:", err);
+        });
         
         onMessage(messaging, (payload) => {
           console.log("Message received. ", payload);

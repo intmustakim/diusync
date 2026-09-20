@@ -21,6 +21,24 @@ export function BroadcastPanel() {
         active: isEditing.active ?? true,
         ...(isEditing.id ? { id: isEditing.id } : {}),
       });
+      
+      // If the broadcast is active and it's a new broadcast, trigger push notification
+      if ((isEditing.active ?? true) && !isEditing.id) {
+        try {
+          await fetch("/api/broadcast", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              title: isEditing.title,
+              body: isEditing.message,
+            }),
+          });
+        } catch (pushErr) {
+          console.error("Failed to trigger push notification:", pushErr);
+          // Don't alert here, as the broadcast was saved successfully
+        }
+      }
+
       setIsEditing(null);
     } catch (err) {
       console.error("Failed to save broadcast:", err);

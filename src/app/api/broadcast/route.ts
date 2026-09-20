@@ -1,0 +1,39 @@
+import { NextResponse } from 'next/server';
+import { adminMessaging } from '@/lib/firebase-admin';
+
+export async function POST(request: Request) {
+  try {
+    const { title, body, url } = await request.json();
+
+    if (!title || !body) {
+      return NextResponse.json({ error: 'Title and body are required' }, { status: 400 });
+    }
+
+    if (!adminMessaging) {
+      return NextResponse.json({ error: 'Firebase Admin not initialized' }, { status: 500 });
+    }
+
+    const message = {
+      topic: 'all_users',
+      notification: {
+        title,
+        body,
+      },
+      webpush: {
+        fcmOptions: {
+          link: url || '/',
+        },
+        notification: {
+          icon: '/logo.png',
+        },
+      },
+    };
+
+    const response = await adminMessaging.send(message);
+
+    return NextResponse.json({ success: true, messageId: response });
+  } catch (error: any) {
+    console.error('Broadcast error:', error);
+    return NextResponse.json({ error: error.message || 'Internal Server Error' }, { status: 500 });
+  }
+}
