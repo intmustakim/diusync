@@ -4,20 +4,11 @@ import { useEffect, useState } from "react";
 import { getToken, onMessage, getMessaging } from "firebase/messaging";
 import { getFirebaseApp } from "@/lib/firebase";
 import { toast } from "sonner";
-import { usePersonalization } from "@/hooks/use-personalization";
 import { Button } from "@/components/ui/button";
-import { useClasses, useLiveRoutine, useDepartments } from "@/lib/db";
-import { findDepartment } from "@/lib/departments";
 
 export function NotificationManager() {
-  const { savedRoutine } = usePersonalization();
   const [permission, setPermission] = useState<NotificationPermission>("default");
   
-  const { departments } = useDepartments();
-  const department = savedRoutine ? findDepartment(departments, savedRoutine.department) : null;
-  const { versionId } = useLiveRoutine(department?.id || null);
-  const { classes: studentClasses } = useClasses(versionId, savedRoutine?.batch || null, savedRoutine?.section || null);
-
   useEffect(() => {
     if (typeof window !== "undefined" && "Notification" in window) {
       setPermission(Notification.permission);
@@ -42,12 +33,19 @@ export function NotificationManager() {
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ token }),
               });
+              
               if (res.ok) {
                 console.log("Subscribed to broadcasts");
               } else {
-                const data = await res.json();
-                console.error("Subscription failed:", data.error);
-                toast.error("Failed to subscribe to notifications: " + data.error);
+                const text = await res.text();
+                try {
+                  const data = JSON.parse(text);
+                  console.error("Subscription failed:", data.error);
+                  toast.error("Failed to subscribe: " + data.error);
+                } catch {
+                  console.error("Subscription failed with text:", text);
+                  toast.error("Failed to subscribe to notifications.");
+                }
               }
             } catch (e) {
               console.error("Failed to subscribe:", e);
@@ -74,56 +72,6 @@ export function NotificationManager() {
     }
   }, [permission]);
 
-  // Local Class Reminder System (Checks every minute)
-  useEffect(() => {
-    if (permission !== "granted" || !savedRoutine || !studentClasses.length) return;
-
-    const checkClasses = () => {
-      const now = new Date();
-      const currentDay = now.toLocaleDateString("en-US", { weekday: "long" });
-      const todaysClasses = studentClasses.filter(cls => cls.day === currentDay);
-
-      todaysClasses.forEach((cls) => {
-        // Parse class time (e.g. "08:30 AM")
-        const timeMatch = cls.startTime.match(/(\d+):(\d+)\s+(AM|PM)/);
-        if (!timeMatch) return;
-
-        let hours = parseInt(timeMatch[1]);
-        const minutes = parseInt(timeMatch[2]);
-        const period = timeMatch[3];
-
-        if (period === "PM" && hours !== 12) hours += 12;
-        if (period === "AM" && hours === 12) hours = 0;
-
-        const classTime = new Date();
-        classTime.setHours(hours, minutes, 0, 0);
-
-        const diffMinutes = (classTime.getTime() - now.getTime()) / (1000 * 60);
-
-        // If class is exactly 15 minutes away
-        if (diffMinutes > 14 && diffMinutes <= 15) {
-          const notificationKey = `notified_${cls.courseCode}_${currentDay}`;
-          if (!sessionStorage.getItem(notificationKey)) {
-            const classDetails = `${cls.courseName} (${cls.courseCode})\nRoom: ${cls.room}\nTeacher: ${cls.teacher}\nTime: ${cls.startTime} - ${cls.endTime}`;
-            new Notification(`Class in 15 mins!`, {
-              body: classDetails,
-              icon: "/favicon.ico",
-            });
-            toast(`Upcoming Class`, {
-              description: `${cls.courseName} in 15 minutes at ${cls.room}`,
-            });
-            sessionStorage.setItem(notificationKey, "true");
-          }
-        }
-      });
-    };
-
-    // Check immediately and then every minute
-    checkClasses();
-    const interval = setInterval(checkClasses, 60 * 1000);
-    return () => clearInterval(interval);
-  }, [permission, savedRoutine, studentClasses]);
-
   const requestPermission = async () => {
     try {
       const perm = await Notification.requestPermission();
@@ -141,7 +89,7 @@ export function NotificationManager() {
       <div className="fixed bottom-20 left-4 right-4 md:left-auto md:right-4 md:w-96 z-50 bg-card border border-border shadow-2xl p-4 rounded-2xl flex flex-col gap-3">
         <div>
           <h3 className="font-bold">Enable Notifications</h3>
-          <p className="text-sm text-muted-foreground">Get reminded 15 mins before your classes and receive routine updates.</p>
+          <p className="text-sm text-muted-foreground">Receive important university notices and routine updates.</p>
         </div>
         <div className="flex gap-2 justify-end">
           <Button variant="ghost" size="sm" onClick={() => setPermission("denied")}>Not Now</Button>
