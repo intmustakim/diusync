@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { GraduationCap, Bell, Settings, LayoutGrid, CalendarClock, Map, Settings2, UserCheck, LayoutDashboard } from "lucide-react";
 import { useSiteConfig, useBroadcasts } from "@/lib/db";
 import { usePreferences } from "@/lib/preferences";
+import { useLanguage } from "@/lib/i18n/context";
 import { usePersonalization } from "@/hooks/use-personalization";
 import { NotificationsDrawer } from "./NotificationsDrawer";
 import { SettingsDrawer } from "./SettingsDrawer";
@@ -15,6 +16,7 @@ export function SiteHeader() {
   const { config } = useSiteConfig();
   const { broadcasts } = useBroadcasts();
   const { minimalMode } = usePreferences();
+  const { t } = useLanguage();
   const { savedRoutine, savedTeacher } = usePersonalization();
   const pathname = usePathname();
   
@@ -69,7 +71,7 @@ export function SiteHeader() {
               )}
             >
               <LayoutGrid className="w-4 h-4" />
-              <span>Dashboard</span>
+              <span>{t('dashboard')}</span>
             </Link>
             
             <Link 
@@ -80,7 +82,7 @@ export function SiteHeader() {
               )}
             >
               <CalendarClock className="w-4 h-4" />
-              <span>Routine</span>
+              <span>{t('routine')}</span>
             </Link>
 
             <Link 
@@ -91,7 +93,7 @@ export function SiteHeader() {
               )}
             >
               <Map className="w-4 h-4" />
-              <span>Rooms</span>
+              <span>{t('rooms')}</span>
             </Link>
 
             <Link 
@@ -102,7 +104,7 @@ export function SiteHeader() {
               )}
             >
               <Settings2 className="w-4 h-4" />
-              <span>Menu</span>
+              <span>{t('menu')}</span>
             </Link>
 
             <div className="w-px h-6 bg-border mx-1" />
@@ -115,7 +117,7 @@ export function SiteHeader() {
               )}
             >
               {savedTeacher ? <LayoutDashboard className="w-4 h-4" /> : <UserCheck className="w-4 h-4" />}
-              <span>{savedTeacher ? "Faculty Portal" : "Faculty Login"}</span>
+              <span>{savedTeacher ? t('facultyPortal') : t('facultyLogin')}</span>
             </Link>
           </nav>
 

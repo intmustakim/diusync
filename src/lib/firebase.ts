@@ -2,6 +2,7 @@ import { initializeApp, getApps, getApp, type FirebaseApp, type FirebaseOptions 
 import { getAuth, type Auth } from "firebase/auth";
 import { getDatabase, type Database } from "firebase/database";
 import { getStorage, type FirebaseStorage } from "firebase/storage";
+import { getMessaging, type Messaging } from "firebase/messaging";
 
 export const firebaseConfig: FirebaseOptions = {
   apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY || process.env.VITE_FIREBASE_API_KEY || "AIzaSyDBtVNyiNqWmpUGraWy5ZrrxaUg-byaX74",
@@ -17,6 +18,7 @@ let appInstance: FirebaseApp | undefined;
 let authInstance: Auth | undefined;
 let dbInstance: Database | undefined;
 let storageInstance: FirebaseStorage | undefined;
+let messagingInstance: Messaging | undefined;
 
 export function getFirebaseApp(): FirebaseApp {
   if (!appInstance) {
@@ -49,3 +51,9 @@ export const db: Database = lazy(() => (dbInstance ??= getDatabase(getFirebaseAp
 export const storage: FirebaseStorage = lazy(
   () => (storageInstance ??= getStorage(getFirebaseApp())),
 );
+export const messaging: Messaging = lazy(() => {
+  if (typeof window !== "undefined") {
+    return (messagingInstance ??= getMessaging(getFirebaseApp()));
+  }
+  return {} as Messaging;
+});

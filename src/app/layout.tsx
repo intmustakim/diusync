@@ -61,8 +61,10 @@ import { Toaster } from "@/components/ui/sonner";
 import { VersionNotifier } from "@/components/VersionNotifier";
 import { MobileNav } from "@/components/MobileNav";
 import { PreferencesProvider } from "@/lib/preferences";
+import { LanguageProvider } from "@/lib/i18n/context";
 import { GlobalHeader } from "@/components/GlobalHeader";
 import { SplashScreen } from "@/components/SplashScreen";
+import { NotificationManager } from "@/components/NotificationManager";
 
 export default function RootLayout({
   children,
@@ -113,17 +115,20 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <PreferencesProvider>
-            <SplashScreen>
-              <div className="flex min-h-screen flex-col">
-                <GlobalHeader />
-                <main className="flex-1">{children}</main>
-              </div>
-              <MobileNav />
-              <Toaster />
-              <VersionNotifier />
-            </SplashScreen>
-          </PreferencesProvider>
+          <LanguageProvider>
+            <PreferencesProvider>
+              <SplashScreen>
+                <div className="flex min-h-screen flex-col">
+                  <GlobalHeader />
+                  <main className="flex-1">{children}</main>
+                </div>
+                <MobileNav />
+                <Toaster />
+                <VersionNotifier />
+                <NotificationManager />
+              </SplashScreen>
+            </PreferencesProvider>
+          </LanguageProvider>
         </ThemeProvider>
       </body>
     </html>

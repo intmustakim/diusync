@@ -2,7 +2,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Code2, Search, Building2, LayoutGrid, ArrowRight, CalendarClock, ShieldCheck, Smartphone, Zap } from "lucide-react";
+import { Code2, Search, Building2, LayoutGrid, ArrowRight, CalendarClock, ShieldCheck, Smartphone, Zap, UserCircle2, Bookmark, GraduationCap } from "lucide-react";
 
 import { Carousel, CarouselContent, CarouselItem } from "@/components/ui/carousel";
 import { useTrackVisit } from "@/lib/analytics";
@@ -22,8 +22,8 @@ import {
 import { findDepartment } from "@/lib/departments";
 import { collectTeachers } from "@/lib/teachers";
 import { usePersonalization } from "@/hooks/use-personalization";
-import { UserCircle2, Bookmark } from "lucide-react";
 import { usePreferences } from "@/lib/preferences";
+import { useLanguage } from "@/lib/i18n/context";
 
 const ICONS = [Code2, Search, Building2, ShieldCheck, Smartphone, Zap];
 
@@ -43,9 +43,10 @@ export default function Home() {
   const { totalBatches, totalSections } = useGlobalStats();
   const { savedRoutine, savedTeacher, isLoaded } = usePersonalization();
   const { minimalMode } = usePreferences();
+  const { t } = useLanguage();
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-screen flex-col bg-background selection:bg-primary/20">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -121,12 +122,12 @@ export default function Home() {
                     className="group flex w-full sm:w-auto items-center gap-3 rounded-2xl border border-primary/30 bg-primary/5 px-5 py-3 hover:bg-primary/10 transition-colors hover:border-primary/50 shadow-sm"
                   >
                     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/20 text-primary">
-                      <Bookmark className="h-5 w-5" />
+                      <GraduationCap className="h-5 w-5" />
                     </div>
                     <div className="text-left">
-                      <p className="text-xs font-semibold text-primary">Jump to My Routine</p>
+                      <p className="text-xs font-semibold text-primary">{t('jumpToMyRoutine')}</p>
                       <p className="text-sm font-bold text-foreground">
-                        Batch {savedRoutine.batch} • {savedRoutine.section.replace('-', ' ')}
+                        {t('batch')} {savedRoutine.batch} • {savedRoutine.section.replace('-', ' ')}
                       </p>
                     </div>
                   </Link>
@@ -140,7 +141,7 @@ export default function Home() {
                       <UserCircle2 className="h-5 w-5" />
                     </div>
                     <div className="text-left">
-                      <p className="text-xs font-semibold text-accent-foreground">Jump to My Profile</p>
+                      <p className="text-xs font-semibold text-accent-foreground">{t('jumpToMyProfile')}</p>
                       <p className="text-sm font-bold text-foreground">
                         {savedTeacher.name || `Teacher ${savedTeacher.initials}`}
                       </p>
@@ -202,9 +203,9 @@ export default function Home() {
                 className="mx-auto mt-8 sm:mt-10 grid max-w-2xl grid-cols-3 gap-2 sm:gap-4"
               >
                 {[
-                  ["Departments", departments.length],
-                  ["Batches", totalBatches],
-                  ["Sections", totalSections],
+                  [t('departments'), departments.length],
+                  [t('batch'), totalBatches],
+                  [t('sections'), totalSections],
                 ].map(([label, value], i) => (
                   <motion.div
                     key={String(label)}
@@ -231,7 +232,7 @@ export default function Home() {
                 href="/batches"
                 className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
               >
-                Browse all {batches.length} batches {department ? `in ${department.name}` : ""}
+                {t('browseAllBatches')} {batches.length} batches {department ? `in ${department.name}` : ""}
                 <ArrowRight className="h-4 w-4" />
               </Link>
             ) : null}

@@ -5,6 +5,7 @@ import { X, Moon, Sun, Type, Eye, RotateCcw } from "lucide-react";
 import { useTheme } from "next-themes";
 import { Switch } from "@/components/ui/switch";
 import { usePreferences } from "@/lib/preferences";
+import { useLanguage } from "@/lib/i18n/context";
 import { Slider } from "@/components/ui/slider";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
@@ -18,6 +19,7 @@ interface SettingsDrawerProps {
 export function SettingsDrawer({ isOpen, onClose }: SettingsDrawerProps) {
   const { theme, setTheme } = useTheme();
   const { eyeComfort, setEyeComfort, fontScale, setFontScale, minimalMode, setMinimalMode } = usePreferences();
+  const { language, setLanguage, t } = useLanguage();
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -60,7 +62,7 @@ export function SettingsDrawer({ isOpen, onClose }: SettingsDrawerProps) {
               </div>
 
             <div className="flex items-center justify-between px-6 py-4 border-b border-border/10">
-              <h2 className="text-xl font-bold tracking-tight">Settings</h2>
+              <h2 className="text-xl font-bold tracking-tight">{t('settings')}</h2>
               <div className="flex items-center">
                 <button
                   onClick={onClose}
@@ -78,6 +80,43 @@ export function SettingsDrawer({ isOpen, onClose }: SettingsDrawerProps) {
             </div>
 
             <div className="flex-1 overflow-y-auto p-6 space-y-8">
+              {/* Language Settings */}
+              <div className="space-y-4">
+                <div className="flex items-center justify-between p-4 rounded-2xl bg-card border border-border/40 shadow-sm">
+                  <div className="flex items-center gap-3">
+                    <div className="p-2.5 rounded-xl bg-pink-500/10 text-pink-500 font-bold">
+                      অ/A
+                    </div>
+                    <div>
+                      <h3 className="font-semibold leading-none mb-1">{t('language')}</h3>
+                      <p className="text-xs text-muted-foreground">{t('languageDescription')}</p>
+                    </div>
+                  </div>
+                  <div className="flex bg-muted rounded-full p-1 border border-border/50">
+                    <button
+                      onClick={() => setLanguage('en')}
+                      className={`px-3 py-1 text-xs font-medium rounded-full transition-all ${
+                        language === 'en' 
+                          ? 'bg-background text-foreground shadow-sm' 
+                          : 'text-muted-foreground hover:text-foreground'
+                      }`}
+                    >
+                      ENG
+                    </button>
+                    <button
+                      onClick={() => setLanguage('bn')}
+                      className={`px-3 py-1 text-xs font-medium rounded-full transition-all ${
+                        language === 'bn' 
+                          ? 'bg-background text-foreground shadow-sm' 
+                          : 'text-muted-foreground hover:text-foreground'
+                      }`}
+                    >
+                      BN
+                    </button>
+                  </div>
+                </div>
+              </div>
+
               {/* Theme Settings */}
               <div className="space-y-4">
                 <div className="flex items-center gap-3">
@@ -143,8 +182,8 @@ export function SettingsDrawer({ isOpen, onClose }: SettingsDrawerProps) {
                       <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
                     </div>
                     <div>
-                      <h3 className="font-semibold leading-none mb-1">Minimal Mode</h3>
-                      <p className="text-xs text-muted-foreground">Simplify the interface</p>
+                      <h3 className="font-semibold leading-none mb-1">{t('minimalMode')}</h3>
+                      <p className="text-xs text-muted-foreground">{t('minimalModeDescription')}</p>
                     </div>
                   </div>
                   <Switch 

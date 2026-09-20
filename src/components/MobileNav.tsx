@@ -5,10 +5,12 @@ import { usePathname } from "next/navigation";
 import { LayoutGrid, CalendarClock, BookOpenText, Map, Settings2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { usePersonalization } from "@/hooks/use-personalization";
+import { useLanguage } from "@/lib/i18n/context";
 
 export function MobileNav() {
   const pathname = usePathname();
   const { savedRoutine, savedTeacher } = usePersonalization();
+  const { t } = useLanguage();
 
   const routineHref = savedRoutine 
     ? `/routine/my-routine`
@@ -17,9 +19,9 @@ export function MobileNav() {
       : "/batches";
 
   const navItems = [
-    { name: "Dashboard", href: "/", icon: LayoutGrid },
-    { name: "Routine", href: routineHref, icon: CalendarClock },
-    { name: "Rooms", href: "/empty-rooms", icon: Map },
+    { name: t('dashboard'), href: "/", icon: LayoutGrid },
+    { name: t('routine'), href: routineHref, icon: CalendarClock },
+    { name: t('rooms'), href: "/empty-rooms", icon: Map },
   ];
 
   if (pathname.startsWith("/notes") || pathname.startsWith("/main/system") || pathname.startsWith("/control-room")) {

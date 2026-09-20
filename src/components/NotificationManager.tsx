@@ -1,0 +1,122 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { getToken, onMessage } from "firebase/messaging";
+import { messaging } from "@/lib/firebase";
+import { toast } from "sonner";
+import { usePersonalization } from "@/hooks/use-personalization";
+import { Button } from "@/components/ui/button";
+
+export function NotificationManager() {
+  const { savedRoutine } = usePersonalization();
+  const [permission, setPermission] = useState<NotificationPermission>("default");
+
+  useEffect(() => {
+    if (typeof window !== "undefined" && "Notification" in window) {
+      setPermission(Notification.permission);
+    }
+  }, []);
+
+  // Set up Firebase Cloud Messaging (For Admin Updates / Routine Updates)
+  useEffect(() => {
+    if (permission === "granted" && typeof window !== "undefined") {
+      try {
+        // In a real app, you would pass your VAPID key here
+        // getToken(messaging, { vapidKey: "YOUR_VAPID_KEY" })
+        
+        onMessage(messaging, (payload) => {
+          console.log("Message received. ", payload);
+          toast(payload.notification?.title || "New Update", {
+            description: payload.notification?.body,
+            duration: 10000,
+          });
+          // Also show native notification if app is in foreground
+          new Notification(payload.notification?.title || "Update", {
+            body: payload.notification?.body,
+            icon: "/favicon.ico",
+          });
+        });
+      } catch (error) {
+        console.error("FCM Error:", error);
+      }
+    }
+  }, [permission]);
+
+  // Local Class Reminder System (Checks every minute)
+  useEffect(() => {
+    if (permission !== "granted" || !savedRoutine) return;
+
+    const checkClasses = () => {
+      const now = new Date();
+      const currentDay = now.toLocaleDateString("en-US", { weekday: "long" }) as keyof typeof savedRoutine.classes;
+      const todaysClasses = savedRoutine.classes[currentDay] || [];
+
+      todaysClasses.forEach((cls) => {
+        // Parse class time (e.g. "08:30 AM")
+        const timeMatch = cls.time.match(/(\d+):(\d+)\s+(AM|PM)/);
+        if (!timeMatch) return;
+
+        let hours = parseInt(timeMatch[1]);
+        const minutes = parseInt(timeMatch[2]);
+        const period = timeMatch[3];
+
+        if (period === "PM" && hours !== 12) hours += 12;
+        if (period === "AM" && hours === 12) hours = 0;
+
+        const classTime = new Date();
+        classTime.setHours(hours, minutes, 0, 0);
+
+        const diffMinutes = (classTime.getTime() - now.getTime()) / (1000 * 60);
+
+        // If class is exactly 15 minutes away
+        if (diffMinutes > 14 && diffMinutes <= 15) {
+          const notificationKey = `notified_${cls.courseCode}_${currentDay}`;
+          if (!sessionStorage.getItem(notificationKey)) {
+            new Notification(`Class in 15 mins!`, {
+              body: `${cls.courseName} in room ${cls.room}`,
+              icon: "/favicon.ico",
+            });
+            toast(`Upcoming Class`, {
+              description: `${cls.courseName} in 15 minutes at ${cls.room}`,
+            });
+            sessionStorage.setItem(notificationKey, "true");
+          }
+        }
+      });
+    };
+
+    // Check immediately and then every minute
+    checkClasses();
+    const interval = setInterval(checkClasses, 60 * 1000);
+    return () => clearInterval(interval);
+  }, [permission, savedRoutine]);
+
+  const requestPermission = async () => {
+    try {
+      const perm = await Notification.requestPermission();
+      setPermission(perm);
+      if (perm === "granted") {
+        toast.success("Notifications enabled successfully!");
+      }
+    } catch (e) {
+      console.error(e);
+    }
+  };
+
+  if (permission === "default") {
+    return (
+      <div className="fixed bottom-20 left-4 right-4 md:left-auto md:right-4 md:w-96 z-50 bg-card border border-border shadow-2xl p-4 rounded-2xl flex flex-col gap-3">
+        <div>
+          <h3 className="font-bold">Enable Notifications</h3>
+          <p className="text-sm text-muted-foreground">Get reminded 15 mins before your classes and receive routine updates.</p>
+        </div>
+        <div className="flex gap-2 justify-end">
+          <Button variant="ghost" size="sm" onClick={() => setPermission("denied")}>Not Now</Button>
+          <Button variant="default" size="sm" onClick={requestPermission}>Enable</Button>
+        </div>
+      </div>
+    );
+  }
+
+  return null;
+}
