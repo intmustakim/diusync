@@ -84,7 +84,7 @@ export function SiteFooter({ showVisitorStats = false }: { showVisitorStats?: bo
               <div className="p-2.5 rounded-xl bg-purple-500/10 text-purple-500 group-hover:scale-110 transition-transform">
                 <Users className="h-4 w-4" />
               </div>
-              <span className="text-sm font-semibold text-muted-foreground group-hover:text-foreground transition-colors">Developers</span>
+              <span className="text-sm font-semibold text-muted-foreground group-hover:text-foreground transition-colors">About</span>
             </Link>
           </div>
         </div>

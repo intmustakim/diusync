@@ -3,7 +3,7 @@
 import { useTrackVisit } from "@/lib/analytics";
 import { SiteFooter } from "@/components/SiteFooter";
 import { useSiteConfig, useContributors } from "@/lib/db";
-import { Brain, Search, Shield, Code, Briefcase, ExternalLink } from "lucide-react";
+import { Brain, Search, Shield, Code, Briefcase, ExternalLink, Info, BookOpen, Map, Settings, Bell, Download, MonitorSmartphone, GraduationCap, CalendarClock, UserCheck } from "lucide-react";
 
 function FeatureCard({ icon: Icon, title, description }: { icon: any, title: string, description: string }) {
   return (
@@ -50,21 +50,153 @@ export default function About() {
         {/* Features Section */}
         <section className="mx-auto max-w-5xl px-4 py-20">
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold tracking-tight mb-4">How It Works</h2>
+            <h2 className="text-3xl font-bold tracking-tight mb-4">Core Platform Features</h2>
             <p className="text-muted-foreground max-w-xl mx-auto">
-              A seamless experience powered by modern technology to bring you accurate routine data instantly.
+              A seamless experience powered by modern technology to bring you accurate data instantly.
             </p>
           </div>
           
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {config.features.map((feature, idx) => (
-              <FeatureCard
-                key={idx}
-                icon={idx === 0 ? Code : idx === 1 ? Search : Shield} // Simple fallback mapping
-                title={feature.title}
-                description={feature.description}
-              />
-            ))}
+            <FeatureCard
+              icon={CalendarClock}
+              title="Class Routine Sync"
+              description="Automatically saves your batch and section so you never have to select them twice. Instant offline access."
+            />
+            <FeatureCard
+              icon={Map}
+              title="Empty Room Finder"
+              description="Instantly locate vacant rooms for group studies or club meetings using real-time schedule cross-referencing."
+            />
+            <FeatureCard
+              icon={UserCheck}
+              title="Faculty Portal"
+              description="Dedicated workspaces for teachers to manage their routines, upload study materials, and broadcast updates."
+            />
+          </div>
+        </section>
+
+        {/* Comprehensive User Guide Section */}
+        <section className="border-t border-border/40 bg-card py-20">
+          <div className="mx-auto max-w-5xl px-4">
+            <div className="mb-16">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-500/10 text-blue-500 text-sm font-medium mb-4 border border-blue-500/20">
+                <Info className="h-4 w-4" />
+                Comprehensive Guide
+              </div>
+              <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-4 text-foreground">How to Use the Website</h2>
+              <p className="text-lg text-muted-foreground max-w-3xl leading-relaxed">
+                We've built this platform with a ton of hidden features to make your academic life easier. If you're stuck or just want to learn what the app can do, read this guide!
+              </p>
+            </div>
+
+            <div className="space-y-12">
+              {/* Feature 1 */}
+              <div className="flex flex-col md:flex-row gap-8 bg-background p-8 rounded-3xl border border-border/50 shadow-sm hover:shadow-md transition-shadow">
+                <div className="shrink-0 flex items-center justify-center h-16 w-16 rounded-2xl bg-primary/10 text-primary border border-primary/20">
+                  <CalendarClock className="h-8 w-8" />
+                </div>
+                <div>
+                  <h3 className="text-2xl font-bold mb-3">1. Finding Your Class Routine</h3>
+                  <div className="space-y-3 text-muted-foreground leading-relaxed">
+                    <p><strong>Goal:</strong> Check what classes you have today instantly.</p>
+                    <ul className="list-disc list-inside space-y-1 ml-2">
+                      <li>Go to the <span className="text-foreground font-semibold">Routine</span> page from the menu.</li>
+                      <li>Select your <span className="text-foreground font-semibold">Shift</span> (Day/Evening), <span className="text-foreground font-semibold">Batch</span>, and <span className="text-foreground font-semibold">Section</span>.</li>
+                      <li>The app will automatically filter the massive routine file and show only your classes!</li>
+                      <li><strong>Magic Trick:</strong> The website remembers your selection. The next time you open the app, your routine will load instantly without you clicking anything.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              {/* Feature 2 */}
+              <div className="flex flex-col md:flex-row gap-8 bg-background p-8 rounded-3xl border border-border/50 shadow-sm hover:shadow-md transition-shadow">
+                <div className="shrink-0 flex items-center justify-center h-16 w-16 rounded-2xl bg-orange-500/10 text-orange-500 border border-orange-500/20">
+                  <Map className="h-8 w-8" />
+                </div>
+                <div>
+                  <h3 className="text-2xl font-bold mb-3">2. Locating Empty Rooms</h3>
+                  <div className="space-y-3 text-muted-foreground leading-relaxed">
+                    <p><strong>Goal:</strong> Find a quiet, empty classroom to study or hang out in.</p>
+                    <ul className="list-disc list-inside space-y-1 ml-2">
+                      <li>Go to the <span className="text-foreground font-semibold">Rooms</span> page from the menu.</li>
+                      <li>The system automatically detects the current day and time, and instantly shows you which rooms are empty right now.</li>
+                      <li>Want to plan for later? Use the day/time dropdowns to check room availability in the future.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              {/* Feature 3 */}
+              <div className="flex flex-col md:flex-row gap-8 bg-background p-8 rounded-3xl border border-border/50 shadow-sm hover:shadow-md transition-shadow">
+                <div className="shrink-0 flex items-center justify-center h-16 w-16 rounded-2xl bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">
+                  <UserCheck className="h-8 w-8" />
+                </div>
+                <div>
+                  <h3 className="text-2xl font-bold mb-3">3. Faculty Portal & Dashboard</h3>
+                  <div className="space-y-3 text-muted-foreground leading-relaxed">
+                    <p><strong>Goal:</strong> Allow teachers to manage their personalized schedules and upload materials.</p>
+                    <ul className="list-disc list-inside space-y-1 ml-2">
+                      <li>Teachers can go to the <span className="text-foreground font-semibold">Faculty Login</span> page. Students can also view this page as a guest.</li>
+                      <li>Once logged in, teachers access a powerful <span className="text-foreground font-semibold">Dashboard</span> where they see their personal routine across all batches they teach.</li>
+                      <li>Teachers can manage their assigned rooms, view their specific registered courses, and upload study notes directly for students.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              {/* Feature 4 */}
+              <div className="flex flex-col md:flex-row gap-8 bg-background p-8 rounded-3xl border border-border/50 shadow-sm hover:shadow-md transition-shadow">
+                <div className="shrink-0 flex items-center justify-center h-16 w-16 rounded-2xl bg-purple-500/10 text-purple-500 border border-purple-500/20">
+                  <BookOpen className="h-8 w-8" />
+                </div>
+                <div>
+                  <h3 className="text-2xl font-bold mb-3">4. Study Notes & Registered Courses</h3>
+                  <div className="space-y-3 text-muted-foreground leading-relaxed">
+                    <p><strong>Goal:</strong> Access academic resources efficiently.</p>
+                    <ul className="list-disc list-inside space-y-1 ml-2">
+                      <li>Check out the <span className="text-foreground font-semibold">Notes</span> page from the menu to find study materials, lecture slides, and PDF notes uploaded by faculty.</li>
+                      <li>The <span className="text-foreground font-semibold">Registered Courses</span> page lists all active courses being taught in the current semester, including the course code, title, and assigned teacher.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              {/* Feature 5 */}
+              <div className="flex flex-col md:flex-row gap-8 bg-background p-8 rounded-3xl border border-border/50 shadow-sm hover:shadow-md transition-shadow">
+                <div className="shrink-0 flex items-center justify-center h-16 w-16 rounded-2xl bg-cyan-500/10 text-cyan-500 border border-cyan-500/20">
+                  <MonitorSmartphone className="h-8 w-8" />
+                </div>
+                <div>
+                  <h3 className="text-2xl font-bold mb-3">5. App Installation & Offline Mode</h3>
+                  <div className="space-y-3 text-muted-foreground leading-relaxed">
+                    <p><strong>Goal:</strong> Use the website like a native mobile app without internet.</p>
+                    <ul className="list-disc list-inside space-y-1 ml-2">
+                      <li>This website is a Progressive Web App (PWA). If you are on a mobile browser (Chrome/Safari), look for the <strong>"Add to Home Screen"</strong> or <strong>"Install App"</strong> prompt.</li>
+                      <li>Once installed, the app works <strong>offline</strong>! It caches the database so you can check your routine even when you don't have WiFi or mobile data.</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              {/* Feature 6 */}
+              <div className="flex flex-col md:flex-row gap-8 bg-background p-8 rounded-3xl border border-border/50 shadow-sm hover:shadow-md transition-shadow">
+                <div className="shrink-0 flex items-center justify-center h-16 w-16 rounded-2xl bg-zinc-500/10 text-zinc-500 border border-zinc-500/20">
+                  <Settings className="h-8 w-8" />
+                </div>
+                <div>
+                  <h3 className="text-2xl font-bold mb-3">6. Settings & Notifications</h3>
+                  <div className="space-y-3 text-muted-foreground leading-relaxed">
+                    <p><strong>Goal:</strong> Customize the app experience.</p>
+                    <ul className="list-disc list-inside space-y-1 ml-2">
+                      <li>Click the <span className="text-foreground font-semibold">Settings (Gear)</span> icon in the bottom menu (or top navigation). Here you can toggle between <strong>Light Mode</strong> and <strong>Dark Mode</strong>, or reset your local data cache if things act weird.</li>
+                      <li>Click the <span className="text-foreground font-semibold">Bell</span> icon to view <strong>Broadcast Notifications</strong> from the admins (like unexpected holidays, exam schedules, etc).</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+            </div>
           </div>
         </section>
 
