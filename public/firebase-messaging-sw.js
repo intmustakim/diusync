@@ -15,14 +15,6 @@ const messaging = firebase.messaging();
 
 messaging.onBackgroundMessage(function(payload) {
   console.log('[firebase-messaging-sw.js] Received background message ', payload);
-  
-  const notificationTitle = payload.notification?.title || 'New Notification';
-  const notificationOptions = {
-    body: payload.notification?.body,
-    icon: '/favicon.ico',
-    badge: '/favicon.ico',
-    data: payload.data
-  };
-
-  self.registration.showNotification(notificationTitle, notificationOptions);
+  // Do not call self.registration.showNotification here if the payload contains
+  // a 'notification' object, because Firebase Web SDK automatically displays it.
 });

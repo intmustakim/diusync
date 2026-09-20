@@ -334,3 +334,14 @@ export interface Note {
   updatedAt: number;
   createdAt: number;
 }
+
+export interface Broadcast {
+  id: string;
+  title: string;
+  message: string;
+  type: "info" | "warning" | "success" | "error";
+  active: boolean;
+  createdAt: number;
+  link?: string;
+  image?: string;
+}

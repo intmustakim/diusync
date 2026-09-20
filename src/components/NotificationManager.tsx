@@ -66,11 +66,6 @@ export function NotificationManager() {
             description: payload.notification?.body,
             duration: 10000,
           });
-          // Also show native notification if app is in foreground
-          new Notification(payload.notification?.title || "Update", {
-            body: payload.notification?.body,
-            icon: "/favicon.ico",
-          });
         });
       } catch (error: any) {
         console.error("FCM Error:", error);
@@ -109,8 +104,9 @@ export function NotificationManager() {
         if (diffMinutes > 14 && diffMinutes <= 15) {
           const notificationKey = `notified_${cls.courseCode}_${currentDay}`;
           if (!sessionStorage.getItem(notificationKey)) {
+            const classDetails = `${cls.courseName} (${cls.courseCode})\nRoom: ${cls.room}\nTeacher: ${cls.teacher}\nTime: ${cls.startTime} - ${cls.endTime}`;
             new Notification(`Class in 15 mins!`, {
-              body: `${cls.courseName} in room ${cls.room}`,
+              body: classDetails,
               icon: "/favicon.ico",
             });
             toast(`Upcoming Class`, {

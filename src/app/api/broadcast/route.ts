@@ -3,7 +3,7 @@ import { adminMessaging } from '@/lib/firebase-admin';
 
 export async function POST(request: Request) {
   try {
-    const { title, body, url } = await request.json();
+    const { title, body, link, image } = await request.json();
 
     if (!title || !body) {
       return NextResponse.json({ error: 'Title and body are required' }, { status: 400 });
@@ -18,13 +18,15 @@ export async function POST(request: Request) {
       notification: {
         title,
         body,
+        ...(image ? { image } : {})
       },
       webpush: {
         fcmOptions: {
-          link: url || '/',
+          link: link || '/',
         },
         notification: {
-          icon: '/logo.png',
+          icon: '/favicon.ico',
+          ...(image ? { image } : {})
         },
       },
     };
