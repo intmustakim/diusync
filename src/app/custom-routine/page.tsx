@@ -112,20 +112,13 @@ export default function CustomRoutineBuilder() {
   return (
     <div className="min-h-screen bg-background flex flex-col">
       {/* Premium Header */}
-      <div className="relative overflow-hidden bg-gradient-to-b from-primary/10 via-primary/5 to-background border-b border-border/40 pb-6 pt-16 px-4 shrink-0">
+      <div className="relative overflow-hidden bg-gradient-to-b from-primary/10 via-primary/5 to-background border-b border-border/40 pb-6 pt-6 px-4 shrink-0">
         <div className="absolute top-0 right-0 p-8 opacity-20 pointer-events-none">
           <Blocks className="w-48 h-48 text-primary rotate-12 blur-sm" />
         </div>
         
         <div className="container mx-auto max-w-6xl relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
-            <button 
-              onClick={() => router.back()}
-              className="mb-6 flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors"
-            >
-              <ChevronLeft className="h-5 w-5" /> Back
-            </button>
-            
             <h1 className="text-4xl font-extrabold tracking-tight mb-2">
               Custom <span className="text-primary">Routine</span>
             </h1>

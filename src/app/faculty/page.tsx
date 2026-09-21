@@ -90,7 +90,7 @@ export default function FacultyPage() {
           <div className="absolute inset-0 bg-gradient-to-b from-primary/5 via-primary/5 to-transparent blur-3xl pointer-events-none" />
           <div className="surface-grid absolute inset-0 opacity-40 pointer-events-none" />
           
-          <div className="relative mx-auto max-w-6xl px-4 py-20 text-center sm:py-32">
+          <div className="relative mx-auto max-w-6xl px-4 py-8 text-center sm:py-12">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -109,7 +109,7 @@ export default function FacultyPage() {
           </div>
         </section>
 
-        <section className="mx-auto max-w-7xl px-4 py-16">
+        <section className="mx-auto max-w-7xl px-4 py-8">
           {loading ? (
             <div className="flex justify-center py-20">
               <div className="h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent" />

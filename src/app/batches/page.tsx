@@ -1,7 +1,7 @@
 "use client";
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { Layers, UserRound } from "lucide-react";
+import { Layers, UserRound, Blocks, ChevronRight } from "lucide-react";
 
 import { useTrackVisit } from "@/lib/analytics";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -30,11 +30,23 @@ export default function Batches() {
   return (
     <div className="flex min-h-screen flex-col">
 
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-10 sm:py-14">
-        <h1 className="text-2xl font-bold sm:text-4xl">Batch overview</h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Pick a department, then open your section.
-        </p>
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-10 sm:pb-14 pt-2">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <h1 className="text-3xl font-extrabold sm:text-4xl tracking-tight">Batch <span className="text-primary">Overview</span></h1>
+            <p className="mt-2 text-sm text-muted-foreground">
+              Pick a department, then open your section.
+            </p>
+          </div>
+          <Link 
+            href="/custom-routine" 
+            className="group flex items-center gap-2 bg-primary/10 text-primary px-5 py-2.5 rounded-2xl text-sm font-bold hover:bg-primary/20 transition-all active:scale-95 border border-primary/20 shadow-sm"
+          >
+            <Blocks className="h-5 w-5" /> 
+            Build Custom Routine
+            <ChevronRight className="h-4 w-4 opacity-50 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
+          </Link>
+        </div>
 
         <div className="mt-6 flex flex-wrap gap-2">
           {departments.map((item) => (
