@@ -116,7 +116,7 @@ export default function MenuPage() {
 
           {/* Attendance Tracker (Spans 2 cols) */}
           <Link
-            href="#"
+            href="/attendance"
             className="col-span-2 group relative overflow-hidden rounded-[24px] bg-gradient-to-br from-primary/10 to-primary/5 border border-primary/20 p-5 flex items-center justify-between active:scale-[0.98] transition-all duration-300"
           >
             <div className="absolute right-0 top-0 w-1/2 h-full bg-gradient-to-l from-primary/10 to-transparent blur-xl" />

@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { v4 as uuidv4 } from "uuid";
+import type { ClassEntry } from "@/lib/types";
 
 export type SavedRoutine = {
   department: string;
@@ -16,6 +17,7 @@ export type SavedTeacher = {
 export function usePersonalization() {
   const [savedRoutine, setSavedRoutine] = useState<SavedRoutine | null>(null);
   const [savedTeacher, setSavedTeacher] = useState<SavedTeacher | null>(null);
+  const [savedCustomClasses, setSavedCustomClasses] = useState<ClassEntry[] | null>(null);
   const [deviceId, setDeviceId] = useState<string | null>(null);
   const [isLoaded, setIsLoaded] = useState(false);
 
@@ -34,6 +36,13 @@ export function usePersonalization() {
           setSavedTeacher(JSON.parse(teacher));
         } else {
           setSavedTeacher(null);
+        }
+
+        const custom = localStorage.getItem("diu_routine_custom_student");
+        if (custom) {
+          setSavedCustomClasses(JSON.parse(custom));
+        } else {
+          setSavedCustomClasses(null);
         }
 
         let storedDeviceId = localStorage.getItem("diu_routine_device_id");
@@ -80,11 +89,23 @@ export function usePersonalization() {
     window.dispatchEvent(new Event("personalization_update"));
   };
 
+  const saveCustomClasses = (classes: ClassEntry[] | null) => {
+    if (classes && classes.length > 0) {
+      localStorage.setItem("diu_routine_custom_student", JSON.stringify(classes));
+    } else {
+      localStorage.removeItem("diu_routine_custom_student");
+    }
+    setSavedCustomClasses(classes);
+    window.dispatchEvent(new Event("personalization_update"));
+  };
+
   return {
     savedRoutine,
     saveRoutine,
     savedTeacher,
     saveTeacher,
+    savedCustomClasses,
+    saveCustomClasses,
     deviceId,
     isLoaded
   };
