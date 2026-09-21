@@ -50,14 +50,18 @@ export default function AttendanceTrackerPage() {
     return activeClasses
       .filter(c => c.day === currentDay)
       .sort((a, b) => {
-        const timeA = a.time.split("-")[0].trim();
-        const timeB = b.time.split("-")[0].trim();
+        const timeAStr = a.time || "";
+        const timeBStr = b.time || "";
+        
+        const timeA = timeAStr.split("-")[0]?.trim() || "";
+        const timeB = timeBStr.split("-")[0]?.trim() || "";
         
         const convertToMinutes = (t: string) => {
+          if (!t) return Number.MAX_SAFE_INTEGER; // Put items without time at the end
           let [hours, minutes] = t.replace(/AM|PM/g, "").split(":").map(Number);
           if (t.includes("PM") && hours !== 12) hours += 12;
           if (t.includes("AM") && hours === 12) hours = 0;
-          return hours * 60 + (minutes || 0);
+          return (hours || 0) * 60 + (minutes || 0);
         };
         
         return convertToMinutes(timeA) - convertToMinutes(timeB);
@@ -104,19 +108,12 @@ export default function AttendanceTrackerPage() {
   return (
     <div className="min-h-screen bg-background flex flex-col">
       {/* Premium Header */}
-      <div className="relative overflow-hidden bg-gradient-to-b from-primary/10 via-primary/5 to-background border-b border-border/40 pb-6 pt-16 px-4">
+      <div className="relative overflow-hidden bg-gradient-to-b from-primary/10 via-primary/5 to-background border-b border-border/40 pb-6 pt-8 px-4">
         <div className="absolute top-0 right-0 p-8 opacity-20 pointer-events-none">
           <GraduationCap className="w-48 h-48 text-primary rotate-12 blur-sm" />
         </div>
         
         <div className="container mx-auto max-w-2xl relative z-10">
-          <button 
-            onClick={() => router.back()}
-            className="mb-6 flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors"
-          >
-            <ChevronLeft className="h-5 w-5" /> Back
-          </button>
-          
           <h1 className="text-4xl font-extrabold tracking-tight mb-2">
             Attendance <span className="text-primary">Tracker</span>
           </h1>
@@ -206,20 +203,28 @@ export default function AttendanceTrackerPage() {
                         </h3>
                         <p className="text-xs text-muted-foreground font-semibold mb-4">{c.courseCode}</p>
 
-                        <div className="flex gap-2">
-                          <button 
-                            onClick={() => markPresent(c.courseCode, c.courseName || "")}
-                            className="flex-1 bg-green-500/10 hover:bg-green-500/20 text-green-600 border border-green-500/20 py-2.5 rounded-xl flex items-center justify-center gap-2 font-bold text-xs transition-all active:scale-95"
-                          >
-                            <Check className="h-3.5 w-3.5" /> Present
-                          </button>
-                          <button 
-                            onClick={() => markAbsent(c.courseCode, c.courseName || "")}
-                            className="flex-1 bg-red-500/10 hover:bg-red-500/20 text-red-500 border border-red-500/20 py-2.5 rounded-xl flex items-center justify-center gap-2 font-bold text-xs transition-all active:scale-95"
-                          >
-                            <X className="h-3.5 w-3.5" /> Absent
-                          </button>
-                        </div>
+                        {record.lastMarkedDate === new Date().toISOString().split('T')[0] ? (
+                          <div className="flex gap-2">
+                            <div className="flex-1 bg-secondary/50 text-muted-foreground border border-border/50 py-2.5 rounded-xl flex items-center justify-center gap-2 font-bold text-xs">
+                              <Check className="h-3.5 w-3.5" /> Marked Today
+                            </div>
+                          </div>
+                        ) : (
+                          <div className="flex gap-2">
+                            <button 
+                              onClick={() => markPresent(c.courseCode, c.courseName || "")}
+                              className="flex-1 bg-green-500/10 hover:bg-green-500/20 text-green-600 border border-green-500/20 py-2.5 rounded-xl flex items-center justify-center gap-2 font-bold text-xs transition-all active:scale-95"
+                            >
+                              <Check className="h-3.5 w-3.5" /> Present
+                            </button>
+                            <button 
+                              onClick={() => markAbsent(c.courseCode, c.courseName || "")}
+                              className="flex-1 bg-red-500/10 hover:bg-red-500/20 text-red-500 border border-red-500/20 py-2.5 rounded-xl flex items-center justify-center gap-2 font-bold text-xs transition-all active:scale-95"
+                            >
+                              <X className="h-3.5 w-3.5" /> Absent
+                            </button>
+                          </div>
+                        )}
                         
                         <div className="mt-4 pt-3 border-t border-border/50 flex justify-between items-center">
                           <span className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider">Overall</span>

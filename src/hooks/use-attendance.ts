@@ -5,6 +5,7 @@ export type AttendanceRecord = {
   courseName: string;
   present: number;
   absent: number;
+  lastMarkedDate?: string;
 };
 
 export function useAttendance() {
@@ -45,22 +46,42 @@ export function useAttendance() {
     }
   };
 
-  const markPresent = (courseCode: string, courseName: string) => {
+  const getTodayDateString = () => new Date().toISOString().split('T')[0];
+
+  const markPresent = (courseCode: string, courseName: string): boolean => {
+    const today = getTodayDateString();
     const newState = { ...attendanceRecords };
+    
     if (!newState[courseCode]) {
       newState[courseCode] = { courseCode, courseName, present: 0, absent: 0 };
     }
+    
+    if (newState[courseCode].lastMarkedDate === today) {
+      return false; // Already marked today
+    }
+    
     newState[courseCode].present += 1;
+    newState[courseCode].lastMarkedDate = today;
     saveState(newState);
+    return true;
   };
 
-  const markAbsent = (courseCode: string, courseName: string) => {
+  const markAbsent = (courseCode: string, courseName: string): boolean => {
+    const today = getTodayDateString();
     const newState = { ...attendanceRecords };
+    
     if (!newState[courseCode]) {
       newState[courseCode] = { courseCode, courseName, present: 0, absent: 0 };
     }
+    
+    if (newState[courseCode].lastMarkedDate === today) {
+      return false; // Already marked today
+    }
+    
     newState[courseCode].absent += 1;
+    newState[courseCode].lastMarkedDate = today;
     saveState(newState);
+    return true;
   };
 
   const resetCourse = (courseCode: string) => {
