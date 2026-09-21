@@ -11,6 +11,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { TeacherProfilePopup } from "./TeacherProfilePopup";
 import { renderRoutinePoster } from "@/lib/poster";
 import { TypoBackground } from "@/components/ui/TypoBackground";
+import { useSiteConfig } from "@/lib/db";
 
 function groupByDay(classes: ClassEntry[]) {
   const groups = new Map<string, ClassEntry[]>();
@@ -61,6 +62,8 @@ export function MyRoutineView({
 }) {
   const [mode, setMode] = useState<"daily" | "weekly">("daily");
   const [selectedTeacher, setSelectedTeacher] = useState<{ initials: string, color: string, departmentId?: string } | null>(null);
+  const { config } = useSiteConfig();
+
   const [isDownloading, setIsDownloading] = useState(false);
   
   const handleDownload = async () => {
@@ -72,11 +75,14 @@ export function MyRoutineView({
         batch: batch || "",
         section: section || "",
         semester,
-        university: "DIUSync",
+        university: config?.branding?.university || "DIUSync",
         department: subtitle,
-        motto: "Commit to Excellence",
-        notice: "",
+        motto: config?.branding?.motto || "Commit to Excellence",
+        notice: config?.routine?.notice || "",
+        creditText: config?.branding?.creditText || "",
+        logoUrl: config?.branding?.posterLogoUrl || config?.branding?.logoUrl,
         effectiveFrom,
+        teacher: !batch ? subtitle : undefined,
       });
       const dataUrl = canvas.toDataURL("image/png");
       const link = document.createElement("a");
@@ -89,7 +95,7 @@ export function MyRoutineView({
       setIsDownloading(false);
     }
   };
-  
+
   const today = new Date();
   const [selectedDate, setSelectedDate] = useState(today);
   const [isDatePickerOpen, setIsDatePickerOpen] = useState(false);
@@ -386,8 +392,11 @@ export function MyRoutineView({
                                 {formatTime(entry.startTime)} <span className="text-border/50 font-normal">—</span> {formatTime(entry.endTime)}
                               </div>
                               
-                              {/* Course Name (Massive Typography) */}
-                              <h3 className="text-[22px] sm:text-[26px] font-black text-foreground leading-[1.1] tracking-tight mt-1 mb-3">
+                              {/* Course Code & Name (Massive Typography) */}
+                              <div className="text-[12px] font-bold text-primary tracking-widest mt-1">
+                                {entry.courseCode}
+                              </div>
+                              <h3 className="text-[22px] sm:text-[26px] font-black text-foreground leading-[1.1] tracking-tight mt-0.5 mb-3">
                                 {entry.courseName || entry.courseCode}
                               </h3>
                               

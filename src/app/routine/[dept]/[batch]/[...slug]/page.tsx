@@ -15,6 +15,7 @@ import {
   useDepartments,
   useDirectory,
   useSiteConfig,
+  useCourseMappings,
 } from "@/lib/db";
 import { findDepartment } from "@/lib/departments";
 import type { RoutineVersionMeta } from "@/lib/types";
@@ -55,6 +56,13 @@ export default function RoutinePage({ params }: { params: Promise<{ dept: string
     versionId ? `routines/versions/${versionId}/metadata` : null,
   );
   const { classes, loading } = useClasses(versionId, batch, sectionKey);
+  const { mappings } = useCourseMappings(department.id);
+
+  // Map course names
+  const mappedClasses = classes.map(c => ({
+    ...c,
+    courseName: mappings[c.courseCode || ""] || c.courseName || undefined
+  }));
 
   const availableSections = directory[batch] ?? [];
   const sectionMissing =
@@ -140,7 +148,7 @@ export default function RoutinePage({ params }: { params: Promise<{ dept: string
         <div className="mt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex-1 w-full">
             <ExportBar
-              classes={classes}
+              classes={mappedClasses}
               batch={batch}
               section={sectionKey}
               semester={semester}
@@ -212,9 +220,9 @@ export default function RoutinePage({ params }: { params: Promise<{ dept: string
             </div>
           ) : (
             <div className="space-y-8">
-              <RoutineGrid classes={classes} />
+              <RoutineGrid classes={mappedClasses} />
               <RoutineView
-                classes={classes}
+                classes={mappedClasses}
                 emptyMessage={config.messages.noRoutine}
                 freeTodayMessage={config.messages.freeToday}
               />

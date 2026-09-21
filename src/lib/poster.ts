@@ -114,11 +114,11 @@ export function courseLabel(entry: ClassEntry): string {
 export async function renderRoutinePoster(input: PosterInput & { logoUrl?: string }): Promise<HTMLCanvasElement> {
   const slots = posterSlots(input.classes);
   let scale = 3;
-  const width = 1640;
+  const width = 2200;
   const pad = 48;
   const headerHeight = 318;
   const gridHeaderHeight = 78;
-  const rowHeight = 96;
+  const rowHeight = 144;
   const footerHeight = 190;
   const rows = Math.max(slots.length, 1);
   const height =
@@ -483,26 +483,34 @@ export async function renderRoutinePoster(input: PosterInput & { logoUrl?: strin
       const textX = x + 20;
       const textWidth = dayWidth - 32;
       
+      let currentY = y + 30;
+      
       // Line 1: Course Code
       ctx.fillStyle = "#ffffff";
-      ctx.font = "900 17px Inter, Helvetica, sans-serif";
+      ctx.font = "900 21px Inter, Helvetica, sans-serif";
       ctx.fillText(
         truncate(ctx, cellEntries.map(courseLabel).join("  /  "), textWidth),
         textX,
-        y + 22,
+        currentY,
       );
+      currentY += 22;
       
       // Line 2: Course Name
       ctx.fillStyle = "#94a3b8";
-      ctx.font = "500 12px Inter, Helvetica, sans-serif";
+      ctx.font = "500 16px Inter, Helvetica, sans-serif";
       const courseNames = cellEntries.map(item => item.courseName || "").filter(Boolean).join("  /  ");
       if (courseNames) {
-        ctx.fillText(truncate(ctx, courseNames, textWidth), textX, y + 38);
+        const lines = wrapTwoLines(ctx, courseNames, textWidth);
+        for (const line of lines) {
+          ctx.fillText(line, textX, currentY);
+          currentY += 20;
+        }
       }
+      currentY += 2; // Extra spacing
       
       // Line 3: Faculty / Batch
       ctx.fillStyle = "#cbd5e1";
-      ctx.font = "700 13px Inter, Helvetica, sans-serif";
+      ctx.font = "700 16px Inter, Helvetica, sans-serif";
       const facOrBatch = cellEntries
         .map((item) => {
           const fac = (item as ClassEntry & { facultyCode?: string }).facultyCode ?? item.teacherInitials ?? item.teacher;
@@ -510,7 +518,8 @@ export async function renderRoutinePoster(input: PosterInput & { logoUrl?: strin
         })
         .filter(Boolean)
         .join("  /  ");
-      ctx.fillText(truncate(ctx, facOrBatch, textWidth), textX, y + 56);
+      ctx.fillText(truncate(ctx, facOrBatch, textWidth), textX, currentY);
+      currentY += 22;
       
       // Line 4: Room
       const rooms = cellEntries
@@ -520,8 +529,8 @@ export async function renderRoutinePoster(input: PosterInput & { logoUrl?: strin
       
       if (rooms) {
         ctx.fillStyle = "#60a5fa";
-        ctx.font = "800 13px Inter, Helvetica, sans-serif";
-        ctx.fillText(truncate(ctx, rooms, textWidth), textX, y + 74);
+        ctx.font = "800 16px Inter, Helvetica, sans-serif";
+        ctx.fillText(truncate(ctx, rooms, textWidth), textX, currentY);
       }
     });
 
@@ -583,26 +592,46 @@ export async function renderRoutinePoster(input: PosterInput & { logoUrl?: strin
   ctx.textAlign = "left";
 
   if (input.creditText) {
-    ctx.font = "700 14px Inter, Helvetica, sans-serif";
-    const textW = ctx.measureText(input.creditText).width;
-    const px = width / 2 - textW / 2 - 20;
-    const py = height - 44;
-    const pw = textW + 40;
-    const ph = 36;
+    ctx.save();
     
-    // Highlight pill background
-    ctx.fillStyle = "rgba(59, 130, 246, 0.2)";
-    roundRect(ctx, px, py, pw, ph, 18);
-    ctx.fill();
-    ctx.strokeStyle = "rgba(59, 130, 246, 0.4)";
-    ctx.lineWidth = 1;
-    roundRect(ctx, px, py, pw, ph, 18);
-    ctx.stroke();
-
-    ctx.fillStyle = "#ffffff";
+    const centerY = footerY + 48;
+    const centerX = width / 2;
+    const py = centerY + 12; // Baseline
+    
+    ctx.font = "italic 900 36px Inter, Helvetica, sans-serif";
     ctx.textAlign = "center";
-    ctx.fillText(input.creditText, width / 2, height - 20);
-    ctx.textAlign = "left";
+    ctx.lineJoin = "round";
+    ctx.miterLimit = 2;
+    
+    // 1. Create sharp horizontal split gradient
+    const gradient = ctx.createLinearGradient(0, py - 26, 0, py);
+    gradient.addColorStop(0, "#52f1f4");
+    gradient.addColorStop(0.53, "#52f1f4");
+    gradient.addColorStop(0.53, "#3389b7");
+    gradient.addColorStop(1, "#3389b7");
+    
+    // 2. Outer White Stroke (Extends around the entire 3D shape)
+    ctx.lineWidth = 16;
+    ctx.strokeStyle = "#ffffff"; // White
+    // Draw offset and center to outline the 3D block
+    ctx.strokeText(input.creditText, centerX, py + 5); 
+    ctx.strokeText(input.creditText, centerX, py);
+    
+    // 3. Dark 3D extrusion (Offset down)
+    ctx.lineWidth = 10;
+    ctx.strokeStyle = "#1a103c"; // Dark purple/blue
+    ctx.strokeText(input.creditText, centerX, py + 5);
+    ctx.fillStyle = "#1a103c";
+    ctx.fillText(input.creditText, centerX, py + 5); // Solid fill for the extrusion
+    
+    // 4. Dark Outline (Front)
+    ctx.strokeText(input.creditText, centerX, py);
+    
+    // 5. Gradient Fill (Front)
+    ctx.fillStyle = gradient;
+    ctx.fillText(input.creditText, centerX, py);
+    
+    ctx.restore();
   }
 
   return canvas;
@@ -624,6 +653,26 @@ function truncate(ctx: CanvasRenderingContext2D, text: string, maxWidth: number)
     out = out.slice(0, -1);
   }
   return `${out}…`;
+}
+
+function wrapTwoLines(ctx: CanvasRenderingContext2D, text: string, maxWidth: number): string[] {
+  if (ctx.measureText(text).width <= maxWidth) return [text];
+  
+  const words = text.split(' ');
+  let line1 = '';
+  let i = 0;
+  for (; i < words.length; i++) {
+    const testLine = line1 + words[i] + ' ';
+    if (ctx.measureText(testLine).width > maxWidth && i > 0) {
+      break;
+    }
+    line1 = testLine;
+  }
+  
+  const remainder = words.slice(i).join(' ');
+  if (!remainder) return [line1.trim()];
+  
+  return [line1.trim(), truncate(ctx, remainder, maxWidth)];
 }
 
 function roundRect(

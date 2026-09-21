@@ -3,7 +3,7 @@
 import { useEffect, useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { usePersonalization } from "@/hooks/use-personalization";
-import { useClasses, useDbValue, useDepartments, useLiveRoutine, useTeachers, useGlobalLiveVersionIds, useAllGlobalClasses } from "@/lib/db";
+import { useClasses, useDbValue, useDepartments, useLiveRoutine, useTeachers, useGlobalLiveVersionIds, useAllGlobalClasses, useAllCourseMappings } from "@/lib/db";
 import { findDepartment } from "@/lib/departments";
 import { classesForTeacher } from "@/lib/teachers";
 import type { RoutineVersionMeta } from "@/lib/types";
@@ -54,6 +54,21 @@ export default function MyRoutinePage() {
   );
 
   const { teachers } = useTeachers();
+  const { mappings } = useAllCourseMappings();
+
+  const loading = activeProfile === "student" ? studentLoading : (versionLoading || globalLoading);
+  
+  // Map course names for active classes
+  const rawActiveClasses = activeProfile === "student" ? studentClasses : teacherClasses;
+  const activeClasses = useMemo(() => {
+    return rawActiveClasses.map(c => ({
+      ...c,
+      courseName: mappings[c.courseCode || ""] || c.courseName || undefined
+    }));
+  }, [rawActiveClasses, mappings]);
+
+  const subtitle = activeProfile === "student" ? `Dept. of ${department.name}` : (savedTeacher?.name || `Teacher ${savedTeacher?.initials}`);
+  const activeDeptId = activeProfile === "student" ? department.id : (savedTeacher?.department || "all");
 
   if (!isLoaded || (!savedRoutine && !savedTeacher)) {
     return (
@@ -62,11 +77,6 @@ export default function MyRoutinePage() {
       </div>
     );
   }
-
-  const loading = activeProfile === "student" ? studentLoading : (versionLoading || globalLoading);
-  const activeClasses = activeProfile === "student" ? studentClasses : teacherClasses;
-  const subtitle = activeProfile === "student" ? `Dept. of ${department.name}` : (savedTeacher?.name || `Teacher ${savedTeacher?.initials}`);
-  const activeDeptId = activeProfile === "student" ? department.id : (savedTeacher?.department || "all");
 
   return (
     <div className="flex flex-col min-h-screen">

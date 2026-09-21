@@ -4,7 +4,7 @@ import { useMemo, useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { usePersonalization } from "@/hooks/use-personalization";
 import { useAttendance } from "@/hooks/use-attendance";
-import { useDepartments, useLiveVersionId, useClasses } from "@/lib/db";
+import { useDepartments, useLiveVersionId, useClasses, useCourseMappings } from "@/lib/db";
 import { findDepartment } from "@/lib/departments";
 import { ChevronLeft, Check, X, BarChart2, Award, Clock, GraduationCap, CalendarDays, RefreshCw } from "lucide-react";
 import { useTrackVisit } from "@/lib/analytics";
@@ -39,9 +39,18 @@ export default function AttendanceTrackerPage() {
     savedRoutine?.section || ""
   );
 
-  const activeClasses = savedCustomClasses && savedCustomClasses.length > 0 
+  const { mappings, loading: mappingsLoading } = useCourseMappings(deptId);
+
+  const rawActiveClasses = savedCustomClasses && savedCustomClasses.length > 0 
     ? savedCustomClasses 
     : regularClasses;
+
+  const activeClasses = useMemo(() => {
+    return rawActiveClasses.map(c => ({
+      ...c,
+      courseName: mappings[c.courseCode || ""] || c.courseName || undefined
+    }));
+  }, [rawActiveClasses, mappings]);
 
   // Filter classes for TODAY, sorted by time
   const todaysClasses = useMemo(() => {
@@ -97,7 +106,7 @@ export default function AttendanceTrackerPage() {
     return { totalClasses, totalPresents, averagePercentage, totalMarks, activeCoursesCount };
   }, [activeClasses, attendanceRecords]);
 
-  if (!personalLoaded || !attendanceLoaded || deptsLoading || !currentDay) {
+  if (!personalLoaded || !attendanceLoaded || deptsLoading || !currentDay || mappingsLoading) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-background">
         <div className="h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent" />

@@ -41,6 +41,7 @@ import { PromotionPanel } from "./PromotionPanel";
 import { BroadcastPanel } from "./BroadcastPanel";
 import UsersPanel from "./UsersPanel";
 import { BloodDonorsPanel } from "./BloodDonorsPanel";
+import { CoursesPanel } from "./CoursesPanel";
 import { AdminButton, Card, Panel, Stat } from "./ui";
 import {
   useActiveVersionId,
@@ -73,6 +74,7 @@ export const TABS: TabItem[] = [
   { key: "versions", label: "Versions", icon: Layers, section: "Routine Data" },
   { key: "parser", label: "Parser Library", icon: Grid, section: "Routine Data" },
   { key: "faculty", label: "Faculty Info", icon: Database, section: "Routine Data" },
+  { key: "courses", label: "Course Mappings", icon: FileText, section: "Routine Data" },
   { key: "departments", label: "Departments", icon: Building2, section: "Routine Data" },
   
   // Content & Features
@@ -110,7 +112,7 @@ export function AdminShell({ tab, user, role }: { tab: TabKey; user: User, role:
 
   // Which tabs require fullControl? (everything except routine, documents, versions, dashboard, faculty, review)
   const fullControlRequiredTabs = [
-    "parser", "departments", "contributors", "menu-manager", 
+    "parser", "departments", "courses", "contributors", "menu-manager", 
     "content", "donors", "appearance", "maintenance", "promotion", "broadcasts", "settings"
   ];
 
@@ -252,6 +254,7 @@ export function AdminShell({ tab, user, role }: { tab: TabKey; user: User, role:
           {tab === "versions" ? <VersionsPanel /> : null}
           {tab === "parser" && (role.fullControl || role.canManageAdmins) ? <ParserLibraryPanel /> : null}
           {tab === "faculty" ? <FacultyPanel role={role} /> : null}
+          {tab === "courses" && (role.fullControl || role.canManageAdmins) ? <CoursesPanel /> : null}
           {tab === "departments" && (role.fullControl || role.canManageAdmins) ? <DepartmentsPanel /> : null}
           {tab === "contributors" && (role.fullControl || role.canManageAdmins) ? <ContributorsPanel /> : null}
           {tab === "menu-manager" && (role.fullControl || role.canManageAdmins) ? <MenuSectionsPanel /> : null}

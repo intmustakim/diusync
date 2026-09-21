@@ -4,7 +4,7 @@ import { useMemo } from "react";
 import Link from "next/link";
 import { ArrowLeft, Book, GraduationCap } from "lucide-react";
 import { usePersonalization } from "@/hooks/use-personalization";
-import { useLiveVersionId, useClasses } from "@/lib/db";
+import { useLiveVersionId, useClasses, useCourseMappings } from "@/lib/db";
 
 export default function RegisteredCoursesPage() {
   const { savedRoutine, isLoaded } = usePersonalization();
@@ -19,6 +19,9 @@ export default function RegisteredCoursesPage() {
     savedRoutine?.section || null
   );
 
+  // Fetch course mappings for the department
+  const { mappings } = useCourseMappings(savedRoutine?.department || undefined);
+
   // Extract unique courses
   const uniqueCourses = useMemo(() => {
     if (!classes || classes.length === 0) return [];
@@ -29,13 +32,13 @@ export default function RegisteredCoursesPage() {
       if (c.courseCode) {
          courseMap.set(c.courseCode, { 
            code: c.courseCode, 
-           name: c.courseName || "Unknown Course Name" 
+           name: mappings[c.courseCode] || c.courseName || "Unknown Course Name" 
          });
       }
     }
     
     return Array.from(courseMap.values()).sort((a, b) => a.code.localeCompare(b.code));
-  }, [classes]);
+  }, [classes, mappings]);
 
   const isLoading = !isLoaded || versionLoading || classesLoading;
 
@@ -91,7 +94,10 @@ export default function RegisteredCoursesPage() {
                  <div className="bg-blue-500/10 p-3 rounded-xl shrink-0">
                    <Book className="h-5 w-5 text-blue-500" />
                  </div>
-                 <h3 className="font-bold text-base text-foreground">{course.code}</h3>
+                 <div className="flex flex-col">
+                   <h3 className="font-bold text-base text-foreground">{course.code}</h3>
+                   <span className="text-xs text-muted-foreground">{course.name}</span>
+                 </div>
                </div>
              ))}
           </div>

@@ -400,6 +400,29 @@ export function useTeachers(): { teachers: any[]; loading: boolean } {
   return { teachers, loading };
 }
 
+export function useCourseMappings(departmentId?: string): { mappings: Record<string, string>; loading: boolean } {
+  const { data, loading } = useDbValue<Record<string, string>>(departmentId ? `courses/${departmentId}` : null);
+  const mappings = useMemo(() => data ?? {}, [data]);
+  return { mappings, loading };
+}
+
+export function useAllCourseMappings(): { mappings: Record<string, string>; loading: boolean } {
+  const { data, loading } = useDbValue<Record<string, Record<string, string>>>("courses");
+  const mappings = useMemo(() => {
+    if (!data) return {};
+    const flat: Record<string, string> = {};
+    for (const deptMappings of Object.values(data)) {
+      if (typeof deptMappings === 'object' && deptMappings !== null) {
+        for (const [code, name] of Object.entries(deptMappings)) {
+          flat[code] = name as string;
+        }
+      }
+    }
+    return flat;
+  }, [data]);
+  return { mappings, loading };
+}
+
 export function useContributors(): { contributors: Contributor[]; loading: boolean } {
   const { data, loading } = useDbValue<Record<string, Omit<Contributor, "id">>>("contributors");
   const contributors = useMemo(() => {
@@ -759,5 +782,11 @@ export const dbWrite = {
   deleteBroadcast: (id: string) => remove(ref(db, `broadcasts/${id}`)),
   deleteAdmin: (uid: string) => {
     return remove(ref(db, `admins/${uid}`));
+  },
+  saveCourseMappings: (departmentId: string, mappings: Record<string, string>) => {
+    return set(ref(db, `courses/${departmentId}`), mappings);
+  },
+  deleteCourseMappings: (departmentId: string) => {
+    return remove(ref(db, `courses/${departmentId}`));
   },
 };

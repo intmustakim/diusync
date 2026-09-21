@@ -3,7 +3,7 @@
 import { useState, useMemo, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { usePersonalization } from "@/hooks/use-personalization";
-import { useDepartments, useLiveVersionId, useDirectory, useClasses } from "@/lib/db";
+import { useDepartments, useLiveVersionId, useDirectory, useClasses, useCourseMappings } from "@/lib/db";
 import { ClassEntry, DayName, DAY_ORDER } from "@/lib/types";
 import { findDepartment } from "@/lib/departments";
 import { ChevronLeft, Plus, Trash2, Save, Search, BookOpen, Clock, MapPin, User, CheckCircle2, Blocks, LayoutGrid, List } from "lucide-react";
@@ -34,6 +34,7 @@ export default function CustomRoutineBuilder() {
   const department = findDepartment(departments, deptId);
   const { versionId } = useLiveVersionId(department.id);
   const { directory, loading: dirLoading } = useDirectory(versionId);
+  const { mappings } = useCourseMappings(department.id);
   
   // Available batches and sections
   const batches = Object.keys(directory || {});
@@ -59,15 +60,19 @@ export default function CustomRoutineBuilder() {
 
   // Filter classes by search query
   const filteredAvailableClasses = useMemo(() => {
-    if (!searchQuery) return availableClasses;
+    const mappedClasses = availableClasses.map(c => ({
+      ...c,
+      courseName: mappings[c.courseCode || ""] || c.courseName || "Unknown Course"
+    }));
+    if (!searchQuery) return mappedClasses;
     const lowerQ = searchQuery.toLowerCase();
-    return availableClasses.filter(c => 
+    return mappedClasses.filter(c => 
       c.courseName?.toLowerCase().includes(lowerQ) ||
       c.courseCode?.toLowerCase().includes(lowerQ) ||
       c.teacher?.toLowerCase().includes(lowerQ) ||
       c.teacherInitials?.toLowerCase().includes(lowerQ)
     );
-  }, [availableClasses, searchQuery]);
+  }, [availableClasses, searchQuery, mappings]);
 
   const handleAddClass = (cls: ClassEntry) => {
     if (!cart.some(c => c.id === cls.id)) {
@@ -96,10 +101,15 @@ export default function CustomRoutineBuilder() {
     // Sort classes within each day
     for (const d of Object.keys(groups)) {
       groups[d].sort((a, b) => timeToMinutes(a.startTime) - timeToMinutes(b.startTime));
+      // Map names in the cart
+      groups[d] = groups[d].map(c => ({
+        ...c,
+        courseName: mappings[c.courseCode || ""] || c.courseName || "Unknown Course"
+      }));
     }
     
     return groups;
-  }, [cart]);
+  }, [cart, mappings]);
 
   if (!isLoaded || deptsLoading) {
     return (
