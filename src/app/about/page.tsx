@@ -296,9 +296,24 @@ export default function About() {
                         {lead.role || "Lead Developer & UI/UX"}
                       </div>
                       
-                      <h3 className="text-3xl sm:text-5xl font-extrabold mb-5 tracking-tight text-foreground">
+                      <h3 className="text-3xl sm:text-5xl font-extrabold mb-3 tracking-tight text-foreground">
                         {lead.name}
                       </h3>
+                      
+                      {(lead.department || lead.batch) && (
+                        <div className="flex flex-wrap items-center justify-center md:justify-start gap-3 mb-5">
+                          {lead.department && (
+                            <span className="text-sm font-semibold bg-secondary/80 text-secondary-foreground px-3 py-1.5 rounded-lg border border-border/50 shadow-sm">
+                              {lead.department}
+                            </span>
+                          )}
+                          {lead.batch && (
+                            <span className="text-sm font-semibold bg-secondary/80 text-secondary-foreground px-3 py-1.5 rounded-lg border border-border/50 shadow-sm">
+                              Batch {lead.batch}
+                            </span>
+                          )}
+                        </div>
+                      )}
                       
                       <p className="text-base sm:text-lg text-muted-foreground mb-8 leading-relaxed font-medium max-w-2xl italic">
                         "{lead.description || "Passionate frontend developer. Specializing in HTML, CSS & JS, transforming complex ideas into simple, beautiful, user-friendly designs."}"
@@ -329,7 +344,7 @@ export default function About() {
 
             {/* Dynamic Contributors (excluding leads) */}
             {contributors.filter(c => !c.isLead).length > 0 && (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 max-w-6xl mx-auto">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10 max-w-5xl mx-auto mt-12">
                 {contributors.filter(c => !c.isLead).map((contributor) => (
                   <div key={contributor.id} className="group relative bg-card/60 backdrop-blur-xl border border-border/60 hover:border-primary/50 rounded-[2.5rem] p-8 shadow-sm hover:shadow-2xl hover:shadow-primary/10 transition-all duration-500 overflow-hidden flex flex-col items-center text-center">
                     <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
