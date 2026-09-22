@@ -20,13 +20,15 @@ export function ContributorsPanel() {
     linkedinUrl: "",
     portfolioUrl: "",
     isLead: false,
+    department: "",
+    batch: "",
   });
 
   const openModal = (contributor?: typeof formData) => {
     if (contributor) {
       setFormData(contributor);
     } else {
-      setFormData({ id: "", name: "", role: "", description: "", imageUrl: "", githubUrl: "", linkedinUrl: "", portfolioUrl: "", isLead: false });
+      setFormData({ id: "", name: "", role: "", description: "", imageUrl: "", githubUrl: "", linkedinUrl: "", portfolioUrl: "", isLead: false, department: "", batch: "" });
     }
     setModalOpen(true);
   };
@@ -73,7 +75,7 @@ export function ContributorsPanel() {
       await dbWrite.saveContributor(formData);
       toast.success("Contributor saved successfully");
       setModalOpen(false);
-      setFormData({ id: "", name: "", role: "", description: "", imageUrl: "", githubUrl: "", linkedinUrl: "", portfolioUrl: "", isLead: false });
+      setFormData({ id: "", name: "", role: "", description: "", imageUrl: "", githubUrl: "", linkedinUrl: "", portfolioUrl: "", isLead: false, department: "", batch: "" });
     } catch (err: any) {
       toast.error("Failed to add contributor: " + err.message);
     } finally {
@@ -143,7 +145,9 @@ export function ContributorsPanel() {
                       linkedinUrl: contributor.linkedinUrl || "",
                       githubUrl: contributor.githubUrl || "",
                       portfolioUrl: contributor.portfolioUrl || "",
-                      isLead: contributor.isLead || false
+                      isLead: contributor.isLead || false,
+                      department: contributor.department || "",
+                      batch: contributor.batch || ""
                     })}
                     className="text-muted-foreground hover:text-foreground p-1 rounded-md transition-colors"
                     aria-label="Edit contributor"
@@ -197,6 +201,11 @@ export function ContributorsPanel() {
               
               <Field label="Name" value={formData.name} onChange={v => setFormData({...formData, name: v})} placeholder="e.g. John Doe" />
               <Field label="Role" value={formData.role} onChange={v => setFormData({...formData, role: v})} placeholder="e.g. UI Designer" />
+              
+              <div className="grid grid-cols-2 gap-3">
+                <Field label="Department (optional)" value={formData.department} onChange={v => setFormData({...formData, department: v})} placeholder="e.g. SWE" />
+                <Field label="Batch (optional)" value={formData.batch} onChange={v => setFormData({...formData, batch: v})} placeholder="e.g. 41" />
+              </div>
               
               {formData.isLead && (
                 <div className="space-y-1">

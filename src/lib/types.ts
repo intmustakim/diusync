@@ -186,6 +186,8 @@ export interface Contributor {
   portfolioUrl?: string;
   isLead?: boolean;
   description?: string;
+  department?: string;
+  batch?: string;
 }
 
 export interface UploadedDocument {
