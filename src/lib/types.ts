@@ -187,6 +187,8 @@ export interface Contributor {
   linkedinUrl?: string;
   portfolioUrl?: string;
   isLead?: boolean;
+  isAdvisor?: boolean;
+  designation?: string;
   description?: string;
   department?: string;
   batch?: string;

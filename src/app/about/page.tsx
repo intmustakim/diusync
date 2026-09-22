@@ -342,11 +342,92 @@ export default function About() {
               ))}
             </div>
 
-            {/* Dynamic Contributors (excluding leads) */}
-            {contributors.filter(c => !c.isLead).length > 0 && (
-              <div className="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-8 max-w-6xl mx-auto mt-12">
-                {contributors.filter(c => !c.isLead).map((contributor) => (
-                  <div key={contributor.id} className="group relative bg-card/60 backdrop-blur-xl border border-border/60 hover:border-primary/50 rounded-[1.5rem] sm:rounded-[2.5rem] p-4 sm:p-8 shadow-sm hover:shadow-2xl hover:shadow-primary/10 transition-all duration-500 overflow-hidden flex flex-col items-center text-center">
+            {/* Advisors Section */}
+            {contributors.filter(c => c.isAdvisor).length > 0 && (
+              <div className="mb-16">
+                <h3 className="text-2xl font-bold text-center tracking-tight mb-8">Advisors</h3>
+                <div className="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-8 max-w-6xl mx-auto">
+                  {contributors.filter(c => c.isAdvisor).map((advisor) => (
+                    <div key={advisor.id} className="group relative bg-card/60 backdrop-blur-xl border border-border/60 hover:border-blue-500/50 rounded-[1.5rem] sm:rounded-[2.5rem] p-4 sm:p-8 shadow-sm hover:shadow-2xl hover:shadow-blue-500/10 transition-all duration-500 overflow-hidden flex flex-col items-center text-center">
+                      <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+                      
+                      <div className="relative mb-4 sm:mb-6">
+                        <div className="absolute inset-0 bg-blue-500/20 rounded-full blur-[20px] scale-110 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                        <div className="relative h-20 w-20 sm:h-28 sm:w-28 rounded-full overflow-hidden border-[3px] sm:border-[4px] border-background bg-secondary shadow-lg ring-2 ring-blue-500/10 group-hover:ring-blue-500/40 transition-all duration-500 group-hover:scale-105">
+                          {advisor.imageUrl ? (
+                            <img src={advisor.imageUrl} alt={advisor.name} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                          ) : (
+                            <div className="h-full w-full flex items-center justify-center text-4xl font-black text-muted-foreground">
+                              {(advisor.name || "?").charAt(0).toUpperCase()}
+                            </div>
+                          )}
+                        </div>
+                      </div>
+                      
+                      <div className="relative z-10 w-full flex-1 flex flex-col">
+                        <div className="mb-3">
+                          <span className="inline-block px-4 py-1.5 rounded-full bg-blue-500/10 text-blue-500 text-[10px] sm:text-xs font-bold tracking-widest uppercase shadow-sm border border-blue-500/20 backdrop-blur-sm group-hover:bg-blue-500 group-hover:text-white transition-colors duration-500">
+                            {advisor.role || "Advisor"}
+                          </span>
+                        </div>
+                        
+                        <h3 className="text-xl sm:text-2xl font-bold mb-1 text-foreground group-hover:text-blue-500 transition-colors">{advisor.name}</h3>
+                        {advisor.designation && (
+                          <p className="text-sm font-medium text-blue-500/80 mb-3">{advisor.designation}</p>
+                        )}
+                        
+                        {(advisor.department || advisor.batch) && (
+                          <div className="flex flex-wrap items-center justify-center gap-2 mb-4">
+                            {advisor.department && (
+                              <span className="text-xs font-semibold bg-secondary/80 text-secondary-foreground px-2.5 py-1 rounded-md border border-border/50 shadow-sm">
+                                {advisor.department}
+                              </span>
+                            )}
+                            {advisor.batch && (
+                              <span className="text-xs font-semibold bg-secondary/80 text-secondary-foreground px-2.5 py-1 rounded-md border border-border/50 shadow-sm">
+                                Batch {advisor.batch}
+                              </span>
+                            )}
+                          </div>
+                        )}
+
+                        {advisor.description && (
+                          <p className="text-sm text-muted-foreground mb-6 leading-relaxed line-clamp-3">
+                            {advisor.description}
+                          </p>
+                        )}
+                        
+                        <div className="flex items-center justify-center gap-3 mt-auto pt-5 border-t border-border/40">
+                          {advisor.githubUrl && (
+                            <a href={advisor.githubUrl} target="_blank" rel="noreferrer" className="flex items-center justify-center h-10 w-10 bg-secondary/50 text-muted-foreground hover:text-foreground hover:bg-secondary border border-transparent hover:border-border rounded-full transition-all hover:scale-110 shadow-sm">
+                              <Code className="h-4 w-4" />
+                            </a>
+                          )}
+                          {advisor.linkedinUrl && (
+                            <a href={advisor.linkedinUrl} target="_blank" rel="noreferrer" className="flex items-center justify-center h-10 w-10 bg-[#0077b5]/5 text-[#0077b5] hover:bg-[#0077b5]/10 border border-transparent hover:border-[#0077b5]/20 rounded-full transition-all hover:scale-110 shadow-sm">
+                              <Briefcase className="h-4 w-4" />
+                            </a>
+                          )}
+                          {advisor.portfolioUrl && (
+                            <a href={advisor.portfolioUrl} target="_blank" rel="noreferrer" className="flex items-center justify-center h-10 w-10 bg-primary/5 text-primary hover:bg-primary/10 border border-transparent hover:border-primary/20 rounded-full transition-all hover:scale-110 shadow-sm">
+                              <ExternalLink className="h-4 w-4" />
+                            </a>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Dynamic Contributors (excluding leads and advisors) */}
+            {contributors.filter(c => !c.isLead && !c.isAdvisor).length > 0 && (
+              <div className="mb-12">
+                <h3 className="text-2xl font-bold text-center tracking-tight mb-8">Contributors</h3>
+                <div className="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-8 max-w-6xl mx-auto">
+                  {contributors.filter(c => !c.isLead && !c.isAdvisor).map((contributor) => (
+                    <div key={contributor.id} className="group relative bg-card/60 backdrop-blur-xl border border-border/60 hover:border-primary/50 rounded-[1.5rem] sm:rounded-[2.5rem] p-4 sm:p-8 shadow-sm hover:shadow-2xl hover:shadow-primary/10 transition-all duration-500 overflow-hidden flex flex-col items-center text-center">
                     <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
                     
                     <div className="relative mb-4 sm:mb-6">
@@ -413,8 +494,9 @@ export default function About() {
                   </div>
                 ))}
               </div>
-            )}
-            
+            </div>
+          )}
+          
             {/* Contact Information (if any) */}
             {(config.contact.email || config.contact.phone) && (
               <div className="text-center mt-16 pt-12 border-t border-border/30">

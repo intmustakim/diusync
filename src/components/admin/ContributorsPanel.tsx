@@ -20,6 +20,8 @@ export function ContributorsPanel() {
     linkedinUrl: "",
     portfolioUrl: "",
     isLead: false,
+    isAdvisor: false,
+    designation: "",
     department: "",
     batch: "",
   });
@@ -28,7 +30,7 @@ export function ContributorsPanel() {
     if (contributor) {
       setFormData(contributor);
     } else {
-      setFormData({ id: "", name: "", role: "", description: "", imageUrl: "", githubUrl: "", linkedinUrl: "", portfolioUrl: "", isLead: false, department: "", batch: "" });
+      setFormData({ id: "", name: "", role: "", description: "", imageUrl: "", githubUrl: "", linkedinUrl: "", portfolioUrl: "", isLead: false, isAdvisor: false, designation: "", department: "", batch: "" });
     }
     setModalOpen(true);
   };
@@ -75,7 +77,7 @@ export function ContributorsPanel() {
       await dbWrite.saveContributor(formData);
       toast.success("Contributor saved successfully");
       setModalOpen(false);
-      setFormData({ id: "", name: "", role: "", description: "", imageUrl: "", githubUrl: "", linkedinUrl: "", portfolioUrl: "", isLead: false, department: "", batch: "" });
+      setFormData({ id: "", name: "", role: "", description: "", imageUrl: "", githubUrl: "", linkedinUrl: "", portfolioUrl: "", isLead: false, isAdvisor: false, designation: "", department: "", batch: "" });
     } catch (err: any) {
       toast.error("Failed to add contributor: " + err.message);
     } finally {
@@ -131,6 +133,9 @@ export function ContributorsPanel() {
                       {contributor.isLead && (
                         <span className="text-[10px] bg-primary/20 text-primary px-1.5 py-0.5 rounded-sm">Lead</span>
                       )}
+                      {contributor.isAdvisor && (
+                        <span className="text-[10px] bg-blue-500/20 text-blue-500 px-1.5 py-0.5 rounded-sm">Advisor</span>
+                      )}
                     </h3>
                     <p className="text-xs text-muted-foreground mt-1">{contributor.role}</p>
                   </div>
@@ -147,6 +152,8 @@ export function ContributorsPanel() {
                       githubUrl: contributor.githubUrl || "",
                       portfolioUrl: contributor.portfolioUrl || "",
                       isLead: contributor.isLead || false,
+                      isAdvisor: contributor.isAdvisor || false,
+                      designation: contributor.designation || "",
                       department: contributor.department || "",
                       batch: contributor.batch || ""
                     })}
@@ -190,15 +197,26 @@ export function ContributorsPanel() {
           <Card className="w-full max-w-md space-y-4 max-h-[90vh] overflow-y-auto">
             <h2 className="text-lg font-bold">{formData.id ? "Edit Contributor" : "Add Contributor"}</h2>
             <div className="space-y-3">
-              <label className="flex items-center gap-2 text-sm font-medium cursor-pointer">
-                <input 
-                  type="checkbox" 
-                  checked={formData.isLead} 
-                  onChange={e => setFormData({...formData, isLead: e.target.checked})} 
-                  className="rounded border-border" 
-                />
-                Is Lead Developer?
-              </label>
+              <div className="flex items-center gap-4">
+                <label className="flex items-center gap-2 text-sm font-medium cursor-pointer">
+                  <input 
+                    type="checkbox" 
+                    checked={formData.isLead} 
+                    onChange={e => setFormData({...formData, isLead: e.target.checked, isAdvisor: e.target.checked ? false : formData.isAdvisor})} 
+                    className="rounded border-border" 
+                  />
+                  Is Lead Developer?
+                </label>
+                <label className="flex items-center gap-2 text-sm font-medium cursor-pointer">
+                  <input 
+                    type="checkbox" 
+                    checked={formData.isAdvisor} 
+                    onChange={e => setFormData({...formData, isAdvisor: e.target.checked, isLead: e.target.checked ? false : formData.isLead})} 
+                    className="rounded border-border" 
+                  />
+                  Is Advisor?
+                </label>
+              </div>
               
               <Field label="Name" value={formData.name} onChange={v => setFormData({...formData, name: v})} placeholder="e.g. John Doe" />
               <Field label="Role" value={formData.role} onChange={v => setFormData({...formData, role: v})} placeholder="e.g. UI Designer" />
@@ -218,6 +236,15 @@ export function ContributorsPanel() {
                     className="w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring min-h-[80px]"
                   />
                 </div>
+              )}
+
+              {formData.isAdvisor && (
+                <Field 
+                  label="Designation (For Advisor)" 
+                  value={formData.designation} 
+                  onChange={v => setFormData({...formData, designation: v})} 
+                  placeholder="e.g. Assistant Professor, SWE" 
+                />
               )}
               
               <div className="space-y-1">
