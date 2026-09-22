@@ -11,7 +11,7 @@ import { ExportBar } from "@/components/ExportBar";
 import { Card, CardContent } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Mail, Phone, Building } from "lucide-react";
-import { CounselingViewer } from "@/components/faculty/CounselingViewer";
+
 import {
   useGlobalLiveVersionIds,
   useAllGlobalClasses,
@@ -98,7 +98,33 @@ export default function UnifiedTeacherRoutinePage({ params }: { params: Promise<
   
   // Filter classes if dept is provided, else get all
   const rawClasses = useMemo(() => classesForTeacher(allClasses, actualInitials, deptParam), [allClasses, actualInitials, deptParam]);
-  const classes = rawClasses; // classesForTeacher already filters by department if passed
+  
+  const counselingClasses = useMemo(() => {
+    if (!dbTeacher?.counselingEnabled || !dbTeacher.counselingHours) return [];
+    
+    // Parse hours to array safely whether it's an array or object
+    const hoursArray = Array.isArray(dbTeacher.counselingHours) 
+      ? dbTeacher.counselingHours 
+      : Object.values(dbTeacher.counselingHours);
+
+    return hoursArray.map((h: any) => {
+      const [start, end] = h.time.split(" - ");
+      return {
+        courseCode: "Counseling Hour",
+        courseTitle: "Student Counseling",
+        teacherInitials: dbTeacher.initial,
+        room: h.room || dbTeacher.department || "",
+        day: h.day,
+        startTime: start,
+        endTime: end,
+        departmentId: dbTeacher.department || "",
+        isLab: false,
+        isCounseling: true,
+      };
+    });
+  }, [dbTeacher]);
+
+  const classes = useMemo(() => [...rawClasses, ...counselingClasses], [rawClasses, counselingClasses]);
 
   const initials = summaryTeacher?.initials ?? dbTeacher?.initial ?? initialsParam.toUpperCase();
   const name = dbTeacher?.name ?? summaryTeacher?.name ?? "";
@@ -312,14 +338,6 @@ export default function UnifiedTeacherRoutinePage({ params }: { params: Promise<
           ) : (
             <div className="space-y-8">
               {classes.length > 0 && <RoutineGrid classes={classes} showSection />}
-              
-              {dbTeacher && (
-                <CounselingViewer 
-                  enabled={dbTeacher.counselingEnabled} 
-                  hours={dbTeacher.counselingHours} 
-                />
-              )}
-              
               {classes.length > 0 ? (
                 <RoutineView
                   classes={classes}

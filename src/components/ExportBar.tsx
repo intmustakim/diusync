@@ -90,8 +90,10 @@ export function ExportBar({
         orientation: canvas.width > canvas.height ? "landscape" : "portrait",
         unit: "px",
         format: [canvas.width, canvas.height],
+        compress: true, // Use internal jsPDF compression
       });
-      pdf.addImage(canvas.toDataURL("image/png"), "PNG", 0, 0, canvas.width, canvas.height);
+      // Convert to JPEG with 0.8 quality to drastically reduce file size (down to ~1-2MB from 15MB PNG)
+      pdf.addImage(canvas.toDataURL("image/jpeg", 0.8), "JPEG", 0, 0, canvas.width, canvas.height);
       pdf.save(`${fileBase}.pdf`);
     } catch (err: any) {
       console.error(err);
@@ -184,9 +186,9 @@ export function ExportBar({
         <CalendarPlus className="h-4 w-4 opacity-70" />
         {busy === "ics" ? "Processing..." : "Add to Calendar"}
       </button>
-      <button className={buttonClass} onClick={() => window.print()}>
+      <button className={buttonClass} onClick={print} disabled={busy !== null}>
         <Printer className="h-4 w-4 opacity-70" />
-        Print
+        {busy === "print" ? "Preparing..." : "Print"}
       </button>
       <button className={buttonClass} onClick={share}>
         <Share2 className="h-4 w-4 opacity-70" />

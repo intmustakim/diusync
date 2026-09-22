@@ -65,45 +65,64 @@ export function RoutineGrid({
                     </div>
                   );
                 }
+                const isCounselingCell = entries.some((item) => item.isCounseling);
                 return (
                   <div
                     key={day}
                     className="relative overflow-hidden rounded-xl border border-border bg-background px-1.5 py-2 sm:px-3 sm:py-3"
                   >
-                    <span
-                      className="absolute top-1.5 bottom-1.5 left-0 w-1 rounded-full sm:top-2 sm:bottom-2 sm:w-1.5"
-                      style={{ backgroundColor: style.bar }}
-                    />
-                    {entries.map((item, position) => {
-                      const isWarning = item.status && item.status !== "approved" && item.status !== "pending";
-                      return (
-                      <div
-                        key={item.id ?? position}
-                        className={`${position > 0 ? "mt-1.5 border-t border-border/70 pt-1.5" : ""} ${isWarning ? "border-red-500/50 bg-red-500/5 p-1 rounded" : ""}`}
-                      >
-                        <p className={`pl-1.5 text-[11px] font-bold break-words sm:pl-2 sm:text-sm ${isWarning ? "text-red-600 dark:text-red-400" : ""}`}>
-                          {courseLabel(item)} {isWarning ? " ⚠️" : ""}
-                        </p>
-                        {item.courseName && (
-                          <p className="pl-1.5 text-[10px] sm:text-xs break-words text-muted-foreground sm:pl-2">
-                            {item.courseName}
-                          </p>
-                        )}
-                        <p className={`mt-0.5 pl-1.5 text-[10px] break-words sm:mt-1 sm:pl-2 sm:text-[11px] font-medium ${isWarning ? "text-red-500/90" : "text-slate-600 dark:text-slate-400"}`}>
-                          {showSection
-                            ? `${item.batch}-${item.section}`
-                            : ((item as any).facultyCode ?? item.teacherInitials ?? item.teacher ?? null)}
-                        </p>
-                        {(item.rawRoom || item.room || isWarning) && (
-                          <p className={`pl-1.5 text-[10px] break-words sm:pl-2 sm:text-[11px] ${isWarning ? "text-red-500/80 font-bold" : "text-primary font-semibold"}`}>
-                            {[
-                              (item.rawRoom || item.room) ? `Room: ${item.rawRoom || item.room}` : null,
-                              isWarning ? `[${item.status}]` : null
-                            ].filter(Boolean).join(" | ")}
-                          </p>
-                        )}
-                      </div>
-                    )})}
+                    {!isCounselingCell && (
+                      <span
+                        className="absolute top-1.5 bottom-1.5 left-0 w-1 rounded-full sm:top-2 sm:bottom-2 sm:w-1.5"
+                        style={{ backgroundColor: style.bar }}
+                      />
+                    )}
+                    <div className={`flex h-full flex-col ${isCounselingCell ? "items-center justify-center text-center" : "justify-center"}`}>
+                      {entries.map((item, position) => {
+                        const isWarning = item.status && item.status !== "approved" && item.status !== "pending";
+                        return (
+                          <div
+                            key={item.id ?? position}
+                            className={`${position > 0 ? "mt-1.5 border-t border-border/70 pt-1.5" : ""} ${isWarning ? "border-red-500/50 bg-red-500/5 p-1 rounded" : ""} ${item.isCounseling ? "w-full" : ""}`}
+                          >
+                            {item.isCounseling ? (
+                              <>
+                                <p className="text-[11px] font-bold text-foreground break-words sm:text-sm">
+                                  {item.courseCode}
+                                </p>
+                                <p className="mt-0.5 text-[10px] break-words sm:mt-1 sm:text-[11px] text-primary font-semibold">
+                                  Room: {item.room || "N/A"}
+                                </p>
+                              </>
+                            ) : (
+                              <>
+                                <p className={`pl-1.5 text-[11px] font-bold break-words sm:pl-2 sm:text-sm ${isWarning ? "text-red-600 dark:text-red-400" : ""}`}>
+                                  {courseLabel(item)} {isWarning ? " ⚠️" : ""}
+                                </p>
+                                {item.courseName && (
+                                  <p className="pl-1.5 text-[10px] sm:text-xs break-words text-muted-foreground sm:pl-2">
+                                    {item.courseName}
+                                  </p>
+                                )}
+                                <p className={`mt-0.5 pl-1.5 text-[10px] break-words sm:mt-1 sm:pl-2 sm:text-[11px] font-medium ${isWarning ? "text-red-500/90" : "text-slate-600 dark:text-slate-400"}`}>
+                                  {showSection
+                                    ? `${item.batch}-${item.section}`
+                                    : ((item as any).facultyCode ?? item.teacherInitials ?? item.teacher ?? null)}
+                                </p>
+                                {(item.rawRoom || item.room || isWarning) && (
+                                  <p className={`pl-1.5 text-[10px] break-words sm:pl-2 sm:text-[11px] ${isWarning ? "text-red-500/80 font-bold" : "text-primary font-semibold"}`}>
+                                    {[
+                                      (item.rawRoom || item.room) ? `Room: ${item.rawRoom || item.room}` : null,
+                                      isWarning ? `[${item.status}]` : null
+                                    ].filter(Boolean).join(" | ")}
+                                  </p>
+                                )}
+                              </>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
                   </div>
                 );
               })}

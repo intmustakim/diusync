@@ -461,7 +461,7 @@ export async function renderRoutinePoster(input: PosterInput & { logoUrl?: strin
       }
       
       const dayStyle = DAY_STYLE[day] ?? { bg: "#eef2ff", text: blue, bar: blue };
-      // Override background to dark translucent but keep the accent bar color
+      const isCounseling = entry.isCounseling;
       
       ctx.shadowColor = "rgba(0, 0, 0, 0.3)";
       ctx.shadowBlur = 12;
@@ -476,61 +476,90 @@ export async function renderRoutinePoster(input: PosterInput & { logoUrl?: strin
       roundRect(ctx, x, y, dayWidth, cellHeight, 16);
       ctx.stroke();
 
-      ctx.fillStyle = dayStyle.bar;
-      roundRect(ctx, x, y + 10, 6, cellHeight - 20, 3);
-      ctx.fill();
+      if (!isCounseling) {
+        ctx.fillStyle = dayStyle.bar;
+        roundRect(ctx, x, y + 10, 6, cellHeight - 20, 3);
+        ctx.fill();
+      }
 
       const textX = x + 20;
       const textWidth = dayWidth - 32;
       
       let currentY = y + 30;
       
-      // Line 1: Course Code
-      ctx.fillStyle = "#ffffff";
-      ctx.font = "900 21px Inter, Helvetica, sans-serif";
-      ctx.fillText(
-        truncate(ctx, cellEntries.map(courseLabel).join("  /  "), textWidth),
-        textX,
-        currentY,
-      );
-      currentY += 22;
-      
-      // Line 2: Course Name
-      ctx.fillStyle = "#94a3b8";
-      ctx.font = "500 16px Inter, Helvetica, sans-serif";
-      const courseNames = cellEntries.map(item => item.courseName || "").filter(Boolean).join("  /  ");
-      if (courseNames) {
-        const lines = wrapTwoLines(ctx, courseNames, textWidth);
-        for (const line of lines) {
-          ctx.fillText(line, textX, currentY);
-          currentY += 20;
+      if (isCounseling) {
+        const centerX = x + dayWidth / 2;
+        const middleY = y + cellHeight / 2;
+        ctx.textAlign = "center";
+        
+        const rooms = cellEntries
+          .map((item) => (item.rawRoom || item.room) ? `Room: ${item.rawRoom || item.room}` : null)
+          .filter(Boolean)
+          .join("  /  ");
+        
+        if (rooms) {
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "900 21px Inter, Helvetica, sans-serif";
+          ctx.fillText(truncate(ctx, "Counseling Hour", dayWidth - 10), centerX, middleY - 6);
+          
+          ctx.fillStyle = "#60a5fa";
+          ctx.font = "800 16px Inter, Helvetica, sans-serif";
+          ctx.fillText(truncate(ctx, rooms, dayWidth - 10), centerX, middleY + 20);
+        } else {
+          ctx.fillStyle = "#ffffff";
+          ctx.font = "900 21px Inter, Helvetica, sans-serif";
+          ctx.fillText(truncate(ctx, "Counseling Hour", dayWidth - 10), centerX, middleY + 7);
         }
-      }
-      currentY += 2; // Extra spacing
-      
-      // Line 3: Faculty / Batch
-      ctx.fillStyle = "#cbd5e1";
-      ctx.font = "700 16px Inter, Helvetica, sans-serif";
-      const facOrBatch = cellEntries
-        .map((item) => {
-          const fac = (item as ClassEntry & { facultyCode?: string }).facultyCode ?? item.teacherInitials ?? item.teacher;
-          return input.teacher ? `${item.batch}-${item.section}` : fac;
-        })
-        .filter(Boolean)
-        .join("  /  ");
-      ctx.fillText(truncate(ctx, facOrBatch, textWidth), textX, currentY);
-      currentY += 22;
-      
-      // Line 4: Room
-      const rooms = cellEntries
-        .map((item) => (item.rawRoom || item.room) ? `Room: ${item.rawRoom || item.room}` : null)
-        .filter(Boolean)
-        .join("  /  ");
-      
-      if (rooms) {
-        ctx.fillStyle = "#60a5fa";
-        ctx.font = "800 16px Inter, Helvetica, sans-serif";
-        ctx.fillText(truncate(ctx, rooms, textWidth), textX, currentY);
+        
+        ctx.textAlign = "left"; // reset
+      } else {
+        // Line 1: Course Code
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "900 21px Inter, Helvetica, sans-serif";
+        ctx.fillText(
+          truncate(ctx, cellEntries.map(courseLabel).join("  /  "), textWidth),
+          textX,
+          currentY,
+        );
+        currentY += 22;
+        
+        // Line 2: Course Name
+        ctx.fillStyle = "#94a3b8";
+        ctx.font = "500 16px Inter, Helvetica, sans-serif";
+        const courseNames = cellEntries.map(item => item.courseName || "").filter(Boolean).join("  /  ");
+        if (courseNames) {
+          const lines = wrapTwoLines(ctx, courseNames, textWidth);
+          for (const line of lines) {
+            ctx.fillText(line, textX, currentY);
+            currentY += 20;
+          }
+        }
+        currentY += 2; // Extra spacing
+        
+        // Line 3: Faculty / Batch
+        ctx.fillStyle = "#cbd5e1";
+        ctx.font = "700 16px Inter, Helvetica, sans-serif";
+        const facOrBatch = cellEntries
+          .map((item) => {
+            const fac = (item as ClassEntry & { facultyCode?: string }).facultyCode ?? item.teacherInitials ?? item.teacher;
+            return input.teacher ? `${item.batch}-${item.section}` : fac;
+          })
+          .filter(Boolean)
+          .join("  /  ");
+        ctx.fillText(truncate(ctx, facOrBatch, textWidth), textX, currentY);
+        currentY += 22;
+        
+        // Line 4: Room
+        const rooms = cellEntries
+          .map((item) => (item.rawRoom || item.room) ? `Room: ${item.rawRoom || item.room}` : null)
+          .filter(Boolean)
+          .join("  /  ");
+        
+        if (rooms) {
+          ctx.fillStyle = "#60a5fa";
+          ctx.font = "800 16px Inter, Helvetica, sans-serif";
+          ctx.fillText(truncate(ctx, rooms, textWidth), textX, currentY);
+        }
       }
     });
 

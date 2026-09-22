@@ -11,15 +11,12 @@ interface Props {
 }
 
 const ALL_TIME_SLOTS = [
-  "08:30 AM - 09:30 AM",
-  "09:30 AM - 10:30 AM",
-  "10:30 AM - 11:30 AM",
-  "11:30 AM - 12:30 PM",
-  "12:30 PM - 01:30 PM",
-  "01:30 PM - 02:30 PM",
-  "02:30 PM - 03:30 PM",
-  "03:30 PM - 04:30 PM",
-  "04:30 PM - 05:30 PM",
+  "08:30 AM - 10:00 AM",
+  "10:00 AM - 11:30 AM",
+  "11:30 AM - 01:00 PM",
+  "01:00 PM - 02:30 PM",
+  "02:30 PM - 04:00 PM",
+  "04:00 PM - 05:30 PM",
 ];
 
 // Helper to convert time like "08:30 AM" to minutes from midnight
@@ -55,6 +52,7 @@ export default function CounselingManager({ faculty }: Props) {
   // Form state
   const [selectedDay, setSelectedDay] = useState<string>("Saturday");
   const [selectedTime, setSelectedTime] = useState<string>("");
+  const [room, setRoom] = useState<string>("");
   const [hasChanges, setHasChanges] = useState(false);
 
   const routineClasses = useMemo(() => {
@@ -133,8 +131,9 @@ export default function CounselingManager({ faculty }: Props) {
       return;
     }
     const newId = Math.random().toString(36).substring(7);
-    const newHours = [...hours, { id: newId, day: selectedDay, time: selectedTime }];
+    const newHours = [...hours, { id: newId, day: selectedDay, time: selectedTime, room: room.trim() }];
     setHours(newHours);
+    setRoom("");
     setHasChanges(true);
   };
 
@@ -201,6 +200,14 @@ export default function CounselingManager({ faculty }: Props) {
                 ))
               )}
             </select>
+            
+            <input
+              type="text"
+              placeholder="Room No (e.g. 502)"
+              value={room}
+              onChange={(e) => setRoom(e.target.value)}
+              className="flex-1 min-w-[100px] bg-background border border-border rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-primary"
+            />
 
             <button
               onClick={addHour}
@@ -225,28 +232,30 @@ export default function CounselingManager({ faculty }: Props) {
             </div>
           ) : (
             sortedActiveDays.map(day => (
-              <div key={day} className="group relative flex items-center gap-4 transition-all">
+              <div key={day} className="group relative flex flex-col sm:flex-row gap-4 transition-all bg-card/50 border border-border/50 rounded-2xl p-4">
                 {/* Day Box (Fixed) */}
-                <div className="relative z-10 flex items-center justify-center w-20 sm:w-24 shrink-0 bg-primary/10 border border-primary/20 py-2.5 rounded-xl shadow-sm">
+                <div className="relative z-10 flex items-center justify-center w-full sm:w-28 shrink-0 bg-primary/10 border border-primary/20 py-3 rounded-xl shadow-sm">
                   <span className="font-bold tracking-widest text-primary uppercase text-sm sm:text-base text-center">
-                    {day.substring(0, 3)}
+                    {day}
                   </span>
                 </div>
 
-                {/* Time Slots (Scrollable) */}
-                <div className="relative z-10 flex-1 flex items-center gap-3 overflow-x-auto scrollbar-thin scrollbar-thumb-primary/20 scrollbar-track-transparent pb-2 pt-1">
+                {/* Time Slots (Vertical Stack) */}
+                <div className="relative z-10 flex-1 flex flex-col gap-2">
                   {[...groupedHours[day]]
                     .sort((a, b) => ALL_TIME_SLOTS.indexOf(a.time) - ALL_TIME_SLOTS.indexOf(b.time))
                     .map(h => (
-                    <div key={h.id} className="shrink-0 font-semibold text-foreground text-xs sm:text-sm tracking-tight flex items-center gap-2 bg-secondary/60 pl-3.5 pr-2 py-2 rounded-xl border border-border/50 shadow-sm transition-all hover:bg-primary/10 cursor-default">
-                      <Clock className="h-3.5 w-3.5 opacity-70" />
-                      {h.time}
+                    <div key={h.id} className="w-full flex items-center justify-between bg-secondary/60 px-4 py-3 rounded-xl border border-border/50 shadow-sm transition-all hover:bg-primary/5 cursor-default">
+                      <div className="flex items-center gap-3 font-semibold text-foreground text-sm tracking-tight flex-wrap">
+                        <span className="flex items-center gap-1.5"><Clock className="h-4 w-4 text-primary opacity-80" /> {h.time}</span>
+                        {h.room && <span className="text-xs px-2 py-1 bg-primary/10 text-primary rounded-md border border-primary/20">Room: {h.room}</span>}
+                      </div>
                       <button
                         onClick={() => removeHour(h.id)}
-                        className="text-red-500 p-1.5 ml-1 bg-red-500/10 hover:bg-red-500 hover:text-white rounded-md transition-colors"
+                        className="text-red-500 p-2 bg-red-500/10 hover:bg-red-500 hover:text-white rounded-lg transition-colors"
                         title="Remove slot"
                       >
-                        <Trash2 className="w-3.5 h-3.5" />
+                        <Trash2 className="w-4 h-4" />
                       </button>
                     </div>
                   ))}

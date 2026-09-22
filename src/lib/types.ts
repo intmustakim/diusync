@@ -46,6 +46,7 @@ export interface ClassEntry {
   section: string;
   labSection?: string | null;
   department?: string;
+  isCounseling?: boolean;
 
   confidence?: number;
   status?: 
@@ -151,6 +152,7 @@ export interface CounselingHour {
   id: string;
   day: string;
   time: string; // e.g. "08:30 am - 10:00 am"
+  room?: string;
 }
 
 export interface Teacher {
