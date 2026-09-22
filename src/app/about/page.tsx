@@ -344,14 +344,14 @@ export default function About() {
 
             {/* Dynamic Contributors (excluding leads) */}
             {contributors.filter(c => !c.isLead).length > 0 && (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10 max-w-5xl mx-auto mt-12">
+              <div className="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-8 max-w-6xl mx-auto mt-12">
                 {contributors.filter(c => !c.isLead).map((contributor) => (
-                  <div key={contributor.id} className="group relative bg-card/60 backdrop-blur-xl border border-border/60 hover:border-primary/50 rounded-[2.5rem] p-8 shadow-sm hover:shadow-2xl hover:shadow-primary/10 transition-all duration-500 overflow-hidden flex flex-col items-center text-center">
+                  <div key={contributor.id} className="group relative bg-card/60 backdrop-blur-xl border border-border/60 hover:border-primary/50 rounded-[1.5rem] sm:rounded-[2.5rem] p-4 sm:p-8 shadow-sm hover:shadow-2xl hover:shadow-primary/10 transition-all duration-500 overflow-hidden flex flex-col items-center text-center">
                     <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
                     
-                    <div className="relative mb-6">
+                    <div className="relative mb-4 sm:mb-6">
                       <div className="absolute inset-0 bg-primary/20 rounded-full blur-[20px] scale-110 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                      <div className="relative h-28 w-28 rounded-full overflow-hidden border-[4px] border-background bg-secondary shadow-lg ring-2 ring-primary/10 group-hover:ring-primary/40 transition-all duration-500 group-hover:scale-105">
+                      <div className="relative h-20 w-20 sm:h-28 sm:w-28 rounded-full overflow-hidden border-[3px] sm:border-[4px] border-background bg-secondary shadow-lg ring-2 ring-primary/10 group-hover:ring-primary/40 transition-all duration-500 group-hover:scale-105">
                         {contributor.imageUrl ? (
                           <img src={contributor.imageUrl} alt={contributor.name} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
                         ) : (
