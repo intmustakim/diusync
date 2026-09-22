@@ -10,7 +10,7 @@ import { RoutineGrid } from "@/components/RoutineGrid";
 import { ExportBar } from "@/components/ExportBar";
 import { Card, CardContent } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Mail, Phone, Building } from "lucide-react";
+import { Mail, Phone, Building, Users } from "lucide-react";
 
 import {
   useGlobalLiveVersionIds,
@@ -298,19 +298,28 @@ export default function UnifiedTeacherRoutinePage({ params }: { params: Promise<
             />
           </div>
           
-          {isLoaded && (
-            <button
-              onClick={toggleSave}
-              className={`w-full sm:w-auto flex-shrink-0 flex items-center justify-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-semibold transition-all ${
-                isSaved
-                  ? "border-primary bg-primary/10 text-primary hover:bg-primary/20 shadow-[0_0_15px_rgba(var(--primary),0.1)]"
-                  : "border-border bg-card text-muted-foreground hover:bg-secondary hover:text-foreground shadow-sm"
-              }`}
+          <div className="flex w-full sm:w-auto flex-col sm:flex-row items-center gap-3">
+            <Link 
+              href={`/routine-matcher?p=TEACHER:${initials}-${teacherDept || (deptParam ? deptParam.toUpperCase() : "")}`}
+              className="w-full sm:w-auto flex-shrink-0 flex items-center justify-center gap-2 rounded-xl border border-primary/30 bg-primary/5 text-primary hover:bg-primary/10 hover:border-primary/50 px-4 py-2.5 text-sm font-semibold transition-all shadow-sm"
             >
-              {isSaved ? <BookmarkCheck className="h-4 w-4" /> : <Bookmark className="h-4 w-4" />}
-              {isSaved ? "Saved as My Profile" : "Save as My Profile"}
-            </button>
-          )}
+              <Users className="h-4 w-4" />
+              Routine Matcher
+            </Link>
+            {isLoaded && (
+              <button
+                onClick={toggleSave}
+                className={`w-full sm:w-auto flex-shrink-0 flex items-center justify-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-semibold transition-all ${
+                  isSaved
+                    ? "border-primary bg-primary/10 text-primary hover:bg-primary/20 shadow-[0_0_15px_rgba(var(--primary),0.1)]"
+                    : "border-border bg-card text-muted-foreground hover:bg-secondary hover:text-foreground shadow-sm"
+                }`}
+              >
+                {isSaved ? <BookmarkCheck className="h-4 w-4" /> : <Bookmark className="h-4 w-4" />}
+                {isSaved ? "Saved as My Profile" : "Save as My Profile"}
+              </button>
+            )}
+          </div>
         </div>
 
         <div className="mt-8">

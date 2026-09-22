@@ -34,22 +34,30 @@ export default function EmptyRoomsPage() {
 
   const [selectedDay, setSelectedDay] = useState<string>(todayName());
   const [selectedTimeIndex, setSelectedTimeIndex] = useState<string>("0");
+  const [selectedDepartment, setSelectedDepartment] = useState<string>("all");
 
   const startTime = TIME_RANGES[Number(selectedTimeIndex)].start;
   const endTime = TIME_RANGES[Number(selectedTimeIndex)].end;
 
-  const { allRooms, emptyRooms, loading } = useMemo(() => {
-    if (versionLoading || classesLoading) return { allRooms: [], emptyRooms: [], loading: true };
+  const { allRooms, emptyRooms, allDepartments, loading } = useMemo(() => {
+    if (versionLoading || classesLoading) return { allRooms: [], emptyRooms: [], allDepartments: [], loading: true };
     
-    // Extract unique rooms, ignore null or TBA
-    const uniqueRooms = new Set<string>();
+    const uniqueDepts = new Set<string>();
+    const roomDepts = new Map<string, Set<string>>();
+
     classes.forEach(c => {
+      if (c.department) uniqueDepts.add(c.department);
       if (c.room && c.room.toLowerCase() !== "tba") {
-        uniqueRooms.add(c.room);
+        if (!roomDepts.has(c.room)) roomDepts.set(c.room, new Set());
+        if (c.department) roomDepts.get(c.room)!.add(c.department);
       }
     });
     
-    const all = Array.from(uniqueRooms).sort();
+    const depts = Array.from(uniqueDepts).sort();
+    
+    const all = Array.from(roomDepts.keys())
+      .filter(r => selectedDepartment === "all" || roomDepts.get(r)!.has(selectedDepartment))
+      .sort();
     
     // Calculate occupied rooms
     const qStart = timeToMinutes(startTime);
@@ -69,8 +77,8 @@ export default function EmptyRoomsPage() {
     });
 
     const empty = all.filter(r => !occupied.has(r));
-    return { allRooms: all, emptyRooms: empty, loading: false };
-  }, [classes, versionLoading, classesLoading, selectedDay, startTime, endTime]);
+    return { allRooms: all, emptyRooms: empty, allDepartments: depts, loading: false };
+  }, [classes, versionLoading, classesLoading, selectedDay, startTime, endTime, selectedDepartment]);
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -87,7 +95,21 @@ export default function EmptyRoomsPage() {
         </div>
 
         <div className="rounded-3xl border border-border bg-card p-6 shadow-sm">
-          <div className="grid gap-6 sm:grid-cols-2">
+          <div className="grid gap-6 sm:grid-cols-3">
+            <div>
+              <label className="mb-2 block text-sm font-semibold">Department</label>
+              <Select value={selectedDepartment} onValueChange={setSelectedDepartment}>
+                <SelectTrigger>
+                  <SelectValue placeholder="All Departments" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">All Departments</SelectItem>
+                  {allDepartments.map(dept => (
+                    <SelectItem key={dept} value={dept}>{dept}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
             <div>
               <label className="mb-2 block text-sm font-semibold">Day</label>
               <Select value={selectedDay} onValueChange={setSelectedDay}>

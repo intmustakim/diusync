@@ -1,7 +1,7 @@
 "use client";
 import { use } from "react";
 import Link from "next/link";
-import { GraduationCap, AlertTriangle } from "lucide-react";
+import { GraduationCap, AlertTriangle, Users } from "lucide-react";
 
 import { useTrackVisit } from "@/lib/analytics";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -162,19 +162,28 @@ export default function RoutinePage({ params }: { params: Promise<{ dept: string
             />
           </div>
           
-          {isLoaded && (
-            <button
-              onClick={toggleSave}
-              className={`w-full sm:w-auto flex-shrink-0 flex items-center justify-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-semibold transition-all ${
-                isSaved
-                  ? "border-primary bg-primary/10 text-primary hover:bg-primary/20 shadow-[0_0_15px_rgba(var(--primary),0.1)]"
-                  : "border-border bg-card text-muted-foreground hover:bg-secondary hover:text-foreground shadow-sm"
-              }`}
+          <div className="flex w-full sm:w-auto flex-col sm:flex-row items-center gap-3">
+            <Link 
+              href={`/routine-matcher?p=SECTION:${department.id}-${batch}-${sectionKey}`}
+              className="w-full sm:w-auto flex-shrink-0 flex items-center justify-center gap-2 rounded-xl border border-primary/30 bg-primary/5 text-primary hover:bg-primary/10 hover:border-primary/50 px-4 py-2.5 text-sm font-semibold transition-all shadow-sm"
             >
-              {isSaved ? <BookmarkCheck className="h-4 w-4" /> : <Bookmark className="h-4 w-4" />}
-              {isSaved ? "Saved as My Routine" : "Save as My Routine"}
-            </button>
-          )}
+              <Users className="h-4 w-4" />
+              Routine Matcher
+            </Link>
+            {isLoaded && (
+              <button
+                onClick={toggleSave}
+                className={`w-full sm:w-auto flex-shrink-0 flex items-center justify-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-semibold transition-all ${
+                  isSaved
+                    ? "border-primary bg-primary/10 text-primary hover:bg-primary/20 shadow-[0_0_15px_rgba(var(--primary),0.1)]"
+                    : "border-border bg-card text-muted-foreground hover:bg-secondary hover:text-foreground shadow-sm"
+                }`}
+              >
+                {isSaved ? <BookmarkCheck className="h-4 w-4" /> : <Bookmark className="h-4 w-4" />}
+                {isSaved ? "Saved as My Routine" : "Save as My Routine"}
+              </button>
+            )}
+          </div>
         </div>
 
         {routineKind === "exam" ? (

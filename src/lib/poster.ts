@@ -53,7 +53,9 @@ export interface PosterSlot {
 export function posterSlots(classes: ClassEntry[]): PosterSlot[] {
   const map = new Map<string, PosterSlot>();
   for (const entry of classes) {
-    const key = `${entry.startTime ?? ""}|${entry.endTime ?? ""}`;
+    const minStart = timeToMinutes(entry.startTime);
+    const minEnd = timeToMinutes(entry.endTime);
+    const key = `${minStart}|${minEnd}`;
     if (!map.has(key)) {
       map.set(key, {
         label: `${shortTime(entry.startTime)} - ${shortTime(entry.endTime)}`,
@@ -90,11 +92,13 @@ export function posterCells(
   day: string,
   slot: PosterSlot,
 ): ClassEntry[] {
+  const slotMinStart = timeToMinutes(slot.start);
+  const slotMinEnd = timeToMinutes(slot.end);
   return classes.filter(
     (entry) =>
       String(entry.day) === day &&
-      (entry.startTime ?? "") === (slot.start ?? "") &&
-      (entry.endTime ?? "") === (slot.end ?? ""),
+      timeToMinutes(entry.startTime) === slotMinStart &&
+      timeToMinutes(entry.endTime) === slotMinEnd,
   );
 }
 

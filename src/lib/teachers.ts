@@ -12,7 +12,8 @@ export interface TeacherSummary {
 }
 
 /** URL-safe key for a teacher. */
-export function teacherKey(initials: string, department?: string | null): string {
+export function teacherKey(initials: string | null | undefined, department?: string | null): string {
+  if (!initials) return "";
   const base = initials.trim().toLowerCase().replace(/[^a-z0-9]+/g, "");
   if (!department) return base;
   return `${department.trim().toLowerCase().replace(/[^a-z0-9]+/g, "")}-${base}`;
