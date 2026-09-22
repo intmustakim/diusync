@@ -69,7 +69,12 @@ export function RoutineGrid({
                 return (
                   <div
                     key={day}
-                    className="relative overflow-hidden rounded-xl border border-border bg-background px-1.5 py-2 sm:px-3 sm:py-3"
+                    className={`relative overflow-hidden rounded-xl border px-1.5 py-2 sm:px-3 sm:py-3 ${
+                      isCounselingCell
+                        ? ""
+                        : "border-border bg-background"
+                    }`}
+                    style={isCounselingCell ? { backgroundColor: style.bar + "15", borderColor: style.bar + "40" } : undefined}
                   >
                     {!isCounselingCell && (
                       <span
@@ -87,10 +92,16 @@ export function RoutineGrid({
                           >
                             {item.isCounseling ? (
                               <>
-                                <p className="text-[11px] font-bold text-foreground break-words sm:text-sm">
+                                <p 
+                                  className="text-[11px] font-extrabold break-words sm:text-sm"
+                                  style={{ color: style.bar }}
+                                >
                                   {item.courseCode}
                                 </p>
-                                <p className="mt-0.5 text-[10px] break-words sm:mt-1 sm:text-[11px] text-primary font-semibold">
+                                <p 
+                                  className="mt-0.5 text-[10px] break-words sm:mt-1 sm:text-[11px] font-semibold"
+                                  style={{ color: style.bar }}
+                                >
                                   Room: {item.room || "N/A"}
                                 </p>
                               </>

@@ -4,7 +4,8 @@ import { useMemo, useState } from "react";
 import { formatTime, timeToMinutes, dayIndex } from "@/lib/normalize";
 import type { ClassEntry, Teacher } from "@/lib/types";
 
-import { MapPin, RefreshCw, Coffee, Download, Settings, ChevronDown, Clock } from "lucide-react";
+import { MapPin, RefreshCw, Coffee, Download, Settings, ChevronDown, Clock, Users } from "lucide-react";
+import Link from "next/link";
 import { RelaxMascot } from "./RelaxMascot";
 import { RoutineGrid } from "@/components/RoutineGrid"; 
 import { motion, AnimatePresence } from "framer-motion";
@@ -235,6 +236,12 @@ export function MyRoutineView({
             >
               <RefreshCw className="w-5 h-5" />
             </button>
+            <Link 
+              href="/routine-matcher"
+              className="w-10 h-10 rounded-full flex items-center justify-center text-muted-foreground hover:bg-secondary active:scale-95 transition-all"
+            >
+              <Users className="w-5 h-5" />
+            </Link>
             <button 
               onClick={handleDownload}
               disabled={isDownloading}

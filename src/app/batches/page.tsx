@@ -25,7 +25,9 @@ export default function Batches() {
   const { directory, loading } = useDirectory(versionId);
   const { classes } = useAllClasses(versionId);
   const teachers = useMemo(() => collectTeachers(classes), [classes]);
-  const batches = Object.keys(directory);
+  const batches = Object.keys(directory).sort((a, b) => 
+    b.localeCompare(a, undefined, { numeric: true })
+  );
 
   return (
     <div className="flex min-h-screen flex-col">

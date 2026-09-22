@@ -470,12 +470,12 @@ export async function renderRoutinePoster(input: PosterInput & { logoUrl?: strin
       ctx.shadowColor = "rgba(0, 0, 0, 0.3)";
       ctx.shadowBlur = 12;
       ctx.shadowOffsetY = 4;
-      ctx.fillStyle = "rgba(30, 41, 59, 0.6)";
+      ctx.fillStyle = isCounseling ? dayStyle.bar + "26" : "rgba(30, 41, 59, 0.6)";
       roundRect(ctx, x, y, dayWidth, cellHeight, 16);
       ctx.fill();
       ctx.shadowColor = "transparent";
 
-      ctx.strokeStyle = "rgba(255, 255, 255, 0.15)";
+      ctx.strokeStyle = isCounseling ? dayStyle.bar + "66" : "rgba(255, 255, 255, 0.15)";
       ctx.lineWidth = 1;
       roundRect(ctx, x, y, dayWidth, cellHeight, 16);
       ctx.stroke();
@@ -501,19 +501,19 @@ export async function renderRoutinePoster(input: PosterInput & { logoUrl?: strin
           .filter(Boolean)
           .join("  /  ");
         
-        if (rooms) {
-          ctx.fillStyle = "#ffffff";
-          ctx.font = "900 21px Inter, Helvetica, sans-serif";
-          ctx.fillText(truncate(ctx, "Counseling Hour", dayWidth - 10), centerX, middleY - 6);
-          
-          ctx.fillStyle = "#60a5fa";
-          ctx.font = "800 16px Inter, Helvetica, sans-serif";
-          ctx.fillText(truncate(ctx, rooms, dayWidth - 10), centerX, middleY + 20);
-        } else {
-          ctx.fillStyle = "#ffffff";
-          ctx.font = "900 21px Inter, Helvetica, sans-serif";
-          ctx.fillText(truncate(ctx, "Counseling Hour", dayWidth - 10), centerX, middleY + 7);
-        }
+          if (rooms) {
+            ctx.fillStyle = dayStyle.bar;
+            ctx.font = "900 21px Inter, Helvetica, sans-serif";
+            ctx.fillText(truncate(ctx, "Counseling Hour", dayWidth - 10), centerX, middleY - 6);
+            
+            ctx.fillStyle = dayStyle.bar + "cc";
+            ctx.font = "800 16px Inter, Helvetica, sans-serif";
+            ctx.fillText(truncate(ctx, rooms, dayWidth - 10), centerX, middleY + 20);
+          } else {
+            ctx.fillStyle = dayStyle.bar;
+            ctx.font = "900 21px Inter, Helvetica, sans-serif";
+            ctx.fillText(truncate(ctx, "Counseling Hour", dayWidth - 10), centerX, middleY + 7);
+          }
         
         ctx.textAlign = "left"; // reset
       } else {
