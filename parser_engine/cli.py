@@ -12,9 +12,22 @@ def main():
     
     # Registry of available parsers
     AVAILABLE_PARSERS = {}
+    
     try:
         from departments.swe.parser import SWERoutineParserV5
         AVAILABLE_PARSERS['swe'] = SWERoutineParserV5
+    except ImportError:
+        pass
+        
+    try:
+        from departments.fnb.parser import FNBRoutineParser
+        AVAILABLE_PARSERS['fnb'] = FNBRoutineParser
+    except ImportError:
+        pass
+        
+    try:
+        from departments.thm.parser import THMRoutineParser
+        AVAILABLE_PARSERS['thm'] = THMRoutineParser
     except ImportError:
         pass
         
@@ -32,6 +45,7 @@ def main():
         print(json.dumps({"error": f"EEE Import Error: {str(e)}", "traceback": traceback.format_exc()}))
         sys.exit(1)
         
+
     try:
         if department == "Auto Detect":
             errors = []
@@ -61,7 +75,13 @@ def main():
                 "cse": "cse",
                 "electrical and electronics": "eee",
                 "electrical and electronic engineering": "eee",
-                "eee": "eee"
+                "eee": "eee",
+                "finance and banking": "fnb",
+                "fnb": "fnb",
+                "finance": "fnb",
+                "tourism and hospitality management": "thm",
+                "thm": "thm",
+                "tourism": "thm"
             }
             dept_key = dept_map.get(department.lower(), department.lower())
             

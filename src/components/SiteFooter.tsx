@@ -96,7 +96,13 @@ export function SiteFooter({ showVisitorStats = false }: { showVisitorStats?: bo
             {config.footer.copyright}
           </p>
           <p className="flex items-center gap-1.5 opacity-90 font-medium">
-            Developed with <Heart className="h-3.5 w-3.5 text-red-500 fill-red-500" /> by Students
+            {config.footer.developedBy ? (
+              config.footer.developedBy
+            ) : (
+              <>
+                Developed with <Heart className="h-3.5 w-3.5 text-red-500 fill-red-500" /> by Students
+              </>
+            )}
           </p>
         </div>
       </div>

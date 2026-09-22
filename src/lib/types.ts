@@ -8,13 +8,13 @@ export type DayName =
   | "Saturday";
 
 export const DAY_ORDER: DayName[] = [
+  "Saturday",
   "Sunday",
   "Monday",
   "Tuesday",
   "Wednesday",
   "Thursday",
   "Friday",
-  "Saturday",
 ];
 
 /** Class routine or exam routine (mid / final). */
@@ -249,6 +249,7 @@ export interface SiteConfig {
     description: string;
     links: { label: string; url: string }[];
     copyright: string;
+    developedBy?: string;
   };
   messages: {
     loading: string;

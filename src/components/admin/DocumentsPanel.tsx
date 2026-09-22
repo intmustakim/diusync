@@ -36,6 +36,12 @@ async function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
 /** Turns technical failures into plain wording for the admin. */
 function friendlyMessage(error: unknown): string {
   const raw = error instanceof Error ? error.message : String(error ?? "");
+  
+  try {
+     const parsed = JSON.parse(raw);
+     if (parsed.error) return parsed.error;
+  } catch (e) {}
+
   if (/No AI API key/i.test(raw))
     return "Document reading is not switched on yet. Add an AI key, then try again.";
   if (/429|rate limit/i.test(raw))
@@ -198,7 +204,9 @@ export function DocumentsPanel({
 
       const formData = new FormData();
       formData.append("file", file);
-      formData.append("department", departmentId || "Auto Detect");
+      
+      const deptNameStr = departmentId ? (department.shortName || department.name) : "Auto Detect";
+      formData.append("department", deptNameStr);
 
       const response = await fetch("/api/process", {
         method: "POST",

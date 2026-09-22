@@ -7,8 +7,8 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
 export const metadata: Metadata = {
   title: {
-    default: "DIU Routine | Daffodil International University Class Schedule & Academic Dashboard",
-    template: "%s | DIUSync"
+    default: "DIU Routine | Daffodil University Class Schedule",
+    template: "%s | DIU Sync"
   },
   description: "Get the latest DIU class routine, academic schedule, empty rooms, faculty info, and student portal updates for Daffodil International University (DIU).",
   keywords: [
@@ -82,7 +82,7 @@ export const metadata: Metadata = {
     url: "https://diusync.com",
     title: "DIU Routine | Daffodil University Class Schedule",
     description: "Get the latest DIU class routine, academic schedule, empty rooms, faculty info, and student portal updates for Daffodil International University (DIU).",
-    siteName: "DIUSync",
+    siteName: "DIU Sync",
     images: [
       {
         url: "https://i.ibb.co/2YNMx5Nt/0d0936ac-fda2-4dd3-81ee-f70561418b42.png",
@@ -138,7 +138,7 @@ export default function RootLayout({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "WebSite",
-              "name": "DIUSync",
+              "name": "DIU Sync",
               "url": "https://diusync.com/",
               "potentialAction": {
                 "@type": "SearchAction",
@@ -154,7 +154,7 @@ export default function RootLayout({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "Organization",
-              "name": "DIUSync",
+              "name": "DIU Sync",
               "url": "https://diusync.com/",
               "logo": "https://i.ibb.co/2YNMx5Nt/0d0936ac-fda2-4dd3-81ee-f70561418b42.png",
               "sameAs": []

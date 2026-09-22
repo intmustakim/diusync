@@ -163,6 +163,7 @@ export function ContentPanel() {
         <h2 className="sm:col-span-2 text-sm font-semibold">Footer</h2>
         <Field label="Heading" value={draft.footer.heading} onChange={(v) => edit({ footer: { ...draft.footer, heading: v } })} />
         <Field label="Copyright" value={draft.footer.copyright} onChange={(v) => edit({ footer: { ...draft.footer, copyright: v } })} />
+        <Field label="Developed By" value={draft.footer.developedBy || ""} onChange={(v) => edit({ footer: { ...draft.footer, developedBy: v } })} />
         <div className="sm:col-span-2">
           <Field multiline label="Description" value={draft.footer.description} onChange={(v) => edit({ footer: { ...draft.footer, description: v } })} />
         </div>

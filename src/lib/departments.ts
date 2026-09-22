@@ -26,9 +26,25 @@ export function findDepartment(
   departments: Department[],
   id: string | null | undefined,
 ): Department {
-  return (
-    departments.find((item) => item.id === id) ??
-    departments[0] ??
-    DEFAULT_DEPARTMENT
+  if (!id) return departments[0] ?? DEFAULT_DEPARTMENT;
+  
+  const searchId = id.trim().toLowerCase();
+  
+  // 1. Exact match
+  const exact = departments.find((item) => item.id === id);
+  if (exact) return exact;
+
+  // 2. Case-insensitive ID match
+  const caseInsensitive = departments.find((item) => item.id.toLowerCase() === searchId);
+  if (caseInsensitive) return caseInsensitive;
+
+  // 3. Short name or name match
+  const nameMatch = departments.find(
+    (item) => 
+      item.shortName.toLowerCase() === searchId || 
+      item.name.toLowerCase() === searchId
   );
+  if (nameMatch) return nameMatch;
+
+  return departments[0] ?? DEFAULT_DEPARTMENT;
 }

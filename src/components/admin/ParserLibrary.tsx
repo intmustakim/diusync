@@ -36,6 +36,28 @@ export function ParserLibraryPanel() {
       confidence: 95.8,
       path: "parser_engine/departments/eee/parser.py",
       schema: { boundary_boxes: true, merged_cells: "newline_split" }
+    },
+    {
+      parserId: "FNB_ROUTINE_V1",
+      department: "FNB",
+      documentType: "excel",
+      version: 1,
+      layoutType: "grid",
+      status: "active",
+      confidence: 99.0,
+      path: "parser_engine/departments/fnb/parser.py",
+      schema: { row_offset: 3, merged_cells: "expand", columns: ["day", "time", "room", "course", "faculty", "batch"] }
+    },
+    {
+      parserId: "THM_ROUTINE_V2",
+      department: "THM",
+      documentType: "pdf",
+      version: 2,
+      layoutType: "grid",
+      status: "active",
+      confidence: 96.5,
+      path: "parser_engine/departments/thm/parser.py",
+      schema: { boundary_boxes: false, text_extract: true, merged_cells: "newline_split" }
     }
   ]);
   

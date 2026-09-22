@@ -187,18 +187,24 @@ function RoutineMatcherContent() {
   return (
     <div className="flex min-h-screen flex-col">
       <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-8 sm:py-12">
-        <div className="text-center mb-10">
-          <h1 className="text-3xl font-black tracking-tight sm:text-5xl">
+        <div className="text-center mb-12 relative">
+          <div className="absolute inset-0 -z-10 flex items-center justify-center opacity-20 blur-3xl pointer-events-none">
+            <div className="h-32 w-64 rounded-full bg-primary/40 mix-blend-screen" />
+            <div className="h-32 w-64 rounded-full bg-blue-500/40 mix-blend-screen -ml-16" />
+          </div>
+          <h1 className="text-4xl font-extrabold tracking-tight sm:text-6xl bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/60 mb-4">
             Routine Matcher
           </h1>
-          <p className="mt-3 text-muted-foreground">
+          <p className="mt-4 text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto">
             Find common free times across multiple sections or teachers for group study or meetings.
           </p>
         </div>
 
-        <div className="rounded-3xl border border-border bg-card p-6 shadow-sm mb-10">
-          <h2 className="mb-4 text-lg font-bold flex items-center gap-2">
-            <Users className="h-5 w-5 text-primary" />
+        <div className="rounded-3xl border border-border/50 bg-card/40 backdrop-blur-xl p-6 sm:p-8 shadow-xl mb-12">
+          <h2 className="mb-5 text-xl font-extrabold flex items-center gap-2">
+            <div className="p-2 rounded-xl bg-primary/10">
+              <Users className="h-5 w-5 text-primary" />
+            </div>
             Participants
           </h2>
           
@@ -250,7 +256,7 @@ function RoutineMatcherContent() {
                   Search Section or Teacher...
                 </Button>
               </PopoverTrigger>
-              <PopoverContent className="w-[300px] sm:w-[400px] p-0" align="start">
+              <PopoverContent className="w-[calc(100vw-3rem)] sm:w-[400px] p-0 shadow-2xl rounded-2xl border-border/50 overflow-hidden" align="start">
                 <Command>
                   <CommandInput placeholder="Search..." />
                   <CommandList>
@@ -290,17 +296,19 @@ function RoutineMatcherContent() {
           {loading ? (
             <p className="text-center text-muted-foreground py-10">Loading routines...</p>
           ) : participants.length < 2 ? (
-            <div className="rounded-2xl border border-border bg-card/50 p-10 text-center">
-              <CalendarClock className="mx-auto h-12 w-12 text-muted-foreground/50 mb-4" />
-              <h3 className="text-xl font-bold">Select more participants</h3>
-              <p className="text-muted-foreground mt-2 text-sm">
+            <div className="rounded-3xl border border-dashed border-border/60 bg-card/20 p-12 text-center backdrop-blur-sm">
+              <div className="mx-auto h-16 w-16 rounded-full bg-muted/50 flex items-center justify-center mb-5 shadow-inner">
+                <CalendarClock className="h-8 w-8 text-muted-foreground/60" />
+              </div>
+              <h3 className="text-2xl font-bold tracking-tight">Select more participants</h3>
+              <p className="text-muted-foreground mt-3 text-sm max-w-md mx-auto">
                 Add at least two sections or teachers to find their common free times.
               </p>
             </div>
           ) : freeTimes && Object.keys(freeTimes).length === 0 ? (
-            <div className="rounded-2xl border border-warning/40 bg-warning/10 p-10 text-center text-warning">
-              <h3 className="text-xl font-bold">No Common Free Time</h3>
-              <p className="mt-2 text-sm">
+            <div className="rounded-3xl border border-warning/30 bg-warning/5 p-12 text-center text-warning backdrop-blur-sm shadow-inner">
+              <h3 className="text-2xl font-bold">No Common Free Time</h3>
+              <p className="mt-3 text-sm opacity-80 max-w-md mx-auto">
                 There are no 1.5-hour slots where all selected participants are free.
               </p>
             </div>
@@ -311,9 +319,10 @@ function RoutineMatcherContent() {
                 if (!slots || slots.length === 0) return null;
 
                 return (
-                  <div key={day} className="rounded-2xl border border-border bg-card overflow-hidden">
-                    <div className="bg-muted/50 px-5 py-3 border-b border-border">
-                      <h3 className="font-bold text-lg">{day}</h3>
+                  <div key={day} className="rounded-3xl border border-border/50 bg-card/30 backdrop-blur-md overflow-hidden shadow-lg hover:shadow-xl hover:border-primary/30 transition-all duration-300">
+                    <div className="bg-muted/30 px-6 py-4 border-b border-border/50 flex items-center gap-3">
+                      <div className="h-8 w-1 rounded-full bg-primary" />
+                      <h3 className="font-extrabold text-xl tracking-tight">{day}</h3>
                     </div>
                     <div className="p-5 flex flex-wrap gap-3">
                       {slots.map(slot => (

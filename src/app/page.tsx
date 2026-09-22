@@ -32,8 +32,8 @@ export default function Home() {
   useTrackVisit();
   const { departments } = useDepartments();
   const [selected, setSelected] = useState<string | null>("");
-  const department = selected ? findDepartment(departments, selected) : null;
-  const { versionId, kind, examLabel, examEndsAt } = useLiveRoutine(department?.id ?? "");
+  const department = findDepartment(departments, selected);
+  const { versionId, kind, examLabel, examEndsAt } = useLiveRoutine(department.id);
   const { directory } = useDirectory(versionId);
   const { classes } = useAllClasses(versionId);
   const teachers = useMemo(() => collectTeachers(classes), [classes]);
@@ -169,7 +169,7 @@ export default function Home() {
                 ctaText={config.homepage.ctaText}
                 directory={directory}
                 departments={departments}
-                department={selected || ""}
+                department={department.id}
                 teachers={teachers}
                 globalTeachers={globalTeachers}
                 onDepartmentChange={setSelected}
