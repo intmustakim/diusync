@@ -142,6 +142,7 @@ export function ContributorsPanel() {
                       name: contributor.name || "",
                       role: contributor.role || "",
                       description: contributor.description || "",
+                      imageUrl: contributor.imageUrl || "",
                       linkedinUrl: contributor.linkedinUrl || "",
                       githubUrl: contributor.githubUrl || "",
                       portfolioUrl: contributor.portfolioUrl || "",
