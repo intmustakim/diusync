@@ -9,7 +9,7 @@ import {
   useDepartments,
   useVersionsMeta,
 } from "@/lib/db";
-import { findDepartment } from "@/lib/departments";
+import { findDepartment, formatDeptName } from "@/lib/departments";
 import { AdminButton, Card, Panel } from "./ui";
 import { VersionEditor } from "./VersionEditor";
 
@@ -68,7 +68,7 @@ export function VersionsPanel() {
                 : "border border-border bg-card hover:bg-secondary"
             }`}
           >
-            {item.shortName || item.name}
+            {formatDeptName(item)}
           </button>
         ))}
       </div>

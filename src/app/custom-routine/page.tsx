@@ -4,6 +4,7 @@ import { useState, useMemo, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { usePersonalization } from "@/hooks/use-personalization";
 import { useDepartments, useLiveVersionId, useDirectory, useClasses, useCourseMappings } from "@/lib/db";
+import { formatDeptName } from "@/lib/departments";
 import { ClassEntry, DayName, DAY_ORDER } from "@/lib/types";
 import { findDepartment } from "@/lib/departments";
 import { ChevronLeft, Plus, Trash2, Save, Search, BookOpen, Clock, MapPin, User, CheckCircle2, Blocks, LayoutGrid, List } from "lucide-react";
@@ -194,7 +195,7 @@ export default function CustomRoutineBuilder() {
                     className="bg-background border border-border/50 rounded-xl px-3 py-2.5 text-sm focus:ring-2 focus:ring-primary/20 outline-none transition-all font-semibold appearance-none"
                   >
                     {departments.map(d => (
-                      <option key={d.id} value={d.id}>{d.shortName || d.name}</option>
+                      <option key={d.id} value={d.id}>{formatDeptName(d)}</option>
                     ))}
                   </select>
                 </div>

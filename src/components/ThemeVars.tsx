@@ -1,27 +1,11 @@
-import { useEffect } from "react";
-import { useSiteConfig } from "@/lib/db";
+"use client";
 
-const MAP: Record<string, string> = {
-  primary: "--primary",
-  secondary: "--secondary",
-  accent: "--accent",
-  background: "--background",
-  foreground: "--foreground",
-  radius: "--radius",
-};
+import { useSiteConfig } from "@/lib/db";
+import { useEffect } from "react";
 
 /** Applies the admin-managed theme values from Firebase as CSS variables. */
 export function ThemeVars() {
   const { config } = useSiteConfig();
-
-  useEffect(() => {
-    const root = document.documentElement;
-    for (const [key, cssVar] of Object.entries(MAP)) {
-      const value = (config.theme as Record<string, string>)[key];
-      if (value && value.trim()) root.style.setProperty(cssVar, value.trim());
-      else root.style.removeProperty(cssVar);
-    }
-  }, [config.theme]);
 
   useEffect(() => {
     const href = config.branding.faviconUrl;
@@ -35,5 +19,27 @@ export function ThemeVars() {
     link.href = href;
   }, [config.branding.faviconUrl]);
 
-  return null;
+  if (!config.theme || !config.theme.light || !config.theme.dark) return null;
+
+  const { light, dark, radius } = config.theme;
+
+  const buildVars = (modeObj: Record<string, string>) => {
+    if (!modeObj) return "";
+    return Object.entries(modeObj)
+      .filter(([_, v]) => v && v.trim())
+      .map(([k, v]) => `--${k}: ${v.trim()};`)
+      .join("\n      ");
+  };
+
+  const css = `
+    :root {
+      ${buildVars(light)}
+      ${radius ? `--radius: ${radius.trim()};` : ""}
+    }
+    .dark {
+      ${buildVars(dark)}
+    }
+  `;
+
+  return <style dangerouslySetInnerHTML={{ __html: css }} />;
 }

@@ -4,7 +4,7 @@ import { toast } from "sonner";
 import { AlertTriangle, Check, X } from "lucide-react";
 import { db } from "@/lib/firebase";
 import { dbWrite, useDepartments } from "@/lib/db";
-import { findDepartment } from "@/lib/departments";
+import { findDepartment, formatDeptName } from "@/lib/departments";
 import {
   computeExamEndsAt,
   confidenceLabel,
@@ -234,7 +234,7 @@ export function ReviewPanel({
           >
             {departments.map((item) => (
               <option key={item.id} value={item.id}>
-                {item.shortName ? `${item.shortName} — ${item.name}` : item.name}
+                {formatDeptName(item)}
               </option>
             ))}
           </select>

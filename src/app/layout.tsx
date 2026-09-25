@@ -118,6 +118,8 @@ import { GlobalHeader } from "@/components/GlobalHeader";
 import { SplashScreen } from "@/components/SplashScreen";
 import { NotificationManager } from "@/components/NotificationManager";
 
+import { ThemeVars } from "@/components/ThemeVars";
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -168,6 +170,7 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <LanguageProvider>
+            <ThemeVars />
             <PreferencesProvider>
               <SplashScreen>
                 <div className="flex min-h-screen flex-col">

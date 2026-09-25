@@ -15,7 +15,7 @@ import {
 import type { User } from "firebase/auth";
 import { db, storage } from "@/lib/firebase";
 import { dbWrite, useDbValue, useDepartments, useDocuments } from "@/lib/db";
-import { findDepartment } from "@/lib/departments";
+import { findDepartment, formatDeptName } from "@/lib/departments";
 import { parseDocument } from "@/lib/parse-document";
 import { extractRoutineChunk, type AiExtractionResult } from "@/lib/ai.functions";
 import { buildDraft, type Draft } from "@/lib/routine-build";
@@ -205,7 +205,7 @@ export function DocumentsPanel({
       const formData = new FormData();
       formData.append("file", file);
       
-      const deptNameStr = departmentId ? (department.shortName || department.name) : "Auto Detect";
+      const deptNameStr = departmentId ? department.id : "Auto Detect";
       formData.append("department", deptNameStr);
 
       const response = await fetch("/api/process", {
@@ -357,7 +357,7 @@ export function DocumentsPanel({
                 <option value="">Auto Detect (Recommended)</option>
                 {departments.map((item) => (
                   <option key={item.id} value={item.id}>
-                    {item.shortName ? `${item.shortName} — ${item.name}` : item.name}
+                    {formatDeptName(item)}
                   </option>
                 ))}
               </select>

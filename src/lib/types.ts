@@ -268,11 +268,20 @@ export interface SiteConfig {
     ogDescription: string;
   };
   theme: {
-    primary: string;
-    secondary: string;
-    accent: string;
-    background: string;
-    foreground: string;
+    light: {
+      primary: string;
+      secondary: string;
+      accent: string;
+      background: string;
+      foreground: string;
+    };
+    dark: {
+      primary: string;
+      secondary: string;
+      accent: string;
+      background: string;
+      foreground: string;
+    };
     radius: string;
   };
   maintenance?: {

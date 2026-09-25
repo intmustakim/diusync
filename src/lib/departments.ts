@@ -13,6 +13,17 @@ export const DEFAULT_DEPARTMENT: Department = {
   order: 0,
 };
 
+export function formatDeptName(dept: Department): string {
+  const short = dept.shortName || dept.id.toUpperCase();
+  const name = dept.name || dept.id;
+  if (short.toLowerCase() === name.toLowerCase()) return name;
+  if (name.toLowerCase().startsWith(`${short.toLowerCase()} - `) || 
+      name.toLowerCase().startsWith(`${short.toLowerCase()} — `)) {
+    return name;
+  }
+  return `${short} — ${name}`;
+}
+
 export function departmentSlug(value: string): string {
   return value
     .trim()

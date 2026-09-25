@@ -3,6 +3,7 @@ import { Card, Panel, AdminButton, Field, SelectField } from "./ui";
 import { UploadCloud, Search, Loader2, Plus, Trash2, Mail, Phone, Link2 } from "lucide-react";
 import { toast } from "sonner";
 import { useTeachers, dbWrite, useDepartments } from "@/lib/db";
+import { formatDeptName } from "@/lib/departments";
 import { findDepartment } from "@/lib/departments";
 import type { Teacher } from "@/lib/types";
 import type { AdminRole } from "@/lib/auth";
@@ -116,7 +117,7 @@ export function FacultyPanel({ role }: { role: AdminRole }) {
         const needsSync = updatedTeachers.some(t => t.department === dept.id && !t.designation);
         if (!needsSync) continue;
 
-        toast.info(`Fetching designations for ${dept.shortName || dept.name}...`);
+        toast.info(`Fetching designations for ${formatDeptName(dept)}...`);
         const res = await fetch(`/api/scrape-designations?dept=${dept.id}`);
         if (!res.ok) continue;
 
@@ -259,7 +260,7 @@ export function FacultyPanel({ role }: { role: AdminRole }) {
                 label="Department" 
                 value={uploadDept} 
                 onChange={setUploadDept} 
-                options={departments.map(d => ({ label: d.shortName || d.name, value: d.id }))} 
+                options={departments.map(d => ({ label: formatDeptName(d), value: d.id }))} 
               />
               <AdminButton 
                 className="w-full justify-center" 
@@ -300,7 +301,7 @@ export function FacultyPanel({ role }: { role: AdminRole }) {
                 >
                   <option value="">All Departments</option>
                   {departments.map(d => (
-                    <option key={d.id} value={d.id}>{d.shortName || d.name}</option>
+                    <option key={d.id} value={d.id}>{formatDeptName(d)}</option>
                   ))}
                 </select>
               </div>
@@ -402,7 +403,7 @@ export function FacultyPanel({ role }: { role: AdminRole }) {
                   label="Department" 
                   value={formData.department} 
                   onChange={v => setFormData({...formData, department: v})} 
-                  options={departments.map(d => ({ label: d.shortName || d.name, value: d.id }))} 
+                  options={departments.map(d => ({ label: formatDeptName(d), value: d.id }))} 
                 />
               </div>
               <div className="grid grid-cols-2 gap-3">

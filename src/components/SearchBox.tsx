@@ -5,7 +5,7 @@ import { toast } from "sonner";
 import { AnimatePresence, motion } from "framer-motion";
 import { Search, ArrowRight, Layers, Building2, UserRound, AlertCircle } from "lucide-react";
 import { parseSearchQuery } from "@/lib/normalize";
-import type { Department } from "@/lib/departments";
+import { type Department, formatDeptName } from "@/lib/departments";
 import { matchTeachers, type TeacherSummary } from "@/lib/teachers";
 
 import type { Teacher } from "@/lib/types";
@@ -123,6 +123,58 @@ export function SearchBox({
     return out.slice(0, 8);
   }, [value, directory, teachers, globalTeachers]);
 
+  const dynamicChips = useMemo<string[]>(() => {
+    const q = value.trim().toUpperCase();
+
+    // 1. If empty, show recent batches for the department
+    if (!q) {
+      if (!department || department === "All" || Object.keys(directory).length === 0) {
+        return examples;
+      }
+      const batches = Object.keys(directory).sort((a, b) => {
+         const numA = parseInt(a.replace(/[^0-9]/g, "")) || 0;
+         const numB = parseInt(b.replace(/[^0-9]/g, "")) || 0;
+         return numB - numA;
+      });
+      return batches.slice(0, 5);
+    }
+
+    // 2. If typing, derive from suggestions
+    const chips = new Set<string>();
+
+    const batchSugs = suggestions.filter(s => s.kind === "batch") as Array<{kind: "batch", batch: string, section: string | null, sections: string[]}>;
+    if (batchSugs.length > 0) {
+      for (const b of batchSugs) {
+        if (b.sections && b.sections.length > 0) {
+           for (const sec of b.sections) {
+             const chipStr = `${b.batch}${sec}`;
+             if (chipStr.toUpperCase().includes(q) || q === b.batch.toUpperCase()) {
+                chips.add(chipStr);
+             }
+           }
+        } else {
+           chips.add(b.batch);
+        }
+      }
+    }
+
+    const teacherSugs = suggestions.filter(s => s.kind === "teacher" || s.kind === "global_teacher") as Array<{kind: "teacher" | "global_teacher", teacher: any}>;
+    if (teacherSugs.length > 0) {
+      for (const t of teacherSugs) {
+        if (t.teacher.initial) {
+          chips.add(t.teacher.initial);
+        }
+      }
+    }
+
+    const arr = Array.from(chips);
+    if (arr.length > 0) {
+      return arr.slice(0, 5);
+    }
+
+    return examples;
+  }, [value, department, directory, suggestions, examples]);
+
   const go = (suggestion?: Suggestion) => {
     const picked = suggestion ?? suggestions[highlight] ?? suggestions[0];
     
@@ -182,10 +234,10 @@ export function SearchBox({
       <div className="flex flex-col gap-1.5 rounded-2xl border border-border bg-card p-1.5 shadow-[var(--shadow-lift)] lg:flex-row lg:items-center lg:gap-2 lg:p-2">
         <div className="flex items-center gap-2 lg:w-56 min-w-0">
           <Select value={department || "All"} onValueChange={(val) => onDepartmentChange(val === "All" ? "" : val)}>
-            <SelectTrigger className="w-full h-12 bg-secondary/60 border-none font-semibold focus:ring-0 [&>span]:truncate [&>span]:flex-1 [&>span]:text-left">
-              <div className="flex items-center gap-2 overflow-hidden flex-1 min-w-0">
+            <SelectTrigger className="w-full h-12 bg-secondary/60 border-none font-semibold focus:ring-0">
+              <div className="flex items-center gap-2 overflow-hidden flex-1">
                 <Building2 className="h-4 w-4 shrink-0 text-primary" />
-                <span className="truncate flex-1 text-left min-w-0">
+                <span className="truncate text-left">
                   <SelectValue placeholder="All Departments" />
                 </span>
               </div>
@@ -194,7 +246,7 @@ export function SearchBox({
               <SelectItem value="All">All Departments</SelectItem>
               {departments.map((item) => (
                 <SelectItem key={item.id} value={item.id}>
-                  {item.shortName ? `${item.shortName} — ${item.name}` : item.name}
+                  {formatDeptName(item)}
                 </SelectItem>
               ))}
             </SelectContent>
@@ -257,17 +309,17 @@ export function SearchBox({
       </AnimatePresence>
 
       <div className="mt-3 sm:mt-4 flex flex-wrap items-center gap-2">
-        {examples.map((example) => (
+        {dynamicChips.map((chip) => (
           <button
-            key={example}
+            key={chip}
             onClick={() => {
-              setValue(example);
+              setValue(chip);
               setOpen(true);
               inputRef.current?.focus();
             }}
             className="rounded-full border border-border bg-card px-3 py-1 text-xs font-medium text-muted-foreground transition-colors hover:border-primary hover:text-foreground"
           >
-            {example}
+            {chip}
           </button>
         ))}
       </div>

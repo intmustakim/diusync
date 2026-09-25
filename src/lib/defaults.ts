@@ -92,12 +92,21 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
       "Find your DIU class routine instantly by department, batch, section or teacher.",
   },
   theme: {
-    primary: "",
-    secondary: "",
-    accent: "",
-    background: "",
-    foreground: "",
-    radius: "",
+    light: {
+      primary: "oklch(0.55 0.2 260)",
+      secondary: "oklch(0.96 0.005 260)",
+      accent: "oklch(0.96 0.005 260)",
+      background: "oklch(1 0 0)",
+      foreground: "oklch(0.145 0.005 260)",
+    },
+    dark: {
+      primary: "oklch(0.65 0.2 260)",
+      secondary: "oklch(0.22 0.01 260)",
+      accent: "oklch(0.25 0.02 260)",
+      background: "oklch(0.145 0.005 260)",
+      foreground: "oklch(0.98 0 0)",
+    },
+    radius: "0.875rem",
   },
   maintenance: {
     enabled: false,

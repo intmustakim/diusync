@@ -106,11 +106,72 @@ export function useSiteConfig(): { config: SiteConfig; loading: boolean; error: 
     merged.search.placeholder = t(merged.search.placeholder);
     merged.about.description = t(merged.about.description);
     
+    // Auto-migrate legacy theme
+    if (merged.theme && typeof (merged.theme as any).primary === "string") {
+      const legacyTheme = merged.theme as any;
+      merged.theme = {
+        light: {
+          primary: legacyTheme.primary || "",
+          secondary: legacyTheme.secondary || "",
+          accent: legacyTheme.accent || "",
+          background: legacyTheme.background || "",
+          foreground: legacyTheme.foreground || "",
+        },
+        dark: {
+          primary: legacyTheme.primary || "",
+          secondary: legacyTheme.secondary || "",
+          accent: legacyTheme.accent || "",
+          background: legacyTheme.background || "",
+          foreground: legacyTheme.foreground || "",
+        },
+        radius: legacyTheme.radius || "",
+      };
+    }
+
+    // Fallback any empty strings to DEFAULT_SITE_CONFIG
+    if (merged.theme) {
+      if (merged.theme.light) {
+        for (const key of Object.keys(merged.theme.light) as (keyof typeof merged.theme.light)[]) {
+          if (!merged.theme.light[key]) {
+            merged.theme.light[key] = DEFAULT_SITE_CONFIG.theme.light[key];
+          }
+        }
+      }
+      if (merged.theme.dark) {
+        for (const key of Object.keys(merged.theme.dark) as (keyof typeof merged.theme.dark)[]) {
+          if (!merged.theme.dark[key]) {
+            merged.theme.dark[key] = DEFAULT_SITE_CONFIG.theme.dark[key];
+          }
+        }
+      }
+      if (!merged.theme.radius) {
+        merged.theme.radius = DEFAULT_SITE_CONFIG.theme.radius;
+      }
+    }
+
     return merged as SiteConfig;
   }, [data, t]);
 
   return { config, loading, error };
 }
+
+const KNOWN_DEPARTMENTS: Record<string, string> = {
+  swe: "Software Engineering",
+  cse: "Computer Science and Engineering",
+  eee: "Electrical and Electronic Engineering",
+  ce: "Civil Engineering",
+  te: "Textile Engineering",
+  thm: "Tourism and Hospitality Management",
+  "f-b": "Food & Beverage",
+  fnb: "Food & Beverage",
+  english: "English",
+  law: "Law",
+  bba: "Business Administration",
+  pharmacy: "Pharmacy",
+  jmc: "Journalism and Mass Communication",
+  nfe: "Nutrition and Food Engineering",
+  architecture: "Architecture",
+};
 
 /** Every department that has been added in the control room. */
 export function useDepartments(): { departments: Department[]; loading: boolean } {
@@ -118,16 +179,28 @@ export function useDepartments(): { departments: Department[]; loading: boolean 
     "departments",
   );
   const departments = useMemo(() => {
-    const list = Object.entries(data ?? {}).map(([id, value]) => ({
-      id,
-      name: value?.name ?? id,
-      shortName: value?.shortName ?? "",
-      order: value?.order ?? 0,
-    }));
+    const list = Object.entries(data ?? {}).map(([id, value]) => {
+      const short = (value?.shortName || id).toUpperCase();
+      let name = value?.name ?? id;
+      
+      const known = KNOWN_DEPARTMENTS[id.toLowerCase()];
+      if (name.toLowerCase() === id.toLowerCase() && known) {
+        name = known;
+      }
+      
+      return {
+        id,
+        name: name,
+        shortName: short,
+        order: value?.order ?? 0,
+      };
+    });
     if (list.length === 0) return [DEFAULT_DEPARTMENT];
-    return list.sort(
-      (a, b) => (a.order ?? 0) - (b.order ?? 0) || a.name.localeCompare(b.name),
-    );
+    return list.sort((a, b) => {
+      if (a.id.toLowerCase() === "swe" && b.id.toLowerCase() !== "swe") return -1;
+      if (b.id.toLowerCase() === "swe" && a.id.toLowerCase() !== "swe") return 1;
+      return (a.order ?? 0) - (b.order ?? 0) || a.name.localeCompare(b.name);
+    });
   }, [data]);
   return { departments, loading };
 }

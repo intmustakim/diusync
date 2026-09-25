@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useAdminUsers, dbWrite, type AdminUserRecord } from "@/lib/db";
 import { useDepartments } from "@/lib/db";
+import { formatDeptName } from "@/lib/departments";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -209,11 +210,14 @@ export default function UsersPanel() {
                           <span className="text-muted-foreground text-sm">All Departments</span>
                         ) : admin.departments && admin.departments.length > 0 ? (
                           <div className="flex flex-wrap gap-1">
-                            {admin.departments.map(d => (
-                              <Badge key={d} variant="outline" className="text-xs">
-                                {departments.find(dept => dept.id === d)?.name || d}
-                              </Badge>
-                            ))}
+                            {admin.departments.map(d => {
+                              const deptObj = departments.find(dept => dept.id === d);
+                              return (
+                                <Badge key={d} variant="outline" className="text-xs">
+                                  {deptObj ? formatDeptName(deptObj) : d}
+                                </Badge>
+                              );
+                            })}
                           </div>
                         ) : (
                           <span className="text-muted-foreground text-sm italic">None</span>
@@ -327,7 +331,7 @@ export default function UsersPanel() {
                             onCheckedChange={() => toggleDept(dept.id)}
                           />
                           <Label htmlFor={`dept-${dept.id}`} className="font-normal cursor-pointer text-sm">
-                            {dept.name}
+                            {formatDeptName(dept)}
                           </Label>
                         </div>
                       ))}

@@ -9,7 +9,7 @@ import {
   useDirectory,
   useVersionsMeta,
 } from "@/lib/db";
-import { findDepartment } from "@/lib/departments";
+import { findDepartment, formatDeptName } from "@/lib/departments";
 import { detectConflicts } from "@/lib/routine-build";
 import { DAY_ORDER } from "@/lib/types";
 import type { ClassEntry } from "@/lib/types";
@@ -85,7 +85,7 @@ export function RoutineManagerPanel({ role }: { role: AdminRole }) {
           >
             {departments.map((item) => (
               <option key={item.id} value={item.id}>
-                {item.shortName ? `${item.shortName} — ${item.name}` : item.name}
+                {formatDeptName(item)}
               </option>
             ))}
           </select>

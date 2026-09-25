@@ -3,6 +3,7 @@ import { Card, Panel, AdminButton, Field, SelectField } from "./ui";
 import { UploadCloud, Loader2, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { useCourseMappings, dbWrite, useDepartments } from "@/lib/db";
+import { formatDeptName } from "@/lib/departments";
 import { findDepartment } from "@/lib/departments";
 
 export function CoursesPanel() {
@@ -211,7 +212,7 @@ export function CoursesPanel() {
                 label="Target Department" 
                 value={departmentId} 
                 onChange={setDepartmentId} 
-                options={departments.map(d => ({ label: d.shortName || d.name, value: d.id }))} 
+                options={departments.map(d => ({ label: formatDeptName(d), value: d.id }))} 
               />
               <AdminButton 
                 className="w-full justify-center" 

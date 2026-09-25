@@ -5,6 +5,26 @@ import { dbWrite, useSiteConfig } from "@/lib/db";
 import type { SiteConfig } from "@/lib/types";
 import { AdminButton, Card, Field, Panel } from "./ui";
 
+function ColorField({ label, value, onChange }: { label: string; value: string; onChange: (v: string) => void }) {
+  const isHex = value.startsWith("#") && (value.length === 7 || value.length === 4);
+  return (
+    <div className="flex items-end gap-3">
+      <div className="flex-1">
+        <Field label={label} value={value} onChange={onChange} />
+      </div>
+      <div className="mb-1 relative h-9 w-9 rounded-lg border border-border overflow-hidden flex-shrink-0" style={{ background: value || 'transparent' }}>
+        <input 
+          type="color" 
+          value={isHex ? value : "#000000"} 
+          onChange={(e) => onChange(e.target.value)} 
+          className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+          title="Pick a color (hex)"
+        />
+      </div>
+    </div>
+  );
+}
+
 export function AppearancePanel() {
   const { config } = useSiteConfig();
   const [theme, setTheme] = useState<SiteConfig["theme"]>(config.theme);
@@ -39,29 +59,45 @@ export function AppearancePanel() {
       }
     >
       <Card className="grid gap-4 sm:grid-cols-2">
-        <h2 className="sm:col-span-2 text-sm font-semibold">
-          Colours (any CSS colour, e.g. oklch(0.3 0.1 260) or #123456)
-        </h2>
-        {(Object.keys(theme) as (keyof SiteConfig["theme"])[]).map((key) => (
-          <div key={key} className="flex items-end gap-3">
-            <div className="flex-1">
-              <Field
-                label={key}
-                value={theme[key]}
-                onChange={(v) => {
-                  setDirty(true);
-                  setTheme({ ...theme, [key]: v });
-                }}
-              />
-            </div>
-            {key !== "radius" ? (
-              <span
-                className="mb-1 h-9 w-9 rounded-lg border border-border"
-                style={{ background: theme[key] }}
-              />
-            ) : null}
-          </div>
+        <h2 className="sm:col-span-2 text-sm font-semibold">Light Mode Colours</h2>
+        {(Object.keys(theme?.light || {}) as (keyof SiteConfig["theme"]["light"])[]).map((key) => (
+          <ColorField 
+            key={`light-${key}`} 
+            label={key} 
+            value={theme.light[key] || ""} 
+            onChange={(v) => {
+              setDirty(true);
+              setTheme({ ...theme, light: { ...theme.light, [key]: v } });
+            }} 
+          />
         ))}
+      </Card>
+
+      <Card className="grid gap-4 sm:grid-cols-2">
+        <h2 className="sm:col-span-2 text-sm font-semibold">Dark Mode Colours</h2>
+        {(Object.keys(theme?.dark || {}) as (keyof SiteConfig["theme"]["dark"])[]).map((key) => (
+          <ColorField 
+            key={`dark-${key}`} 
+            label={key} 
+            value={theme.dark[key] || ""} 
+            onChange={(v) => {
+              setDirty(true);
+              setTheme({ ...theme, dark: { ...theme.dark, [key]: v } });
+            }} 
+          />
+        ))}
+      </Card>
+
+      <Card className="grid gap-4 sm:grid-cols-2">
+        <h2 className="sm:col-span-2 text-sm font-semibold">Global Settings</h2>
+        <Field
+          label="Radius"
+          value={theme?.radius || ""}
+          onChange={(v) => {
+            setDirty(true);
+            setTheme({ ...theme, radius: v });
+          }}
+        />
       </Card>
 
       <Card className="grid gap-4 sm:grid-cols-2">

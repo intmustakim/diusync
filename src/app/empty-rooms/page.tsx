@@ -3,7 +3,8 @@
 import { useMemo, useState } from "react";
 
 import { SiteFooter } from "@/components/SiteFooter";
-import { useGlobalLiveVersionIds, useAllGlobalClasses, useSiteConfig } from "@/lib/db";
+import { useGlobalLiveVersionIds, useAllGlobalClasses, useSiteConfig, useDepartments } from "@/lib/db";
+import { formatDeptName } from "@/lib/departments";
 import { DAY_ORDER } from "@/lib/types";
 import { timeToMinutes, formatTime, todayName } from "@/lib/normalize";
 import { Search, MapPin, Building, AlertTriangle } from "lucide-react";
@@ -31,6 +32,7 @@ export default function EmptyRoomsPage() {
   const { config } = useSiteConfig();
   const { versionIds, loading: versionLoading } = useGlobalLiveVersionIds();
   const { classes, loading: classesLoading } = useAllGlobalClasses(versionIds);
+  const { departments } = useDepartments();
 
   const [selectedDay, setSelectedDay] = useState<string>(todayName());
   const [selectedTimeIndex, setSelectedTimeIndex] = useState<string>("0");
@@ -53,7 +55,11 @@ export default function EmptyRoomsPage() {
       }
     });
     
-    const depts = Array.from(uniqueDepts).sort();
+    const depts = Array.from(uniqueDepts).sort((a, b) => {
+      if (a.toLowerCase() === "swe" && b.toLowerCase() !== "swe") return -1;
+      if (b.toLowerCase() === "swe" && a.toLowerCase() !== "swe") return 1;
+      return a.localeCompare(b);
+    });
     
     const all = Array.from(roomDepts.keys())
       .filter(r => selectedDepartment === "all" || roomDepts.get(r)!.has(selectedDepartment))
@@ -104,9 +110,13 @@ export default function EmptyRoomsPage() {
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="all">All Departments</SelectItem>
-                  {allDepartments.map(dept => (
-                    <SelectItem key={dept} value={dept}>{dept}</SelectItem>
-                  ))}
+                  {allDepartments.map(dept => {
+                    const fullDept = departments.find(d => d.id === dept);
+                    const name = fullDept ? formatDeptName(fullDept) : dept.toUpperCase();
+                    return (
+                      <SelectItem key={dept} value={dept}>{name}</SelectItem>
+                    );
+                  })}
                 </SelectContent>
               </Select>
             </div>

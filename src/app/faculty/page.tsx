@@ -6,6 +6,7 @@ import { Search, Mail, Phone, User, GraduationCap, Building2 } from "lucide-reac
 
 import { SiteFooter } from "@/components/SiteFooter";
 import { useTeachers, useDepartments } from "@/lib/db";
+import { formatDeptName } from "@/lib/departments";
 import type { Teacher } from "@/lib/types";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -52,7 +53,7 @@ export default function FacultyPage() {
       const found = departments.find(d => d.id === deptId || d.shortName === deptId);
       return {
         id: deptId,
-        label: found ? (found.shortName || found.name) : deptId
+        label: found ? formatDeptName(found) : deptId
       };
     });
   }, [teachers, departments]);

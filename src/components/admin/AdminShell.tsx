@@ -51,7 +51,7 @@ import {
   useDocuments,
   useVersionsMeta,
 } from "@/lib/db";
-import { findDepartment } from "@/lib/departments";
+import { findDepartment, formatDeptName } from "@/lib/departments";
 import { useAnalytics } from "@/lib/analytics";
 import { aiProviderStatus } from "@/lib/ai.functions";
 import { draftStore, useDraft } from "@/lib/admin-store";
@@ -324,7 +324,7 @@ function Dashboard({ role }: { role: AdminRole }) {
                 : "border border-border bg-card hover:bg-secondary"
             }`}
           >
-            {item.shortName || item.name}
+            {formatDeptName(item)}
           </button>
         ))}
       </div>

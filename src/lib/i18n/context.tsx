@@ -22,15 +22,6 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     return (translations[language] as Record<string, string>)[key] || key;
   };
 
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  if (!mounted) {
-    return <div style={{ visibility: 'hidden' }}>{children}</div>;
-  }
-
   return (
     <LanguageContext.Provider value={{ language, setLanguage, t }}>
       {children}

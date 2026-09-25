@@ -1,8 +1,9 @@
 "use client";
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { Layers, UserRound, Blocks, ChevronRight } from "lucide-react";
+import { Layers, UserRound, Blocks, ChevronRight, Building2 } from "lucide-react";
 
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useTrackVisit } from "@/lib/analytics";
 import { SiteFooter } from "@/components/SiteFooter";
 import {
@@ -12,7 +13,7 @@ import {
   useDirectory,
   useSiteConfig,
 } from "@/lib/db";
-import { findDepartment } from "@/lib/departments";
+import { findDepartment, formatDeptName } from "@/lib/departments";
 import { collectTeachers } from "@/lib/teachers";
 
 export default function Batches() {
@@ -25,9 +26,11 @@ export default function Batches() {
   const { directory, loading } = useDirectory(versionId);
   const { classes } = useAllClasses(versionId);
   const teachers = useMemo(() => collectTeachers(classes), [classes]);
-  const batches = Object.keys(directory).sort((a, b) => 
-    b.localeCompare(a, undefined, { numeric: true })
-  );
+  const batches = Object.keys(directory)
+    .filter((batch) => batch.toUpperCase() !== "UNKNOWN")
+    .sort((a, b) => 
+      b.localeCompare(a, undefined, { numeric: true })
+    );
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -50,20 +53,24 @@ export default function Batches() {
           </Link>
         </div>
 
-        <div className="mt-6 flex flex-wrap gap-2">
-          {departments.map((item) => (
-            <button
-              key={item.id}
-              onClick={() => setSelected(item.id)}
-              className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
-                item.id === department.id
-                  ? "bg-primary text-primary-foreground"
-                  : "border border-border bg-card hover:bg-secondary"
-              }`}
-            >
-              {item.shortName || item.name}
-            </button>
-          ))}
+        <div className="mt-6">
+          <Select value={department.id} onValueChange={setSelected}>
+            <SelectTrigger className="w-full sm:max-w-md h-12 font-semibold bg-card border-border shadow-[var(--shadow-soft)]">
+              <div className="flex items-center gap-2 overflow-hidden flex-1">
+                <Building2 className="h-4 w-4 shrink-0 text-primary" />
+                <span className="truncate text-left">
+                  <SelectValue placeholder="Select Department" />
+                </span>
+              </div>
+            </SelectTrigger>
+            <SelectContent>
+              {departments.map((item) => (
+                <SelectItem key={item.id} value={item.id}>
+                  {formatDeptName(item)}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
         </div>
 
         {loading || versionLoading ? (
