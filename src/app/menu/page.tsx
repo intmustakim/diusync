@@ -1,5 +1,10 @@
 "use client";
 
+import { useEffect, useState } from "react";
+import { auth, db } from "@/lib/firebase";
+import { onAuthStateChanged } from "firebase/auth";
+import { ref, onValue } from "firebase/database";
+
 import Link from "next/link";
 import {
   // Academics & Tools
@@ -14,8 +19,16 @@ import {
   Link as LinkIcon, MapPin, Map, Navigation, Heart, Star, Award, Shield, Zap,
   Coffee, Music, Camera, Image, Settings, ShoppingCart, Calculator, Droplet, Activity,
   // Other menu page specific
-  Compass, UserCheck, Contact, CheckCircle2, ChevronRight
+  Compass, UserCheck, Contact, CheckCircle2, ChevronRight, ShieldCheck, Users
 } from "lucide-react";
+import { 
+  Drawer, 
+  DrawerContent, 
+  DrawerTrigger, 
+  DrawerTitle, 
+  DrawerClose
+} from "@/components/ui/drawer";
+import { CRAccessModal } from "@/components/academic/CRAccessModal";
 import { 
   FaFacebook, FaInstagram, FaTwitter, FaLinkedin, FaGithub, 
   FaYoutube, FaDiscord, FaTwitch, FaSlack, FaTrello, FaFigma 
@@ -42,7 +55,106 @@ const IconMap: Record<string, any> = {
 
 export default function MenuPage() {
   const { menuSections } = useMenuSections();
-  const { savedTeacher } = usePersonalization();
+  const { facultyTeacherId } = usePersonalization();
+
+  const [crStatus, setCrStatus] = useState<"none" | "pending" | "approved">("none");
+  const [isOuterDrawerOpen, setIsOuterDrawerOpen] = useState(false);
+  const [isCRModalOpen, setIsCRModalOpen] = useState(false);
+
+  useEffect(() => {
+    let unsubscribeDb: () => void;
+    const unsubscribeAuth = onAuthStateChanged(auth, (user) => {
+      if (user) {
+        const requestsRef = ref(db, 'crRequests');
+        unsubscribeDb = onValue(requestsRef, (snapshot) => {
+          if (snapshot.exists()) {
+            const data = snapshot.val();
+            const reqs = Object.values(data) as any[];
+            const myReq = reqs.find((r) => r.userEmail === user.email);
+            if (myReq) {
+              setCrStatus(myReq.status);
+            } else {
+              setCrStatus("none");
+            }
+          }
+        });
+      } else {
+        setCrStatus("none");
+      }
+    });
+    return () => {
+      unsubscribeAuth();
+      if (unsubscribeDb) unsubscribeDb();
+    };
+  }, []);
+
+  const renderLoginButton = () => {
+    if (facultyTeacherId) {
+      return (
+        <Link href="/faculty/dashboard" className="flex-1 group relative overflow-hidden rounded-[20px] bg-card border border-border/40 p-4 shadow-sm active:scale-95 transition-all duration-300 flex items-center gap-3 w-full text-left">
+          <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
+            <LayoutDashboard className="w-5 h-5 text-primary" />
+          </div>
+          <div className="text-left flex-1 min-w-0">
+            <h3 className="font-bold text-foreground text-sm leading-tight group-hover:text-primary transition-colors">
+              Dashboard
+            </h3>
+            <p className="text-[10px] text-muted-foreground font-medium truncate">Faculty</p>
+          </div>
+          <div className="absolute top-0 right-0 w-16 h-16 bg-primary/5 rounded-bl-full translate-x-8 -translate-y-8 group-hover:scale-150 transition-transform duration-500 ease-out" />
+        </Link>
+      );
+    }
+    
+    if (crStatus === "approved") {
+      return (
+        <Link href="/profile" className="flex-1 group relative overflow-hidden rounded-[20px] bg-card border border-border/40 p-4 shadow-sm active:scale-95 transition-all duration-300 flex items-center gap-3 w-full text-left">
+          <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
+            <ShieldCheck className="w-5 h-5 text-primary" />
+          </div>
+          <div className="text-left flex-1 min-w-0">
+            <h3 className="font-bold text-foreground text-sm leading-tight group-hover:text-primary transition-colors">
+              Profile
+            </h3>
+            <p className="text-[10px] text-muted-foreground font-medium truncate">Class Representative</p>
+          </div>
+          <div className="absolute top-0 right-0 w-16 h-16 bg-primary/5 rounded-bl-full translate-x-8 -translate-y-8 group-hover:scale-150 transition-transform duration-500 ease-out" />
+        </Link>
+      );
+    }
+
+    if (crStatus === "pending") {
+      return (
+        <button onClick={() => setIsCRModalOpen(true)} className="flex-1 group relative overflow-hidden rounded-[20px] bg-card border border-border/40 p-4 shadow-sm active:scale-95 transition-all duration-300 flex items-center gap-3 w-full text-left">
+          <div className="w-10 h-10 rounded-full bg-amber-500/10 flex items-center justify-center shrink-0">
+            <ShieldCheck className="w-5 h-5 text-amber-500" />
+          </div>
+          <div className="text-left flex-1 min-w-0">
+            <h3 className="font-bold text-foreground text-sm leading-tight group-hover:text-amber-500 transition-colors">
+              Status
+            </h3>
+            <p className="text-[10px] text-muted-foreground font-medium truncate">Pending Approval</p>
+          </div>
+          <div className="absolute top-0 right-0 w-16 h-16 bg-amber-500/5 rounded-bl-full translate-x-8 -translate-y-8 group-hover:scale-150 transition-transform duration-500 ease-out" />
+        </button>
+      );
+    }
+
+    return (
+      <button onClick={() => setIsOuterDrawerOpen(true)} className="flex-1 group relative overflow-hidden rounded-[20px] bg-card border border-border/40 p-4 shadow-sm active:scale-95 transition-all duration-300 flex items-center gap-3 w-full text-left">
+        <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
+          <UserCheck className="w-5 h-5 text-primary" />
+        </div>
+        <div className="text-left flex-1 min-w-0">
+          <h3 className="font-bold text-foreground text-sm leading-tight group-hover:text-primary transition-colors">
+            Login
+          </h3>
+          <p className="text-[10px] text-muted-foreground font-medium truncate">Faculty or CR</p>
+        </div>
+        <div className="absolute top-0 right-0 w-16 h-16 bg-primary/5 rounded-bl-full translate-x-8 -translate-y-8 group-hover:scale-150 transition-transform duration-500 ease-out" />
+      </button>
+    );
+  };
 
   return (
     <div className="flex flex-col min-h-screen pb-32 bg-background relative overflow-hidden">
@@ -81,37 +193,39 @@ export default function MenuPage() {
 
           {/* Faculty Options (Spans 1 col, 1 row) */}
           <div className="flex flex-col gap-3 h-full">
-            {/* Login as Faculty */}
-            <Link 
-              href={savedTeacher ? "/faculty/dashboard" : "/faculty/login"}
-              className="flex-1 group relative overflow-hidden rounded-[20px] bg-card border border-border/40 p-4 shadow-sm active:scale-95 transition-all duration-300 flex items-center gap-3"
-            >
-              <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
-                {savedTeacher ? <LayoutDashboard className="w-5 h-5 text-primary" /> : <UserCheck className="w-5 h-5 text-primary" />}
-              </div>
-              <div className="text-left">
-                <h3 className="font-bold text-foreground text-sm leading-tight group-hover:text-primary transition-colors">
-                  {savedTeacher ? "Dashboard" : "Login as"}
-                </h3>
-                <p className="text-xs text-muted-foreground font-medium">Faculty</p>
-              </div>
-              <div className="absolute top-0 right-0 w-16 h-16 bg-primary/5 rounded-bl-full translate-x-8 -translate-y-8 group-hover:scale-150 transition-transform duration-500 ease-out" />
-            </Link>
+            {/* Dynamic Login / Profile / Dashboard Button */}
+            {renderLoginButton()}
 
-            {/* Faculty Directory */}
-            <Link
-              href="/faculty"
-              className="flex-1 group relative overflow-hidden rounded-[20px] bg-card border border-border/40 p-4 shadow-sm active:scale-95 transition-all duration-300 flex items-center gap-3"
-            >
-              <div className="absolute -right-6 -top-6 w-20 h-20 bg-blue-500/20 blur-xl group-hover:bg-blue-500/30 transition-all duration-500" />
-              <div className="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex shrink-0 items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                <Contact className="text-blue-500 h-5 w-5" />
-              </div>
-              <div className="flex-1 min-w-0">
-                <h3 className="font-black text-foreground text-[14px] leading-tight truncate">Directory</h3>
-                <p className="text-[10px] font-medium text-muted-foreground mt-0.5 truncate">Faculty List</p>
-              </div>
-            </Link>
+            {/* Directories */}
+            <div className="flex gap-3 flex-1">
+              <Link
+                href="/cr-info"
+                className="flex-1 group relative overflow-hidden rounded-[20px] bg-card border border-border/40 p-3 shadow-sm active:scale-95 transition-all duration-300 flex flex-col justify-center items-center gap-2"
+              >
+                <div className="absolute -right-6 -top-6 w-16 h-16 bg-emerald-500/20 blur-xl group-hover:bg-emerald-500/30 transition-all duration-500" />
+                <div className="w-8 h-8 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex shrink-0 items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                  <Users className="text-emerald-500 h-4 w-4" />
+                </div>
+                <div className="text-center min-w-0">
+                  <h3 className="font-black text-foreground text-[12px] leading-tight truncate">CR Info</h3>
+                  <p className="text-[9px] font-medium text-muted-foreground mt-0.5 truncate">Directory</p>
+                </div>
+              </Link>
+
+              <Link
+                href="/faculty"
+                className="flex-1 group relative overflow-hidden rounded-[20px] bg-card border border-border/40 p-3 shadow-sm active:scale-95 transition-all duration-300 flex flex-col justify-center items-center gap-2"
+              >
+                <div className="absolute -right-6 -top-6 w-16 h-16 bg-blue-500/20 blur-xl group-hover:bg-blue-500/30 transition-all duration-500" />
+                <div className="w-8 h-8 rounded-xl bg-blue-500/10 border border-blue-500/20 flex shrink-0 items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                  <Contact className="text-blue-500 h-4 w-4" />
+                </div>
+                <div className="text-center min-w-0">
+                  <h3 className="font-black text-foreground text-[12px] leading-tight truncate">Faculty</h3>
+                  <p className="text-[9px] font-medium text-muted-foreground mt-0.5 truncate">Directory</p>
+                </div>
+              </Link>
+            </div>
           </div>
 
           {/* Attendance Tracker (Spans 2 cols) */}
@@ -218,6 +332,35 @@ export default function MenuPage() {
         </div>
         
       </div>
+      {/* Modals outside conditional render tree */}
+      <Drawer open={isOuterDrawerOpen} onOpenChange={setIsOuterDrawerOpen}>
+        <DrawerContent className="bg-[#1a1c23] border-none text-slate-100 p-6 max-w-sm mx-auto w-full outline-none">
+          <DrawerTitle className="text-xl font-bold mb-4 text-center">Login Options</DrawerTitle>
+          <div className="flex flex-col gap-3">
+            <Link href="/faculty/login" onClick={() => setIsOuterDrawerOpen(false)} className="bg-blue-600 hover:bg-blue-700 text-white p-4 rounded-xl flex items-center gap-3 transition-colors">
+              <UserCheck className="w-5 h-5" />
+              <span className="font-semibold">Login as Faculty</span>
+            </Link>
+            
+            <button 
+              onClick={() => {
+                setIsOuterDrawerOpen(false);
+                setTimeout(() => setIsCRModalOpen(true), 150);
+              }}
+              className="bg-indigo-600 hover:bg-indigo-700 text-white p-4 rounded-xl flex items-center gap-3 transition-colors text-left w-full"
+            >
+              <ShieldCheck className="w-5 h-5" />
+              <span className="font-semibold">Login as CR</span>
+            </button>
+          </div>
+          <DrawerClose className="mt-4 p-3 w-full border border-slate-700 rounded-xl text-slate-300 font-medium hover:bg-slate-800 transition-colors">
+            Cancel
+          </DrawerClose>
+        </DrawerContent>
+      </Drawer>
+
+      <CRAccessModal open={isCRModalOpen} onOpenChange={setIsCRModalOpen} />
+
     </div>
   );
 }

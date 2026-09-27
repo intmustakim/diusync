@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { GraduationCap, Bell, Settings, LayoutGrid, CalendarClock, Map, Settings2, UserCheck, LayoutDashboard } from "lucide-react";
@@ -11,18 +11,60 @@ import { usePersonalization } from "@/hooks/use-personalization";
 import { NotificationsDrawer } from "./NotificationsDrawer";
 import { SettingsDrawer } from "./SettingsDrawer";
 import { cn } from "@/lib/utils";
+import { auth, db } from "@/lib/firebase";
+import { onAuthStateChanged } from "firebase/auth";
+import { ref, onValue } from "firebase/database";
+import { 
+  Drawer, 
+  DrawerContent, 
+  DrawerTitle, 
+  DrawerClose
+} from "@/components/ui/drawer";
+import { CRAccessModal } from "@/components/academic/CRAccessModal";
+import { ShieldCheck } from "lucide-react";
 
 export function SiteHeader() {
   const { config } = useSiteConfig();
   const { broadcasts } = useBroadcasts();
   const { minimalMode } = usePreferences();
   const { t } = useLanguage();
-  const { savedRoutine, savedTeacher } = usePersonalization();
+  const { savedRoutine, savedTeacher, facultyTeacherId } = usePersonalization();
   const pathname = usePathname();
   
   const activeBroadcasts = broadcasts.filter(b => b.active);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
+
+  const [crStatus, setCrStatus] = useState<"none" | "pending" | "approved">("none");
+  const [isOuterDrawerOpen, setIsOuterDrawerOpen] = useState(false);
+  const [isCRModalOpen, setIsCRModalOpen] = useState(false);
+
+  useEffect(() => {
+    let unsubscribeDb: () => void;
+    const unsubscribeAuth = onAuthStateChanged(auth, (user) => {
+      if (user) {
+        const requestsRef = ref(db, 'crRequests');
+        unsubscribeDb = onValue(requestsRef, (snapshot) => {
+          if (snapshot.exists()) {
+            const data = snapshot.val();
+            const reqs = Object.values(data) as any[];
+            const myReq = reqs.find((r) => r.userEmail === user.email);
+            if (myReq) {
+              setCrStatus(myReq.status);
+            } else {
+              setCrStatus("none");
+            }
+          }
+        });
+      } else {
+        setCrStatus("none");
+      }
+    });
+    return () => {
+      unsubscribeAuth();
+      if (unsubscribeDb) unsubscribeDb();
+    };
+  }, []);
 
   const routineHref = savedRoutine 
     ? `/routine/my-routine`
@@ -30,7 +72,59 @@ export function SiteHeader() {
       ? `/teacher/${encodeURIComponent(savedTeacher.department || "all")}/${encodeURIComponent(savedTeacher.initials)}`
       : "/batches";
 
-  const facultyHref = savedTeacher ? "/faculty/dashboard" : "/faculty/login";
+  const renderDesktopLoginButton = () => {
+    if (facultyTeacherId) {
+      return (
+        <Link 
+          href="/faculty/dashboard"
+          className={cn(
+            "px-4 py-2 rounded-full text-sm font-medium transition-colors flex items-center gap-2",
+            pathname?.startsWith("/faculty") ? "bg-background text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
+          )}
+        >
+          <LayoutDashboard className="w-4 h-4" />
+          <span>{t('facultyPortal')}</span>
+        </Link>
+      );
+    }
+    
+    if (crStatus === "approved") {
+      return (
+        <Link 
+          href="/profile"
+          className={cn(
+            "px-4 py-2 rounded-full text-sm font-medium transition-colors flex items-center gap-2",
+            pathname === "/profile" ? "bg-background text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
+          )}
+        >
+          <ShieldCheck className="w-4 h-4 text-primary" />
+          <span>Profile</span>
+        </Link>
+      );
+    }
+
+    if (crStatus === "pending") {
+      return (
+        <button 
+          onClick={() => setIsCRModalOpen(true)}
+          className="px-4 py-2 rounded-full text-sm font-medium transition-colors flex items-center gap-2 text-muted-foreground hover:text-foreground hover:bg-muted/50"
+        >
+          <ShieldCheck className="w-4 h-4 text-amber-500" />
+          <span>Status</span>
+        </button>
+      );
+    }
+
+    return (
+      <button 
+        onClick={() => setIsOuterDrawerOpen(true)}
+        className="px-4 py-2 rounded-full text-sm font-medium transition-colors flex items-center gap-2 text-muted-foreground hover:text-foreground hover:bg-muted/50"
+      >
+        <UserCheck className="w-4 h-4" />
+        <span>Login</span>
+      </button>
+    );
+  };
 
   return (
     <>
@@ -86,6 +180,17 @@ export function SiteHeader() {
             </Link>
 
             <Link 
+              href="/academic"
+              className={cn(
+                "px-4 py-2 rounded-full text-sm font-medium transition-colors flex items-center gap-2",
+                pathname === "/academic" ? "bg-background text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
+              )}
+            >
+              <GraduationCap className="w-4 h-4" />
+              <span>Academic</span>
+            </Link>
+
+            <Link 
               href="/empty-rooms"
               className={cn(
                 "px-4 py-2 rounded-full text-sm font-medium transition-colors flex items-center gap-2",
@@ -109,16 +214,7 @@ export function SiteHeader() {
 
             <div className="w-px h-6 bg-border mx-1" />
 
-            <Link 
-              href={facultyHref}
-              className={cn(
-                "px-4 py-2 rounded-full text-sm font-medium transition-colors flex items-center gap-2",
-                pathname?.startsWith("/faculty") ? "bg-background text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
-              )}
-            >
-              {savedTeacher ? <LayoutDashboard className="w-4 h-4" /> : <UserCheck className="w-4 h-4" />}
-              <span>{savedTeacher ? t('facultyPortal') : t('facultyLogin')}</span>
-            </Link>
+            {renderDesktopLoginButton()}
           </nav>
 
           <nav className="flex items-center gap-2">
@@ -150,6 +246,35 @@ export function SiteHeader() {
         isOpen={settingsOpen}
         onClose={() => setSettingsOpen(false)}
       />
+
+      {/* Modals outside conditional render tree */}
+      <Drawer open={isOuterDrawerOpen} onOpenChange={setIsOuterDrawerOpen}>
+        <DrawerContent className="bg-[#1a1c23] border-none text-slate-100 p-6 max-w-sm mx-auto w-full outline-none">
+          <DrawerTitle className="text-xl font-bold mb-4 text-center">Login Options</DrawerTitle>
+          <div className="flex flex-col gap-3">
+            <Link href="/faculty/login" onClick={() => setIsOuterDrawerOpen(false)} className="bg-blue-600 hover:bg-blue-700 text-white p-4 rounded-xl flex items-center gap-3 transition-colors">
+              <UserCheck className="w-5 h-5" />
+              <span className="font-semibold">Login as Faculty</span>
+            </Link>
+            
+            <button 
+              onClick={() => {
+                setIsOuterDrawerOpen(false);
+                setTimeout(() => setIsCRModalOpen(true), 150);
+              }}
+              className="bg-indigo-600 hover:bg-indigo-700 text-white p-4 rounded-xl flex items-center gap-3 transition-colors text-left w-full"
+            >
+              <ShieldCheck className="w-5 h-5" />
+              <span className="font-semibold">Login as CR</span>
+            </button>
+          </div>
+          <DrawerClose className="mt-4 p-3 w-full border border-slate-700 rounded-xl text-slate-300 font-medium hover:bg-slate-800 transition-colors">
+            Cancel
+          </DrawerClose>
+        </DrawerContent>
+      </Drawer>
+
+      <CRAccessModal open={isCRModalOpen} onOpenChange={setIsCRModalOpen} />
     </>
   );
 }

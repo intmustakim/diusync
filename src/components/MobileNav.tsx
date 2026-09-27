@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutGrid, CalendarClock, BookOpenText, Map, Settings2 } from "lucide-react";
+import { LayoutGrid, CalendarClock, BookOpenText, Map, Settings2, GraduationCap } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { usePersonalization } from "@/hooks/use-personalization";
 import { useLanguage } from "@/lib/i18n/context";
@@ -21,6 +21,7 @@ export function MobileNav() {
   const navItems = [
     { name: t('dashboard'), href: "/", icon: LayoutGrid },
     { name: t('routine'), href: routineHref, icon: CalendarClock },
+    { name: "Academic", href: "/academic", icon: GraduationCap },
     { name: t('rooms'), href: "/empty-rooms", icon: Map },
   ];
 

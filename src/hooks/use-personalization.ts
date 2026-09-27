@@ -17,6 +17,7 @@ export type SavedTeacher = {
 export function usePersonalization() {
   const [savedRoutine, setSavedRoutine] = useState<SavedRoutine | null>(null);
   const [savedTeacher, setSavedTeacher] = useState<SavedTeacher | null>(null);
+  const [facultyTeacherId, setFacultyTeacherId] = useState<string | null>(null);
   const [savedCustomClasses, setSavedCustomClasses] = useState<ClassEntry[] | null>(null);
   const [deviceId, setDeviceId] = useState<string | null>(null);
   const [isLoaded, setIsLoaded] = useState(false);
@@ -37,6 +38,9 @@ export function usePersonalization() {
         } else {
           setSavedTeacher(null);
         }
+        
+        const facultyId = localStorage.getItem("faculty_teacher_id");
+        setFacultyTeacherId(facultyId || null);
 
         const custom = localStorage.getItem("diu_routine_custom_student");
         if (custom) {
@@ -99,11 +103,19 @@ export function usePersonalization() {
     window.dispatchEvent(new Event("personalization_update"));
   };
 
+  const logoutFaculty = () => {
+    localStorage.removeItem("faculty_teacher_id");
+    setFacultyTeacherId(null);
+    window.dispatchEvent(new Event("personalization_update"));
+  };
+
   return {
     savedRoutine,
     saveRoutine,
     savedTeacher,
     saveTeacher,
+    facultyTeacherId,
+    logoutFaculty,
     savedCustomClasses,
     saveCustomClasses,
     deviceId,

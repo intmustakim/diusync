@@ -42,6 +42,7 @@ import { BroadcastPanel } from "./BroadcastPanel";
 import UsersPanel from "./UsersPanel";
 import { BloodDonorsPanel } from "./BloodDonorsPanel";
 import { CoursesPanel } from "./CoursesPanel";
+import { CRManagerPanel } from "./CRManagerPanel";
 import { AdminButton, Card, Panel, Stat } from "./ui";
 import {
   useActiveVersionId,
@@ -86,6 +87,7 @@ export const TABS: TabItem[] = [
   { key: "contributors", label: "Contributors", icon: Users, section: "Community" },
   { key: "broadcasts", label: "Broadcasts", icon: Radio, section: "Community" },
   { key: "promotion", label: "Promotion", icon: Tag, section: "Community" },
+  { key: "cr-manager", label: "CR Features", icon: ShieldCheck, section: "Community" },
   
   // System Admin
   { key: "users", label: "Admins & Users", icon: ShieldCheck, section: "System Admin" },
@@ -113,7 +115,7 @@ export function AdminShell({ tab, user, role }: { tab: TabKey; user: User, role:
   // Which tabs require fullControl? (everything except routine, documents, versions, dashboard, faculty, review)
   const fullControlRequiredTabs = [
     "parser", "departments", "courses", "contributors", "menu-manager", 
-    "content", "donors", "appearance", "maintenance", "promotion", "broadcasts", "settings"
+    "content", "donors", "appearance", "maintenance", "promotion", "broadcasts", "settings", "cr-manager"
   ];
 
   const visibleTabs = TABS.filter((t) => {
@@ -265,6 +267,7 @@ export function AdminShell({ tab, user, role }: { tab: TabKey; user: User, role:
           {tab === "promotion" && (role.fullControl || role.canManageAdmins) ? <PromotionPanel /> : null}
           {tab === "users" && role.canManageAdmins ? <UsersPanel /> : null}
           {tab === "broadcasts" && (role.fullControl || role.canManageAdmins) ? <BroadcastPanel /> : null}
+          {tab === "cr-manager" && (role.fullControl || role.canManageAdmins) ? <CRManagerPanel /> : null}
           {tab === "settings" && (role.fullControl || role.canManageAdmins) ? (
             <SettingsPanel email={user.email ?? ""} uid={user.uid} />
           ) : null}
