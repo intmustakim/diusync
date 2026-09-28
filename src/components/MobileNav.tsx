@@ -41,6 +41,7 @@ export function MobileNav() {
               <Link
                 key={item.name}
                 href={item.href}
+                aria-label={item.name}
                 className={cn(
                   "relative flex flex-col items-center justify-center h-full transition-all duration-300",
                   isActive ? "text-primary" : "text-muted-foreground hover:text-foreground"
@@ -58,6 +59,7 @@ export function MobileNav() {
           
           <Link
             href="/menu"
+            aria-label="Menu"
             className={cn(
               "relative flex flex-col items-center justify-center h-full transition-all duration-300",
               pathname === "/menu" ? "text-primary" : "text-muted-foreground hover:text-foreground"

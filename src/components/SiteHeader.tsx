@@ -149,7 +149,7 @@ export function SiteHeader() {
               <span className="block text-sm font-bold tracking-tight text-foreground group-hover:text-primary transition-colors">
                 {config.branding.siteName}
               </span>
-              <span className="block text-[11px] font-semibold tracking-wide text-muted-foreground uppercase opacity-80">
+              <span className="block text-[11px] font-semibold tracking-wide text-foreground/70 uppercase">
                 {config.branding.department}
               </span>
             </span>
@@ -220,6 +220,7 @@ export function SiteHeader() {
           <nav className="flex items-center gap-2">
             <button
               onClick={() => setNotificationsOpen(true)}
+              aria-label="Notifications"
               className="relative rounded-full p-2 text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
             >
               <Bell className="h-5 w-5" />
@@ -230,6 +231,7 @@ export function SiteHeader() {
             </button>
             <button
               onClick={() => setSettingsOpen(true)}
+              aria-label="Settings"
               className="rounded-full p-2 text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
             >
               <Settings className="h-5 w-5" />

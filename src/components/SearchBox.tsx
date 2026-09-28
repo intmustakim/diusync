@@ -234,7 +234,7 @@ export function SearchBox({
       <div className="flex flex-col gap-1.5 rounded-2xl border border-border bg-card p-1.5 shadow-[var(--shadow-lift)] lg:flex-row lg:items-center lg:gap-2 lg:p-2">
         <div className="flex items-center gap-2 lg:w-56 min-w-0">
           <Select value={department || "All"} onValueChange={(val) => onDepartmentChange(val === "All" ? "" : val)}>
-            <SelectTrigger className="w-full h-12 bg-secondary/60 border-none font-semibold focus:ring-0">
+            <SelectTrigger aria-label="Select department" className="w-full h-12 bg-secondary/60 border-none font-semibold focus:ring-0">
               <div className="flex items-center gap-2 overflow-hidden flex-1">
                 <Building2 className="h-4 w-4 shrink-0 text-primary" />
                 <span className="truncate text-left">

@@ -85,7 +85,7 @@ export default function Home() {
             <motion.p
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              className="text-[10px] sm:text-xs font-bold sm:font-black tracking-widest sm:tracking-[0.3em] text-primary/90 sm:text-primary uppercase"
+              className="text-[10px] sm:text-xs font-bold sm:font-black tracking-widest sm:tracking-[0.3em] text-primary uppercase"
             >
               {config.homepage.eyebrow}
             </motion.p>
