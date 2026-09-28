@@ -127,6 +127,14 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        <link rel="preconnect" href="https://diu-routinee.firebaseapp.com" crossOrigin="anonymous" />
+        <link rel="preconnect" href="https://diu-routinee-default-rtdb.firebaseio.com" crossOrigin="anonymous" />
+        <link rel="preconnect" href="https://apis.google.com" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://diu-routinee.firebaseapp.com" />
+        <link rel="dns-prefetch" href="https://diu-routinee-default-rtdb.firebaseio.com" />
+        <link rel="dns-prefetch" href="https://apis.google.com" />
+      </head>
       <body
         suppressHydrationWarning
         className={cn(

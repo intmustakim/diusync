@@ -2,6 +2,7 @@ import { useSiteConfig } from "@/lib/db";
 import { VisitorStats } from "@/components/VisitorStats";
 import { GraduationCap, Heart, CalendarClock, Contact, Map, Users } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 
 export function SiteFooter({ showVisitorStats = false }: { showVisitorStats?: boolean }) {
   const { config } = useSiteConfig();
@@ -23,11 +24,13 @@ export function SiteFooter({ showVisitorStats = false }: { showVisitorStats?: bo
         {/* Brand & Description */}
         <div className="hidden sm:block space-y-4">
           <div className="flex items-center gap-3">
-            <div className="h-12 w-12 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/20 shadow-sm shrink-0">
-              <img suppressHydrationWarning src={config.branding.logoUrl || "/favicon.ico"} className="h-7 w-7 object-contain" alt="Logo" 
-                onError={(e) => {
-                  (e.target as HTMLImageElement).src = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23ccc"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>';
-                }}
+            <div className="h-12 w-12 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/20 shadow-sm shrink-0 relative overflow-hidden">
+              <Image 
+                src={config.branding.logoUrl || "/favicon.ico"} 
+                className="h-7 w-7 object-contain" 
+                alt="Logo" 
+                width={28}
+                height={28}
               />
             </div>
             <div>
