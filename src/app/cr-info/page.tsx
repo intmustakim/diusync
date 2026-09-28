@@ -96,9 +96,9 @@ export default function CRInfoPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#13141a] text-foreground pb-24">
+    <div className="min-h-screen bg-background text-foreground pb-24">
       {/* Header */}
-      <div className="sticky top-0 z-40 bg-[#13141a]/80 backdrop-blur-xl border-b border-border/40 px-4 py-3 flex items-center justify-between">
+      <div className="sticky top-0 z-40 bg-background/80 backdrop-blur-xl border-b border-border/40 px-4 py-3 flex items-center justify-between">
         <div className="flex items-center gap-2 sm:gap-4">
           <Link href="/menu" className="p-2 -ml-2 rounded-full hover:bg-secondary/80 transition-colors">
             <ArrowLeft className="w-5 h-5 text-muted-foreground" />
@@ -235,98 +235,98 @@ export default function CRInfoPage() {
       </div>
 
       <Drawer open={!!selectedCR} onOpenChange={(open) => !open && setSelectedCR(null)}>
-        <DrawerContent className="bg-[#1a1c23] border-none text-slate-100 flex flex-col h-auto max-h-[90vh] outline-none max-w-lg mx-auto w-full rounded-t-[32px] pb-8 pt-0 px-0">
+        <DrawerContent className="bg-card border-none text-foreground flex flex-col h-auto max-h-[90vh] outline-none max-w-lg mx-auto w-full rounded-t-[32px] pb-8 pt-0 px-0">
           {selectedCR && (
             <div className="w-full h-full relative">
               <div className="absolute -top-12 left-1/2 -translate-x-1/2 z-50">
                 {selectedCR.photo ? (
-                  <img src={selectedCR.photo} alt={selectedCR.name} className="w-24 h-24 rounded-full object-cover border-4 border-[#1a1c23] bg-[#1a1c23]" />
+                  <img src={selectedCR.photo} alt={selectedCR.name} className="w-24 h-24 rounded-full object-cover border-4 border-card bg-card" />
                 ) : (
-                  <div className="w-24 h-24 rounded-full flex items-center justify-center font-bold text-3xl border-4 border-[#1a1c23] bg-blue-600 text-white shadow-lg">
+                  <div className="w-24 h-24 rounded-full flex items-center justify-center font-bold text-3xl border-4 border-card bg-blue-600 text-white shadow-lg">
                     {selectedCR.name ? selectedCR.name.charAt(0).toUpperCase() : "?"}
                   </div>
                 )}
               </div>
               <div className="pt-14 px-4 sm:px-6 flex flex-col items-center overflow-y-auto hide-scrollbar w-full">
               
-              <h2 className="text-xl font-bold mt-2 text-center text-slate-100">{selectedCR.name || "Unknown"}</h2>
-              <p className="text-blue-400 text-xs mt-1 text-center font-medium bg-blue-900/20 px-3 py-1 rounded-full border border-blue-900/50">CR of {selectedCR.batch}-{selectedCR.section}</p>
+              <h2 className="text-xl font-bold mt-2 text-center text-foreground">{selectedCR.name || "Unknown"}</h2>
+              <p className="text-blue-500 text-xs mt-1 text-center font-medium bg-blue-500/10 px-3 py-1 rounded-full border border-blue-500/20">CR of {selectedCR.batch}-{selectedCR.section}</p>
 
               <div className="grid grid-cols-2 gap-3 w-full mt-5 mb-5">
-                <a href={`tel:${selectedCR.personalPhone || selectedCR.phone}`} className="flex flex-col items-center justify-center gap-1 bg-[#252836] hover:bg-[#2d3142] border border-slate-800/80 text-white py-2.5 rounded-2xl font-semibold transition-colors">
-                  <Phone className="w-5 h-5 text-emerald-400 fill-emerald-400/20" />
+                <a href={`tel:${selectedCR.personalPhone || selectedCR.phone}`} className="flex flex-col items-center justify-center gap-1 bg-secondary/60 hover:bg-secondary border border-border/50 text-foreground py-2.5 rounded-2xl font-semibold transition-colors">
+                  <Phone className="w-5 h-5 text-emerald-500 fill-emerald-500/20" />
                   <span className="text-sm">Call</span>
                 </a>
-                <a href={`mailto:${selectedCR.email}`} className="flex flex-col items-center justify-center gap-1 bg-[#252836] hover:bg-[#2d3142] border border-slate-800/80 text-white py-2.5 rounded-2xl font-semibold transition-colors">
-                  <Mail className="w-5 h-5 text-blue-400 fill-blue-400/20" />
+                <a href={`mailto:${selectedCR.email}`} className="flex flex-col items-center justify-center gap-1 bg-secondary/60 hover:bg-secondary border border-border/50 text-foreground py-2.5 rounded-2xl font-semibold transition-colors">
+                  <Mail className="w-5 h-5 text-blue-500 fill-blue-500/20" />
                   <span className="text-sm">Email</span>
                 </a>
               </div>
 
               <div className="w-full grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3 pb-4">
                 {selectedCR.studentId && (
-                  <div className="bg-[#13141a] border border-slate-800/60 rounded-xl p-3 flex items-center gap-3 hover:border-slate-700 transition-colors">
-                    <div className="bg-slate-800/50 p-2 rounded-full">
-                      <IdCard className="w-4 h-4 text-slate-300 shrink-0" />
+                  <div className="bg-background border border-border/50 rounded-xl p-3 flex items-center gap-3 hover:border-border transition-colors">
+                    <div className="bg-muted p-2 rounded-full">
+                      <IdCard className="w-4 h-4 text-foreground/80 shrink-0" />
                     </div>
                     <div>
-                      <p className="text-slate-200 font-medium text-sm">{selectedCR.studentId}</p>
-                      <p className="text-slate-500 text-[10px] mt-0.5">Student ID</p>
+                      <p className="text-foreground font-medium text-sm">{selectedCR.studentId}</p>
+                      <p className="text-muted-foreground text-[10px] mt-0.5">Student ID</p>
                     </div>
                   </div>
                 )}
                 {selectedCR.personalPhone && (
-                  <div className="bg-[#13141a] border border-slate-800/60 rounded-xl p-3 flex items-center gap-3 hover:border-slate-700 transition-colors">
-                    <div className="bg-slate-800/50 p-2 rounded-full">
-                      <Phone className="w-4 h-4 text-slate-300 shrink-0" />
+                  <div className="bg-background border border-border/50 rounded-xl p-3 flex items-center gap-3 hover:border-border transition-colors">
+                    <div className="bg-muted p-2 rounded-full">
+                      <Phone className="w-4 h-4 text-foreground/80 shrink-0" />
                     </div>
                     <div>
-                      <p className="text-slate-200 font-medium text-sm">{selectedCR.personalPhone}</p>
-                      <p className="text-slate-500 text-[10px] mt-0.5">Phone</p>
+                      <p className="text-foreground font-medium text-sm">{selectedCR.personalPhone}</p>
+                      <p className="text-muted-foreground text-[10px] mt-0.5">Phone</p>
                     </div>
                   </div>
                 )}
                 {selectedCR.email && (
-                  <div className="bg-[#13141a] border border-slate-800/60 rounded-xl p-3 flex items-center gap-3 hover:border-slate-700 transition-colors sm:col-span-2">
-                    <div className="bg-slate-800/50 p-2 rounded-full">
-                      <Mail className="w-4 h-4 text-slate-300 shrink-0" />
+                  <div className="bg-background border border-border/50 rounded-xl p-3 flex items-center gap-3 hover:border-border transition-colors sm:col-span-2">
+                    <div className="bg-muted p-2 rounded-full">
+                      <Mail className="w-4 h-4 text-foreground/80 shrink-0" />
                     </div>
                     <div>
-                      <p className="text-slate-200 font-medium text-sm truncate">{selectedCR.email}</p>
-                      <p className="text-slate-500 text-[10px] mt-0.5">Email</p>
+                      <p className="text-foreground font-medium text-sm truncate">{selectedCR.email}</p>
+                      <p className="text-muted-foreground text-[10px] mt-0.5">Email</p>
                     </div>
                   </div>
                 )}
                 {selectedCR.personalWhatsapp && (
-                  <a href={`https://wa.me/${selectedCR.personalWhatsapp}`} target="_blank" rel="noopener noreferrer" className="bg-[#13141a] border border-slate-800/60 rounded-xl p-3 flex items-center gap-3 hover:border-emerald-500/50 hover:bg-[#151a1e] active:scale-[0.98] transition-all block group">
-                    <div className="bg-emerald-900/20 p-2 rounded-full group-hover:bg-emerald-900/40 transition-colors">
-                      <FaWhatsapp className="w-4 h-4 text-emerald-400 shrink-0" />
+                  <a href={`https://wa.me/${selectedCR.personalWhatsapp}`} target="_blank" rel="noopener noreferrer" className="bg-background border border-border/50 rounded-xl p-3 flex items-center gap-3 hover:border-emerald-500/50 hover:bg-emerald-500/5 active:scale-[0.98] transition-all block group">
+                    <div className="bg-emerald-500/10 p-2 rounded-full group-hover:bg-emerald-500/20 transition-colors">
+                      <FaWhatsapp className="w-4 h-4 text-emerald-500 shrink-0" />
                     </div>
                     <div>
-                      <p className="text-slate-200 font-medium text-sm">{selectedCR.personalWhatsapp}</p>
-                      <p className="text-slate-500 text-[10px] mt-0.5">WhatsApp</p>
+                      <p className="text-foreground font-medium text-sm">{selectedCR.personalWhatsapp}</p>
+                      <p className="text-muted-foreground text-[10px] mt-0.5">WhatsApp</p>
                     </div>
                   </a>
                 )}
                 {selectedCR.telegramNumber && (
-                  <div className="bg-[#13141a] border border-slate-800/60 rounded-xl p-3 flex items-center gap-3 hover:border-blue-500/50 hover:bg-[#1a1d27] transition-colors">
-                    <div className="bg-[#0088cc]/20 p-2 rounded-full">
+                  <div className="bg-background border border-border/50 rounded-xl p-3 flex items-center gap-3 hover:border-blue-500/50 hover:bg-blue-500/5 transition-colors">
+                    <div className="bg-[#0088cc]/10 p-2 rounded-full">
                       <FaTelegramPlane className="w-4 h-4 text-[#0088cc] shrink-0" />
                     </div>
                     <div>
-                      <p className="text-slate-200 font-medium text-sm">{selectedCR.telegramNumber}</p>
-                      <p className="text-slate-500 text-[10px] mt-0.5">Telegram</p>
+                      <p className="text-foreground font-medium text-sm">{selectedCR.telegramNumber}</p>
+                      <p className="text-muted-foreground text-[10px] mt-0.5">Telegram</p>
                     </div>
                   </div>
                 )}
                 {selectedCR.facebookId && (
-                  <a href={selectedCR.facebookId.includes('http') ? selectedCR.facebookId : `https://${selectedCR.facebookId}`} target="_blank" rel="noopener noreferrer" className="bg-[#13141a] border border-slate-800/60 rounded-xl p-3 flex items-center gap-3 hover:border-blue-500/50 hover:bg-[#1a1d27] active:scale-[0.98] transition-all block group sm:col-span-2">
-                    <div className="bg-blue-900/20 p-2 rounded-full group-hover:bg-blue-900/40 transition-colors">
-                      <FaFacebook className="w-4 h-4 text-blue-400 shrink-0" />
+                  <a href={selectedCR.facebookId.includes('http') ? selectedCR.facebookId : `https://${selectedCR.facebookId}`} target="_blank" rel="noopener noreferrer" className="bg-background border border-border/50 rounded-xl p-3 flex items-center gap-3 hover:border-blue-500/50 hover:bg-blue-500/5 active:scale-[0.98] transition-all block group sm:col-span-2">
+                    <div className="bg-blue-500/10 p-2 rounded-full group-hover:bg-blue-500/20 transition-colors">
+                      <FaFacebook className="w-4 h-4 text-blue-500 shrink-0" />
                     </div>
                     <div>
-                      <p className="text-slate-200 font-medium text-sm">View Facebook Profile</p>
-                      <p className="text-slate-500 text-[10px] mt-0.5">Social Media</p>
+                      <p className="text-foreground font-medium text-sm">View Facebook Profile</p>
+                      <p className="text-muted-foreground text-[10px] mt-0.5">Social Media</p>
                     </div>
                   </a>
                 )}
