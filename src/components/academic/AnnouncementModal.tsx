@@ -114,20 +114,20 @@ export function AnnouncementModal({ isOpen, onClose, department, batch, section,
   return (
     <AnimatePresence>
       {isOpen && (
-        <>
+        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center pointer-events-none">
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-background/80 backdrop-blur-md z-50"
+            className="absolute inset-0 bg-background/80 backdrop-blur-md pointer-events-auto"
           />
           <motion.div
             initial={{ opacity: 0, y: "100%" }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: "100%" }}
             transition={{ type: "spring", stiffness: 300, damping: 30 }}
-            className="fixed inset-0 z-[60] bg-background flex flex-col overflow-hidden w-full h-full"
+            className="relative z-10 w-full h-full sm:h-auto sm:max-h-[90vh] sm:max-w-2xl bg-background flex flex-col overflow-hidden sm:rounded-3xl sm:border sm:border-border/50 pointer-events-auto shadow-2xl"
           >
             {/* Header */}
             <div className="flex items-center justify-between p-4 border-b border-border/50 bg-card/50 backdrop-blur-xl sticky top-0 z-20">
@@ -259,7 +259,7 @@ export function AnnouncementModal({ isOpen, onClose, department, batch, section,
               </button>
             </div>
           </motion.div>
-        </>
+        </div>
       )}
     </AnimatePresence>
   );

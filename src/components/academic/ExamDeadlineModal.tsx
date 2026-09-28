@@ -155,20 +155,20 @@ export function ExamDeadlineModal({ isOpen, onClose, department, batch, section,
   return (
     <AnimatePresence>
       {isOpen && (
-        <>
+        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center pointer-events-none">
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-background/80 backdrop-blur-md z-50"
+            className="absolute inset-0 bg-background/80 backdrop-blur-md pointer-events-auto"
           />
           <motion.div
             initial={{ opacity: 0, y: "100%" }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: "100%" }}
             transition={{ type: "spring", stiffness: 300, damping: 30 }}
-            className="fixed inset-0 z-[60] bg-background flex flex-col overflow-hidden w-full h-full"
+            className="relative z-10 w-full h-full sm:h-auto sm:max-h-[90vh] sm:max-w-2xl bg-background flex flex-col overflow-hidden sm:rounded-3xl sm:border sm:border-border/50 pointer-events-auto shadow-2xl"
           >
             {/* Header */}
             <div className="flex items-center justify-between p-4 border-b border-border/50 bg-card/50 backdrop-blur-xl sticky top-0 z-20">
@@ -329,13 +329,13 @@ export function ExamDeadlineModal({ isOpen, onClose, department, batch, section,
                       onChange={(e) => setDueDate(e.target.value)}
                       className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
                     />
-                    <div className="bg-gradient-to-b from-secondary/40 to-secondary/20 border border-white/5 rounded-2xl p-3 flex items-center gap-3 transition-all duration-300 group-hover:border-white/10 group-hover:shadow-lg">
-                      <div className="w-10 h-10 bg-black/40 rounded-xl flex items-center justify-center shrink-0 border border-white/5 shadow-inner">
-                        <CalendarPlus className="w-4 h-4 text-primary" />
+                    <div className="bg-secondary/30 border border-border/50 rounded-2xl p-3.5 flex items-center gap-3 transition-all duration-300 group-hover:border-primary/50 group-hover:bg-primary/5">
+                      <div className="w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center shrink-0">
+                        <CalendarPlus className="w-5 h-5 text-primary" />
                       </div>
                       <div className="flex flex-col">
-                        <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">Due Date</span>
-                        <span className={`text-xs font-bold truncate ${dueDate ? 'text-foreground' : 'text-foreground/60'}`}>
+                        <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider mb-0.5">Date</span>
+                        <span className={`text-sm font-semibold truncate ${dueDate ? 'text-foreground' : 'text-muted-foreground'}`}>
                           {dueDate ? new Date(dueDate).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }) : 'Select Date'}
                         </span>
                       </div>
@@ -350,13 +350,13 @@ export function ExamDeadlineModal({ isOpen, onClose, department, batch, section,
                       onChange={(e) => setDueTime(e.target.value)}
                       className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
                     />
-                    <div className="bg-gradient-to-b from-secondary/40 to-secondary/20 border border-white/5 rounded-2xl p-3 flex items-center gap-3 transition-all duration-300 group-hover:border-white/10 group-hover:shadow-lg">
-                      <div className="w-10 h-10 bg-black/40 rounded-xl flex items-center justify-center shrink-0 border border-white/5 shadow-inner">
-                        <Clock3 className="w-4 h-4 text-primary" />
+                    <div className="bg-secondary/30 border border-border/50 rounded-2xl p-3.5 flex items-center gap-3 transition-all duration-300 group-hover:border-primary/50 group-hover:bg-primary/5">
+                      <div className="w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center shrink-0">
+                        <Clock3 className="w-5 h-5 text-primary" />
                       </div>
                       <div className="flex flex-col">
-                        <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">Time</span>
-                        <span className={`text-xs font-bold truncate ${dueTime ? 'text-foreground' : 'text-foreground/60'}`}>
+                        <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider mb-0.5">Time</span>
+                        <span className={`text-sm font-semibold truncate ${dueTime ? 'text-foreground' : 'text-muted-foreground'}`}>
                           {dueTime ? new Date(`2000-01-01T${dueTime}`).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) : 'Optional'}
                         </span>
                       </div>
@@ -386,7 +386,7 @@ export function ExamDeadlineModal({ isOpen, onClose, department, batch, section,
               </button>
             </div>
           </motion.div>
-        </>
+        </div>
       )}
     </AnimatePresence>
   );

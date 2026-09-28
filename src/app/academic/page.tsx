@@ -14,6 +14,7 @@ import { ExamMascot, DeadlineMascot, AnnouncementMascot, NotesMascot, DoneMascot
 import { CRAccessModal } from "@/components/academic/CRAccessModal";
 import { ExamDeadlineModal } from "@/components/academic/ExamDeadlineModal";
 import { AnnouncementModal } from "@/components/academic/AnnouncementModal";
+import { TaskDetailsModal } from "@/components/academic/TaskDetailsModal";
 import { format, formatDistanceToNow } from "date-fns";
 
 type TabType = "Exams" | "Deadlines" | "CR Announcements" | "Academic Notes";
@@ -31,6 +32,10 @@ export default function AcademicHub() {
   const [isAnnouncementModalOpen, setIsAnnouncementModalOpen] = useState(false);
   const [editingTask, setEditingTask] = useState<any>(null);
   const [academicTasks, setAcademicTasks] = useState<any[]>([]);
+
+  // View Task Modal State
+  const [isViewModalOpen, setIsViewModalOpen] = useState(false);
+  const [selectedViewTask, setSelectedViewTask] = useState<any | null>(null);
 
   const tabs: TabType[] = ["Exams", "Deadlines", "CR Announcements", "Academic Notes"];
 
@@ -168,6 +173,7 @@ export default function AcademicHub() {
                         task={task} 
                         isCR={crStatus === "approved"} 
                         onEdit={(t) => { setEditingTask(t); setIsExamModalOpen(true); }}
+                        onClick={(t) => { setSelectedViewTask(t); setIsViewModalOpen(true); }}
                       />
                     ))}
                     
@@ -186,6 +192,7 @@ export default function AcademicHub() {
                               task={task} 
                               isCR={crStatus === "approved"} 
                               onEdit={(t) => { setEditingTask(t); setIsExamModalOpen(true); }}
+                              onClick={(t) => { setSelectedViewTask(t); setIsViewModalOpen(true); }}
                             />
                           ))}
                         </div>
@@ -232,6 +239,7 @@ export default function AcademicHub() {
                     task={task} 
                     isCR={crStatus === "approved"} 
                     onEdit={(t) => { setEditingTask(t); setIsExamModalOpen(true); }}
+                    onClick={(t) => { setSelectedViewTask(t); setIsViewModalOpen(true); }}
                   />
                 ))}
                 
@@ -250,6 +258,7 @@ export default function AcademicHub() {
                           task={task} 
                           isCR={crStatus === "approved"} 
                           onEdit={(t) => { setEditingTask(t); setIsExamModalOpen(true); }}
+                          onClick={(t) => { setSelectedViewTask(t); setIsViewModalOpen(true); }}
                         />
                       ))}
                     </div>
@@ -276,6 +285,7 @@ export default function AcademicHub() {
                     task={task} 
                     isCR={crStatus === "approved"} 
                     onEdit={(t) => { setEditingTask(t); setIsAnnouncementModalOpen(true); }}
+                    onClick={(t) => { setSelectedViewTask(t); setIsViewModalOpen(true); }}
                   />
                 ))}
               </div>
@@ -419,6 +429,15 @@ export default function AcademicHub() {
         section={crData?.section}
         editTask={editingTask}
       />
+      <TaskDetailsModal
+        isOpen={isViewModalOpen}
+        onClose={() => {
+          setIsViewModalOpen(false);
+          setTimeout(() => setSelectedViewTask(null), 300); // Wait for transition
+        }}
+        task={selectedViewTask}
+        renderFormattedText={renderFormattedText}
+      />
     </div>
   );
 }
@@ -474,11 +493,8 @@ function renderFormattedText(text: string) {
   });
 }
 
-function TaskCard({ task, isCR, onEdit }: { task: any, isCR?: boolean, onEdit?: (task: any) => void }) {
+function TaskCard({ task, isCR, onEdit, onClick }: { task: any, isCR?: boolean, onEdit?: (task: any) => void, onClick?: (task: any) => void }) {
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
-  const [isExpanded, setIsExpanded] = useState(false);
-
-  const isLongDescription = task.description && (task.description.length > 150 || (task.description.match(/\n/g) || []).length >= 3);
 
   const handleDelete = async () => {
     setShowDeleteConfirm(false);
@@ -486,7 +502,10 @@ function TaskCard({ task, isCR, onEdit }: { task: any, isCR?: boolean, onEdit?: 
   };
 
   return (
-    <div className="bg-card border border-border/50 rounded-2xl p-5 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group">
+    <div 
+      className="bg-card border border-border/50 rounded-2xl p-5 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group cursor-pointer"
+      onClick={() => onClick?.(task)}
+    >
       {/* Delete Confirmation Overlay */}
       <AnimatePresence>
         {showDeleteConfirm && (
@@ -535,13 +554,11 @@ function TaskCard({ task, isCR, onEdit }: { task: any, isCR?: boolean, onEdit?: 
           {task.type !== "ANNOUNCEMENT" && (
             <h3 className="text-base font-bold text-foreground">{task.title}</h3>
           )}
-          <div className="relative">
-            <p className={`text-sm text-muted-foreground mt-1 whitespace-pre-wrap ${!isExpanded ? 'line-clamp-3' : ''}`}>
-              {renderFormattedText(task.description)}
-            </p>
-          </div>
         </div>
-        <div className="flex flex-col items-end gap-1.5 shrink-0 text-right">
+        <div 
+          className="flex flex-col items-end gap-1.5 shrink-0 text-right"
+          onClick={(e) => e.stopPropagation()}
+        >
           <div className="flex items-center gap-2">
             {task.type !== "ANNOUNCEMENT" && (
               <div className="bg-secondary/50 px-3 py-1.5 rounded-lg border border-border/50">
@@ -574,14 +591,6 @@ function TaskCard({ task, isCR, onEdit }: { task: any, isCR?: boolean, onEdit?: 
           )}
         </div>
       </div>
-      {isLongDescription && (
-        <button 
-          onClick={() => setIsExpanded(!isExpanded)}
-          className="absolute bottom-2 right-4 p-1.5 rounded-full bg-secondary/80 border border-border/50 text-muted-foreground hover:text-foreground transition-colors z-20 shadow-sm backdrop-blur-md"
-        >
-          {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
-        </button>
-      )}
     </div>
   );
 }
