@@ -2,6 +2,7 @@ import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Calendar, Megaphone, FileText, Clock, Bell } from 'lucide-react';
 import { format } from 'date-fns';
+import { triggerLocalNotification, downloadICS } from '@/lib/notifications';
 
 interface TaskDetailsModalProps {
   isOpen: boolean;
@@ -15,7 +16,7 @@ export function TaskDetailsModal({ isOpen, onClose, task, renderFormattedText }:
 
   const isAnnouncement = task.type === "ANNOUNCEMENT";
   
-  const handleSetReminder = () => {
+  const handleSetReminder = async () => {
     if (!task.dueDate || !task.dueTime) return;
     
     const [year, month, day] = task.dueDate.split('T')[0].split('-');
@@ -24,43 +25,16 @@ export function TaskDetailsModal({ isOpen, onClose, task, renderFormattedText }:
     const startDate = new Date(parseInt(year), parseInt(month) - 1, parseInt(day), parseInt(hour), parseInt(minute));
     const endDate = new Date(startDate.getTime() + 90 * 60000); // 1.5 hours later
 
-    const formatICSDate = (d: Date) => {
-      const pad = (n: number) => n.toString().padStart(2, '0');
-      return `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}${pad(d.getSeconds())}`;
-    };
+    const title = task.courseCode ? `${task.courseCode} - ${task.title}` : task.title;
+    const description = task.description || '';
 
-    const dtstart = formatICSDate(startDate);
-    const dtend = formatICSDate(endDate);
+    downloadICS(title, description, startDate, endDate);
     
-    const icsData = [
-      'BEGIN:VCALENDAR',
-      'VERSION:2.0',
-      'PRODID:-//DIU Sync//Routine App//EN',
-      'BEGIN:VEVENT',
-      `UID:${new Date().getTime()}@diusync.com`,
-      `DTSTAMP:${dtstart}`,
-      `DTSTART:${dtstart}`,
-      `DTEND:${dtend}`,
-      `SUMMARY:${task.courseCode ? task.courseCode + ' - ' : ''}${task.title}`,
-      `DESCRIPTION:${(task.description || '').replace(/\n/g, '\\n')}`,
-      'BEGIN:VALARM',
-      'TRIGGER:-PT30M',
-      'ACTION:DISPLAY',
-      'DESCRIPTION:Reminder for ${task.title}',
-      'END:VALARM',
-      'END:VEVENT',
-      'END:VCALENDAR'
-    ].join('\n');
-
-    const blob = new Blob([icsData], { type: 'text/calendar;charset=utf-8' });
-    const url = window.URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.setAttribute('download', `${task.title.replace(/\s+/g, '_')}.ics`);
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    window.URL.revokeObjectURL(url);
+    // Trigger local push notification confirmation
+    await triggerLocalNotification("Reminder Activated", {
+      body: `You will be reminded before ${title} starts.`,
+      tag: `task-reminder-${task.id || new Date().getTime()}`
+    });
   };
 
   return (

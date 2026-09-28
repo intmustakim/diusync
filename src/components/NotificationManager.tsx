@@ -5,6 +5,7 @@ import { getToken, onMessage, getMessaging } from "firebase/messaging";
 import { getFirebaseApp } from "@/lib/firebase";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import { triggerLocalNotification } from "@/lib/notifications";
 
 export function NotificationManager() {
   const [permission, setPermission] = useState<NotificationPermission>("default");
@@ -65,6 +66,13 @@ export function NotificationManager() {
             description: payload.notification?.body,
             duration: 10000,
           });
+          
+          if (payload.notification) {
+            triggerLocalNotification(payload.notification.title || "New Update", {
+              body: payload.notification.body,
+              data: payload.data
+            });
+          }
         });
       } catch (error: any) {
         console.error("FCM Error:", error);
