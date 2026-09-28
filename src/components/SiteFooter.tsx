@@ -94,11 +94,11 @@ export function SiteFooter({ showVisitorStats = false }: { showVisitorStats?: bo
       </div>
       
       <div className="hidden sm:block relative z-10 border-t border-border/40 bg-card px-4 py-6">
-        <div className="mx-auto max-w-6xl flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
-          <p className="text-center sm:text-left font-medium">
+        <div className="mx-auto max-w-6xl flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-foreground/80">
+          <p className="text-center sm:text-left font-semibold">
             {config.footer.copyright}
           </p>
-          <p className="flex items-center gap-1.5 opacity-90 font-medium">
+          <p className="flex items-center gap-1.5 font-semibold text-foreground/90">
             {config.footer.developedBy ? (
               config.footer.developedBy
             ) : (
