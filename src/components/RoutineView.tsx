@@ -1,11 +1,10 @@
 import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
-import { CalendarDays, Clock, BookOpen, School, Presentation, Bell } from "lucide-react";
+import { CalendarDays, Clock, BookOpen, School, Presentation } from "lucide-react";
 import type { ClassEntry } from "@/lib/types";
 import { DAY_ORDER } from "@/lib/types";
 import { dayIndex, formatTime, timeToMinutes, todayName } from "@/lib/normalize";
 import { usePreferences } from "@/lib/preferences";
-import { triggerLocalNotification, downloadICS } from "@/lib/notifications";
 
 function groupByDay(classes: ClassEntry[]) {
   const groups = new Map<string, ClassEntry[]>();
@@ -45,43 +44,6 @@ export function RoutineView({
   );
 
   const grouped = useMemo(() => groupByDay(visible), [visible]);
-
-  const handleSetClassReminder = async (entry: ClassEntry, day: string) => {
-    // Generate next occurrence of this day
-    const getNextOccurrence = (dayName: string) => {
-      const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-      const today = new Date();
-      const currentDay = today.getDay();
-      const targetDay = days.indexOf(dayName);
-      let daysUntilTarget = targetDay - currentDay;
-      if (daysUntilTarget < 0) {
-        daysUntilTarget += 7;
-      }
-      const nextDate = new Date(today);
-      nextDate.setDate(today.getDate() + daysUntilTarget);
-      return nextDate;
-    };
-
-    const classDate = getNextOccurrence(day);
-    const [startHour, startMinute] = entry.startTime.split(':').map(Number);
-    const [endHour, endMinute] = entry.endTime.split(':').map(Number);
-    
-    const startDate = new Date(classDate);
-    startDate.setHours(startHour, startMinute, 0, 0);
-    
-    const endDate = new Date(classDate);
-    endDate.setHours(endHour, endMinute, 0, 0);
-
-    const title = `${entry.courseCode || 'Class'}`;
-    const description = `${entry.courseName || ''} - Room ${entry.rawRoom || entry.room || 'TBA'}`;
-
-    downloadICS(title, description, startDate, endDate);
-    
-    await triggerLocalNotification("Class Reminder Activated", {
-      body: `You will be reminded before ${title} starts.`,
-      tag: `class-reminder-${entry.id || new Date().getTime()}`
-    });
-  };
 
   return (
     <section>
@@ -179,13 +141,6 @@ export function RoutineView({
                                Status: {entry.status}
                            </span>
                         )}
-                        <button
-                          onClick={() => handleSetClassReminder(entry, group.day)}
-                          className="mt-2 inline-flex items-center gap-1.5 text-[11px] font-semibold text-primary hover:text-primary/80 transition-colors"
-                        >
-                          <Bell className="h-3 w-3" />
-                          Set Reminder
-                        </button>
                       </td>
                       <td className="px-5 py-4">
                         <span className={`inline-flex items-center gap-2 px-3 py-1.5 text-sm font-semibold rounded-lg ${isWarning ? "bg-red-500/20 text-red-600" : "bg-secondary"}`}>
@@ -249,15 +204,6 @@ export function RoutineView({
                             Room {entry.rawRoom || entry.room}
                           </span>
                         ) : null}
-                      </div>
-                      <div className="mt-3">
-                        <button
-                          onClick={() => handleSetClassReminder(entry, group.day)}
-                          className="inline-flex w-full justify-center items-center gap-2 px-3 py-2 rounded-lg bg-primary/10 text-primary text-xs font-semibold hover:bg-primary/20 transition-colors border border-primary/20"
-                        >
-                          <Bell className="w-3.5 h-3.5" />
-                          Set Class Reminder
-                        </button>
                       </div>
                     </motion.article>
                   ))}

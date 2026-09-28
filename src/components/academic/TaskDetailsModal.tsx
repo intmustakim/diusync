@@ -1,8 +1,7 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Calendar, Megaphone, FileText, Clock, Bell } from 'lucide-react';
+import { X, Calendar, Megaphone, FileText, Clock } from 'lucide-react';
 import { format } from 'date-fns';
-import { triggerLocalNotification, downloadICS } from '@/lib/notifications';
 
 interface TaskDetailsModalProps {
   isOpen: boolean;
@@ -15,27 +14,6 @@ export function TaskDetailsModal({ isOpen, onClose, task, renderFormattedText }:
   if (!task) return null;
 
   const isAnnouncement = task.type === "ANNOUNCEMENT";
-  
-  const handleSetReminder = async () => {
-    if (!task.dueDate || !task.dueTime) return;
-    
-    const [year, month, day] = task.dueDate.split('T')[0].split('-');
-    const [hour, minute] = task.dueTime.split(':');
-    
-    const startDate = new Date(parseInt(year), parseInt(month) - 1, parseInt(day), parseInt(hour), parseInt(minute));
-    const endDate = new Date(startDate.getTime() + 90 * 60000); // 1.5 hours later
-
-    const title = task.courseCode ? `${task.courseCode} - ${task.title}` : task.title;
-    const description = task.description || '';
-
-    downloadICS(title, description, startDate, endDate);
-    
-    // Trigger local push notification confirmation
-    await triggerLocalNotification("Reminder Activated", {
-      body: `You will be reminded before ${title} starts.`,
-      tag: `task-reminder-${task.id || new Date().getTime()}`
-    });
-  };
 
   return (
     <AnimatePresence>
@@ -121,15 +99,6 @@ export function TaskDetailsModal({ isOpen, onClose, task, renderFormattedText }:
                             {format(new Date(`2000-01-01T${task.dueTime}`), "h:mm a")}
                           </span>
                         </div>
-                      )}
-                      {task.dueTime && (
-                        <button
-                          onClick={handleSetReminder}
-                          className="ml-auto flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary/10 text-primary text-xs font-semibold hover:bg-primary/20 transition-colors border border-primary/20"
-                        >
-                          <Bell className="w-3.5 h-3.5" />
-                          Set Reminder
-                        </button>
                       )}
                     </>
                   ) : (
