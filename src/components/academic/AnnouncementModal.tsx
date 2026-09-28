@@ -100,6 +100,21 @@ export function AnnouncementModal({ isOpen, onClose, department, batch, section,
           createdAt: new Date().toISOString(),
           ...courseData
         });
+
+        // Send Push Notification
+        try {
+          fetch("/api/fcm/send", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              title: `New Announcement`,
+              description: `${courseData.courseTitle}: ${message.substring(0, 100)}${message.length > 100 ? '...' : ''}`,
+              link: 'https://diusync.com/academic'
+            })
+          }).catch(console.error);
+        } catch (e) {
+          console.error("Failed to send push notification:", e);
+        }
       }
       
       onClose();

@@ -98,23 +98,34 @@ export default function CRInfoPage() {
   return (
     <div className="min-h-screen bg-[#13141a] text-foreground pb-24">
       {/* Header */}
-      <div className="sticky top-0 z-40 bg-[#13141a]/80 backdrop-blur-xl border-b border-border/40 px-4 py-4 flex items-center justify-between">
-        <div className="flex items-center gap-4">
+      <div className="sticky top-0 z-40 bg-[#13141a]/80 backdrop-blur-xl border-b border-border/40 px-4 py-3 flex items-center justify-between">
+        <div className="flex items-center gap-2 sm:gap-4">
           <Link href="/menu" className="p-2 -ml-2 rounded-full hover:bg-secondary/80 transition-colors">
             <ArrowLeft className="w-5 h-5 text-muted-foreground" />
           </Link>
-          <h1 className="text-xl font-bold">CR Information List</h1>
+          <h1 className="text-lg sm:text-xl font-bold hidden sm:block">CR Info List</h1>
+          <h1 className="text-lg font-bold sm:hidden">CRs</h1>
         </div>
-        <button className="p-2 rounded-full hover:bg-secondary/80 transition-colors text-muted-foreground">
-          <Search className="w-5 h-5" />
-        </button>
+        
+        <div className="relative flex-1 max-w-xs ml-2 sm:ml-4">
+          <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+            <Search className="h-4 w-4 text-muted-foreground" />
+          </div>
+          <input
+            type="text"
+            placeholder="Search name..."
+            className="w-full bg-secondary/50 border border-border/40 text-foreground text-sm rounded-full pl-9 pr-4 py-2 focus:outline-none focus:ring-1 focus:ring-primary/50 transition-all"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+          />
+        </div>
       </div>
 
-      <div className="p-4 space-y-4">
+      <div className="max-w-3xl mx-auto p-4 space-y-4">
         {/* Filters */}
-        <div className="flex gap-2 items-center overflow-x-auto hide-scrollbar pb-1">
-          <div className="flex-1 bg-secondary/50 rounded-[16px] border border-border/40 flex items-center min-w-[120px]">
-            <span className="text-muted-foreground text-[13px] pl-3 whitespace-nowrap">Dept:</span>
+        <div className="grid grid-cols-3 gap-2 items-center">
+          <div className="bg-secondary/50 rounded-[16px] border border-border/40 flex flex-col sm:flex-row items-start sm:items-center px-2 py-1 sm:p-0">
+            <span className="text-muted-foreground text-[10px] sm:text-[13px] pl-1 sm:pl-3 whitespace-nowrap">Dept</span>
             <Select 
               value={selectedDeptId} 
               onValueChange={(val) => {
@@ -123,7 +134,7 @@ export default function CRInfoPage() {
                 setSelectedSection("All");
               }}
             >
-              <SelectTrigger className="h-10 bg-transparent border-none shadow-none text-foreground text-[13px] font-bold focus:ring-0 px-2 flex-1">
+              <SelectTrigger className="h-8 sm:h-10 w-full bg-transparent border-none shadow-none text-foreground text-[11px] sm:text-[13px] font-bold focus:ring-0 px-1 sm:px-2">
                 <span className="truncate block w-full text-left">
                   {(departments.find(d => d.id === selectedDeptId)?.shortName || selectedDeptId).toUpperCase()}
                 </span>
@@ -135,8 +146,8 @@ export default function CRInfoPage() {
               </SelectContent>
             </Select>
           </div>
-          <div className="flex-1 bg-secondary/50 rounded-[16px] border border-border/40 flex items-center min-w-[120px]">
-            <span className="text-muted-foreground text-[13px] pl-3 whitespace-nowrap">Batch:</span>
+          <div className="bg-secondary/50 rounded-[16px] border border-border/40 flex flex-col sm:flex-row items-start sm:items-center px-2 py-1 sm:p-0">
+            <span className="text-muted-foreground text-[10px] sm:text-[13px] pl-1 sm:pl-3 whitespace-nowrap">Batch</span>
             <Select 
               value={selectedBatch} 
               onValueChange={(val) => {
@@ -144,7 +155,7 @@ export default function CRInfoPage() {
                 setSelectedSection("All");
               }}
             >
-              <SelectTrigger className="h-10 bg-transparent border-none shadow-none text-foreground text-[13px] font-bold focus:ring-0 px-2 flex-1">
+              <SelectTrigger className="h-8 sm:h-10 w-full bg-transparent border-none shadow-none text-foreground text-[11px] sm:text-[13px] font-bold focus:ring-0 px-1 sm:px-2">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -155,8 +166,8 @@ export default function CRInfoPage() {
               </SelectContent>
             </Select>
           </div>
-          <div className="flex-1 bg-secondary/50 rounded-[16px] border border-border/40 flex items-center min-w-[120px]">
-            <span className="text-muted-foreground text-[13px] pl-3 whitespace-nowrap">Section:</span>
+          <div className="bg-secondary/50 rounded-[16px] border border-border/40 flex flex-col sm:flex-row items-start sm:items-center px-2 py-1 sm:p-0">
+            <span className="text-muted-foreground text-[10px] sm:text-[13px] pl-1 sm:pl-3 whitespace-nowrap">Section</span>
             <Select 
               value={selectedSection} 
               onValueChange={setSelectedSection}

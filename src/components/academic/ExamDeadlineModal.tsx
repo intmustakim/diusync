@@ -133,6 +133,21 @@ export function ExamDeadlineModal({ isOpen, onClose, department, batch, section,
           section: section || "",
           createdAt: new Date().toISOString(),
         });
+
+        // Send Push Notification
+        try {
+          fetch("/api/fcm/send", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              title: `New ${selectedType}: ${selectedCourse.courseCode}`,
+              description: title,
+              link: 'https://diusync.com/academic'
+            })
+          }).catch(console.error);
+        } catch (e) {
+          console.error("Failed to send push notification:", e);
+        }
       }
       
       setTitle("");
