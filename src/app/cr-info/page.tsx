@@ -212,7 +212,7 @@ export default function CRInfoPage() {
                         onClick={() => setSelectedCR(cr)}
                       >
                         {cr.photo ? (
-                          <img src={cr.photo} alt={cr.name} className="w-12 h-12 rounded-full object-cover shrink-0 border border-border/50" />
+                          <img src={cr.photo} alt={cr.name} width={48} height={48} loading="lazy" className="w-12 h-12 rounded-full object-cover shrink-0 border border-border/50" />
                         ) : (
                           <div className={`w-12 h-12 rounded-full flex items-center justify-center font-bold text-lg shrink-0 ${colorClass}`}>
                             {initial}
@@ -240,7 +240,7 @@ export default function CRInfoPage() {
             <div className="w-full h-full relative">
               <div className="absolute -top-12 left-1/2 -translate-x-1/2 z-50">
                 {selectedCR.photo ? (
-                  <img src={selectedCR.photo} alt={selectedCR.name} className="w-24 h-24 rounded-full object-cover border-4 border-card bg-card" />
+                  <img src={selectedCR.photo} alt={selectedCR.name} width={96} height={96} loading="lazy" className="w-24 h-24 rounded-full object-cover border-4 border-card bg-card" />
                 ) : (
                   <div className="w-24 h-24 rounded-full flex items-center justify-center font-bold text-3xl border-4 border-card bg-blue-600 text-white shadow-lg">
                     {selectedCR.name ? selectedCR.name.charAt(0).toUpperCase() : "?"}

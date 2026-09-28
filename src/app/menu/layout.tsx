@@ -1,8 +1,12 @@
-import type { Metadata } from "next";
+import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: "Menu & Tools - DIUSync | DIU Routine",
-  description: "Explore DIUSync notes, faculty information, academic tools, and everything else in your class routine dashboard.",
+  title: 'Menu | DIU Sync',
+  description: 'Navigate through all the features and tools available in DIU Sync.',
+  openGraph: {
+    title: 'Menu | DIU Sync',
+    description: 'Navigate through all the features and tools available in DIU Sync.',
+  }
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {

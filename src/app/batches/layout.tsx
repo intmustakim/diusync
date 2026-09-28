@@ -1,14 +1,14 @@
-import type { Metadata } from "next";
+import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: "Class Batches",
-  description: "Browse all class schedules and routines by batch and section at Daffodil International University (DIU).",
+  title: 'Batch List | DIU Sync',
+  description: 'Browse class routines by batch and section for all departments at DIU.',
+  openGraph: {
+    title: 'Batch List | DIU Sync',
+    description: 'Browse class routines by batch and section for all departments at DIU.',
+  }
 };
 
-export default function BatchesLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  return children;
+export default function Layout({ children }: { children: React.ReactNode }) {
+  return <>{children}</>;
 }
