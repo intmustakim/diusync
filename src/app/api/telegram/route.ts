@@ -3,7 +3,7 @@ import { bot } from "@/telegram/bot";
 
 // Next.js API POST handler for Telegram Webhook
 export const POST = bot 
-  ? webhookCallback(bot, "next-js") 
+  ? webhookCallback(bot, "std/http") 
   : async () => new Response("Bot token not configured", { status: 500 });
 
 // (Optional) Simple GET route to check if bot API is alive
