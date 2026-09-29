@@ -1,6 +1,8 @@
 import { webhookCallback } from "grammy";
 import { bot } from "@/telegram/bot";
 
+export const dynamic = "force-dynamic";
+
 // Next.js API POST handler for Telegram Webhook
 export const POST = bot 
   ? webhookCallback(bot, "std/http") 
