@@ -42,6 +42,7 @@ export function PreferencesProvider({ children }: { children: React.ReactNode })
       localStorage.setItem("pref_eyeComfort", eyeComfort.toString());
       localStorage.setItem("pref_fontScale", fontScale.toString());
       localStorage.setItem("pref_minimalMode", minimalMode.toString());
+      window.dispatchEvent(new Event("personalization_update"));
     } catch (e) {
       console.warn("Failed to save preferences to localStorage", e);
     }

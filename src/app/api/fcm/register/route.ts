@@ -7,7 +7,7 @@ export async function POST(request: Request) {
     const body = await request.json();
     console.log('[API/Subscribe] Request body:', body);
     
-    const { token } = body;
+    const { token, topics = ['all_users'] } = body;
 
     if (!token) {
       console.log('[API/Subscribe] Missing token');
@@ -19,17 +19,26 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Firebase Admin not initialized' }, { status: 500 });
     }
 
-    console.log('[API/Subscribe] Subscribing token to all_users topic...');
-    const response = await adminMessaging.subscribeToTopic([token], 'all_users');
-    console.log('[API/Subscribe] Subscription response:', response);
+    console.log(`[API/Subscribe] Subscribing token to topics: ${topics.join(', ')}`);
+    const results = [];
     
-    if (response.failureCount > 0) {
-      console.error('[API/Subscribe] Failed to subscribe token:', response.errors);
-      return NextResponse.json({ error: 'Subscription failed: ' + response.errors[0]?.error?.message }, { status: 500 });
+    for (const topic of topics) {
+      try {
+        const response = await adminMessaging.subscribeToTopic([token], topic);
+        if (response.failureCount > 0) {
+          console.error(`[API/Subscribe] Failed to subscribe token to ${topic}:`, response.errors);
+          results.push({ topic, status: 'failed', error: response.errors[0]?.error?.message });
+        } else {
+          results.push({ topic, status: 'success' });
+        }
+      } catch (topicError: any) {
+        console.error(`[API/Subscribe] Error subscribing to ${topic}:`, topicError);
+        results.push({ topic, status: 'failed', error: topicError.message });
+      }
     }
 
     console.log('[API/Subscribe] Success');
-    return NextResponse.json({ success: true, message: 'Subscribed successfully' });
+    return NextResponse.json({ success: true, message: 'Subscribed to topics', results });
   } catch (error: any) {
     console.error('[API/Subscribe] Unhandled error:', error);
     return NextResponse.json({ error: error.message || 'Internal Server Error' }, { status: 500 });

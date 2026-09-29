@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Moon, Sun, Type, Eye, RotateCcw } from "lucide-react";
+import { X, Moon, Sun, Type, Eye, RotateCcw, Copy, Search, Check, DownloadCloud, Fingerprint } from "lucide-react";
 import { useTheme } from "next-themes";
 import { Switch } from "@/components/ui/switch";
 import { usePreferences } from "@/lib/preferences";
@@ -9,7 +9,10 @@ import { useLanguage } from "@/lib/i18n/context";
 import { Slider } from "@/components/ui/slider";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { useEffect, useState } from "react";
+import { usePersonalization } from "@/hooks/use-personalization";
+import { toast } from "sonner";
 
 interface SettingsDrawerProps {
   isOpen: boolean;
@@ -21,10 +24,22 @@ export function SettingsDrawer({ isOpen, onClose }: SettingsDrawerProps) {
   const { eyeComfort, setEyeComfort, fontScale, setFontScale, minimalMode, setMinimalMode } = usePreferences();
   const { t } = useLanguage();
   const [mounted, setMounted] = useState(false);
+  
+  // UID State
+  const [copied, setCopied] = useState(false);
+  const [showRestore, setShowRestore] = useState(false);
+  const [restoreUid, setRestoreUid] = useState("");
+  const { uid, restoreFromCloud, syncToCloud } = usePersonalization();
 
   useEffect(() => {
     setMounted(true);
   }, []);
+
+  useEffect(() => {
+    if (mounted) {
+      syncToCloud();
+    }
+  }, [theme, mounted]);
 
   const handleClearData = () => {
     if (confirm("Are you sure you want to clear all local data? You will need to select your department and batch again.")) {
@@ -80,6 +95,65 @@ export function SettingsDrawer({ isOpen, onClose }: SettingsDrawerProps) {
             </div>
 
             <div className="flex-1 overflow-y-auto p-6 space-y-8">
+              {/* UID Settings */}
+              <div className="space-y-4">
+                <div className="flex items-center justify-between p-4 rounded-2xl bg-card border border-border/40 shadow-sm relative overflow-hidden">
+                  <div className="absolute top-0 right-0 p-4 opacity-5 pointer-events-none">
+                    <Fingerprint className="w-16 h-16" />
+                  </div>
+                  <div>
+                    <h3 className="font-semibold leading-none mb-1 text-sm">Account UID</h3>
+                    <p className="font-mono text-xs text-muted-foreground mt-1 tracking-widest">{uid || 'Generating...'}</p>
+                  </div>
+                  <div className="flex gap-2 relative z-10">
+                    <Button variant="outline" size="icon" className="h-8 w-8" onClick={() => {
+                      if(uid) { navigator.clipboard.writeText(uid); setCopied(true); setTimeout(() => setCopied(false), 2000); }
+                    }}>
+                      {copied ? <Check className="h-4 w-4 text-green-500" /> : <Copy className="h-4 w-4" />}
+                    </Button>
+                    <Button variant={showRestore ? "default" : "outline"} size="icon" className="h-8 w-8" onClick={() => setShowRestore(!showRestore)}>
+                      <Search className="h-4 w-4" />
+                    </Button>
+                  </div>
+                </div>
+
+                <AnimatePresence>
+                  {showRestore && (
+                    <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden">
+                      <div className="p-4 rounded-2xl bg-muted/30 border border-border/40 flex flex-col gap-3">
+                        <p className="text-xs text-muted-foreground">Restore your personalized settings from another device.</p>
+                        <div className="flex gap-2">
+                          <Input 
+                            placeholder="Paste UID to restore..." 
+                            value={restoreUid} 
+                            onChange={(e) => setRestoreUid(e.target.value)} 
+                            className="h-9 text-xs font-mono"
+                          />
+                          <Button 
+                            size="sm" 
+                            className="h-9 whitespace-nowrap"
+                            onClick={async () => {
+                              if (!restoreUid || restoreUid.length < 16) return toast.error('Invalid UID');
+                              const success = await restoreFromCloud(restoreUid);
+                              if (success) {
+                                toast.success('Settings restored successfully!');
+                                setShowRestore(false);
+                                setRestoreUid('');
+                                setTimeout(() => window.location.reload(), 1500); // Reload to apply all settings
+                              } else {
+                                toast.error('No backup found for this UID');
+                              }
+                            }}
+                          >
+                            <DownloadCloud className="h-4 w-4 mr-2" /> Restore
+                          </Button>
+                        </div>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+
               {/* Theme Settings */}
               <div className="space-y-4">
                 <div className="flex items-center gap-3">

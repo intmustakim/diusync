@@ -333,18 +333,21 @@ export function ExamDeadlineModal({ isOpen, onClose, department, batch, section,
               </div>
 
               {/* Date & Time */}
-              <div className="space-y-2 z-10 relative">
+              <div className="space-y-2 relative z-10">
                 <label className="text-sm font-bold text-foreground ml-1">Date & Time</label>
                 <div className="grid grid-cols-2 gap-3">
                   {/* Due Date */}
-                  <div className="relative group">
+                  <div className="relative group cursor-pointer">
                     <input 
                       type="date"
                       value={dueDate}
                       onChange={(e) => setDueDate(e.target.value)}
-                      className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
+                      onClick={(e) => {
+                        try { (e.target as HTMLInputElement).showPicker?.(); } catch(err) {}
+                      }}
+                      className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-20"
                     />
-                    <div className="bg-secondary/30 border border-border/50 rounded-2xl p-3.5 flex items-center gap-3 transition-all duration-300 group-hover:border-primary/50 group-hover:bg-primary/5">
+                    <div className="bg-secondary/30 border border-border/50 rounded-2xl p-3.5 flex items-center gap-3 transition-all duration-300 group-hover:border-primary/50 group-hover:bg-primary/5 relative z-10 pointer-events-none">
                       <div className="w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center shrink-0">
                         <CalendarPlus className="w-5 h-5 text-primary" />
                       </div>
@@ -358,14 +361,17 @@ export function ExamDeadlineModal({ isOpen, onClose, department, batch, section,
                   </div>
 
                   {/* Time */}
-                  <div className="relative group">
+                  <div className="relative group cursor-pointer">
                     <input 
                       type="time"
                       value={dueTime}
                       onChange={(e) => setDueTime(e.target.value)}
-                      className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
+                      onClick={(e) => {
+                        try { (e.target as HTMLInputElement).showPicker?.(); } catch(err) {}
+                      }}
+                      className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-20"
                     />
-                    <div className="bg-secondary/30 border border-border/50 rounded-2xl p-3.5 flex items-center gap-3 transition-all duration-300 group-hover:border-primary/50 group-hover:bg-primary/5">
+                    <div className="bg-secondary/30 border border-border/50 rounded-2xl p-3.5 flex items-center gap-3 transition-all duration-300 group-hover:border-primary/50 group-hover:bg-primary/5 relative z-10 pointer-events-none">
                       <div className="w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center shrink-0">
                         <Clock3 className="w-5 h-5 text-primary" />
                       </div>

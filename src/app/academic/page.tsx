@@ -41,6 +41,8 @@ export default function AcademicHub() {
 
   useEffect(() => {
     let unsubscribeDb: () => void;
+    
+    // Fetch CR status if logged in
     const unsubscribeAuth = onAuthStateChanged(auth, (user) => {
       if (user) {
         const requestsRef = ref(db, 'crRequests');
@@ -58,39 +60,49 @@ export default function AcademicHub() {
             }
           }
         });
-
-        // Listen for academic tasks
-        const tasksRef = ref(db, 'academicTasks');
-        onValue(tasksRef, (snapshot) => {
-          if (snapshot.exists()) {
-            const data = snapshot.val();
-            const tasks = Object.entries(data).map(([id, val]: any) => ({ id, ...val }));
-            // sort by due date ascending
-            tasks.sort((a, b) => new Date(a.dueDate).getTime() - new Date(b.dueDate).getTime());
-            setAcademicTasks(tasks);
-          } else {
-            setAcademicTasks([]);
-          }
-        });
       } else {
         setCrStatus("none");
+        setCrData(null);
       }
     });
+
+    // Listen for academic tasks (visible to everyone, logged in or not)
+    const tasksRef = ref(db, 'academicTasks');
+    const unsubscribeTasks = onValue(tasksRef, (snapshot) => {
+      if (snapshot.exists()) {
+        const data = snapshot.val();
+        const tasks = Object.entries(data).map(([id, val]: any) => ({ id, ...val }));
+        // sort by due date ascending
+        tasks.sort((a, b) => new Date(a.dueDate).getTime() - new Date(b.dueDate).getTime());
+        setAcademicTasks(tasks);
+      } else {
+        setAcademicTasks([]);
+      }
+    });
+
     return () => {
       unsubscribeAuth();
       if (unsubscribeDb) unsubscribeDb();
+      unsubscribeTasks();
     };
   }, []);
 
-  // Filter tasks based on saved routine and separate into active and expired
+  // Filter tasks based on saved routine or CR profile, and separate into active and expired
   const { filteredTasks, activeTasks, expiredTasks } = useMemo(() => {
-    if (!savedRoutine) return { filteredTasks: [], activeTasks: [], expiredTasks: [] };
+    // Determine the active filter (saved routine or CR data)
+    const filterDept = savedRoutine?.department || crData?.department;
+    const filterBatch = savedRoutine?.batch || crData?.batch;
+    const filterSection = savedRoutine?.section || crData?.section;
+    
+    if (!filterDept || !filterBatch || !filterSection) {
+      return { filteredTasks: [], activeTasks: [], expiredTasks: [] };
+    }
     
     const filtered = academicTasks.filter(
       (task) => 
-        task.department === savedRoutine.department &&
-        task.batch === savedRoutine.batch &&
-        task.section === savedRoutine.section
+        task.department?.toLowerCase() === filterDept?.toLowerCase() &&
+        task.batch?.toLowerCase() === filterBatch?.toLowerCase() &&
+        task.section?.toLowerCase() === filterSection?.toLowerCase()
     );
 
     const now = new Date();
@@ -108,14 +120,14 @@ export default function AcademicHub() {
     });
 
     return { filteredTasks: filtered, activeTasks: active, expiredTasks: expired };
-  }, [academicTasks, savedRoutine]);
+  }, [academicTasks, savedRoutine, crData]);
 
   return (
     <div className="flex flex-col min-h-screen pb-20">
       <main className="flex-1 mx-auto w-full max-w-6xl px-4 flex flex-col">
 
         {/* Not saved routine state */}
-        {isPersonalizationLoaded && !savedRoutine && (
+        {isPersonalizationLoaded && !savedRoutine && !crData && (
            <div className="bg-primary/5 border border-primary/20 rounded-xl p-4 mb-6 flex flex-col items-center text-center">
              <BookOpen className="w-8 h-8 text-primary mb-2" />
              <h3 className="font-bold text-foreground">Save your routine first</h3>

@@ -8,14 +8,16 @@ export async function triggerLocalNotification(title: string, options?: Notifica
         reg.showNotification(title, {
           icon: '/icon-192x192.png',
           badge: '/icon-192x192.png',
-          vibrate: [200, 100, 200],
+          vibrate: [200, 100, 200, 100, 200, 100, 200],
+          requireInteraction: true,
           ...options,
         });
       } else {
         new Notification(title, {
           icon: '/icon-192x192.png',
           badge: '/icon-192x192.png',
-          vibrate: [200, 100, 200],
+          vibrate: [200, 100, 200, 100, 200, 100, 200],
+          requireInteraction: true,
           ...options,
         });
       }

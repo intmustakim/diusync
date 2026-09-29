@@ -41,6 +41,7 @@ export function useAttendance() {
       localStorage.setItem("diu_routine_attendance", JSON.stringify(newState));
       setAttendanceRecords(newState);
       window.dispatchEvent(new Event("attendance_update"));
+      window.dispatchEvent(new Event("personalization_update"));
     } catch (e) {
       console.error("Failed to save attendance", e);
     }

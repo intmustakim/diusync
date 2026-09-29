@@ -20,8 +20,18 @@ messaging.onBackgroundMessage(function(payload) {
 });
 
 self.addEventListener('notificationclick', function(event) {
-  console.log('[firebase-messaging-sw.js] Notification click received.');
+  console.log('[firebase-messaging-sw.js] Notification click received.', event.action);
   event.notification.close();
+
+  // Clear App Badge if supported
+  if ('clearAppBadge' in navigator && typeof navigator.clearAppBadge === 'function') {
+    navigator.clearAppBadge().catch(console.error);
+  }
+
+  // Handle 'close' action
+  if (event.action === 'close') {
+    return;
+  }
 
   // Extract link from FCM payload
   let urlToOpen = 'https://www.diusync.com';
@@ -49,4 +59,11 @@ self.addEventListener('notificationclick', function(event) {
       }
     })
   );
+});
+
+self.addEventListener('notificationclose', function(event) {
+  console.log('[firebase-messaging-sw.js] Notification closed.');
+  if ('clearAppBadge' in navigator && typeof navigator.clearAppBadge === 'function') {
+    navigator.clearAppBadge().catch(console.error);
+  }
 });

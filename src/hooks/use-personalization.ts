@@ -20,11 +20,20 @@ export function usePersonalization() {
   const [facultyTeacherId, setFacultyTeacherId] = useState<string | null>(null);
   const [savedCustomClasses, setSavedCustomClasses] = useState<ClassEntry[] | null>(null);
   const [deviceId, setDeviceId] = useState<string | null>(null);
+  const [uid, setUid] = useState<string | null>(null);
   const [isLoaded, setIsLoaded] = useState(false);
 
   useEffect(() => {
     const loadState = () => {
       try {
+        let storedUid = localStorage.getItem("diu_routine_uid");
+        if (!storedUid) {
+          const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+          storedUid = Array.from({length: 16}).map(() => chars.charAt(Math.floor(Math.random() * chars.length))).join('');
+          localStorage.setItem("diu_routine_uid", storedUid);
+        }
+        setUid(storedUid);
+
         const routine = localStorage.getItem("diu_routine_saved_student");
         if (routine) {
           setSavedRoutine(JSON.parse(routine));
@@ -73,6 +82,61 @@ export function usePersonalization() {
     };
   }, []);
 
+  const triggerUpdate = () => {
+    window.dispatchEvent(new Event("personalization_update"));
+    syncToCloud();
+  };
+
+  const syncToCloud = () => {
+    const currentUid = localStorage.getItem("diu_routine_uid");
+    if (!currentUid) return;
+    
+    import("@/lib/firebase").then(({ db }) => {
+      import("firebase/database").then(({ ref, set }) => {
+        const payload: Record<string, string | null> = {};
+        // Sync these keys
+        [
+          'diu_routine_saved_student', 
+          'diu_routine_saved_teacher', 
+          'faculty_teacher_id', 
+          'diu_routine_custom_student', 
+          'diu_routine_attendance',
+          'theme',
+          'pref_eyeComfort',
+          'pref_fontScale',
+          'pref_minimalMode'
+        ].forEach(key => {
+          payload[key] = localStorage.getItem(key);
+        });
+        
+        set(ref(db, `users/${currentUid}/settings`), payload).catch(console.error);
+      });
+    });
+  };
+
+  const restoreFromCloud = async (targetUid: string) => {
+    const { db } = await import("@/lib/firebase");
+    const { ref, get } = await import("firebase/database");
+    
+    const snapshot = await get(ref(db, `users/${targetUid}/settings`));
+    if (snapshot.exists()) {
+      const data = snapshot.val();
+      Object.keys(data).forEach(key => {
+        if (data[key] !== null && data[key] !== undefined) {
+          localStorage.setItem(key, data[key]);
+        } else {
+          localStorage.removeItem(key);
+        }
+      });
+      // Important: update the local UID to the restored one so future syncs go to the right place
+      localStorage.setItem("diu_routine_uid", targetUid);
+      setUid(targetUid);
+      window.dispatchEvent(new Event("personalization_update"));
+      return true;
+    }
+    return false;
+  };
+
   const saveRoutine = (routine: SavedRoutine | null) => {
     if (routine) {
       localStorage.setItem("diu_routine_saved_student", JSON.stringify(routine));
@@ -80,7 +144,7 @@ export function usePersonalization() {
       localStorage.removeItem("diu_routine_saved_student");
     }
     setSavedRoutine(routine);
-    window.dispatchEvent(new Event("personalization_update"));
+    triggerUpdate();
   };
 
   const saveTeacher = (teacher: SavedTeacher | null) => {
@@ -90,7 +154,7 @@ export function usePersonalization() {
       localStorage.removeItem("diu_routine_saved_teacher");
     }
     setSavedTeacher(teacher);
-    window.dispatchEvent(new Event("personalization_update"));
+    triggerUpdate();
   };
 
   const saveCustomClasses = (classes: ClassEntry[] | null) => {
@@ -100,13 +164,13 @@ export function usePersonalization() {
       localStorage.removeItem("diu_routine_custom_student");
     }
     setSavedCustomClasses(classes);
-    window.dispatchEvent(new Event("personalization_update"));
+    triggerUpdate();
   };
 
   const logoutFaculty = () => {
     localStorage.removeItem("faculty_teacher_id");
     setFacultyTeacherId(null);
-    window.dispatchEvent(new Event("personalization_update"));
+    triggerUpdate();
   };
 
   return {
@@ -119,6 +183,9 @@ export function usePersonalization() {
     savedCustomClasses,
     saveCustomClasses,
     deviceId,
-    isLoaded
+    uid,
+    isLoaded,
+    restoreFromCloud,
+    syncToCloud
   };
 }
