@@ -145,11 +145,16 @@ export default function RootLayout({
         <script
           dangerouslySetInnerHTML={{
             __html: `
-              document.addEventListener('contextmenu', event => event.preventDefault());
+              const isPWA = () => window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone || document.referrer.includes('android-app://');
+              document.addEventListener('contextmenu', event => {
+                if (isPWA()) event.preventDefault();
+              });
               document.addEventListener('copy', event => {
-                const target = event.target;
-                if (target.tagName !== 'INPUT' && target.tagName !== 'TEXTAREA' && !target.isContentEditable) {
-                  event.preventDefault();
+                if (isPWA()) {
+                  const target = event.target;
+                  if (target.tagName !== 'INPUT' && target.tagName !== 'TEXTAREA' && !target.isContentEditable) {
+                    event.preventDefault();
+                  }
                 }
               });
             `
