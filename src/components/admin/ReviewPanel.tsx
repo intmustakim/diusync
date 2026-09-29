@@ -312,9 +312,9 @@ export function ReviewPanel({
             {conflicts.slice(0, 12).map((conflict, index) => (
               <li key={index}>
                 <span className="font-medium text-foreground">{conflict.reason}</span> —{" "}
-                {conflict.label}: {conflict.a.startTime}–
-                {conflict.a.endTime ?? "+1h 30m"} {conflict.a.courseCode} overlaps{" "}
-                {conflict.b.startTime}–{conflict.b.endTime ?? "+1h 30m"}{" "}
+                {conflict.label}: {formatTime(conflict.a.startTime)}–
+                {conflict.a.endTime ? formatTime(conflict.a.endTime) : "+1h 30m"} {conflict.a.courseCode} overlaps{" "}
+                {formatTime(conflict.b.startTime)}–{conflict.b.endTime ? formatTime(conflict.b.endTime) : "+1h 30m"}{" "}
                 {conflict.b.courseCode}
               </li>
             ))}

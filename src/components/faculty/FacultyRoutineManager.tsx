@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo } from "react";
 import { Teacher, ClassEntry, DAY_ORDER } from "@/lib/types";
 import { teacherKey, entryInitials, classesForTeacher } from "@/lib/teachers";
+import { formatTime } from "@/lib/normalize";
 import { db } from "@/lib/firebase";
 import { ref, get, set } from "firebase/database";
 import { useGlobalLiveVersionIds, useAllGlobalClasses } from "@/lib/db";
@@ -135,7 +136,7 @@ export default function FacultyRoutineManager({ faculty }: Props) {
                     <div className="flex items-center gap-4 text-sm text-muted-foreground mb-4">
                       <div className="flex items-center gap-1">
                         <Clock className="w-3.5 h-3.5" />
-                        <span>{cls.startTime} - {cls.endTime}</span>
+                        <span>{formatTime(cls.startTime)} - {formatTime(cls.endTime)}</span>
                       </div>
                       <div className="flex items-center gap-1">
                         <MapPin className="w-3.5 h-3.5" />

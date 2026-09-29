@@ -70,9 +70,7 @@ export function posterSlots(classes: ClassEntry[]): PosterSlot[] {
 }
 
 export function shortTime(time: string | null | undefined): string {
-  const formatted = formatTime(time);
-  if (formatted === "—") return "—";
-  return formatted.replace(/\s?(AM|PM)$/i, "");
+  return formatTime(time);
 }
 
 export function posterCell(

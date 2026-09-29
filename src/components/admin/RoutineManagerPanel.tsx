@@ -10,6 +10,7 @@ import {
   useVersionsMeta,
 } from "@/lib/db";
 import { findDepartment, formatDeptName } from "@/lib/departments";
+import { formatTime } from "@/lib/normalize";
 import { detectConflicts } from "@/lib/routine-build";
 import { DAY_ORDER } from "@/lib/types";
 import type { ClassEntry } from "@/lib/types";
@@ -233,7 +234,7 @@ export function RoutineManagerPanel({ role }: { role: AdminRole }) {
                     <tr key={entry.id}>
                       <td className="py-2 font-medium">{entry.day}</td>
                       <td>
-                        {entry.startTime} – {entry.endTime}
+                        {formatTime(entry.startTime)} – {formatTime(entry.endTime)}
                       </td>
                       <td>
                         {entry.courseCode} {entry.courseName}

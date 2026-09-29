@@ -8,7 +8,7 @@ import { formatDeptName } from "@/lib/departments";
 import { ClassEntry, DayName, DAY_ORDER } from "@/lib/types";
 import { findDepartment } from "@/lib/departments";
 import { ChevronLeft, Plus, Trash2, Save, Search, BookOpen, Clock, MapPin, User, CheckCircle2, Blocks, LayoutGrid, List } from "lucide-react";
-import { timeToMinutes } from "@/lib/normalize";
+import { timeToMinutes, formatTime } from "@/lib/normalize";
 import { useTrackVisit } from "@/lib/analytics";
 
 export default function CustomRoutineBuilder() {
@@ -265,7 +265,7 @@ export default function CustomRoutineBuilder() {
                                 {cls.day}
                               </span>
                               <span className="text-xs font-bold text-muted-foreground flex items-center gap-1">
-                                <Clock className="h-3 w-3" /> {cls.startTime} - {cls.endTime}
+                                <Clock className="h-3 w-3" /> {formatTime(cls.startTime)} - {formatTime(cls.endTime)}
                               </span>
                             </div>
                             <h3 className="font-bold text-[15px] text-foreground mt-1 leading-tight truncate">
@@ -357,7 +357,7 @@ export default function CustomRoutineBuilder() {
                                   {cls.batch}-{cls.section}
                                 </span>
                                 <span className="text-[11px] font-bold text-muted-foreground flex items-center gap-1">
-                                  <Clock className="h-3 w-3" /> {cls.startTime} - {cls.endTime}
+                                  <Clock className="h-3 w-3" /> {formatTime(cls.startTime)} - {formatTime(cls.endTime)}
                                 </span>
                               </div>
                               <h4 className="font-bold text-[13px] text-foreground leading-tight pr-8">
