@@ -170,7 +170,7 @@ export default function FacultyPage() {
                       <div className="relative z-10 flex flex-col items-center text-center">
                         <Avatar className="h-16 w-16 sm:h-24 sm:w-24 border-2 border-primary/20 shadow-lg ring-2 sm:ring-4 ring-background transition-all duration-500 group-hover:border-primary/40 group-hover:scale-105">
                           <AvatarImage 
-                            src={teacher.imageUrl || `/api/faculty-image?dept=${encodeURIComponent(teacher.department || "swe")}&name=${encodeURIComponent(teacher.name || "")}`} 
+                            src={teacher.imageUrl} 
                             alt={teacher.name} 
                             className="object-cover" 
                           />

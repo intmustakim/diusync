@@ -199,7 +199,7 @@ export default function UnifiedTeacherRoutinePage({ params }: { params: Promise<
                   <div className="absolute -inset-0.5 animate-pulse rounded-full bg-gradient-to-tr from-primary to-accent opacity-30 blur" />
                   <Avatar className="relative h-28 w-28 border-4 border-background shadow-lg sm:h-36 sm:w-36">
                     <AvatarImage 
-                      src={dbTeacher?.imageUrl || `/api/faculty-image?dept=${teacherDept}&name=${encodeURIComponent(name || "")}&designation=${encodeURIComponent(designation || "")}`} 
+                      src={dbTeacher?.imageUrl} 
                       alt={name || initials}
                       className="object-cover" 
                     />

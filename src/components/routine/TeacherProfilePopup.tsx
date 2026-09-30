@@ -58,7 +58,7 @@ export function TeacherProfilePopup({ teacherInitials, departmentId, teachers, o
           <div className="flex items-center gap-3">
             <Avatar className="h-14 w-14 border border-border">
               <AvatarImage 
-                src={teacher?.imageUrl || `/api/faculty-image?dept=${encodeURIComponent(dept)}&name=${encodeURIComponent(name)}`} 
+                src={teacher?.imageUrl} 
                 alt={name} 
                 className="object-cover" 
               />
