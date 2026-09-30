@@ -1,10 +1,6 @@
 import { useSiteConfig } from "@/lib/db";
 import { VisitorStats } from "@/components/VisitorStats";
 import { GraduationCap, Heart, CalendarClock, Contact, Map, Users } from "lucide-react";
-import { AnimatedIcon } from "@/components/AnimatedIcon";
-import calendarAnim from "react-useanimations/lib/calendar";
-import exploreAnim from "react-useanimations/lib/explore";
-import heartAnim from "react-useanimations/lib/heart";
 import Link from "next/link";
 import Image from "next/image";
 
@@ -70,26 +66,26 @@ export function SiteFooter({ showVisitorStats = false }: { showVisitorStats?: bo
           </h3>
           <div className="grid grid-cols-2 gap-3 min-w-[340px]">
             <Link href="/batches" className="group flex items-center gap-3 p-3 rounded-2xl border border-border/50 bg-background/50 hover:bg-primary/5 hover:border-primary/20 transition-all duration-300 shadow-sm hover:shadow-md">
-              <div className="p-2.5 rounded-xl bg-primary/10 text-primary">
-                <AnimatedIcon lottieAnimation={calendarAnim} lucideIcon={CalendarClock} size={20} className="text-current group-hover:scale-110 transition-transform" />
+              <div className="p-2.5 rounded-xl bg-primary/10 text-primary group-hover:scale-110 transition-transform">
+                <CalendarClock className="h-4 w-4" />
               </div>
               <span className="text-sm font-semibold text-muted-foreground group-hover:text-foreground transition-colors">Routine</span>
             </Link>
             <Link href="/faculty" className="group flex items-center gap-3 p-3 rounded-2xl border border-border/50 bg-background/50 hover:bg-blue-500/5 hover:border-blue-500/20 transition-all duration-300 shadow-sm hover:shadow-md">
-              <div className="p-2.5 rounded-xl bg-blue-500/10 text-blue-500">
-                <AnimatedIcon lucideIcon={Contact} size={20} className="text-current group-hover:scale-110 transition-transform" />
+              <div className="p-2.5 rounded-xl bg-blue-500/10 text-blue-500 group-hover:scale-110 transition-transform">
+                <Contact className="h-4 w-4" />
               </div>
               <span className="text-sm font-semibold text-muted-foreground group-hover:text-foreground transition-colors">Faculty</span>
             </Link>
             <Link href="/empty-rooms" className="group flex items-center gap-3 p-3 rounded-2xl border border-border/50 bg-background/50 hover:bg-orange-500/5 hover:border-orange-500/20 transition-all duration-300 shadow-sm hover:shadow-md">
-              <div className="p-2.5 rounded-xl bg-orange-500/10 text-orange-500">
-                <AnimatedIcon lottieAnimation={exploreAnim} lucideIcon={Map} size={20} className="text-current group-hover:scale-110 transition-transform" />
+              <div className="p-2.5 rounded-xl bg-orange-500/10 text-orange-500 group-hover:scale-110 transition-transform">
+                <Map className="h-4 w-4" />
               </div>
               <span className="text-sm font-semibold text-muted-foreground group-hover:text-foreground transition-colors">Rooms</span>
             </Link>
             <Link href="/about" className="group flex items-center gap-3 p-3 rounded-2xl border border-border/50 bg-background/50 hover:bg-purple-500/5 hover:border-purple-500/20 transition-all duration-300 shadow-sm hover:shadow-md">
-              <div className="p-2.5 rounded-xl bg-purple-500/10 text-purple-500">
-                <AnimatedIcon lucideIcon={Users} size={20} className="text-current group-hover:scale-110 transition-transform" />
+              <div className="p-2.5 rounded-xl bg-purple-500/10 text-purple-500 group-hover:scale-110 transition-transform">
+                <Users className="h-4 w-4" />
               </div>
               <span className="text-sm font-semibold text-muted-foreground group-hover:text-foreground transition-colors">About</span>
             </Link>
@@ -102,15 +98,15 @@ export function SiteFooter({ showVisitorStats = false }: { showVisitorStats?: bo
           <p className="text-center sm:text-left font-semibold">
             {config.footer.copyright}
           </p>
-          <div className="flex items-center justify-center sm:justify-start gap-1.5 font-semibold text-foreground/90">
+          <p className="flex items-center gap-1.5 font-semibold text-foreground/90">
             {config.footer.developedBy ? (
               config.footer.developedBy
             ) : (
               <>
-                Developed with <AnimatedIcon lottieAnimation={heartAnim} lucideIcon={Heart} size={14} className="text-red-500 mx-1" /> by Students
+                Developed with <Heart className="h-3.5 w-3.5 text-red-500 fill-red-500" /> by Students
               </>
             )}
-          </div>
+          </p>
         </div>
       </div>
     </footer>
