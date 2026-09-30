@@ -11,6 +11,8 @@ import { ExportBar } from "@/components/ExportBar";
 import { Card, CardContent } from "@/components/ui/card";
 import { FacultyAvatar } from "@/components/faculty/FacultyAvatar";
 import { Mail, Phone, Building, Users } from "lucide-react";
+import { AnimatedIcon } from "@/components/AnimatedIcon";
+import mailAnim from "react-useanimations/lib/mail";
 
 import {
   useGlobalLiveVersionIds,
@@ -222,8 +224,8 @@ export default function UnifiedTeacherRoutinePage({ params }: { params: Promise<
                   <div className="mt-6 flex w-full flex-wrap justify-center gap-3 md:justify-start">
                     {email && (
                       <div className="group/item flex items-center gap-2.5 rounded-full border border-border/50 bg-background/50 px-4 py-2 text-sm backdrop-blur transition-colors hover:border-primary/30 hover:bg-primary/5">
-                        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary/10 text-primary">
-                          <Mail className="h-3.5 w-3.5" />
+                        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary/10 text-primary group-hover/item:scale-110 transition-transform">
+                          <AnimatedIcon lottieAnimation={mailAnim} lucideIcon={Mail} size={14} className="text-current" />
                         </span>
                         <a href={`mailto:${email}`} className="truncate font-medium hover:text-primary">
                           {email}
@@ -232,8 +234,8 @@ export default function UnifiedTeacherRoutinePage({ params }: { params: Promise<
                     )}
                     {phone && (
                       <div className="group/item flex items-center gap-2.5 rounded-full border border-border/50 bg-background/50 px-4 py-2 text-sm backdrop-blur transition-colors hover:border-primary/30 hover:bg-primary/5">
-                        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary/10 text-primary">
-                          <Phone className="h-3.5 w-3.5" />
+                        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary/10 text-primary group-hover/item:scale-110 transition-transform">
+                          <AnimatedIcon lucideIcon={Phone} size={14} className="text-current" />
                         </span>
                         <a href={`tel:${phone}`} className="font-medium hover:text-primary">
                           {phone}
@@ -242,8 +244,8 @@ export default function UnifiedTeacherRoutinePage({ params }: { params: Promise<
                     )}
                     {teacherDept && (
                       <div className="flex items-center gap-2.5 rounded-full border border-border/50 bg-background/50 px-4 py-2 text-sm backdrop-blur">
-                        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-accent/20 text-accent-foreground">
-                          <Building className="h-3.5 w-3.5" />
+                        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-accent/20 text-accent-foreground hover:scale-110 transition-transform cursor-default">
+                          <AnimatedIcon lucideIcon={Building} size={14} className="text-current" />
                         </span>
                         <span className="truncate font-medium">{teacherDept}</span>
                       </div>

@@ -4,6 +4,12 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { GraduationCap, Bell, Settings, LayoutGrid, CalendarClock, Map, Settings2, UserCheck, LayoutDashboard } from "lucide-react";
+import { AnimatedIcon } from "@/components/AnimatedIcon";
+import settingsAnim from "react-useanimations/lib/settings";
+import notificationAnim from "react-useanimations/lib/notification";
+import calendarAnim from "react-useanimations/lib/calendar";
+import homeAnim from "react-useanimations/lib/home";
+import exploreAnim from "react-useanimations/lib/explore";
 import Image from "next/image";
 import { useSiteConfig, useBroadcasts } from "@/lib/db";
 import { usePreferences } from "@/lib/preferences";
@@ -164,7 +170,7 @@ export function SiteHeader() {
                 pathname === "/" ? "bg-background text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
               )}
             >
-              <LayoutGrid className="w-4 h-4" />
+              <AnimatedIcon lottieAnimation={homeAnim} lucideIcon={LayoutGrid} size={20} className="text-current" />
               <span>{t('dashboard')}</span>
             </Link>
             
@@ -175,7 +181,7 @@ export function SiteHeader() {
                 pathname?.startsWith("/routine") || pathname?.startsWith("/teacher/") ? "bg-background text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
               )}
             >
-              <CalendarClock className="w-4 h-4" />
+              <AnimatedIcon lottieAnimation={calendarAnim} lucideIcon={CalendarClock} size={20} className="text-current" />
               <span>{t('routine')}</span>
             </Link>
 
@@ -186,7 +192,7 @@ export function SiteHeader() {
                 pathname === "/academic" ? "bg-background text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
               )}
             >
-              <GraduationCap className="w-4 h-4" />
+              <AnimatedIcon lucideIcon={GraduationCap} size={20} className="text-current" />
               <span>Academic</span>
             </Link>
 
@@ -197,7 +203,7 @@ export function SiteHeader() {
                 pathname === "/empty-rooms" ? "bg-background text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
               )}
             >
-              <Map className="w-4 h-4" />
+              <AnimatedIcon lottieAnimation={exploreAnim} lucideIcon={Map} size={20} className="text-current" />
               <span>{t('rooms')}</span>
             </Link>
 
@@ -208,7 +214,7 @@ export function SiteHeader() {
                 pathname === "/menu" ? "bg-background text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
               )}
             >
-              <Settings2 className="w-4 h-4" />
+              <AnimatedIcon lottieAnimation={settingsAnim} lucideIcon={Settings2} size={20} className="text-current" />
               <span>{t('menu')}</span>
             </Link>
 
@@ -223,7 +229,7 @@ export function SiteHeader() {
               aria-label="Notifications"
               className="relative rounded-full p-2 text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
             >
-              <Bell className="h-5 w-5" />
+              <AnimatedIcon lottieAnimation={notificationAnim} lucideIcon={Bell} size={24} className="text-current" />
               {activeBroadcasts.length > 0 && (
                 <span className="absolute right-1.5 top-1.5 flex h-3 w-3 items-center justify-center rounded-full bg-blue-500 ring-2 ring-background">
                 </span>
@@ -234,7 +240,7 @@ export function SiteHeader() {
               aria-label="Settings"
               className="rounded-full p-2 text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
             >
-              <Settings className="h-5 w-5" />
+              <AnimatedIcon lottieAnimation={settingsAnim} lucideIcon={Settings} size={24} className="text-current" />
             </button>
           </nav>
         </div>

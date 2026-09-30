@@ -3,6 +3,9 @@
 import { useMemo, useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Search, Mail, Phone, User, GraduationCap, Building2 } from "lucide-react";
+import { AnimatedIcon } from "@/components/AnimatedIcon";
+import searchAnim from "react-useanimations/lib/searchToX";
+import mailAnim from "react-useanimations/lib/mail";
 
 import { SiteFooter } from "@/components/SiteFooter";
 import { useTeachers, useDepartments } from "@/lib/db";
@@ -126,7 +129,7 @@ export default function FacultyPage() {
                     {/* Search Input */}
                     <div className="relative w-full md:flex-1 group">
                       <div className="absolute inset-y-0 left-4 flex items-center pointer-events-none">
-                        <Search className="h-5 w-5 text-primary/50 group-focus-within:text-primary transition-colors" />
+                        <AnimatedIcon lottieAnimation={searchAnim} lucideIcon={Search} size={20} className="text-primary/50 group-focus-within:text-primary transition-colors" />
                       </div>
                       <Input 
                         placeholder="Search faculty by name or initial..." 
@@ -201,7 +204,7 @@ export default function FacultyPage() {
                             href={`mailto:${teacher.email}`} 
                             className="flex w-full min-w-0 items-center justify-center gap-1.5 sm:gap-2 rounded-lg sm:rounded-xl bg-secondary/50 px-2 py-2 sm:px-3 sm:py-2.5 text-[10px] sm:text-xs font-medium text-muted-foreground transition-colors hover:bg-primary hover:text-primary-foreground"
                           >
-                            <Mail className="h-3 w-3 sm:h-3.5 sm:w-3.5 shrink-0" />
+                            <AnimatedIcon lottieAnimation={mailAnim} lucideIcon={Mail} size={14} className="shrink-0" />
                             <span className="truncate">{teacher.email}</span>
                           </a>
                         )}
@@ -210,7 +213,7 @@ export default function FacultyPage() {
                             href={`tel:${teacher.number}`} 
                             className="flex w-full min-w-0 items-center justify-center gap-1.5 sm:gap-2 rounded-lg sm:rounded-xl bg-secondary/50 px-2 py-2 sm:px-3 sm:py-2.5 text-[10px] sm:text-xs font-medium text-muted-foreground transition-colors hover:bg-primary hover:text-primary-foreground"
                           >
-                            <Phone className="h-3 w-3 sm:h-3.5 sm:w-3.5 shrink-0" />
+                            <AnimatedIcon lucideIcon={Phone} size={14} className="shrink-0" />
                             <span className="truncate">{teacher.number}</span>
                           </a>
                         )}
@@ -230,7 +233,7 @@ export default function FacultyPage() {
                     className="col-span-full flex flex-col items-center justify-center py-20 text-center"
                   >
                     <div className="rounded-full bg-secondary/50 p-6 mb-4">
-                      <User className="h-10 w-10 text-muted-foreground/50" />
+                      <AnimatedIcon lucideIcon={User} size={40} className="text-muted-foreground/50" />
                     </div>
                     <h3 className="text-xl font-bold text-foreground">No faculty found</h3>
                     <p className="mt-2 text-muted-foreground">
