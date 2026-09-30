@@ -76,20 +76,20 @@ export function AnimatedIcon({
     if (LucideIcon) {
       return <LucideIcon size={size} className={className} />;
     }
-    return <div style={{ width: size, height: size }} className={className} />;
+    return <span style={{ width: size, height: size, display: "inline-block" }} className={className} />;
   }
 
   // Option 1: Use react-useanimations (Lottie)
   if (lottieAnimation) {
     return (
-      <div className={className} style={{ width: size, height: size, display: "inline-flex", justifyContent: "center", alignItems: "center" }}>
+      <span className={className} style={{ width: size, height: size, display: "inline-flex", justifyContent: "center", alignItems: "center" }}>
         <UseAnimations
           animation={lottieAnimation}
           size={size}
           strokeColor={strokeColor || "currentColor"}
           fillColor={fillColor || "currentColor"}
         />
-      </div>
+      </span>
     );
   }
 

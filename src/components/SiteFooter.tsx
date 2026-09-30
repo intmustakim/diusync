@@ -102,7 +102,7 @@ export function SiteFooter({ showVisitorStats = false }: { showVisitorStats?: bo
           <p className="text-center sm:text-left font-semibold">
             {config.footer.copyright}
           </p>
-          <p className="flex items-center gap-1.5 font-semibold text-foreground/90">
+          <div className="flex items-center justify-center sm:justify-start gap-1.5 font-semibold text-foreground/90">
             {config.footer.developedBy ? (
               config.footer.developedBy
             ) : (
@@ -110,7 +110,7 @@ export function SiteFooter({ showVisitorStats = false }: { showVisitorStats?: bo
                 Developed with <AnimatedIcon lottieAnimation={heartAnim} lucideIcon={Heart} size={14} className="text-red-500 mx-1" /> by Students
               </>
             )}
-          </p>
+          </div>
         </div>
       </div>
     </footer>
