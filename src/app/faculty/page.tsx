@@ -8,7 +8,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { useTeachers, useDepartments } from "@/lib/db";
 import { formatDeptName } from "@/lib/departments";
 import type { Teacher } from "@/lib/types";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { FacultyAvatar } from "@/components/faculty/FacultyAvatar";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Input } from "@/components/ui/input";
 
@@ -168,16 +168,12 @@ export default function FacultyPage() {
                       <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-primary/5 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
                       
                       <div className="relative z-10 flex flex-col items-center text-center">
-                        <Avatar className="h-16 w-16 sm:h-24 sm:w-24 border-2 border-primary/20 shadow-lg ring-2 sm:ring-4 ring-background transition-all duration-500 group-hover:border-primary/40 group-hover:scale-105">
-                          <AvatarImage 
-                            src={teacher.imageUrl} 
-                            alt={teacher.name} 
-                            className="object-cover" 
-                          />
-                          <AvatarFallback className="bg-primary/5 text-lg sm:text-xl font-bold text-primary">
-                            {teacher.initial || <User className="h-6 w-6 sm:h-8 sm:w-8" />}
-                          </AvatarFallback>
-                        </Avatar>
+                        <FacultyAvatar 
+                          teacher={teacher} 
+                          className="h-16 w-16 sm:h-24 sm:w-24 border-2 border-primary/20 shadow-lg ring-2 sm:ring-4 ring-background transition-all duration-500 group-hover:border-primary/40 group-hover:scale-105"
+                          fallbackClassName="bg-primary/5 text-lg sm:text-xl font-bold text-primary"
+                          iconClassName="h-6 w-6 sm:h-8 sm:w-8"
+                        />
                         
                         <div className="mt-3 sm:mt-5 space-y-1 sm:space-y-1.5">
                           <h3 className="text-sm sm:text-xl font-bold text-foreground line-clamp-2">

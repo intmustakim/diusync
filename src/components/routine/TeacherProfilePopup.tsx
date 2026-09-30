@@ -5,6 +5,7 @@ import { X, Phone, Mail, User } from "lucide-react";
 import type { Teacher } from "@/lib/types";
 
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
+import { useFacultyImage } from "@/hooks/use-faculty-image";
 
 interface TeacherProfilePopupProps {
   teacherInitials: string;
@@ -35,6 +36,13 @@ export function TeacherProfilePopup({ teacherInitials, departmentId, teachers, o
   const email = teacher?.email || "Not available";
   const dept = teacher?.department || departmentId || "swe";
 
+  const { imageUrl, loading } = useFacultyImage(
+    teacher?.id,
+    dept,
+    name,
+    designation
+  );
+
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
       {/* Backdrop */}
@@ -58,9 +66,9 @@ export function TeacherProfilePopup({ teacherInitials, departmentId, teachers, o
           <div className="flex items-center gap-3">
             <Avatar className="h-14 w-14 border border-border">
               <AvatarImage 
-                src={teacher?.imageUrl} 
+                src={teacher?.imageUrl || imageUrl || undefined} 
                 alt={name} 
-                className="object-cover" 
+                className={`object-cover ${loading ? 'animate-pulse bg-muted' : ''}`} 
               />
               <AvatarFallback className="bg-primary/10 text-xl font-bold text-primary">
                 {teacherInitials.toUpperCase()}

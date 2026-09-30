@@ -9,7 +9,7 @@ import { RoutineView } from "@/components/RoutineView";
 import { RoutineGrid } from "@/components/RoutineGrid";
 import { ExportBar } from "@/components/ExportBar";
 import { Card, CardContent } from "@/components/ui/card";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { FacultyAvatar } from "@/components/faculty/FacultyAvatar";
 import { Mail, Phone, Building, Users } from "lucide-react";
 
 import {
@@ -197,16 +197,11 @@ export default function UnifiedTeacherRoutinePage({ params }: { params: Promise<
                 {/* Avatar with Ring */}
                 <div className="relative shrink-0">
                   <div className="absolute -inset-0.5 animate-pulse rounded-full bg-gradient-to-tr from-primary to-accent opacity-30 blur" />
-                  <Avatar className="relative h-28 w-28 border-4 border-background shadow-lg sm:h-36 sm:w-36">
-                    <AvatarImage 
-                      src={dbTeacher?.imageUrl} 
-                      alt={name || initials}
-                      className="object-cover" 
-                    />
-                    <AvatarFallback className="bg-gradient-to-br from-primary/20 to-accent/20 text-3xl font-extrabold text-primary sm:text-5xl">
-                      {initials}
-                    </AvatarFallback>
-                  </Avatar>
+                  <FacultyAvatar 
+                    teacher={dbTeacher || { initial: initials, name, designation, department: teacherDept }} 
+                    className="relative h-28 w-28 border-4 border-background shadow-lg sm:h-36 sm:w-36"
+                    fallbackClassName="bg-gradient-to-br from-primary/20 to-accent/20 text-3xl font-extrabold text-primary sm:text-5xl"
+                  />
                   <div className="absolute -bottom-2 -right-2 flex h-8 w-8 items-center justify-center rounded-full border-2 border-background bg-primary text-primary-foreground shadow-sm">
                     <GraduationCap className="h-4 w-4" />
                   </div>
