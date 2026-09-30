@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useRef } from "react";
 import { useLanguage } from "./i18n/context";
 import {
   ref,
@@ -50,6 +50,17 @@ export function useDbValue<T>(path: string | null): {
   const [data, setData] = useState<T | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const prevPathRef = useRef<string | null>(path);
+
+  // Synchronously compute loading state if path changes to avoid 1-frame skeleton disappearance
+  const isPathChanged = prevPathRef.current !== path;
+  if (isPathChanged) {
+    prevPathRef.current = path;
+  }
+
+  const actualLoading = isPathChanged ? !!path : loading;
+  const actualData = isPathChanged ? null : data;
+  const actualError = isPathChanged ? null : error;
 
   useEffect(() => {
     if (!path) {
@@ -73,7 +84,7 @@ export function useDbValue<T>(path: string | null): {
     return () => unsubscribe();
   }, [path]);
 
-  return { data, loading, error };
+  return { data: actualData, loading: actualLoading, error: actualError };
 }
 
 export function useSiteConfig(): { config: SiteConfig; loading: boolean; error: string | null } {

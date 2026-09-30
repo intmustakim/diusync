@@ -11,6 +11,8 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
+import { useMinLoadingTime } from "@/hooks/use-min-loading-time";
+import { ProfileSkeleton } from "@/components/skeletons/ProfileSkeleton";
 
 export default function ProfilePage() {
   const router = useRouter();
@@ -128,15 +130,10 @@ export default function ProfilePage() {
     setIsEditing(true);
   };
 
-  if (loading) {
-    return (
-      <div className="min-h-screen bg-background flex items-center justify-center">
-        <div className="relative w-16 h-16">
-          <div className="absolute inset-0 rounded-full border-t-2 border-primary animate-spin"></div>
-          <div className="absolute inset-2 rounded-full border-r-2 border-primary/60 animate-spin-reverse"></div>
-        </div>
-      </div>
-    );
+  const isLoading = useMinLoadingTime(loading);
+
+  if (isLoading) {
+    return <ProfileSkeleton />;
   }
 
   const displayName = profileData?.userName || user?.displayName || "Unknown User";

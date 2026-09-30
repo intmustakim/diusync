@@ -9,6 +9,8 @@ import { classesForTeacher } from "@/lib/teachers";
 import type { RoutineVersionMeta } from "@/lib/types";
 import { MyRoutineView } from "@/components/routine/MyRoutineView";
 import { useTrackVisit } from "@/lib/analytics";
+import { useMinLoadingTime } from "@/hooks/use-min-loading-time";
+import { RoutineSkeleton } from "@/components/skeletons/RoutineSkeleton";
 
 export default function MyRoutinePage() {
   const router = useRouter();
@@ -70,12 +72,10 @@ export default function MyRoutinePage() {
   const subtitle = activeProfile === "student" ? `Dept. of ${department.name}` : (savedTeacher?.name || `Teacher ${savedTeacher?.initials}`);
   const activeDeptId = activeProfile === "student" ? department.id : (savedTeacher?.department || "all");
 
-  if (!isLoaded || (!savedRoutine && !savedTeacher)) {
-    return (
-      <div className="flex min-h-screen items-center justify-center">
-        <div className="h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent" />
-      </div>
-    );
+  const isLoading = useMinLoadingTime(loading || !isLoaded);
+
+  if (isLoading || (!savedRoutine && !savedTeacher)) {
+    return <RoutineSkeleton />;
   }
 
   return (
@@ -100,12 +100,7 @@ export default function MyRoutinePage() {
         </div>
       )}
 
-      {loading ? (
-        <div className="flex h-screen items-center justify-center">
-          <div className="h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent" />
-        </div>
-      ) : (
-        <MyRoutineView 
+      <MyRoutineView 
           classes={activeClasses}
           subtitle={subtitle}
           departmentId={activeDeptId}
@@ -116,8 +111,7 @@ export default function MyRoutinePage() {
           teachers={teachers}
           onRefresh={() => window.location.reload()}
           onSettings={() => router.push("/menu")}
-        />
-      )}
+      />
     </div>
   );
 }
