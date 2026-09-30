@@ -21,6 +21,8 @@ import { findDepartment } from "@/lib/departments";
 import type { RoutineVersionMeta } from "@/lib/types";
 import { usePersonalization } from "@/hooks/use-personalization";
 import { Bookmark, BookmarkCheck } from "lucide-react";
+import { useMinLoadingTime } from "@/hooks/use-min-loading-time";
+import { RoutineSkeleton } from "@/components/skeletons/RoutineSkeleton";
 
 export default function RoutinePage({ params }: { params: Promise<{ dept: string, batch: string, slug: string[] }> }) {
   const unwrappedParams = use(params);
@@ -102,6 +104,12 @@ export default function RoutinePage({ params }: { params: Promise<{ dept: string
   });
   
   const suggestionsToDisplay = filteredSuggestions.length > 0 ? filteredSuggestions : availableSections;
+
+  const isDataLoading = useMinLoadingTime(loading || versionLoading || !isLoaded);
+
+  if (isDataLoading) {
+    return <RoutineSkeleton />;
+  }
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -197,9 +205,7 @@ export default function RoutinePage({ params }: { params: Promise<{ dept: string
 
 
         <div className="mt-8">
-          {loading || versionLoading ? (
-            <p className="text-sm text-muted-foreground">{config.messages.loading}</p>
-          ) : sectionMissing ? (
+          {sectionMissing ? (
             <div className="rounded-2xl border border-border bg-card p-8 text-center">
               <AlertTriangle className="mx-auto h-6 w-6 text-warning" />
               <p className="mt-3 text-sm font-semibold">

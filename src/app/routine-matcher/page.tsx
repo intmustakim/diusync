@@ -10,6 +10,8 @@ import { timeToMinutes } from "@/lib/normalize";
 import { collectTeachers, teacherKey } from "@/lib/teachers";
 import { Users, X, Plus, CalendarClock } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useMinLoadingTime } from "@/hooks/use-min-loading-time";
+import { RoutineMatcherSkeleton } from "@/components/skeletons/RoutineMatcherSkeleton";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -189,6 +191,16 @@ function RoutineMatcherContent() {
   }, [participants, classes, classesLoading]);
 
   const loading = versionLoading || classesLoading;
+  const isLoading = useMinLoadingTime(loading);
+
+  if (isLoading) {
+    return (
+      <div className="flex min-h-screen flex-col">
+        <RoutineMatcherSkeleton />
+        <SiteFooter />
+      </div>
+    );
+  }
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -303,9 +315,7 @@ function RoutineMatcherContent() {
         </div>
 
         <div>
-          {loading ? (
-            <p className="text-center text-muted-foreground py-10">Loading routines...</p>
-          ) : participants.length < 2 ? (
+          {participants.length < 2 ? (
             <div className="rounded-3xl border border-dashed border-border/60 bg-card/20 p-12 text-center backdrop-blur-sm">
               <div className="mx-auto h-16 w-16 rounded-full bg-muted/50 flex items-center justify-center mb-5 shadow-inner">
                 <CalendarClock className="h-8 w-8 text-muted-foreground/60" />

@@ -15,6 +15,8 @@ import {
 } from "@/lib/db";
 import { findDepartment, formatDeptName } from "@/lib/departments";
 import { collectTeachers } from "@/lib/teachers";
+import { useMinLoadingTime } from "@/hooks/use-min-loading-time";
+import { BatchesSkeleton } from "@/components/skeletons/BatchesSkeleton";
 
 export default function Batches() {
   const { config } = useSiteConfig();
@@ -31,6 +33,12 @@ export default function Batches() {
     .sort((a, b) => 
       b.localeCompare(a, undefined, { numeric: true })
     );
+
+  const isLoading = useMinLoadingTime(loading || versionLoading);
+
+  if (isLoading) {
+    return <BatchesSkeleton />;
+  }
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -73,11 +81,7 @@ export default function Batches() {
           </Select>
         </div>
 
-        {loading || versionLoading ? (
-          <p className="mt-10 text-sm text-muted-foreground">
-            {config.messages.loading}
-          </p>
-        ) : batches.length === 0 ? (
+        {batches.length === 0 ? (
           <p className="mt-10 rounded-xl border border-dashed border-border p-10 text-center text-sm text-muted-foreground">
             {config.messages.noRoutine}
           </p>

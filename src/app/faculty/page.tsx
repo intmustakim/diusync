@@ -2,7 +2,8 @@
 
 import { useMemo, useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { Search, Mail, Phone, User, GraduationCap, Building2 } from "lucide-react";
+import { Search, User, GraduationCap, Building2, ChevronRight } from "lucide-react";
+import Link from "next/link";
 
 import { SiteFooter } from "@/components/SiteFooter";
 import { useTeachers, useDepartments } from "@/lib/db";
@@ -11,6 +12,8 @@ import type { Teacher } from "@/lib/types";
 import { FacultyAvatar } from "@/components/faculty/FacultyAvatar";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Input } from "@/components/ui/input";
+import { FacultySkeleton } from "@/components/skeletons/FacultySkeleton";
+import { useMinLoadingTime } from "@/hooks/use-min-loading-time";
 
 function getDesignationRank(designation?: string): number {
   if (!designation) return 100;
@@ -80,7 +83,11 @@ export default function FacultyPage() {
     });
   }, [teachers, selectedDept, debouncedQuery]);
 
-  const loading = teachersLoading || deptsLoading;
+  const isLoading = useMinLoadingTime(teachersLoading || deptsLoading);
+
+  if (isLoading) {
+    return <FacultySkeleton />;
+  }
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -111,11 +118,6 @@ export default function FacultyPage() {
         </section>
 
         <section className="mx-auto max-w-7xl px-4 py-8">
-          {loading ? (
-            <div className="flex justify-center py-20">
-              <div className="h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent" />
-            </div>
-          ) : (
             <div className="space-y-12">
               {/* Premium Filters Section */}
               <div className="relative mx-auto max-w-3xl w-full z-10 mb-16 px-4">
@@ -196,34 +198,18 @@ export default function FacultyPage() {
                       </div>
 
                       <div className="relative z-10 mt-auto pt-4 sm:pt-6 border-t border-border/50 flex flex-col gap-2 sm:gap-3">
-                        {teacher.email && (
-                          <a 
-                            href={`mailto:${teacher.email}`} 
-                            className="flex w-full min-w-0 items-center justify-center gap-1.5 sm:gap-2 rounded-lg sm:rounded-xl bg-secondary/50 px-2 py-2 sm:px-3 sm:py-2.5 text-[10px] sm:text-xs font-medium text-muted-foreground transition-colors hover:bg-primary hover:text-primary-foreground"
-                          >
-                            <Mail className="h-3 w-3 sm:h-3.5 sm:w-3.5 shrink-0" />
-                            <span className="truncate">{teacher.email}</span>
-                          </a>
-                        )}
-                        {teacher.number && (
-                          <a 
-                            href={`tel:${teacher.number}`} 
-                            className="flex w-full min-w-0 items-center justify-center gap-1.5 sm:gap-2 rounded-lg sm:rounded-xl bg-secondary/50 px-2 py-2 sm:px-3 sm:py-2.5 text-[10px] sm:text-xs font-medium text-muted-foreground transition-colors hover:bg-primary hover:text-primary-foreground"
-                          >
-                            <Phone className="h-3 w-3 sm:h-3.5 sm:w-3.5 shrink-0" />
-                            <span className="truncate">{teacher.number}</span>
-                          </a>
-                        )}
-                        {!teacher.email && !teacher.number && (
-                          <div className="flex items-center justify-center py-1 sm:py-2 text-[10px] sm:text-xs italic text-muted-foreground opacity-50">
-                            No contact info
-                          </div>
-                        )}
+                        <Link 
+                          href={`/faculty/${teacher.department || "General"}/${teacher.initial}`} 
+                          className="group flex w-full items-center justify-center gap-1.5 sm:gap-2 rounded-lg sm:rounded-xl bg-primary/10 px-2 py-2 sm:px-3 sm:py-2.5 text-[11px] sm:text-sm font-bold text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
+                        >
+                          View Profile
+                          <ChevronRight className="h-3 w-3 sm:h-4 sm:w-4 shrink-0 transition-transform group-hover:translate-x-1" />
+                        </Link>
                       </div>
                     </div>
                   ))}
                 
-                {filteredTeachers.length === 0 && !loading && (
+                {filteredTeachers.length === 0 && (
                   <motion.div 
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
@@ -240,7 +226,6 @@ export default function FacultyPage() {
                 )}
               </div>
             </div>
-          )}
         </section>
       </main>
 

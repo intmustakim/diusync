@@ -24,6 +24,8 @@ import { collectTeachers } from "@/lib/teachers";
 import { usePersonalization } from "@/hooks/use-personalization";
 import { usePreferences } from "@/lib/preferences";
 import { useLanguage } from "@/lib/i18n/context";
+import { HomeSkeleton } from "@/components/skeletons/HomeSkeleton";
+import { useMinLoadingTime } from "@/hooks/use-min-loading-time";
 
 const ICONS = [Code2, Search, Building2, ShieldCheck, Smartphone, Zap];
 
@@ -45,6 +47,12 @@ export default function Home() {
   const { minimalMode } = usePreferences();
   const { t } = useLanguage();
 
+  const isDataLoading = useMinLoadingTime(!config || !departments.length || !isLoaded);
+
+  if (isDataLoading) {
+    return <HomeSkeleton />;
+  }
+
   return (
     <div className="flex min-h-screen flex-col bg-background selection:bg-primary/20">
       <script
@@ -53,11 +61,11 @@ export default function Home() {
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "WebSite",
-            "name": "DIUSync",
-            "url": "https://diusync.com/",
+            "name": config?.branding?.siteName || "University Routine",
+            "url": config?.branding?.logoUrl ? new URL(config.branding.logoUrl).origin : "https://routine.example.com/",
             "potentialAction": {
               "@type": "SearchAction",
-              "target": "https://diusync.com/batches",
+              "target": `${config?.branding?.logoUrl ? new URL(config.branding.logoUrl).origin : "https://routine.example.com/"}/batches`,
               "query-input": "required name=search_term_string"
             }
           }),
@@ -69,9 +77,9 @@ export default function Home() {
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "Organization",
-            "name": "DIUSync",
-            "url": "https://diusync.com/",
-            "logo": "https://i.ibb.co/2YNMx5Nt/0d0936ac-fda2-4dd3-81ee-f70561418b42.png",
+            "name": config?.branding?.siteName || "University Routine",
+            "url": config?.branding?.logoUrl ? new URL(config.branding.logoUrl).origin : "https://routine.example.com/",
+            "logo": config?.branding?.logoUrl || "",
             "sameAs": []
           }),
         }}

@@ -23,6 +23,8 @@ import { classesForTeacher, collectTeachers, teacherKey } from "@/lib/teachers";
 import type { RoutineVersionMeta, Teacher } from "@/lib/types";
 import { usePersonalization } from "@/hooks/use-personalization";
 import { Bookmark, BookmarkCheck } from "lucide-react";
+import { useMinLoadingTime } from "@/hooks/use-min-loading-time";
+import { FacultyProfileSkeleton } from "@/components/skeletons/FacultyProfileSkeleton";
 
 export default function UnifiedTeacherRoutinePage({ params }: { params: Promise<{ slug: string[] }> }) {
   const unwrappedParams = use(params);
@@ -153,6 +155,12 @@ export default function UnifiedTeacherRoutinePage({ params }: { params: Promise<
       });
     }
   };
+
+  const isLoading = useMinLoadingTime(busy || !isLoaded);
+
+  if (isLoading) {
+    return <FacultyProfileSkeleton />;
+  }
 
   return (
     <div className="flex min-h-screen flex-col">

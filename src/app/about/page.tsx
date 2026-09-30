@@ -4,6 +4,8 @@ import { useTrackVisit } from "@/lib/analytics";
 import { SiteFooter } from "@/components/SiteFooter";
 import { useSiteConfig, useContributors } from "@/lib/db";
 import { Brain, Search, Shield, Code, Briefcase, ExternalLink, Info, BookOpen, Map, Settings, Bell, Download, MonitorSmartphone, GraduationCap, CalendarClock, UserCheck, Droplet, Calculator, Link as LinkIcon } from "lucide-react";
+import { useMinLoadingTime } from "@/hooks/use-min-loading-time";
+import { AboutSkeleton } from "@/components/skeletons/AboutSkeleton";
 
 function FeatureCard({ icon: Icon, title, description }: { icon: any, title: string, description: string }) {
   return (
@@ -18,9 +20,15 @@ function FeatureCard({ icon: Icon, title, description }: { icon: any, title: str
 }
 
 export default function About() {
-  const { config } = useSiteConfig();
-  const { contributors } = useContributors();
+  const { config, loading: configLoading } = useSiteConfig();
+  const { contributors, loading: contributorsLoading } = useContributors();
   useTrackVisit();
+
+  const isLoading = useMinLoadingTime(configLoading || contributorsLoading);
+
+  if (isLoading) {
+    return <AboutSkeleton />;
+  }
 
   return (
     <div className="flex min-h-screen flex-col">

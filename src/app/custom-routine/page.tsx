@@ -10,6 +10,8 @@ import { findDepartment } from "@/lib/departments";
 import { ChevronLeft, Plus, Trash2, Save, Search, BookOpen, Clock, MapPin, User, CheckCircle2, Blocks, LayoutGrid, List } from "lucide-react";
 import { timeToMinutes, formatTime } from "@/lib/normalize";
 import { useTrackVisit } from "@/lib/analytics";
+import { useMinLoadingTime } from "@/hooks/use-min-loading-time";
+import { CustomRoutineSkeleton } from "@/components/skeletons/CustomRoutineSkeleton";
 
 export default function CustomRoutineBuilder() {
   const router = useRouter();
@@ -112,12 +114,10 @@ export default function CustomRoutineBuilder() {
     return groups;
   }, [cart, mappings]);
 
-  if (!isLoaded || deptsLoading) {
-    return (
-      <div className="flex min-h-screen items-center justify-center bg-background">
-        <div className="h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent" />
-      </div>
-    );
+  const isLoading = useMinLoadingTime(!isLoaded || deptsLoading);
+
+  if (isLoading) {
+    return <CustomRoutineSkeleton />;
   }
 
   return (

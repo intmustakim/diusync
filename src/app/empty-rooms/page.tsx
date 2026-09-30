@@ -10,6 +10,9 @@ import { timeToMinutes, formatTime, todayName } from "@/lib/normalize";
 import { Search, MapPin, Building, AlertTriangle } from "lucide-react";
 import { motion } from "framer-motion";
 
+import { EmptyRoomsSkeleton } from "@/components/skeletons/EmptyRoomsSkeleton";
+import { useMinLoadingTime } from "@/hooks/use-min-loading-time";
+
 import {
   Select,
   SelectContent,
@@ -86,6 +89,12 @@ export default function EmptyRoomsPage() {
     return { allRooms: all, emptyRooms: empty, allDepartments: depts, loading: false };
   }, [classes, versionLoading, classesLoading, selectedDay, startTime, endTime, selectedDepartment]);
 
+  const isLoading = useMinLoadingTime(loading || versionLoading || classesLoading);
+
+  if (isLoading) {
+    return <EmptyRoomsSkeleton />;
+  }
+
   return (
     <div className="flex min-h-screen flex-col">
 
@@ -150,9 +159,7 @@ export default function EmptyRoomsPage() {
         </div>
 
         <div className="mt-10">
-          {loading ? (
-            <p className="text-center text-muted-foreground py-10">Loading rooms...</p>
-          ) : timeToMinutes(startTime) >= timeToMinutes(endTime) ? (
+          {timeToMinutes(startTime) >= timeToMinutes(endTime) ? (
             <div className="rounded-2xl border border-warning/40 bg-warning/10 p-8 text-center text-warning">
               <AlertTriangle className="mx-auto h-8 w-8 mb-3" />
               <p className="font-semibold">Invalid Time Range</p>

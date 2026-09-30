@@ -32,36 +32,10 @@ export function useFacultyImage(
           setLoading(false);
         }
       } else {
-        // Image does not exist in Firebase, we need to resolve it via API fallback
-        if (!dept || !name) {
-          if (isMounted) setLoading(false);
-          return;
+        if (isMounted) {
+          setImageUrl(null);
+          setLoading(false);
         }
-
-        const cacheKey = facultyId;
-        
-        if (!resolutionCache.has(cacheKey)) {
-          const promise = fetch(
-            `/api/faculty-image?facultyId=${facultyId}&dept=${encodeURIComponent(dept)}&name=${encodeURIComponent(name)}&designation=${encodeURIComponent(designation || '')}`
-          )
-            .then(res => res.json())
-            .then(data => data.url || null)
-            .catch((err) => {
-               console.error("Failed to resolve faculty image:", err);
-               return null;
-            });
-            
-          resolutionCache.set(cacheKey, promise);
-        }
-
-        resolutionCache.get(cacheKey)!.then((resolvedUrl) => {
-           if (isMounted && !snapshot.exists()) {
-              // The API should have saved it to Firebase, triggering this onValue again.
-              // But just in case we get here and it's still missing, we set it directly.
-              setImageUrl(resolvedUrl);
-              setLoading(false);
-           }
-        });
       }
     });
 
