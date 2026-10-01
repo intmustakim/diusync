@@ -12,7 +12,7 @@ import {
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { useMinLoadingTime } from "@/hooks/use-min-loading-time";
-import { ProfileSkeleton } from "@/components/skeletons/ProfileSkeleton";
+import { PageLoader } from "@/components/PageLoader";
 
 export default function ProfilePage() {
   const router = useRouter();
@@ -133,7 +133,7 @@ export default function ProfilePage() {
   const isLoading = useMinLoadingTime(loading);
 
   if (isLoading) {
-    return <ProfileSkeleton />;
+    return <PageLoader />;
   }
 
   const displayName = profileData?.userName || user?.displayName || "Unknown User";

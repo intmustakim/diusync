@@ -11,7 +11,7 @@ import { collectTeachers, teacherKey } from "@/lib/teachers";
 import { Users, X, Plus, CalendarClock } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useMinLoadingTime } from "@/hooks/use-min-loading-time";
-import { RoutineMatcherSkeleton } from "@/components/skeletons/RoutineMatcherSkeleton";
+import { PageLoader } from "@/components/PageLoader";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -196,7 +196,7 @@ function RoutineMatcherContent() {
   if (isLoading) {
     return (
       <div className="flex min-h-screen flex-col">
-        <RoutineMatcherSkeleton />
+        <PageLoader />
         <SiteFooter />
       </div>
     );

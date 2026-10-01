@@ -24,7 +24,7 @@ import { collectTeachers } from "@/lib/teachers";
 import { usePersonalization } from "@/hooks/use-personalization";
 import { usePreferences } from "@/lib/preferences";
 import { useLanguage } from "@/lib/i18n/context";
-import { HomeSkeleton } from "@/components/skeletons/HomeSkeleton";
+import { PageLoader } from "@/components/PageLoader";
 import { useMinLoadingTime } from "@/hooks/use-min-loading-time";
 
 const ICONS = [Code2, Search, Building2, ShieldCheck, Smartphone, Zap];
@@ -50,7 +50,7 @@ export default function Home() {
   const isDataLoading = useMinLoadingTime(!config || !departments.length || !isLoaded);
 
   if (isDataLoading) {
-    return <HomeSkeleton />;
+    return <PageLoader />;
   }
 
   return (

@@ -10,7 +10,7 @@ import { timeToMinutes, formatTime, todayName } from "@/lib/normalize";
 import { Search, MapPin, Building, AlertTriangle } from "lucide-react";
 import { motion } from "framer-motion";
 
-import { EmptyRoomsSkeleton } from "@/components/skeletons/EmptyRoomsSkeleton";
+import { PageLoader } from "@/components/PageLoader";
 import { useMinLoadingTime } from "@/hooks/use-min-loading-time";
 
 import {
@@ -92,7 +92,7 @@ export default function EmptyRoomsPage() {
   const isLoading = useMinLoadingTime(loading || versionLoading || classesLoading);
 
   if (isLoading) {
-    return <EmptyRoomsSkeleton />;
+    return <PageLoader />;
   }
 
   return (

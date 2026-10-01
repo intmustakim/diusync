@@ -11,7 +11,7 @@ import { ChevronLeft, Plus, Trash2, Save, Search, BookOpen, Clock, MapPin, User,
 import { timeToMinutes, formatTime } from "@/lib/normalize";
 import { useTrackVisit } from "@/lib/analytics";
 import { useMinLoadingTime } from "@/hooks/use-min-loading-time";
-import { CustomRoutineSkeleton } from "@/components/skeletons/CustomRoutineSkeleton";
+import { PageLoader } from "@/components/PageLoader";
 
 export default function CustomRoutineBuilder() {
   const router = useRouter();
@@ -117,7 +117,7 @@ export default function CustomRoutineBuilder() {
   const isLoading = useMinLoadingTime(!isLoaded || deptsLoading);
 
   if (isLoading) {
-    return <CustomRoutineSkeleton />;
+    return <PageLoader />;
   }
 
   return (

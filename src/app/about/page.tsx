@@ -5,7 +5,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { useSiteConfig, useContributors } from "@/lib/db";
 import { Brain, Search, Shield, Code, Briefcase, ExternalLink, Info, BookOpen, Map, Settings, Bell, Download, MonitorSmartphone, GraduationCap, CalendarClock, UserCheck, Droplet, Calculator, Link as LinkIcon } from "lucide-react";
 import { useMinLoadingTime } from "@/hooks/use-min-loading-time";
-import { AboutSkeleton } from "@/components/skeletons/AboutSkeleton";
+import { PageLoader } from "@/components/PageLoader";
 
 function FeatureCard({ icon: Icon, title, description }: { icon: any, title: string, description: string }) {
   return (
@@ -27,7 +27,7 @@ export default function About() {
   const isLoading = useMinLoadingTime(configLoading || contributorsLoading);
 
   if (isLoading) {
-    return <AboutSkeleton />;
+    return <PageLoader />;
   }
 
   return (

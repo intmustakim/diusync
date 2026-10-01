@@ -10,7 +10,7 @@ import { RoutineGrid } from "@/components/RoutineGrid";
 import { ExportBar } from "@/components/ExportBar";
 import { FacultyAvatar } from "@/components/faculty/FacultyAvatar";
 import { useMinLoadingTime } from "@/hooks/use-min-loading-time";
-import { FacultyProfileSkeleton } from "@/components/skeletons/FacultyProfileSkeleton";
+import { PageLoader } from "@/components/PageLoader";
 
 import {
   useGlobalLiveVersionIds,
@@ -171,7 +171,7 @@ export default function FacultyProfilePage({ params }: { params: Promise<{ dept:
   const isLoading = useMinLoadingTime(busy || !isLoaded);
 
   if (isLoading) {
-    return <FacultyProfileSkeleton />;
+    return <PageLoader />;
   }
 
   return (

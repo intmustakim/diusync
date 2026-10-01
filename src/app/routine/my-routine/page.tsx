@@ -10,7 +10,7 @@ import type { RoutineVersionMeta } from "@/lib/types";
 import { MyRoutineView } from "@/components/routine/MyRoutineView";
 import { useTrackVisit } from "@/lib/analytics";
 import { useMinLoadingTime } from "@/hooks/use-min-loading-time";
-import { RoutineSkeleton } from "@/components/skeletons/RoutineSkeleton";
+import { PageLoader } from "@/components/PageLoader";
 
 export default function MyRoutinePage() {
   const router = useRouter();
@@ -75,7 +75,7 @@ export default function MyRoutinePage() {
   const isLoading = useMinLoadingTime(loading || !isLoaded);
 
   if (isLoading || (!savedRoutine && !savedTeacher)) {
-    return <RoutineSkeleton />;
+    return <PageLoader />;
   }
 
   return (

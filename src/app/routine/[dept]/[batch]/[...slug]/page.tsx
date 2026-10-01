@@ -22,7 +22,7 @@ import type { RoutineVersionMeta } from "@/lib/types";
 import { usePersonalization } from "@/hooks/use-personalization";
 import { Bookmark, BookmarkCheck } from "lucide-react";
 import { useMinLoadingTime } from "@/hooks/use-min-loading-time";
-import { RoutineSkeleton } from "@/components/skeletons/RoutineSkeleton";
+import { PageLoader } from "@/components/PageLoader";
 
 export default function RoutinePage({ params }: { params: Promise<{ dept: string, batch: string, slug: string[] }> }) {
   const unwrappedParams = use(params);
@@ -108,7 +108,7 @@ export default function RoutinePage({ params }: { params: Promise<{ dept: string
   const isDataLoading = useMinLoadingTime(loading || versionLoading || !isLoaded);
 
   if (isDataLoading) {
-    return <RoutineSkeleton />;
+    return <PageLoader />;
   }
 
   return (

@@ -12,7 +12,7 @@ import type { Teacher } from "@/lib/types";
 import { FacultyAvatar } from "@/components/faculty/FacultyAvatar";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Input } from "@/components/ui/input";
-import { FacultySkeleton } from "@/components/skeletons/FacultySkeleton";
+import { PageLoader } from "@/components/PageLoader";
 import { useMinLoadingTime } from "@/hooks/use-min-loading-time";
 
 function getDesignationRank(designation?: string): number {
@@ -86,7 +86,7 @@ export default function FacultyPage() {
   const isLoading = useMinLoadingTime(teachersLoading || deptsLoading);
 
   if (isLoading) {
-    return <FacultySkeleton />;
+    return <PageLoader />;
   }
 
   return (

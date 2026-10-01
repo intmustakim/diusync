@@ -9,7 +9,7 @@ import { findDepartment } from "@/lib/departments";
 import { ChevronLeft, Check, X, BarChart2, Award, Clock, GraduationCap, CalendarDays, RefreshCw } from "lucide-react";
 import { useTrackVisit } from "@/lib/analytics";
 import { useMinLoadingTime } from "@/hooks/use-min-loading-time";
-import { AttendanceSkeleton } from "@/components/skeletons/AttendanceSkeleton";
+import { PageLoader } from "@/components/PageLoader";
 
 export default function AttendanceTrackerPage() {
   const router = useRouter();
@@ -111,7 +111,7 @@ export default function AttendanceTrackerPage() {
   const isLoading = useMinLoadingTime(!personalLoaded || !attendanceLoaded || deptsLoading || !currentDay || mappingsLoading);
 
   if (isLoading) {
-    return <AttendanceSkeleton />;
+    return <PageLoader />;
   }
 
   return (

@@ -16,7 +16,7 @@ import {
 import { findDepartment, formatDeptName } from "@/lib/departments";
 import { collectTeachers } from "@/lib/teachers";
 import { useMinLoadingTime } from "@/hooks/use-min-loading-time";
-import { BatchesSkeleton } from "@/components/skeletons/BatchesSkeleton";
+import { PageLoader } from "@/components/PageLoader";
 
 export default function Batches() {
   const { config } = useSiteConfig();
@@ -37,7 +37,7 @@ export default function Batches() {
   const isLoading = useMinLoadingTime(loading || versionLoading);
 
   if (isLoading) {
-    return <BatchesSkeleton />;
+    return <PageLoader />;
   }
 
   return (
