@@ -652,19 +652,19 @@ function SuccessStep({ section, onClose }: { section: string, onClose: () => voi
       <div className="w-full bg-card/50 backdrop-blur-xl rounded-3xl p-6 mb-4 border border-border/50 shadow-sm">
         <h4 className="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-6 text-center">Verification Timeline</h4>
         
-        <div className="relative pl-8 space-y-6">
-          <div className="absolute left-3.5 top-3 bottom-4 w-0.5 bg-gradient-to-b from-emerald-500/50 via-primary/30 to-border/50" />
+        <div className="relative space-y-8">
+          <div className="absolute left-[13px] top-3 bottom-4 w-[2px] bg-gradient-to-b from-emerald-500/50 via-primary/30 to-border/50" />
           
-          <motion.div initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.3 }} className="relative">
-            <div className="absolute -left-[39px] top-0.5 w-7 h-7 bg-emerald-500/20 border border-emerald-500/50 rounded-full flex items-center justify-center">
+          <motion.div initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.3 }} className="relative pl-12">
+            <div className="absolute left-0 top-0.5 w-7 h-7 bg-emerald-500/20 border border-emerald-500/50 rounded-full flex items-center justify-center">
               <Check className="w-4 h-4 text-emerald-500" />
             </div>
             <h5 className="text-sm font-bold text-foreground">Request Received</h5>
             <p className="text-xs text-muted-foreground mt-1">Sent to the admin team.</p>
           </motion.div>
           
-          <motion.div initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.5 }} className="relative">
-            <div className="absolute -left-[39px] top-0.5 w-7 h-7 bg-secondary/80 border border-border rounded-full flex items-center justify-center animate-pulse">
+          <motion.div initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.5 }} className="relative pl-12">
+            <div className="absolute left-0 top-0.5 w-7 h-7 bg-secondary/80 border border-border rounded-full flex items-center justify-center animate-pulse">
               <Clock className="w-3.5 h-3.5 text-primary" />
             </div>
             <h5 className="text-sm font-bold text-foreground">In Review</h5>

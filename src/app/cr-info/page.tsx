@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useMemo } from "react";
-import { ArrowLeft, Search, GraduationCap, Calendar, Users, Phone, Mail, IdCard } from "lucide-react";
+import { ArrowLeft, Search, GraduationCap, Calendar, Users, Phone, Mail, IdCard, CheckCircle2 } from "lucide-react";
 import { FaTelegramPlane, FaWhatsapp, FaFacebook } from "react-icons/fa";
 import Link from "next/link";
 import { db } from "@/lib/firebase";
@@ -10,6 +10,7 @@ import { useActiveVersionId, useDepartments, useDirectory } from "@/lib/db";
 import { DEFAULT_DEPARTMENT } from "@/lib/departments";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Drawer, DrawerContent } from "@/components/ui/drawer";
+import { motion, AnimatePresence } from "framer-motion";
 
 export default function CRInfoPage() {
   const [crs, setCrs] = useState<any[]>([]);
@@ -32,9 +33,9 @@ export default function CRInfoPage() {
         const crList = Object.keys(data).map(key => ({
           id: key,
           ...data[key],
-          name: data[key].name || data[key].userName,
-          email: data[key].email || data[key].userEmail,
-          photo: data[key].photo || data[key].userPhoto,
+          name: data[key].userName || data[key].name,
+          email: data[key].userEmail || data[key].email,
+          photo: data[key].photoURL || data[key].userPhoto || data[key].photo, // Fallback chain for image
         })).filter(cr => {
           if (cr.status !== "approved") return false;
           const dept = cr.department?.toLowerCase();
@@ -84,267 +85,353 @@ export default function CRInfoPage() {
     return groups;
   }, [filteredCrs]);
 
-  const colors = [
-    "bg-red-500/20 text-red-500",
-    "bg-blue-500/20 text-blue-500",
-    "bg-emerald-500/20 text-emerald-500",
-    "bg-amber-500/20 text-amber-500",
-    "bg-purple-500/20 text-purple-500",
-    "bg-pink-500/20 text-pink-500",
-    "bg-indigo-500/20 text-indigo-500",
-    "bg-cyan-500/20 text-cyan-500",
-  ];
-
   return (
-    <div className="min-h-screen bg-background text-foreground pb-24">
+    <div className="min-h-screen bg-background text-foreground pb-24 selection:bg-primary/30">
+      {/* Background Decorative Elements */}
+      <div className="fixed inset-0 pointer-events-none overflow-hidden">
+        <div className="absolute top-0 right-0 w-[40%] h-[40%] rounded-full bg-primary/5 blur-[120px]" />
+        <div className="absolute bottom-[20%] left-[-10%] w-[50%] h-[30%] rounded-full bg-blue-500/5 blur-[120px]" />
+      </div>
+
       {/* Header */}
-      <div className="sticky top-0 z-40 bg-background/80 backdrop-blur-xl border-b border-border/40 px-4 py-3 flex items-center justify-between">
-        <div className="flex items-center gap-2 sm:gap-4">
-          <Link href="/menu" className="p-2 -ml-2 rounded-full hover:bg-secondary/80 transition-colors">
-            <ArrowLeft className="w-5 h-5 text-muted-foreground" />
+      <div className="sticky top-0 z-40 bg-background/80 backdrop-blur-2xl border-b border-border/40 px-4 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="flex items-center gap-3">
+          <Link href="/menu" className="w-10 h-10 flex items-center justify-center rounded-full bg-secondary/50 hover:bg-secondary transition-all active:scale-95">
+            <ArrowLeft className="w-5 h-5 text-foreground" />
           </Link>
-          <h1 className="text-lg sm:text-xl font-bold hidden sm:block">CR Info List</h1>
-          <h1 className="text-lg font-bold sm:hidden">CRs</h1>
+          <h1 className="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/80">Class Representatives</h1>
         </div>
         
-        <div className="relative flex-1 max-w-xs ml-2 sm:ml-4">
-          <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+        <div className="relative w-full sm:max-w-xs sm:ml-auto">
+          <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
             <Search className="h-4 w-4 text-muted-foreground" />
           </div>
           <input
             type="text"
-            placeholder="Search name..."
-            className="w-full bg-secondary/50 border border-border/40 text-foreground text-sm rounded-full pl-9 pr-4 py-2 focus:outline-none focus:ring-1 focus:ring-primary/50 transition-all"
+            placeholder="Search CR name..."
+            className="w-full bg-secondary/40 border border-border/50 text-foreground text-sm rounded-full pl-10 pr-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:bg-secondary/60 transition-all shadow-sm"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
           />
         </div>
       </div>
 
-      <div className="max-w-3xl mx-auto p-4 space-y-4">
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-6 space-y-6 relative z-10">
         {/* Filters */}
-        <div className="grid grid-cols-3 gap-2 items-center">
-          <div className="bg-secondary/50 rounded-[16px] border border-border/40 flex flex-col sm:flex-row items-start sm:items-center px-2 py-1 sm:p-0">
-            <span className="text-muted-foreground text-[10px] sm:text-[13px] pl-1 sm:pl-3 whitespace-nowrap">Dept</span>
-            <Select 
-              value={selectedDeptId} 
-              onValueChange={(val) => {
-                setSelectedDeptId(val);
-                setSelectedBatch("All");
-                setSelectedSection("All");
-              }}
-            >
-              <SelectTrigger className="h-8 sm:h-10 w-full bg-transparent border-none shadow-none text-foreground text-[11px] sm:text-[13px] font-bold focus:ring-0 px-1 sm:px-2">
-                <span className="truncate block w-full text-left">
-                  {(departments.find(d => d.id === selectedDeptId)?.shortName || selectedDeptId).toUpperCase()}
-                </span>
-              </SelectTrigger>
-              <SelectContent>
-                {departments.map(d => (
-                  <SelectItem key={d.id} value={d.id}>{d.shortName || d.id} - {d.name}</SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-          <div className="bg-secondary/50 rounded-[16px] border border-border/40 flex flex-col sm:flex-row items-start sm:items-center px-2 py-1 sm:p-0">
-            <span className="text-muted-foreground text-[10px] sm:text-[13px] pl-1 sm:pl-3 whitespace-nowrap">Batch</span>
-            <Select 
-              value={selectedBatch} 
-              onValueChange={(val) => {
-                setSelectedBatch(val);
-                setSelectedSection("All");
-              }}
-            >
-              <SelectTrigger className="h-8 sm:h-10 w-full bg-transparent border-none shadow-none text-foreground text-[11px] sm:text-[13px] font-bold focus:ring-0 px-1 sm:px-2">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="All">All</SelectItem>
-                {batches.map(b => (
-                  <SelectItem key={b} value={b}>{b}</SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-          <div className="bg-secondary/50 rounded-[16px] border border-border/40 flex flex-col sm:flex-row items-start sm:items-center px-2 py-1 sm:p-0">
-            <span className="text-muted-foreground text-[10px] sm:text-[13px] pl-1 sm:pl-3 whitespace-nowrap">Section</span>
-            <Select 
-              value={selectedSection} 
-              onValueChange={setSelectedSection}
-              disabled={selectedBatch === "All"}
-            >
-              <SelectTrigger className="h-10 bg-transparent border-none shadow-none text-foreground text-[13px] font-bold focus:ring-0 px-2 flex-1">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="All">All</SelectItem>
-                {sections.map(s => (
-                  <SelectItem key={s} value={s}>{s}</SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-        </div>
+        <motion.div 
+          initial={{ opacity: 0, y: -10 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="grid grid-cols-3 gap-2 sm:gap-4 items-center bg-card/40 backdrop-blur-xl p-2 sm:p-3 rounded-3xl border border-border/50 shadow-sm"
+        >
+          <FilterSelect 
+            label="Department"
+            value={selectedDeptId}
+            onValueChange={(val: string) => {
+              setSelectedDeptId(val);
+              setSelectedBatch("All");
+              setSelectedSection("All");
+            }}
+            options={departments.map(d => ({ value: d.id, label: `${d.shortName || d.id} - ${d.name}` }))}
+            displayValue={(departments.find(d => d.id === selectedDeptId)?.shortName || selectedDeptId).toUpperCase()}
+          />
+          <FilterSelect 
+            label="Batch"
+            value={selectedBatch}
+            onValueChange={(val: string) => {
+              setSelectedBatch(val);
+              setSelectedSection("All");
+            }}
+            options={[{value: "All", label: "All"}, ...batches.map(b => ({ value: b, label: b }))]}
+            displayValue={selectedBatch}
+          />
+          <FilterSelect 
+            label="Section"
+            value={selectedSection}
+            onValueChange={setSelectedSection}
+            options={[{value: "All", label: "All"}, ...sections.map(s => ({ value: s, label: s }))]}
+            displayValue={selectedSection}
+            disabled={selectedBatch === "All"}
+          />
+        </motion.div>
 
         {/* List */}
         {loading ? (
-          <div className="flex justify-center py-10">
-            <div className="w-6 h-6 border-2 border-primary border-t-transparent rounded-full animate-spin"></div>
+          <div className="flex justify-center py-20">
+            <div className="w-8 h-8 border-4 border-primary/30 border-t-primary rounded-full animate-spin"></div>
           </div>
         ) : filteredCrs.length === 0 ? (
-          <div className="text-center py-10 text-muted-foreground text-sm">
-            No CRs found.
-          </div>
+          <motion.div 
+            initial={{ opacity: 0 }} animate={{ opacity: 1 }} 
+            className="flex flex-col items-center justify-center py-20 text-center"
+          >
+            <div className="w-20 h-20 bg-secondary/50 rounded-full flex items-center justify-center mb-4 border border-border/50">
+              <Users className="w-10 h-10 text-muted-foreground/50" />
+            </div>
+            <h3 className="text-lg font-semibold text-foreground">No CRs Found</h3>
+            <p className="text-sm text-muted-foreground mt-1 max-w-xs">
+              Try adjusting your search or filters to find the representative you're looking for.
+            </p>
+          </motion.div>
         ) : (
-          <div className="space-y-6 mt-6">
-            {Object.keys(groupedCrs).sort((a, b) => parseInt(a) - parseInt(b)).map(batch => (
-              <div key={batch}>
-                <h2 className="text-primary font-bold text-sm mb-3">Batch {batch}</h2>
-                <div className="space-y-2">
-                  {groupedCrs[batch].map((cr, idx) => {
-                    const initial = cr.name ? cr.name.charAt(0).toUpperCase() : "?";
-                    const colorClass = colors[idx % colors.length];
-                    
-                    return (
-                      <div 
-                        key={cr.id} 
-                        className="bg-card border border-border/40 rounded-[20px] p-3 flex items-center gap-4 cursor-pointer active:scale-[0.98] transition-transform"
-                        onClick={() => setSelectedCR(cr)}
-                      >
-                        {cr.photo ? (
-                          <img src={cr.photo} alt={cr.name} width={48} height={48} loading="lazy" className="w-12 h-12 rounded-full object-cover shrink-0 border border-border/50" />
-                        ) : (
-                          <div className={`w-12 h-12 rounded-full flex items-center justify-center font-bold text-lg shrink-0 ${colorClass}`}>
-                            {initial}
-                          </div>
-                        )}
-                        <div className="flex-1 min-w-0">
-                          <h3 className="font-semibold text-foreground text-base truncate">{cr.name || "Unknown"}</h3>
-                          <p className="text-xs text-muted-foreground font-medium mt-0.5">
-                            {cr.batch ? `${cr.batch}-${cr.section || 'Unknown'}` : 'N/A'} {cr.shift ? `(${cr.shift})` : ''}
-                          </p>
-                        </div>
-                      </div>
-                    );
-                  })}
+          <div className="space-y-10 mt-6">
+            {Object.keys(groupedCrs).sort((a, b) => parseInt(a) - parseInt(b)).map((batch, batchIdx) => (
+              <motion.div 
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: batchIdx * 0.1 }}
+                key={batch}
+              >
+                <div className="flex items-center gap-3 mb-4 pl-2">
+                  <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center border border-primary/20">
+                    <GraduationCap className="w-4 h-4 text-primary" />
+                  </div>
+                  <h2 className="text-foreground font-bold text-lg">Batch {batch}</h2>
+                  <div className="h-px flex-1 bg-gradient-to-r from-border/80 to-transparent ml-2" />
                 </div>
-              </div>
+                
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+                  {groupedCrs[batch].map((cr, idx) => (
+                    <CRCard 
+                      key={cr.id} 
+                      cr={cr} 
+                      onClick={() => setSelectedCR(cr)} 
+                      idx={idx} 
+                    />
+                  ))}
+                </div>
+              </motion.div>
             ))}
           </div>
         )}
       </div>
 
-      <Drawer open={!!selectedCR} onOpenChange={(open) => !open && setSelectedCR(null)}>
-        <DrawerContent className="bg-card border-none text-foreground flex flex-col h-auto max-h-[90vh] outline-none max-w-lg mx-auto w-full rounded-t-[32px] pb-8 pt-0 px-0">
-          {selectedCR && (
-            <div className="w-full h-full relative">
-              <div className="absolute -top-12 left-1/2 -translate-x-1/2 z-50">
-                {selectedCR.photo ? (
-                  <img src={selectedCR.photo} alt={selectedCR.name} width={96} height={96} loading="lazy" className="w-24 h-24 rounded-full object-cover border-4 border-card bg-card" />
-                ) : (
-                  <div className="w-24 h-24 rounded-full flex items-center justify-center font-bold text-3xl border-4 border-card bg-blue-600 text-white shadow-lg">
-                    {selectedCR.name ? selectedCR.name.charAt(0).toUpperCase() : "?"}
-                  </div>
-                )}
-              </div>
-              <div className="pt-14 px-4 sm:px-6 flex flex-col items-center overflow-y-auto hide-scrollbar w-full">
-              
-              <h2 className="text-xl font-bold mt-2 text-center text-foreground">{selectedCR.name || "Unknown"}</h2>
-              <p className="text-blue-500 text-xs mt-1 text-center font-medium bg-blue-500/10 px-3 py-1 rounded-full border border-blue-500/20">CR of {selectedCR.batch}-{selectedCR.section}</p>
-
-              <div className="grid grid-cols-2 gap-3 w-full mt-5 mb-5">
-                <a href={`tel:${selectedCR.personalPhone || selectedCR.phone}`} className="flex flex-col items-center justify-center gap-1 bg-secondary/60 hover:bg-secondary border border-border/50 text-foreground py-2.5 rounded-2xl font-semibold transition-colors">
-                  <Phone className="w-5 h-5 text-emerald-500 fill-emerald-500/20" />
-                  <span className="text-sm">Call</span>
-                </a>
-                <a href={`mailto:${selectedCR.email}`} className="flex flex-col items-center justify-center gap-1 bg-secondary/60 hover:bg-secondary border border-border/50 text-foreground py-2.5 rounded-2xl font-semibold transition-colors">
-                  <Mail className="w-5 h-5 text-blue-500 fill-blue-500/20" />
-                  <span className="text-sm">Email</span>
-                </a>
-              </div>
-
-              <div className="w-full grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3 pb-4">
-                {selectedCR.studentId && (
-                  <div className="bg-background border border-border/50 rounded-xl p-3 flex items-center gap-3 hover:border-border transition-colors">
-                    <div className="bg-muted p-2 rounded-full">
-                      <IdCard className="w-4 h-4 text-foreground/80 shrink-0" />
-                    </div>
-                    <div>
-                      <p className="text-foreground font-medium text-sm">{selectedCR.studentId}</p>
-                      <p className="text-muted-foreground text-[10px] mt-0.5">Student ID</p>
-                    </div>
-                  </div>
-                )}
-                {selectedCR.personalPhone && (
-                  <div className="bg-background border border-border/50 rounded-xl p-3 flex items-center gap-3 hover:border-border transition-colors">
-                    <div className="bg-muted p-2 rounded-full">
-                      <Phone className="w-4 h-4 text-foreground/80 shrink-0" />
-                    </div>
-                    <div>
-                      <p className="text-foreground font-medium text-sm">{selectedCR.personalPhone}</p>
-                      <p className="text-muted-foreground text-[10px] mt-0.5">Phone</p>
-                    </div>
-                  </div>
-                )}
-                {selectedCR.email && (
-                  <div className="bg-background border border-border/50 rounded-xl p-3 flex items-center gap-3 hover:border-border transition-colors sm:col-span-2">
-                    <div className="bg-muted p-2 rounded-full">
-                      <Mail className="w-4 h-4 text-foreground/80 shrink-0" />
-                    </div>
-                    <div>
-                      <p className="text-foreground font-medium text-sm truncate">{selectedCR.email}</p>
-                      <p className="text-muted-foreground text-[10px] mt-0.5">Email</p>
-                    </div>
-                  </div>
-                )}
-                {selectedCR.personalWhatsapp && (
-                  <a href={`https://wa.me/${selectedCR.personalWhatsapp}`} target="_blank" rel="noopener noreferrer" className="bg-background border border-border/50 rounded-xl p-3 flex items-center gap-3 hover:border-emerald-500/50 hover:bg-emerald-500/5 active:scale-[0.98] transition-all block group">
-                    <div className="bg-emerald-500/10 p-2 rounded-full group-hover:bg-emerald-500/20 transition-colors">
-                      <FaWhatsapp className="w-4 h-4 text-emerald-500 shrink-0" />
-                    </div>
-                    <div>
-                      <p className="text-foreground font-medium text-sm">{selectedCR.personalWhatsapp}</p>
-                      <p className="text-muted-foreground text-[10px] mt-0.5">WhatsApp</p>
-                    </div>
-                  </a>
-                )}
-                {selectedCR.telegramNumber && (
-                  <div className="bg-background border border-border/50 rounded-xl p-3 flex items-center gap-3 hover:border-blue-500/50 hover:bg-blue-500/5 transition-colors">
-                    <div className="bg-[#0088cc]/10 p-2 rounded-full">
-                      <FaTelegramPlane className="w-4 h-4 text-[#0088cc] shrink-0" />
-                    </div>
-                    <div>
-                      <p className="text-foreground font-medium text-sm">{selectedCR.telegramNumber}</p>
-                      <p className="text-muted-foreground text-[10px] mt-0.5">Telegram</p>
-                    </div>
-                  </div>
-                )}
-                {selectedCR.facebookId && (
-                  <a href={selectedCR.facebookId.includes('http') ? selectedCR.facebookId : `https://${selectedCR.facebookId}`} target="_blank" rel="noopener noreferrer" className="bg-background border border-border/50 rounded-xl p-3 flex items-center gap-3 hover:border-blue-500/50 hover:bg-blue-500/5 active:scale-[0.98] transition-all block group sm:col-span-2">
-                    <div className="bg-blue-500/10 p-2 rounded-full group-hover:bg-blue-500/20 transition-colors">
-                      <FaFacebook className="w-4 h-4 text-blue-500 shrink-0" />
-                    </div>
-                    <div>
-                      <p className="text-foreground font-medium text-sm">View Facebook Profile</p>
-                      <p className="text-muted-foreground text-[10px] mt-0.5">Social Media</p>
-                    </div>
-                  </a>
-                )}
-              </div>
-            </div>
-            </div>
-          )}
-        </DrawerContent>
-      </Drawer>
-      <style dangerouslySetInnerHTML={{__html: `
-        .hide-scrollbar::-webkit-scrollbar {
-          display: none;
-        }
-        .hide-scrollbar {
-          -ms-overflow-style: none;
-          scrollbar-width: none;
-        }
-      `}} />
+      <CRDetailsDrawer 
+        cr={selectedCR} 
+        onClose={() => setSelectedCR(null)} 
+      />
     </div>
   );
+}
+
+function FilterSelect({ label, value, onValueChange, options, displayValue, disabled }: any) {
+  return (
+    <div className="bg-secondary/40 rounded-[20px] border border-border/40 flex flex-col items-center justify-center p-1 sm:p-2 transition-colors hover:bg-secondary/60">
+      <span className="text-muted-foreground text-[10px] sm:text-xs font-semibold uppercase tracking-wider mb-0.5">{label}</span>
+      <Select value={value} onValueChange={onValueChange} disabled={disabled}>
+        <SelectTrigger className="h-7 sm:h-8 w-full bg-transparent border-none shadow-none text-foreground text-xs sm:text-sm font-bold focus:ring-0 px-1 sm:px-2 flex justify-center">
+          <span className="truncate block text-center max-w-[80px] sm:max-w-[120px]">
+            {displayValue}
+          </span>
+        </SelectTrigger>
+        <SelectContent className="bg-background/95 backdrop-blur-xl border-border/50">
+          {options.map((opt: any) => (
+            <SelectItem key={opt.value} value={opt.value} className="cursor-pointer focus:bg-primary/10 rounded-lg my-1">
+              {opt.label}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+    </div>
+  );
+}
+
+function CRCard({ cr, onClick, idx }: any) {
+  const [imgError, setImgError] = useState(false);
+  const colors = [
+    "from-red-500/20 to-rose-500/20 text-red-500 border-red-500/20",
+    "from-blue-500/20 to-cyan-500/20 text-blue-500 border-blue-500/20",
+    "from-emerald-500/20 to-teal-500/20 text-emerald-500 border-emerald-500/20",
+    "from-amber-500/20 to-orange-500/20 text-amber-500 border-amber-500/20",
+    "from-purple-500/20 to-fuchsia-500/20 text-purple-500 border-purple-500/20",
+    "from-indigo-500/20 to-violet-500/20 text-indigo-500 border-indigo-500/20",
+  ];
+  
+  const colorClass = colors[idx % colors.length];
+  const displayName = cr.name || "Unknown CR";
+  const avatarUrl = cr.photo && !imgError 
+    ? cr.photo 
+    : `https://ui-avatars.com/api/?name=${encodeURIComponent(displayName)}&background=random&color=fff&size=150&font-bold=true`;
+
+  return (
+    <motion.div 
+      whileHover={{ scale: 1.02 }}
+      whileTap={{ scale: 0.98 }}
+      className="bg-card/40 backdrop-blur-md border border-border/60 hover:border-primary/40 rounded-[24px] p-3 sm:p-4 flex items-center gap-4 cursor-pointer transition-all shadow-sm group overflow-hidden relative"
+      onClick={onClick}
+    >
+      <div className="absolute inset-0 bg-gradient-to-r from-primary/0 via-primary/5 to-primary/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000 ease-in-out" />
+      
+      <div className={`w-14 h-14 sm:w-16 sm:h-16 rounded-full flex items-center justify-center font-bold text-lg shrink-0 bg-gradient-to-tr ${colorClass} shadow-inner overflow-hidden relative z-10`}>
+        <img 
+          src={avatarUrl} 
+          alt={displayName} 
+          onError={() => setImgError(true)}
+          className="w-full h-full object-cover" 
+        />
+      </div>
+      
+      <div className="flex-1 min-w-0 relative z-10">
+        <div className="flex items-center gap-1.5 mb-0.5">
+          <h3 className="font-bold text-foreground text-sm sm:text-base truncate">{displayName}</h3>
+          <CheckCircle2 className="w-3.5 h-3.5 text-blue-500 shrink-0" />
+        </div>
+        <div className="flex items-center gap-2 mt-1">
+          <span className="text-[10px] sm:text-xs font-semibold bg-secondary text-secondary-foreground px-2 py-0.5 rounded-md border border-border/50">
+            {cr.batch ? `${cr.batch}-${cr.section || 'Unknown'}` : 'N/A'}
+          </span>
+          {cr.shift && (
+            <span className="text-[10px] sm:text-xs text-muted-foreground font-medium">
+              {cr.shift}
+            </span>
+          )}
+        </div>
+      </div>
+    </motion.div>
+  );
+}
+
+function CRDetailsDrawer({ cr, onClose }: { cr: any, onClose: () => void }) {
+  const [imgError, setImgError] = useState(false);
+
+  // Reset img error when CR changes
+  useEffect(() => {
+    setImgError(false);
+  }, [cr]);
+
+  if (!cr) return null;
+
+  const displayName = cr.name || "Unknown CR";
+  const avatarUrl = cr.photo && !imgError 
+    ? cr.photo 
+    : `https://ui-avatars.com/api/?name=${encodeURIComponent(displayName)}&background=0ea5e9&color=fff&size=256&font-bold=true`;
+
+  return (
+    <Drawer open={!!cr} onOpenChange={(open) => !open && onClose()}>
+      <DrawerContent className="bg-background/90 backdrop-blur-3xl border-border/50 text-foreground flex flex-col h-auto max-h-[90vh] outline-none max-w-lg mx-auto w-full rounded-t-[32px] pb-8 pt-0 px-0 overflow-visible">
+        <div className="w-full h-full relative">
+          
+          <div className="absolute -top-14 left-1/2 -translate-x-1/2 z-50">
+            <div className="relative">
+              <div className="absolute inset-0 bg-primary/20 rounded-full blur-xl animate-pulse" />
+              <img 
+                src={avatarUrl} 
+                alt={displayName} 
+                onError={() => setImgError(true)}
+                className="w-28 h-28 rounded-full object-cover border-4 border-background bg-secondary relative z-10 shadow-xl" 
+              />
+              <div className="absolute bottom-1 right-1 bg-blue-500 rounded-full p-1 border-2 border-background z-20">
+                <CheckCircle2 className="w-4 h-4 text-white" />
+              </div>
+            </div>
+          </div>
+          
+          <div className="pt-20 px-4 sm:px-6 flex flex-col items-center overflow-y-auto hide-scrollbar w-full max-h-[calc(90vh-3rem)] pb-10">
+            
+            <h2 className="text-2xl font-bold mt-2 text-center text-foreground tracking-tight">{displayName}</h2>
+            <div className="flex items-center gap-2 mt-2 bg-primary/10 px-4 py-1.5 rounded-full border border-primary/20">
+              <GraduationCap className="w-4 h-4 text-primary" />
+              <p className="text-primary text-xs font-bold uppercase tracking-wider">CR of {cr.batch}-{cr.section}</p>
+            </div>
+
+            <div className="grid grid-cols-2 gap-3 w-full mt-8 mb-6">
+              <a href={`tel:${cr.personalPhone || cr.phone}`} className="flex items-center justify-center gap-2 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 py-3 rounded-2xl font-bold transition-colors active:scale-95 shadow-sm">
+                <Phone className="w-5 h-5" />
+                <span>Call CR</span>
+              </a>
+              <a href={`mailto:${cr.email}`} className="flex items-center justify-center gap-2 bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/20 text-blue-600 dark:text-blue-400 py-3 rounded-2xl font-bold transition-colors active:scale-95 shadow-sm">
+                <Mail className="w-5 h-5" />
+                <span>Email CR</span>
+              </a>
+            </div>
+
+            <div className="w-full grid grid-cols-1 sm:grid-cols-2 gap-3 pb-4">
+              {cr.studentId && (
+                <InfoCard icon={<IdCard className="w-5 h-5 text-foreground/70" />} label="Student ID" value={cr.studentId} />
+              )}
+              {cr.personalPhone && (
+                <InfoCard icon={<Phone className="w-5 h-5 text-foreground/70" />} label="Phone" value={cr.personalPhone} />
+              )}
+              {cr.email && (
+                <div className="sm:col-span-2">
+                  <InfoCard icon={<Mail className="w-5 h-5 text-foreground/70" />} label="Email" value={cr.email} />
+                </div>
+              )}
+              
+              {cr.personalWhatsapp && (
+                <SocialCard 
+                  href={`https://wa.me/${cr.personalWhatsapp}`} 
+                  icon={<FaWhatsapp className="w-5 h-5 text-emerald-500" />} 
+                  label="WhatsApp" 
+                  value={cr.personalWhatsapp} 
+                  colorClass="hover:border-emerald-500/50 hover:bg-emerald-500/5 bg-emerald-500/10"
+                />
+              )}
+              
+              {cr.telegramNumber && (
+                <SocialCard 
+                  href={`https://t.me/${cr.telegramNumber}`} 
+                  icon={<FaTelegramPlane className="w-5 h-5 text-[#0088cc]" />} 
+                  label="Telegram" 
+                  value={cr.telegramNumber} 
+                  colorClass="hover:border-[#0088cc]/50 hover:bg-[#0088cc]/5 bg-[#0088cc]/10"
+                />
+              )}
+              
+              {cr.facebookId && (
+                <div className="sm:col-span-2">
+                  <SocialCard 
+                    href={cr.facebookId.includes('http') ? cr.facebookId : `https://${cr.facebookId}`} 
+                    icon={<FaFacebook className="w-5 h-5 text-blue-500" />} 
+                    label="Social Media" 
+                    value="View Facebook Profile" 
+                    colorClass="hover:border-blue-500/50 hover:bg-blue-500/5 bg-blue-500/10"
+                  />
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </DrawerContent>
+    </Drawer>
+  );
+}
+
+function InfoCard({ icon, label, value }: any) {
+  return (
+    <div className="bg-secondary/40 border border-border/50 rounded-2xl p-4 flex items-center gap-4 hover:bg-secondary/60 transition-colors">
+      <div className="bg-background shadow-sm p-2.5 rounded-xl border border-border/50 shrink-0">
+        {icon}
+      </div>
+      <div className="min-w-0">
+        <p className="text-foreground font-bold text-sm truncate">{value}</p>
+        <p className="text-muted-foreground text-[11px] uppercase tracking-wider font-semibold mt-0.5">{label}</p>
+      </div>
+    </div>
+  );
+}
+
+function SocialCard({ href, icon, label, value, colorClass }: any) {
+  const content = (
+    <>
+      <div className={`p-2.5 rounded-xl border border-border/50 shrink-0 ${colorClass.split(' ').pop()}`}>
+        {icon}
+      </div>
+      <div className="min-w-0">
+        <p className="text-foreground font-bold text-sm truncate">{value}</p>
+        <p className="text-muted-foreground text-[11px] uppercase tracking-wider font-semibold mt-0.5">{label}</p>
+      </div>
+    </>
+  );
+
+  const baseClasses = `bg-secondary/40 border border-border/50 rounded-2xl p-4 flex items-center gap-4 transition-all active:scale-[0.98] ${colorClass}`;
+
+  if (href) {
+    return (
+      <a href={href} target="_blank" rel="noopener noreferrer" className={baseClasses}>
+        {content}
+      </a>
+    );
+  }
+
+  return <div className={baseClasses}>{content}</div>;
 }
