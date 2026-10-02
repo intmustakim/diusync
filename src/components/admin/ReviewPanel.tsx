@@ -14,6 +14,7 @@ import {
   type Draft,
   type DraftClass,
 } from "@/lib/routine-build";
+import { formatTime } from "@/lib/normalize";
 import type { ClassEntry, ExamTerm, ParseReport, RoutineType } from "@/lib/types";
 import { RoutineGrid } from "@/components/RoutineGrid";
 import { AdminButton, Card, Field, Panel } from "./ui";
