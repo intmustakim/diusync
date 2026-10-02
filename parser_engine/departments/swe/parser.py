@@ -26,12 +26,13 @@ class SWERoutineParserV5:
 
     def parse_course_assignment(self, raw: str):
         cleaned = re.sub(r'\s+', ' ', raw.strip())
+        cleaned = re.sub(r'-+', '-', cleaned)
         
         # We handle: COURSE-BATCH-SECTION, COURSE BATCH SECTION, COURSE/BATCH/SECTION, COURSE-BATCH
-        # Matches: SE331-41-DSG1 or SE331 41 A or GE324-43-C or SE331-41
+        # Matches: SE331-41-DSG1 or SE331 41 A or GE324-43-C or SE331-41 or SE221-UC-A
         
         # Pattern 1: COURSE - BATCH - SECTION
-        m = re.match(r'^([A-Z]{2,5}\s*\d{2,3})\s*[\-/\s]\s*(\d{2,3})(?:\s*[\-/\s]\s*([A-Z0-9]+))?$', cleaned, re.IGNORECASE)
+        m = re.match(r'^([A-Z]{2,5}\s*\d{2,3})\s*[\-/\s]\s*([A-Z0-9]+)(?:\s*[\-/\s]\s*([A-Z0-9]+))?$', cleaned, re.IGNORECASE)
         
         if not m:
             return None
@@ -115,14 +116,25 @@ class SWERoutineParserV5:
         effective_from = ""
         semester_label = ""
         department_label = ""
+        session_label = ""
         
         for r in range(1, min(max_row + 1, 10)):
-            row_vals = [str(self._get_effective_cell_value(sheet, r, c) or "") for c in range(1, max_col + 1)]
-            row_str = " ".join(row_vals).strip()
-            if "effective" in row_str.lower(): effective_from = row_str
-            if "department" in row_str.lower(): department_label = row_str
-            if re.search(r'\d{4}', row_str) and re.search(r'summer|fall|spring|winter', row_str, re.IGNORECASE):
-                semester_label = row_str
+            for c in range(1, max_col + 1):
+                cell_val = str(self._get_effective_cell_value(sheet, r, c) or "").strip()
+                if not cell_val: continue
+                
+                # Split cell text by newline and check each line to avoid combining disjoint text
+                for line in cell_val.split('\n'):
+                    line = line.strip()
+                    if not line: continue
+                    if "effective" in line.lower() and not effective_from:
+                        effective_from = line
+                    elif ("department" in line.lower() or "dept" in line.lower()) and not department_label:
+                        department_label = line
+                    elif re.search(r'\d{4}', line) and re.search(r'summer|fall|spring|winter', line, re.IGNORECASE) and not semester_label:
+                        semester_label = line
+                    elif "session" in line.lower() and not session_label:
+                        session_label = line
                 
         # 2. Header Row
         col_header_row_index = -1
@@ -306,10 +318,14 @@ class SWERoutineParserV5:
             "parser_recommended": "SWE_STUDENT_ROUTINE_V4",
             "match_confidence": 99,
             "department": "SWE",
+            "effective_date": effective_from,
+            "semester": semester_label,
+            "session": session_label,
             "metadata": {
                 "sheet": sheet_name,
                 "effectiveFrom": effective_from,
                 "semester": semester_label,
+                "session": session_label,
                 "department": department_label,
                 "columnHeaderRow": col_header_row_index
             },
