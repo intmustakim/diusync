@@ -610,7 +610,7 @@ function SuccessStep({ section, onClose }: { section: string, onClose: () => voi
       
       <h3 className="text-2xl font-bold mb-2">Request Submitted!</h3>
       <p className="text-slate-400 text-sm text-center max-w-sm mb-4">
-        Your CR request has been submitted to the DIU Campus Schedule admin team
+        Your CR request has been submitted to the DIU Sync admin team
       </p>
       
       <div className="bg-blue-900/50 text-blue-400 text-xs font-semibold px-4 py-1.5 rounded-full mb-8">
@@ -628,7 +628,7 @@ function SuccessStep({ section, onClose }: { section: string, onClose: () => voi
               <Clock className="w-3.5 h-3.5 text-blue-400" />
             </div>
             <h5 className="text-sm font-medium text-slate-100">Request Submitted</h5>
-            <p className="text-xs text-slate-400 mt-1">Sent to DIU Campus Schedule admin team</p>
+            <p className="text-xs text-slate-400 mt-1">Sent to DIU Sync admin team</p>
           </div>
           
           <div className="relative">
