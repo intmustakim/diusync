@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Moon, Sun, Type, Eye, RotateCcw, Copy, Search, Check, DownloadCloud, Fingerprint } from "lucide-react";
+import { X, Moon, Sun, Type, Eye, RotateCcw, Copy, Search, Check, DownloadCloud, Fingerprint, BellRing } from "lucide-react";
 import { useTheme } from "next-themes";
 import { Switch } from "@/components/ui/switch";
 import { usePreferences } from "@/lib/preferences";
@@ -29,10 +29,14 @@ export function SettingsDrawer({ isOpen, onClose }: SettingsDrawerProps) {
   const [copied, setCopied] = useState(false);
   const [showRestore, setShowRestore] = useState(false);
   const [restoreUid, setRestoreUid] = useState("");
+  const [isTelegramLinked, setIsTelegramLinked] = useState(false);
   const { uid, restoreFromCloud, syncToCloud } = usePersonalization();
 
   useEffect(() => {
     setMounted(true);
+    if (localStorage.getItem("diu_routine_telegram_linked") === "true") {
+      setIsTelegramLinked(true);
+    }
   }, []);
 
   useEffect(() => {
@@ -153,6 +157,36 @@ export function SettingsDrawer({ isOpen, onClose }: SettingsDrawerProps) {
                   )}
                 </AnimatePresence>
               </div>
+
+              {/* Push Notifications */}
+              {!isTelegramLinked && (
+                <div className="space-y-4">
+                  <div className="p-4 rounded-2xl bg-card border border-[#0088cc]/30 shadow-sm relative overflow-hidden group">
+                    <div className="flex items-center gap-3 mb-4">
+                      <div className="p-2 bg-[#0088cc]/10 rounded-xl text-[#0088cc]">
+                        <BellRing className="h-5 w-5" />
+                      </div>
+                      <div>
+                        <h3 className="font-semibold leading-none mb-1">Push Notifications</h3>
+                        <p className="text-xs text-muted-foreground">Get class reminders via Telegram</p>
+                      </div>
+                    </div>
+                    
+                    <a 
+                      href="https://t.me/diusync_bot"
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      onClick={() => {
+                        localStorage.setItem("diu_routine_telegram_linked", "true");
+                        setIsTelegramLinked(true);
+                      }}
+                      className="w-full flex h-9 items-center justify-center whitespace-nowrap rounded-md bg-[#0088cc] px-3 text-sm font-medium text-white shadow transition-colors hover:bg-[#0088cc]/90"
+                    >
+                      Connect Telegram Bot
+                    </a>
+                  </div>
+                </div>
+              )}
 
               {/* Theme Settings */}
               <div className="space-y-4">
