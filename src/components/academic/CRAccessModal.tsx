@@ -38,6 +38,7 @@ import { GoogleAuthProvider, signInWithPopup, onAuthStateChanged, User } from "f
 import { ref, push, serverTimestamp, onValue, get } from "firebase/database";
 import { SiGoogle } from "react-icons/si";
 import { FaTelegramPlane, FaFacebookMessenger, FaDiscord, FaWhatsapp, FaGlobe } from "react-icons/fa";
+import { motion, AnimatePresence } from "framer-motion";
 
 type Step = 'intro' | 'login' | 'personal' | 'form' | 'success';
 
@@ -199,6 +200,13 @@ export function CRAccessModal({
     }
   };
 
+  // Animation variants
+  const stepVariants = {
+    hidden: { opacity: 0, x: 20 },
+    visible: { opacity: 1, x: 0, transition: { duration: 0.3, ease: "easeOut" } },
+    exit: { opacity: 0, x: -20, transition: { duration: 0.2, ease: "easeIn" } }
+  };
+
   return (
     <Drawer open={open} onOpenChange={handleOpenChange}>
       {children && (
@@ -206,58 +214,71 @@ export function CRAccessModal({
           {children}
         </DrawerTrigger>
       )}
-      <DrawerContent className="bg-[#1a1c23] border-none text-slate-100 flex flex-col h-auto max-h-[95vh] px-2 outline-none max-w-lg mx-auto w-full">
+      <DrawerContent className="bg-background/80 backdrop-blur-3xl border-border/50 text-foreground flex flex-col h-auto max-h-[95vh] px-2 outline-none max-w-lg mx-auto w-full overflow-hidden">
+        {/* Decorative background blurs */}
+        <div className="absolute top-0 left-0 w-64 h-64 bg-primary/10 rounded-full blur-[100px] pointer-events-none" />
+        <div className="absolute bottom-0 right-0 w-64 h-64 bg-blue-500/10 rounded-full blur-[100px] pointer-events-none" />
+
         <div className="absolute top-4 left-4 z-50">
-          <DrawerClose className="p-2 bg-transparent hover:bg-slate-800 rounded-full transition-colors text-slate-300">
+          <DrawerClose className="p-2 bg-secondary/50 hover:bg-secondary rounded-full transition-colors backdrop-blur-md">
             <X className="w-5 h-5" />
           </DrawerClose>
         </div>
 
-        <div className="flex-1 overflow-y-auto hide-scrollbar pt-12 pb-6 px-2 sm:px-4">
-          
-          {step === 'intro' && (
-            <IntroStep onRequestClick={handleRequestClick} />
-          )}
+        <div className="flex-1 overflow-y-auto hide-scrollbar pt-12 pb-6 px-2 sm:px-4 relative z-10">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={step}
+              variants={stepVariants}
+              initial="hidden"
+              animate="visible"
+              exit="exit"
+              className="w-full"
+            >
+              {step === 'intro' && (
+                <IntroStep onRequestClick={handleRequestClick} />
+              )}
 
-          {step === 'login' && (
-            <LoginStep onLogin={handleLogin} loading={loading} />
-          )}
+              {step === 'login' && (
+                <LoginStep onLogin={handleLogin} loading={loading} />
+              )}
 
-          {step === 'personal' && (
-            <PersonalDetailsStep 
-              name={personalName} 
-              setName={setPersonalName} 
-              studentId={studentId}
-              setStudentId={setStudentId}
-              phone={personalPhone} 
-              setPhone={setPersonalPhone} 
-              whatsapp={personalWhatsapp} 
-              setWhatsapp={setPersonalWhatsapp} 
-              facebookId={facebookId}
-              setFacebookId={setFacebookId}
-              telegramNumber={telegramNumber}
-              setTelegramNumber={setTelegramNumber}
-              onNext={() => setStep('form')} 
-            />
-          )}
+              {step === 'personal' && (
+                <PersonalDetailsStep 
+                  name={personalName} 
+                  setName={setPersonalName} 
+                  studentId={studentId}
+                  setStudentId={setStudentId}
+                  phone={personalPhone} 
+                  setPhone={setPersonalPhone} 
+                  whatsapp={personalWhatsapp} 
+                  setWhatsapp={setPersonalWhatsapp} 
+                  facebookId={facebookId}
+                  setFacebookId={setFacebookId}
+                  telegramNumber={telegramNumber}
+                  setTelegramNumber={setTelegramNumber}
+                  onNext={() => setStep('form')} 
+                />
+              )}
 
-          {step === 'form' && (
-            <FormStep 
-              department={department}
-              setDepartment={setDepartment}
-              batch={batch}
-              setBatch={setBatch}
-              section={section}
-              setSection={setSection}
-              onSubmit={handleSubmitRequest}
-              loading={loading}
-            />
-          )}
+              {step === 'form' && (
+                <FormStep 
+                  department={department}
+                  setDepartment={setDepartment}
+                  batch={batch}
+                  setBatch={setBatch}
+                  section={section}
+                  setSection={setSection}
+                  onSubmit={handleSubmitRequest}
+                  loading={loading}
+                />
+              )}
 
-          {step === 'success' && (
-            <SuccessStep section={section} onClose={() => handleOpenChange(false)} />
-          )}
-
+              {step === 'success' && (
+                <SuccessStep section={section} onClose={() => handleOpenChange(false)} />
+              )}
+            </motion.div>
+          </AnimatePresence>
         </div>
       </DrawerContent>
     </Drawer>
@@ -265,98 +286,93 @@ export function CRAccessModal({
 }
 
 function IntroStep({ onRequestClick }: { onRequestClick: () => void }) {
+  const container = {
+    hidden: { opacity: 0 },
+    show: {
+      opacity: 1,
+      transition: { staggerChildren: 0.1 }
+    }
+  };
+  const item = {
+    hidden: { opacity: 0, y: 10 },
+    show: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 300, damping: 24 } }
+  };
+
   return (
-    <>
-      <div className="flex flex-col items-center text-center mb-4">
-        <div className="w-12 h-12 bg-blue-900/40 rounded-full flex items-center justify-center mb-3 relative">
-          <Sparkles className="w-6 h-6 text-blue-500" />
+    <motion.div variants={container} initial="hidden" animate="show" className="flex flex-col">
+      <motion.div variants={item} className="flex flex-col items-center text-center mb-6">
+        <div className="w-16 h-16 bg-gradient-to-tr from-primary/20 to-blue-500/20 rounded-2xl flex items-center justify-center mb-4 relative shadow-lg shadow-primary/10 border border-primary/20">
+          <Sparkles className="w-8 h-8 text-primary animate-pulse" />
         </div>
-        <DrawerTitle className="text-xl font-bold mb-1">Get CR Access</DrawerTitle>
-        <DrawerDescription className="text-slate-400 text-xs max-w-xs mx-auto mb-3">
-          Unlock section management and announcement tools for your batch
+        <DrawerTitle className="text-2xl font-bold tracking-tight mb-2 bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/70">
+          Get CR Access
+        </DrawerTitle>
+        <DrawerDescription className="text-muted-foreground text-sm max-w-xs mx-auto mb-4 leading-relaxed">
+          Unlock powerful section management and announcement tools for your batch.
         </DrawerDescription>
-        <div className="bg-blue-900/50 text-blue-400 text-[10px] font-semibold px-3 py-1 rounded-full">
-          CR Features
+        <div className="bg-primary/10 border border-primary/20 text-primary text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-wider">
+          DIU Sync CR Features
         </div>
-      </div>
+      </motion.div>
 
-      <div className="space-y-2 mb-4">
+      <motion.div variants={item} className="space-y-3 mb-6">
         <FeatureItem 
-          icon={<Calendar className="w-4 h-4 text-blue-400" />}
-          iconBg="bg-blue-900/30"
+          icon={<Calendar className="w-5 h-5 text-blue-500" />}
+          iconBg="bg-blue-500/10 border-blue-500/20"
           title="Manage Class Updates"
-          description="Cancel classes, reschedule to new slots, or add makeup classes. Your section gets instant updates."
+          description="Cancel, reschedule, or add makeup classes instantly."
         />
         <FeatureItem 
-          icon={<Clock className="w-4 h-4 text-purple-400" />}
-          iconBg="bg-purple-900/30"
+          icon={<Clock className="w-5 h-5 text-purple-500" />}
+          iconBg="bg-purple-500/10 border-purple-500/20"
           title="Add Exams & Deadlines"
-          description="Post upcoming lab evaluations, exams, quiz dates, and deadlines."
+          description="Post upcoming lab evaluations, exams, and quiz dates."
         />
         <FeatureItem 
-          icon={<Megaphone className="w-4 h-4 text-indigo-400" />}
-          iconBg="bg-indigo-900/30"
+          icon={<Megaphone className="w-5 h-5 text-indigo-500" />}
+          iconBg="bg-indigo-500/10 border-indigo-500/20"
           title="Send Announcements"
-          description="Broadcast important notices to your entire batch-section."
+          description="Broadcast important notices to your entire section."
         />
-        <FeatureItem 
-          icon={<Bell className="w-4 h-4 text-rose-400" />}
-          iconBg="bg-rose-900/30"
-          title="Real-time Notifications"
-          description="Every update pushes instant notifications so classmates stay on track."
-        />
-        <FeatureItem 
-          icon={<Users className="w-4 h-4 text-blue-500" />}
-          iconBg="bg-blue-900/30"
-          title="Section Management Badge"
-          description="Get a verified CR badge on your profile."
-        />
-      </div>
+      </motion.div>
 
-      <div className="bg-[#13141a] rounded-xl p-2.5 sm:p-3 flex items-center justify-between mb-3 border border-slate-800">
-        <div className="flex items-center gap-1.5 sm:gap-2">
-          <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-blue-600 flex items-center justify-center text-[10px] sm:text-xs font-bold">1</div>
-          <span className="text-[10px] sm:text-xs font-medium text-slate-100">Submit</span>
+      <motion.div variants={item} className="bg-card/50 backdrop-blur-xl rounded-2xl p-4 flex items-center justify-between mb-4 border border-border/50 shadow-sm relative overflow-hidden group">
+        <div className="absolute top-0 right-0 w-24 h-24 bg-primary/5 rounded-bl-full translate-x-4 -translate-y-4 group-hover:scale-110 transition-transform duration-700" />
+        <div className="flex items-center gap-2 relative z-10">
+          <div className="w-6 h-6 rounded-full bg-primary flex items-center justify-center text-xs font-bold text-primary-foreground shadow-lg shadow-primary/30">1</div>
+          <span className="text-xs font-semibold">Submit</span>
         </div>
-        <Clock className="w-3 h-3 sm:w-4 sm:h-4 text-slate-500" />
-        <div className="flex items-center gap-1.5 sm:gap-2 opacity-50">
-          <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-slate-800 flex items-center justify-center text-[10px] sm:text-xs font-bold text-slate-400">2</div>
-          <span className="text-[10px] sm:text-xs font-medium text-slate-300">Verification</span>
+        <ChevronRight className="w-4 h-4 text-muted-foreground relative z-10" />
+        <div className="flex items-center gap-2 opacity-60 relative z-10">
+          <div className="w-6 h-6 rounded-full bg-secondary flex items-center justify-center text-xs font-bold text-secondary-foreground">2</div>
+          <span className="text-xs font-medium">Verification</span>
         </div>
-        <Check className="w-3 h-3 sm:w-4 sm:h-4 text-slate-500 opacity-50" />
-        <div className="flex items-center gap-1.5 sm:gap-2 opacity-50">
-          <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-slate-800 flex items-center justify-center text-[10px] sm:text-xs font-bold text-slate-400">3</div>
-          <span className="text-[10px] sm:text-xs font-medium text-slate-300">Activated</span>
+        <ChevronRight className="w-4 h-4 text-muted-foreground opacity-60 relative z-10" />
+        <div className="flex items-center gap-2 opacity-60 relative z-10">
+          <div className="w-6 h-6 rounded-full bg-secondary flex items-center justify-center text-xs font-bold text-secondary-foreground">3</div>
+          <span className="text-xs font-medium">Activated</span>
         </div>
-      </div>
+      </motion.div>
 
-      <div className="bg-blue-900/30 border border-blue-900/50 rounded-xl p-3 flex items-start gap-2.5 mb-3">
-        <Sparkles className="w-4 h-4 text-blue-400 shrink-0 mt-0.5" />
-        <p className="text-[11px] font-medium text-blue-200 leading-snug">
-          When approved, you will become the CR exclusively for the specific department, batch, and section you select. 
-          Your updates will only be visible to students who have saved that exact section's routine.
+      <motion.div variants={item} className="bg-destructive/10 border border-destructive/20 rounded-2xl p-4 flex items-start gap-3 mb-6 shadow-sm">
+        <AlertTriangle className="w-5 h-5 text-destructive shrink-0 mt-0.5" />
+        <p className="text-xs font-medium text-destructive/90 leading-relaxed">
+          CR Access is strictly for officially elected CRs. Misuse may result in an account ban.
         </p>
-      </div>
+      </motion.div>
 
-      <div className="bg-red-900/30 border border-red-900/50 rounded-xl p-3 flex items-start gap-2.5 mb-3">
-        <AlertTriangle className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
-        <p className="text-[11px] font-medium text-red-200 leading-snug">
-          CR Access is only for officially elected CRs.
-        </p>
-      </div>
-
-      <p className="text-[10px] text-center text-slate-400 px-2 mb-3">
-        Your request will be verified by the app admins before access is granted.
-      </p>
-
-      <button 
+      <motion.button 
+        variants={item}
+        whileHover={{ scale: 1.02 }}
+        whileTap={{ scale: 0.98 }}
         onClick={onRequestClick}
-        className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-xl flex items-center justify-center gap-2 transition-colors text-sm"
+        className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-bold py-4 rounded-2xl flex items-center justify-center gap-2 transition-all shadow-xl shadow-primary/25 relative overflow-hidden group"
       >
-        <Sparkles className="w-4 h-4" />
-        Request CR Access
-      </button>
-    </>
+        <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
+        <Sparkles className="w-5 h-5 relative z-10" />
+        <span className="relative z-10 text-base">Request CR Access</span>
+      </motion.button>
+    </motion.div>
   );
 }
 
@@ -377,116 +393,116 @@ function PersonalDetailsStep({
   telegramNumber: string, setTelegramNumber: (v: string) => void,
   onNext: () => void 
 }) {
+  const isFormValid = name.trim() && studentId.trim() && phone.trim() && whatsapp.trim();
+
   return (
     <div className="flex flex-col items-center">
-      <DrawerTitle className="text-2xl font-bold mb-2">Personal Details</DrawerTitle>
-      <DrawerDescription className="text-slate-400 text-sm text-center max-w-sm mb-6">
-        Enter your personal information for verification
+      <DrawerTitle className="text-2xl font-bold mb-2 bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/70">
+        Personal Details
+      </DrawerTitle>
+      <DrawerDescription className="text-muted-foreground text-sm text-center max-w-sm mb-6">
+        Enter your verifiable information
       </DrawerDescription>
 
       <div className="w-full space-y-4 mb-8">
-        <div className="space-y-1.5">
-          <label className="text-xs font-medium text-slate-400 ml-1">Full Name</label>
-          <input 
-            type="text" 
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            placeholder="Enter your full name" 
-            className="w-full bg-[#13141a] border border-slate-800/80 rounded-xl py-4 px-4 text-sm text-slate-100 focus:outline-none focus:border-blue-500/50 focus:bg-[#1a1d27] transition-all"
-          />
-        </div>
-        <div className="space-y-1.5">
-          <label className="text-xs font-medium text-slate-400 ml-1">Student ID</label>
-          <input 
-            type="text" 
-            value={studentId}
-            onChange={(e) => setStudentId(e.target.value)}
-            placeholder="e.g. 232-35-XXX" 
-            className="w-full bg-[#13141a] border border-slate-800/80 rounded-xl py-4 px-4 text-sm text-slate-100 focus:outline-none focus:border-blue-500/50 focus:bg-[#1a1d27] transition-all"
-          />
-        </div>
-        <div className="space-y-1.5">
-          <label className="text-xs font-medium text-slate-400 ml-1">Phone Number</label>
-          <input 
-            type="tel" 
-            value={phone}
-            onChange={(e) => setPhone(e.target.value)}
-            placeholder="e.g. 01XXXXXXXXX" 
-            className="w-full bg-[#13141a] border border-slate-800/80 rounded-xl py-4 px-4 text-sm text-slate-100 focus:outline-none focus:border-blue-500/50 focus:bg-[#1a1d27] transition-all"
-          />
-        </div>
+        <InputField label="Full Name" value={name} onChange={setName} placeholder="John Doe" />
+        <InputField label="Student ID" value={studentId} onChange={setStudentId} placeholder="232-35-XXX" />
+        <InputField label="Phone Number" value={phone} onChange={setPhone} type="tel" placeholder="01XXXXXXXXX" />
+        
         <div className="grid grid-cols-2 gap-4">
-          <div className="space-y-1.5">
-            <label className="text-xs font-medium text-emerald-400/80 ml-1">WhatsApp Number</label>
-            <input 
-              type="tel" 
-              value={whatsapp}
-              onChange={(e) => setWhatsapp(e.target.value)}
-              placeholder="e.g. 01XXXXXXXXX" 
-              className="w-full bg-[#13141a] border border-slate-800/80 rounded-xl py-4 px-4 text-sm text-slate-100 focus:outline-none focus:border-emerald-500/50 focus:bg-[#151a1e] transition-all"
-            />
-          </div>
-          <div className="space-y-1.5">
-            <label className="text-xs font-medium text-[#0088cc]/80 ml-1">Telegram Number</label>
-            <input 
-              type="tel" 
-              value={telegramNumber}
-              onChange={(e) => setTelegramNumber(e.target.value)}
-              placeholder="e.g. 01XXXXXXXXX" 
-              className="w-full bg-[#13141a] border border-slate-800/80 rounded-xl py-4 px-4 text-sm text-slate-100 focus:outline-none focus:border-[#0088cc]/50 focus:bg-[#1a1d27] transition-all"
-            />
-          </div>
+          <InputField label="WhatsApp" value={whatsapp} onChange={setWhatsapp} type="tel" placeholder="01XXXXXXXXX" highlightColor="emerald" />
+          <InputField label="Telegram" value={telegramNumber} onChange={setTelegramNumber} type="tel" placeholder="01XXXXXXXXX" highlightColor="blue" />
         </div>
-        <div className="space-y-1.5">
-          <label className="text-xs font-medium text-blue-400/80 ml-1">Facebook Profile Link</label>
-          <input 
-            type="url" 
-            value={facebookId}
-            onChange={(e) => setFacebookId(e.target.value)}
-            placeholder="e.g. https://facebook.com/username" 
-            className="w-full bg-[#13141a] border border-slate-800/80 rounded-xl py-4 px-4 text-sm text-slate-100 focus:outline-none focus:border-blue-500/50 focus:bg-[#1a1d27] transition-all"
-          />
-        </div>
+        
+        <InputField label="Facebook Profile" value={facebookId} onChange={setFacebookId} type="url" placeholder="https://facebook.com/user" highlightColor="indigo" />
       </div>
 
-      <button 
+      <motion.button 
+        whileHover={isFormValid ? { scale: 1.02 } : {}}
+        whileTap={isFormValid ? { scale: 0.98 } : {}}
         onClick={onNext}
-        disabled={!name.trim() || !studentId.trim() || !phone.trim() || !whatsapp.trim()}
-        className="w-full bg-blue-600 disabled:bg-blue-600/50 disabled:cursor-not-allowed hover:bg-blue-700 text-white font-semibold py-4 rounded-2xl flex items-center justify-center gap-2 transition-all active:scale-[0.98] shadow-lg shadow-blue-900/20"
+        disabled={!isFormValid}
+        className="w-full bg-primary disabled:opacity-50 disabled:cursor-not-allowed hover:bg-primary/90 text-primary-foreground font-bold py-4 rounded-2xl flex items-center justify-center gap-2 transition-all shadow-xl shadow-primary/20"
       >
         Continue
         <ChevronRight className="w-5 h-5" />
-      </button>
+      </motion.button>
+    </div>
+  );
+}
+
+function InputField({ label, value, onChange, placeholder, type = "text", highlightColor = "primary" }: any) {
+  const getGlowClasses = () => {
+    switch (highlightColor) {
+      case 'emerald': return 'focus:border-emerald-500/50 focus:ring-emerald-500/20';
+      case 'blue': return 'focus:border-blue-500/50 focus:ring-blue-500/20';
+      case 'indigo': return 'focus:border-indigo-500/50 focus:ring-indigo-500/20';
+      default: return 'focus:border-primary/50 focus:ring-primary/20';
+    }
+  };
+
+  const getLabelColor = () => {
+    switch (highlightColor) {
+      case 'emerald': return 'text-emerald-500';
+      case 'blue': return 'text-blue-500';
+      case 'indigo': return 'text-indigo-500';
+      default: return 'text-primary';
+    }
+  };
+
+  return (
+    <div className="space-y-1.5 group">
+      <label className={`text-[11px] font-bold uppercase tracking-wider ml-1 transition-colors ${getLabelColor()}`}>
+        {label}
+      </label>
+      <input 
+        type={type} 
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        placeholder={placeholder} 
+        className={`w-full bg-secondary/50 border border-border/50 rounded-xl py-3.5 px-4 text-sm text-foreground focus:outline-none focus:ring-4 focus:bg-secondary/80 transition-all shadow-sm ${getGlowClasses()}`}
+      />
     </div>
   );
 }
 
 function LoginStep({ onLogin, loading }: { onLogin: () => void, loading: boolean }) {
   return (
-    <div className="flex flex-col items-center justify-center text-center py-10">
-      <div className="w-20 h-20 bg-blue-900/30 rounded-full flex items-center justify-center mb-6">
-        <ShieldCheck className="w-10 h-10 text-blue-500" />
+    <motion.div 
+      initial={{ opacity: 0, scale: 0.95 }}
+      animate={{ opacity: 1, scale: 1 }}
+      className="flex flex-col items-center justify-center text-center py-8"
+    >
+      <div className="relative mb-6">
+        <div className="absolute inset-0 bg-primary/20 rounded-full blur-xl animate-pulse" />
+        <div className="w-24 h-24 bg-gradient-to-tr from-primary/20 to-blue-500/20 rounded-full flex items-center justify-center border border-primary/30 relative z-10 backdrop-blur-md">
+          <ShieldCheck className="w-12 h-12 text-primary" />
+        </div>
       </div>
-      <h3 className="text-2xl font-bold mb-3">Sign in Required</h3>
-      <p className="text-slate-400 text-sm max-w-sm mb-4">
-        You need to sign in with your Google account to request and manage CR access for your section.
+      
+      <h3 className="text-2xl font-bold mb-3 tracking-tight">Authentication Required</h3>
+      <p className="text-muted-foreground text-sm max-w-sm mb-8 leading-relaxed">
+        Please sign in with your official university email to continue.
       </p>
       
-      <div className="bg-amber-900/20 border border-amber-900/50 rounded-xl p-3 mb-8 flex items-start gap-3 text-left">
+      <div className="w-full bg-amber-500/10 border border-amber-500/20 rounded-2xl p-4 mb-8 flex items-start gap-3 text-left shadow-sm">
         <AlertTriangle className="w-5 h-5 text-amber-500 shrink-0 mt-0.5" />
-        <p className="text-xs font-medium text-amber-200">
+        <p className="text-xs font-medium text-amber-500/90 leading-relaxed">
           You must log in using your university-provided email address (e.g. 232-35-001@diu.edu.bd). Personal emails will be rejected.
         </p>
       </div>
-      <button 
+      
+      <motion.button 
+        whileHover={{ scale: 1.02 }}
+        whileTap={{ scale: 0.98 }}
         onClick={onLogin}
         disabled={loading}
-        className="w-full sm:w-auto px-8 bg-white hover:bg-slate-100 text-slate-900 font-semibold py-3.5 rounded-xl flex items-center justify-center gap-3 transition-colors disabled:opacity-50"
+        className="w-full px-8 bg-foreground hover:bg-foreground/90 text-background font-bold py-4 rounded-2xl flex items-center justify-center gap-3 transition-all shadow-xl disabled:opacity-70 disabled:cursor-not-allowed"
       >
         <SiGoogle className="w-5 h-5" />
         {loading ? "Signing in..." : "Continue with Google"}
-      </button>
-    </div>
+      </motion.button>
+    </motion.div>
   );
 }
 
@@ -508,71 +524,75 @@ function FormStep({
   return (
     <div className="flex flex-col py-4">
       <div className="text-center mb-8">
-        <h3 className="text-2xl font-bold mb-2">Class Details</h3>
-        <p className="text-slate-400 text-sm">Enter the batch and section you represent</p>
+        <DrawerTitle className="text-2xl font-bold mb-2 bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/70">Class Details</DrawerTitle>
+        <DrawerDescription className="text-muted-foreground text-sm">Select the batch and section you represent</DrawerDescription>
       </div>
 
-      <div className="space-y-4 mb-8">
-        <div className="space-y-1.5">
-          <label className="text-xs font-medium text-slate-400 ml-1">Department</label>
-          <Select value={department} onValueChange={(val) => { setDepartment(val); setBatch(""); setSection(""); }}>
-            <SelectTrigger className="w-full bg-[#13141a] border border-slate-800/80 py-6 text-sm text-slate-100 rounded-xl pl-4 pr-4 hover:border-blue-500/50 hover:bg-[#1a1d27] transition-all">
-              <div className="flex items-center gap-3">
-                <Building2 className="w-5 h-5 text-slate-400" />
-                <SelectValue placeholder="Select Department" />
-              </div>
-            </SelectTrigger>
-            <SelectContent className="max-h-[300px]">
-              {departments.map(d => (
-                <SelectItem key={d.id} value={d.id}>{d.name}</SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </div>
+      <div className="space-y-5 mb-10">
+        <SelectField 
+          label="Department"
+          icon={<Building2 className="w-5 h-5 text-primary" />}
+          value={department}
+          onChange={(val: any) => { setDepartment(val); setBatch(""); setSection(""); }}
+          options={departments.map(d => ({ value: d.id, label: d.name }))}
+          placeholder="Select Department"
+          disabled={deptLoading}
+        />
         
-        <div className="space-y-1.5">
-          <label className="text-xs font-medium text-slate-400 ml-1">Batch</label>
-          <Select value={batch} onValueChange={(val) => { setBatch(val); setSection(""); }} disabled={!department || batches.length === 0}>
-            <SelectTrigger className="w-full bg-[#13141a] border border-slate-800/80 py-6 text-sm text-slate-100 rounded-xl pl-4 pr-4 hover:border-blue-500/50 hover:bg-[#1a1d27] transition-all disabled:opacity-50">
-              <div className="flex items-center gap-3">
-                <GraduationCap className="w-5 h-5 text-slate-400" />
-                <SelectValue placeholder={dirLoading ? "Loading batches..." : "Select Batch"} />
-              </div>
-            </SelectTrigger>
-            <SelectContent className="max-h-[300px]">
-              {batches.map(b => (
-                <SelectItem key={b} value={b}>Batch {b}</SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </div>
+        <SelectField 
+          label="Batch"
+          icon={<GraduationCap className="w-5 h-5 text-primary" />}
+          value={batch}
+          onChange={(val: any) => { setBatch(val); setSection(""); }}
+          options={batches.map(b => ({ value: b, label: `Batch ${b}` }))}
+          placeholder={dirLoading ? "Loading..." : "Select Batch"}
+          disabled={!department || batches.length === 0}
+        />
 
-        <div className="space-y-1.5">
-          <label className="text-xs font-medium text-slate-400 ml-1">Section</label>
-          <Select value={section} onValueChange={setSection} disabled={!batch || sections.length === 0}>
-            <SelectTrigger className="w-full bg-[#13141a] border border-slate-800/80 py-6 text-sm text-slate-100 rounded-xl pl-4 pr-4 hover:border-blue-500/50 hover:bg-[#1a1d27] transition-all disabled:opacity-50">
-              <div className="flex items-center gap-3">
-                <Users className="w-5 h-5 text-slate-400" />
-                <SelectValue placeholder="Select Section" />
-              </div>
-            </SelectTrigger>
-            <SelectContent className="max-h-[300px]">
-              {sections.map(s => (
-                <SelectItem key={s} value={s}>Section {s}</SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </div>
+        <SelectField 
+          label="Section"
+          icon={<Users className="w-5 h-5 text-primary" />}
+          value={section}
+          onChange={setSection}
+          options={sections.map(s => ({ value: s, label: `Section ${s}` }))}
+          placeholder="Select Section"
+          disabled={!batch || sections.length === 0}
+        />
       </div>
 
-      <button 
+      <motion.button 
+        whileHover={isFormValid && !loading ? { scale: 1.02 } : {}}
+        whileTap={isFormValid && !loading ? { scale: 0.98 } : {}}
         onClick={onSubmit}
         disabled={!isFormValid || loading}
-        className="w-full bg-blue-600 disabled:bg-blue-600/50 disabled:cursor-not-allowed hover:bg-blue-700 text-white font-semibold py-4 rounded-2xl flex items-center justify-center gap-2 transition-all active:scale-[0.98] shadow-lg shadow-blue-900/20"
+        className="w-full bg-primary disabled:opacity-50 disabled:cursor-not-allowed hover:bg-primary/90 text-primary-foreground font-bold py-4 rounded-2xl flex items-center justify-center gap-2 transition-all shadow-xl shadow-primary/20"
       >
         <Send className="w-5 h-5" />
         {loading ? "Submitting..." : "Submit Request"}
-      </button>
+      </motion.button>
+    </div>
+  );
+}
+
+function SelectField({ label, icon, value, onChange, options, placeholder, disabled }: any) {
+  return (
+    <div className="space-y-1.5">
+      <label className="text-[11px] font-bold uppercase tracking-wider text-primary ml-1">{label}</label>
+      <Select value={value} onValueChange={onChange} disabled={disabled}>
+        <SelectTrigger className="w-full bg-secondary/50 border border-border/50 py-6 text-sm text-foreground rounded-xl pl-4 pr-4 hover:border-primary/50 hover:bg-secondary/80 focus:ring-4 focus:ring-primary/20 transition-all disabled:opacity-50 shadow-sm h-[56px]">
+          <div className="flex items-center gap-3">
+            {icon}
+            <SelectValue placeholder={placeholder} />
+          </div>
+        </SelectTrigger>
+        <SelectContent className="max-h-[300px] bg-background/95 backdrop-blur-xl border-border/50 shadow-xl rounded-xl">
+          {options.map((opt: any) => (
+            <SelectItem key={opt.value} value={opt.value} className="cursor-pointer focus:bg-primary/10 rounded-lg my-1">
+              {opt.label}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
     </div>
   );
 }
@@ -603,128 +623,110 @@ function SuccessStep({ section, onClose }: { section: string, onClose: () => voi
   };
 
   return (
-    <div className="flex flex-col items-center py-6">
-      <div className="w-20 h-20 bg-blue-900/40 rounded-full flex items-center justify-center mb-6 border border-blue-800/50">
-        <Check className="w-10 h-10 text-blue-500" strokeWidth={3} />
+    <motion.div 
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      className="flex flex-col items-center py-6"
+    >
+      <div className="relative mb-6">
+        <motion.div 
+          initial={{ scale: 0 }}
+          animate={{ scale: 1 }}
+          transition={{ type: "spring", stiffness: 200, damping: 20, delay: 0.1 }}
+          className="w-24 h-24 bg-gradient-to-tr from-emerald-500/20 to-teal-500/20 rounded-full flex items-center justify-center border border-emerald-500/30 backdrop-blur-md relative z-10 shadow-lg shadow-emerald-500/20"
+        >
+          <Check className="w-12 h-12 text-emerald-500" strokeWidth={3} />
+        </motion.div>
+        <div className="absolute inset-0 bg-emerald-500/20 rounded-full blur-2xl animate-pulse" />
       </div>
       
-      <h3 className="text-2xl font-bold mb-2">Request Submitted!</h3>
-      <p className="text-slate-400 text-sm text-center max-w-sm mb-4">
-        Your CR request has been submitted to the DIU Sync admin team
+      <h3 className="text-3xl font-bold mb-2 tracking-tight">Submitted!</h3>
+      <p className="text-muted-foreground text-sm text-center max-w-sm mb-4">
+        Your CR request is under review.
       </p>
       
-      <div className="bg-blue-900/50 text-blue-400 text-xs font-semibold px-4 py-1.5 rounded-full mb-8">
-        Section {section.toUpperCase()}
+      <div className="bg-primary/10 text-primary text-xs font-bold px-5 py-2 rounded-full mb-8 shadow-inner border border-primary/20 uppercase tracking-widest">
+        Section {section}
       </div>
 
-      <div className="w-full bg-[#13141a] rounded-2xl p-5 mb-4 border border-slate-800/80">
-        <h4 className="text-sm font-semibold mb-6">Verification Timeline</h4>
+      <div className="w-full bg-card/50 backdrop-blur-xl rounded-3xl p-6 mb-4 border border-border/50 shadow-sm">
+        <h4 className="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-6 text-center">Verification Timeline</h4>
         
         <div className="relative pl-8 space-y-6">
-          <div className="absolute left-3 top-2 bottom-4 w-px bg-slate-800" />
+          <div className="absolute left-3.5 top-3 bottom-4 w-0.5 bg-gradient-to-b from-emerald-500/50 via-primary/30 to-border/50" />
           
-          <div className="relative">
-            <div className="absolute -left-[37px] top-0 w-7 h-7 bg-blue-900/40 border-2 border-[#13141a] rounded-full flex items-center justify-center">
-              <Clock className="w-3.5 h-3.5 text-blue-400" />
+          <motion.div initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.3 }} className="relative">
+            <div className="absolute -left-[39px] top-0.5 w-7 h-7 bg-emerald-500/20 border border-emerald-500/50 rounded-full flex items-center justify-center">
+              <Check className="w-4 h-4 text-emerald-500" />
             </div>
-            <h5 className="text-sm font-medium text-slate-100">Request Submitted</h5>
-            <p className="text-xs text-slate-400 mt-1">Sent to DIU Sync admin team</p>
-          </div>
+            <h5 className="text-sm font-bold text-foreground">Request Received</h5>
+            <p className="text-xs text-muted-foreground mt-1">Sent to the admin team.</p>
+          </motion.div>
           
-          <div className="relative">
-            <div className="absolute -left-[37px] top-0 w-7 h-7 bg-slate-800 border-2 border-[#13141a] rounded-full flex items-center justify-center">
-              <div className="w-2 h-2 bg-slate-500 rounded-full" />
+          <motion.div initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.5 }} className="relative">
+            <div className="absolute -left-[39px] top-0.5 w-7 h-7 bg-secondary/80 border border-border rounded-full flex items-center justify-center animate-pulse">
+              <Clock className="w-3.5 h-3.5 text-primary" />
             </div>
-            <h5 className="text-sm font-medium text-slate-400">Verification in Progress</h5>
-            <p className="text-xs text-slate-500 mt-1">Verifying batch, section & details with our CR database</p>
-          </div>
-          
-          <div className="relative">
-            <div className="absolute -left-[37px] top-0 w-7 h-7 bg-slate-800 border-2 border-[#13141a] rounded-full flex items-center justify-center">
-              <div className="w-2 h-2 bg-slate-500 rounded-full" />
-            </div>
-            <h5 className="text-sm font-medium text-slate-400">CR Access Unlocked</h5>
-            <p className="text-xs text-slate-500 mt-1">Manage class updates, exams & announcements</p>
-          </div>
+            <h5 className="text-sm font-bold text-foreground">In Review</h5>
+            <p className="text-xs text-muted-foreground mt-1">Verifying details with the database.</p>
+          </motion.div>
         </div>
       </div>
 
-      <div className="w-full bg-[#13141a] rounded-2xl p-5 mb-8 border border-slate-800/80">
+      <div className="w-full bg-card/50 backdrop-blur-xl rounded-3xl p-6 mb-8 border border-border/50 shadow-sm">
         {(fastTrackLinks.length > 0 || communityLinks.length === 0) && (
           <>
             <div className="flex justify-center items-center gap-2 mb-3">
-              <Sparkles className="w-4 h-4 text-blue-400" />
-              <h4 className="text-sm font-semibold">Fast-Track Approval</h4>
+              <Sparkles className="w-4 h-4 text-primary" />
+              <h4 className="text-sm font-bold">Fast-Track Approval</h4>
             </div>
-            <p className="text-xs text-slate-400 text-center mb-5">
-              Share your batch, section, and other details in our CR Request Channel to verify immediately:
+            <p className="text-xs text-muted-foreground text-center mb-5 leading-relaxed">
+              Share your details in our community group to get verified instantly:
             </p>
             
             <div className="flex flex-wrap justify-center gap-3 mb-5">
               {fastTrackLinks.length > 0 ? fastTrackLinks.map(link => (
-                <a 
+                <motion.a 
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
                   key={link.id}
                   href={link.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex-1 min-w-[140px] bg-indigo-600/20 hover:bg-indigo-600/30 border border-indigo-600/30 text-indigo-300 py-2.5 rounded-xl flex items-center justify-center gap-2 text-xs font-medium transition-colors"
+                  className="flex-1 min-w-[140px] bg-primary/10 hover:bg-primary/20 border border-primary/30 text-primary py-3 rounded-2xl flex items-center justify-center gap-2 text-xs font-bold transition-colors shadow-sm"
                 >
                   {getPlatformIcon(link.platform)}
                   {link.label}
-                </a>
+                </motion.a>
               )) : (
-                <p className="text-xs text-slate-500 py-2">No fast-track channels configured.</p>
+                <p className="text-xs text-muted-foreground py-2 italic">No fast-track channels configured.</p>
               )}
-            </div>
-          </>
-        )}
-
-        {communityLinks.length > 0 && (
-          <>
-            {fastTrackLinks.length > 0 && (
-              <div className="relative text-center mb-5 mt-2">
-                <div className="absolute inset-0 flex items-center"><div className="w-full border-t border-slate-800"></div></div>
-                <span className="relative bg-[#13141a] px-3 text-[10px] text-slate-500 font-medium">General Student Community</span>
-              </div>
-            )}
-
-            <div className="flex flex-wrap justify-center gap-3">
-              {communityLinks.map(link => (
-                <a 
-                  key={link.id}
-                  href={link.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex-1 min-w-[140px] bg-transparent hover:bg-slate-800 border border-slate-700 text-slate-300 py-2.5 rounded-xl flex items-center justify-center gap-2 text-xs font-medium transition-colors"
-                >
-                  {getPlatformIcon(link.platform, "w-4 h-4 text-slate-400")}
-                  {link.label}
-                </a>
-              ))}
             </div>
           </>
         )}
       </div>
 
-      <button 
+      <motion.button 
+        whileHover={{ scale: 1.02 }}
+        whileTap={{ scale: 0.98 }}
         onClick={onClose}
-        className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-4 rounded-xl transition-colors"
+        className="w-full bg-foreground text-background font-bold py-4 rounded-2xl transition-all shadow-xl"
       >
         Done
-      </button>
-    </div>
+      </motion.button>
+    </motion.div>
   );
 }
 
 function FeatureItem({ icon, iconBg, title, description }: any) {
   return (
-    <div className="bg-[#13141a] rounded-xl p-2.5 sm:p-3 flex gap-3 border border-slate-800/60 items-center">
-      <div className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${iconBg}`}>
+    <div className="bg-card/40 backdrop-blur-xl rounded-2xl p-4 flex gap-4 border border-border/50 shadow-sm items-center hover:bg-card/60 transition-colors">
+      <div className={`w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 border ${iconBg}`}>
         {icon}
       </div>
       <div>
-        <h4 className="font-semibold text-slate-100 mb-0.5 text-sm">{title}</h4>
-        <p className="text-[10px] text-slate-400 leading-snug">{description}</p>
+        <h4 className="font-bold text-foreground mb-1 text-sm">{title}</h4>
+        <p className="text-xs text-muted-foreground leading-relaxed">{description}</p>
       </div>
     </div>
   );

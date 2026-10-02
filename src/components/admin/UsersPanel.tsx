@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useAdminUsers, dbWrite, type AdminUserRecord } from "@/lib/db";
 import { useDepartments } from "@/lib/db";
 import { formatDeptName } from "@/lib/departments";
@@ -12,15 +12,20 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter, DialogD
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
-import { UserPlus, ShieldAlert, Trash2, Edit2, ShieldCheck, Mail, Calendar, KeyRound } from "lucide-react";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { UserPlus, ShieldAlert, Trash2, Edit2, ShieldCheck, Mail, Calendar, KeyRound, Search, Users as UsersIcon, GraduationCap, Clock } from "lucide-react";
 import { toast } from "sonner";
 import { initializeApp, deleteApp } from "firebase/app";
 import { getAuth, createUserWithEmailAndPassword } from "firebase/auth";
 import { firebaseConfig } from "@/lib/firebase";
 
 export default function UsersPanel() {
-  const { admins, loading } = useAdminUsers();
+  const { admins, loading: adminsLoading } = useAdminUsers();
   const { departments, loading: deptLoading } = useDepartments();
+
+  const [allUsers, setAllUsers] = useState<any[]>([]);
+  const [usersLoading, setUsersLoading] = useState(true);
+  const [searchQuery, setSearchQuery] = useState("");
 
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [isEditMode, setIsEditMode] = useState(false);
@@ -32,6 +37,28 @@ export default function UsersPanel() {
   const [fullControl, setFullControl] = useState(false);
   const [selectedDepts, setSelectedDepts] = useState<string[]>([]);
   const [submitting, setSubmitting] = useState(false);
+
+  useEffect(() => {
+    fetchUsers();
+  }, []);
+
+  const fetchUsers = async () => {
+    try {
+      setUsersLoading(true);
+      const res = await fetch("/api/users");
+      if (res.ok) {
+        const data = await res.json();
+        setAllUsers(data.users || []);
+      } else {
+        toast.error("Failed to fetch users");
+      }
+    } catch (e) {
+      console.error(e);
+      toast.error("Error fetching users");
+    } finally {
+      setUsersLoading(false);
+    }
+  };
 
   const resetForm = () => {
     setEmail("");
@@ -115,6 +142,7 @@ export default function UsersPanel() {
       toast.success(isEditMode ? "Admin updated successfully" : "Admin created successfully");
       setIsAddModalOpen(false);
       resetForm();
+      fetchUsers(); // Refresh the users list
     } catch (error: any) {
       toast.error(error.message || "An error occurred");
     } finally {
@@ -127,21 +155,94 @@ export default function UsersPanel() {
     try {
       await dbWrite.deleteAdmin(uid);
       toast.success("Admin access revoked");
+      fetchUsers();
     } catch (error: any) {
       toast.error("Failed to remove admin: " + error.message);
     }
   };
 
-  if (loading || deptLoading) {
+  const filteredUsers = allUsers.filter(u => 
+    (u.email || "").toLowerCase().includes(searchQuery.toLowerCase()) || 
+    (u.displayName || "").toLowerCase().includes(searchQuery.toLowerCase())
+  );
+
+  const getFilteredByRole = (roleStr: string) => {
+    return filteredUsers.filter(u => u.role === roleStr);
+  };
+
+  const facultyUsers = getFilteredByRole("Faculty");
+  const crUsers = getFilteredByRole("CR");
+  const otherUsers = getFilteredByRole("Other");
+
+  if (adminsLoading || deptLoading) {
     return <div className="p-8 text-center text-muted-foreground animate-pulse">Loading admins...</div>;
   }
+
+  const renderUsersTable = (users: any[], roleName: string) => (
+    <div className="rounded-md border overflow-x-auto">
+      <Table>
+        <TableHeader>
+          <TableRow className="bg-muted/50">
+            <TableHead>User / Email</TableHead>
+            <TableHead>UID</TableHead>
+            <TableHead>Created At</TableHead>
+            <TableHead>Last Sign-In</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {users.length === 0 ? (
+            <TableRow>
+              <TableCell colSpan={4} className="text-center py-8 text-muted-foreground">
+                No {roleName} users found.
+              </TableCell>
+            </TableRow>
+          ) : (
+            users.map((u) => (
+              <TableRow key={u.uid}>
+                <TableCell className="font-medium">
+                  <div className="flex items-center gap-2">
+                    {u.photoURL ? (
+                      <img src={u.photoURL} alt={u.email} className="w-8 h-8 rounded-full" />
+                    ) : (
+                      <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold">
+                        {(u.email?.[0] || "?").toUpperCase()}
+                      </div>
+                    )}
+                    <div>
+                      <div className="font-medium">{u.displayName || "Unknown User"}</div>
+                      <div className="text-xs text-muted-foreground truncate">{u.email || "No email"}</div>
+                    </div>
+                  </div>
+                </TableCell>
+                <TableCell>
+                  <div className="text-xs font-mono text-muted-foreground" title={u.uid}>
+                    {u.uid.substring(0, 10)}...
+                  </div>
+                </TableCell>
+                <TableCell>
+                  <span className="text-xs text-muted-foreground">
+                    {u.creationTime ? new Date(u.creationTime).toLocaleDateString() : "Unknown"}
+                  </span>
+                </TableCell>
+                <TableCell>
+                  <span className="text-xs text-muted-foreground">
+                    {u.lastSignInTime ? new Date(u.lastSignInTime).toLocaleDateString() : "Unknown"}
+                  </span>
+                </TableCell>
+              </TableRow>
+            ))
+          )}
+        </TableBody>
+      </Table>
+    </div>
+  );
 
   return (
     <div className="space-y-6 max-w-6xl mx-auto pb-12">
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
           <h2 className="text-2xl font-bold tracking-tight">Users & Admins</h2>
-          <p className="text-muted-foreground">Manage administrative access and roles across the system.</p>
+          <p className="text-muted-foreground">Manage administrative access and view user roles.</p>
         </div>
         <Button onClick={handleOpenAdd} className="shrink-0 gap-2">
           <UserPlus className="w-4 h-4" />
@@ -150,98 +251,147 @@ export default function UsersPanel() {
       </div>
 
       <Card>
-        <CardHeader className="pb-4">
-          <CardTitle className="text-lg flex items-center gap-2">
-            <ShieldCheck className="w-5 h-5 text-primary" />
-            Active Administrators
-          </CardTitle>
-          <CardDescription>
-            These users currently have access to the admin panel based on their assigned roles.
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="p-0 sm:p-6 sm:pt-0">
-          <div className="rounded-md border overflow-x-auto">
-            <Table>
-              <TableHeader>
-                <TableRow className="bg-muted/50">
-                  <TableHead>User / Email</TableHead>
-                  <TableHead>Role & Access</TableHead>
-                  <TableHead>Departments</TableHead>
-                  <TableHead className="text-right">Actions</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {admins.length === 0 ? (
-                  <TableRow>
-                    <TableCell colSpan={4} className="text-center py-8 text-muted-foreground">
-                      No admins found.
-                    </TableCell>
-                  </TableRow>
-                ) : (
-                  admins.map((admin) => (
-                    <TableRow key={admin.id}>
-                      <TableCell className="font-medium">
-                        <div className="flex items-center gap-2">
-                          <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold">
-                            {(admin.email?.[0] || "?").toUpperCase()}
-                          </div>
-                          <div>
-                            <div>{admin.email || "Legacy User"}</div>
-                            <div className="text-xs text-muted-foreground font-mono truncate max-w-[120px]" title={admin.id}>
-                              {admin.id.substring(0, 8)}...
-                            </div>
-                          </div>
-                        </div>
-                      </TableCell>
-                      <TableCell>
-                        <div className="flex flex-wrap gap-2">
-                          {admin.canManageAdmins && (
-                            <Badge variant="destructive" className="bg-red-500/10 text-red-500 hover:bg-red-500/20 border-red-500/20">Super Admin</Badge>
-                          )}
-                          {admin.fullControl ? (
-                            <Badge variant="default">Full Control</Badge>
-                          ) : (
-                            <Badge variant="secondary">Dept Access</Badge>
-                          )}
-                        </div>
-                      </TableCell>
-                      <TableCell>
-                        {admin.fullControl ? (
-                          <span className="text-muted-foreground text-sm">All Departments</span>
-                        ) : admin.departments && admin.departments.length > 0 ? (
-                          <div className="flex flex-wrap gap-1">
-                            {admin.departments.map(d => {
-                              const deptObj = departments.find(dept => dept.id === d);
-                              return (
-                                <Badge key={d} variant="outline" className="text-xs">
-                                  {deptObj ? formatDeptName(deptObj) : d}
-                                </Badge>
-                              );
-                            })}
-                          </div>
-                        ) : (
-                          <span className="text-muted-foreground text-sm italic">None</span>
-                        )}
-                      </TableCell>
-                      <TableCell className="text-right">
-                        <div className="flex justify-end gap-2">
-                          <Button variant="ghost" size="icon" onClick={() => handleOpenEdit(admin)} title="Edit Roles">
-                            <Edit2 className="w-4 h-4 text-muted-foreground" />
-                          </Button>
-                          <Button variant="ghost" size="icon" onClick={() => handleRemoveAdmin(admin.id)} title="Revoke Access">
-                            <Trash2 className="w-4 h-4 text-destructive" />
-                          </Button>
-                        </div>
-                      </TableCell>
-                    </TableRow>
-                  ))
-                )}
-              </TableBody>
-            </Table>
+        <CardHeader className="pb-4 border-b">
+          <div className="flex flex-col md:flex-row justify-between md:items-center gap-4">
+            <div>
+              <CardTitle className="text-lg flex items-center gap-2">
+                <UsersIcon className="w-5 h-5 text-primary" />
+                User Management
+              </CardTitle>
+              <CardDescription>
+                View all registered users and manage system administrators.
+              </CardDescription>
+            </div>
+            <div className="relative w-full md:w-64">
+              <Search className="w-4 h-4 absolute left-3 top-3 text-muted-foreground" />
+              <Input 
+                placeholder="Search by email..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="pl-9 bg-background"
+              />
+            </div>
           </div>
+        </CardHeader>
+        <CardContent className="p-0 sm:p-6 sm:pt-4">
+          <Tabs defaultValue="admins" className="w-full">
+            <TabsList className="grid w-full grid-cols-4 mb-4">
+              <TabsTrigger value="admins" className="gap-2"><ShieldCheck className="w-4 h-4" /> Admins</TabsTrigger>
+              <TabsTrigger value="faculty" className="gap-2"><GraduationCap className="w-4 h-4" /> Faculty</TabsTrigger>
+              <TabsTrigger value="cr" className="gap-2"><UsersIcon className="w-4 h-4" /> CRs</TabsTrigger>
+              <TabsTrigger value="other" className="gap-2"><Clock className="w-4 h-4" /> Other</TabsTrigger>
+            </TabsList>
+
+            {/* ADMINS TAB */}
+            <TabsContent value="admins" className="mt-0">
+              <div className="rounded-md border overflow-x-auto">
+                <Table>
+                  <TableHeader>
+                    <TableRow className="bg-muted/50">
+                      <TableHead>User / Email</TableHead>
+                      <TableHead>Role & Access</TableHead>
+                      <TableHead>Departments</TableHead>
+                      <TableHead className="text-right">Actions</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {admins.filter(a => (a.email || "").toLowerCase().includes(searchQuery.toLowerCase())).length === 0 ? (
+                      <TableRow>
+                        <TableCell colSpan={4} className="text-center py-8 text-muted-foreground">
+                          No admins found.
+                        </TableCell>
+                      </TableRow>
+                    ) : (
+                      admins
+                        .filter(a => (a.email || "").toLowerCase().includes(searchQuery.toLowerCase()))
+                        .map((admin) => (
+                        <TableRow key={admin.id}>
+                          <TableCell className="font-medium">
+                            <div className="flex items-center gap-2">
+                              <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold">
+                                {(admin.email?.[0] || "?").toUpperCase()}
+                              </div>
+                              <div>
+                                <div>{admin.email || "Legacy User"}</div>
+                                <div className="text-xs text-muted-foreground font-mono truncate max-w-[120px]" title={admin.id}>
+                                  {admin.id.substring(0, 8)}...
+                                </div>
+                              </div>
+                            </div>
+                          </TableCell>
+                          <TableCell>
+                            <div className="flex flex-wrap gap-2">
+                              {admin.canManageAdmins && (
+                                <Badge variant="destructive" className="bg-red-500/10 text-red-500 hover:bg-red-500/20 border-red-500/20">Super Admin</Badge>
+                              )}
+                              {admin.fullControl ? (
+                                <Badge variant="default">Full Control</Badge>
+                              ) : (
+                                <Badge variant="secondary">Dept Access</Badge>
+                              )}
+                            </div>
+                          </TableCell>
+                          <TableCell>
+                            {admin.fullControl ? (
+                              <span className="text-muted-foreground text-sm">All Departments</span>
+                            ) : admin.departments && admin.departments.length > 0 ? (
+                              <div className="flex flex-wrap gap-1">
+                                {admin.departments.map(d => {
+                                  const deptObj = departments.find(dept => dept.id === d);
+                                  return (
+                                    <Badge key={d} variant="outline" className="text-xs">
+                                      {deptObj ? formatDeptName(deptObj) : d}
+                                    </Badge>
+                                  );
+                                })}
+                              </div>
+                            ) : (
+                              <span className="text-muted-foreground text-sm italic">None</span>
+                            )}
+                          </TableCell>
+                          <TableCell className="text-right">
+                            <div className="flex justify-end gap-2">
+                              <Button variant="ghost" size="icon" onClick={() => handleOpenEdit(admin)} title="Edit Roles">
+                                <Edit2 className="w-4 h-4 text-muted-foreground" />
+                              </Button>
+                              <Button variant="ghost" size="icon" onClick={() => handleRemoveAdmin(admin.id)} title="Revoke Access">
+                                <Trash2 className="w-4 h-4 text-destructive" />
+                              </Button>
+                            </div>
+                          </TableCell>
+                        </TableRow>
+                      ))
+                    )}
+                  </TableBody>
+                </Table>
+              </div>
+            </TabsContent>
+
+            {/* FACULTY TAB */}
+            <TabsContent value="faculty" className="mt-0">
+              {usersLoading ? (
+                <div className="py-8 text-center text-muted-foreground animate-pulse">Loading faculty...</div>
+              ) : renderUsersTable(facultyUsers, "Faculty")}
+            </TabsContent>
+
+            {/* CR TAB */}
+            <TabsContent value="cr" className="mt-0">
+              {usersLoading ? (
+                <div className="py-8 text-center text-muted-foreground animate-pulse">Loading CRs...</div>
+              ) : renderUsersTable(crUsers, "CR")}
+            </TabsContent>
+
+            {/* OTHER TAB */}
+            <TabsContent value="other" className="mt-0">
+              {usersLoading ? (
+                <div className="py-8 text-center text-muted-foreground animate-pulse">Loading users...</div>
+              ) : renderUsersTable(otherUsers, "Other")}
+            </TabsContent>
+          </Tabs>
         </CardContent>
       </Card>
 
+      {/* Add / Edit Admin Modal */}
       <Dialog open={isAddModalOpen} onOpenChange={setIsAddModalOpen}>
         <DialogContent className="sm:max-w-md md:max-w-lg">
           <form onSubmit={handleSubmit}>

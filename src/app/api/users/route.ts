@@ -1,0 +1,67 @@
+import { NextResponse } from "next/server";
+import { adminAuth, adminDb } from "@/lib/firebase-admin";
+
+export async function GET(request: Request) {
+  try {
+    if (!adminAuth || !adminDb) {
+      return NextResponse.json(
+        { error: "Firebase Admin SDK not initialized" },
+        { status: 500 }
+      );
+    }
+
+    // Fetch up to 1000 users from Firebase Auth
+    const listUsersResult = await adminAuth.listUsers(1000);
+    const authUsers = listUsersResult.users.map(user => ({
+      uid: user.uid,
+      email: user.email,
+      displayName: user.displayName,
+      photoURL: user.photoURL,
+      lastSignInTime: user.metadata.lastSignInTime,
+      creationTime: user.metadata.creationTime,
+    }));
+
+    // Fetch teachers (faculty)
+    const teachersSnapshot = await adminDb.ref("teachers").once("value");
+    const teachersData = teachersSnapshot.exists() ? teachersSnapshot.val() : {};
+    const teachers = Object.values(teachersData) as any[];
+    const teacherEmails = teachers.filter(t => t.email).map(t => t.email.toLowerCase());
+
+    // Fetch CRs
+    const crSnapshot = await adminDb.ref("crRequests").once("value");
+    const crData = crSnapshot.exists() ? crSnapshot.val() : {};
+    const crs = Object.values(crData) as any[];
+    const crEmails = crs.filter(cr => cr.status === "approved").map(cr => cr.userEmail.toLowerCase());
+
+    // Fetch Admins
+    const adminsSnapshot = await adminDb.ref("admins").once("value");
+    const adminsData = adminsSnapshot.exists() ? adminsSnapshot.val() : {};
+    const admins = Object.values(adminsData) as any[];
+    const adminEmails = admins.filter(a => a.email).map(a => a.email.toLowerCase());
+
+    const resultUsers = authUsers.map(user => {
+      const email = user.email ? user.email.toLowerCase() : "";
+      const isFaculty = teacherEmails.includes(email);
+      const isCR = crEmails.includes(email);
+      const isAdmin = adminEmails.includes(email);
+
+      let role = "Other";
+      if (isAdmin) role = "Admin";
+      else if (isFaculty) role = "Faculty";
+      else if (isCR) role = "CR";
+
+      return {
+        ...user,
+        role
+      };
+    });
+
+    return NextResponse.json({ users: resultUsers });
+  } catch (error: any) {
+    console.error("Error fetching users:", error);
+    return NextResponse.json(
+      { error: error.message || "Failed to fetch users" },
+      { status: 500 }
+    );
+  }
+}
