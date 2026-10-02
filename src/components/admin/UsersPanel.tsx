@@ -178,6 +178,23 @@ export default function UsersPanel() {
     return <div className="p-8 text-center text-muted-foreground animate-pulse">Loading admins...</div>;
   }
 
+const UserAvatar = ({ user }: { user: any }) => {
+  const [error, setError] = useState(false);
+  const name = user.displayName || user.email || "U";
+  const src = user.photoURL && !error 
+    ? user.photoURL 
+    : `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=random&color=fff&size=100`;
+
+  return (
+    <img 
+      src={src} 
+      alt={name} 
+      className="w-8 h-8 rounded-full object-cover shrink-0" 
+      onError={() => setError(true)} 
+    />
+  );
+};
+
   const renderUsersTable = (users: any[], roleName: string) => (
     <div className="rounded-md border overflow-x-auto">
       <Table>
@@ -201,13 +218,7 @@ export default function UsersPanel() {
               <TableRow key={u.uid}>
                 <TableCell className="font-medium">
                   <div className="flex items-center gap-2">
-                    {u.photoURL ? (
-                      <img src={u.photoURL} alt={u.email} className="w-8 h-8 rounded-full" />
-                    ) : (
-                      <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold">
-                        {(u.email?.[0] || "?").toUpperCase()}
-                      </div>
-                    )}
+                    <UserAvatar user={u} />
                     <div>
                       <div className="font-medium">{u.displayName || "Unknown User"}</div>
                       <div className="text-xs text-muted-foreground truncate">{u.email || "No email"}</div>
@@ -308,9 +319,7 @@ export default function UsersPanel() {
                         <TableRow key={admin.id}>
                           <TableCell className="font-medium">
                             <div className="flex items-center gap-2">
-                              <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold">
-                                {(admin.email?.[0] || "?").toUpperCase()}
-                              </div>
+                              <UserAvatar user={{ email: admin.email, displayName: admin.email }} />
                               <div>
                                 <div>{admin.email || "Legacy User"}</div>
                                 <div className="text-xs text-muted-foreground font-mono truncate max-w-[120px]" title={admin.id}>
