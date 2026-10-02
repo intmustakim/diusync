@@ -14,13 +14,13 @@ class CSERoutineParser:
 
     def parse_course_assignment(self, raw: str):
         cleaned = re.sub(r'\s+', ' ', raw.strip())
-        # Matches: COURSE(BATCH_SECTION) e.g., CSE224(68_B2) or SWE111(42_A) or CSE491(RE_C)
-        # Or even COURSE(BATCH-SECTION)
-        m = re.match(r'^([A-Z]{2,5}\s*\d{2,4})\s*\(\s*([A-Za-z0-9]+)\s*[_.\-]\s*([A-Z0-9]+)\s*\)$', cleaned, re.IGNORECASE)
+        # Matches: COURSE(BATCH_SECTION) e.g., CSE224(68_B2) or SWE111(42_A) or CSE491(63_RE_B) or CSE315(RE_A(3C)(SE))
+        # This regex relaxes the end matching to allow trailing info like (3C) or missing parenthesis
+        m = re.match(r'^([A-Z]{2,5}\s*\d{2,4})\s*\(\s*([A-Za-z0-9]+(?:_[A-Za-z0-9]+)*)\s*[_.\-]\s*([A-Z0-9]+)', cleaned, re.IGNORECASE)
         
         # If it doesn't match the parens format, try the old hyphens format just in case
         if not m:
-            m = re.match(r'^([A-Z]{2,5}\s*\d{2,4})\s*[-\s]\s*([A-Za-z0-9]+)\s*[-\s]\s*([A-Z][A-Z0-9\-]*)$', cleaned, re.IGNORECASE)
+            m = re.match(r'^([A-Z]{2,5}\s*\d{2,4})\s*[-\s]\s*([A-Za-z0-9]+(?:_[A-Za-z0-9]+)*)\s*[-\s]\s*([A-Z][A-Z0-9\-]*)', cleaned, re.IGNORECASE)
             
         if not m:
             return {"courseCode": None, "batch": None, "section": None, "labSection": None}
