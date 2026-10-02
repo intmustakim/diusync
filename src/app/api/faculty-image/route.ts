@@ -13,12 +13,15 @@ export async function GET(req: NextRequest) {
   }
 
   try {
-    // 1. Double-check Firebase just in case to prevent unnecessary scrapes
+    // 1. Check Firebase (Always use cached data, auto-fetch runs at 4 AM via cron)
     if (facultyId && adminDb) {
-      const dbRef = adminDb.ref(`faculty/${facultyId}/image`);
+      const dbRef = adminDb.ref(`faculty/${facultyId}`);
       const snapshot = await dbRef.once('value');
       if (snapshot.exists()) {
-        const url = snapshot.val();
+        const facultyData = snapshot.val();
+        const url = facultyData.image;
+        
+        // If image exists, return it immediately without fetching
         if (url) {
           return NextResponse.json({ url });
         }
@@ -87,8 +90,11 @@ export async function GET(req: NextRequest) {
 
     // 3. Save to Firebase if found
     if (finalImageUrl && facultyId && adminDb) {
-      const dbRef = adminDb.ref(`faculty/${facultyId}/image`);
-      await dbRef.set(finalImageUrl);
+      const dbRef = adminDb.ref(`faculty/${facultyId}`);
+      await dbRef.update({
+        image: finalImageUrl,
+        image_last_updated: Date.now()
+      });
     }
 
     return NextResponse.json({ url: finalImageUrl });

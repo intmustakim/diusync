@@ -188,6 +188,7 @@ export interface Contributor {
   portfolioUrl?: string;
   isLead?: boolean;
   isAdvisor?: boolean;
+  active?: boolean;
   designation?: string;
   description?: string;
   department?: string;

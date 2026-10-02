@@ -270,24 +270,15 @@ export default function About() {
               </p>
             </div>
 
-            <div className="grid md:grid-cols-2 gap-10 max-w-5xl mx-auto mb-16">
+            <div className="grid gap-10 max-w-5xl mx-auto mb-16">
               {/* Lead Developer Cards (Dynamic) */}
-              {contributors.filter(c => c.isLead).map(lead => (
-                <div key={lead.id} className="relative w-full max-w-5xl mx-auto col-span-full mb-12 group perspective-1000">
-                  {/* Animated Background Glow */}
-                  <div className="absolute -inset-1 bg-gradient-to-r from-primary/40 via-blue-500/40 to-purple-500/40 rounded-[3rem] blur-2xl opacity-60 group-hover:opacity-100 transition duration-1000 group-hover:scale-105"></div>
-                  
-                  <div className="relative bg-card/80 backdrop-blur-3xl border border-white/20 dark:border-white/10 rounded-[3rem] p-8 sm:p-14 shadow-[0_8px_30px_rgb(0,0,0,0.12)] overflow-hidden flex flex-col md:flex-row items-center md:items-start gap-10 sm:gap-16 group-hover:border-primary/50 transition-all duration-700 transform group-hover:-translate-y-1">
-                    {/* Decorative Background Quote */}
-                    <div className="absolute -top-12 -right-8 text-[250px] text-primary/5 font-serif font-black select-none pointer-events-none transform rotate-12 leading-none group-hover:scale-110 transition-transform duration-700">"</div>
-                    <div className="absolute -bottom-24 -left-24 w-72 h-72 bg-primary/10 rounded-full blur-[80px] pointer-events-none group-hover:bg-primary/20 transition-colors duration-700"></div>
-                    
+              {contributors.filter(c => c.isLead && c.active !== false).map(lead => (
+                <div key={lead.id} className="relative w-full max-w-4xl mx-auto col-span-full group">
+                  <div className="bg-card/40 backdrop-blur-xl border border-border/50 hover:border-primary/30 rounded-3xl p-8 sm:p-12 shadow-sm hover:shadow-md transition-all duration-500 flex flex-col md:flex-row items-center md:items-start gap-8 sm:gap-12">
                     {/* Image Section */}
-                    <div className="relative shrink-0 z-10 group/img">
-                      <div className="absolute inset-0 bg-gradient-to-br from-primary to-purple-600 rounded-[2.5rem] transform rotate-6 group-hover/img:rotate-12 transition-transform duration-700 opacity-80 scale-105 blur-sm"></div>
-                      <div className="absolute inset-0 bg-gradient-to-br from-primary to-purple-600 rounded-[2.5rem] transform rotate-6 group-hover/img:rotate-12 transition-transform duration-700 opacity-90"></div>
-                      <div className="relative h-48 w-48 sm:h-64 sm:w-64 rounded-[2.5rem] overflow-hidden border-4 border-background bg-secondary shadow-2xl z-10 transition-transform duration-700 group-hover/img:-translate-y-3 group-hover/img:shadow-[0_20px_50px_rgba(0,0,0,0.3)]">
-                        <img src={lead.imageUrl || "https://mustakim.iam.bd/assets/images/profile.jpg"} alt={lead.name} className="h-full w-full object-cover transition-transform duration-700 group-hover/img:scale-110" 
+                    <div className="relative shrink-0">
+                      <div className="h-40 w-40 sm:h-48 sm:w-48 rounded-full overflow-hidden border-4 border-border/50 bg-secondary group-hover:border-primary/30 transition-colors duration-500">
+                        <img src={lead.imageUrl || "https://mustakim.iam.bd/assets/images/profile.jpg"} alt={lead.name} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" 
                           onError={(e) => {
                             (e.target as HTMLImageElement).src = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23ccc"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>';
                           }}
@@ -296,52 +287,41 @@ export default function About() {
                     </div>
 
                     {/* Content Section */}
-                    <div className="flex-1 text-center md:text-left relative z-10 pt-2 md:pt-4">
-                      <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-primary/10 text-primary text-xs sm:text-sm font-extrabold tracking-widest uppercase mb-6 border border-primary/20 shadow-sm backdrop-blur-md">
-                        <span className="relative flex h-2.5 w-2.5">
-                          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
-                          <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-primary"></span>
-                        </span>
+                    <div className="flex-1 text-center md:text-left flex flex-col justify-center pt-2">
+                      <div className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-semibold tracking-wider uppercase mb-4 w-fit mx-auto md:mx-0">
                         {lead.role || "Lead Developer & UI/UX"}
                       </div>
                       
-                      <h3 className="text-4xl sm:text-6xl font-black mb-4 tracking-tighter bg-clip-text text-transparent bg-gradient-to-r from-foreground via-foreground/90 to-primary drop-shadow-sm">
+                      <h3 className="text-3xl sm:text-4xl font-bold mb-3 text-foreground tracking-tight">
                         {lead.name}
                       </h3>
                       
                       {(lead.department || lead.batch) && (
-                        <div className="flex flex-wrap items-center justify-center md:justify-start gap-3 mb-6">
-                          {lead.department && (
-                            <span className="text-sm font-bold bg-secondary/90 text-secondary-foreground px-4 py-1.5 rounded-xl border border-border/60 shadow-sm backdrop-blur-sm">
-                              {lead.department}
-                            </span>
-                          )}
-                          {lead.batch && (
-                            <span className="text-sm font-bold bg-secondary/90 text-secondary-foreground px-4 py-1.5 rounded-xl border border-border/60 shadow-sm backdrop-blur-sm">
-                              Batch {lead.batch}
-                            </span>
-                          )}
+                        <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 mb-5 text-sm text-muted-foreground font-medium">
+                          {lead.department && <span>{lead.department}</span>}
+                          {lead.department && lead.batch && <span>•</span>}
+                          {lead.batch && <span>Batch {lead.batch}</span>}
                         </div>
                       )}
                       
-                      <p className="text-lg sm:text-xl text-muted-foreground/90 mb-10 leading-relaxed font-medium max-w-2xl italic">
-                        "{lead.description || "Passionate frontend developer. Specializing in HTML, CSS & JS, transforming complex ideas into simple, beautiful, user-friendly designs."}"
+                      <p className="text-base text-muted-foreground mb-8 leading-relaxed max-w-2xl">
+                        {lead.description || "Passionate frontend developer. Specializing in HTML, CSS & JS, transforming complex ideas into simple, beautiful, user-friendly designs."}
                       </p>
                       
-                      <div className="flex flex-wrap items-center justify-center md:justify-start gap-4">
+                      <div className="flex flex-wrap items-center justify-center md:justify-start gap-6 mt-auto">
                         {lead.linkedinUrl && (
-                          <a href={lead.linkedinUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm text-white font-bold tracking-wide bg-[#0077b5] hover:bg-[#006097] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-[#0077b5]/30 px-6 py-3.5 rounded-2xl">
-                            <Briefcase className="h-4 w-4" /> Connect on LinkedIn
-                          </a>
-                        )}
-                        {lead.portfolioUrl && (
-                          <a href={lead.portfolioUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm text-primary font-bold tracking-wide bg-primary/10 hover:bg-primary/20 border border-primary/20 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl px-6 py-3.5 rounded-2xl backdrop-blur-sm">
-                            <ExternalLink className="h-4 w-4" /> View Portfolio
+                          <a href={lead.linkedinUrl} target="_blank" rel="noreferrer" className="flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-[#0077b5] transition-colors">
+                            <Briefcase className="h-4 w-4" /> LinkedIn
                           </a>
                         )}
                         {lead.githubUrl && (
-                          <a href={lead.githubUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm text-white dark:text-black font-bold tracking-wide bg-[#24292e] dark:bg-white hover:opacity-80 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl px-6 py-3.5 rounded-2xl">
+                          <a href={lead.githubUrl} target="_blank" rel="noreferrer" className="flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
                             <Code className="h-4 w-4" /> GitHub
+                          </a>
+                        )}
+                        {lead.portfolioUrl && (
+                          <a href={lead.portfolioUrl} target="_blank" rel="noreferrer" className="flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-primary transition-colors">
+                            <ExternalLink className="h-4 w-4" /> Portfolio
                           </a>
                         )}
                       </div>
@@ -352,7 +332,7 @@ export default function About() {
             </div>
 
             {/* Advisors Section */}
-            {contributors.filter(c => c.isAdvisor).length > 0 && (
+            {contributors.filter(c => c.isAdvisor && c.active !== false).length > 0 && (
               <div className="mb-20">
                 <div className="flex flex-col items-center justify-center mb-10">
                     <div className="inline-flex items-center justify-center px-4 py-1.5 rounded-full bg-blue-500/10 text-blue-500 text-sm font-bold tracking-widest uppercase mb-4 border border-blue-500/20 shadow-sm">
@@ -360,7 +340,7 @@ export default function About() {
                     </div>
                   </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8 max-w-6xl mx-auto">
-                  {contributors.filter(c => c.isAdvisor).map((advisor) => (
+                  {contributors.filter(c => c.isAdvisor && c.active !== false).map((advisor) => (
                     <div key={advisor.id} className="group relative bg-card/40 backdrop-blur-2xl border border-border/50 hover:border-blue-500/50 rounded-3xl p-8 shadow-lg hover:shadow-2xl hover:shadow-blue-500/20 transition-all duration-500 overflow-hidden flex flex-col items-center text-center transform hover:-translate-y-2">
                       <div className="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-blue-400 via-blue-500 to-indigo-500 opacity-80 group-hover:opacity-100 transition-opacity" />
                       <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
@@ -436,7 +416,7 @@ export default function About() {
             )}
 
             {/* Dynamic Contributors (excluding leads and advisors) */}
-            {contributors.filter(c => !c.isLead && !c.isAdvisor).length > 0 && (
+            {contributors.filter(c => !c.isLead && !c.isAdvisor && c.active !== false).length > 0 && (
               <div className="mb-12">
                 <div className="flex flex-col items-center justify-center mb-10">
                     <div className="inline-flex items-center justify-center px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-bold tracking-widest uppercase mb-4 border border-primary/20 shadow-sm">
@@ -444,7 +424,7 @@ export default function About() {
                     </div>
                   </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8 max-w-6xl mx-auto">
-                  {contributors.filter(c => !c.isLead && !c.isAdvisor).map((contributor) => (
+                  {contributors.filter(c => !c.isLead && !c.isAdvisor && c.active !== false).map((contributor) => (
                     <div key={contributor.id} className="group relative bg-card/40 backdrop-blur-2xl border border-border/50 hover:border-primary/50 rounded-3xl p-8 shadow-lg hover:shadow-2xl hover:shadow-primary/20 transition-all duration-500 overflow-hidden flex flex-col items-center text-center transform hover:-translate-y-2">
                       <div className="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-primary/80 via-primary to-purple-500 opacity-80 group-hover:opacity-100 transition-opacity" />
                       <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />

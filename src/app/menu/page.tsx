@@ -266,6 +266,25 @@ export default function MenuPage() {
               <ChevronRight className="text-muted-foreground group-hover:text-blue-500 h-4 w-4 transition-colors" />
             </div>
           </Link>
+          
+          {/* Transport Schedule (Spans 2 cols) */}
+          <Link
+            href="/transport"
+            className="col-span-2 group relative overflow-hidden rounded-[24px] bg-card border border-border/40 p-5 flex items-center justify-between active:scale-[0.98] transition-all duration-300"
+          >
+            <div className="flex items-center gap-4">
+              <div className="w-12 h-12 rounded-[16px] bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                <Map className="text-emerald-500 h-6 w-6" />
+              </div>
+              <div>
+                <h3 className="font-black text-foreground text-lg">Transport</h3>
+                <p className="text-[12px] font-medium text-muted-foreground">University bus schedule</p>
+              </div>
+            </div>
+            <div className="w-8 h-8 rounded-full bg-secondary flex items-center justify-center group-hover:bg-emerald-500/10 transition-colors">
+              <ChevronRight className="text-muted-foreground group-hover:text-emerald-500 h-4 w-4 transition-colors" />
+            </div>
+          </Link>
 
 
         </div>

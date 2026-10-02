@@ -2,7 +2,9 @@ import { useState } from "react";
 import { Card, Panel, AdminButton, Field } from "./ui";
 import { toast } from "sonner";
 import { useContributors, dbWrite } from "@/lib/db";
-import { Code, Briefcase, UserX, Edit2, Loader2 } from "lucide-react";
+import { Code, Briefcase, UserX, Edit2, Loader2, Eye, EyeOff } from "lucide-react";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Switch } from "@/components/ui/switch";
 
 export function ContributorsPanel() {
   const { contributors, loading } = useContributors();
@@ -21,6 +23,7 @@ export function ContributorsPanel() {
     portfolioUrl: "",
     isLead: false,
     isAdvisor: false,
+    active: true,
     designation: "",
     department: "",
     batch: "",
@@ -30,7 +33,7 @@ export function ContributorsPanel() {
     if (contributor) {
       setFormData(contributor);
     } else {
-      setFormData({ id: "", name: "", role: "", description: "", imageUrl: "", githubUrl: "", linkedinUrl: "", portfolioUrl: "", isLead: false, isAdvisor: false, designation: "", department: "", batch: "" });
+      setFormData({ id: "", name: "", role: "", description: "", imageUrl: "", githubUrl: "", linkedinUrl: "", portfolioUrl: "", isLead: false, isAdvisor: false, active: true, designation: "", department: "", batch: "" });
     }
     setModalOpen(true);
   };
@@ -59,7 +62,6 @@ export function ContributorsPanel() {
       toast.error("Error uploading image");
     } finally {
       setUploadingImage(false);
-      // Reset input
       e.target.value = '';
     }
   };
@@ -77,7 +79,7 @@ export function ContributorsPanel() {
       await dbWrite.saveContributor(formData);
       toast.success("Contributor saved successfully");
       setModalOpen(false);
-      setFormData({ id: "", name: "", role: "", description: "", imageUrl: "", githubUrl: "", linkedinUrl: "", portfolioUrl: "", isLead: false, isAdvisor: false, designation: "", department: "", batch: "" });
+      setFormData({ id: "", name: "", role: "", description: "", imageUrl: "", githubUrl: "", linkedinUrl: "", portfolioUrl: "", isLead: false, isAdvisor: false, active: true, designation: "", department: "", batch: "" });
     } catch (err: any) {
       toast.error("Failed to add contributor: " + err.message);
     } finally {
@@ -95,107 +97,148 @@ export function ContributorsPanel() {
     }
   };
 
+  const renderContributorCard = (contributor: any) => (
+    <Card key={contributor.id} className={`flex flex-col ${contributor.active === false ? 'opacity-50 grayscale' : ''}`}>
+      <div className="flex items-start justify-between gap-4">
+        <div className="flex items-center gap-3">
+          <div className="h-12 w-12 rounded-full overflow-hidden bg-secondary border">
+            {contributor.imageUrl ? (
+              <img src={contributor.imageUrl} alt={contributor.name} className="w-full h-full object-cover" />
+            ) : (
+              <div className="w-full h-full flex items-center justify-center font-bold text-muted-foreground bg-primary/10 text-lg uppercase">
+                {(contributor.name || "?").charAt(0)}
+              </div>
+            )}
+          </div>
+          <div>
+            <h3 className="font-semibold text-sm leading-none flex items-center gap-2">
+              {contributor.name}
+              {contributor.active === false && (
+                <span className="text-[10px] bg-destructive/20 text-destructive px-1.5 py-0.5 rounded-sm flex items-center gap-1"><EyeOff className="w-3 h-3"/> Hidden</span>
+              )}
+              {contributor.isLead && (
+                <span className="text-[10px] bg-primary/20 text-primary px-1.5 py-0.5 rounded-sm">Lead</span>
+              )}
+              {contributor.isAdvisor && (
+                <span className="text-[10px] bg-blue-500/20 text-blue-500 px-1.5 py-0.5 rounded-sm">Advisor</span>
+              )}
+            </h3>
+            <p className="text-xs text-muted-foreground mt-1">{contributor.role}</p>
+          </div>
+        </div>
+        <div className="flex items-center gap-1">
+          <button 
+            onClick={() => openModal({
+              id: contributor.id,
+              name: contributor.name || "",
+              role: contributor.role || "",
+              description: contributor.description || "",
+              imageUrl: contributor.imageUrl || "",
+              linkedinUrl: contributor.linkedinUrl || "",
+              githubUrl: contributor.githubUrl || "",
+              portfolioUrl: contributor.portfolioUrl || "",
+              isLead: contributor.isLead || false,
+              isAdvisor: contributor.isAdvisor || false,
+              active: contributor.active !== false,
+              designation: contributor.designation || "",
+              department: contributor.department || "",
+              batch: contributor.batch || ""
+            })}
+            className="text-muted-foreground hover:text-foreground p-1 rounded-md transition-colors"
+            aria-label="Edit contributor"
+          >
+            <Edit2 className="h-4 w-4" />
+          </button>
+          <button 
+            onClick={() => handleDelete(contributor.id, contributor.name)}
+            className="text-muted-foreground hover:text-destructive p-1 rounded-md transition-colors"
+            aria-label="Remove contributor"
+          >
+            <UserX className="h-4 w-4" />
+          </button>
+        </div>
+      </div>
+      
+      <div className="flex items-center gap-2 text-muted-foreground mt-2 text-xs">
+        {contributor.githubUrl ? (
+          <a href={contributor.githubUrl} target="_blank" rel="noreferrer" className="hover:text-foreground">
+            <Code className="h-4 w-4" />
+          </a>
+        ) : null}
+        {contributor.linkedinUrl ? (
+          <a href={contributor.linkedinUrl} target="_blank" rel="noreferrer" className="hover:text-foreground text-[#0077b5]">
+            <Briefcase className="h-4 w-4" />
+          </a>
+        ) : null}
+        {!contributor.githubUrl && !contributor.linkedinUrl && (
+          <span className="opacity-50">No links added</span>
+        )}
+      </div>
+    </Card>
+  );
+
   return (
     <Panel
       title="Developers & Contributors"
       description="Manage the list of contributors shown on the About page."
     >
-      <div className="flex justify-end mb-6">
-        <AdminButton onClick={() => openModal()}>Add Contributor</AdminButton>
-      </div>
+      <Tabs defaultValue="all" className="w-full">
+        <div className="flex justify-between items-center mb-6">
+          <TabsList className="grid w-full max-w-sm grid-cols-3">
+            <TabsTrigger value="all">All</TabsTrigger>
+            <TabsTrigger value="advisors">Advisors</TabsTrigger>
+            <TabsTrigger value="contributors">Team</TabsTrigger>
+          </TabsList>
+          <AdminButton onClick={() => openModal()}>Add Contributor</AdminButton>
+        </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {loading ? (
-          <div className="col-span-full py-12 flex justify-center text-muted-foreground">
-            <Loader2 className="h-6 w-6 animate-spin" />
-          </div>
-        ) : contributors.length === 0 ? (
-          <div className="col-span-full py-12 text-center text-muted-foreground border rounded-xl border-dashed">
-            No contributors added yet.
-          </div>
-        ) : (
-          contributors.map((contributor) => (
-            <Card key={contributor.id} className="flex flex-col">
-              <div className="flex items-start justify-between gap-4">
-                <div className="flex items-center gap-3">
-                  <div className="h-12 w-12 rounded-full overflow-hidden bg-secondary border">
-                    {contributor.imageUrl ? (
-                      <img src={contributor.imageUrl} alt={contributor.name} className="w-full h-full object-cover" />
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center font-bold text-muted-foreground bg-primary/10 text-lg uppercase">
-                        {(contributor.name || "?").charAt(0)}
-                      </div>
-                    )}
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-sm leading-none flex items-center gap-2">
-                      {contributor.name}
-                      {contributor.isLead && (
-                        <span className="text-[10px] bg-primary/20 text-primary px-1.5 py-0.5 rounded-sm">Lead</span>
-                      )}
-                      {contributor.isAdvisor && (
-                        <span className="text-[10px] bg-blue-500/20 text-blue-500 px-1.5 py-0.5 rounded-sm">Advisor</span>
-                      )}
-                    </h3>
-                    <p className="text-xs text-muted-foreground mt-1">{contributor.role}</p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-1">
-                  <button 
-                    onClick={() => openModal({
-                      id: contributor.id,
-                      name: contributor.name || "",
-                      role: contributor.role || "",
-                      description: contributor.description || "",
-                      imageUrl: contributor.imageUrl || "",
-                      linkedinUrl: contributor.linkedinUrl || "",
-                      githubUrl: contributor.githubUrl || "",
-                      portfolioUrl: contributor.portfolioUrl || "",
-                      isLead: contributor.isLead || false,
-                      isAdvisor: contributor.isAdvisor || false,
-                      designation: contributor.designation || "",
-                      department: contributor.department || "",
-                      batch: contributor.batch || ""
-                    })}
-                    className="text-muted-foreground hover:text-foreground p-1 rounded-md transition-colors"
-                    aria-label="Edit contributor"
-                  >
-                    <Edit2 className="h-4 w-4" />
-                  </button>
-                  <button 
-                    onClick={() => handleDelete(contributor.id, contributor.name)}
-                    className="text-muted-foreground hover:text-destructive p-1 rounded-md transition-colors"
-                    aria-label="Remove contributor"
-                  >
-                    <UserX className="h-4 w-4" />
-                  </button>
-                </div>
-              </div>
-              
-              <div className="flex items-center gap-2 text-muted-foreground mt-2 text-xs">
-                {contributor.githubUrl ? (
-                  <a href={contributor.githubUrl} target="_blank" rel="noreferrer" className="hover:text-foreground">
-                    <Code className="h-4 w-4" />
-                  </a>
-                ) : null}
-                {contributor.linkedinUrl ? (
-                  <a href={contributor.linkedinUrl} target="_blank" rel="noreferrer" className="hover:text-foreground text-[#0077b5]">
-                    <Briefcase className="h-4 w-4" />
-                  </a>
-                ) : null}
-                {!contributor.githubUrl && !contributor.linkedinUrl && (
-                  <span className="opacity-50">No links added</span>
+        <div>
+          {loading ? (
+            <div className="py-12 flex justify-center text-muted-foreground">
+              <Loader2 className="h-6 w-6 animate-spin" />
+            </div>
+          ) : contributors.length === 0 ? (
+            <div className="py-12 text-center text-muted-foreground border rounded-xl border-dashed">
+              No contributors added yet.
+            </div>
+          ) : (
+            <>
+              <TabsContent value="all" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 mt-0">
+                {contributors.map(renderContributorCard)}
+              </TabsContent>
+              <TabsContent value="advisors" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 mt-0">
+                {contributors.filter(c => c.isAdvisor).length > 0 ? (
+                  contributors.filter(c => c.isAdvisor).map(renderContributorCard)
+                ) : (
+                  <div className="col-span-full py-12 text-center text-muted-foreground border rounded-xl border-dashed">No advisors found.</div>
                 )}
-              </div>
-            </Card>
-          ))
-        )}
-      </div>
+              </TabsContent>
+              <TabsContent value="contributors" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 mt-0">
+                {contributors.filter(c => !c.isAdvisor).length > 0 ? (
+                  contributors.filter(c => !c.isAdvisor).map(renderContributorCard)
+                ) : (
+                  <div className="col-span-full py-12 text-center text-muted-foreground border rounded-xl border-dashed">No team members found.</div>
+                )}
+              </TabsContent>
+            </>
+          )}
+        </div>
+      </Tabs>
 
       {modalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
           <Card className="w-full max-w-md space-y-4 max-h-[90vh] overflow-y-auto">
-            <h2 className="text-lg font-bold">{formData.id ? "Edit Contributor" : "Add Contributor"}</h2>
+            <div className="flex items-center justify-between">
+              <h2 className="text-lg font-bold">{formData.id ? "Edit Contributor" : "Add Contributor"}</h2>
+              <div className="flex items-center gap-2">
+                <span className="text-sm font-medium text-muted-foreground">Active (Show in site)</span>
+                <Switch 
+                  checked={formData.active !== false} 
+                  onCheckedChange={(checked) => setFormData({...formData, active: checked})}
+                />
+              </div>
+            </div>
+            
             <div className="space-y-3">
               <div className="flex items-center gap-4">
                 <label className="flex items-center gap-2 text-sm font-medium cursor-pointer">
