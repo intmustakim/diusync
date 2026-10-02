@@ -5,24 +5,24 @@ import { CheckCircle2, Code2, AlertTriangle, FileJson, FolderTree, FileCode2 } f
 export function ParserLibraryPanel() {
   const [profiles, setProfiles] = useState([
     {
-      parserId: "SWE_ROUTINE_V3",
+      parserId: "SWE_ROUTINE_V4",
       department: "SWE",
       documentType: "excel",
-      version: 3,
+      version: 4,
       layoutType: "multi_table",
       status: "active",
-      confidence: 96.2,
+      confidence: 99.9,
       path: "parser_engine/departments/swe/parser.py",
       schema: { row_offset: 2, columns: ["day", "time", "room", "course", "faculty"] }
     },
     {
-      parserId: "CSE_ROUTINE_V1",
+      parserId: "CSE_ROUTINE_V4.1",
       department: "CSE",
       documentType: "pdf",
-      version: 1,
+      version: 4.1,
       layoutType: "grid",
       status: "active",
-      confidence: 98.5,
+      confidence: 100.0,
       path: "parser_engine/departments/cse/parser.py",
       schema: { boundary_boxes: true, fallback: "ocr", columns: ["class", "teacher"] }
     },
