@@ -163,23 +163,35 @@ export function NotificationsDrawer({ isOpen, onClose }: NotificationsDrawerProp
   return (
     <AnimatePresence>
       {isOpen && (
-        <motion.div
-          initial={{ y: "100%" }}
-          animate={{ y: 0 }}
-          exit={{ y: "100%" }}
-          transition={{ type: "spring", damping: 25, stiffness: 200 }}
-          className="fixed inset-0 z-[100] flex flex-col bg-background text-foreground"
-        >
-          {/* Detail View */}
-          <AnimatePresence>
-            {selectedNotice && (
-              <motion.div
-                initial={{ x: "100%" }}
-                animate={{ x: 0 }}
-                exit={{ x: "100%" }}
-                transition={{ type: "spring", damping: 25, stiffness: 200 }}
-                className="absolute inset-0 z-[110] flex flex-col bg-background"
-              >
+        <>
+          {/* Backdrop */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={onClose}
+            className="fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm"
+          />
+
+          {/* Positioning Container */}
+          <div className="fixed inset-0 z-[101] flex flex-col items-center justify-end md:justify-center pointer-events-none p-0 md:p-6">
+            <motion.div
+              initial={{ y: "100%", opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              exit={{ y: "100%", opacity: 0 }}
+              transition={{ type: "spring", damping: 25, stiffness: 200 }}
+              className="pointer-events-auto relative flex w-full h-full md:h-auto md:max-h-[85vh] md:max-w-xl flex-col bg-background text-foreground md:border border-border shadow-2xl md:rounded-[28px] overflow-hidden"
+            >
+              {/* Detail View */}
+              <AnimatePresence>
+                {selectedNotice && (
+                  <motion.div
+                    initial={{ x: "100%" }}
+                    animate={{ x: 0 }}
+                    exit={{ x: "100%" }}
+                    transition={{ type: "spring", damping: 25, stiffness: 200 }}
+                    className="absolute inset-0 z-[110] flex flex-col bg-background"
+                  >
                 {/* Header */}
                 <div className="flex items-center gap-4 px-4 py-4 border-b border-border/40">
                   <button
@@ -433,7 +445,9 @@ export function NotificationsDrawer({ isOpen, onClose }: NotificationsDrawerProp
               )}
             </div>
           </div>
-        </motion.div>
+            </motion.div>
+          </div>
+        </>
       )}
     </AnimatePresence>
   );
