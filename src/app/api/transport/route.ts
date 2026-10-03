@@ -4,26 +4,32 @@ import { adminDb } from "@/lib/firebase-admin";
 export const dynamic = "force-dynamic";
 
 const TRANSPORT_API_URL = "https://webbackend.daffodilvarsity.edu.bd/api/v2/public/transport";
-const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
 
 export async function GET() {
   try {
-    if (!adminDb) {
-      return NextResponse.json({ error: "Firebase admin not initialized" }, { status: 500 });
-    }
+    let cachedData = null;
 
-    const dbRef = adminDb.ref("transportData");
-    const snapshot = await dbRef.once("value");
+    if (adminDb) {
+      const dbRef = adminDb.ref("transportData");
+      const snapshot = await dbRef.once("value");
 
-    if (snapshot.exists()) {
-      const data = snapshot.val();
-      if (data && data.transport) {
-        return NextResponse.json(data.transport);
+      if (snapshot.exists()) {
+        const data = snapshot.val();
+        if (data && data.transport) {
+          cachedData = data.transport;
+        }
       }
     }
 
-    // Fallback: If absolutely no data exists in Firebase, fetch it once
-    const response = await fetch(TRANSPORT_API_URL);
+    if (cachedData) {
+      return NextResponse.json(cachedData);
+    }
+
+    // Fallback: fetch it directly
+    const response = await fetch(TRANSPORT_API_URL, {
+      next: { revalidate: 3600 } // Cache for 1 hour at Next.js level if possible
+    });
+    
     if (!response.ok) {
       throw new Error(`Failed to fetch transport data: ${response.statusText}`);
     }
@@ -31,10 +37,13 @@ export async function GET() {
     const transportData = await response.json();
 
     // Cache the data in Firebase
-    await dbRef.set({
-      transport: transportData,
-      lastUpdated: Date.now(),
-    });
+    if (adminDb) {
+      const dbRef = adminDb.ref("transportData");
+      await dbRef.set({
+        transport: transportData,
+        lastUpdated: Date.now(),
+      }).catch(console.error); // catch silently so it doesn't break response
+    }
 
     return NextResponse.json(transportData);
   } catch (error: any) {
