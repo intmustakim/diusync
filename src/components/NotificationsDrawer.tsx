@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Bell, Info, AlertTriangle, CheckCircle2, ArrowLeft, Building2, FolderOpen, Eye, FileText, Download, Filter } from "lucide-react";
 import { useBroadcasts } from "@/lib/db";
+import { ref, onValue, set } from "firebase/database";
+import { db } from "@/lib/firebase";
 
 interface NotificationsDrawerProps {
   isOpen: boolean;
@@ -104,9 +106,23 @@ export function NotificationsDrawer({ isOpen, onClose }: NotificationsDrawerProp
   const [selectedNotice, setSelectedNotice] = useState<NoticeDetail | null>(null);
   const [loadingDetail, setLoadingDetail] = useState(false);
 
+  // Firebase realtime views
+  const [firebaseViews, setFirebaseViews] = useState<Record<string, number>>({});
+
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = "hidden";
+      // Listen to notice views
+      const viewsRef = ref(db, "noticeViews");
+      const unsub = onValue(viewsRef, (snapshot) => {
+        if (snapshot.exists()) {
+          setFirebaseViews(snapshot.val());
+        }
+      });
+      return () => {
+        unsub();
+        document.body.style.overflow = "unset";
+      };
     } else {
       document.body.style.overflow = "unset";
       setTimeout(() => {
@@ -114,9 +130,6 @@ export function NotificationsDrawer({ isOpen, onClose }: NotificationsDrawerProp
         setSelectedNotice(null);
       }, 300);
     }
-    return () => {
-      document.body.style.overflow = "unset";
-    };
   }, [isOpen]);
 
   useEffect(() => {
@@ -143,11 +156,20 @@ export function NotificationsDrawer({ isOpen, onClose }: NotificationsDrawerProp
     }
   };
 
-  const openNoticeDetail = async (slug: string) => {
+  const openNoticeDetail = async (notice: Notice) => {
     setLoadingDetail(true);
     setSelectedNotice({} as NoticeDetail);
+    
+    // Increment Firebase View
     try {
-      const res = await fetch(`https://webbackend.daffodilvarsity.edu.bd/api/v1/public/notice/${slug}`);
+      const currentViews = firebaseViews[notice.id] || 0;
+      set(ref(db, `noticeViews/${notice.id}`), currentViews + 1).catch(console.error);
+    } catch (e) {
+      console.error("View track error:", e);
+    }
+
+    try {
+      const res = await fetch(`https://webbackend.daffodilvarsity.edu.bd/api/v1/public/notice/${notice.slug}`);
       const json = await res.json();
       if (json.data) {
         setSelectedNotice(json.data);
@@ -214,7 +236,7 @@ export function NotificationsDrawer({ isOpen, onClose }: NotificationsDrawerProp
                       <div className="rounded-2xl bg-card p-5 border border-border shadow-sm">
                         <div className="flex items-center gap-4 text-xs text-muted-foreground mb-3">
                           <span className="flex items-center gap-1.5">
-                            <Eye className="h-4 w-4" /> {selectedNotice.view_counter} Views
+                            <Eye className="h-4 w-4" /> {(selectedNotice.view_counter || 0) + (firebaseViews[selectedNotice.id] || 0)} Views
                           </span>
                           <span className="flex items-center gap-1.5">
                             <FolderOpen className="h-4 w-4" /> {selectedNotice.notice_category}
@@ -405,7 +427,7 @@ export function NotificationsDrawer({ isOpen, onClose }: NotificationsDrawerProp
                     return (
                       <div
                         key={n.id}
-                        onClick={() => openNoticeDetail(n.slug)}
+                        onClick={() => openNoticeDetail(n)}
                         className="flex rounded-2xl bg-card border border-border overflow-hidden cursor-pointer hover:bg-muted/50 transition shadow-sm"
                       >
                         {/* Date Left Box */}
@@ -434,7 +456,7 @@ export function NotificationsDrawer({ isOpen, onClose }: NotificationsDrawerProp
                             </span>
                             <span className="flex items-center gap-1.5 shrink-0 ml-auto">
                               <Eye className="h-3.5 w-3.5" />
-                              <span>{n.view_counter}</span>
+                              <span>{(n.view_counter || 0) + (firebaseViews[n.id] || 0)}</span>
                             </span>
                           </div>
                         </div>
