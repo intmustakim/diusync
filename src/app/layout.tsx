@@ -134,6 +134,8 @@ export default function RootLayout({
         <link rel="dns-prefetch" href="https://diu-routinee.firebaseapp.com" />
         <link rel="dns-prefetch" href="https://diu-routinee-default-rtdb.firebaseio.com" />
         <link rel="dns-prefetch" href="https://apis.google.com" />
+        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9069769214349936" crossOrigin="anonymous"></script>
+        <meta name="google-adsense-account" content="ca-pub-9069769214349936" />
       </head>
       <body
         suppressHydrationWarning
