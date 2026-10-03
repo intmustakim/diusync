@@ -5,7 +5,10 @@ import { ArrowLeft, Map, Loader2, Bus, Clock, MapPin, AlertCircle, RefreshCw } f
 import Link from "next/link";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { motion, AnimatePresence } from "framer-motion";
+import { ref, get } from "firebase/database";
+import { db } from "@/lib/firebase";
 
 interface Schedule {
   id: number;
@@ -53,21 +56,6 @@ interface TransportData {
   };
 }
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  show: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.1
-    }
-  }
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
-  show: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 300, damping: 24 } }
-};
-
 export default function TransportPage() {
   const [data, setData] = useState<TransportData | null>(null);
   const [loading, setLoading] = useState(true);
@@ -77,22 +65,23 @@ export default function TransportPage() {
     fetchData();
   }, []);
 
-  const fetchData = () => {
+  const fetchData = async () => {
     setLoading(true);
     setError(null);
-    fetch("/api/transport")
-      .then((res) => {
-        if (!res.ok) throw new Error("Failed to load transport schedule");
-        return res.json();
-      })
-      .then((json) => {
-        setData(json);
-        setLoading(false);
-      })
-      .catch((err) => {
-        setError(err.message);
-        setLoading(false);
-      });
+    try {
+      const dbRef = ref(db, "transportData/transport");
+      const snapshot = await get(dbRef);
+      if (snapshot.exists()) {
+        setData(snapshot.val());
+      } else {
+        throw new Error("No transport data available in Firebase.");
+      }
+    } catch (err: any) {
+      console.error(err);
+      setError(err.message || "Failed to load transport schedule");
+    } finally {
+      setLoading(false);
+    }
   };
 
   const formatTime = (timeStr: string) => {
@@ -121,58 +110,58 @@ export default function TransportPage() {
       "text-emerald-500 bg-emerald-500/10";
 
     return (
-      <motion.div variants={itemVariants} layout className="h-full">
-        <div className={`relative h-full bg-card/60 backdrop-blur-xl border rounded-[24px] overflow-hidden flex flex-col hover:shadow-lg transition-all duration-300 hover:-translate-y-1 ${gradientColors}`}>
-          {/* Decorative background gradient */}
-          <div className={`absolute top-0 left-0 w-full h-32 bg-gradient-to-b ${gradientColors} opacity-50 pointer-events-none`} />
-          
-          <div className="p-6 flex-1 flex flex-col relative z-10">
-            <div className="flex items-start justify-between mb-5">
-              <div className="flex items-center gap-4">
-                <div className={`w-14 h-14 rounded-2xl flex items-center justify-center font-bold text-xl shrink-0 shadow-sm ${iconColor}`}>
-                  {shortName}
-                </div>
-                <div>
-                  <h3 className="font-bold text-lg leading-tight text-foreground/90">
-                    {route.name}
-                  </h3>
-                  {route.service_name && (
-                    <span className="text-xs font-medium text-muted-foreground mt-1 inline-block">
-                      {route.service_name}
-                    </span>
-                  )}
-                </div>
-              </div>
-              {route.map_url && route.map_url !== "#" && (
-                <motion.a
-                  whileHover={{ scale: 1.1, rotate: 5 }}
-                  whileTap={{ scale: 0.95 }}
+      <AccordionItem 
+        value={route.id.toString()} 
+        className={`bg-card/60 backdrop-blur-xl border rounded-[16px] mb-4 overflow-hidden shadow-sm transition-all duration-300 hover:shadow-md ${gradientColors}`}
+      >
+        <AccordionTrigger className="px-5 py-4 hover:no-underline flex gap-4">
+          <div className="flex items-center gap-4 flex-1 text-left">
+            <div className={`w-12 h-12 rounded-xl flex items-center justify-center font-bold text-lg shrink-0 shadow-sm ${iconColor}`}>
+              {shortName}
+            </div>
+            <div>
+              <h3 className="font-bold text-base leading-tight text-foreground/90 pr-2">
+                {route.name}
+              </h3>
+              {route.service_name && (
+                <span className="text-xs font-medium text-muted-foreground mt-0.5 inline-block">
+                  {route.service_name}
+                </span>
+              )}
+            </div>
+          </div>
+        </AccordionTrigger>
+        
+        <AccordionContent className="px-5 pb-5">
+          <div className="pt-2 border-t border-border/40">
+            {route.map_url && route.map_url !== "#" && (
+              <div className="mb-4">
+                <a
                   href={route.map_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-foreground/70 hover:text-primary transition-colors p-3 bg-background/80 shadow-sm backdrop-blur-md rounded-full border border-border/50"
-                  title="View on Map"
+                  className="inline-flex items-center gap-2 text-xs font-medium text-primary bg-primary/10 hover:bg-primary/20 px-3 py-1.5 rounded-full transition-colors"
                 >
-                  <Map className="w-5 h-5" />
-                </motion.a>
-              )}
-            </div>
+                  <Map className="w-3.5 h-3.5" /> View Route on Map
+                </a>
+              </div>
+            )}
 
-            <div className="space-y-5 flex-1 mt-2">
+            <div className="space-y-4">
               {route.schedules.from_home && route.schedules.from_home.length > 0 && (
-                <div className="bg-background/40 p-4 rounded-[16px] border border-border/30">
-                  <div className="flex items-center gap-2 mb-3">
-                    <Clock className="w-4 h-4 text-primary" />
-                    <p className="text-sm font-semibold text-foreground/80">
+                <div>
+                  <div className="flex items-center gap-2 mb-2">
+                    <Clock className="w-3.5 h-3.5 text-primary" />
+                    <p className="text-xs font-semibold text-foreground/80 uppercase tracking-wider">
                       To Campus (DSC)
                     </p>
                   </div>
-                  <div className="flex flex-wrap gap-2">
+                  <div className="flex flex-wrap gap-1.5">
                     {route.schedules.from_home.map((sch) => (
                       <Badge
                         key={sch.id}
-                        variant="outline"
-                        className="text-xs px-3 py-1.5 font-medium bg-background hover:bg-secondary/80 border-border/60 transition-colors shadow-sm"
+                        variant="secondary"
+                        className="text-[11px] px-2.5 py-0.5 font-medium bg-secondary/60 hover:bg-secondary border-border/50"
                       >
                         {formatTime(sch.time)}
                       </Badge>
@@ -182,19 +171,19 @@ export default function TransportPage() {
               )}
 
               {route.schedules.from_campus && route.schedules.from_campus.length > 0 && (
-                <div className="bg-background/40 p-4 rounded-[16px] border border-border/30">
-                  <div className="flex items-center gap-2 mb-3">
-                    <Bus className="w-4 h-4 text-primary" />
-                    <p className="text-sm font-semibold text-foreground/80">
+                <div>
+                  <div className="flex items-center gap-2 mb-2">
+                    <Bus className="w-3.5 h-3.5 text-primary" />
+                    <p className="text-xs font-semibold text-foreground/80 uppercase tracking-wider">
                       From Campus (DSC)
                     </p>
                   </div>
-                  <div className="flex flex-wrap gap-2">
+                  <div className="flex flex-wrap gap-1.5">
                     {route.schedules.from_campus.map((sch) => (
                       <Badge
                         key={sch.id}
-                        variant="outline"
-                        className="text-xs px-3 py-1.5 font-medium bg-background hover:bg-secondary/80 border-border/60 transition-colors shadow-sm"
+                        variant="secondary"
+                        className="text-[11px] px-2.5 py-0.5 font-medium bg-secondary/60 hover:bg-secondary border-border/50"
                       >
                         {formatTime(sch.time)}
                       </Badge>
@@ -204,45 +193,26 @@ export default function TransportPage() {
               )}
             </div>
 
-            <div className="mt-6 pt-5 border-t border-border/40">
+            <div className="mt-5 pt-4 border-t border-border/40">
               <div className="flex gap-2">
                 <MapPin className="w-4 h-4 text-muted-foreground shrink-0 mt-0.5" />
-                <p className="text-sm text-muted-foreground leading-relaxed font-medium">
+                <p className="text-xs text-muted-foreground leading-relaxed font-medium">
                   {route.stops.map((s) => s.name).join(" • ")}
                 </p>
               </div>
             </div>
           </div>
-        </div>
-      </motion.div>
+        </AccordionContent>
+      </AccordionItem>
     );
   };
 
   return (
     <div className="min-h-screen bg-background selection:bg-primary/20">
-      {/* Decorative background elements */}
       <div className="fixed inset-0 overflow-hidden pointer-events-none -z-10">
         <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-primary/5 blur-[120px]" />
         <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] rounded-full bg-blue-500/5 blur-[120px]" />
       </div>
-
-      {/* Header */}
-      <header className="sticky top-0 z-20 bg-background/70 backdrop-blur-xl border-b border-border/50 shadow-sm">
-        <div className="container max-w-5xl mx-auto px-4 h-16 flex items-center gap-4">
-          <Link href="/" className="p-2 -ml-2 rounded-full bg-secondary/50 hover:bg-secondary transition-colors group">
-            <ArrowLeft className="w-5 h-5 text-foreground/70 group-hover:text-foreground transition-colors" />
-          </Link>
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
-              <Bus className="w-5 h-5 text-primary" />
-            </div>
-            <div>
-              <h1 className="text-lg font-bold text-foreground leading-none">Transport</h1>
-              <p className="text-xs text-muted-foreground mt-1">University Bus Schedule</p>
-            </div>
-          </div>
-        </div>
-      </header>
 
       <main className="container max-w-5xl mx-auto px-4 pt-2 pb-32">
         <AnimatePresence mode="wait">
@@ -289,11 +259,11 @@ export default function TransportPage() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4 }}
-              className="space-y-8"
+              className="space-y-6 max-w-2xl mx-auto"
             >
               <Tabs defaultValue="regular" className="w-full">
                 <div className="mb-6">
-                  <TabsList className="grid w-full grid-cols-3 max-w-md mx-auto bg-secondary/50 p-1.5 rounded-xl">
+                  <TabsList className="grid w-full grid-cols-3 bg-secondary/50 p-1.5 rounded-xl">
                     <TabsTrigger value="regular" className="rounded-lg data-[state=active]:bg-background data-[state=active]:shadow-sm data-[state=active]:text-blue-500 font-medium transition-all">Regular</TabsTrigger>
                     <TabsTrigger value="shuttle" className="rounded-lg data-[state=active]:bg-background data-[state=active]:shadow-sm data-[state=active]:text-purple-500 font-medium transition-all">Shuttle</TabsTrigger>
                     <TabsTrigger value="friday" className="rounded-lg data-[state=active]:bg-background data-[state=active]:shadow-sm data-[state=active]:text-emerald-500 font-medium transition-all">Friday</TabsTrigger>
@@ -301,45 +271,45 @@ export default function TransportPage() {
                 </div>
 
                 <TabsContent value="regular" className="mt-0 outline-none">
-                  <motion.div variants={containerVariants} initial="hidden" animate="show" className="grid gap-6 md:grid-cols-2 lg:gap-8">
+                  <Accordion type="single" collapsible className="w-full">
                     {data.data.regular_road.map((route, i) => (
                       <RouteCard key={route.id} route={route} index={i} />
                     ))}
-                    {data.data.regular_road.length === 0 && (
-                      <div className="col-span-full py-20 text-center text-muted-foreground bg-secondary/30 rounded-3xl border border-border/50 border-dashed">
-                        <Bus className="w-12 h-12 mx-auto mb-4 opacity-50" />
-                        <p className="font-medium text-lg">No regular routes available today.</p>
-                      </div>
-                    )}
-                  </motion.div>
+                  </Accordion>
+                  {data.data.regular_road.length === 0 && (
+                    <div className="py-20 text-center text-muted-foreground bg-secondary/30 rounded-3xl border border-border/50 border-dashed">
+                      <Bus className="w-12 h-12 mx-auto mb-4 opacity-50" />
+                      <p className="font-medium text-lg">No regular routes available today.</p>
+                    </div>
+                  )}
                 </TabsContent>
 
                 <TabsContent value="shuttle" className="mt-0 outline-none">
-                  <motion.div variants={containerVariants} initial="hidden" animate="show" className="grid gap-6 md:grid-cols-2 lg:gap-8">
+                  <Accordion type="single" collapsible className="w-full">
                     {data.data.shuttle_road.map((route, i) => (
                       <RouteCard key={route.id} route={route} index={i} />
                     ))}
-                    {data.data.shuttle_road.length === 0 && (
-                      <div className="col-span-full py-20 text-center text-muted-foreground bg-secondary/30 rounded-3xl border border-border/50 border-dashed">
-                        <Bus className="w-12 h-12 mx-auto mb-4 opacity-50" />
-                        <p className="font-medium text-lg">No shuttle routes available today.</p>
-                      </div>
-                    )}
-                  </motion.div>
+                  </Accordion>
+                  {data.data.shuttle_road.length === 0 && (
+                    <div className="py-20 text-center text-muted-foreground bg-secondary/30 rounded-3xl border border-border/50 border-dashed">
+                      <Bus className="w-12 h-12 mx-auto mb-4 opacity-50" />
+                      <p className="font-medium text-lg">No shuttle routes available today.</p>
+                    </div>
+                  )}
                 </TabsContent>
 
                 <TabsContent value="friday" className="mt-0 outline-none">
-                  <motion.div variants={containerVariants} initial="hidden" animate="show" className="grid gap-6 md:grid-cols-2 lg:gap-8">
+                  <Accordion type="single" collapsible className="w-full">
                     {data.data.friday_road.map((route, i) => (
                       <RouteCard key={route.id} route={route} index={i} />
                     ))}
-                    {data.data.friday_road.length === 0 && (
-                      <div className="col-span-full py-20 text-center text-muted-foreground bg-secondary/30 rounded-3xl border border-border/50 border-dashed">
-                        <Bus className="w-12 h-12 mx-auto mb-4 opacity-50" />
-                        <p className="font-medium text-lg">No friday routes available today.</p>
-                      </div>
-                    )}
-                  </motion.div>
+                  </Accordion>
+                  {data.data.friday_road.length === 0 && (
+                    <div className="py-20 text-center text-muted-foreground bg-secondary/30 rounded-3xl border border-border/50 border-dashed">
+                      <Bus className="w-12 h-12 mx-auto mb-4 opacity-50" />
+                      <p className="font-medium text-lg">No friday routes available today.</p>
+                    </div>
+                  )}
                 </TabsContent>
               </Tabs>
             </motion.div>
