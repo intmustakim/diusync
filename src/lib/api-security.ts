@@ -1,9 +1,5 @@
 import { headers } from "next/headers";
-import { getDatabase } from "firebase-admin/database";
-import { customInitApp } from "./firebase-admin";
-
-// Initialize Firebase Admin if not already
-customInitApp();
+import { adminDb } from "./firebase-admin";
 
 export async function checkApiSecurity(apiName: string): Promise<boolean> {
   const headersList = await headers();
@@ -43,7 +39,6 @@ export async function checkApiSecurity(apiName: string): Promise<boolean> {
   if (!isAllowed) {
     // Log the unauthorized hit
     try {
-      const db = getDatabase();
       const ip = headersList.get("x-forwarded-for") || "unknown_ip";
       const userAgent = headersList.get("user-agent") || "unknown_ua";
       
@@ -56,7 +51,9 @@ export async function checkApiSecurity(apiName: string): Promise<boolean> {
         timestamp: Date.now(),
       };
 
-      await db.ref("admin/api_hits").push(hitData);
+      if (adminDb) {
+        await adminDb.ref("admin/api_hits").push(hitData);
+      }
     } catch (error) {
       console.error("Failed to log unauthorized API hit:", error);
     }
