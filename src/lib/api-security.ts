@@ -19,11 +19,11 @@ export async function checkApiSecurity(apiName: string): Promise<boolean> {
   // that have an origin or referer containing the expected patterns, or allow same-origin.
   // For Vercel, relative API calls from the frontend will have the origin/referer of the site.
   if (origin) {
-    if (allowedOrigins.includes(origin) || origin.includes("vercel.app") || origin.includes("diu-routine")) {
+    if (allowedOrigins.includes(origin) || origin.includes("vercel.app") || origin.includes("diu-routine") || origin.includes("diusync.com")) {
       isAllowed = true;
     }
   } else if (referer) {
-    if (referer.includes("localhost") || referer.includes("vercel.app") || referer.includes("diu-routine")) {
+    if (referer.includes("localhost") || referer.includes("vercel.app") || referer.includes("diu-routine") || referer.includes("diusync.com")) {
       isAllowed = true;
     }
   } else {
