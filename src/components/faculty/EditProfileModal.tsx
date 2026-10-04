@@ -11,7 +11,7 @@ interface EditProfileModalProps {
   faculty: Teacher;
 }
 
-const IMGBB_API_KEY = "d16f9e2279ed67d44e6531987b56a995";
+
 
 export default function EditProfileModal({ isOpen, onClose, faculty }: EditProfileModalProps) {
   const [phone, setPhone] = useState(faculty.number || "");
