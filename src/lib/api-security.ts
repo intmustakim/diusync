@@ -15,22 +15,27 @@ export async function checkApiSecurity(apiName: string): Promise<boolean> {
 
   let isAllowed = false;
 
-  // Since we don't know the exact production domain yet, we allow requests
-  // that have an origin or referer containing the expected patterns, or allow same-origin.
-  // For Vercel, relative API calls from the frontend will have the origin/referer of the site.
+  const host = headersList.get("host") || headersList.get("x-forwarded-host") || "";
+  const secFetchSite = headersList.get("sec-fetch-site");
+
   if (origin) {
+    // If Origin is present, it MUST match our allowed list.
     if (allowedOrigins.includes(origin) || origin.includes("vercel.app") || origin.includes("diu-routine") || origin.includes("diusync.com")) {
       isAllowed = true;
     }
   } else if (referer) {
+    // If no Origin, check Referer
     if (referer.includes("localhost") || referer.includes("vercel.app") || referer.includes("diu-routine") || referer.includes("diusync.com")) {
       isAllowed = true;
     }
   } else {
-    // Some strict environments don't send origin. 
-    // We can block it, but for Next.js same-origin, it might not be sent.
-    // Usually, modern browsers always send origin for POST/fetch.
-    // Let's block if no origin and no referer.
+    // If neither Origin nor Referer is present
+    if (secFetchSite === "same-origin" || secFetchSite === "same-site") {
+      isAllowed = true;
+    } else if (host.includes("localhost") || host.includes("vercel.app") || host.includes("diu-routine") || host.includes("diusync.com")) {
+      // Fallback for SSR or direct navigation
+      isAllowed = true;
+    }
   }
 
   // Temporary loose check: If you have a specific domain, add it here.
