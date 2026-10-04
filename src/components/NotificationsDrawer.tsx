@@ -141,7 +141,7 @@ export function NotificationsDrawer({ isOpen, onClose }: NotificationsDrawerProp
   const fetchNotices = async (deptId: string) => {
     setLoadingNotices(true);
     try {
-      const url = `https://webbackend.daffodilvarsity.edu.bd/api/v1/public/notice?per_page=15&page=1${
+      const url = `/api/notices?per_page=15&page=1${
         deptId ? `&department_id=${deptId}` : ""
       }`;
       const res = await fetch(url);
@@ -169,7 +169,7 @@ export function NotificationsDrawer({ isOpen, onClose }: NotificationsDrawerProp
     }
 
     try {
-      const res = await fetch(`https://webbackend.daffodilvarsity.edu.bd/api/v1/public/notice/${notice.slug}`);
+      const res = await fetch(`/api/notices/${notice.slug}`);
       const json = await res.json();
       if (json.data) {
         setSelectedNotice(json.data);

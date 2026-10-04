@@ -29,7 +29,7 @@ export default function EditProfileModal({ isOpen, onClose, faculty }: EditProfi
       const formData = new FormData();
       formData.append("image", file);
 
-      const res = await fetch(`https://api.imgbb.com/1/upload?key=${IMGBB_API_KEY}`, {
+      const res = await fetch(`/api/upload`, {
         method: "POST",
         body: formData,
       });

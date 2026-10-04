@@ -47,7 +47,7 @@ export function ContributorsPanel() {
     formDataObj.append("image", file);
 
     try {
-      const res = await fetch("https://api.imgbb.com/1/upload?key=d16f9e2279ed67d44e6531987b56a995", {
+      const res = await fetch("/api/upload", {
         method: "POST",
         body: formDataObj,
       });

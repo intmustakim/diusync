@@ -56,6 +56,7 @@ import { findDepartment, formatDeptName } from "@/lib/departments";
 import { useAnalytics } from "@/lib/analytics";
 import { aiProviderStatus } from "@/lib/ai.functions";
 import { draftStore, useDraft } from "@/lib/admin-store";
+import { ApiMonitorPanel } from "./ApiMonitorPanel";
 
 export type TabItem = {
   key: string;
@@ -445,6 +446,8 @@ function SettingsPanel({ email, uid }: { email: string; uid: string }) {
           </AdminButton>
         </div>
       </Card>
+      
+      <ApiMonitorPanel />
     </Panel>
   );
 }
