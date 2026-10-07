@@ -85,7 +85,7 @@ export const metadata: Metadata = {
     siteName: "DIU Sync",
     images: [
       {
-        url: "https://i.ibb.co/2YNMx5Nt/0d0936ac-fda2-4dd3-81ee-f70561418b42.png",
+        url: "https://diusync.com/logo.png",
         width: 1200,
         height: 630,
         alt: "DIUSync - DIU Routine & Academic Dashboard",
@@ -96,7 +96,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "DIU Routine | Daffodil University Class Schedule",
     description: "Get the latest DIU class routine, academic schedule, empty rooms, faculty info, and student portal updates for Daffodil International University (DIU).",
-    images: ["https://i.ibb.co/2YNMx5Nt/0d0936ac-fda2-4dd3-81ee-f70561418b42.png"],
+    images: ["https://diusync.com/logo.png"],
   },
   manifest: "/manifest.json",
   appleWebApp: {
@@ -186,7 +186,7 @@ export default function RootLayout({
               "@type": "Organization",
               "name": "DIU Sync",
               "url": "https://diusync.com/",
-              "logo": "https://i.ibb.co/2YNMx5Nt/0d0936ac-fda2-4dd3-81ee-f70561418b42.png",
+              "logo": "https://diusync.com/logo.png",
               "sameAs": []
             }),
           }}

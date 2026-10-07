@@ -138,7 +138,7 @@ export function SiteHeader() {
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
           <Link href="/" className="group flex items-center gap-3 transition-transform hover:scale-[1.02]">
             <Image
-              src={config.branding.logoUrl || "/logo.png"}
+              src={config.branding.logoUrl || "/favicon.ico"}
               alt={`${config.branding.university} logo`}
               width={40}
               height={40}
