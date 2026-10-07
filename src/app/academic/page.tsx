@@ -477,9 +477,9 @@ function renderFormattedText(text: string) {
     // ~strike~ -> <del className="line-through">strike</del>
     // =highlight= -> <mark className="bg-yellow-500/20 text-yellow-600 dark:text-yellow-400 px-1 rounded">highlight</mark>
 
-    let formattedParts = [];
-    let currentText = part;
-    let keyCounter = 0;
+    const formattedParts = [];
+    const currentText = part;
+    const keyCounter = 0;
 
     const regex = /(```[\s\S]*?```|\*[^*]+\*|_[^_]+_|~[^~]+~|=[^=]+=)/g;
     const tokens = currentText.split(regex);

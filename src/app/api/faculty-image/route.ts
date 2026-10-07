@@ -62,7 +62,7 @@ export async function GET(req: NextRequest) {
 
         if (nameMatch && imgMatch) {
           const teacherName = nameMatch[1].trim();
-          let teacherDesig = desigMatch ? desigMatch[1].trim().replace(/<[^>]*>?/gm, '') : "";
+          const teacherDesig = desigMatch ? desigMatch[1].trim().replace(/<[^>]*>?/gm, '') : "";
           
           let imgSrc = imgMatch[1];
           if (!imgSrc.startsWith('http')) {

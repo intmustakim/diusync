@@ -26,9 +26,18 @@ export function PreferencesProvider({ children }: { children: React.ReactNode })
       const savedFontScale = localStorage.getItem("pref_fontScale");
       const savedMinimalMode = localStorage.getItem("pref_minimalMode");
       
-      if (savedEyeComfort !== null) setEyeComfort(savedEyeComfort === "true");
-      if (savedFontScale !== null) setFontScale(parseInt(savedFontScale, 10));
-      if (savedMinimalMode !== null) setMinimalMode(savedMinimalMode === "true");
+      if (savedEyeComfort !== null) {
+        // eslint-disable-next-line react-hooks/set-state-in-effect
+        setEyeComfort(savedEyeComfort === "true");
+      }
+      if (savedFontScale !== null) {
+        // eslint-disable-next-line react-hooks/set-state-in-effect
+        setFontScale(parseInt(savedFontScale, 10));
+      }
+      if (savedMinimalMode !== null) {
+        // eslint-disable-next-line react-hooks/set-state-in-effect
+        setMinimalMode(savedMinimalMode === "true");
+      }
     } catch (e) {
       console.warn("Failed to load preferences from localStorage", e);
     }

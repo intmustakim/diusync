@@ -181,7 +181,7 @@ export function MyRoutineView({
       const normalizedInitial = teacher.initial.replace(/[^a-z0-9]+/gi, "").toLowerCase();
       if (!sectionTeacherInitials.includes(normalizedInitial)) continue;
       
-      let rawHours = teacher.counselingHours;
+      const rawHours = teacher.counselingHours;
       if (!rawHours) continue;
       
       let hoursArr: any[] = [];

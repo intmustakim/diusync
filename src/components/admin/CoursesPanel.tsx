@@ -41,7 +41,7 @@ export function CoursesPanel() {
         pdfjsLib.GlobalWorkerOptions.workerSrc = `//cdnjs.cloudflare.com/ajax/libs/pdf.js/${pdfjsLib.version}/pdf.worker.min.mjs`;
         const data = await file.arrayBuffer();
         const pdf = await pdfjsLib.getDocument({ data }).promise;
-        let items: string[] = [];
+        const items: string[] = [];
         
         for (let i = 1; i <= pdf.numPages; i++) {
           const page = await pdf.getPage(i);
@@ -119,8 +119,8 @@ export function CoursesPanel() {
         const parts = parseCsvLine(line.trim());
         if (parts.length < 2) continue;
         
-        let codesStr = parts[0].trim().toUpperCase();
-        let nameStr = parts[1].trim();
+        const codesStr = parts[0].trim().toUpperCase();
+        const nameStr = parts[1].trim();
         if (!codesStr || codesStr === "COURSE CODE") continue;
 
         // Split by / or , to handle "SE 111 / SE 112"
