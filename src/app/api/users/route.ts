@@ -24,22 +24,22 @@ export async function GET(request: Request) {
     }));
 
     // Fetch teachers (faculty)
-    const teachersSnapshot = await adminDb.ref("teachers").once("value");
-    const teachersData = teachersSnapshot.exists() ? teachersSnapshot.val() : {};
-    const teachers = Object.values(teachersData) as any[];
-    const teacherEmails = teachers.filter(t => t.email).map(t => t.email.toLowerCase());
+    const teachersRes = await fetch("https://diu-routinee-default-rtdb.firebaseio.com/teachers.json", { cache: "no-store" });
+    const teachersData = teachersRes.ok ? await teachersRes.json() : {};
+    const teachers = Object.values(teachersData || {}) as any[];
+    const teacherEmails = teachers.filter(t => t?.email).map(t => t.email.toLowerCase());
 
     // Fetch CRs
-    const crSnapshot = await adminDb.ref("crRequests").once("value");
-    const crData = crSnapshot.exists() ? crSnapshot.val() : {};
-    const crs = Object.values(crData) as any[];
-    const crEmails = crs.filter(cr => cr.status === "approved").map(cr => cr.userEmail.toLowerCase());
+    const crRes = await fetch("https://diu-routinee-default-rtdb.firebaseio.com/crRequests.json", { cache: "no-store" });
+    const crData = crRes.ok ? await crRes.json() : {};
+    const crs = Object.values(crData || {}) as any[];
+    const crEmails = crs.filter(cr => cr?.status === "approved" && cr?.userEmail).map(cr => cr.userEmail.toLowerCase());
 
     // Fetch Admins
-    const adminsSnapshot = await adminDb.ref("admins").once("value");
-    const adminsData = adminsSnapshot.exists() ? adminsSnapshot.val() : {};
-    const admins = Object.values(adminsData) as any[];
-    const adminEmails = admins.filter(a => a.email).map(a => a.email.toLowerCase());
+    const adminsRes = await fetch("https://diu-routinee-default-rtdb.firebaseio.com/admins.json", { cache: "no-store" });
+    const adminsData = adminsRes.ok ? await adminsRes.json() : {};
+    const admins = Object.values(adminsData || {}) as any[];
+    const adminEmails = admins.filter(a => a?.email).map(a => a.email.toLowerCase());
 
     const resultUsers = authUsers.map(user => {
       const email = user.email ? user.email.toLowerCase() : "";
