@@ -402,7 +402,7 @@ const UserAvatar = ({ user }: { user: any }) => {
 
       {/* Add / Edit Admin Modal */}
       <Dialog open={isAddModalOpen} onOpenChange={setIsAddModalOpen}>
-        <DialogContent className="sm:max-w-md md:max-w-lg">
+        <DialogContent className="sm:max-w-md md:max-w-lg max-h-[90vh] overflow-y-auto">
           <form onSubmit={handleSubmit}>
             <DialogHeader>
               <DialogTitle>{isEditMode ? "Edit Administrator" : "Add New Administrator"}</DialogTitle>

@@ -1,4 +1,6 @@
 import { NextResponse } from "next/server";
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
 import { adminAuth, adminDb } from "@/lib/firebase-admin";
 
 export async function GET(request: Request) {
