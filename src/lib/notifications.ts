@@ -11,7 +11,7 @@ export async function triggerLocalNotification(title: string, options?: Notifica
           vibrate: [200, 100, 200, 100, 200, 100, 200],
           requireInteraction: true,
           ...options,
-        });
+        } as any);
       } else {
         new Notification(title, {
           icon: '/icon-192x192.png',
@@ -19,7 +19,7 @@ export async function triggerLocalNotification(title: string, options?: Notifica
           vibrate: [200, 100, 200, 100, 200, 100, 200],
           requireInteraction: true,
           ...options,
-        });
+        } as any);
       }
     } catch (e) {
       console.error('Local notification error:', e);

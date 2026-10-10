@@ -28,7 +28,7 @@ export function AnnouncementModal({ isOpen, onClose, department, batch, section,
   const [isSaving, setIsSaving] = useState(false);
 
   const { versionId } = useLiveVersionId(department);
-  const { classes } = useClasses(versionId, batch, section);
+  const { classes } = useClasses(versionId, batch || null, section || null);
   const { mappings } = useCourseMappings(department);
 
   const routineCourses = React.useMemo(() => {

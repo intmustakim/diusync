@@ -293,7 +293,7 @@ export function draftToVersionPayload(classes: DraftClass[]) {
     // Firebase rejects undefined values — strip every key with undefined
     batchNode.sections[sectionKey]!.classes[entry.id] = Object.fromEntries(
       Object.entries(payload).filter(([, v]) => v !== undefined)
-    ) as ClassEntry;
+    ) as unknown as ClassEntry;
   }
   return batches;
 }

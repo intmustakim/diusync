@@ -191,7 +191,7 @@ export default function ProfilePage() {
         className="max-w-md mx-auto px-4 pt-6 pb-8 relative z-10"
       >
         
-        <motion.div variants={itemVariants} className="flex flex-col items-center mt-2 mb-8">
+        <motion.div variants={itemVariants as any} className="flex flex-col items-center mt-2 mb-8">
           <div className="relative mb-5 group">
             <div className="w-32 h-32 rounded-full p-[3px] bg-gradient-to-tr from-primary via-blue-500 to-indigo-500 shadow-xl shadow-primary/20 transition-transform duration-500 group-hover:scale-105">
               <div className="w-full h-full rounded-full bg-background p-1 relative overflow-hidden">
@@ -277,7 +277,7 @@ export default function ProfilePage() {
           </AnimatePresence>
         </motion.div>
 
-        <motion.div variants={itemVariants} className="bg-card/50 backdrop-blur-xl rounded-3xl p-6 mb-5 border border-border/40 shadow-sm relative overflow-hidden group">
+        <motion.div variants={itemVariants as any} className="bg-card/50 backdrop-blur-xl rounded-3xl p-6 mb-5 border border-border/40 shadow-sm relative overflow-hidden group">
           <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-bl-full translate-x-8 -translate-y-8 group-hover:scale-110 transition-transform duration-700 ease-out" />
           
           <div className="flex items-center gap-3 mb-6 relative z-10">
@@ -320,7 +320,7 @@ export default function ProfilePage() {
           </div>
         </motion.div>
 
-        <motion.div variants={itemVariants} className="mb-5">
+        <motion.div variants={itemVariants as any} className="mb-5">
           <Link href="/registered-courses" className="group block relative overflow-hidden bg-gradient-to-br from-primary/10 via-blue-500/5 to-transparent hover:from-primary/15 hover:via-blue-500/10 rounded-3xl p-5 border border-primary/20 transition-all duration-300 active:scale-[0.98]">
             <div className="flex items-center gap-4">
               <div className="w-14 h-14 bg-gradient-to-br from-primary to-blue-600 rounded-2xl flex items-center justify-center shrink-0 shadow-lg shadow-primary/30 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-500">
@@ -337,7 +337,7 @@ export default function ProfilePage() {
           </Link>
         </motion.div>
 
-        <motion.div variants={itemVariants}>
+        <motion.div variants={itemVariants as any}>
           <button 
             onClick={handleSignOut}
             className="w-full bg-destructive/5 hover:bg-destructive/10 rounded-2xl p-4 border border-destructive/20 flex items-center justify-center gap-2 transition-all active:scale-[0.98] group"

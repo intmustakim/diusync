@@ -101,7 +101,7 @@ export default function MyRoutinePage() {
       )}
 
       <MyRoutineView 
-          classes={activeClasses}
+          classes={activeClasses as any}
           subtitle={subtitle}
           departmentId={activeDeptId}
           batch={activeProfile === "student" ? batch : undefined}

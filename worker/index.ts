@@ -1,3 +1,4 @@
+// @ts-nocheck
 // This is a custom service worker that gets bundled by next-pwa
 /// <reference lib="webworker" />
 

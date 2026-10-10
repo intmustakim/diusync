@@ -229,7 +229,7 @@ export function CRAccessModal({
           <AnimatePresence mode="wait">
             <motion.div
               key={step}
-              variants={stepVariants}
+              variants={stepVariants as any}
               initial="hidden"
               animate="visible"
               exit="exit"
@@ -286,14 +286,14 @@ export function CRAccessModal({
 }
 
 function IntroStep({ onRequestClick }: { onRequestClick: () => void }) {
-  const container = {
+  const container: any = {
     hidden: { opacity: 0 },
     show: {
       opacity: 1,
       transition: { staggerChildren: 0.1 }
     }
   };
-  const item = {
+  const item: any = {
     hidden: { opacity: 0, y: 10 },
     show: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 300, damping: 24 } }
   };

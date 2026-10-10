@@ -10,6 +10,18 @@
 
 import type { DraftClass } from "./routine-build";
 
+function timeToMinutes(timeStr: string): number {
+  if (!timeStr) return 0;
+  const match = timeStr.match(/(\d+):(\d+)\s*(AM|PM)?/i);
+  if (!match) return 0;
+  let [, h, m, p] = match;
+  let hours = parseInt(h, 10);
+  const minutes = parseInt(m, 10);
+  if (p && p.toUpperCase() === 'PM' && hours < 12) hours += 12;
+  if (p && p.toUpperCase() === 'AM' && hours === 12) hours = 0;
+  return hours * 60 + minutes;
+}
+
 const COURSE_CODE = /\b([A-Z]{2,4})[\s-]?(\d{3}[A-Z]?)\b/g;
 const LAB_GROUP = /\b([A-Z])\s?([12])\b/;
 

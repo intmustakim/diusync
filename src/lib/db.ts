@@ -335,10 +335,10 @@ export function useVersionsMeta(department?: string): {
 }
 
 export function useBroadcasts(): {
-  broadcasts: Broadcast[];
+  broadcasts: any[];
   loading: boolean;
 } {
-  const { data, loading } = useDbValue<Record<string, Broadcast>>("broadcasts");
+  const { data, loading } = useDbValue<Record<string, any>>("broadcasts");
   const broadcasts = useMemo(() => {
     if (!data) return [];
     return Object.values(data).sort((a, b) => b.createdAt - a.createdAt);
@@ -729,7 +729,6 @@ export const dbWrite = {
     const base = `routines/versions/${versionId}/batches/${batch}/sections/${section}/classes`;
     const id = entry.id ?? (push(ref(db, base)).key as string);
     const { id: _ignored, ...rest } = entry;
-    // @ts-expect-error unused variable
     void _ignored;
     // Missing values must be stored as null — the database rejects undefined.
     const clean = Object.fromEntries(
@@ -799,7 +798,6 @@ export const dbWrite = {
   saveContributor: (contributor: Omit<Contributor, "id"> & { id?: string }) => {
     const id = contributor.id || (push(ref(db, "contributors")).key as string);
     const { id: _, ...rest } = contributor;
-    // @ts-expect-error unused variable
     void _;
     
     // Missing values must be stored as null — the database rejects undefined.
@@ -849,7 +847,7 @@ export const dbWrite = {
   saveAdmin: (uid: string, data: Record<string, unknown>) => {
     return set(ref(db, `admins/${uid}`), data);
   },
-  saveBroadcast: (broadcast: Omit<Broadcast, "id"> & { id?: string }) => {
+  saveBroadcast: (broadcast: Omit<any, "id"> & { id?: string }) => {
     const id = broadcast.id || (push(ref(db, "broadcasts")).key as string);
     const { id: _, ...rest } = broadcast;
     void _;

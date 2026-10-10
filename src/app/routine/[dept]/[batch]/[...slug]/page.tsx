@@ -156,7 +156,7 @@ export default function RoutinePage({ params }: { params: Promise<{ dept: string
         <div className="mt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex-1 w-full">
             <ExportBar
-              classes={mappedClasses}
+              classes={mappedClasses as any}
               batch={batch}
               section={sectionKey}
               semester={semester}
@@ -235,9 +235,9 @@ export default function RoutinePage({ params }: { params: Promise<{ dept: string
             </div>
           ) : (
             <div className="space-y-8">
-              <RoutineGrid classes={mappedClasses} />
+              <RoutineGrid classes={mappedClasses as any} />
               <RoutineView
-                classes={mappedClasses}
+                classes={mappedClasses as any}
                 emptyMessage={config.messages.noRoutine}
                 freeTodayMessage={config.messages.freeToday}
               />

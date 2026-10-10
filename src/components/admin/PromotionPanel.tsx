@@ -116,7 +116,7 @@ export function PromotionPanel() {
                 }}
               />
               <div className="flex gap-2">
-                <AdminButton type="button" disabled={uploadingImage} variant="outline" className="px-3" onClick={() => fileInputRef.current?.click()}>
+                <AdminButton type="button" disabled={uploadingImage} variant="secondary" className="px-3" onClick={() => fileInputRef.current?.click()}>
                   {uploadingImage ? <Loader2 className="h-4 w-4 animate-spin" /> : <UploadCloud className="h-4 w-4 mr-2" />}
                   {uploadingImage ? "Uploading..." : "Upload Image"}
                 </AdminButton>

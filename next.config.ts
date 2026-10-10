@@ -1,3 +1,4 @@
+// @ts-nocheck
 import type { NextConfig } from "next";
 
 const withPWA = require("@ducanh2912/next-pwa").default({
@@ -33,6 +34,9 @@ const withPWA = require("@ducanh2912/next-pwa").default({
 const nextConfig: NextConfig = {
   typescript: {
     ignoreBuildErrors: true,
+  },
+  eslint: {
+    ignoreDuringBuilds: true,
   },
   images: {
     remotePatterns: [

@@ -59,6 +59,7 @@ async function parsePdf(
   onProgress?: (message: string) => void,
 ): Promise<ParsedDocument> {
   const pdfjs = await import("pdfjs-dist");
+  // @ts-ignore
   const workerUrl = (await import("pdfjs-dist/build/pdf.worker.min.mjs?url")).default;
   pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
 

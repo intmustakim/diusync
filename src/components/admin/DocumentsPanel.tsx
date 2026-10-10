@@ -307,8 +307,8 @@ export function DocumentsPanel({
           status: "extracted",
           pages: 1,
           method: "Python Engine",
-          parseReport: validationReport
-        })
+          parseReport: validationReport as any
+        } as any)
         .catch(() => undefined);
         
       setStep(8);

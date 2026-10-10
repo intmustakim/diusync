@@ -77,7 +77,7 @@ export function ExamDeadlineModal({ isOpen, onClose, department, batch, section,
   }, [isOpen, editTask]);
 
   const { versionId } = useLiveVersionId(department);
-  const { classes } = useClasses(versionId, batch, section);
+  const { classes } = useClasses(versionId ?? null, batch || null, section || null);
   const { mappings } = useCourseMappings(department);
 
   const routineCourses = React.useMemo(() => {

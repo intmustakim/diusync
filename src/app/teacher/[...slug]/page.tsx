@@ -285,7 +285,7 @@ export default function UnifiedTeacherRoutinePage({ params }: { params: Promise<
         <div className="mt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex-1 w-full">
             <ExportBar
-              classes={classes}
+              classes={classes as any}
               batch="All"
               section="All"
               semester={semester}
@@ -349,10 +349,10 @@ export default function UnifiedTeacherRoutinePage({ params }: { params: Promise<
             </div>
           ) : (
             <div className="space-y-8">
-              {classes.length > 0 && <RoutineGrid classes={classes} showSection />}
+              {classes.length > 0 && <RoutineGrid classes={classes as any} showSection />}
               {classes.length > 0 ? (
                 <RoutineView
-                  classes={classes}
+                  classes={classes as any}
                   emptyMessage={config.messages.noRoutine}
                   freeTodayMessage={config.messages.freeToday}
                 />

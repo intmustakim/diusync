@@ -303,7 +303,7 @@ export function ContributorsPanel() {
                     />
                   </div>
                   <div className="relative overflow-hidden shrink-0">
-                    <AdminButton type="button" disabled={uploadingImage} variant="outline" className="px-3 h-[34px]">
+                    <AdminButton type="button" disabled={uploadingImage} variant="secondary" className="px-3 h-[34px]">
                       {uploadingImage ? <Loader2 className="h-4 w-4 animate-spin" /> : "Upload"}
                     </AdminButton>
                     <input 
