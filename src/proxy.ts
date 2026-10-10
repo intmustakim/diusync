@@ -74,8 +74,11 @@ export function proxy(request: NextRequest) {
   // =========================================================================
   // LAYER 1: WEB SERVER FILTERING (Cloudflare Verification)
   // =========================================================================
-  // If production, enforce that the request came through Cloudflare
-  if (!host?.includes('localhost') && !cfRay) {
+  // Exception for API routes that receive direct uploads (e.g., from Vercel bypassing Cloudflare)
+  if (request.nextUrl.pathname.startsWith('/api/process')) {
+    // We allow this because the API itself is secured by a separate API Key when talking to Render, 
+    // or handles its own validation.
+  } else if (!host?.includes('localhost') && !cfRay) {
     return new NextResponse('Forbidden: Direct access is restricted. Traffic must flow through Cloudflare.', { status: 403 });
   }
 
