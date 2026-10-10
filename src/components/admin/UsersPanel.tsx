@@ -46,15 +46,23 @@ export default function UsersPanel() {
     try {
       setUsersLoading(true);
       const res = await fetch("/api/users");
+      const text = await res.text();
+      let data: any = {};
+      try {
+        data = JSON.parse(text);
+      } catch (e) {
+        toast.error("Failed to parse API response");
+        return;
+      }
+      
       if (res.ok) {
-        const data = await res.json();
         setAllUsers(data.users || []);
       } else {
-        toast.error("Failed to fetch users");
+        toast.error(data.error || "Failed to fetch users (status: " + res.status + ")");
       }
-    } catch (e) {
+    } catch (e: any) {
       console.error(e);
-      toast.error("Error fetching users");
+      toast.error(e.message || "Error fetching users");
     } finally {
       setUsersLoading(false);
     }
