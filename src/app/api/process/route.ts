@@ -18,6 +18,52 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'No file uploaded' }, { status: 400 });
     }
 
+    // Determine environment (Local vs Production)
+    const isDevelopment = process.env.NODE_ENV === 'development';
+
+    if (!isDevelopment) {
+      // --- PRODUCTION MODE (Calls Render API) ---
+      const API_URL = process.env.PYTHON_API_URL || 'https://diusync-api.onrender.com/parse';
+      const API_SECRET = process.env.API_SECRET_KEY || 'diusync_secret_123';
+
+      const renderFormData = new FormData();
+      renderFormData.append('file', file);
+      renderFormData.append('department', department || "Auto Detect");
+
+      try {
+        const response = await fetch(API_URL, {
+          method: 'POST',
+          headers: {
+            'x-api-key': API_SECRET,
+          },
+          body: renderFormData as any,
+        });
+
+        if (!response.ok) {
+          let errorMsg = await response.text();
+          try {
+            const parsed = JSON.parse(errorMsg);
+            errorMsg = parsed.error || errorMsg;
+          } catch(e) {}
+          return NextResponse.json({ error: errorMsg }, { status: response.status });
+        }
+
+        const result = await response.json();
+        if (result.error) {
+          return NextResponse.json({ error: result.error }, { status: 400 });
+        }
+
+        if (result.department && department !== 'Auto Detect') {
+          result.department = department;
+        }
+        return NextResponse.json(result);
+      } catch (err: any) {
+        console.error('Render API fetch error:', err);
+        return NextResponse.json({ error: 'Failed to connect to Parser API. Please ensure Render API is running.' }, { status: 500 });
+      }
+    } 
+
+    // --- LOCAL DEVELOPMENT MODE (Runs original python cli.py) ---
     const buffer = Buffer.from(await file.arrayBuffer());
     const tempDir = os.tmpdir();
     const originalName = file.name || 'document.pdf';
@@ -68,7 +114,6 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: parsedResult.error }, { status: 400 });
     }
 
-    // Optionally map the requested department if Auto Detect
     if (parsedResult.department && department !== 'Auto Detect') {
       parsedResult.department = department;
     }
