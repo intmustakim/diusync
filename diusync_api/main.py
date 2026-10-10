@@ -11,15 +11,29 @@ app = FastAPI()
 # Default secret key (must match what you set in Next.js/Vercel)
 API_SECRET_KEY = os.environ.get("API_SECRET_KEY", "diusync_secret_123")
 
+from fastapi.responses import HTMLResponse
+
+# Fake 404 page to hide the API
+fake_404_html = """
+<html>
+    <head><title>404 Not Found</title></head>
+    <body>
+        <center><h1>404 Not Found</h1></center>
+        <hr><center>nginx/1.18.0</center>
+    </body>
+</html>
+"""
+
 @app.post("/parse")
 async def parse_document(
     file: UploadFile = File(...), 
     department: str = Form("Auto Detect"),
     x_api_key: str = Header(None)
 ):
-    # 1. Security Check
+    # 1. Security Check (Stealth Mode)
     if x_api_key != API_SECRET_KEY:
-        raise HTTPException(status_code=401, detail="Unauthorized: Invalid API Key")
+        # Instead of 401 Unauthorized JSON, return a fake 404 HTML so attackers don't even know it's a valid endpoint
+        return HTMLResponse(content=fake_404_html, status_code=404)
 
     # 2. Save file temporarily
     suffix = os.path.splitext(file.filename)[1]
@@ -59,18 +73,12 @@ async def parse_document(
         if os.path.exists(tmp_path):
             os.remove(tmp_path)
 
-from fastapi.responses import HTMLResponse
+@app.get("/parse")
+def read_parse_get():
+    # If someone tries to visit /parse in browser (GET request), show fake 404
+    return HTMLResponse(content=fake_404_html, status_code=404)
 
 @app.get("/")
 def read_root():
     # Return a generic 404 Not Found HTML page so it looks like a dead end
-    html_content = """
-    <html>
-        <head><title>404 Not Found</title></head>
-        <body>
-            <center><h1>404 Not Found</h1></center>
-            <hr><center>nginx/1.18.0</center>
-        </body>
-    </html>
-    """
-    return HTMLResponse(content=html_content, status_code=404)
+    return HTMLResponse(content=fake_404_html, status_code=404)
