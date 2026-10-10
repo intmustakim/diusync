@@ -51,7 +51,7 @@ export default function UsersPanel() {
       try {
         data = JSON.parse(text);
       } catch (e) {
-        toast.error("Failed to parse API response");
+        toast.error("Not JSON (Status " + res.status + "): " + text.substring(0, 100));
         return;
       }
       
