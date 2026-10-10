@@ -59,6 +59,18 @@ async def parse_document(
         if os.path.exists(tmp_path):
             os.remove(tmp_path)
 
+from fastapi.responses import HTMLResponse
+
 @app.get("/")
 def read_root():
-    return {"status": "Parser Engine API is running. Traffic must be directed to /parse"}
+    # Return a generic 404 Not Found HTML page so it looks like a dead end
+    html_content = """
+    <html>
+        <head><title>404 Not Found</title></head>
+        <body>
+            <center><h1>404 Not Found</h1></center>
+            <hr><center>nginx/1.18.0</center>
+        </body>
+    </html>
+    """
+    return HTMLResponse(content=html_content, status_code=404)
