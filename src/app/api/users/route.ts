@@ -12,9 +12,12 @@ export async function GET(request: Request) {
       );
     }
 
-    // Fetch up to 1000 users from Firebase Auth
-    const listUsersResult = await adminAuth.listUsers(1000);
-    const authUsers = listUsersResult.users.map(user => ({
+    // Fetch up to 1000 users from Firebase Auth with a 5s timeout to prevent Serverless function hangs
+    const listUsersPromise = adminAuth.listUsers(1000);
+    const timeoutPromise = new Promise<never>((_, reject) => setTimeout(() => reject(new Error("Firebase Auth Admin SDK Timeout on Vercel")), 5000));
+    const listUsersResult = await Promise.race([listUsersPromise, timeoutPromise]) as any;
+
+    const authUsers = listUsersResult.users.map((user: any) => ({
       uid: user.uid,
       email: user.email,
       displayName: user.displayName,
