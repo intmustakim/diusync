@@ -38,7 +38,7 @@ export function Card({
 }) {
   return (
     <div
-      className={`rounded-2xl border border-border bg-card p-5 shadow-[var(--shadow-soft)] ${className}`}
+      className={`rounded-2xl border border-border bg-card p-4 sm:p-5 shadow-[var(--shadow-soft)] ${className}`}
     >
       {children}
     </div>
@@ -61,10 +61,10 @@ export function Field({
   type?: string;
 }) {
   const shared =
-    "mt-1.5 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm outline-none focus:border-primary";
+    "mt-1.5 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm text-foreground outline-none focus:border-primary focus:ring-1 focus:ring-primary";
   return (
     <label className="block text-sm">
-      <span className="font-medium">{label}</span>
+      <span className="font-medium text-foreground">{label}</span>
       {multiline ? (
         <textarea
           rows={3}
@@ -98,10 +98,10 @@ export function SelectField({
   options: { label: string; value: string }[];
 }) {
   const shared =
-    "mt-1.5 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm outline-none focus:border-primary";
+    "mt-1.5 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm text-foreground outline-none focus:border-primary focus:ring-1 focus:ring-primary cursor-pointer";
   return (
     <label className="block text-sm">
-      <span className="font-medium">{label}</span>
+      <span className="font-medium text-foreground">{label}</span>
       <select
         value={value}
         onChange={(event) => onChange(event.target.value)}

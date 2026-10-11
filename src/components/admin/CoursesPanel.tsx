@@ -1,6 +1,6 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { Card, Panel, AdminButton, Field, SelectField } from "./ui";
-import { UploadCloud, Loader2, Trash2 } from "lucide-react";
+import { UploadCloud, Loader2, Trash2, Search, BookOpen } from "lucide-react";
 import { toast } from "sonner";
 import { useCourseMappings, dbWrite, useDepartments } from "@/lib/db";
 import { formatDeptName } from "@/lib/departments";
@@ -14,6 +14,12 @@ export function CoursesPanel() {
   const [csvText, setCsvText] = useState("");
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [search, setSearch] = useState("");
+
+  useEffect(() => {
+    if (!departmentId && departments.length > 0) {
+      setDepartmentId(departments[0].id);
+    }
+  }, [departments, departmentId]);
 
   const handleUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -189,16 +195,139 @@ export function CoursesPanel() {
       description="Map course codes to full course names for better display across the site."
     >
       <div className="grid gap-6 lg:grid-cols-3">
-        <div className="lg:col-span-1 space-y-6">
-          <Card className="flex flex-col items-center justify-center p-8 border-dashed text-center">
+        {/* Main List & Management: Order 1 on mobile, Order 2 on Desktop */}
+        <div className="order-1 lg:order-2 lg:col-span-2">
+          <Card className="h-full">
+            <div className="flex flex-col gap-3.5 mb-5">
+              <div className="grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-2.5">
+                <div className="relative flex-1">
+                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                  <input 
+                    type="text" 
+                    placeholder="Search course code or name..."
+                    className="w-full pl-9 pr-4 py-2 text-sm bg-secondary/30 border border-border rounded-xl text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
+                    value={search}
+                    onChange={e => setSearch(e.target.value)}
+                  />
+                </div>
+                <select
+                  className="py-2 px-3 text-sm bg-secondary/30 border border-border rounded-xl text-foreground font-medium cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary/40"
+                  value={departmentId}
+                  onChange={e => setDepartmentId(e.target.value)}
+                >
+                  {departments.map(d => (
+                    <option key={d.id} value={d.id}>{formatDeptName(d)}</option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="flex items-center justify-between text-xs text-muted-foreground px-1 bg-secondary/20 p-2.5 rounded-xl border border-border/50">
+                <span className="truncate">
+                  Department: <strong className="text-foreground">{formatDeptName(departments.find(d => d.id === departmentId) || { id: departmentId, name: departmentId })}</strong>
+                </span>
+                <span className="shrink-0 font-medium">
+                  {filteredMappings.length} courses mapped
+                </span>
+              </div>
+            </div>
+            
+            {/* Mobile Card View (sm:hidden) */}
+            <div className="space-y-2.5 sm:hidden">
+              {loading || deptsLoading ? (
+                <div className="py-12 text-center text-muted-foreground flex flex-col items-center justify-center gap-2">
+                  <Loader2 className="h-6 w-6 animate-spin text-primary" />
+                  <span className="text-xs">Loading course mappings...</span>
+                </div>
+              ) : filteredMappings.length === 0 ? (
+                <div className="py-12 text-center text-muted-foreground text-sm border border-dashed border-border rounded-xl p-4">
+                  No mappings found for this department.
+                </div>
+              ) : (
+                filteredMappings.map(([code, name]) => (
+                  <div 
+                    key={code} 
+                    className="p-3.5 rounded-xl border border-border/80 bg-card flex items-center justify-between gap-3 shadow-xs hover:border-border transition-colors"
+                  >
+                    <div className="min-w-0 flex-1">
+                      <div className="inline-flex items-center px-2 py-0.5 rounded-md bg-primary/10 border border-primary/20 text-primary font-mono font-bold text-xs mb-1">
+                        {code}
+                      </div>
+                      <h4 className="text-sm font-semibold text-foreground leading-snug break-words">
+                        {name}
+                      </h4>
+                    </div>
+                    <button 
+                      className="text-destructive hover:bg-destructive/10 p-2 rounded-xl transition-colors shrink-0 h-9 w-9 flex items-center justify-center active:scale-95 border border-transparent hover:border-destructive/20"
+                      onClick={() => handleDelete(code)}
+                      title="Delete Course Mapping"
+                      aria-label={`Delete ${code}`}
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </button>
+                  </div>
+                ))
+              )}
+            </div>
+
+            {/* Desktop Table View (hidden sm:block) */}
+            <div className="hidden sm:block rounded-xl border border-border overflow-hidden bg-card">
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-sm min-w-[500px]">
+                  <thead className="bg-secondary/50">
+                    <tr>
+                      <th className="px-4 py-3 font-medium w-36">Course Code</th>
+                      <th className="px-4 py-3 font-medium">Course Name</th>
+                      <th className="px-4 py-3 font-medium text-right w-24">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-border">
+                    {loading || deptsLoading ? (
+                      <tr>
+                        <td colSpan={3} className="px-4 py-8 text-center text-muted-foreground">
+                          Loading...
+                        </td>
+                      </tr>
+                    ) : filteredMappings.length === 0 ? (
+                      <tr>
+                        <td colSpan={3} className="px-4 py-8 text-center text-muted-foreground">
+                          No mappings found for this department.
+                        </td>
+                      </tr>
+                    ) : (
+                      filteredMappings.map(([code, name]) => (
+                        <tr key={code} className="hover:bg-secondary/20 transition-colors">
+                          <td className="px-4 py-3 font-mono font-bold text-foreground">{code}</td>
+                          <td className="px-4 py-3 text-foreground">{name}</td>
+                          <td className="px-4 py-3 text-right">
+                            <button 
+                              className="text-destructive hover:bg-destructive/10 p-2 rounded-lg transition-colors"
+                              onClick={() => handleDelete(code)}
+                              title="Delete"
+                            >
+                              <Trash2 className="h-4 w-4" />
+                            </button>
+                          </td>
+                        </tr>
+                      ))
+                    )}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </Card>
+        </div>
+
+        {/* Import & Manual Tools: Order 2 on mobile, Order 1 on Desktop */}
+        <div className="order-2 lg:order-1 lg:col-span-1 space-y-6">
+          <Card className="flex flex-col items-center justify-center p-5 sm:p-8 border-dashed text-center">
             {uploading ? (
                 <Loader2 className="h-8 w-8 text-primary mb-3 animate-spin" />
             ) : (
                 <UploadCloud className="h-8 w-8 text-primary mb-3" />
             )}
-            <h3 className="font-semibold">Import Course Data</h3>
+            <h3 className="font-semibold text-foreground">Import Course Data</h3>
             <p className="text-xs text-muted-foreground mt-1 mb-4">
-              Upload CSV containing Course Code and Course Name. Format: <code className="bg-secondary/50 px-1 py-0.5 rounded">SWE111, Computer Fundamentals</code>
+              Upload CSV containing Course Code and Course Name. Format: <code className="bg-secondary/50 px-1 py-0.5 rounded text-foreground">SWE111, Computer Fundamentals</code>
             </p>
             <input 
               type="file" 
@@ -224,13 +353,13 @@ export function CoursesPanel() {
             </div>
           </Card>
           
-          <Card>
-            <h3 className="font-semibold text-sm mb-3">Manual Entry</h3>
-            <p className="text-xs text-muted-foreground mb-4">
+          <Card className="p-4 sm:p-5">
+            <h3 className="font-semibold text-sm mb-2 text-foreground">Manual Entry</h3>
+            <p className="text-xs text-muted-foreground mb-3 leading-relaxed">
               Paste comma-separated values (Course Code, Course Name) directly.
             </p>
             <textarea 
-              className="w-full h-32 p-3 text-sm bg-secondary/30 border border-border rounded-lg mb-3 focus:outline-none focus:ring-2 focus:ring-primary/50" 
+              className="w-full h-32 p-3 text-sm bg-secondary/30 border border-border rounded-xl mb-3 text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 placeholder:text-muted-foreground" 
               placeholder="SWE111, Computer Fundamentals&#10;SWE112, Programming Language 1"
               value={csvText}
               onChange={(e) => setCsvText(e.target.value)}
@@ -242,65 +371,6 @@ export function CoursesPanel() {
             >
               Import Data
             </AdminButton>
-          </Card>
-        </div>
-
-        <div className="lg:col-span-2">
-          <Card className="h-full">
-            <div className="flex flex-col gap-4 mb-6">
-              <div className="relative flex-1">
-                <input 
-                  type="text" 
-                  placeholder="Search courses..."
-                  className="w-full px-4 py-2 text-sm bg-secondary/30 border border-border rounded-lg"
-                  value={search}
-                  onChange={e => setSearch(e.target.value)}
-                />
-              </div>
-            </div>
-            
-            <div className="rounded-lg border border-border overflow-hidden">
-              <table className="w-full text-left text-sm">
-                <thead className="bg-secondary/50">
-                  <tr>
-                    <th className="px-4 py-3 font-medium">Course Code</th>
-                    <th className="px-4 py-3 font-medium">Course Name</th>
-                    <th className="px-4 py-3 font-medium text-right">Actions</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-border">
-                  {loading || deptsLoading ? (
-                    <tr>
-                      <td colSpan={3} className="px-4 py-8 text-center text-muted-foreground">
-                        Loading...
-                      </td>
-                    </tr>
-                  ) : filteredMappings.length === 0 ? (
-                    <tr>
-                      <td colSpan={3} className="px-4 py-8 text-center text-muted-foreground">
-                        No mappings found for this department.
-                      </td>
-                    </tr>
-                  ) : (
-                    filteredMappings.map(([code, name]) => (
-                      <tr key={code} className="hover:bg-secondary/20">
-                        <td className="px-4 py-3 font-mono font-medium">{code}</td>
-                        <td className="px-4 py-3">{name}</td>
-                        <td className="px-4 py-3 text-right">
-                          <button 
-                            className="text-destructive hover:bg-destructive/10 p-2 rounded-lg transition-colors"
-                            onClick={() => handleDelete(code)}
-                            title="Delete"
-                          >
-                            <Trash2 className="h-4 w-4" />
-                          </button>
-                        </td>
-                      </tr>
-                    ))
-                  )}
-                </tbody>
-              </table>
-            </div>
           </Card>
         </div>
       </div>

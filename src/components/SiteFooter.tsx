@@ -64,7 +64,7 @@ export function SiteFooter({ showVisitorStats = false }: { showVisitorStats?: bo
             <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
             Quick Links
           </h3>
-          <div className="grid grid-cols-2 gap-3 min-w-[340px]">
+          <div className="grid grid-cols-2 gap-3 w-full min-w-0 max-w-sm">
             <Link href="/batches" className="group flex items-center gap-3 p-3 rounded-2xl border border-border/50 bg-background/50 hover:bg-primary/5 hover:border-primary/20 transition-all duration-300 shadow-sm hover:shadow-md">
               <div className="p-2.5 rounded-xl bg-primary/10 text-primary group-hover:scale-110 transition-transform">
                 <CalendarClock className="h-4 w-4" />

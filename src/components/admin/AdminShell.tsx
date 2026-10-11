@@ -231,7 +231,7 @@ export function AdminShell({ tab, user, role }: { tab: TabKey; user: User, role:
           </div>
         ) : null}
 
-        <main className="mx-auto w-full max-w-5xl p-4 sm:p-6 lg:p-8">
+        <main className="mx-auto w-full max-w-5xl p-3 sm:p-6 lg:p-8">
           {tab === "dashboard" ? <Dashboard role={role} /> : null}
           {tab === "documents" ? (
             <DocumentsPanel

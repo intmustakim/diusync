@@ -237,14 +237,227 @@ export function FacultyPanel({ role }: { role: AdminRole }) {
       description="Manage faculty profiles, aliases, and automated schedules. Import from Excel/PDF."
     >
       <div className="grid gap-6 lg:grid-cols-3">
-        <div className="lg:col-span-1 space-y-6">
-          <Card className="flex flex-col items-center justify-center p-8 border-dashed text-center">
+        {/* Main Faculty Management: Order 1 on mobile, Order 2 on Desktop */}
+        <div className="order-1 lg:order-2 lg:col-span-2">
+          <Card className="h-full">
+            <div className="flex flex-col gap-3.5 mb-5">
+              <div className="grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-2.5">
+                <div className="relative flex-1">
+                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                  <input 
+                    type="text" 
+                    placeholder="Search faculty name or initial..."
+                    className="w-full pl-9 pr-4 py-2 text-sm bg-secondary/30 border border-border rounded-xl text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/40"
+                    value={search}
+                    onChange={e => setSearch(e.target.value)}
+                  />
+                </div>
+                <select
+                  className="py-2 px-3 text-sm bg-secondary/30 border border-border rounded-xl text-foreground font-medium cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary/40"
+                  value={filterDept}
+                  onChange={e => setFilterDept(e.target.value)}
+                >
+                  <option value="">All Departments ({departments.length})</option>
+                  {departments.map(d => (
+                    <option key={d.id} value={d.id}>{formatDeptName(d)}</option>
+                  ))}
+                </select>
+              </div>
+              
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-secondary/20 p-3 rounded-xl border border-border/70">
+                <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2">
+                  <AdminButton onClick={openAddModal} className="justify-center">
+                    <Plus className="h-4 w-4" /> Add Manual
+                  </AdminButton>
+                  <AdminButton variant="secondary" onClick={handleExportCSV} className="justify-center">
+                    Export CSV
+                  </AdminButton>
+                  <AdminButton variant="secondary" onClick={handleSyncDesignations} disabled={syncing} className="col-span-2 sm:col-span-1 justify-center text-xs sm:text-sm">
+                    {syncing ? <Loader2 className="h-3.5 w-3.5 animate-spin inline mr-1" /> : null}
+                    Sync Missing Designations
+                  </AdminButton>
+                </div>
+
+                <div className="flex items-center justify-between sm:justify-end gap-3 pt-2 sm:pt-0 border-t sm:border-t-0 border-border/40">
+                  <label className="flex items-center gap-2 text-xs font-medium text-muted-foreground cursor-pointer select-none">
+                    <input 
+                      type="checkbox" 
+                      className="rounded border-border text-primary focus:ring-primary h-3.5 w-3.5"
+                      checked={filtered.length > 0 && selectedFaculties.size === filtered.length}
+                      onChange={handleSelectAll}
+                    />
+                    <span>Select All ({filtered.length})</span>
+                  </label>
+
+                  {selectedFaculties.size > 0 && (
+                    <div className="flex items-center gap-2">
+                      <span className="text-xs text-primary font-bold">{selectedFaculties.size} selected</span>
+                      <AdminButton variant="danger" onClick={handleDeleteSelected} className="text-xs py-1 px-2.5">
+                        Delete
+                      </AdminButton>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+            
+            {/* Mobile Card List (sm:hidden) */}
+            <div className="space-y-3 sm:hidden">
+              {loading ? (
+                <div className="py-12 text-center text-muted-foreground flex flex-col items-center justify-center gap-2">
+                  <Loader2 className="h-6 w-6 animate-spin text-primary" />
+                  <span className="text-xs">Loading faculty list...</span>
+                </div>
+              ) : filtered.length === 0 ? (
+                <div className="py-12 text-center text-muted-foreground text-sm border border-dashed border-border rounded-xl">
+                  No faculty found matching criteria.
+                </div>
+              ) : (
+                filtered.map(fac => (
+                  <div 
+                    key={fac.id} 
+                    className={`p-3.5 rounded-xl border transition-all ${
+                      selectedFaculties.has(fac.id) 
+                        ? 'bg-primary/5 border-primary/40' 
+                        : 'bg-card border-border/80 hover:border-border'
+                    }`}
+                  >
+                    <div className="flex items-start justify-between gap-2.5">
+                      <div className="flex items-start gap-2.5 min-w-0 flex-1">
+                        <input 
+                          type="checkbox" 
+                          className="mt-1 h-4 w-4 rounded border-border text-primary focus:ring-primary shrink-0"
+                          checked={selectedFaculties.has(fac.id)}
+                          onChange={() => handleSelect(fac.id)}
+                        />
+                        <div className="h-8 w-8 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center font-mono font-bold text-xs text-primary shrink-0">
+                          {fac.initial || "—"}
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <h4 className="font-bold text-sm text-foreground leading-snug">{fac.name}</h4>
+                          {fac.designation && (
+                            <p className="text-xs text-muted-foreground font-medium mt-0.5">{fac.designation}</p>
+                          )}
+                        </div>
+                      </div>
+                      <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-secondary text-secondary-foreground shrink-0 border border-border/50">
+                        {fac.department}
+                      </span>
+                    </div>
+
+                    {(fac.email || fac.number) && (
+                      <div className="mt-2.5 pt-2 border-t border-border/50 space-y-1 text-xs text-muted-foreground">
+                        {fac.email && (
+                          <a href={`mailto:${fac.email}`} className="flex items-center gap-1.5 hover:text-foreground transition-colors truncate">
+                            <Mail className="w-3.5 h-3.5 text-primary shrink-0" />
+                            <span className="truncate">{fac.email}</span>
+                          </a>
+                        )}
+                        {fac.number && (
+                          <a href={`tel:${fac.number}`} className="flex items-center gap-1.5 hover:text-foreground transition-colors">
+                            <Phone className="w-3.5 h-3.5 text-primary shrink-0" />
+                            <span>{fac.number}</span>
+                          </a>
+                        )}
+                      </div>
+                    )}
+
+                    <div className="mt-3 pt-2 border-t border-border/40 grid grid-cols-2 gap-2">
+                      <AdminButton 
+                        variant="secondary" 
+                        className="py-1.5 text-xs justify-center" 
+                        onClick={() => openEditModal(fac)}
+                      >
+                        Edit
+                      </AdminButton>
+                      <AdminButton 
+                        variant="danger" 
+                        className="py-1.5 text-xs justify-center" 
+                        onClick={() => handleDeleteIndividual(fac.id)}
+                      >
+                        Remove
+                      </AdminButton>
+                    </div>
+                  </div>
+                ))
+              )}
+            </div>
+
+            {/* Desktop Table View (hidden sm:block) */}
+            <div className="hidden sm:block rounded-xl border border-border overflow-hidden bg-card">
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-sm min-w-[620px]">
+                  <thead className="bg-secondary/50">
+                    <tr>
+                      <th className="px-4 py-3 font-medium w-12">
+                        <input 
+                          type="checkbox" 
+                          className="rounded border-border text-primary focus:ring-primary"
+                          checked={filtered.length > 0 && selectedFaculties.size === filtered.length}
+                          onChange={handleSelectAll}
+                        />
+                      </th>
+                      <th className="px-4 py-3 font-medium">Name & Details</th>
+                      <th className="px-4 py-3 font-medium">Initial</th>
+                      <th className="px-4 py-3 font-medium">Dept</th>
+                      <th className="px-4 py-3 font-medium text-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-border">
+                    {loading ? (
+                      <tr>
+                        <td colSpan={5} className="px-4 py-8 text-center text-muted-foreground">
+                          Loading...
+                        </td>
+                      </tr>
+                    ) : filtered.length === 0 ? (
+                      <tr>
+                        <td colSpan={5} className="px-4 py-8 text-center text-muted-foreground">
+                          No faculty found.
+                        </td>
+                      </tr>
+                    ) : (
+                      filtered.map(fac => (
+                        <tr key={fac.id} className={`hover:bg-secondary/20 transition-colors ${selectedFaculties.has(fac.id) ? 'bg-primary/5' : ''}`}>
+                          <td className="px-4 py-3">
+                            <input 
+                              type="checkbox" 
+                              className="rounded border-border text-primary focus:ring-primary"
+                              checked={selectedFaculties.has(fac.id)}
+                              onChange={() => handleSelect(fac.id)}
+                            />
+                          </td>
+                          <td className="px-4 py-3">
+                            <div className="font-medium text-foreground">{fac.name} {fac.designation && <span className="text-muted-foreground font-normal text-xs ml-1">({fac.designation})</span>}</div>
+                            <div className="text-xs text-muted-foreground">{fac.email} {fac.number && `• ${fac.number}`}</div>
+                          </td>
+                          <td className="px-4 py-3 font-mono text-xs">{fac.initial}</td>
+                          <td className="px-4 py-3 text-xs uppercase font-medium">{fac.department}</td>
+                          <td className="px-4 py-3 text-right">
+                            <div className="flex justify-end gap-1.5 whitespace-nowrap">
+                              <AdminButton variant="secondary" className="px-2.5 py-1 text-xs" onClick={() => openEditModal(fac)}>Edit</AdminButton>
+                              <AdminButton variant="danger" className="px-2.5 py-1 text-xs" onClick={() => handleDeleteIndividual(fac.id)}>Remove</AdminButton>
+                            </div>
+                          </td>
+                        </tr>
+                      ))
+                    )}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </Card>
+        </div>
+
+        {/* Import & Tools: Order 2 on mobile, Order 1 on Desktop */}
+        <div className="order-2 lg:order-1 lg:col-span-1 space-y-6">
+          <Card className="flex flex-col items-center justify-center p-5 sm:p-8 border-dashed text-center">
             {uploading ? (
                 <Loader2 className="h-8 w-8 text-primary mb-3 animate-spin" />
             ) : (
                 <UploadCloud className="h-8 w-8 text-primary mb-3" />
             )}
-            <h3 className="font-semibold">Import Faculty Data</h3>
+            <h3 className="font-semibold text-foreground">Import Faculty Data</h3>
             <p className="text-xs text-muted-foreground mt-1 mb-4">
               Upload XLSX or CSV containing faculty names and initials.
             </p>
@@ -272,132 +485,23 @@ export function FacultyPanel({ role }: { role: AdminRole }) {
             </div>
           </Card>
           
-          <Card>
-            <h3 className="font-semibold text-sm mb-3">Identity Resolution</h3>
-            <p className="text-xs text-muted-foreground mb-4">
+          <Card className="p-4 sm:p-5">
+            <h3 className="font-semibold text-sm mb-2 text-foreground">Identity Resolution</h3>
+            <p className="text-xs text-muted-foreground leading-relaxed">
               When a routine refers to initials, the system maps them automatically to the full name you upload here.
             </p>
-          </Card>
-        </div>
-
-        <div className="lg:col-span-2">
-          <Card className="h-full">
-            <div className="flex flex-col gap-4 mb-6">
-              <div className="flex flex-wrap items-center gap-3">
-                <div className="relative flex-1 min-w-[200px]">
-                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                  <input 
-                    type="text" 
-                    placeholder="Search faculty..."
-                    className="w-full pl-9 pr-4 py-2 text-sm bg-secondary/30 border border-border rounded-lg"
-                    value={search}
-                    onChange={e => setSearch(e.target.value)}
-                  />
-                </div>
-                <select
-                  className="py-2 px-3 text-sm bg-secondary/30 border border-border rounded-lg"
-                  value={filterDept}
-                  onChange={e => setFilterDept(e.target.value)}
-                >
-                  <option value="">All Departments</option>
-                  {departments.map(d => (
-                    <option key={d.id} value={d.id}>{formatDeptName(d)}</option>
-                  ))}
-                </select>
-              </div>
-              
-              <div className="flex flex-wrap items-center justify-between gap-3 bg-secondary/20 p-3 rounded-lg border border-border">
-                <div className="flex flex-wrap items-center gap-2">
-                  <AdminButton onClick={openAddModal}>Add Manual</AdminButton>
-                  <AdminButton variant="secondary" onClick={handleExportCSV}>
-                    Export CSV
-                  </AdminButton>
-                  <AdminButton variant="secondary" onClick={handleSyncDesignations} disabled={syncing}>
-                    {syncing ? <Loader2 className="h-4 w-4 animate-spin inline mr-1" /> : null}
-                    Sync Missing Designations
-                  </AdminButton>
-                </div>
-                {selectedFaculties.size > 0 && (
-                  <div className="flex items-center gap-3">
-                    <span className="text-sm text-muted-foreground font-medium">{selectedFaculties.size} selected</span>
-                    <AdminButton variant="danger" onClick={handleDeleteSelected}>
-                      Delete Selected
-                    </AdminButton>
-                  </div>
-                )}
-              </div>
-            </div>
-            
-            <div className="rounded-lg border border-border overflow-hidden">
-              <table className="w-full text-left text-sm">
-                <thead className="bg-secondary/50">
-                  <tr>
-                    <th className="px-4 py-3 font-medium w-12">
-                      <input 
-                        type="checkbox" 
-                        className="rounded border-border text-primary focus:ring-primary"
-                        checked={filtered.length > 0 && selectedFaculties.size === filtered.length}
-                        onChange={handleSelectAll}
-                      />
-                    </th>
-                    <th className="px-4 py-3 font-medium">Name & Details</th>
-                    <th className="px-4 py-3 font-medium">Initial</th>
-                    <th className="px-4 py-3 font-medium">Dept</th>
-                    <th className="px-4 py-3 font-medium text-right">Actions</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-border">
-                  {loading ? (
-                    <tr>
-                      <td colSpan={5} className="px-4 py-8 text-center text-muted-foreground">
-                        Loading...
-                      </td>
-                    </tr>
-                  ) : filtered.length === 0 ? (
-                    <tr>
-                      <td colSpan={5} className="px-4 py-8 text-center text-muted-foreground">
-                        No faculty found.
-                      </td>
-                    </tr>
-                  ) : (
-                    filtered.map(fac => (
-                      <tr key={fac.id} className={`hover:bg-secondary/20 ${selectedFaculties.has(fac.id) ? 'bg-primary/5' : ''}`}>
-                        <td className="px-4 py-3">
-                          <input 
-                            type="checkbox" 
-                            className="rounded border-border text-primary focus:ring-primary"
-                            checked={selectedFaculties.has(fac.id)}
-                            onChange={() => handleSelect(fac.id)}
-                          />
-                        </td>
-                        <td className="px-4 py-3">
-                          <div className="font-medium">{fac.name} {fac.designation && <span className="text-muted-foreground font-normal text-xs ml-1">({fac.designation})</span>}</div>
-                          <div className="text-xs text-muted-foreground">{fac.email} {fac.number && `• ${fac.number}`}</div>
-                        </td>
-                        <td className="px-4 py-3 font-mono text-xs">{fac.initial}</td>
-                        <td className="px-4 py-3">{fac.department}</td>
-                        <td className="px-4 py-3 text-right flex justify-end gap-2">
-                          <AdminButton variant="secondary" className="px-3" onClick={() => openEditModal(fac)}>Edit</AdminButton>
-                          <AdminButton variant="danger" className="px-3" onClick={() => handleDeleteIndividual(fac.id)}>Remove</AdminButton>
-                        </td>
-                      </tr>
-                    ))
-                  )}
-                </tbody>
-              </table>
-            </div>
           </Card>
         </div>
       </div>
 
       {modalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-          <Card className="w-full max-w-md space-y-4">
-            <h2 className="text-lg font-bold">{editingFac ? "Edit Faculty" : "Add Faculty"}</h2>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-3 sm:p-4">
+          <Card className="w-full max-w-md max-h-[90vh] overflow-y-auto space-y-4 p-4 sm:p-6 shadow-2xl border-border bg-card">
+            <h2 className="text-lg font-bold text-foreground">{editingFac ? "Edit Faculty" : "Add Faculty"}</h2>
             <div className="space-y-3">
               <Field label="Name" value={formData.name} onChange={v => setFormData({...formData, name: v})} />
               <Field label="Initial" value={formData.initial} onChange={v => setFormData({...formData, initial: v})} />
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <Field label="Designation" value={formData.designation} onChange={v => setFormData({...formData, designation: v})} />
                 <SelectField 
                   label="Department" 
@@ -406,12 +510,12 @@ export function FacultyPanel({ role }: { role: AdminRole }) {
                   options={departments.map(d => ({ label: formatDeptName(d), value: d.id }))} 
                 />
               </div>
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <Field label="Email" value={formData.email} onChange={v => setFormData({...formData, email: v})} />
                 <Field label="Phone Number" value={formData.number} onChange={v => setFormData({...formData, number: v})} />
               </div>
             </div>
-            <div className="flex justify-end gap-2 pt-2">
+            <div className="flex justify-end gap-2 pt-2 border-t border-border/40">
               <AdminButton variant="ghost" onClick={() => setModalOpen(false)}>Cancel</AdminButton>
               <AdminButton onClick={handleSave}>Save</AdminButton>
             </div>

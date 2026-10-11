@@ -1,12 +1,12 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { SiteHeader } from "@/components/SiteHeader";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Heart, Search, Phone, Calendar as CalendarIcon, MapPin, Loader2, Plus } from "lucide-react";
+import Link from "next/link";
+import { Heart, Search, Phone, Calendar as CalendarIcon, MapPin, Loader2, Plus, ArrowLeft } from "lucide-react";
 import { db } from "@/lib/firebase";
 import { ref, onValue, push, set } from "firebase/database";
 import { toast } from "sonner";
@@ -127,25 +127,30 @@ export default function BloodDonorsPage() {
     <div className="min-h-screen bg-background pb-20">
       <main className="container mx-auto max-w-3xl px-4 py-8 space-y-6">
         
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
-          <div className="flex flex-col gap-2">
-            <h1 className="text-3xl font-bold tracking-tight text-red-500 flex items-center gap-2">
-              <Heart className="h-8 w-8 fill-red-500" />
-              Blood Donors
-            </h1>
-            <p className="text-muted-foreground">Find a donor or register to help others in need.</p>
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+          <div className="flex items-center gap-3">
+            <Link href="/menu" className="w-10 h-10 flex items-center justify-center rounded-full bg-secondary/60 hover:bg-secondary text-foreground transition-all active:scale-95 shrink-0">
+              <ArrowLeft className="w-5 h-5" />
+            </Link>
+            <div className="flex flex-col gap-0.5">
+              <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-red-500 flex items-center gap-2">
+                <Heart className="h-7 w-7 fill-red-500" />
+                Blood Donors
+              </h1>
+              <p className="text-xs sm:text-sm text-muted-foreground">Find a donor or register to help others in need.</p>
+            </div>
           </div>
 
           <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
             <DialogTrigger asChild>
-              <Button className="bg-red-500 hover:bg-red-600 text-white border-none shadow-[0_0_15px_rgba(239,68,68,0.3)]">
+              <Button className="w-full sm:w-auto bg-red-500 hover:bg-red-600 text-white font-bold rounded-xl border-none shadow-[0_0_15px_rgba(239,68,68,0.25)] h-11 px-5">
                 <Plus className="mr-2 h-4 w-4" /> Register as Donor
               </Button>
             </DialogTrigger>
-            <DialogContent className="sm:max-w-[425px]">
+            <DialogContent className="w-[95vw] max-w-[440px] max-h-[90vh] overflow-y-auto rounded-3xl p-5 sm:p-6 bg-card border-border shadow-2xl">
               <DialogHeader>
-                <DialogTitle>Register as Blood Donor</DialogTitle>
-                <DialogDescription>
+                <DialogTitle className="text-xl font-bold text-foreground">Register as Blood Donor</DialogTitle>
+                <DialogDescription className="text-xs sm:text-sm text-muted-foreground">
                   Your information will be visible to DIU students looking for blood.
                 </DialogDescription>
               </DialogHeader>

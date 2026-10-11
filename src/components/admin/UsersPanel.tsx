@@ -204,16 +204,17 @@ const UserAvatar = ({ user }: { user: any }) => {
 };
 
   const renderUsersTable = (users: any[], roleName: string) => (
-    <div className="rounded-md border overflow-x-auto">
-      <Table>
-        <TableHeader>
-          <TableRow className="bg-muted/50">
-            <TableHead>User / Email</TableHead>
-            <TableHead>UID</TableHead>
-            <TableHead>Created At</TableHead>
-            <TableHead>Last Sign-In</TableHead>
-          </TableRow>
-        </TableHeader>
+    <div className="rounded-xl border border-border/80 overflow-hidden bg-card">
+      <div className="overflow-x-auto">
+        <Table className="min-w-[580px]">
+          <TableHeader>
+            <TableRow className="bg-muted/50">
+              <TableHead className="w-[220px]">User / Email</TableHead>
+              <TableHead>UID</TableHead>
+              <TableHead>Created At</TableHead>
+              <TableHead>Last Sign-In</TableHead>
+            </TableRow>
+          </TableHeader>
         <TableBody>
           {users.length === 0 ? (
             <TableRow>
@@ -253,6 +254,7 @@ const UserAvatar = ({ user }: { user: any }) => {
           )}
         </TableBody>
       </Table>
+      </div>
     </div>
   );
 
@@ -294,25 +296,38 @@ const UserAvatar = ({ user }: { user: any }) => {
         </CardHeader>
         <CardContent className="p-0 sm:p-6 sm:pt-4">
           <Tabs defaultValue="admins" className="w-full">
-            <TabsList className="grid w-full grid-cols-4 mb-4">
-              <TabsTrigger value="admins" className="gap-2"><ShieldCheck className="w-4 h-4" /> Admins</TabsTrigger>
-              <TabsTrigger value="faculty" className="gap-2"><GraduationCap className="w-4 h-4" /> Faculty</TabsTrigger>
-              <TabsTrigger value="cr" className="gap-2"><UsersIcon className="w-4 h-4" /> CRs</TabsTrigger>
-              <TabsTrigger value="other" className="gap-2"><Clock className="w-4 h-4" /> Other</TabsTrigger>
+            <TabsList className="grid w-full grid-cols-4 mb-4 h-auto p-1 bg-muted/60">
+              <TabsTrigger value="admins" className="gap-1 sm:gap-2 text-xs sm:text-sm py-2 px-1">
+                <ShieldCheck className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+                <span>Admins</span>
+              </TabsTrigger>
+              <TabsTrigger value="faculty" className="gap-1 sm:gap-2 text-xs sm:text-sm py-2 px-1">
+                <GraduationCap className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+                <span>Faculty</span>
+              </TabsTrigger>
+              <TabsTrigger value="cr" className="gap-1 sm:gap-2 text-xs sm:text-sm py-2 px-1">
+                <UsersIcon className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+                <span>CRs</span>
+              </TabsTrigger>
+              <TabsTrigger value="other" className="gap-1 sm:gap-2 text-xs sm:text-sm py-2 px-1">
+                <Clock className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+                <span>Other</span>
+              </TabsTrigger>
             </TabsList>
 
             {/* ADMINS TAB */}
             <TabsContent value="admins" className="mt-0">
-              <div className="rounded-md border overflow-x-auto">
-                <Table>
-                  <TableHeader>
-                    <TableRow className="bg-muted/50">
-                      <TableHead>User / Email</TableHead>
-                      <TableHead>Role & Access</TableHead>
-                      <TableHead>Departments</TableHead>
-                      <TableHead className="text-right">Actions</TableHead>
-                    </TableRow>
-                  </TableHeader>
+              <div className="rounded-xl border border-border/80 overflow-hidden bg-card">
+                <div className="overflow-x-auto">
+                  <Table className="min-w-[620px]">
+                    <TableHeader>
+                      <TableRow className="bg-muted/50">
+                        <TableHead className="w-[220px]">User / Email</TableHead>
+                        <TableHead>Role & Access</TableHead>
+                        <TableHead>Departments</TableHead>
+                        <TableHead className="text-right">Actions</TableHead>
+                      </TableRow>
+                    </TableHeader>
                   <TableBody>
                     {admins.filter(a => (a.email || "").toLowerCase().includes(searchQuery.toLowerCase())).length === 0 ? (
                       <TableRow>
@@ -381,6 +396,7 @@ const UserAvatar = ({ user }: { user: any }) => {
                     )}
                   </TableBody>
                 </Table>
+                </div>
               </div>
             </TabsContent>
 
@@ -410,7 +426,7 @@ const UserAvatar = ({ user }: { user: any }) => {
 
       {/* Add / Edit Admin Modal */}
       <Dialog open={isAddModalOpen} onOpenChange={setIsAddModalOpen}>
-        <DialogContent className="sm:max-w-md md:max-w-lg max-h-[90vh] overflow-y-auto">
+        <DialogContent className="w-[95vw] max-w-lg max-h-[90vh] overflow-y-auto p-4 sm:p-6 rounded-2xl">
           <form onSubmit={handleSubmit}>
             <DialogHeader>
               <DialogTitle>{isEditMode ? "Edit Administrator" : "Add New Administrator"}</DialogTitle>
@@ -489,7 +505,7 @@ const UserAvatar = ({ user }: { user: any }) => {
                     <p className="text-sm text-muted-foreground">
                       Select which departments this user can manage routines for.
                     </p>
-                    <div className="grid grid-cols-2 gap-2 mt-3">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-3">
                       {departments.map((dept) => (
                         <div key={dept.id} className="flex items-center space-x-2 bg-background p-2 rounded border">
                           <Switch 

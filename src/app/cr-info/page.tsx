@@ -121,10 +121,11 @@ export default function CRInfoPage() {
         <motion.div 
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="grid grid-cols-3 gap-2 sm:gap-4 items-center bg-card/40 backdrop-blur-xl p-2 sm:p-3 rounded-3xl border border-border/50 shadow-sm"
+          className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-4 items-center bg-card/60 backdrop-blur-xl p-3 sm:p-4 rounded-3xl border border-border/50 shadow-sm"
         >
           <FilterSelect 
             label="Department"
+            className="col-span-2 sm:col-span-1"
             value={selectedDeptId}
             onValueChange={(val: string) => {
               setSelectedDeptId(val);
@@ -132,7 +133,7 @@ export default function CRInfoPage() {
               setSelectedSection("All");
             }}
             options={departments.map(d => ({ value: d.id, label: `${d.shortName || d.id} - ${d.name}` }))}
-            displayValue={(departments.find(d => d.id === selectedDeptId)?.shortName || selectedDeptId).toUpperCase()}
+            displayValue={(departments.find(d => d.id === selectedDeptId)?.name || selectedDeptId).toUpperCase()}
           />
           <FilterSelect 
             label="Batch"
@@ -213,17 +214,17 @@ export default function CRInfoPage() {
   );
 }
 
-function FilterSelect({ label, value, onValueChange, options, displayValue, disabled }: any) {
+function FilterSelect({ label, value, onValueChange, options, displayValue, disabled, className = "" }: any) {
   return (
-    <div className="bg-secondary/40 rounded-[20px] border border-border/40 flex flex-col items-center justify-center p-1 sm:p-2 transition-colors hover:bg-secondary/60">
+    <div className={`bg-secondary/40 rounded-[20px] border border-border/40 flex flex-col items-center justify-center p-2 sm:p-2.5 transition-colors hover:bg-secondary/60 ${className}`}>
       <span className="text-muted-foreground text-[10px] sm:text-xs font-semibold uppercase tracking-wider mb-0.5">{label}</span>
       <Select value={value} onValueChange={onValueChange} disabled={disabled}>
-        <SelectTrigger className="h-7 sm:h-8 w-full bg-transparent border-none shadow-none text-foreground text-xs sm:text-sm font-bold focus:ring-0 px-1 sm:px-2 flex justify-center">
-          <span className="truncate block text-center max-w-[80px] sm:max-w-[120px]">
+        <SelectTrigger className="h-7 sm:h-8 w-full bg-transparent border-none shadow-none text-foreground text-xs sm:text-sm font-bold focus:ring-0 px-2 flex justify-center">
+          <span className="truncate block text-center max-w-[220px] sm:max-w-[130px]">
             {displayValue}
           </span>
         </SelectTrigger>
-        <SelectContent className="bg-background/95 backdrop-blur-xl border-border/50">
+        <SelectContent className="bg-background/95 backdrop-blur-xl border-border/50 max-h-72">
           {options.map((opt: any) => (
             <SelectItem key={opt.value} value={opt.value} className="cursor-pointer focus:bg-primary/10 rounded-lg my-1">
               {opt.label}
