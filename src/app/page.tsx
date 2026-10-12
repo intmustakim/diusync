@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Code2, Search, Building2, LayoutGrid, ArrowRight, CalendarClock, ShieldCheck, Smartphone, Zap, UserCircle2, Bookmark, GraduationCap, Sparkles } from "lucide-react";
+import { Code2, Search, Building2, LayoutGrid, ArrowRight, CalendarClock, ShieldCheck, Smartphone, Zap, UserCircle2, Bookmark, GraduationCap, Sparkles, BookOpen, Compass } from "lucide-react";
 
 import { Carousel, CarouselContent, CarouselItem } from "@/components/ui/carousel";
 import { useTrackVisit } from "@/lib/analytics";
@@ -120,16 +120,252 @@ export default function Home() {
               <rect width="100%" height="100%" fill="url(#hero-dashed-grid)" />
             </svg>
 
-            {/* Floating background icon doodles brought towards the middle content */}
-            <div className="hidden md:block absolute left-[8%] lg:left-[15%] xl:left-[20%] top-12 space-y-8 opacity-[0.08] dark:opacity-[0.12] pointer-events-none">
-              <Code2 className="w-7 h-7 text-blue-500 rotate-[-12deg]" />
-              <Search className="w-8 h-8 text-primary rotate-[8deg] translate-x-3" />
-              <CalendarClock className="w-7 h-7 text-emerald-500 rotate-[-6deg]" />
-            </div>
-            <div className="hidden md:block absolute right-[8%] lg:right-[15%] xl:right-[20%] top-12 space-y-8 opacity-[0.08] dark:opacity-[0.12] pointer-events-none">
-              <LayoutGrid className="w-7 h-7 text-primary rotate-[14deg]" />
-              <ShieldCheck className="w-8 h-8 text-amber-500 rotate-[-10deg] -translate-x-3" />
-              <GraduationCap className="w-7 h-7 text-blue-500 rotate-[6deg]" />
+            {/* Scattered Organic Animated Icons across Hero Section */}
+            <div className="hidden md:block absolute inset-0 pointer-events-none z-0">
+              {/* Left Top Outer: Code2 */}
+              <motion.div
+                className="absolute top-[8%] left-[5%] xl:left-[8%]"
+                animate={{
+                  y: [0, -12, 0],
+                  rotate: [-14, 4, -14],
+                  x: [0, 4, 0],
+                }}
+                transition={{
+                  duration: 5.2,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                }}
+              >
+                <Code2 className="w-7 h-7 text-blue-500 opacity-30 dark:opacity-45" />
+              </motion.div>
+
+              {/* Left Top Inner (near title shoulder): Smartphone */}
+              <motion.div
+                className="absolute top-[14%] left-[16%] xl:left-[22%]"
+                animate={{
+                  y: [0, 10, 0],
+                  rotate: [6, -6, 6],
+                }}
+                transition={{
+                  duration: 4.4,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                  delay: 0.8,
+                }}
+              >
+                <Smartphone className="w-5 h-5 text-amber-400 opacity-25 dark:opacity-35" />
+              </motion.div>
+
+              {/* Left Upper-Mid: Search */}
+              <motion.div
+                className="absolute top-[28%] left-[9%] xl:left-[13%]"
+                animate={{
+                  y: [0, 14, 0],
+                  rotate: [8, 18, 8],
+                  x: [0, -5, 0],
+                }}
+                transition={{
+                  duration: 5.6,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                  delay: 0.3,
+                }}
+              >
+                <Search className="w-8 h-8 text-primary opacity-35 dark:opacity-50" />
+              </motion.div>
+
+              {/* Left Mid-Inner (beside subtitle): Sparkles */}
+              <motion.div
+                className="absolute top-[42%] left-[18%] xl:left-[24%]"
+                animate={{
+                  y: [0, -11, 0],
+                  rotate: [-8, 8, -8],
+                  scale: [1, 1.12, 1],
+                }}
+                transition={{
+                  duration: 4.8,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                  delay: 1.2,
+                }}
+              >
+                <Sparkles className="w-6 h-6 text-purple-400 opacity-35 dark:opacity-50" />
+              </motion.div>
+
+              {/* Left Mid-Outer: CalendarClock */}
+              <motion.div
+                className="absolute top-[56%] left-[6%] xl:left-[10%]"
+                animate={{
+                  y: [0, -13, 0],
+                  rotate: [-6, 6, -6],
+                }}
+                transition={{
+                  duration: 5.0,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                  delay: 1.5,
+                }}
+              >
+                <CalendarClock className="w-7 h-7 text-emerald-500 opacity-30 dark:opacity-45" />
+              </motion.div>
+
+              {/* Left Lower-Inner (beside search box/batch tags): BookOpen */}
+              <motion.div
+                className="absolute top-[68%] left-[15%] xl:left-[21%]"
+                animate={{
+                  y: [0, 12, 0],
+                  rotate: [4, -10, 4],
+                }}
+                transition={{
+                  duration: 4.6,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                  delay: 0.5,
+                }}
+              >
+                <BookOpen className="w-7 h-7 text-cyan-400 opacity-35 dark:opacity-50" />
+              </motion.div>
+
+              {/* Left Bottom-Outer (beside stats): Compass */}
+              <motion.div
+                className="absolute top-[82%] left-[8%] xl:left-[12%]"
+                animate={{
+                  y: [0, -10, 0],
+                  rotate: [-12, 6, -12],
+                  x: [0, 6, 0],
+                }}
+                transition={{
+                  duration: 5.4,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                  delay: 1.8,
+                }}
+              >
+                <Compass className="w-6 h-6 text-indigo-400 opacity-30 dark:opacity-40" />
+              </motion.div>
+
+              {/* Right Top Outer: LayoutGrid */}
+              <motion.div
+                className="absolute top-[9%] right-[6%] xl:right-[9%]"
+                animate={{
+                  y: [0, 11, 0],
+                  rotate: [14, 2, 14],
+                  x: [0, -4, 0],
+                }}
+                transition={{
+                  duration: 4.9,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                  delay: 0.2,
+                }}
+              >
+                <LayoutGrid className="w-7 h-7 text-primary opacity-35 dark:opacity-50" />
+              </motion.div>
+
+              {/* Right Top Inner (near title shoulder): UserCircle2 */}
+              <motion.div
+                className="absolute top-[16%] right-[16%] xl:right-[22%]"
+                animate={{
+                  y: [0, -8, 0],
+                  rotate: [-6, 6, -6],
+                }}
+                transition={{
+                  duration: 4.3,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                  delay: 0.7,
+                }}
+              >
+                <UserCircle2 className="w-5 h-5 text-sky-400 opacity-25 dark:opacity-35" />
+              </motion.div>
+
+              {/* Right Upper-Mid: ShieldCheck */}
+              <motion.div
+                className="absolute top-[30%] right-[10%] xl:right-[15%]"
+                animate={{
+                  y: [0, -14, 0],
+                  rotate: [-10, 4, -10],
+                  x: [0, 5, 0],
+                }}
+                transition={{
+                  duration: 5.3,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                  delay: 1.0,
+                }}
+              >
+                <ShieldCheck className="w-8 h-8 text-amber-500 opacity-35 dark:opacity-50" />
+              </motion.div>
+
+              {/* Right Mid-Inner (beside subtitle): Zap */}
+              <motion.div
+                className="absolute top-[44%] right-[18%] xl:right-[24%]"
+                animate={{
+                  y: [0, 12, 0],
+                  rotate: [6, -8, 6],
+                  scale: [1, 1.12, 1],
+                }}
+                transition={{
+                  duration: 5.1,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                  delay: 0.4,
+                }}
+              >
+                <Zap className="w-6 h-6 text-amber-400 opacity-35 dark:opacity-50" />
+              </motion.div>
+
+              {/* Right Mid-Outer: GraduationCap */}
+              <motion.div
+                className="absolute top-[58%] right-[7%] xl:right-[11%]"
+                animate={{
+                  y: [0, 10, 0],
+                  rotate: [8, 18, 8],
+                }}
+                transition={{
+                  duration: 4.7,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                  delay: 1.4,
+                }}
+              >
+                <GraduationCap className="w-7 h-7 text-blue-500 opacity-30 dark:opacity-45" />
+              </motion.div>
+
+              {/* Right Lower-Inner (beside search box/batch tags): Building2 */}
+              <motion.div
+                className="absolute top-[70%] right-[15%] xl:right-[21%]"
+                animate={{
+                  y: [0, -12, 0],
+                  rotate: [-6, 6, -6],
+                }}
+                transition={{
+                  duration: 5.0,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                  delay: 0.9,
+                }}
+              >
+                <Building2 className="w-7 h-7 text-emerald-400 opacity-35 dark:opacity-50" />
+              </motion.div>
+
+              {/* Right Bottom-Outer (beside stats): Bookmark */}
+              <motion.div
+                className="absolute top-[84%] right-[8%] xl:right-[13%]"
+                animate={{
+                  y: [0, 11, 0],
+                  rotate: [10, -6, 10],
+                  x: [0, -5, 0],
+                }}
+                transition={{
+                  duration: 4.5,
+                  repeat: Infinity,
+                  ease: "easeInOut",
+                  delay: 1.9,
+                }}
+              >
+                <Bookmark className="w-6 h-6 text-rose-400 opacity-30 dark:opacity-40" />
+              </motion.div>
             </div>
           </div>
 
