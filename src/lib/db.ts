@@ -22,6 +22,8 @@ import type {
   MenuSection,
   MenuLink,
   Note,
+  ContactMessage,
+  PromotionRequest,
 } from "./types";
 import { dayIndex, sortBatches, sortSections, timeToMinutes } from "./normalize";
 import { DEFAULT_DEPARTMENT, type Department } from "./departments";
@@ -516,6 +518,17 @@ export function useContributors(): { contributors: Contributor[]; loading: boole
   return { contributors, loading };
 }
 
+export function useContactMessages(): { messages: ContactMessage[]; loading: boolean } {
+  const { data, loading } = useDbValue<Record<string, Omit<ContactMessage, "id">>>("contactMessages");
+  const messages = useMemo(() => {
+    if (!data) return [];
+    return Object.entries(data)
+      .map(([id, value]) => ({ ...value, id }) as ContactMessage)
+      .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+  }, [data]);
+  return { messages, loading };
+}
+
 export function useClasses(
   versionId: string | null,
   batch: string | null,
@@ -684,6 +697,20 @@ export function useNotes(deviceId: string | null): {
       .sort((a, b) => b.updatedAt - a.updatedAt);
   }, [data]);
   return { notes, loading };
+}
+
+export function usePromotionRequests(): {
+  requests: PromotionRequest[];
+  loading: boolean;
+} {
+  const { data, loading } = useDbValue<Record<string, PromotionRequest>>("promotionRequests");
+  const requests = useMemo(() => {
+    if (!data) return [];
+    return Object.entries(data)
+      .map(([id, value]) => ({ ...(value as object), id }) as PromotionRequest)
+      .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+  }, [data]);
+  return { requests, loading };
 }
 
 export const dbWrite = {
@@ -870,5 +897,71 @@ export const dbWrite = {
   },
   deleteCourseMappings: (departmentId: string) => {
     return remove(ref(db, `courses/${departmentId}`));
+  },
+
+  saveContactMessage: (msg: Omit<ContactMessage, "id"> & { id?: string }) => {
+    const id = msg.id || (push(ref(db, "contactMessages")).key as string);
+    const { id: _, ...rest } = msg;
+    void _;
+
+    const clean = Object.fromEntries(
+      Object.entries({
+        ...rest,
+        id,
+        createdAt: rest.createdAt || Date.now(),
+        read: rest.read ?? false,
+      }).map(([key, value]) => [key, value === undefined ? null : value])
+    );
+
+    return set(ref(db, `contactMessages/${id}`), clean);
+  },
+  deleteContactMessage: (id: string) => remove(ref(db, `contactMessages/${id}`)),
+  markContactMessageRead: (id: string, read: boolean = true) =>
+    update(ref(db, `contactMessages/${id}`), { read }),
+
+  savePromotionRequest: (
+    req: Omit<PromotionRequest, "id"> & { id?: string }
+  ) => {
+    const id = req.id || (push(ref(db, "promotionRequests")).key as string);
+    const { id: _, ...rest } = req;
+    void _;
+
+    const clean = Object.fromEntries(
+      Object.entries({
+        ...rest,
+        id,
+        status: rest.status || "pending",
+        createdAt: rest.createdAt || Date.now(),
+      }).map(([key, value]) => [key, value === undefined ? null : value])
+    );
+
+    return set(ref(db, `promotionRequests/${id}`), clean);
+  },
+  updatePromotionRequestStatus: (
+    id: string,
+    status: PromotionRequest["status"]
+  ) =>
+    update(ref(db, `promotionRequests/${id}`), {
+      status,
+      reviewedAt: Date.now(),
+    }),
+  deletePromotionRequest: (id: string) =>
+    remove(ref(db, `promotionRequests/${id}`)),
+  approveAndLaunchPromotion: async (req: PromotionRequest) => {
+    await update(ref(db, `promotionRequests/${req.id}`), {
+      status: "approved",
+      reviewedAt: Date.now(),
+    });
+    // Immediately apply to active homepage banner
+    await update(ref(db, "siteConfig/promotion"), {
+      enabled: true,
+      imageUrl: req.imageUrl || "",
+      title: req.brandName,
+      description: req.notes || `Official promotion for ${req.brandName}`,
+      buttonText: "Visit " + req.brandName,
+      buttonLink: req.websiteUrl || "",
+      primaryBadge: "Campus Partner",
+      secondaryBadge: req.packageName || "Sponsored",
+    });
   },
 };

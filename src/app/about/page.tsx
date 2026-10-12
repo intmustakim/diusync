@@ -1,9 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { useTrackVisit } from "@/lib/analytics";
 import { SiteFooter } from "@/components/SiteFooter";
 import { useSiteConfig, useContributors } from "@/lib/db";
-import { Brain, Search, Shield, Code, Briefcase, ExternalLink, Info, BookOpen, Map, Settings, Bell, Download, MonitorSmartphone, GraduationCap, CalendarClock, UserCheck, Droplet, Calculator, Link as LinkIcon } from "lucide-react";
+import { Brain, Search, Shield, Code, Briefcase, ExternalLink, Info, BookOpen, Map, Settings, Bell, Download, MonitorSmartphone, GraduationCap, CalendarClock, UserCheck, Droplet, Calculator, Users, Link as LinkIcon } from "lucide-react";
 import { useMinLoadingTime } from "@/hooks/use-min-loading-time";
 import { PageLoader } from "@/components/PageLoader";
 
@@ -260,241 +261,58 @@ export default function About() {
           </div>
         </section>
 
-        {/* Developers & Contributors Section */}
-        <section className="border-t border-border/40 bg-secondary/10 py-20">
+        {/* Developers & Contributors Preview Section */}
+        <section id="contributors" className="border-t border-border/40 bg-secondary/10 py-16 sm:py-20">
           <div className="mx-auto max-w-5xl px-4">
-            <div className="text-center mb-12">
-              <h2 className="text-3xl font-bold tracking-tight mb-4">Developers & Contributors</h2>
-              <p className="text-muted-foreground max-w-xl mx-auto">
-                Meet the passionate people who built and maintain this platform for the students.
-              </p>
-            </div>
-
-            <div className="grid gap-10 max-w-5xl mx-auto mb-16">
-              {/* Lead Developer Cards (Dynamic) */}
-              {contributors.filter(c => c.isLead && c.active !== false).map(lead => (
-                <div key={lead.id} className="relative w-full max-w-4xl mx-auto col-span-full group">
-                  <div className="bg-card/40 backdrop-blur-xl border border-border/50 hover:border-primary/30 rounded-3xl p-8 sm:p-12 shadow-sm hover:shadow-md transition-all duration-500 flex flex-col md:flex-row items-center md:items-start gap-8 sm:gap-12">
-                    {/* Image Section */}
-                    <div className="relative shrink-0">
-                      <div className="h-40 w-40 sm:h-48 sm:w-48 rounded-full overflow-hidden border-4 border-border/50 bg-secondary group-hover:border-primary/30 transition-colors duration-500">
-                        <img src={lead.imageUrl || "https://mustakim.iam.bd/assets/images/profile.jpg"} alt={lead.name} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" 
-                          onError={(e) => {
-                            (e.target as HTMLImageElement).src = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23ccc"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>';
-                          }}
-                        />
-                      </div>
-                    </div>
-
-                    {/* Content Section */}
-                    <div className="flex-1 text-center md:text-left flex flex-col justify-center pt-2">
-                      <div className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-semibold tracking-wider uppercase mb-4 w-fit mx-auto md:mx-0">
-                        {lead.role || "Lead Developer & UI/UX"}
-                      </div>
-                      
-                      <h3 className="text-3xl sm:text-4xl font-bold mb-3 text-foreground tracking-tight">
-                        {lead.name}
-                      </h3>
-                      
-                      {(lead.department || lead.batch) && (
-                        <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 mb-5 text-sm text-muted-foreground font-medium">
-                          {lead.department && <span>{lead.department}</span>}
-                          {lead.department && lead.batch && <span>•</span>}
-                          {lead.batch && <span>Batch {lead.batch}</span>}
-                        </div>
-                      )}
-                      
-                      <p className="text-base text-muted-foreground mb-8 leading-relaxed max-w-2xl">
-                        {lead.description || "Passionate frontend developer. Specializing in HTML, CSS & JS, transforming complex ideas into simple, beautiful, user-friendly designs."}
-                      </p>
-                      
-                      <div className="flex flex-wrap items-center justify-center md:justify-start gap-6 mt-auto">
-                        {lead.linkedinUrl && (
-                          <a href={lead.linkedinUrl} target="_blank" rel="noreferrer" className="flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-[#0077b5] transition-colors">
-                            <Briefcase className="h-4 w-4" /> LinkedIn
-                          </a>
-                        )}
-                        {lead.githubUrl && (
-                          <a href={lead.githubUrl} target="_blank" rel="noreferrer" className="flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
-                            <Code className="h-4 w-4" /> GitHub
-                          </a>
-                        )}
-                        {lead.portfolioUrl && (
-                          <a href={lead.portfolioUrl} target="_blank" rel="noreferrer" className="flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-primary transition-colors">
-                            <ExternalLink className="h-4 w-4" /> Portfolio
-                          </a>
-                        )}
-                      </div>
-                    </div>
-                  </div>
+            <div className="relative overflow-hidden rounded-3xl border border-border/70 bg-gradient-to-br from-card via-card/90 to-primary/5 p-8 sm:p-12 shadow-sm flex flex-col md:flex-row items-center justify-between gap-8">
+              <div className="max-w-xl text-center md:text-left space-y-3">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold uppercase tracking-wider">
+                  <Users className="h-3.5 w-3.5" />
+                  Community & Team
                 </div>
-              ))}
-            </div>
+                <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground">
+                  Developers & Contributors
+                </h2>
+                <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+                  Meet the passionate students, engineers, and mentors who built and maintain DIUSync. Check out their profiles, roles, and open source contributions on our dedicated page.
+                </p>
+              </div>
 
-            {/* Advisors Section */}
-            {contributors.filter(c => c.isAdvisor && c.active !== false).length > 0 && (
-              <div className="mb-20">
-                <div className="flex flex-col items-center justify-center mb-10">
-                    <div className="inline-flex items-center justify-center px-4 py-1.5 rounded-full bg-blue-500/10 text-blue-500 text-sm font-bold tracking-widest uppercase mb-4 border border-blue-500/20 shadow-sm">
-                      Guidance & Mentorship
-                    </div>
-                  </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8 max-w-6xl mx-auto">
-                  {contributors.filter(c => c.isAdvisor && c.active !== false).map((advisor) => (
-                    <div key={advisor.id} className="group relative bg-card/40 backdrop-blur-2xl border border-border/50 hover:border-blue-500/50 rounded-3xl p-8 shadow-lg hover:shadow-2xl hover:shadow-blue-500/20 transition-all duration-500 overflow-hidden flex flex-col items-center text-center transform hover:-translate-y-2">
-                      <div className="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-blue-400 via-blue-500 to-indigo-500 opacity-80 group-hover:opacity-100 transition-opacity" />
-                      <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
-                      
-                      <div className="relative mb-6">
-                        <div className="absolute inset-0 bg-blue-500/20 rounded-full blur-[25px] scale-125 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                        <div className="relative h-28 w-28 sm:h-32 sm:w-32 rounded-full overflow-hidden border-4 border-background bg-secondary shadow-xl z-10 transition-transform duration-500 group-hover:-translate-y-2 group-hover:shadow-2xl ring-4 ring-blue-500/10 group-hover:ring-blue-500/30">
-                          {advisor.imageUrl ? (
-                            <img src={advisor.imageUrl} alt={advisor.name} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
-                          ) : (
-                            <div className="h-full w-full flex items-center justify-center text-4xl font-black text-muted-foreground bg-secondary/50">
-                              {(advisor.name || "?").charAt(0).toUpperCase()}
-                            </div>
-                          )}
-                        </div>
-                      </div>
-                      
-                      <div className="relative z-10 w-full flex-1 flex flex-col">
-                        <div className="mb-4">
-                          <span className="inline-block px-3 py-1 rounded-full bg-blue-500/10 text-blue-500 text-xs font-bold tracking-widest uppercase shadow-sm border border-blue-500/20 backdrop-blur-sm group-hover:bg-blue-500 group-hover:text-white transition-colors duration-500">
-                            {advisor.role || "Advisor"}
-                          </span>
-                        </div>
-                        
-                        <h3 className="text-2xl sm:text-3xl font-extrabold mb-1 text-foreground group-hover:text-blue-500 transition-colors tracking-tight">{advisor.name}</h3>
-                        {advisor.designation && (
-                          <p className="text-sm font-semibold text-blue-500/90 mb-4">{advisor.designation}</p>
-                        )}
-                        
-                        {(advisor.department || advisor.batch) && (
-                          <div className="flex flex-wrap items-center justify-center gap-2 mb-5">
-                            {advisor.department && (
-                              <span className="text-xs font-bold bg-secondary/80 text-secondary-foreground px-3 py-1 rounded-lg border border-border/50 shadow-sm">
-                                {advisor.department}
-                              </span>
-                            )}
-                            {advisor.batch && (
-                              <span className="text-xs font-bold bg-secondary/80 text-secondary-foreground px-3 py-1 rounded-lg border border-border/50 shadow-sm">
-                                Batch {advisor.batch}
-                              </span>
-                            )}
+              <div className="flex flex-col sm:flex-row items-center gap-5 shrink-0">
+                {/* Avatars Preview */}
+                {contributors.length > 0 && (
+                  <div className="flex -space-x-3 overflow-hidden p-1">
+                    {contributors.slice(0, 5).map((c, i) => (
+                      <div
+                        key={c.id || i}
+                        className="inline-block h-11 w-11 rounded-full ring-2 ring-background bg-secondary overflow-hidden shrink-0 shadow-xs"
+                      >
+                        {c.imageUrl ? (
+                          <img src={c.imageUrl} alt={c.name} className="h-full w-full object-cover" />
+                        ) : (
+                          <div className="h-full w-full flex items-center justify-center font-bold text-xs text-muted-foreground">
+                            {c.name.charAt(0).toUpperCase()}
                           </div>
                         )}
-
-                        {advisor.description && (
-                          <p className="text-sm text-muted-foreground/80 mb-8 leading-relaxed line-clamp-3 font-medium">
-                            {advisor.description}
-                          </p>
-                        )}
-                        
-                        <div className="flex items-center justify-center gap-4 mt-auto pt-6 border-t border-border/40">
-                          {advisor.githubUrl && (
-                            <a href={advisor.githubUrl} target="_blank" rel="noreferrer" className="flex items-center justify-center h-11 w-11 bg-secondary/50 text-muted-foreground hover:text-foreground hover:bg-secondary border border-transparent hover:border-border rounded-full transition-all hover:-translate-y-1 hover:shadow-md">
-                              <Code className="h-5 w-5" />
-                            </a>
-                          )}
-                          {advisor.linkedinUrl && (
-                            <a href={advisor.linkedinUrl} target="_blank" rel="noreferrer" className="flex items-center justify-center h-11 w-11 bg-[#0077b5]/5 text-[#0077b5] hover:bg-[#0077b5]/10 border border-transparent hover:border-[#0077b5]/20 rounded-full transition-all hover:-translate-y-1 hover:shadow-md">
-                              <Briefcase className="h-5 w-5" />
-                            </a>
-                          )}
-                          {advisor.portfolioUrl && (
-                            <a href={advisor.portfolioUrl} target="_blank" rel="noreferrer" className="flex items-center justify-center h-11 w-11 bg-blue-500/5 text-blue-500 hover:bg-blue-500/10 border border-transparent hover:border-blue-500/20 rounded-full transition-all hover:-translate-y-1 hover:shadow-md">
-                              <ExternalLink className="h-5 w-5" />
-                            </a>
-                          )}
-                        </div>
                       </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {/* Dynamic Contributors (excluding leads and advisors) */}
-            {contributors.filter(c => !c.isLead && !c.isAdvisor && c.active !== false).length > 0 && (
-              <div className="mb-12">
-                <div className="flex flex-col items-center justify-center mb-10">
-                    <div className="inline-flex items-center justify-center px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-bold tracking-widest uppercase mb-4 border border-primary/20 shadow-sm">
-                      Amazing Team
-                    </div>
+                    ))}
+                    {contributors.length > 5 && (
+                      <div className="inline-flex h-11 w-11 rounded-full ring-2 ring-background bg-primary/15 text-primary items-center justify-center text-xs font-bold shrink-0">
+                        +{contributors.length - 5}
+                      </div>
+                    )}
                   </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8 max-w-6xl mx-auto">
-                  {contributors.filter(c => !c.isLead && !c.isAdvisor && c.active !== false).map((contributor) => (
-                    <div key={contributor.id} className="group relative bg-card/40 backdrop-blur-2xl border border-border/50 hover:border-primary/50 rounded-3xl p-8 shadow-lg hover:shadow-2xl hover:shadow-primary/20 transition-all duration-500 overflow-hidden flex flex-col items-center text-center transform hover:-translate-y-2">
-                      <div className="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-primary/80 via-primary to-purple-500 opacity-80 group-hover:opacity-100 transition-opacity" />
-                      <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
-                      
-                      <div className="relative mb-6">
-                        <div className="absolute inset-0 bg-primary/20 rounded-full blur-[25px] scale-125 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                        <div className="relative h-28 w-28 sm:h-32 sm:w-32 rounded-full overflow-hidden border-4 border-background bg-secondary shadow-xl z-10 transition-transform duration-500 group-hover:-translate-y-2 group-hover:shadow-2xl ring-4 ring-primary/10 group-hover:ring-primary/30">
-                          {contributor.imageUrl ? (
-                            <img src={contributor.imageUrl} alt={contributor.name} className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" />
-                          ) : (
-                            <div className="h-full w-full flex items-center justify-center text-4xl font-black text-muted-foreground bg-secondary/50">
-                              {(contributor.name || "?").charAt(0).toUpperCase()}
-                            </div>
-                          )}
-                        </div>
-                      </div>
-                      
-                      <div className="relative z-10 w-full flex-1 flex flex-col">
-                        <div className="mb-4">
-                          <span className="inline-block px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold tracking-widest uppercase shadow-sm border border-primary/20 backdrop-blur-sm group-hover:bg-primary group-hover:text-primary-foreground transition-colors duration-500">
-                            {contributor.role}
-                          </span>
-                        </div>
-                        
-                        <h3 className="text-2xl sm:text-3xl font-extrabold mb-3 text-foreground group-hover:text-primary transition-colors tracking-tight">{contributor.name}</h3>
-                        
-                        {(contributor.department || contributor.batch) && (
-                          <div className="flex flex-wrap items-center justify-center gap-2 mb-5">
-                            {contributor.department && (
-                              <span className="text-xs font-bold bg-secondary/80 text-secondary-foreground px-3 py-1 rounded-lg border border-border/50 shadow-sm">
-                                {contributor.department}
-                              </span>
-                            )}
-                            {contributor.batch && (
-                              <span className="text-xs font-bold bg-secondary/80 text-secondary-foreground px-3 py-1 rounded-lg border border-border/50 shadow-sm">
-                                Batch {contributor.batch}
-                              </span>
-                            )}
-                          </div>
-                        )}
+                )}
 
-                        {contributor.description && (
-                          <p className="text-sm text-muted-foreground/80 mb-8 leading-relaxed line-clamp-3 font-medium">
-                            {contributor.description}
-                          </p>
-                        )}
-                        
-                        <div className="flex items-center justify-center gap-4 mt-auto pt-6 border-t border-border/40">
-                          {contributor.githubUrl && (
-                            <a href={contributor.githubUrl} target="_blank" rel="noreferrer" className="flex items-center justify-center h-11 w-11 bg-secondary/50 text-muted-foreground hover:text-foreground hover:bg-secondary border border-transparent hover:border-border rounded-full transition-all hover:-translate-y-1 hover:shadow-md">
-                              <Code className="h-5 w-5" />
-                            </a>
-                          )}
-                          {contributor.linkedinUrl && (
-                            <a href={contributor.linkedinUrl} target="_blank" rel="noreferrer" className="flex items-center justify-center h-11 w-11 bg-[#0077b5]/5 text-[#0077b5] hover:bg-[#0077b5]/10 border border-transparent hover:border-[#0077b5]/20 rounded-full transition-all hover:-translate-y-1 hover:shadow-md">
-                              <Briefcase className="h-5 w-5" />
-                            </a>
-                          )}
-                          {contributor.portfolioUrl && (
-                            <a href={contributor.portfolioUrl} target="_blank" rel="noreferrer" className="flex items-center justify-center h-11 w-11 bg-primary/5 text-primary hover:bg-primary/10 border border-transparent hover:border-primary/20 rounded-full transition-all hover:-translate-y-1 hover:shadow-md">
-                              <ExternalLink className="h-5 w-5" />
-                            </a>
-                          )}
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
+                <Link
+                  href="/contributor"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-primary text-primary-foreground font-semibold text-sm hover:bg-primary/90 transition-all shadow-sm group"
+                >
+                  <span>Meet All Contributors</span>
+                  <ExternalLink className="h-4 w-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                </Link>
               </div>
-            )}
+            </div>
           
             {/* Contact Information (if any) */}
             {(config.contact.email || config.contact.phone) && (

@@ -1,19 +1,27 @@
-﻿import { Metadata } from 'next';
+import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Study Materials & Notes | DIU Sync',
-  description: 'Access and share study materials, lecture slides, and notes for DIU courses.',
-  keywords: ['DIU Sync', 'DIU', 'Daffodil International University', 'Study Materials & Notes | DIU Sync'],
+  title: 'Student Notes & Study Pad | DIU Sync',
+  description: 'Quickly take and organize course notes, assignment reminders, exam topics, and lecture summaries on DIU Sync.',
+  keywords: [
+    'DIU Student Notes', 'DIU Study Pad', 'DIU Lecture Notes',
+    'DIU Notes App', 'Daffodil University Notes', 'DIU Study Organizer'
+  ],
+  alternates: {
+    canonical: 'https://diusync.com/notes',
+  },
   openGraph: {
-    title: 'Study Materials & Notes | DIU Sync',
-    description: 'Access and share study materials, lecture slides, and notes for DIU courses.',
-    images: ['https://i.ibb.co/2YNMx5Nt/0d0936ac-fda2-4dd3-81ee-f70561418b42.png'],
+    title: 'Student Notes & Study Pad | DIU Sync',
+    description: 'Organize course notes, lecture summaries, and study points at Daffodil International University.',
+    url: 'https://diusync.com/notes',
+    siteName: 'DIU Sync',
+    images: ['https://diusync.com/logo.png'],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Study Materials & Notes | DIU Sync',
-    description: 'Access and share study materials, lecture slides, and notes for DIU courses.',
-    images: ['https://i.ibb.co/2YNMx5Nt/0d0936ac-fda2-4dd3-81ee-f70561418b42.png'],
+    title: 'Student Notes & Study Pad | DIU Sync',
+    description: 'Organize course notes and study points on DIU Sync.',
+    images: ['https://diusync.com/logo.png'],
   }
 };
 

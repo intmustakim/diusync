@@ -1,19 +1,27 @@
-﻿import { Metadata } from 'next';
+import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Profile | DIU Sync',
-  description: 'Manage your DIU Sync student or CR profile.',
-  keywords: ['DIU Sync', 'DIU', 'Daffodil International University', 'Profile | DIU Sync'],
+  title: 'Student Profile & Preferences | DIU Sync',
+  description: 'Manage your student profile, routine batch selections, campus notifications, and device preferences on DIU Sync.',
+  keywords: [
+    'DIU Student Profile', 'DIU Routine Preferences', 'DIU Student Settings',
+    'DIUSync Profile', 'Daffodil University Student Preferences'
+  ],
+  alternates: {
+    canonical: 'https://diusync.com/profile',
+  },
   openGraph: {
-    title: 'Profile | DIU Sync',
-    description: 'Manage your DIU Sync student or CR profile.',
-    images: ['https://i.ibb.co/2YNMx5Nt/0d0936ac-fda2-4dd3-81ee-f70561418b42.png'],
+    title: 'Student Profile & Preferences | DIU Sync',
+    description: 'Manage your routine preferences and student settings on DIU Sync.',
+    url: 'https://diusync.com/profile',
+    siteName: 'DIU Sync',
+    images: ['https://diusync.com/logo.png'],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Profile | DIU Sync',
-    description: 'Manage your DIU Sync student or CR profile.',
-    images: ['https://i.ibb.co/2YNMx5Nt/0d0936ac-fda2-4dd3-81ee-f70561418b42.png'],
+    title: 'Student Profile & Preferences | DIU Sync',
+    description: 'Manage your routine preferences on DIU Sync.',
+    images: ['https://diusync.com/logo.png'],
   }
 };
 

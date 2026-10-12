@@ -1,6 +1,100 @@
-import type { SiteConfig } from "./types";
+import type { SiteConfig, FooterSection, PromotionPackage } from "./types";
 
-/** Emergency fallback only — the real content lives in Firebase Realtime Database. */
+export const DEFAULT_PROMOTION_PACKAGES: PromotionPackage[] = [
+  {
+    id: "pkg-starter",
+    name: "Weekly Spotlight",
+    tagline: "Ideal for student ventures, club events & quick campus announcements",
+    price: "৳ 1,500",
+    duration: "7 Days Live",
+    features: [
+      "Homepage banner placement",
+      "Custom title & action button link",
+      "Mobile & desktop responsive display",
+      "Direct referral link to Facebook/Website",
+      "Basic performance tracking",
+    ],
+    popular: false,
+    badge: "Event Friendly",
+  },
+  {
+    id: "pkg-brand",
+    name: "Campus Pro Partner",
+    tagline: "Our most popular package for hostels, coaching, tech brands & campus businesses",
+    price: "৳ 3,500",
+    duration: "15 Days Live",
+    features: [
+      "Top priority homepage banner visibility",
+      "Custom brand badges (e.g. Campus Partner, 20% Off)",
+      "Targeted DIU student demographic",
+      "WhatsApp & direct phone click support",
+      "Dedicated promotional post inclusion",
+      "Priority customer review & approval",
+    ],
+    popular: true,
+    badge: "Most Popular",
+  },
+  {
+    id: "pkg-semester",
+    name: "Semester Titan",
+    tagline: "Long-term partnership with prime placement throughout mid-term or finals",
+    price: "৳ 6,000",
+    duration: "30 Days Live",
+    features: [
+      "Continuous 30-day prime banner placement",
+      "Multiple promotional banner rotations",
+      "Verified Partner badge on banner",
+      "High-frequency exposure across campus routines",
+      "Direct maintainer assistance & analytics recap",
+    ],
+    popular: false,
+    badge: "Maximum Reach",
+  },
+];
+
+export const DEFAULT_PROMOTION_POLICIES: string[] = [
+  "All promotional campaigns must provide genuine value, student discounts, or campus-relevant services to DIU students.",
+  "Misleading, illegal, political, gambling, or adult promotional content is strictly prohibited.",
+  "Every live campaign clearly displays a 'Sponsored' or 'Partner' badge to uphold community trust and transparency.",
+  "Our team reviews requests and contacts applicants within 12–24 hours via WhatsApp or Phone to verify banner creative and terms.",
+  "Promotion banners are activated on the homepage as soon as the mutual agreement is approved by the admin team.",
+];
+
+export const DEFAULT_FOOTER_SECTIONS: FooterSection[] = [
+  {
+    id: "sec-resources",
+    title: "RESOURCES",
+    links: [
+      { id: "l6", label: "Favorite Tools", url: "/routine/my-routine", icon: "Heart" },
+      { id: "l7", label: "Report a Bug", url: "/bug", icon: "Bug" },
+      { id: "l8", label: "Technology", url: "/about", icon: "Cpu" },
+      { id: "l9", label: "Contributors", url: "/contributor", icon: "Users" },
+      { id: "l10", label: "Donate", url: "/about#donate", icon: "HandHeart" },
+    ],
+  },
+  {
+    id: "sec-company",
+    title: "COMPANY",
+    links: [
+      { id: "l11", label: "Contact", url: "/contact", icon: "Mail" },
+      { id: "l12", label: "Privacy Policy", url: "/privacy", icon: "Lock" },
+      { id: "l13", label: "Cookie Policy", url: "/about#cookies", icon: "Cookie" },
+      { id: "l14", label: "DMCA Policy", url: "/about#dmca", icon: "Scale" },
+      { id: "l15", label: "Advertise", url: "/promotion", icon: "Megaphone" },
+    ],
+  },
+  {
+    id: "sec-social",
+    title: "SOCIAL",
+    links: [
+      { id: "l16", label: "GitHub", url: "https://github.com", icon: "Github" },
+      { id: "l17", label: "Twitter", url: "https://twitter.com", icon: "Twitter" },
+      { id: "l18", label: "LinkedIn", url: "https://linkedin.com", icon: "Linkedin" },
+      { id: "l19", label: "YouTube", url: "https://youtube.com", icon: "Youtube" },
+    ],
+  },
+];
+
 export const DEFAULT_SITE_CONFIG: SiteConfig = {
   branding: {
     siteName: "DIUSync",
@@ -67,7 +161,9 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
     heading: "DIUSync Portal",
     description: "An independent, community-driven class routine portal for DIU students.",
     links: [],
+    sections: DEFAULT_FOOTER_SECTIONS,
     copyright: "© Built for the students of DIU. Not officially affiliated with Daffodil International University.",
+    developedBy: "Developed with ❤️ by Students",
   },
   messages: {
     loading: "Loading routine...",
@@ -81,9 +177,19 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
     title: "About",
     description:
       "The community-driven class routine portal for every department at Daffodil International University.",
+  contact: {
+    title: "Contact",
+    email: "",
+    phone: "",
+    whatsapp: "",
+    facebook: "",
+    telegram: "",
+    instagram: "",
+    linkedin: "",
+    github: "",
+    address: "",
+    receiveEmail: "",
   },
-  contact: { title: "Contact", email: "", phone: "" },
-  seo: {
     title: "DIUSync — Search Your Department, Batch & Section",
     description:
       "Search the Daffodil International University class routine for any department by batch, section or teacher.",
@@ -123,6 +229,17 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
     description: "",
     buttonText: "",
     buttonLink: "",
+    headlineTitle: "Promote Your Brand & Reach Thousands of DIU Students",
+    headlineSubtitle: "High-impact banner campaigns and campus brand partnerships designed to connect you directly with students and faculty.",
+    packages: DEFAULT_PROMOTION_PACKAGES,
+    policyNotes: DEFAULT_PROMOTION_POLICIES,
+    contactEmail: "",
+    contactPhone: "",
+    contactWhatsapp: "",
+    helplineStatusText: "Direct Maintainer Desk · Typical Response < 1 Hour",
+    helplineTitle: "Have Custom Sponsorship Questions or Need Design Help?",
+    helplineDescription: "Looking for custom semester contracts, multi-club festival sponsorships, or assistance with banner sizing? Reach our lead maintainers directly.",
+    whatsappButtonText: "WhatsApp Chat",
   },
   announcement: "",
 };

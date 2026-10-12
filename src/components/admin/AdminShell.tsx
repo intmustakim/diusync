@@ -22,6 +22,8 @@ import {
   ShieldCheck,
   Radio,
   Heart,
+  LayoutTemplate,
+  MessageSquare,
 } from "lucide-react";
 import type { User } from "firebase/auth";
 import { adminAuth, type AdminRole } from "@/lib/auth";
@@ -29,6 +31,8 @@ import { DocumentsPanel } from "./DocumentsPanel";
 import { ReviewPanel } from "./ReviewPanel";
 import { RoutineManagerPanel } from "./RoutineManagerPanel";
 import { ContentPanel } from "./ContentPanel";
+import { FooterPanel } from "./FooterPanel";
+import { ContactPanel } from "./ContactPanel";
 import { AppearancePanel } from "./AppearancePanel";
 import { VersionsPanel } from "./VersionsPanel";
 import { DepartmentsPanel } from "./DepartmentsPanel";
@@ -50,6 +54,7 @@ import {
   useDepartments,
   useDirectory,
   useDocuments,
+  usePromotionRequests,
   useVersionsMeta,
 } from "@/lib/db";
 import { findDepartment, formatDeptName } from "@/lib/departments";
@@ -79,7 +84,9 @@ export const TABS: TabItem[] = [
   { key: "departments", label: "Departments", icon: Building2, section: "Routine Data" },
   
   // Content & Features
+  { key: "contact", label: "Contact & Inbox", icon: MessageSquare, section: "Content & Features" },
   { key: "menu-manager", label: "Menu Manager", icon: Menu, section: "Content & Features" },
+  { key: "footer", label: "Footer Manager", icon: LayoutTemplate, section: "Content & Features" },
   { key: "content", label: "Content", icon: Type, section: "Content & Features" },
   { key: "donors", label: "Blood Donors", icon: Heart, section: "Content & Features" },
   
@@ -107,6 +114,8 @@ export function isTabKey(value: string): value is TabKey {
 export function AdminShell({ tab, user, role }: { tab: TabKey; user: User, role: AdminRole }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const { draft, documentId } = useDraft();
+  const { requests: promoRequests } = usePromotionRequests();
+  const pendingPromoCount = (promoRequests || []).filter((r) => r.status === "pending").length;
 
   useEffect(() => {
     setMenuOpen(false);
@@ -114,7 +123,7 @@ export function AdminShell({ tab, user, role }: { tab: TabKey; user: User, role:
 
   // Which tabs require fullControl? (everything except routine, documents, versions, dashboard, faculty, review)
   const fullControlRequiredTabs = [
-    "parser", "departments", "courses", "contributors", "menu-manager", 
+    "contact", "parser", "departments", "courses", "contributors", "menu-manager", "footer",
     "content", "donors", "appearance", "maintenance", "promotion", "broadcasts", "settings", "cr-manager"
   ];
 
@@ -142,14 +151,28 @@ export function AdminShell({ tab, user, role }: { tab: TabKey; user: User, role:
             <Link
               key={key}
               href={`/main/system/${key}`}
-              className={`flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm font-medium transition-colors ${
+              className={`flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2 text-left text-sm font-medium transition-colors ${
                 tab === key 
                   ? "bg-primary text-primary-foreground shadow-sm" 
                   : "text-muted-foreground hover:bg-secondary hover:text-foreground"
               }`}
             >
-              <Icon className="h-4 w-4 shrink-0" />
-              <span className="truncate">{label}</span>
+              <div className="flex items-center gap-3 truncate min-w-0">
+                <Icon className="h-4 w-4 shrink-0" />
+                <span className="truncate">{label}</span>
+              </div>
+              {key === "promotion" && pendingPromoCount > 0 && (
+                <span
+                  className={`inline-flex items-center justify-center px-1.5 py-0.5 text-[10px] font-bold rounded-full shrink-0 ${
+                    tab === key
+                      ? "bg-white text-primary"
+                      : "bg-primary text-primary-foreground"
+                  }`}
+                  title={`${pendingPromoCount} pending request${pendingPromoCount > 1 ? "s" : ""}`}
+                >
+                  {pendingPromoCount}
+                </span>
+              )}
             </Link>
           ))}
         </div>
@@ -259,7 +282,9 @@ export function AdminShell({ tab, user, role }: { tab: TabKey; user: User, role:
           {tab === "courses" && (role.fullControl || role.canManageAdmins) ? <CoursesPanel /> : null}
           {tab === "departments" && (role.fullControl || role.canManageAdmins) ? <DepartmentsPanel /> : null}
           {tab === "contributors" && (role.fullControl || role.canManageAdmins) ? <ContributorsPanel /> : null}
+          {tab === "contact" && (role.fullControl || role.canManageAdmins) ? <ContactPanel /> : null}
           {tab === "menu-manager" && (role.fullControl || role.canManageAdmins) ? <MenuSectionsPanel /> : null}
+          {tab === "footer" && (role.fullControl || role.canManageAdmins) ? <FooterPanel /> : null}
           {tab === "content" && (role.fullControl || role.canManageAdmins) ? <ContentPanel /> : null}
           {tab === "donors" && (role.fullControl || role.canManageAdmins) ? <BloodDonorsPanel /> : null}
           {tab === "appearance" && (role.fullControl || role.canManageAdmins) ? <AppearancePanel /> : null}

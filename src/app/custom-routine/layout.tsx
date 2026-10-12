@@ -1,19 +1,27 @@
-﻿import { Metadata } from 'next';
+import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Custom Routine | DIU Sync',
-  description: 'Create and manage your personalized custom class schedule and study routine.',
-  keywords: ['DIU Sync', 'DIU', 'Daffodil International University', 'Custom Routine | DIU Sync'],
+  title: 'Custom Routine Builder | DIU Sync',
+  description: 'Create and customize a merged class routine for retake courses, improvement courses, and cross-batch classes at Daffodil International University (DIU).',
+  keywords: [
+    'DIU Custom Routine', 'DIU Retake Routine', 'DIU Combined Routine', 'DIU Routine Builder',
+    'DIU Cross Batch Routine', 'Daffodil University Custom Schedule'
+  ],
+  alternates: {
+    canonical: 'https://diusync.com/custom-routine',
+  },
   openGraph: {
-    title: 'Custom Routine | DIU Sync',
-    description: 'Create and manage your personalized custom class schedule and study routine.',
-    images: ['https://i.ibb.co/2YNMx5Nt/0d0936ac-fda2-4dd3-81ee-f70561418b42.png'],
+    title: 'Custom Routine Builder | DIU Sync',
+    description: 'Build a personalized schedule for retake, improvement, and overlapping classes at DIU.',
+    url: 'https://diusync.com/custom-routine',
+    siteName: 'DIU Sync',
+    images: ['https://diusync.com/logo.png'],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Custom Routine | DIU Sync',
-    description: 'Create and manage your personalized custom class schedule and study routine.',
-    images: ['https://i.ibb.co/2YNMx5Nt/0d0936ac-fda2-4dd3-81ee-f70561418b42.png'],
+    title: 'Custom Routine Builder | DIU Sync',
+    description: 'Build a personalized class routine for retake and cross-batch courses at DIU.',
+    images: ['https://diusync.com/logo.png'],
   }
 };
 

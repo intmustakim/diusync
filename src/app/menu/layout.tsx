@@ -1,19 +1,27 @@
-﻿import { Metadata } from 'next';
+import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Menu | DIU Sync',
-  description: 'Navigate through all the features and tools available in DIU Sync.',
-  keywords: ['DIU Sync', 'DIU', 'Daffodil International University', 'Menu | DIU Sync'],
+  title: 'All Tools & Navigation Menu | DIU Sync',
+  description: 'Explore all tools and features on DIU Sync: Routine, Batch List, Empty Rooms, CGPA Calculator, Bus Schedule, Faculty Directory, Blood Donors, and more.',
+  keywords: [
+    'DIU Tools', 'DIU Student Tools', 'DIU Services', 'DIU Menu',
+    'DIUSync Features', 'Daffodil University Student Portal Tools'
+  ],
+  alternates: {
+    canonical: 'https://diusync.com/menu',
+  },
   openGraph: {
-    title: 'Menu | DIU Sync',
-    description: 'Navigate through all the features and tools available in DIU Sync.',
-    images: ['https://i.ibb.co/2YNMx5Nt/0d0936ac-fda2-4dd3-81ee-f70561418b42.png'],
+    title: 'All Tools & Navigation Menu | DIU Sync',
+    description: 'Explore all DIU Sync tools: Routine, Empty Rooms, CGPA Calculator, Bus Schedule, and more.',
+    url: 'https://diusync.com/menu',
+    siteName: 'DIU Sync',
+    images: ['https://diusync.com/logo.png'],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Menu | DIU Sync',
-    description: 'Navigate through all the features and tools available in DIU Sync.',
-    images: ['https://i.ibb.co/2YNMx5Nt/0d0936ac-fda2-4dd3-81ee-f70561418b42.png'],
+    title: 'All Tools & Navigation Menu | DIU Sync',
+    description: 'Explore all tools and campus features on DIU Sync.',
+    images: ['https://diusync.com/logo.png'],
   }
 };
 

@@ -215,6 +215,47 @@ export interface UploadedDocument {
   examTerm?: ExamTerm;
 }
 
+export interface FooterLink {
+  id?: string;
+  label: string;
+  url: string;
+  icon?: string;
+  target?: string;
+}
+
+export interface FooterSection {
+  id?: string;
+  title: string;
+  links: FooterLink[];
+}
+
+export interface ContactConfig {
+  title: string;
+  email: string;
+  phone: string;
+  whatsapp?: string;
+  facebook?: string;
+  telegram?: string;
+  instagram?: string;
+  linkedin?: string;
+  github?: string;
+  address?: string;
+  receiveEmail?: string;
+}
+
+export interface ContactMessage {
+  id: string;
+  name: string;
+  email?: string;
+  phone?: string;
+  category: string;
+  subject?: string;
+  message: string;
+  imageUrl?: string;
+  createdAt: number;
+  read?: boolean;
+}
+
 export interface SiteConfig {
   branding: {
     siteName: string;
@@ -249,6 +290,7 @@ export interface SiteConfig {
     heading: string;
     description: string;
     links: { label: string; url: string }[];
+    sections?: FooterSection[];
     copyright: string;
     developedBy?: string;
   };
@@ -261,7 +303,7 @@ export interface SiteConfig {
     freeToday: string;
   };
   about: { title: string; description: string };
-  contact: { title: string; email: string; phone: string };
+  contact: ContactConfig;
   seo: {
     title: string;
     description: string;
@@ -291,17 +333,58 @@ export interface SiteConfig {
     message: string;
     timerEndsAt?: number | null; // Milliseconds timestamp
   };
-  promotion?: {
-    enabled: boolean;
-    imageUrl: string;
-    primaryBadge: string;
-    secondaryBadge: string;
-    title: string;
-    description: string;
-    buttonText: string;
-    buttonLink: string;
-  };
+  promotion?: PromotionConfig;
   announcement: string;
+}
+
+export interface PromotionPackage {
+  id: string;
+  name: string;
+  tagline: string;
+  price: string;
+  duration: string;
+  features: string[];
+  popular?: boolean;
+  badge?: string;
+}
+
+export interface PromotionRequest {
+  id: string;
+  brandName: string;
+  contactName: string;
+  phone: string;
+  email: string;
+  websiteUrl?: string;
+  packageId: string;
+  packageName: string;
+  notes?: string;
+  imageUrl?: string;
+  status: "pending" | "contacted" | "approved" | "rejected";
+  createdAt: number;
+  reviewedAt?: number;
+}
+
+export interface PromotionConfig {
+  enabled: boolean;
+  imageUrl: string;
+  primaryBadge: string;
+  secondaryBadge: string;
+  title: string;
+  description: string;
+  buttonText: string;
+  buttonLink: string;
+
+  headlineTitle?: string;
+  headlineSubtitle?: string;
+  policyNotes?: string[];
+  packages?: PromotionPackage[];
+  contactEmail?: string;
+  contactPhone?: string;
+  contactWhatsapp?: string;
+  helplineStatusText?: string;
+  helplineTitle?: string;
+  helplineDescription?: string;
+  whatsappButtonText?: string;
 }
 
 export interface ExtractedClass {

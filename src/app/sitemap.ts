@@ -4,31 +4,37 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://diusync.com'
   const currentDate = new Date()
 
-  const staticRoutes = [
-    '',
-    '/about',
-    '/academic',
-    '/attendance',
-    '/batches',
-    '/blood-donors',
-    '/cgpa',
-    '/cr-info',
-    '/custom-routine',
-    '/empty-rooms',
-    '/faculty',
-    '/faculty/login',
-    '/menu',
-    '/notes',
-    '/profile',
-    '/registered-courses',
-    '/routine/my-routine',
-    '/routine-matcher'
+  const routes: { path: string; priority: number; changeFrequency: 'always' | 'hourly' | 'daily' | 'weekly' | 'monthly' | 'yearly' | 'never' }[] = [
+    { path: '', priority: 1.0, changeFrequency: 'daily' },
+    { path: '/routine/my-routine', priority: 0.95, changeFrequency: 'daily' },
+    { path: '/batches', priority: 0.9, changeFrequency: 'daily' },
+    { path: '/promotion', priority: 0.9, changeFrequency: 'daily' },
+    { path: '/transport', priority: 0.9, changeFrequency: 'daily' },
+    { path: '/empty-rooms', priority: 0.85, changeFrequency: 'daily' },
+    { path: '/academic', priority: 0.85, changeFrequency: 'daily' },
+    { path: '/routine-matcher', priority: 0.85, changeFrequency: 'daily' },
+    { path: '/faculty', priority: 0.85, changeFrequency: 'daily' },
+    { path: '/cgpa', priority: 0.8, changeFrequency: 'weekly' },
+    { path: '/attendance', priority: 0.8, changeFrequency: 'weekly' },
+    { path: '/blood-donors', priority: 0.8, changeFrequency: 'daily' },
+    { path: '/notes', priority: 0.8, changeFrequency: 'weekly' },
+    { path: '/cr-info', priority: 0.8, changeFrequency: 'weekly' },
+    { path: '/registered-courses', priority: 0.8, changeFrequency: 'weekly' },
+    { path: '/custom-routine', priority: 0.8, changeFrequency: 'weekly' },
+    { path: '/menu', priority: 0.8, changeFrequency: 'weekly' },
+    { path: '/profile', priority: 0.8, changeFrequency: 'weekly' },
+    { path: '/contact', priority: 0.8, changeFrequency: 'weekly' },
+    { path: '/contributor', priority: 0.8, changeFrequency: 'weekly' },
+    { path: '/about', priority: 0.8, changeFrequency: 'monthly' },
+    { path: '/bug', priority: 0.7, changeFrequency: 'monthly' },
+    { path: '/faculty/login', priority: 0.7, changeFrequency: 'monthly' },
+    { path: '/privacy', priority: 0.5, changeFrequency: 'monthly' },
   ];
 
-  return staticRoutes.map((route) => ({
-    url: `${baseUrl}${route}`,
+  return routes.map((item) => ({
+    url: `${baseUrl}${item.path}`,
     lastModified: currentDate,
-    changeFrequency: 'daily',
-    priority: route === '' ? 1.0 : 0.8,
+    changeFrequency: item.changeFrequency,
+    priority: item.priority,
   }))
 }

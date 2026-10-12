@@ -1,19 +1,27 @@
-﻿import { Metadata } from 'next';
+import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'About | DIU Sync',
-  description: 'Learn more about DIU Sync, the platform designed to simplify academic life for students of Daffodil International University.',
-  keywords: ['DIU Sync', 'DIU', 'Daffodil International University', 'About | DIU Sync'],
+  title: 'About DIU Sync | The Smart Academic Platform',
+  description: 'Learn about DIU Sync, the community-driven platform designed to simplify academic life, class routines, and daily campus workflows for students at Daffodil International University (DIU).',
+  keywords: [
+    'About DIU Sync', 'DIU Sync Mission', 'Daffodil International University Routine Platform',
+    'DIU Student Portal Platform', 'DIU Developer Community'
+  ],
+  alternates: {
+    canonical: 'https://diusync.com/about',
+  },
   openGraph: {
-    title: 'About | DIU Sync',
-    description: 'Learn more about DIU Sync, the platform designed to simplify academic life for students of Daffodil International University.',
-    images: ['https://i.ibb.co/2YNMx5Nt/0d0936ac-fda2-4dd3-81ee-f70561418b42.png'],
+    title: 'About DIU Sync | The Smart Academic Platform',
+    description: 'Learn about DIU Sync, built for Daffodil International University students.',
+    url: 'https://diusync.com/about',
+    siteName: 'DIU Sync',
+    images: ['https://diusync.com/logo.png'],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'About | DIU Sync',
-    description: 'Learn more about DIU Sync, the platform designed to simplify academic life for students of Daffodil International University.',
-    images: ['https://i.ibb.co/2YNMx5Nt/0d0936ac-fda2-4dd3-81ee-f70561418b42.png'],
+    title: 'About DIU Sync | The Smart Academic Platform',
+    description: 'Learn about DIU Sync, the smart academic platform for Daffodil students.',
+    images: ['https://diusync.com/logo.png'],
   }
 };
 

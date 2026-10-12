@@ -230,7 +230,7 @@ export function SearchBox({
   };
 
   return (
-    <div className="relative w-full">
+    <div className="relative w-full font-['Geist_Mono',monospace]">
       <div className="flex flex-col gap-1.5 rounded-2xl border border-border bg-card p-1.5 shadow-[var(--shadow-lift)] lg:flex-row lg:items-center lg:gap-2 lg:p-2">
         <div className="flex items-center gap-2 lg:w-56 min-w-0">
           <Select value={department || "All"} onValueChange={(val) => onDepartmentChange(val === "All" ? "" : val)}>
@@ -280,12 +280,12 @@ export function SearchBox({
                 setOpen(false);
               }
             }}
-            className="h-12 w-full bg-transparent text-lg outline-none placeholder:text-muted-foreground sm:h-14"
+            className="h-12 w-full bg-transparent text-base sm:text-lg outline-none placeholder:text-muted-foreground sm:h-14"
           />
         </div>
         <button
           onClick={() => go()}
-          className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-primary px-6 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
+          className="inline-flex h-12 w-full lg:w-auto items-center justify-center gap-2 rounded-xl bg-primary px-6 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90 shrink-0"
         >
           {ctaText}
           <ArrowRight className="h-4 w-4" />

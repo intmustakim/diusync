@@ -160,7 +160,15 @@ export function ContentPanel() {
       </Card>
 
       <Card className="grid gap-4 sm:grid-cols-2">
-        <h2 className="sm:col-span-2 text-sm font-semibold">Footer</h2>
+        <div className="sm:col-span-2 flex items-center justify-between">
+          <h2 className="text-sm font-semibold">Footer</h2>
+          <a
+            href="/main/system/footer"
+            className="text-xs font-semibold text-primary hover:underline inline-flex items-center gap-1"
+          >
+            Open Advanced Footer Manager & Sections →
+          </a>
+        </div>
         <Field label="Heading" value={draft.footer.heading} onChange={(v) => edit({ footer: { ...draft.footer, heading: v } })} />
         <Field label="Copyright" value={draft.footer.copyright} onChange={(v) => edit({ footer: { ...draft.footer, copyright: v } })} />
         <Field label="Developed By" value={draft.footer.developedBy || ""} onChange={(v) => edit({ footer: { ...draft.footer, developedBy: v } })} />

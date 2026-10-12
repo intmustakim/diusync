@@ -1,19 +1,27 @@
-﻿import { Metadata } from 'next';
+import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Academic Portal | DIU Sync',
-  description: 'View DIU academic announcements, exams, and assignment deadlines.',
-  keywords: ['DIU Sync', 'DIU', 'Daffodil International University', 'Academic Portal | DIU Sync'],
+  title: 'Academic Portal & Notices | DIU Sync',
+  description: 'Access the latest DIU academic notices, examination schedules, assignment deadlines, and campus announcements for Daffodil International University students.',
+  keywords: [
+    'DIU Academic Portal', 'DIU Academic Notice', 'DIU Exam Routine', 'DIU Midterm Schedule',
+    'DIU Final Exam Schedule', 'DIU Notice Board', 'Daffodil University Notices', 'DIU Academic Calendar'
+  ],
+  alternates: {
+    canonical: 'https://diusync.com/academic',
+  },
   openGraph: {
-    title: 'Academic Portal | DIU Sync',
-    description: 'View DIU academic announcements, exams, and assignment deadlines.',
-    images: ['https://i.ibb.co/2YNMx5Nt/0d0936ac-fda2-4dd3-81ee-f70561418b42.png'],
+    title: 'Academic Portal & Notices | DIU Sync',
+    description: 'Access the latest DIU academic notices, exams, and announcements.',
+    url: 'https://diusync.com/academic',
+    siteName: 'DIU Sync',
+    images: ['https://diusync.com/logo.png'],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Academic Portal | DIU Sync',
-    description: 'View DIU academic announcements, exams, and assignment deadlines.',
-    images: ['https://i.ibb.co/2YNMx5Nt/0d0936ac-fda2-4dd3-81ee-f70561418b42.png'],
+    title: 'Academic Portal & Notices | DIU Sync',
+    description: 'Check official DIU notices, exams, and academic announcements.',
+    images: ['https://diusync.com/logo.png'],
   }
 };
 

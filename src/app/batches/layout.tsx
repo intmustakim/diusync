@@ -1,19 +1,28 @@
-﻿import { Metadata } from 'next';
+import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Batch List | DIU Sync',
-  description: 'Browse class routines by batch and section for all departments at DIU.',
-  keywords: ['DIU Sync', 'DIU', 'Daffodil International University', 'Batch List | DIU Sync'],
+  title: 'Batch List & Department Routines | DIU Sync',
+  description: 'Browse class routines by batch and section for all departments (CSE, SWE, EEE, BBA, English, etc.) at Daffodil International University (DIU).',
+  keywords: [
+    'DIU Batch Routine', 'DIU Batch List', 'DIU Department Routine', 'DIU Section Routine',
+    'DIU CSE Batch Routine', 'DIU SWE Batch Routine', 'DIU EEE Routine', 'DIU Class Schedule by Batch',
+    'Daffodil University Batch Schedule', 'DIU Routine Search', 'DIU Semester Routine'
+  ],
+  alternates: {
+    canonical: 'https://diusync.com/batches',
+  },
   openGraph: {
-    title: 'Batch List | DIU Sync',
-    description: 'Browse class routines by batch and section for all departments at DIU.',
-    images: ['https://i.ibb.co/2YNMx5Nt/0d0936ac-fda2-4dd3-81ee-f70561418b42.png'],
+    title: 'Batch List & Department Routines | DIU Sync',
+    description: 'Browse class routines by batch and section for all departments at Daffodil International University.',
+    url: 'https://diusync.com/batches',
+    siteName: 'DIU Sync',
+    images: ['https://diusync.com/logo.png'],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Batch List | DIU Sync',
+    title: 'Batch List & Department Routines | DIU Sync',
     description: 'Browse class routines by batch and section for all departments at DIU.',
-    images: ['https://i.ibb.co/2YNMx5Nt/0d0936ac-fda2-4dd3-81ee-f70561418b42.png'],
+    images: ['https://diusync.com/logo.png'],
   }
 };
 

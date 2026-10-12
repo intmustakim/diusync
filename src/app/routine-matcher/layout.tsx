@@ -1,19 +1,27 @@
-﻿import { Metadata } from 'next';
+import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Routine Matcher | DIU Sync',
-  description: 'Match your free time with friends and find the perfect time for group studies or hangouts.',
-  keywords: ['DIU Sync', 'DIU', 'Daffodil International University', 'Routine Matcher | DIU Sync'],
+  title: 'Routine Matcher & Friend Schedule Comparison | DIU Sync',
+  description: 'Compare class routines with campus friends to find common free slots, hanging out time, and study group hours at Daffodil International University (DIU).',
+  keywords: [
+    'DIU Routine Matcher', 'DIU Compare Routines', 'DIU Friend Schedule',
+    'DIU Free Time Finder', 'Daffodil Class Routine Matcher', 'DIU Common Free Slots'
+  ],
+  alternates: {
+    canonical: 'https://diusync.com/routine-matcher',
+  },
   openGraph: {
-    title: 'Routine Matcher | DIU Sync',
-    description: 'Match your free time with friends and find the perfect time for group studies or hangouts.',
-    images: ['https://i.ibb.co/2YNMx5Nt/0d0936ac-fda2-4dd3-81ee-f70561418b42.png'],
+    title: 'Routine Matcher & Friend Schedule Comparison | DIU Sync',
+    description: 'Compare class routines with friends to find common free time at Daffodil International University.',
+    url: 'https://diusync.com/routine-matcher',
+    siteName: 'DIU Sync',
+    images: ['https://diusync.com/logo.png'],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Routine Matcher | DIU Sync',
-    description: 'Match your free time with friends and find the perfect time for group studies or hangouts.',
-    images: ['https://i.ibb.co/2YNMx5Nt/0d0936ac-fda2-4dd3-81ee-f70561418b42.png'],
+    title: 'Routine Matcher & Friend Schedule Comparison | DIU Sync',
+    description: 'Compare class routines with friends to find common free time at DIU.',
+    images: ['https://diusync.com/logo.png'],
   }
 };
 
