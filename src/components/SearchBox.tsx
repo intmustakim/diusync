@@ -129,7 +129,7 @@ export function SearchBox({
     // 1. If empty, show recent batches for the department
     if (!q) {
       if (!department || department === "All" || Object.keys(directory).length === 0) {
-        return examples;
+        return examples.length > 0 ? examples : ["49", "48", "47", "46", "45"];
       }
       const batches = Object.keys(directory).sort((a, b) => {
          const numA = parseInt(a.replace(/[^0-9]/g, "")) || 0;

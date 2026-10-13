@@ -29,7 +29,7 @@ import type {
   FeedbackCategory,
 } from "./types";
 import { dayIndex, sortBatches, sortSections, timeToMinutes } from "./normalize";
-import { DEFAULT_DEPARTMENT, type Department } from "./departments";
+import { DEFAULT_DEPARTMENT, DEFAULT_DEPARTMENTS, type Department } from "./departments";
 
 function deepMerge<T>(base: T, override: unknown): T {
   if (override === null || override === undefined) return base;
@@ -211,7 +211,7 @@ export function useDepartments(): { departments: Department[]; loading: boolean 
         order: value?.order ?? 0,
       };
     });
-    if (list.length === 0) return [DEFAULT_DEPARTMENT];
+    if (list.length === 0) return DEFAULT_DEPARTMENTS;
     return list.sort((a, b) => {
       if (a.id.toLowerCase() === "swe" && b.id.toLowerCase() !== "swe") return -1;
       if (b.id.toLowerCase() === "swe" && a.id.toLowerCase() !== "swe") return 1;
@@ -405,10 +405,11 @@ export function useGlobalStats(): {
     return { totalBatches, totalSections };
   }, [activeData, activeExamData, versionsData]);
 
+  const isLoading = activeLoading || examLoading || versionsLoading;
   return { 
-    totalBatches: stats.totalBatches, 
-    totalSections: stats.totalSections, 
-    loading: activeLoading || examLoading || versionsLoading 
+    totalBatches: isLoading && stats.totalBatches === 0 ? 50 : stats.totalBatches, 
+    totalSections: isLoading && stats.totalSections === 0 ? 355 : stats.totalSections, 
+    loading: isLoading 
   };
 }
 

@@ -6,12 +6,15 @@ export interface Department {
 }
 
 /** Used when no departments have been added in the control room yet. */
-export const DEFAULT_DEPARTMENT: Department = {
-  id: "swe",
-  name: "Software Engineering",
-  shortName: "SWE",
-  order: 0,
-};
+export const DEFAULT_DEPARTMENTS: Department[] = [
+  { id: "swe", name: "Software Engineering", shortName: "SWE", order: 1 },
+  { id: "cse", name: "Computer Science and Engineering", shortName: "CSE", order: 2 },
+  { id: "eee", name: "Electrical and Electronic Engineering", shortName: "EEE", order: 3 },
+  { id: "f-b", name: "Food & Beverage", shortName: "F&B", order: 4 },
+  { id: "thm", name: "Tourism and Hospitality Management", shortName: "THM", order: 5 },
+];
+
+export const DEFAULT_DEPARTMENT: Department = DEFAULT_DEPARTMENTS[0];
 
 export function formatDeptName(dept: Department): string {
   const short = dept.shortName || dept.id.toUpperCase();

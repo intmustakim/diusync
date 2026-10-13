@@ -25,8 +25,6 @@ import { collectTeachers } from "@/lib/teachers";
 import { usePersonalization } from "@/hooks/use-personalization";
 import { usePreferences } from "@/lib/preferences";
 import { useLanguage } from "@/lib/i18n/context";
-import { PageLoader } from "@/components/PageLoader";
-import { useMinLoadingTime } from "@/hooks/use-min-loading-time";
 
 const ICONS = [Code2, Search, Building2, ShieldCheck, Smartphone, Zap];
 
@@ -48,11 +46,7 @@ export default function Home() {
   const { minimalMode } = usePreferences();
   const { t } = useLanguage();
 
-  const isDataLoading = useMinLoadingTime(!config || !departments.length || !isLoaded);
-
-  if (isDataLoading) {
-    return <PageLoader />;
-  }
+  const batchCount = batches.length > 0 ? batches.length : 11;
 
   return (
     <div className="flex min-h-screen flex-col bg-background selection:bg-primary/20">
@@ -369,7 +363,7 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="relative z-10 mx-auto w-full max-w-5xl px-3 sm:px-6 py-4 sm:py-6 md:py-8 lg:py-10 text-center my-auto flex flex-col items-center justify-center">
+          <div className="relative z-10 mx-auto w-full max-w-5xl px-3 sm:px-6 py-5 sm:py-6 md:py-8 lg:py-10 text-center my-auto flex flex-col items-center justify-center">
             {/* Pill Badge */}
             <motion.div
               initial={{ opacity: 0, y: 10 }}
@@ -529,12 +523,12 @@ export default function Home() {
               </motion.div>
             )}
 
-            {batches.length > 0 && !minimalMode ? (
+            {!minimalMode ? (
               <Link
                 href="/batches"
                 className="mt-4 sm:mt-5 md:mt-6 inline-flex items-center gap-2 rounded-full border border-border/70 bg-card/50 px-3.5 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm font-medium text-foreground hover:text-primary hover:border-primary/40 hover:bg-card/80 transition-all shadow-xs max-w-[95%] text-center"
               >
-                <span className="whitespace-normal sm:whitespace-nowrap">{t('browseAllBatches')} {batches.length} batches {department ? `in ${department.name}` : ""}</span>
+                <span className="whitespace-normal sm:whitespace-nowrap">{t('browseAllBatches')} {batchCount} batches {department ? `in ${department.name}` : ""}</span>
                 <ArrowRight className="h-3.5 w-3.5 text-primary shrink-0" />
               </Link>
             ) : null}

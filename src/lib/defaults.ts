@@ -123,27 +123,27 @@ export const DEFAULT_FEEDBACK_CONFIG: FeedbackConfig = {
 
 export const DEFAULT_SITE_CONFIG: SiteConfig = {
   branding: {
-    siteName: "DIUSync",
+    siteName: "DIU Sync",
     university: "Daffodil International University",
     department: "All Departments",
     motto: "LEARN | BUILD | GROW",
     logoUrl: "https://i.ibb.co/2YNMx5Nt/0d0936ac-fda2-4dd3-81ee-f70561418b42.png",
-    posterLogoUrl: "",
+    posterLogoUrl: "https://i.ibb.co/2YNMx5Nt/0d0936ac-fda2-4dd3-81ee-f70561418b42.png",
     faviconUrl: "https://i.ibb.co/2YNMx5Nt/0d0936ac-fda2-4dd3-81ee-f70561418b42.png",
-    creditText: "",
+    creditText: "DIUSYNC.COM",
   },
   homepage: {
-    eyebrow: "COMMUNITY INITIATIVE",
+    eyebrow: "DAFFODIL INTERNATIONAL UNIVERSITY",
     heading: "University Class Routine",
     highlight: "Find it instantly.",
     subtitle:
-      "Search any department, batch, section or teacher from the DIU class routine.",
+      "Search any department - section or teacher routine from here !",
     ctaText: "Find Routine",
     heroImageUrl: "",
   },
   search: {
     placeholder: "Search batch, section or teacher...",
-    examples: ["48K", "48A", "47C", "49N"],
+    examples: ["49", "48", "47", "46", "45"],
   },
   features: [
     {
