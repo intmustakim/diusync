@@ -1,27 +1,27 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Empty Rooms Finder | DIU Sync',
-  description: 'Find currently empty classrooms and study spaces across DIU campuses (Ashulia, DSC, Dhanmondi) for studying, group meetings, and relaxation.',
+  title: 'Empty Rooms & Room Schedule Finder | DIU Sync',
+  description: 'Find currently empty classrooms, check full daily class schedules, and track real-time room occupancy across DIU campuses (Ashulia, DSC, Dhanmondi).',
   keywords: [
-    'DIU Empty Rooms', 'DIU Free Classrooms', 'DIU Vacant Rooms', 'DIU Study Space',
+    'DIU Empty Rooms', 'DIU Room Status', 'DIU Room Schedule', 'DIU Free Classrooms', 'DIU Vacant Rooms', 'DIU Study Space',
     'DIU Campus Empty Rooms', 'Daffodil University Empty Rooms', 'DIU Ashulia Free Rooms',
-    'DIU Room Finder', 'DIU Classrooms Today'
+    'DIU Room Finder', 'DIU Classrooms Today', 'DIU Room Routine'
   ],
   alternates: {
     canonical: 'https://diusync.com/empty-rooms',
   },
   openGraph: {
-    title: 'Empty Rooms Finder | DIU Sync',
-    description: 'Find currently empty classrooms and study spaces across Daffodil International University campuses.',
+    title: 'Empty Rooms & Room Schedule Finder | DIU Sync',
+    description: 'Find currently empty classrooms and check daily room occupancy schedules across Daffodil International University campuses.',
     url: 'https://diusync.com/empty-rooms',
     siteName: 'DIU Sync',
     images: ['https://diusync.com/logo.png'],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Empty Rooms Finder | DIU Sync',
-    description: 'Find currently vacant classrooms and study rooms across DIU.',
+    title: 'Empty Rooms & Room Schedule Finder | DIU Sync',
+    description: 'Find vacant classrooms and check full daily schedules for any DIU room.',
     images: ['https://diusync.com/logo.png'],
   }
 };

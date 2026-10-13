@@ -102,8 +102,18 @@ export function dayIndex(day: string | null | undefined): number {
   return DAY_ORDER.indexOf(d);
 }
 
+const JS_DAYS: DayName[] = [
+  "Sunday",
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+  "Saturday",
+];
+
 export function todayName(): DayName {
-  return DAY_ORDER[new Date().getDay()] as DayName;
+  return JS_DAYS[new Date().getDay()] as DayName;
 }
 
 export function sortSections(sections: string[]): string[] {
