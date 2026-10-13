@@ -13,6 +13,7 @@ export interface AdminRole {
   canManageAdmins: boolean;
   fullControl: boolean;
   departments: string[];
+  permissions?: string[];
 }
 
 export interface AdminState {
@@ -53,6 +54,7 @@ export function useAdminAuth(): AdminState {
               canManageAdmins: !!val.canManageAdmins,
               fullControl: !!val.fullControl,
               departments: Array.isArray(val.departments) ? val.departments : [],
+              permissions: Array.isArray(val.permissions) ? val.permissions : [],
             };
           } else {
             // Legacy fallback (val === true)
@@ -60,6 +62,7 @@ export function useAdminAuth(): AdminState {
               canManageAdmins: true,
               fullControl: true,
               departments: [],
+              permissions: [],
             };
           }
         }
@@ -78,6 +81,7 @@ export function useAdminAuth(): AdminState {
               canManageAdmins: true,
               fullControl: true,
               departments: [],
+              permissions: [],
             };
           }
         } catch {

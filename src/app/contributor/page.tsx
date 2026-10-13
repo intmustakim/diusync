@@ -2,12 +2,10 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import {
-  Code,
-  Briefcase,
+  Code2,
   ExternalLink,
-  Sparkles,
   Users,
   Search,
   Heart,
@@ -15,9 +13,17 @@ import {
   Crown,
   GraduationCap,
   Terminal,
-  ShieldCheck,
   ArrowRight,
   Send,
+  Building2,
+  CheckCircle2,
+  Award,
+  Layers,
+  X,
+  Bug,
+  Zap,
+  Smartphone,
+  Database,
 } from "lucide-react";
 import { useTrackVisit } from "@/lib/analytics";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -38,6 +44,58 @@ function GithubIcon({ className = "h-4 w-4" }: { className?: string }) {
   );
 }
 
+function LinkedinIcon({ className = "h-4 w-4" }: { className?: string }) {
+  return (
+    <svg className={className} fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+    </svg>
+  );
+}
+
+const DEFAULT_FALLBACK_CONTRIBUTORS: Contributor[] = [
+  {
+    id: "lead-mustakim",
+    name: "Mustakim Rahman",
+    role: "Founder & Lead Architect",
+    designation: "Full Stack & Systems Engineer",
+    department: "Software Engineering",
+    batch: "58th",
+    description:
+      "Engineered DIUSync's routine parser algorithms, real-time sync architecture, responsive interface, and campus data pipelines to make academic schedules frictionless for university students.",
+    isLead: true,
+    isAdvisor: false,
+    active: true,
+    githubUrl: "https://github.com/mustakim-error",
+    imageUrl: "https://github.com/mustakim-error.png",
+  },
+  {
+    id: "advisor-community",
+    name: "Academic Mentors & Faculty",
+    role: "Advisory & Guidance",
+    designation: "Faculty of FSIT",
+    department: "All Faculty Departments",
+    batch: "Faculty",
+    description:
+      "Providing guidance on university schedule architecture, counseling hours structure, and academic calendar coordination.",
+    isLead: false,
+    isAdvisor: true,
+    active: true,
+  },
+  {
+    id: "team-crs",
+    name: "Class Representatives & Student Ambassadors",
+    role: "Routine Verifiers & Ambassadors",
+    designation: "Campus Community Network",
+    department: "SWE, CSE, EEE & BBA",
+    batch: "Batches 45–62",
+    description:
+      "Class representatives and student volunteers validating class timings, verifying room allocations, and helping students stay up to date.",
+    isLead: false,
+    isAdvisor: false,
+    active: true,
+  },
+];
+
 export default function ContributorPage() {
   useTrackVisit();
   const { config, loading: configLoading } = useSiteConfig();
@@ -47,9 +105,10 @@ export default function ContributorPage() {
 
   const isLoading = useMinLoadingTime(configLoading || contributorsLoading);
 
-  // Filter active contributors
+  // Active contributors (use DB contributors if any, otherwise fallback to defaults)
   const activeContributors = useMemo(() => {
-    return contributors.filter((c) => c.active !== false);
+    const pool = contributors && contributors.length > 0 ? contributors : DEFAULT_FALLBACK_CONTRIBUTORS;
+    return pool.filter((c) => c.active !== false);
   }, [contributors]);
 
   // Categorized groups
@@ -82,186 +141,213 @@ export default function ContributorPage() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-background selection:bg-primary/20">
-      {/* Hero Section */}
-      <section className="relative overflow-hidden border-b border-border/60 bg-gradient-to-b from-secondary/40 via-background to-background pt-20 pb-16 sm:pt-28 sm:pb-20">
-        {/* Subtle grid pattern mask in background */}
+    <div className="flex min-h-screen flex-col bg-background selection:bg-primary/20 font-sans">
+      {/* =========================================================================
+          HERO SECTION (MINIMAL & REFINED)
+          ========================================================================= */}
+      <section className="relative overflow-hidden border-b border-border/60 bg-background pt-16 pb-12 sm:pt-24 sm:pb-16">
+        {/* Subtle grid background */}
         <div className="absolute inset-0 pointer-events-none select-none overflow-hidden z-0">
-          <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-[700px] h-[360px] bg-primary/10 blur-[130px] rounded-full" />
+          <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-[600px] h-[260px] bg-primary/10 blur-[100px] rounded-full" />
           <svg
-            className="absolute inset-0 h-full w-full stroke-neutral-900/[0.06] dark:stroke-white/[0.08] [mask-image:radial-gradient(ellipse_75%_65%_at_50%_0%,#000_20%,transparent_90%)]"
+            className="absolute inset-0 h-full w-full stroke-neutral-900/[0.05] dark:stroke-white/[0.07] [mask-image:radial-gradient(ellipse_75%_60%_at_50%_0%,#000_20%,transparent_90%)]"
             aria-hidden="true"
           >
             <defs>
-              <pattern id="contributor-grid" width="60" height="60" patternUnits="userSpaceOnUse">
-                <path d="M 60 0 L 0 0 0 60" fill="none" strokeWidth="1" strokeDasharray="2 3" />
+              <pattern id="contributor-dashed-grid" width="64" height="64" patternUnits="userSpaceOnUse">
+                <path d="M 64 0 L 0 0 0 64" fill="none" strokeWidth="1" strokeDasharray="2 3" />
               </pattern>
             </defs>
-            <rect width="100%" height="100%" fill="url(#contributor-grid)" />
+            <rect width="100%" height="100%" fill="url(#contributor-dashed-grid)" />
           </svg>
+
+          {/* Discreet Monochromatic Floating SVG Icons */}
+          <div className="hidden lg:block absolute inset-0">
+            <motion.div
+              animate={{ y: [0, -8, 0] }}
+              transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+              className="absolute top-16 left-[14%] text-muted-foreground/30"
+            >
+              <Code2 className="w-6 h-6" />
+            </motion.div>
+            <motion.div
+              animate={{ y: [0, 8, 0] }}
+              transition={{ duration: 7, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+              className="absolute top-28 left-[9%] text-muted-foreground/25"
+            >
+              <Terminal className="w-5 h-5" />
+            </motion.div>
+            <motion.div
+              animate={{ y: [0, -7, 0] }}
+              transition={{ duration: 6.5, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
+              className="absolute top-14 right-[14%] text-muted-foreground/30"
+            >
+              <GitPullRequest className="w-6 h-6" />
+            </motion.div>
+            <motion.div
+              animate={{ y: [0, 8, 0] }}
+              transition={{ duration: 7.2, repeat: Infinity, ease: "easeInOut", delay: 1.5 }}
+              className="absolute top-32 right-[9%] text-muted-foreground/25"
+            >
+              <Layers className="w-5 h-5" />
+            </motion.div>
+          </div>
         </div>
 
-        <div className="mx-auto max-w-5xl px-4 relative z-10 text-center">
-          {/* Eyebrow Badge */}
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 relative z-10 text-center">
+          {/* Eyebrow Pill */}
           <motion.div
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-semibold tracking-wider uppercase mb-5 border border-primary/20 shadow-xs"
+            className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary/80 border border-border/70 text-xs font-medium text-muted-foreground mb-4"
           >
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
-            </span>
-            Community & Open Source Contributors
+            <Users className="w-3.5 h-3.5 text-primary" />
+            <span>Contributors & Maintainers</span>
           </motion.div>
 
-          {/* Heading */}
+          {/* Heading (Clean & High Contrast) */}
           <motion.h1
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.08 }}
-            className="text-3xl xs:text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-foreground"
+            transition={{ delay: 0.06 }}
+            className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-foreground"
           >
-            Meet the Minds Behind{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-blue-500 to-indigo-500">
-              {config.branding?.siteName || "DIU Sync"}
-            </span>
+            The People Behind <span className="text-primary">{config?.branding?.siteName || "DIUSync"}</span>
           </motion.h1>
 
           {/* Subtitle */}
           <motion.p
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.15 }}
-            className="mt-4 sm:mt-5 text-sm sm:text-base md:text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed px-2"
+            transition={{ delay: 0.12 }}
+            className="mt-3 sm:mt-4 text-sm sm:text-base text-muted-foreground max-w-2xl mx-auto leading-relaxed"
           >
-            An incredible team of students, developers, and mentors dedicating their time and craft to make campus routines and academic life seamless for everyone.
+            An open community initiative by students and faculty mentors dedicated to making university schedules and academic tools clean, fast, and accessible.
           </motion.p>
 
-          {/* Stat Chips */}
+          {/* Minimal Stat Strip */}
           <motion.div
-            initial={{ opacity: 0, y: 14 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.22 }}
-            className="mt-8 flex flex-wrap items-center justify-center gap-3 sm:gap-4 text-xs font-medium"
+            transition={{ delay: 0.18 }}
+            className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-2xl mx-auto"
           >
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-card/80 border border-border/70 shadow-xs backdrop-blur">
-              <Users className="h-4 w-4 text-primary" />
-              <span className="text-foreground font-bold">{activeContributors.length}</span>
-              <span className="text-muted-foreground">Active Contributors</span>
+            <div className="p-3.5 rounded-xl bg-card/50 border border-border/70 text-center">
+              <div className="text-xl sm:text-2xl font-bold text-foreground">{activeContributors.length}</div>
+              <div className="text-[11px] text-muted-foreground mt-0.5">Contributors</div>
             </div>
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-card/80 border border-border/70 shadow-xs backdrop-blur">
-              <Crown className="h-4 w-4 text-amber-500" />
-              <span className="text-foreground font-bold">{leads.length}</span>
-              <span className="text-muted-foreground">Project Lead{leads.length > 1 ? "s" : ""}</span>
+            <div className="p-3.5 rounded-xl bg-card/50 border border-border/70 text-center">
+              <div className="text-xl sm:text-2xl font-bold text-foreground">{leads.length}</div>
+              <div className="text-[11px] text-muted-foreground mt-0.5">Project Leads</div>
             </div>
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-card/80 border border-border/70 shadow-xs backdrop-blur">
-              <Heart className="h-4 w-4 text-red-500 fill-red-500/20" />
-              <span className="text-muted-foreground">100% Student-Driven</span>
+            <div className="p-3.5 rounded-xl bg-card/50 border border-border/70 text-center">
+              <div className="text-xl sm:text-2xl font-bold text-foreground">{advisors.length}</div>
+              <div className="text-[11px] text-muted-foreground mt-0.5">Advisors</div>
+            </div>
+            <div className="p-3.5 rounded-xl bg-card/50 border border-border/70 text-center">
+              <div className="text-xl sm:text-2xl font-bold text-foreground">100%</div>
+              <div className="text-[11px] text-muted-foreground mt-0.5">Student Powered</div>
             </div>
           </motion.div>
         </div>
       </section>
 
-      {/* Main Content Area */}
-      <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-12 sm:py-16">
-        {/* Filter Bar & Search */}
-        <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 mb-10 pb-6 border-b border-border/60">
-          {/* Category Tabs */}
-          <div className="inline-flex items-center p-1 rounded-2xl bg-secondary/60 border border-border/60 shadow-xs overflow-x-auto scrollbar-none">
-            {[
-              { id: "all", label: "All Members", count: activeContributors.length },
-              { id: "leads", label: "Leads", count: leads.length },
-              { id: "advisors", label: "Advisors", count: advisors.length },
-              { id: "team", label: "Team & Devs", count: team.length },
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => setActiveTab(tab.id as any)}
-                className={`relative px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 shrink-0 flex items-center gap-2 ${
-                  activeTab === tab.id
-                    ? "bg-card text-foreground shadow-sm font-bold border border-border/70"
-                    : "text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                <span>{tab.label}</span>
-                <span
-                  className={`text-[11px] px-1.5 py-0.2 rounded-md ${
-                    activeTab === tab.id
-                      ? "bg-primary/10 text-primary font-bold"
-                      : "bg-muted text-muted-foreground"
-                  }`}
-                >
-                  {tab.count}
-                </span>
-              </button>
-            ))}
-          </div>
+      {/* =========================================================================
+          MAIN CONTENT AREA
+          ========================================================================= */}
+      <main className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-10 sm:py-14">
+        {/* Minimal Control & Filter Bar */}
+        <div className="mb-10 p-2 rounded-xl bg-card/50 border border-border/70">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+            {/* Category Tabs */}
+            <div className="flex items-center p-1 rounded-lg bg-secondary/50 border border-border/50 overflow-x-auto scrollbar-none gap-1">
+              {[
+                { id: "all", label: "All", count: activeContributors.length, icon: Users },
+                { id: "leads", label: "Leads", count: leads.length, icon: Crown },
+                { id: "advisors", label: "Advisors", count: advisors.length, icon: GraduationCap },
+                { id: "team", label: "Contributors", count: team.length, icon: Code2 },
+              ].map((tab) => {
+                const IconComponent = tab.icon;
+                const isActive = activeTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setActiveTab(tab.id as any)}
+                    className={`relative px-3 py-1.5 rounded-md text-xs font-medium transition-colors shrink-0 flex items-center gap-1.5 select-none ${
+                      isActive
+                        ? "bg-card text-foreground font-semibold shadow-xs border border-border/60"
+                        : "text-muted-foreground hover:text-foreground hover:bg-card/30"
+                    }`}
+                  >
+                    <IconComponent className="h-3.5 w-3.5" />
+                    <span>{tab.label}</span>
+                    <span
+                      className={`text-[10px] px-1.5 py-0.2 rounded font-mono ${
+                        isActive ? "bg-primary/10 text-primary font-bold" : "text-muted-foreground"
+                      }`}
+                    >
+                      {tab.count}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
 
-          {/* Search Box */}
-          <div className="relative w-full md:w-80">
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search by name, role, batch..."
-              className="w-full pl-10 pr-4 py-2.5 text-xs sm:text-sm rounded-xl border border-input bg-card/60 backdrop-blur focus:bg-background focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all shadow-xs"
-            />
-            {searchQuery && (
-              <button
-                onClick={() => setSearchQuery("")}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-muted-foreground hover:text-foreground px-1"
-              >
-                Clear
-              </button>
-            )}
+            {/* Search Box */}
+            <div className="relative w-full sm:w-72">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search contributors..."
+                className="w-full pl-9 pr-8 py-1.5 text-xs rounded-lg border border-input bg-background/50 focus:bg-background focus:border-primary outline-none transition-all"
+              />
+              {searchQuery && (
+                <button
+                  onClick={() => setSearchQuery("")}
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground p-0.5"
+                  aria-label="Clear search"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              )}
+            </div>
           </div>
         </div>
 
         {/* Content Renderers */}
         {filteredContributors.length === 0 ? (
           /* Empty Search State */
-          <div className="text-center py-20 px-4 rounded-3xl border border-dashed border-border/80 bg-card/20">
-            <div className="h-14 w-14 rounded-2xl bg-secondary/80 flex items-center justify-center mx-auto mb-4 text-muted-foreground">
-              <Users className="h-7 w-7" />
-            </div>
-            <h3 className="text-lg font-bold text-foreground">No contributors found</h3>
-            <p className="text-sm text-muted-foreground mt-1 max-w-sm mx-auto">
-              We couldn&apos;t find anyone matching &ldquo;{searchQuery}&rdquo;. Try another name or clear your search query.
+          <div className="text-center py-16 px-4 rounded-2xl border border-dashed border-border/70 bg-card/20">
+            <Users className="h-8 w-8 text-muted-foreground mx-auto mb-3" />
+            <h3 className="text-base font-semibold text-foreground">No contributors found</h3>
+            <p className="text-xs text-muted-foreground mt-1 max-w-sm mx-auto">
+              No matching contributor for &ldquo;{searchQuery}&rdquo;. Try another name or clear filter.
             </p>
             <button
               onClick={() => {
                 setSearchQuery("");
                 setActiveTab("all");
               }}
-              className="mt-5 px-4 py-2 text-xs font-semibold rounded-xl bg-primary text-primary-foreground hover:bg-primary/90 transition-all shadow-xs"
+              className="mt-4 px-3.5 py-1.5 text-xs font-medium rounded-lg bg-secondary hover:bg-secondary/80 text-foreground transition-all border border-border/60"
             >
               Reset Filters
             </button>
           </div>
         ) : (
-          <div className="space-y-14 sm:space-y-16">
-            {/* 1. Project Leads Section (when tab is all or leads) */}
+          <div className="space-y-12 sm:space-y-16">
+            {/* 1. Project Leads Section */}
             {(activeTab === "all" || activeTab === "leads") &&
               filteredContributors.filter((c) => c.isLead).length > 0 && (
                 <section>
-                  <div className="flex items-center gap-3 mb-8">
-                    <div className="h-9 w-9 rounded-xl bg-amber-500/10 text-amber-500 border border-amber-500/20 flex items-center justify-center shrink-0">
-                      <Crown className="h-5 w-5" />
-                    </div>
-                    <div>
-                      <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
-                        Project Leads & Architects
-                      </h2>
-                      <p className="text-xs sm:text-sm text-muted-foreground">
-                        Visionaries driving product architecture, core algorithms, and UI engineering.
-                      </p>
-                    </div>
+                  <div className="flex items-center gap-2 mb-5">
+                    <Crown className="h-4 w-4 text-primary" />
+                    <h2 className="text-lg font-bold text-foreground">Project Leads & Architects</h2>
                   </div>
 
-                  <div className="grid gap-8">
+                  <div className="grid gap-6">
                     {filteredContributors
                       .filter((c) => c.isLead)
                       .map((lead) => (
@@ -271,25 +357,16 @@ export default function ContributorPage() {
                 </section>
               )}
 
-            {/* 2. Guidance & Mentorship (Advisors) Section (when tab is all or advisors) */}
+            {/* 2. Advisors & Mentors Section */}
             {(activeTab === "all" || activeTab === "advisors") &&
               filteredContributors.filter((c) => c.isAdvisor).length > 0 && (
                 <section>
-                  <div className="flex items-center gap-3 mb-8">
-                    <div className="h-9 w-9 rounded-xl bg-blue-500/10 text-blue-500 border border-blue-500/20 flex items-center justify-center shrink-0">
-                      <GraduationCap className="h-5 w-5" />
-                    </div>
-                    <div>
-                      <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
-                        Advisors & Mentorship
-                      </h2>
-                      <p className="text-xs sm:text-sm text-muted-foreground">
-                        Mentors providing vital guidance, strategic direction, and academic alignment.
-                      </p>
-                    </div>
+                  <div className="flex items-center gap-2 mb-5">
+                    <GraduationCap className="h-4 w-4 text-primary" />
+                    <h2 className="text-lg font-bold text-foreground">Advisors & Mentors</h2>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                     {filteredContributors
                       .filter((c) => c.isAdvisor)
                       .map((advisor) => (
@@ -299,25 +376,16 @@ export default function ContributorPage() {
                 </section>
               )}
 
-            {/* 3. Core Team & Contributors Section (when tab is all or team) */}
+            {/* 3. Core Contributors & Team Section */}
             {(activeTab === "all" || activeTab === "team") &&
               filteredContributors.filter((c) => !c.isLead && !c.isAdvisor).length > 0 && (
                 <section>
-                  <div className="flex items-center gap-3 mb-8">
-                    <div className="h-9 w-9 rounded-xl bg-primary/10 text-primary border border-primary/20 flex items-center justify-center shrink-0">
-                      <Sparkles className="h-5 w-5" />
-                    </div>
-                    <div>
-                      <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
-                        Core Developers & Contributors
-                      </h2>
-                      <p className="text-xs sm:text-sm text-muted-foreground">
-                        The brilliant minds shipping features, resolving issues, and maintaining modules.
-                      </p>
-                    </div>
+                  <div className="flex items-center gap-2 mb-5">
+                    <Code2 className="h-4 w-4 text-primary" />
+                    <h2 className="text-lg font-bold text-foreground">Contributors & Ambassadors</h2>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                     {filteredContributors
                       .filter((c) => !c.isLead && !c.isAdvisor)
                       .map((member) => (
@@ -329,30 +397,76 @@ export default function ContributorPage() {
           </div>
         )}
 
-        {/* Join as Contributor CTA Card */}
-        <section className="mt-16 sm:mt-24 relative overflow-hidden rounded-3xl border border-primary/30 bg-gradient-to-br from-primary/10 via-card/70 to-card p-8 sm:p-12 shadow-md">
-          <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-            <div className="max-w-xl space-y-2.5">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/15 text-primary text-xs font-bold uppercase tracking-wider">
-                <GitPullRequest className="h-3.5 w-3.5" />
-                Want to Build With Us?
+        {/* =========================================================================
+            VALUES (MINIMAL 3 COLUMNS)
+            ========================================================================= */}
+        <section className="mt-16 sm:mt-20 border-t border-border/60 pt-12">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div className="p-5 rounded-xl border border-border/60 bg-card/30">
+              <div className="flex items-center gap-2.5 mb-2 text-foreground font-semibold text-sm">
+                <Code2 className="h-4 w-4 text-primary" />
+                <span>Open Source Spirit</span>
               </div>
-              <h3 className="text-2xl sm:text-3xl font-extrabold text-foreground tracking-tight">
-                Become a Contributor
-              </h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                Whether you&apos;re skilled in Next.js, UI/UX, routine algorithms, or community advocacy, we welcome fellow DIU students to contribute and get recognized.
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                Built transparently for students by students. No paywalls, no clutter, strictly focused on campus utilities.
               </p>
             </div>
 
-            <div className="flex items-center gap-3 shrink-0">
+            <div className="p-5 rounded-xl border border-border/60 bg-card/30">
+              <div className="flex items-center gap-2.5 mb-2 text-foreground font-semibold text-sm">
+                <CheckCircle2 className="h-4 w-4 text-primary" />
+                <span>Verified Routines</span>
+              </div>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                Class representatives help verify section shifts, room updates, and counseling hours to keep routines reliable.
+              </p>
+            </div>
+
+            <div className="p-5 rounded-xl border border-border/60 bg-card/30">
+              <div className="flex items-center gap-2.5 mb-2 text-foreground font-semibold text-sm">
+                <Award className="h-4 w-4 text-primary" />
+                <span>Community Recognition</span>
+              </div>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                Every developer, contributor, and tester is permanently credited on this directory.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* =========================================================================
+            MINIMAL CTA BANNER
+            ========================================================================= */}
+        <section className="mt-12 sm:mt-16 rounded-2xl border border-border/70 bg-card/40 p-6 sm:p-8">
+          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div className="space-y-1.5 max-w-xl">
+              <div className="flex items-center gap-2 text-xs font-medium text-primary">
+                <GitPullRequest className="h-3.5 w-3.5" />
+                <span>Get Involved</span>
+              </div>
+              <h3 className="text-lg sm:text-xl font-bold text-foreground">
+                Want to build with DIUSync?
+              </h3>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                Whether you write code, design interfaces, or lead as a batch CR, your contributions make university life easier for thousands of students.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 px-6 py-3 text-xs sm:text-sm font-bold rounded-xl bg-primary text-primary-foreground hover:bg-primary/90 transition-all shadow-sm group"
+                className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg bg-primary text-primary-foreground hover:bg-primary/90 transition-all shadow-xs"
               >
-                <Send className="h-4 w-4" />
+                <Send className="h-3.5 w-3.5" />
                 <span>Contact Team</span>
-                <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+              <Link
+                href="/bug"
+                className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium rounded-lg bg-secondary hover:bg-secondary/80 text-foreground border border-border/60 transition-all"
+              >
+                <Bug className="h-3.5 w-3.5 text-muted-foreground" />
+                <span>Report an Issue</span>
               </Link>
             </div>
           </div>
@@ -365,96 +479,114 @@ export default function ContributorPage() {
 }
 
 /* =========================================================================
-   CARD COMPONENTS
+   MINIMAL LEAD DEVELOPER CARD
    ========================================================================= */
-
-/** Featured Lead Developer Card */
 function LeadCard({ contributor }: { contributor: Contributor }) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 14 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      className="group relative overflow-hidden rounded-3xl border border-border/70 hover:border-primary/50 bg-card/70 backdrop-blur-xl p-7 sm:p-10 shadow-sm hover:shadow-xl hover:shadow-primary/5 transition-all duration-300"
-    >
-      {/* Top subtle highlight line */}
-      <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-amber-500 via-primary to-indigo-500 opacity-90" />
-
-      <div className="flex flex-col md:flex-row items-center md:items-start gap-7 sm:gap-10">
-        {/* Avatar with status ring */}
+    <div className="group rounded-2xl border border-border/70 hover:border-border bg-card/40 hover:bg-card/60 p-6 sm:p-7 transition-all duration-200">
+      <div className="flex flex-col sm:flex-row items-start gap-5 sm:gap-6">
+        {/* Minimal Avatar */}
         <div className="relative shrink-0">
-          <div className="h-36 w-36 sm:h-44 sm:w-44 rounded-full overflow-hidden border-4 border-background bg-secondary shadow-lg ring-4 ring-primary/20 group-hover:ring-primary/40 transition-all duration-500 group-hover:scale-[1.03]">
+          <div className="h-20 w-20 sm:h-24 sm:w-24 rounded-2xl overflow-hidden border border-border/80 bg-secondary">
             {contributor.imageUrl ? (
               <img
                 src={contributor.imageUrl}
                 alt={contributor.name}
-                className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                className="h-full w-full object-cover"
                 onError={(e) => {
                   (e.target as HTMLImageElement).src =
                     'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23999"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>';
                 }}
               />
             ) : (
-              <div className="h-full w-full flex items-center justify-center text-4xl font-extrabold text-muted-foreground bg-secondary">
-                {contributor.name.charAt(0).toUpperCase()}
+              <div className="h-full w-full flex items-center justify-center text-2xl font-bold text-muted-foreground">
+                {(contributor.name || "D").charAt(0).toUpperCase()}
               </div>
             )}
           </div>
-          <span className="absolute bottom-2 right-2 flex h-4 w-4">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-4 w-4 bg-emerald-500 border-2 border-background"></span>
+          {/* Subtle Online/Active Dot */}
+          <span className="absolute -bottom-1 -right-1 flex h-3 w-3">
+            <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500 border-2 border-background"></span>
           </span>
         </div>
 
-        {/* Info Area */}
-        <div className="flex-1 text-center md:text-left flex flex-col justify-center">
-          <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 mb-3">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold uppercase tracking-wider border border-primary/20">
-              <Crown className="h-3.5 w-3.5 text-amber-500" />
-              {contributor.role || "Lead Developer & UI/UX"}
-            </span>
+        {/* Info Container */}
+        <div className="flex-1 w-full">
+          {/* Top Row: Name & Role Badge */}
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+            <div className="flex flex-wrap items-center gap-2">
+              <h3 className="text-xl font-bold text-foreground">
+                {contributor.name}
+              </h3>
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-secondary text-foreground text-xs font-medium border border-border/60">
+                <Crown className="h-3 w-3 text-primary" />
+                <span>{contributor.role || "Lead Architect"}</span>
+              </span>
+            </div>
+
             {contributor.designation && (
-              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-secondary text-muted-foreground text-xs font-medium">
+              <span className="text-xs text-muted-foreground font-normal">
                 {contributor.designation}
               </span>
             )}
           </div>
 
-          <h3 className="text-2xl sm:text-3xl font-extrabold text-foreground tracking-tight group-hover:text-primary transition-colors">
-            {contributor.name}
-          </h3>
-
+          {/* Department & Batch Chips */}
           {(contributor.department || contributor.batch) && (
-            <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 mt-2 mb-4 text-xs font-semibold text-muted-foreground">
+            <div className="flex flex-wrap items-center gap-2 mb-3 text-xs text-muted-foreground">
               {contributor.department && (
-                <span className="px-2.5 py-0.5 rounded-lg bg-secondary/80 border border-border/50 text-foreground/90">
-                  {contributor.department}
+                <span className="inline-flex items-center gap-1.5">
+                  <Building2 className="h-3.5 w-3.5 text-muted-foreground" />
+                  <span>{contributor.department}</span>
                 </span>
               )}
+              {contributor.department && contributor.batch && <span>·</span>}
               {contributor.batch && (
-                <span className="px-2.5 py-0.5 rounded-lg bg-secondary/80 border border-border/50 text-foreground/90">
-                  Batch {contributor.batch}
+                <span className="inline-flex items-center gap-1.5">
+                  <GraduationCap className="h-3.5 w-3.5 text-muted-foreground" />
+                  <span>Batch {contributor.batch}</span>
                 </span>
               )}
             </div>
           )}
 
+          {/* Description */}
           {contributor.description && (
-            <p className="text-sm text-muted-foreground/90 leading-relaxed max-w-2xl mb-6">
+            <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mb-4">
               {contributor.description}
             </p>
           )}
 
-          {/* Social Links */}
-          <div className="flex flex-wrap items-center justify-center md:justify-start gap-3 mt-auto pt-4 border-t border-border/40">
+          {/* Minimal Key Focus Tags (Using Pure SVG Icons - NO EMOJIS) */}
+          <div className="flex flex-wrap items-center gap-2 mb-4 text-[11px] text-muted-foreground">
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-secondary/60 border border-border/50">
+              <Zap className="h-3 w-3 text-primary" />
+              <span>Routine Engine</span>
+            </span>
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-secondary/60 border border-border/50">
+              <Layers className="h-3 w-3 text-primary" />
+              <span>UI Architecture</span>
+            </span>
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-secondary/60 border border-border/50">
+              <Database className="h-3 w-3 text-primary" />
+              <span>Realtime DB</span>
+            </span>
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-secondary/60 border border-border/50">
+              <Smartphone className="h-3 w-3 text-primary" />
+              <span>Mobile PWA</span>
+            </span>
+          </div>
+
+          {/* Minimal Social Buttons */}
+          <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-border/50">
             {contributor.githubUrl && (
               <a
                 href={contributor.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-secondary/70 hover:bg-secondary text-foreground text-xs font-semibold border border-border/60 hover:border-primary/40 transition-all shadow-xs"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-secondary/80 hover:bg-secondary text-foreground text-xs font-medium border border-border/60 transition-colors"
               >
-                <GithubIcon className="h-3.5 w-3.5 text-primary" />
+                <GithubIcon className="h-3.5 w-3.5" />
                 <span>GitHub</span>
               </a>
             )}
@@ -463,9 +595,9 @@ function LeadCard({ contributor }: { contributor: Contributor }) {
                 href={contributor.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#0077b5]/10 hover:bg-[#0077b5]/20 text-[#0077b5] text-xs font-semibold border border-[#0077b5]/20 transition-all shadow-xs"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-secondary/80 hover:bg-secondary text-foreground text-xs font-medium border border-border/60 transition-colors"
               >
-                <Briefcase className="h-3.5 w-3.5" />
+                <LinkedinIcon className="h-3.5 w-3.5 text-blue-500" />
                 <span>LinkedIn</span>
               </a>
             )}
@@ -474,98 +606,87 @@ function LeadCard({ contributor }: { contributor: Contributor }) {
                 href={contributor.portfolioUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-primary/10 hover:bg-primary/20 text-primary text-xs font-semibold border border-primary/20 transition-all shadow-xs"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-secondary/80 hover:bg-secondary text-foreground text-xs font-medium border border-border/60 transition-colors"
               >
                 <ExternalLink className="h-3.5 w-3.5" />
                 <span>Portfolio</span>
               </a>
             )}
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-muted-foreground hover:text-foreground transition-colors ml-auto"
+            >
+              <Send className="h-3.5 w-3.5" />
+              <span>Message</span>
+            </Link>
           </div>
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 }
 
-/** Advisor / Mentorship Card */
+/* =========================================================================
+   MINIMAL ADVISOR CARD
+   ========================================================================= */
 function AdvisorCard({ contributor }: { contributor: Contributor }) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 12 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      whileHover={{ y: -5 }}
-      className="group relative flex flex-col items-center text-center overflow-hidden rounded-3xl border border-blue-500/20 hover:border-blue-500/50 bg-card/60 backdrop-blur-lg p-7 shadow-xs hover:shadow-lg hover:shadow-blue-500/10 transition-all duration-300"
-    >
-      <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-blue-400 to-indigo-500 opacity-80 group-hover:opacity-100 transition-opacity" />
-
-      {/* Avatar */}
-      <div className="relative mb-5">
-        <div className="h-28 w-28 rounded-full overflow-hidden border-4 border-background bg-secondary shadow-md ring-4 ring-blue-500/15 group-hover:ring-blue-500/30 transition-all duration-300 group-hover:scale-105">
+    <div className="group rounded-xl border border-border/70 hover:border-border bg-card/40 hover:bg-card/60 p-5 transition-all flex flex-col">
+      <div className="flex items-center gap-3.5 mb-3.5">
+        <div className="h-12 w-12 rounded-xl overflow-hidden border border-border/80 bg-secondary shrink-0">
           {contributor.imageUrl ? (
             <img
               src={contributor.imageUrl}
               alt={contributor.name}
-              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+              className="h-full w-full object-cover"
               onError={(e) => {
                 (e.target as HTMLImageElement).src =
                   'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23999"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>';
               }}
             />
           ) : (
-            <div className="h-full w-full flex items-center justify-center text-3xl font-extrabold text-muted-foreground bg-secondary">
-              {contributor.name.charAt(0).toUpperCase()}
+            <div className="h-full w-full flex items-center justify-center text-sm font-bold text-muted-foreground">
+              {(contributor.name || "A").charAt(0).toUpperCase()}
             </div>
           )}
         </div>
+        <div className="min-w-0 flex-1">
+          <h3 className="text-sm font-bold text-foreground truncate">{contributor.name}</h3>
+          <p className="text-[11px] text-muted-foreground truncate">{contributor.role || "Advisor"}</p>
+        </div>
       </div>
 
-      <span className="inline-block px-3 py-0.5 rounded-full bg-blue-500/10 text-blue-500 text-[11px] font-bold uppercase tracking-wider border border-blue-500/20 mb-3">
-        {contributor.role || "Advisor"}
-      </span>
-
-      <h3 className="text-xl font-bold text-foreground group-hover:text-blue-500 transition-colors">
-        {contributor.name}
-      </h3>
-
       {contributor.designation && (
-        <p className="text-xs font-medium text-blue-500/90 mt-1 mb-2">
+        <p className="text-xs text-foreground/80 font-medium mb-1.5">
           {contributor.designation}
         </p>
       )}
 
       {(contributor.department || contributor.batch) && (
-        <div className="flex flex-wrap items-center justify-center gap-1.5 mt-1 mb-3 text-[11px] font-semibold text-muted-foreground">
-          {contributor.department && (
-            <span className="px-2 py-0.5 rounded bg-secondary border border-border/50">
-              {contributor.department}
-            </span>
-          )}
-          {contributor.batch && (
-            <span className="px-2 py-0.5 rounded bg-secondary border border-border/50">
-              Batch {contributor.batch}
-            </span>
-          )}
+        <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-muted-foreground mb-2.5">
+          {contributor.department && <span>{contributor.department}</span>}
+          {contributor.department && contributor.batch && <span>·</span>}
+          {contributor.batch && <span>{contributor.batch}</span>}
         </div>
       )}
 
       {contributor.description && (
-        <p className="text-xs text-muted-foreground leading-relaxed line-clamp-3 mb-6">
+        <p className="text-xs text-muted-foreground leading-relaxed line-clamp-3 mb-4">
           {contributor.description}
         </p>
       )}
 
-      {/* Social links */}
-      <div className="flex items-center justify-center gap-2.5 mt-auto pt-4 border-t border-border/40 w-full">
+      {/* Social Dock */}
+      <div className="flex items-center gap-2 mt-auto pt-3 border-t border-border/50">
         {contributor.githubUrl && (
           <a
             href={contributor.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="p-2 rounded-xl bg-secondary/80 hover:bg-secondary text-muted-foreground hover:text-foreground transition-all shadow-xs"
+            className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary/80 transition-colors"
             title="GitHub"
           >
-            <GithubIcon className="h-4 w-4" />
+            <GithubIcon className="h-3.5 w-3.5" />
           </a>
         )}
         {contributor.linkedinUrl && (
@@ -573,10 +694,10 @@ function AdvisorCard({ contributor }: { contributor: Contributor }) {
             href={contributor.linkedinUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="p-2 rounded-xl bg-[#0077b5]/10 hover:bg-[#0077b5]/20 text-[#0077b5] transition-all shadow-xs"
+            className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary/80 transition-colors"
             title="LinkedIn"
           >
-            <Briefcase className="h-4 w-4" />
+            <LinkedinIcon className="h-3.5 w-3.5" />
           </a>
         )}
         {contributor.portfolioUrl && (
@@ -584,90 +705,81 @@ function AdvisorCard({ contributor }: { contributor: Contributor }) {
             href={contributor.portfolioUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="p-2 rounded-xl bg-blue-500/10 hover:bg-blue-500/20 text-blue-500 transition-all shadow-xs"
-            title="Portfolio / Website"
+            className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary/80 transition-colors"
+            title="Website"
           >
-            <ExternalLink className="h-4 w-4" />
+            <ExternalLink className="h-3.5 w-3.5" />
           </a>
         )}
       </div>
-    </motion.div>
+    </div>
   );
 }
 
-/** Core Contributor Card */
+/* =========================================================================
+   MINIMAL TEAM / CONTRIBUTOR CARD
+   ========================================================================= */
 function TeamCard({ contributor }: { contributor: Contributor }) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 12 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      whileHover={{ y: -5 }}
-      className="group relative flex flex-col items-center text-center overflow-hidden rounded-3xl border border-border/70 hover:border-primary/50 bg-card/60 backdrop-blur-lg p-7 shadow-xs hover:shadow-lg hover:shadow-primary/5 transition-all duration-300"
-    >
-      <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-primary via-blue-500 to-purple-500 opacity-0 group-hover:opacity-100 transition-opacity" />
-
-      {/* Avatar */}
-      <div className="relative mb-5">
-        <div className="h-28 w-28 rounded-full overflow-hidden border-4 border-background bg-secondary shadow-md ring-4 ring-primary/10 group-hover:ring-primary/25 transition-all duration-300 group-hover:scale-105">
+    <div className="group rounded-xl border border-border/70 hover:border-border bg-card/40 hover:bg-card/60 p-5 transition-all flex flex-col">
+      <div className="flex items-center gap-3.5 mb-3.5">
+        <div className="h-12 w-12 rounded-xl overflow-hidden border border-border/80 bg-secondary shrink-0">
           {contributor.imageUrl ? (
             <img
               src={contributor.imageUrl}
               alt={contributor.name}
-              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+              className="h-full w-full object-cover"
               onError={(e) => {
                 (e.target as HTMLImageElement).src =
                   'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23999"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>';
               }}
             />
           ) : (
-            <div className="h-full w-full flex items-center justify-center text-3xl font-extrabold text-muted-foreground bg-secondary">
-              {contributor.name.charAt(0).toUpperCase()}
+            <div className="h-full w-full flex items-center justify-center text-sm font-bold text-muted-foreground">
+              {(contributor.name || "C").charAt(0).toUpperCase()}
             </div>
           )}
         </div>
+        <div className="min-w-0 flex-1">
+          <h3 className="text-sm font-bold text-foreground truncate">{contributor.name}</h3>
+          <span className="inline-flex items-center gap-1 text-[11px] text-muted-foreground">
+            <Code2 className="h-3 w-3 text-primary" />
+            <span>{contributor.role || "Contributor"}</span>
+          </span>
+        </div>
       </div>
 
-      <span className="inline-block px-3 py-0.5 rounded-full bg-primary/10 text-primary text-[11px] font-bold uppercase tracking-wider border border-primary/20 mb-3">
-        {contributor.role || "Contributor"}
-      </span>
-
-      <h3 className="text-xl font-bold text-foreground group-hover:text-primary transition-colors">
-        {contributor.name}
-      </h3>
+      {contributor.designation && (
+        <p className="text-xs text-foreground/80 font-medium mb-1.5">
+          {contributor.designation}
+        </p>
+      )}
 
       {(contributor.department || contributor.batch) && (
-        <div className="flex flex-wrap items-center justify-center gap-1.5 mt-2 mb-3 text-[11px] font-semibold text-muted-foreground">
-          {contributor.department && (
-            <span className="px-2 py-0.5 rounded bg-secondary border border-border/50">
-              {contributor.department}
-            </span>
-          )}
-          {contributor.batch && (
-            <span className="px-2 py-0.5 rounded bg-secondary border border-border/50">
-              Batch {contributor.batch}
-            </span>
-          )}
+        <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-muted-foreground mb-2.5">
+          {contributor.department && <span>{contributor.department}</span>}
+          {contributor.department && contributor.batch && <span>·</span>}
+          {contributor.batch && <span>Batch {contributor.batch}</span>}
         </div>
       )}
 
       {contributor.description && (
-        <p className="text-xs text-muted-foreground leading-relaxed line-clamp-3 mb-6">
+        <p className="text-xs text-muted-foreground leading-relaxed line-clamp-3 mb-4">
           {contributor.description}
         </p>
       )}
 
-      {/* Social links */}
-      <div className="flex items-center justify-center gap-2.5 mt-auto pt-4 border-t border-border/40 w-full">
+      {/* Social Dock */}
+      <div className="flex items-center gap-2 mt-auto pt-3 border-t border-border/50">
         {contributor.githubUrl && (
           <a
             href={contributor.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="p-2 rounded-xl bg-secondary/80 hover:bg-secondary text-muted-foreground hover:text-foreground transition-all shadow-xs"
+            className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary/80 transition-colors"
             title="GitHub"
           >
-            <GithubIcon className="h-4 w-4" />
+            <GithubIcon className="h-3.5 w-3.5" />
           </a>
         )}
         {contributor.linkedinUrl && (
@@ -675,10 +787,10 @@ function TeamCard({ contributor }: { contributor: Contributor }) {
             href={contributor.linkedinUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="p-2 rounded-xl bg-[#0077b5]/10 hover:bg-[#0077b5]/20 text-[#0077b5] transition-all shadow-xs"
+            className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary/80 transition-colors"
             title="LinkedIn"
           >
-            <Briefcase className="h-4 w-4" />
+            <LinkedinIcon className="h-3.5 w-3.5" />
           </a>
         )}
         {contributor.portfolioUrl && (
@@ -686,13 +798,13 @@ function TeamCard({ contributor }: { contributor: Contributor }) {
             href={contributor.portfolioUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="p-2 rounded-xl bg-primary/10 hover:bg-primary/20 text-primary transition-all shadow-xs"
-            title="Portfolio / Website"
+            className="p-1.5 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary/80 transition-colors"
+            title="Website"
           >
-            <ExternalLink className="h-4 w-4" />
+            <ExternalLink className="h-3.5 w-3.5" />
           </a>
         )}
       </div>
-    </motion.div>
+    </div>
   );
 }

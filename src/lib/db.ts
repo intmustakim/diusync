@@ -661,7 +661,9 @@ export interface AdminUserRecord {
   canManageAdmins?: boolean;
   fullControl?: boolean;
   departments?: string[];
+  permissions?: string[];
   createdAt?: number;
+  updatedAt?: number;
 }
 
 export function useAdminUsers(): { admins: AdminUserRecord[]; loading: boolean } {
@@ -670,17 +672,51 @@ export function useAdminUsers(): { admins: AdminUserRecord[]; loading: boolean }
     if (!data) return [];
     return Object.entries(data).map(([id, value]) => {
       if (typeof value === "object" && value !== null) {
-        return { ...value, id } as AdminUserRecord;
+        return {
+          ...value,
+          id,
+          departments: Array.isArray(value.departments) ? value.departments : [],
+          permissions: Array.isArray(value.permissions) ? value.permissions : [],
+        } as AdminUserRecord;
       }
       // Legacy true value
       return {
         id,
         canManageAdmins: true,
         fullControl: true,
+        departments: [],
+        permissions: [],
       } as AdminUserRecord;
     });
   }, [data]);
   return { admins, loading };
+}
+
+export interface AppUserRecord {
+  uid: string;
+  email?: string;
+  displayName?: string;
+  photoURL?: string;
+  role: "Admin" | "Faculty" | "CR" | "Other";
+  department?: string;
+  designation?: string;
+  initial?: string;
+  batch?: string;
+  section?: string;
+  phone?: string;
+  creationTime?: string | number;
+  lastSignInTime?: string | number;
+  status?: string;
+  source?: string;
+}
+
+export function useAppUsers(): { users: AppUserRecord[]; loading: boolean } {
+  const { data, loading } = useDbValue<Record<string, AppUserRecord>>("app_users");
+  const users = useMemo(() => {
+    if (!data) return [];
+    return Object.values(data);
+  }, [data]);
+  return { users, loading };
 }
 
 /* ------------------------------ writers ------------------------------ */
@@ -869,10 +905,26 @@ export const dbWrite = {
 
     return set(ref(db, `notes/${deviceId}/${id}`), clean);
   },
-  deleteNote: (deviceId: string, noteId: string) => remove(ref(db, `notes/${deviceId}/${noteId}`)),
-  
   saveAdmin: (uid: string, data: Record<string, unknown>) => {
-    return set(ref(db, `admins/${uid}`), data);
+    const clean: Record<string, unknown> = {};
+    for (const [key, value] of Object.entries(data)) {
+      if (value !== undefined) {
+        clean[key] = value;
+      }
+    }
+    return update(ref(db, `admins/${uid}`), clean);
+  },
+  saveAppUser: (uid: string, data: Record<string, unknown>) => {
+    const clean: Record<string, unknown> = {};
+    for (const [key, value] of Object.entries(data)) {
+      if (value !== undefined) {
+        clean[key] = value;
+      }
+    }
+    return update(ref(db, `app_users/${uid}`), clean);
+  },
+  deleteAppUser: (uid: string) => {
+    return remove(ref(db, `app_users/${uid}`));
   },
   saveBroadcast: (broadcast: Omit<any, "id"> & { id?: string }) => {
     const id = broadcast.id || (push(ref(db, "broadcasts")).key as string);

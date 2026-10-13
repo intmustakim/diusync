@@ -20,6 +20,7 @@ import {
   Hammer,
   Tag,
   ShieldCheck,
+  ShieldAlert,
   Radio,
   Heart,
   LayoutTemplate,
@@ -111,6 +112,25 @@ export function isTabKey(value: string): value is TabKey {
   return TAB_KEYS.includes(value);
 }
 
+export function isTabAllowed(tabKey: string, role: AdminRole | null): boolean {
+  if (!role) return false;
+  // Users & Admins page is strictly accessible if canManageAdmins is true
+  if (tabKey === "users") {
+    return !!role.canManageAdmins;
+  }
+  // Super admin has fullControl over all pages except users (which requires canManageAdmins)
+  if (role.fullControl) {
+    return true;
+  }
+  // If specific permissions are defined:
+  if (Array.isArray(role.permissions) && role.permissions.length > 0) {
+    return role.permissions.includes(tabKey);
+  }
+  // Default legacy fallback for regular admins without explicit permissions
+  const defaultAllowed = ["dashboard", "routine", "documents", "versions", "faculty", "review"];
+  return defaultAllowed.includes(tabKey);
+}
+
 export function AdminShell({ tab, user, role }: { tab: TabKey; user: User, role: AdminRole }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const { draft, documentId } = useDraft();
@@ -121,17 +141,7 @@ export function AdminShell({ tab, user, role }: { tab: TabKey; user: User, role:
     setMenuOpen(false);
   }, [tab]);
 
-  // Which tabs require fullControl? (everything except routine, documents, versions, dashboard, faculty, review)
-  const fullControlRequiredTabs = [
-    "contact", "parser", "departments", "courses", "contributors", "menu-manager", "footer",
-    "content", "donors", "appearance", "maintenance", "promotion", "broadcasts", "settings", "cr-manager"
-  ];
-
-  const visibleTabs = TABS.filter((t) => {
-    if (t.key === "users") return role.canManageAdmins;
-    if (fullControlRequiredTabs.includes(t.key)) return role.fullControl || role.canManageAdmins;
-    return true;
-  });
+  const visibleTabs = TABS.filter((t) => isTabAllowed(t.key, role));
 
   const groupedTabs = visibleTabs.reduce((acc, tab) => {
     const section = tab.section || "Other";
@@ -255,47 +265,71 @@ export function AdminShell({ tab, user, role }: { tab: TabKey; user: User, role:
         ) : null}
 
         <main className="mx-auto w-full max-w-5xl p-3 sm:p-6 lg:p-8">
-          {tab === "dashboard" ? <Dashboard role={role} /> : null}
-          {tab === "documents" ? (
-            <DocumentsPanel
-              user={user}
-              role={role}
-              onDraft={(nextDraft, nextDocumentId) =>
-                draftStore.set(nextDraft, nextDocumentId)
-              }
-            />
-          ) : null}
-          {tab === "review" ? (
-            <ReviewPanel
-              key={draft ? "draft" : "empty"}
-              draft={draft}
-              documentId={documentId}
-              userLabel={user.email ?? user.uid}
-              onPublished={() => draftStore.clear()}
-              onDiscard={() => draftStore.clear()}
-            />
-          ) : null}
-          {tab === "routine" ? <RoutineManagerPanel role={role} /> : null}
-          {tab === "versions" ? <VersionsPanel /> : null}
-          {tab === "parser" && (role.fullControl || role.canManageAdmins) ? <ParserLibraryPanel /> : null}
-          {tab === "faculty" ? <FacultyPanel role={role} /> : null}
-          {tab === "courses" && (role.fullControl || role.canManageAdmins) ? <CoursesPanel /> : null}
-          {tab === "departments" && (role.fullControl || role.canManageAdmins) ? <DepartmentsPanel /> : null}
-          {tab === "contributors" && (role.fullControl || role.canManageAdmins) ? <ContributorsPanel /> : null}
-          {tab === "contact" && (role.fullControl || role.canManageAdmins) ? <ContactPanel /> : null}
-          {tab === "menu-manager" && (role.fullControl || role.canManageAdmins) ? <MenuSectionsPanel /> : null}
-          {tab === "footer" && (role.fullControl || role.canManageAdmins) ? <FooterPanel /> : null}
-          {tab === "content" && (role.fullControl || role.canManageAdmins) ? <ContentPanel /> : null}
-          {tab === "donors" && (role.fullControl || role.canManageAdmins) ? <BloodDonorsPanel /> : null}
-          {tab === "appearance" && (role.fullControl || role.canManageAdmins) ? <AppearancePanel /> : null}
-          {tab === "maintenance" && (role.fullControl || role.canManageAdmins) ? <MaintenancePanel /> : null}
-          {tab === "promotion" && (role.fullControl || role.canManageAdmins) ? <PromotionPanel /> : null}
-          {tab === "users" && role.canManageAdmins ? <UsersPanel /> : null}
-          {tab === "broadcasts" && (role.fullControl || role.canManageAdmins) ? <BroadcastPanel /> : null}
-          {tab === "cr-manager" && (role.fullControl || role.canManageAdmins) ? <CRManagerPanel /> : null}
-          {tab === "settings" && (role.fullControl || role.canManageAdmins) ? (
-            <SettingsPanel email={user.email ?? ""} uid={user.uid} />
-          ) : null}
+          {!isTabAllowed(tab, role) ? (
+            <div className="rounded-2xl border border-destructive/20 bg-destructive/5 p-8 text-center max-w-lg mx-auto my-12">
+              <div className="w-12 h-12 rounded-full bg-destructive/10 text-destructive flex items-center justify-center mx-auto mb-4">
+                <ShieldAlert className="w-6 h-6" />
+              </div>
+              <h3 className="text-lg font-bold text-foreground">Access Restricted</h3>
+              <p className="text-sm text-muted-foreground mt-2">
+                You do not have permission to view the &ldquo;{TABS.find((t) => t.key === tab)?.label || tab}&rdquo; page. Please contact a Super Admin if you need access.
+              </p>
+              {visibleTabs.length > 0 && (
+                <div className="mt-6">
+                  <Link
+                    href={`/admin?tab=${visibleTabs[0].key}`}
+                    className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-xl bg-primary text-primary-foreground hover:bg-primary/90 transition-colors shadow-sm"
+                  >
+                    Go to {visibleTabs[0].label}
+                  </Link>
+                </div>
+              )}
+            </div>
+          ) : (
+            <>
+              {tab === "dashboard" ? <Dashboard role={role} /> : null}
+              {tab === "documents" ? (
+                <DocumentsPanel
+                  user={user}
+                  role={role}
+                  onDraft={(nextDraft, nextDocumentId) =>
+                    draftStore.set(nextDraft, nextDocumentId)
+                  }
+                />
+              ) : null}
+              {tab === "review" ? (
+                <ReviewPanel
+                  key={draft ? "draft" : "empty"}
+                  draft={draft}
+                  documentId={documentId}
+                  userLabel={user.email ?? user.uid}
+                  onPublished={() => draftStore.clear()}
+                  onDiscard={() => draftStore.clear()}
+                />
+              ) : null}
+              {tab === "routine" ? <RoutineManagerPanel role={role} /> : null}
+              {tab === "versions" ? <VersionsPanel /> : null}
+              {tab === "parser" ? <ParserLibraryPanel /> : null}
+              {tab === "faculty" ? <FacultyPanel role={role} /> : null}
+              {tab === "courses" ? <CoursesPanel /> : null}
+              {tab === "departments" ? <DepartmentsPanel /> : null}
+              {tab === "contributors" ? <ContributorsPanel /> : null}
+              {tab === "contact" ? <ContactPanel /> : null}
+              {tab === "menu-manager" ? <MenuSectionsPanel /> : null}
+              {tab === "footer" ? <FooterPanel /> : null}
+              {tab === "content" ? <ContentPanel /> : null}
+              {tab === "donors" ? <BloodDonorsPanel /> : null}
+              {tab === "appearance" ? <AppearancePanel /> : null}
+              {tab === "maintenance" ? <MaintenancePanel /> : null}
+              {tab === "promotion" ? <PromotionPanel /> : null}
+              {tab === "users" ? <UsersPanel /> : null}
+              {tab === "broadcasts" ? <BroadcastPanel /> : null}
+              {tab === "cr-manager" ? <CRManagerPanel /> : null}
+              {tab === "settings" ? (
+                <SettingsPanel email={user.email ?? ""} uid={user.uid} />
+              ) : null}
+            </>
+          )}
         </main>
       </div>
     </div>
