@@ -88,7 +88,7 @@ export default function Home() {
 
 
       <main className="flex-1">
-        <section className="relative border-b border-border/60 overflow-hidden bg-background pt-[20px] font-['Geist_Mono',monospace]">
+        <section className="relative border-b border-border/60 overflow-hidden bg-background min-h-[calc(100vh-4rem)] min-h-[calc(100dvh-4rem)] flex flex-col justify-center font-['Geist_Mono',monospace]">
           {/* Pure React & SVG Dashed Grid Background (No static images) */}
           <div className="absolute inset-0 pointer-events-none select-none overflow-hidden z-0">
             {/* Ambient center top glow spotlight */}
@@ -121,7 +121,7 @@ export default function Home() {
             </svg>
 
             {/* Scattered Organic Animated Icons across Hero Section */}
-            <div className="hidden md:block absolute inset-0 pointer-events-none z-0">
+            <div className="hidden xl:block absolute inset-0 pointer-events-none z-0">
               {/* Left Top Outer: Code2 */}
               <motion.div
                 className="absolute top-[8%] left-[5%] xl:left-[8%]"
@@ -369,13 +369,13 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="relative z-10 mx-auto max-w-5xl px-3 sm:px-6 pt-[20px] pb-10 sm:pb-16 text-center">
+          <div className="relative z-10 mx-auto w-full max-w-5xl px-3 sm:px-6 py-4 sm:py-6 md:py-8 lg:py-10 text-center my-auto flex flex-col items-center justify-center">
             {/* Pill Badge */}
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               style={{ fontFamily: "'Geist Mono', monospace" }}
-              className="inline-flex max-w-[95%] items-center gap-2 rounded-full border border-border/80 bg-card/80 px-3 py-1 text-[10px] sm:text-[11px] font-semibold text-primary shadow-xs backdrop-blur-md mb-2 hover:border-primary/40 transition-colors uppercase tracking-wider"
+              className="inline-flex max-w-[95%] items-center gap-2 rounded-full border border-border/80 bg-card/80 px-3 py-1 text-[10px] sm:text-[11px] font-semibold text-primary shadow-xs backdrop-blur-md mb-1.5 sm:mb-2 hover:border-primary/40 transition-colors uppercase tracking-wider"
             >
               <span className="relative flex h-2 w-2 shrink-0">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
@@ -392,7 +392,7 @@ export default function Home() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 }}
               style={{ fontFamily: "'Geist Mono', monospace" }}
-              className="text-balance-title mt-2 sm:mt-3 text-2xl xs:text-3xl sm:text-4xl md:text-5xl lg:text-[3.25rem] font-bold tracking-[-0.03em] leading-[1.22] sm:leading-[1.18] text-foreground max-w-4xl mx-auto break-words"
+              className="text-balance-title mt-1.5 sm:mt-2.5 text-2xl xs:text-3xl sm:text-4xl md:text-5xl lg:text-[3.25rem] font-bold tracking-[-0.03em] leading-[1.22] sm:leading-[1.18] text-foreground max-w-4xl mx-auto break-words"
             >
               <span>{config.homepage.heading}</span>
               <span className="block mt-1 sm:mt-2 text-transparent bg-clip-text bg-gradient-to-r from-primary via-blue-500 to-indigo-500 font-bold tracking-[-0.03em]">
@@ -406,7 +406,7 @@ export default function Home() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.15 }}
               style={{ fontFamily: "'Geist Mono', monospace" }}
-              className="mx-auto mt-2.5 sm:mt-3.5 max-w-xl text-xs sm:text-sm md:text-[15px] text-muted-foreground/90 font-normal leading-relaxed px-1 sm:px-0"
+              className="mx-auto mt-2 sm:mt-2.5 max-w-xl text-xs sm:text-sm md:text-[15px] text-muted-foreground/90 font-normal leading-relaxed px-1 sm:px-0"
             >
               {config.homepage.subtitle}
             </motion.p>
@@ -416,7 +416,7 @@ export default function Home() {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.18 }}
-                className="mx-auto mt-6 sm:mt-8 flex max-w-2xl flex-col sm:flex-row items-stretch sm:items-center justify-center gap-2.5 sm:gap-4 px-1 sm:px-0"
+                className="mx-auto mt-4 sm:mt-6 flex max-w-2xl flex-col sm:flex-row items-stretch sm:items-center justify-center gap-2.5 sm:gap-4 px-1 sm:px-0"
               >
                 {savedRoutine && (
                   <Link 
@@ -463,7 +463,7 @@ export default function Home() {
                 initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.15 }}
-                className="mx-auto mt-7 sm:mt-10 max-w-3xl text-left"
+                className="mx-auto mt-5 sm:mt-6 md:mt-7 max-w-3xl text-left"
               >
               <SearchBox
                 placeholder={config.search.placeholder}
@@ -483,7 +483,7 @@ export default function Home() {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.2 }}
-                className="mx-auto mt-4 sm:mt-6 flex max-w-2xl items-center justify-center gap-2 rounded-xl sm:rounded-2xl border border-warning/40 bg-warning/10 px-3.5 py-2 sm:px-4 sm:py-3 text-xs sm:text-sm text-center"
+                className="mx-auto mt-3 sm:mt-5 flex max-w-2xl items-center justify-center gap-2 rounded-xl sm:rounded-2xl border border-warning/40 bg-warning/10 px-3.5 py-2 sm:px-4 sm:py-3 text-xs sm:text-sm text-center"
               >
                 <CalendarClock className="h-4 w-4 text-warning shrink-0" />
                 <span>
@@ -502,7 +502,7 @@ export default function Home() {
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.25 }}
-                className="mx-auto mt-6 sm:mt-10 grid max-w-2xl grid-cols-3 gap-1.5 xs:gap-2 sm:gap-4 px-1 sm:px-0"
+                className="mx-auto mt-4 sm:mt-5 md:mt-6 grid max-w-2xl grid-cols-3 gap-1.5 xs:gap-2 sm:gap-4 px-1 sm:px-0"
               >
                 {[
                   [t('departments'), departments.length],
@@ -515,7 +515,7 @@ export default function Home() {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.3 + i * 0.1 }}
                     whileHover={{ y: -4 }}
-                    className="group relative rounded-xl sm:rounded-2xl border border-border/60 bg-card/40 px-1.5 py-3 xs:px-2.5 xs:py-4 sm:px-4 sm:py-6 backdrop-blur-md shadow-xs transition-all hover:border-primary/40 hover:bg-card/70 overflow-hidden"
+                    className="group relative rounded-xl sm:rounded-2xl border border-border/60 bg-card/40 px-1.5 py-2.5 xs:px-2.5 xs:py-3.5 sm:px-4 sm:py-4 md:py-5 backdrop-blur-md shadow-xs transition-all hover:border-primary/40 hover:bg-card/70 overflow-hidden"
                   >
                     <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                     <p className="relative text-xl xs:text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground group-hover:text-primary transition-colors">
@@ -532,9 +532,9 @@ export default function Home() {
             {batches.length > 0 && !minimalMode ? (
               <Link
                 href="/batches"
-                className="mt-6 sm:mt-8 inline-flex items-center gap-2 rounded-full border border-border/70 bg-card/50 px-3.5 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm font-medium text-foreground hover:text-primary hover:border-primary/40 hover:bg-card/80 transition-all shadow-xs max-w-[95%] text-center"
+                className="mt-4 sm:mt-5 md:mt-6 inline-flex items-center gap-2 rounded-full border border-border/70 bg-card/50 px-3.5 py-1.5 sm:px-4 sm:py-2 text-xs sm:text-sm font-medium text-foreground hover:text-primary hover:border-primary/40 hover:bg-card/80 transition-all shadow-xs max-w-[95%] text-center"
               >
-                <span className="truncate">{t('browseAllBatches')} {batches.length} batches {department ? `in ${department.name}` : ""}</span>
+                <span className="whitespace-normal sm:whitespace-nowrap">{t('browseAllBatches')} {batches.length} batches {department ? `in ${department.name}` : ""}</span>
                 <ArrowRight className="h-3.5 w-3.5 text-primary shrink-0" />
               </Link>
             ) : null}

@@ -1,4 +1,4 @@
-import type { SiteConfig, FooterSection, PromotionPackage } from "./types";
+import type { SiteConfig, FooterSection, PromotionPackage, FeedbackConfig } from "./types";
 
 export const DEFAULT_PROMOTION_PACKAGES: PromotionPackage[] = [
   {
@@ -66,6 +66,7 @@ export const DEFAULT_FOOTER_SECTIONS: FooterSection[] = [
     title: "RESOURCES",
     links: [
       { id: "l6", label: "Favorite Tools", url: "/routine/my-routine", icon: "Heart" },
+      { id: "l-feedback", label: "Feedback & Support", url: "/feedback", icon: "MessageSquareHeart" },
       { id: "l7", label: "Report a Bug", url: "/bug", icon: "Bug" },
       { id: "l8", label: "Technology", url: "/about", icon: "Cpu" },
       { id: "l9", label: "Contributors", url: "/contributor", icon: "Users" },
@@ -94,6 +95,31 @@ export const DEFAULT_FOOTER_SECTIONS: FooterSection[] = [
     ],
   },
 ];
+
+export const DEFAULT_FEEDBACK_CONFIG: FeedbackConfig = {
+  enabled: true,
+  pageTitle: "Support & Community Feedback",
+  pageSubtitle: "Have a brilliant suggestion, routine correction, or feature request? Leave your review below or get in touch with our student support maintainers.",
+  heroBadge: "Community Voice & Support Desk",
+  heroCtaText: "Leave Your Feedback",
+  helpDeskTitle: "Direct Student Help Desk",
+  helpDeskSubtitle: "Need immediate assistance with a routine issue or have technical questions?",
+  telegramLink: "https://t.me/diusync",
+  telegramText: "Join our DIU student discussion group for routine announcements and peer support.",
+  whatsappNumber: "+8801700000000",
+  whatsappText: "Fast support for missing room numbers, teacher initial conflicts, and CR verification.",
+  supportEmail: "support@diusync.com",
+  bugReportLink: "/bug",
+  bugReportText: "Encountered an algorithmic routine parsing glitch? Submit detailed logs directly.",
+  bannerBadge: "Your Voice Matters",
+  bannerHeading: "Have a thought or suggestion for DIU Sync?",
+  bannerSubtitle: "Click below to share your review. It takes less than 60 seconds and helps thousands of DIU students!",
+  bannerButtonText: "Leave Your Feedback",
+  responseTimeText: "< 2 Hours",
+  satisfactionRateText: "98%",
+  reviewsWallTitle: "Community Reviews & Suggestions",
+  reviewsWallSubtitle: "Real feedback from DIU students, CRs, and faculty members across all departments.",
+};
 
 export const DEFAULT_SITE_CONFIG: SiteConfig = {
   branding: {
@@ -177,6 +203,7 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
     title: "About",
     description:
       "The community-driven class routine portal for every department at Daffodil International University.",
+  },
   contact: {
     title: "Contact",
     email: "",
@@ -190,6 +217,7 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
     address: "",
     receiveEmail: "",
   },
+  seo: {
     title: "DIUSync — Search Your Department, Batch & Section",
     description:
       "Search the Daffodil International University class routine for any department by batch, section or teacher.",
@@ -241,5 +269,6 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
     helplineDescription: "Looking for custom semester contracts, multi-club festival sponsorships, or assistance with banner sizing? Reach our lead maintainers directly.",
     whatsappButtonText: "WhatsApp Chat",
   },
+  feedback: DEFAULT_FEEDBACK_CONFIG,
   announcement: "",
 };

@@ -19,6 +19,7 @@ import {
   Heart,
   LayoutTemplate,
   MessageSquare,
+  MessageSquareHeart,
 } from "lucide-react";
 import type { AdminRole } from "@/lib/auth";
 
@@ -51,6 +52,7 @@ export const TABS: TabItem[] = [
   { key: "donors", label: "Blood Donors", icon: Heart, section: "Content & Features" },
   
   // Community
+  { key: "feedback", label: "Feedback & Reviews", icon: MessageSquareHeart, section: "Community" },
   { key: "contributors", label: "Contributors", icon: Users, section: "Community" },
   { key: "broadcasts", label: "Broadcasts", icon: Radio, section: "Community" },
   { key: "promotion", label: "Promotion", icon: Tag, section: "Community" },
@@ -86,7 +88,7 @@ export function isTabAllowed(tabKey: string, role: AdminRole | null): boolean {
     return role.permissions.includes(tabKey);
   }
   // Default legacy fallback for regular admins without explicit permissions
-  const defaultAllowed = ["dashboard", "routine", "documents", "versions", "faculty", "review"];
+  const defaultAllowed = ["dashboard", "routine", "documents", "versions", "faculty", "review", "feedback"];
   return defaultAllowed.includes(tabKey);
 }
 

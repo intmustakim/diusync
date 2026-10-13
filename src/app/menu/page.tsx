@@ -286,7 +286,24 @@ export default function MenuPage() {
             </div>
           </Link>
 
-
+          {/* Support & Feedback (Spans 2 cols) */}
+          <Link
+            href="/feedback"
+            className="col-span-2 group relative overflow-hidden rounded-[24px] bg-gradient-to-br from-amber-500/10 via-amber-500/5 to-transparent border border-amber-500/25 p-5 flex items-center justify-between active:scale-[0.98] transition-all duration-300"
+          >
+            <div className="flex items-center gap-4">
+              <div className="w-12 h-12 rounded-[16px] bg-amber-500/10 border border-amber-500/20 flex items-center justify-center group-hover:scale-110 transition-transform duration-300 shadow-[0_0_15px_rgba(245,158,11,0.2)]">
+                <Heart className="text-amber-500 h-6 w-6 fill-amber-500/20" />
+              </div>
+              <div>
+                <h3 className="font-black text-foreground text-lg">Support & Feedback</h3>
+                <p className="text-[12px] font-medium text-muted-foreground">Reviews, suggestions & student help desk</p>
+              </div>
+            </div>
+            <div className="w-8 h-8 rounded-full bg-secondary flex items-center justify-center group-hover:bg-amber-500/10 transition-colors">
+              <ChevronRight className="text-muted-foreground group-hover:text-amber-500 h-4 w-4 transition-colors" />
+            </div>
+          </Link>
         </div>
 
         {/* Dynamic Sections */}

@@ -48,6 +48,7 @@ import UsersPanel from "./UsersPanel";
 import { BloodDonorsPanel } from "./BloodDonorsPanel";
 import { CoursesPanel } from "./CoursesPanel";
 import { CRManagerPanel } from "./CRManagerPanel";
+import { FeedbackPanel } from "./FeedbackPanel";
 import { AdminButton, Card, Panel, Stat } from "./ui";
 import {
   useActiveVersionId,
@@ -55,6 +56,7 @@ import {
   useDepartments,
   useDirectory,
   useDocuments,
+  useFeedbacks,
   usePromotionRequests,
   useVersionsMeta,
 } from "@/lib/db";
@@ -78,6 +80,8 @@ export function AdminShell({ tab, user, role }: { tab: TabKey; user: User, role:
   const { draft, documentId } = useDraft();
   const { requests: promoRequests } = usePromotionRequests();
   const pendingPromoCount = (promoRequests || []).filter((r) => r.status === "pending").length;
+  const { feedbacks } = useFeedbacks(false);
+  const pendingFeedbackCount = (feedbacks || []).filter((f) => f.status === "pending").length;
 
   useEffect(() => {
     setMenuOpen(false);
@@ -123,6 +127,18 @@ export function AdminShell({ tab, user, role }: { tab: TabKey; user: User, role:
                   title={`${pendingPromoCount} pending request${pendingPromoCount > 1 ? "s" : ""}`}
                 >
                   {pendingPromoCount}
+                </span>
+              )}
+              {key === "feedback" && pendingFeedbackCount > 0 && (
+                <span
+                  className={`inline-flex items-center justify-center px-1.5 py-0.5 text-[10px] font-bold rounded-full shrink-0 ${
+                    tab === key
+                      ? "bg-white text-amber-600"
+                      : "bg-amber-500 text-white"
+                  }`}
+                  title={`${pendingFeedbackCount} pending feedback${pendingFeedbackCount > 1 ? "s" : ""}`}
+                >
+                  {pendingFeedbackCount}
                 </span>
               )}
             </Link>
@@ -256,6 +272,7 @@ export function AdminShell({ tab, user, role }: { tab: TabKey; user: User, role:
               {tab === "courses" ? <CoursesPanel /> : null}
               {tab === "departments" ? <DepartmentsPanel /> : null}
               {tab === "contributors" ? <ContributorsPanel /> : null}
+              {tab === "feedback" ? <FeedbackPanel userEmail={user.email ?? ""} /> : null}
               {tab === "contact" ? <ContactPanel /> : null}
               {tab === "menu-manager" ? <MenuSectionsPanel /> : null}
               {tab === "footer" ? <FooterPanel /> : null}

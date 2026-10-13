@@ -231,13 +231,13 @@ export function SearchBox({
 
   return (
     <div className="relative w-full font-['Geist_Mono',monospace]">
-      <div className="flex flex-col gap-1.5 rounded-2xl border border-border bg-card p-1.5 shadow-[var(--shadow-lift)] lg:flex-row lg:items-center lg:gap-2 lg:p-2">
-        <div className="flex items-center gap-2 lg:w-56 min-w-0">
+      <div className="flex flex-col gap-1.5 rounded-2xl border border-border bg-card p-1.5 shadow-[var(--shadow-lift)] md:flex-row md:items-center md:gap-2 md:p-2">
+        <div className="flex items-center gap-2 md:w-52 lg:w-56 min-w-0 shrink-0">
           <Select value={department || "All"} onValueChange={(val) => onDepartmentChange(val === "All" ? "" : val)}>
-            <SelectTrigger aria-label="Select department" className="w-full h-12 bg-secondary/60 border-none font-semibold focus:ring-0">
+            <SelectTrigger aria-label="Select department" className="w-full h-11 md:h-12 bg-secondary/60 border-none font-semibold focus:ring-0">
               <div className="flex items-center gap-2 overflow-hidden flex-1">
                 <Building2 className="h-4 w-4 shrink-0 text-primary" />
-                <span className="truncate text-left">
+                <span className="truncate text-left text-xs sm:text-sm">
                   <SelectValue placeholder="All Departments" />
                 </span>
               </div>
@@ -253,8 +253,8 @@ export function SearchBox({
           </Select>
         </div>
 
-        <div className="flex flex-1 items-center gap-3 px-3">
-          <Search className="h-5 w-5 shrink-0 text-muted-foreground" />
+        <div className="flex flex-1 items-center gap-2 md:gap-3 px-2 md:px-3 min-w-0">
+          <Search className="h-4 w-4 md:h-5 md:w-5 shrink-0 text-muted-foreground" />
           <input
             ref={inputRef}
             value={value}
@@ -280,12 +280,12 @@ export function SearchBox({
                 setOpen(false);
               }
             }}
-            className="h-12 w-full bg-transparent text-base sm:text-lg outline-none placeholder:text-muted-foreground sm:h-14"
+            className="h-11 md:h-12 w-full bg-transparent text-sm sm:text-base outline-none placeholder:text-muted-foreground truncate"
           />
         </div>
         <button
           onClick={() => go()}
-          className="inline-flex h-12 w-full lg:w-auto items-center justify-center gap-2 rounded-xl bg-primary px-6 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90 shrink-0"
+          className="inline-flex h-11 md:h-12 w-full md:w-auto items-center justify-center gap-2 rounded-xl bg-primary px-5 md:px-6 text-xs sm:text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90 shrink-0"
         >
           {ctaText}
           <ArrowRight className="h-4 w-4" />

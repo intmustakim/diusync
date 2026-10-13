@@ -256,6 +256,64 @@ export interface ContactMessage {
   read?: boolean;
 }
 
+export type FeedbackCategory =
+  | "suggestion"
+  | "feature"
+  | "bug"
+  | "appreciation"
+  | "uiux"
+  | "other";
+
+export type FeedbackStatus = "pending" | "approved" | "rejected";
+
+export type FeedbackRole = "student" | "cr" | "faculty" | "alumni" | "visitor";
+
+export interface FeedbackItem {
+  id: string;
+  name: string;
+  email?: string;
+  studentId?: string;
+  department?: string;
+  role?: FeedbackRole;
+  category: FeedbackCategory;
+  rating: number; // 1 to 5
+  title: string;
+  message: string;
+  status: FeedbackStatus;
+  isFeatured?: boolean;
+  adminReply?: string;
+  adminRepliedAt?: number;
+  adminRepliedBy?: string;
+  createdAt: number;
+  reviewedAt?: number;
+  reviewedBy?: string;
+}
+
+export interface FeedbackConfig {
+  enabled?: boolean;
+  pageTitle?: string;
+  pageSubtitle?: string;
+  heroBadge?: string;
+  heroCtaText?: string;
+  helpDeskTitle?: string;
+  helpDeskSubtitle?: string;
+  telegramLink?: string;
+  telegramText?: string;
+  whatsappNumber?: string;
+  whatsappText?: string;
+  supportEmail?: string;
+  bugReportLink?: string;
+  bugReportText?: string;
+  bannerBadge?: string;
+  bannerHeading?: string;
+  bannerSubtitle?: string;
+  bannerButtonText?: string;
+  responseTimeText?: string;
+  satisfactionRateText?: string;
+  reviewsWallTitle?: string;
+  reviewsWallSubtitle?: string;
+}
+
 export interface SiteConfig {
   branding: {
     siteName: string;
@@ -334,6 +392,7 @@ export interface SiteConfig {
     timerEndsAt?: number | null; // Milliseconds timestamp
   };
   promotion?: PromotionConfig;
+  feedback?: FeedbackConfig;
   announcement: string;
 }
 

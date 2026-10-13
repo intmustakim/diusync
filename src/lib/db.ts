@@ -24,6 +24,9 @@ import type {
   Note,
   ContactMessage,
   PromotionRequest,
+  FeedbackItem,
+  FeedbackStatus,
+  FeedbackCategory,
 } from "./types";
 import { dayIndex, sortBatches, sortSections, timeToMinutes } from "./normalize";
 import { DEFAULT_DEPARTMENT, type Department } from "./departments";
@@ -529,6 +532,24 @@ export function useContactMessages(): { messages: ContactMessage[]; loading: boo
   return { messages, loading };
 }
 
+export function useFeedbacks(onlyApproved: boolean = false): { feedbacks: FeedbackItem[]; loading: boolean } {
+  const { data, loading } = useDbValue<Record<string, Omit<FeedbackItem, "id">>>("feedbacks");
+  const feedbacks = useMemo(() => {
+    if (!data) return [];
+    const list = Object.entries(data)
+      .map(([id, value]) => ({ ...value, id }) as FeedbackItem);
+    
+    const filtered = onlyApproved ? list.filter((f) => f.status === "approved") : list;
+    
+    return filtered.sort((a, b) => {
+      if (a.isFeatured && !b.isFeatured) return -1;
+      if (!a.isFeatured && b.isFeatured) return 1;
+      return (b.createdAt || 0) - (a.createdAt || 0);
+    });
+  }, [data, onlyApproved]);
+  return { feedbacks, loading };
+}
+
 export function useClasses(
   versionId: string | null,
   batch: string | null,
@@ -1016,4 +1037,45 @@ export const dbWrite = {
       secondaryBadge: req.packageName || "Sponsored",
     });
   },
+
+  saveFeedback: (item: Omit<FeedbackItem, "id"> & { id?: string }) => {
+    const id = item.id || (push(ref(db, "feedbacks")).key as string);
+    const { id: _, ...rest } = item;
+    void _;
+
+    const clean = Object.fromEntries(
+      Object.entries({
+        ...rest,
+        id,
+        status: rest.status || "pending",
+        rating: typeof rest.rating === "number" ? rest.rating : 5,
+        createdAt: rest.createdAt || Date.now(),
+      }).map(([key, value]) => [key, value === undefined ? null : value])
+    );
+
+    return set(ref(db, `feedbacks/${id}`), clean);
+  },
+  updateFeedbackStatus: (
+    id: string,
+    status: FeedbackStatus,
+    reviewedBy?: string
+  ) =>
+    update(ref(db, `feedbacks/${id}`), {
+      status,
+      reviewedAt: Date.now(),
+      ...(reviewedBy ? { reviewedBy } : {}),
+    }),
+  updateFeedbackReply: (
+    id: string,
+    adminReply: string,
+    adminRepliedBy?: string
+  ) =>
+    update(ref(db, `feedbacks/${id}`), {
+      adminReply,
+      adminRepliedAt: Date.now(),
+      ...(adminRepliedBy ? { adminRepliedBy } : {}),
+    }),
+  toggleFeedbackFeatured: (id: string, isFeatured: boolean) =>
+    update(ref(db, `feedbacks/${id}`), { isFeatured }),
+  deleteFeedback: (id: string) => remove(ref(db, `feedbacks/${id}`)),
 };
