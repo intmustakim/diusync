@@ -297,7 +297,15 @@ export default function UsersPanel() {
   }, [allUsers, searchQuery]);
 
   const facultyUsers = useMemo(
-    () => filteredUsers.filter((u) => u.role === "Faculty"),
+    () =>
+      filteredUsers.filter(
+        (u) =>
+          u.role === "Faculty" &&
+          (u.source === "auth" ||
+            (u.status !== "directory" &&
+              u.source !== "database" &&
+              !u.uid?.startsWith("fac_")))
+      ),
     [filteredUsers]
   );
   const crUsers = useMemo(
@@ -388,9 +396,9 @@ export default function UsersPanel() {
         <Card className="rounded-2xl border bg-card/60 backdrop-blur-sm shadow-xs">
           <CardContent className="p-4 flex items-center justify-between">
             <div>
-              <p className="text-xs font-medium text-muted-foreground">Faculty</p>
+              <p className="text-xs font-medium text-muted-foreground">Active Faculty</p>
               <h3 className="text-2xl font-bold mt-0.5">
-                {allUsers.filter((u) => u.role === "Faculty").length}
+                {allUsers.filter((u) => u.role === "Faculty" && (u.source === "auth" || (u.status !== "directory" && u.source !== "database" && !u.uid?.startsWith("fac_")))).length}
               </h3>
             </div>
             <div className="w-9 h-9 rounded-xl bg-blue-500/10 text-blue-500 flex items-center justify-center">
@@ -655,7 +663,7 @@ export default function UsersPanel() {
                       {facultyUsers.length === 0 ? (
                         <TableRow>
                           <TableCell colSpan={4} className="text-center py-8 text-muted-foreground">
-                            No faculty records found.
+                            No active faculty records found.
                           </TableCell>
                         </TableRow>
                       ) : (
@@ -709,9 +717,9 @@ export default function UsersPanel() {
                             <TableCell className="text-right">
                               <Badge
                                 variant="outline"
-                                className="text-[11px] bg-blue-500/5 text-blue-500 border-blue-500/20"
+                                className="text-[11px] bg-blue-500/10 text-blue-500 border-blue-500/20"
                               >
-                                {f.source === "auth" ? "Active Account" : "Faculty Directory"}
+                                Active Account
                               </Badge>
                             </TableCell>
                           </TableRow>

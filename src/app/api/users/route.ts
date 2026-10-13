@@ -141,30 +141,8 @@ export async function GET(request: Request) {
       };
     }
 
-    // Add faculty members from teachers directory who might not have an Auth account yet
-    for (const t of teachers) {
-      const email = (t?.email || "").toLowerCase().trim();
-      if (!email) continue;
-      const existsInMap = Object.values(usersMap).some(
-        (u: any) => (u.email || "").toLowerCase().trim() === email
-      );
-      if (!existsInMap) {
-        const fakeUid = `fac_${t.id || t.initial || Math.random().toString(36).substring(2, 9)}`;
-        usersMap[fakeUid] = {
-          uid: fakeUid,
-          email: t.email || "",
-          displayName: t.name || "",
-          photoURL: "",
-          role: "Faculty",
-          department: t.department || "",
-          designation: t.designation || "Faculty Member",
-          initial: t.initial || "",
-          phone: t.number || "",
-          source: "database",
-          status: "directory",
-        };
-      }
-    }
+    // Only active faculty with Auth accounts are included in usersMap (from authUsers above)
+
 
     // Add approved CRs who might not have logged in yet
     for (const cr of crRequests) {

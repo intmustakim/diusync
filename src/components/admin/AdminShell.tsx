@@ -219,7 +219,7 @@ export function AdminShell({ tab, user, role }: { tab: TabKey; user: User, role:
               {visibleTabs.length > 0 && (
                 <div className="mt-6">
                   <Link
-                    href={`/admin?tab=${visibleTabs[0].key}`}
+                    href={`/main/system/${visibleTabs[0].key}`}
                     className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-xl bg-primary text-primary-foreground hover:bg-primary/90 transition-colors shadow-sm"
                   >
                     Go to {visibleTabs[0].label}
