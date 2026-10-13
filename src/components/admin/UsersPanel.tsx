@@ -10,7 +10,7 @@ import {
 } from "@/lib/db";
 import { useDepartments } from "@/lib/db";
 import { formatDeptName } from "@/lib/departments";
-import { TABS } from "./AdminShell";
+import { TABS, PERMISSION_TABS, TABS_BY_SECTION } from "./tabs";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -64,16 +64,6 @@ import { initializeApp, deleteApp } from "firebase/app";
 import { getAuth, createUserWithEmailAndPassword } from "firebase/auth";
 import { firebaseConfig } from "@/lib/firebase";
 
-// Selectable tabs for permission assignment (excluding "users" which is governed by canManageAdmins)
-const PERMISSION_TABS = TABS.filter((t) => t.key !== "users");
-
-// Grouped by section for clear UI organization
-const TABS_BY_SECTION = PERMISSION_TABS.reduce((acc, tab) => {
-  const section = tab.section || "Other";
-  if (!acc[section]) acc[section] = [];
-  acc[section].push(tab);
-  return acc;
-}, {} as Record<string, typeof PERMISSION_TABS>);
 
 export default function UsersPanel() {
   const { admins, loading: adminsLoading } = useAdminUsers();
