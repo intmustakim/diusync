@@ -1,32 +1,37 @@
 {
   "rules": {
-    // 1. Live Class Routine Data (Public Read for all students, Admin Write)
+    // 1. Live Class & Exam Routine Data (Public Read for all students, Admin Write)
     "routines": {
       ".read": true,
-      ".write": "auth != null && root.child('admins').child(auth.uid).exists()"
+      ".write": "auth != null && root.child('admins').child(auth.uid).exists()",
+      "versions": {
+        ".indexOn": ["uploadedAt", "department", "semester"]
+      }
     },
 
-    // 2. Academic Departments (CSE, SWE, EEE, etc.)
+    // 2. Academic Departments (SWE, CSE, EEE, etc.)
     "departments": {
       ".read": true,
-      ".write": "auth != null && root.child('admins').child(auth.uid).exists()"
+      ".write": "auth != null && root.child('admins').child(auth.uid).exists()",
+      ".indexOn": ["order", "shortName"]
     },
 
-    // 3. Faculty & Teachers Directory
-    "faculty": {
-      ".read": true,
-      ".write": "auth != null && (root.child('admins').child(auth.uid).exists() || auth.token.email.matches(/.*@diu\\.edu\\.bd$/))"
-    },
+    // 3. Faculty & Teachers Directory (Public Read, Teachers update profile/notes/counseling, Admins manage)
     "teachers": {
       ".read": true,
-      ".write": "auth != null && root.child('admins').child(auth.uid).exists()"
+      ".write": "auth != null",
+      ".indexOn": ["initial", "department", "email"]
+    },
+    "faculty": {
+      ".read": true,
+      ".write": "auth != null"
     },
     "scrapedFaculty": {
       ".read": true,
       ".write": "auth != null && root.child('admins').child(auth.uid).exists()"
     },
 
-    // 4. Course Catalogue
+    // 4. Course Catalogue & Department Mappings
     "courses": {
       ".read": true,
       ".write": "auth != null && root.child('admins').child(auth.uid).exists()"
@@ -35,56 +40,59 @@
     // 5. Uploaded Routine Documents
     "documents": {
       ".read": true,
-      ".write": "auth != null && root.child('admins').child(auth.uid).exists()"
+      ".write": "auth != null && root.child('admins').child(auth.uid).exists()",
+      ".indexOn": ["uploadedAt", "department"]
     },
 
-    // 6. Routine Drafts in Progress (Admin only)
+    // 6. Routine Drafts & Parsing Jobs (Admin only)
     "drafts": {
+      ".read": "auth != null && root.child('admins').child(auth.uid).exists()",
+      ".write": "auth != null && root.child('admins').child(auth.uid).exists()"
+    },
+    "jobs": {
       ".read": "auth != null && root.child('admins').child(auth.uid).exists()",
       ".write": "auth != null && root.child('admins').child(auth.uid).exists()"
     },
 
     // 7. Admin Roles & Permissions
     "admins": {
-      ".read": "auth != null",
+      ".read": "auth != null && root.child('admins').child(auth.uid).exists()",
+      ".write": "auth != null && root.child('admins').child(auth.uid).exists()",
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || root.child('admins').child(auth.uid).exists())",
+        ".write": "auth != null && root.child('admins').child(auth.uid).exists()"
+      }
+    },
+    // Admin Probe Scratch Node
+    "admin": {
+      ".read": "auth != null && root.child('admins').child(auth.uid).exists()",
       ".write": "auth != null && root.child('admins').child(auth.uid).exists()"
     },
 
-    // 8. User Profiles & Preferences (User can manage their own profile, Admins can manage all)
-    "users": {
+    // 8. Consolidated App Users (Admin panel & User profile access)
+    "app_users": {
+      ".read": "auth != null && root.child('admins').child(auth.uid).exists()",
+      ".write": "auth != null && root.child('admins').child(auth.uid).exists()",
       "$uid": {
         ".read": "auth != null && (auth.uid === $uid || root.child('admins').child(auth.uid).exists())",
         ".write": "auth != null && (auth.uid === $uid || root.child('admins').child(auth.uid).exists())"
       }
     },
 
-    // 9. Consolidated App Users list for Admin Panel
-    "app_users": {
-      ".read": "auth != null && root.child('admins').child(auth.uid).exists()",
-      ".write": "auth != null && root.child('admins').child(auth.uid).exists()"
-    },
-
-    // 10. Student Feedback (Anyone can submit feedback, only admins can view)
-    "feedback": {
-      ".read": "auth != null && root.child('admins').child(auth.uid).exists()",
-      "$feedbackId": {
+    // 9. Student Routine Personalization & Sync (Anonymous Client IDs stored in localStorage)
+    "users": {
+      "$uid": {
+        ".read": true,
         ".write": true
       }
     },
 
-    // 11. Contact & Bug Reports
-    "contactMessages": {
-      ".read": "auth != null && root.child('admins').child(auth.uid).exists()",
-      "$messageId": {
-        ".write": true
-      }
-    },
-
-    // 12. Class Representative (CR) Requests
+    // 10. Class Representative (CR) Requests & Directory
     "crRequests": {
-      ".read": "auth != null",
+      ".read": true,
+      ".indexOn": ["status", "department", "batch", "section", "userEmail", "userId"],
       "$requestId": {
-        ".write": "auth != null"
+        ".write": "auth != null || !data.exists()"
       }
     },
     "crSettings": {
@@ -92,32 +100,71 @@
       ".write": "auth != null && root.child('admins').child(auth.uid).exists()"
     },
 
-    // 13. Blood Donors Directory (Public Read for emergency, Auth users can register)
-    "blood_donors": {
-      ".read": true,
-      "$donorId": {
-        ".write": "auth != null"
-      }
-    },
-
-    // 14. Academic Tasks & Deadlines (Public read, Admin & approved CRs write)
+    // 11. Academic Tasks, Deadlines & CR Announcements
     "academicTasks": {
       ".read": true,
-      ".write": "auth != null"
+      ".write": "auth != null",
+      ".indexOn": ["department", "batch", "section", "dueDate", "type"]
     },
 
-    // 15. Shared Notes & Resources
-    "notes": {
+    // 12. Blood Donors Directory (Public Read & Self-Registration)
+    "blood_donors": {
       ".read": true,
-      "$noteId": {
-        ".write": "auth != null"
+      ".indexOn": ["bloodGroup", "department", "batch", "timestamp"],
+      "$donorId": {
+        ".write": true
       }
     },
 
-    // 16. Broadcast Announcements & Site Configuration
+    // 13. Student Quick Scratch Notes (Device UUID based)
+    "notes": {
+      "$deviceId": {
+        ".read": true,
+        "$noteId": {
+          ".write": true
+        }
+      }
+    },
+
+    // 14. Student Feedback & Testimonials (Public submission & approved testimonials display)
+    "feedbacks": {
+      ".read": true,
+      ".indexOn": ["status", "isFeatured", "createdAt", "rating"],
+      "$feedbackId": {
+        ".write": "!data.exists() || (auth != null && root.child('admins').child(auth.uid).exists())"
+      }
+    },
+    "feedback": {
+      ".read": true,
+      ".indexOn": ["status", "isFeatured", "createdAt", "rating"],
+      "$feedbackId": {
+        ".write": "!data.exists() || (auth != null && root.child('admins').child(auth.uid).exists())"
+      }
+    },
+
+    // 15. Contact Messages & Bug Reports (Public submission, Admin read & management)
+    "contactMessages": {
+      ".read": "auth != null && root.child('admins').child(auth.uid).exists()",
+      ".indexOn": ["read", "createdAt"],
+      "$messageId": {
+        ".write": "!data.exists() || (auth != null && root.child('admins').child(auth.uid).exists())"
+      }
+    },
+
+    // 16. Promotion & Sponsorship Requests (Public submission, Admin review)
+    "promotionRequests": {
+      ".read": "auth != null && root.child('admins').child(auth.uid).exists()",
+      ".indexOn": ["status", "createdAt"],
+      "$requestId": {
+        ".write": "!data.exists() || (auth != null && root.child('admins').child(auth.uid).exists())"
+      }
+    },
+
+    // 17. Broadcast Announcements, Site Configuration & Menu
     "broadcasts": {
       ".read": true,
-      ".write": "auth != null && root.child('admins').child(auth.uid).exists()"
+      ".write": "auth != null && root.child('admins').child(auth.uid).exists()",
+      ".indexOn": ["createdAt"]
     },
     "siteConfig": {
       ".read": true,
@@ -125,25 +172,26 @@
     },
     "menuSections": {
       ".read": true,
-      ".write": "auth != null && root.child('admins').child(auth.uid).exists()"
+      ".write": "auth != null && root.child('admins').child(auth.uid).exists()",
+      ".indexOn": ["order"]
     },
     "contributors": {
       ".read": true,
       ".write": "auth != null && root.child('admins').child(auth.uid).exists()"
     },
 
-    // 17. Transport Data (Bus Schedules)
+    // 18. Transport Data (DIU Bus Schedules)
     "transportData": {
       ".read": true,
       ".write": "auth != null && root.child('admins').child(auth.uid).exists()"
     },
 
-    // 18. Views, Stats & Analytics (Public update for view counters)
-    "noticeViews": {
+    // 19. Analytics, Live Presence & View Counters
+    "analytics": {
       ".read": true,
       ".write": true
     },
-    "analytics": {
+    "noticeViews": {
       ".read": true,
       ".write": true
     },
@@ -152,19 +200,21 @@
       ".write": true
     },
 
-    // 19. Push Notification Subscribers
+    // 20. Push Notification Subscribers
     "subscribers": {
       ".read": "auth != null && root.child('admins').child(auth.uid).exists()",
-      ".write": true
+      "$token": {
+        ".write": true
+      }
     },
 
-    // 20. Parser Profiles
+    // 21. Parser Profiles
     "parserProfiles": {
       ".read": true,
       ".write": "auth != null && root.child('admins').child(auth.uid).exists()"
     },
 
-    // 21. Telegram Integration (Admin/Bot only)
+    // 22. Telegram Bot Integration
     "telegramAdmins": {
       ".read": "auth != null && root.child('admins').child(auth.uid).exists()",
       ".write": "auth != null && root.child('admins').child(auth.uid).exists()"
@@ -175,6 +225,16 @@
     },
     "botState": {
       ".read": "auth != null && root.child('admins').child(auth.uid).exists()",
+      ".write": "auth != null && root.child('admins').child(auth.uid).exists()"
+    },
+
+    // 23. Bot REST Endpoints
+    "global": {
+      ".read": true,
+      ".write": "auth != null && root.child('admins').child(auth.uid).exists()"
+    },
+    "live": {
+      ".read": true,
       ".write": "auth != null && root.child('admins').child(auth.uid).exists()"
     }
   }
