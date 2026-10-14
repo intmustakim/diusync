@@ -2,14 +2,15 @@ importScripts('https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js'
 importScripts('https://www.gstatic.com/firebasejs/10.8.0/firebase-messaging-compat.js');
 
 firebase.initializeApp({
-  apiKey: "AIzaSyDBtVNyiNqWmpUGraWy5ZrrxaUg-byaX74",
-  authDomain: "diu-routinee.firebaseapp.com",
-  databaseURL: "https://diu-routinee-default-rtdb.firebaseio.com",
-  projectId: "diu-routinee",
-  storageBucket: "diu-routinee.firebasestorage.app",
-  messagingSenderId: "296557746564",
-  appId: "1:296557746564:web:ff452dd0ab3245c5a325d1"
+  apiKey: "AIzaSyDu7t3R60NaRu8rmTXvDV7uFAoMbvwDbr4",
+  authDomain: "diusyncs.firebaseapp.com",
+  databaseURL: "https://diusyncs-default-rtdb.firebaseio.com",
+  projectId: "diusyncs",
+  storageBucket: "diusyncs.firebasestorage.app",
+  messagingSenderId: "46879778371",
+  appId: "1:46879778371:web:ecd8c518c1e905cffe96f6"
 });
+
 
 const messaging = firebase.messaging();
 

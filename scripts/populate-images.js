@@ -1,6 +1,6 @@
 const fs = require('fs');
 
-const DATABASE_URL = "https://diu-routinee-default-rtdb.firebaseio.com";
+const DATABASE_URL = process.env.NEXT_PUBLIC_FIREBASE_DATABASE_URL || "https://diusyncs-default-rtdb.firebaseio.com";
 
 function normalizeName(name) {
   let cleaned = name.toLowerCase();

@@ -7,7 +7,7 @@ const serviceAccount = JSON.parse(match[1]);
 
 admin.initializeApp({
   credential: admin.credential.cert(serviceAccount),
-  databaseURL: "https://diu-routine-b0933-default-rtdb.firebaseio.com"
+  databaseURL: "https://diusyncs-default-rtdb.firebaseio.com"
 });
 
 const db = admin.database();

@@ -16,7 +16,7 @@ if (serviceAccount.private_key) {
 
 initializeApp({
   credential: cert(serviceAccount),
-  databaseURL: "https://diu-routinee-default-rtdb.firebaseio.com",
+  databaseURL: "https://diusyncs-default-rtdb.firebaseio.com",
 });
 
 const db = getDatabase();

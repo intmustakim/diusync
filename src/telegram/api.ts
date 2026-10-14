@@ -3,7 +3,7 @@ import type { ClassEntry } from "@/lib/types";
 
 // Firebase Realtime Database REST API is perfect for Vercel Serverless
 // It avoids WebSocket hanging issues from the Client SDK.
-const DB_URL = "https://diu-routinee-default-rtdb.firebaseio.com";
+const DB_URL = process.env.NEXT_PUBLIC_FIREBASE_DATABASE_URL || "https://diusyncs-default-rtdb.firebaseio.com";
 
 async function fetchFirebase<T>(path: string): Promise<T | null> {
   try {

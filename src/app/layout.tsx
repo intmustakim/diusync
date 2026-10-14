@@ -128,11 +128,11 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600;700;800;900&family=Geist:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-        <link rel="preconnect" href="https://diu-routinee.firebaseapp.com" crossOrigin="anonymous" />
-        <link rel="preconnect" href="https://diu-routinee-default-rtdb.firebaseio.com" crossOrigin="anonymous" />
+        <link rel="preconnect" href="https://diusyncs.firebaseapp.com" crossOrigin="anonymous" />
+        <link rel="preconnect" href="https://diusyncs-default-rtdb.firebaseio.com" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://apis.google.com" crossOrigin="anonymous" />
-        <link rel="dns-prefetch" href="https://diu-routinee.firebaseapp.com" />
-        <link rel="dns-prefetch" href="https://diu-routinee-default-rtdb.firebaseio.com" />
+        <link rel="dns-prefetch" href="https://diusyncs.firebaseapp.com" />
+        <link rel="dns-prefetch" href="https://diusyncs-default-rtdb.firebaseio.com" />
         <link rel="dns-prefetch" href="https://apis.google.com" />
         <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9069769214349936" crossOrigin="anonymous"></script>
         <meta name="google-adsense-account" content="ca-pub-9069769214349936" />

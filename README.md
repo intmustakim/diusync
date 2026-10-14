@@ -33,13 +33,14 @@ python process.py
 ### 3. Firebase Configuration
 Rename `.env.example` to `.env.local` and add your Firebase credentials:
 ```
-NEXT_PUBLIC_FIREBASE_API_KEY="your_api_key"
-NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN="diu-routinee.firebaseapp.com"
-NEXT_PUBLIC_FIREBASE_DATABASE_URL="https://diu-routinee-default-rtdb.firebaseio.com"
-NEXT_PUBLIC_FIREBASE_PROJECT_ID="diu-routinee"
-NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET="diu-routinee.firebasestorage.app"
-NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID="296557746564"
-NEXT_PUBLIC_FIREBASE_APP_ID="1:296557746564:web:ff452dd0ab3245c5a325d1"
+NEXT_PUBLIC_FIREBASE_API_KEY="AIzaSyDu7t3R60NaRu8rmTXvDV7uFAoMbvwDbr4"
+NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN="diusyncs.firebaseapp.com"
+NEXT_PUBLIC_FIREBASE_DATABASE_URL="https://diusyncs-default-rtdb.firebaseio.com"
+NEXT_PUBLIC_FIREBASE_PROJECT_ID="diusyncs"
+NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET="diusyncs.firebasestorage.app"
+NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID="46879778371"
+NEXT_PUBLIC_FIREBASE_APP_ID="1:46879778371:web:ecd8c518c1e905cffe96f6"
+NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID="G-2KMQT5J2TS"
 ```
 
 ## Security Rules (Firebase)

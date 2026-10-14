@@ -22,7 +22,7 @@ export async function GET(request: Request) {
     } catch (e) {
       console.warn("Failed to fetch teachers via adminDb, trying fetch fallback:", e);
       try {
-        const teachersRes = await fetch("https://diu-routinee-default-rtdb.firebaseio.com/teachers.json", { cache: "no-store" });
+        const teachersRes = await fetch(`${process.env.NEXT_PUBLIC_FIREBASE_DATABASE_URL || "https://diusyncs-default-rtdb.firebaseio.com"}/teachers.json`, { cache: "no-store" });
         if (teachersRes.ok) {
           const data = await teachersRes.json();
           teachers = Object.entries(data || {}).map(([id, t]: any) => ({ ...t, id }));
@@ -40,7 +40,7 @@ export async function GET(request: Request) {
     } catch (e) {
       console.warn("Failed to fetch crRequests via adminDb, trying fetch fallback:", e);
       try {
-        const crRes = await fetch("https://diu-routinee-default-rtdb.firebaseio.com/crRequests.json", { cache: "no-store" });
+        const crRes = await fetch(`${process.env.NEXT_PUBLIC_FIREBASE_DATABASE_URL || "https://diusyncs-default-rtdb.firebaseio.com"}/crRequests.json`, { cache: "no-store" });
         if (crRes.ok) {
           const data = await crRes.json();
           crRequests = Object.entries(data || {}).map(([id, cr]: any) => ({ ...cr, id }));
@@ -58,7 +58,7 @@ export async function GET(request: Request) {
     } catch (e) {
       console.warn("Failed to fetch admins via adminDb, trying fetch fallback:", e);
       try {
-        const adminsRes = await fetch("https://diu-routinee-default-rtdb.firebaseio.com/admins.json", { cache: "no-store" });
+        const adminsRes = await fetch(`${process.env.NEXT_PUBLIC_FIREBASE_DATABASE_URL || "https://diusyncs-default-rtdb.firebaseio.com"}/admins.json`, { cache: "no-store" });
         if (adminsRes.ok) {
           const data = await adminsRes.json();
           admins = Object.entries(data || {}).map(([id, a]: any) => ({ ...a, id }));

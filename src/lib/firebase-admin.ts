@@ -19,7 +19,7 @@ if (getApps().length === 0) {
       
       initializeApp({
         credential: cert(serviceAccount),
-        databaseURL: "https://diu-routinee-default-rtdb.firebaseio.com",
+        databaseURL: process.env.NEXT_PUBLIC_FIREBASE_DATABASE_URL || "https://diusyncs-default-rtdb.firebaseio.com",
       });
       
       console.log('Firebase Admin SDK initialized successfully');
