@@ -37,8 +37,14 @@ export function NotificationManager() {
         const app = getFirebaseApp();
         const messaging = getMessaging(app);
 
+        const vapidKey = process.env.NEXT_PUBLIC_FIREBASE_VAPID_KEY;
+        if (!vapidKey) {
+          console.warn("FCM: NEXT_PUBLIC_FIREBASE_VAPID_KEY is not set. Push notification subscription skipped.");
+          return;
+        }
+
         getToken(messaging, {
-          vapidKey: process.env.NEXT_PUBLIC_FIREBASE_VAPID_KEY,
+          vapidKey,
         }).then(async (token) => {
           if (token) {
             console.log("FCM Token retrieved. Subscribing to topics...");
@@ -62,21 +68,21 @@ export function NotificationManager() {
                 const text = await res.text();
                 try {
                   const data = JSON.parse(text);
-                  console.error("Subscription failed:", data.error);
+                  console.warn("FCM subscription notice:", data.error);
                 } catch {
-                  console.error("Subscription failed with text:", text);
+                  console.warn("FCM subscription notice:", text);
                 }
               } else {
                 console.log(`Successfully subscribed to topics: ${topics.join(', ')}`);
               }
             } catch (error) {
-              console.error("Fetch error:", error);
+              console.warn("FCM fetch error:", error);
             }
           } else {
             console.warn("No registration token available. Request permission to generate one.");
           }
         }).catch((err) => {
-          console.error("FCM Token error:", err);
+          console.warn("FCM Token subscription error (check if VAPID key matches current project):", err.message || err);
         });
         
         unsubscribeMessage = onMessage(messaging, (payload) => {
