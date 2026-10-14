@@ -73,6 +73,10 @@ async def parse_document(
         if os.path.exists(tmp_path):
             os.remove(tmp_path)
 
+@app.get("/health")
+def health_check():
+    return {"status": "ok", "service": "diusync_api"}
+
 @app.get("/parse")
 def read_parse_get():
     # If someone tries to visit /parse in browser (GET request), show fake 404
@@ -82,3 +86,4 @@ def read_parse_get():
 def read_root():
     # Return a generic 404 Not Found HTML page so it looks like a dead end
     return HTMLResponse(content=fake_404_html, status_code=404)
+

@@ -8,6 +8,9 @@ import crypto from 'crypto';
 
 const execFileAsync = promisify(execFile);
 
+// Allow Vercel serverless function to wait up to 60 seconds (useful if Render is waking up)
+export const maxDuration = 60;
+
 export async function POST(request: Request) {
   try {
     const formData = await request.formData();
