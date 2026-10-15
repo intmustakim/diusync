@@ -9,6 +9,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { motion, AnimatePresence } from "framer-motion";
 import { ref, get } from "firebase/database";
 import { db } from "@/lib/firebase";
+import { getFriendlyErrorMessage } from "@/lib/friendly-errors";
 
 interface Schedule {
   id: number;
@@ -74,11 +75,11 @@ export default function TransportPage() {
       if (snapshot.exists()) {
         setData(snapshot.val());
       } else {
-        throw new Error("No transport data available in Firebase.");
+        throw new Error("Transport schedule is currently being updated. Please check back shortly.");
       }
     } catch (err: any) {
       console.error(err);
-      setError(err.message || "Failed to load transport schedule");
+      setError(getFriendlyErrorMessage(err, "Unable to load transport schedule at this moment."));
     } finally {
       setLoading(false);
     }

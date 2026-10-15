@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Card, Panel, AdminButton, Field } from "./ui";
 import { toast } from "sonner";
 import { useContributors, dbWrite } from "@/lib/db";
+import { getFriendlyErrorMessage } from "@/lib/friendly-errors";
 import { Code, Briefcase, UserX, Edit2, Loader2, Eye, EyeOff } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Switch } from "@/components/ui/switch";
@@ -56,10 +57,10 @@ export function ContributorsPanel() {
         setFormData(prev => ({ ...prev, imageUrl: data.data.url }));
         toast.success("Image uploaded successfully");
       } else {
-        toast.error("Failed to upload image: " + data.error?.message);
+        toast.error("Failed to upload image. Please try another file.");
       }
     } catch (err: any) {
-      toast.error("Error uploading image");
+      toast.error(getFriendlyErrorMessage(err, "Error uploading image. Please check your connection."));
     } finally {
       setUploadingImage(false);
       e.target.value = '';
@@ -81,7 +82,7 @@ export function ContributorsPanel() {
       setModalOpen(false);
       setFormData({ id: "", name: "", role: "", description: "", imageUrl: "", githubUrl: "", linkedinUrl: "", portfolioUrl: "", isLead: false, isAdvisor: false, active: true, designation: "", department: "", batch: "" });
     } catch (err: any) {
-      toast.error("Failed to add contributor: " + err.message);
+      toast.error(getFriendlyErrorMessage(err, "Failed to save contributor. Please try again."));
     } finally {
       setSaving(false);
     }
@@ -93,7 +94,7 @@ export function ContributorsPanel() {
       await dbWrite.deleteContributor(id);
       toast.success("Contributor removed");
     } catch (err: any) {
-      toast.error("Failed to remove contributor: " + err.message);
+      toast.error(getFriendlyErrorMessage(err, "Failed to remove contributor. Please try again."));
     }
   };
 

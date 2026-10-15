@@ -4,6 +4,7 @@ import { Download, FileImage, Printer, Share2, CalendarPlus } from "lucide-react
 import type { ClassEntry } from "@/lib/types";
 import { renderRoutinePoster } from "@/lib/poster";
 import { generateICS } from "@/lib/ics";
+import { getFriendlyErrorMessage } from "@/lib/friendly-errors";
 
 export function ExportBar({
   classes,
@@ -75,7 +76,7 @@ export function ExportBar({
       window.setTimeout(() => URL.revokeObjectURL(link.href), 1_000);
     } catch (err: any) {
       console.error(err);
-      toast.error(err.message || "Could not create the routine image.");
+      toast.error(getFriendlyErrorMessage(err, "Could not create the routine image. Please try again."));
     } finally {
       setBusy(null);
     }
@@ -97,7 +98,7 @@ export function ExportBar({
       pdf.save(`${fileBase}.pdf`);
     } catch (err: any) {
       console.error(err);
-      toast.error(err.message || "Could not create the routine PDF.");
+      toast.error(getFriendlyErrorMessage(err, "Could not create the routine PDF. Please try again."));
     } finally {
       setBusy(null);
     }
@@ -115,7 +116,7 @@ export function ExportBar({
       window.setTimeout(() => URL.revokeObjectURL(link.href), 1_000);
     } catch (err: any) {
       console.error(err);
-      toast.error(err.message || "Could not create calendar file.");
+      toast.error(getFriendlyErrorMessage(err, "Could not create calendar file. Please try again."));
     } finally {
       setBusy(null);
     }
@@ -146,7 +147,7 @@ export function ExportBar({
       win.document.close();
     } catch (err: any) {
       console.error(err);
-      toast.error(err.message || "Could not print the routine.");
+      toast.error(getFriendlyErrorMessage(err, "Could not print the routine. Please check printer settings."));
     } finally {
       setBusy(null);
     }

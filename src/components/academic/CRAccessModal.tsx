@@ -39,6 +39,8 @@ import { ref, push, serverTimestamp, onValue, get } from "firebase/database";
 import { SiGoogle } from "react-icons/si";
 import { FaTelegramPlane, FaFacebookMessenger, FaDiscord, FaWhatsapp, FaGlobe } from "react-icons/fa";
 import { motion, AnimatePresence } from "framer-motion";
+import { toast } from "sonner";
+import { getFriendlyErrorMessage } from "@/lib/friendly-errors";
 
 type Step = 'intro' | 'login' | 'personal' | 'form' | 'success';
 
@@ -165,6 +167,7 @@ export function CRAccessModal({
       setStep('personal');
     } catch (error) {
       console.error("Login failed:", error);
+      toast.error(getFriendlyErrorMessage(error, "Sign-in was not completed. Please try again."));
     } finally {
       setLoading(false);
     }
@@ -195,6 +198,7 @@ export function CRAccessModal({
       setStep('success');
     } catch (error) {
       console.error("Failed to submit request:", error);
+      toast.error(getFriendlyErrorMessage(error, "Failed to submit request. Please try again."));
     } finally {
       setLoading(false);
     }

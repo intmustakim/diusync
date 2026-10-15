@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import { AlertTriangle, Check, X } from "lucide-react";
 import { db } from "@/lib/firebase";
 import { dbWrite, useDepartments } from "@/lib/db";
+import { getFriendlyErrorMessage } from "@/lib/friendly-errors";
 import { findDepartment, formatDeptName } from "@/lib/departments";
 import {
   computeExamEndsAt,
@@ -160,7 +161,7 @@ export function ReviewPanel({
       onPublished();
     } catch (error) {
       toast.error(
-        error instanceof Error ? error.message : "Could not save the routine version.",
+        getFriendlyErrorMessage(error, "Could not save the routine version. Please try again.")
       );
     } finally {
       setBusy(false);

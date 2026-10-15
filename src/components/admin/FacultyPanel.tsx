@@ -3,6 +3,7 @@ import { Card, Panel, AdminButton, Field, SelectField } from "./ui";
 import { UploadCloud, Search, Loader2, Plus, Trash2, Mail, Phone, Link2 } from "lucide-react";
 import { toast } from "sonner";
 import { useTeachers, dbWrite, useDepartments } from "@/lib/db";
+import { getFriendlyErrorMessage } from "@/lib/friendly-errors";
 import { formatDeptName } from "@/lib/departments";
 import { findDepartment } from "@/lib/departments";
 import type { Teacher } from "@/lib/types";
@@ -70,7 +71,7 @@ export function FacultyPanel({ role }: { role: AdminRole }) {
       await dbWrite.saveTeachers(enrichedTeachers);
       toast.success(`Imported ${enrichedTeachers.length} faculty profiles successfully.`);
     } catch (err: any) {
-      toast.error(err.message || "Something went wrong.");
+      toast.error(getFriendlyErrorMessage(err, "Failed to import faculty profiles."));
     } finally {
       setUploading(false);
       if (fileInputRef.current) fileInputRef.current.value = "";
@@ -162,7 +163,7 @@ export function FacultyPanel({ role }: { role: AdminRole }) {
         toast.info("No missing designations could be found on the website.");
       }
     } catch (err: any) {
-      toast.error(err.message || "Failed to sync designations");
+      toast.error(getFriendlyErrorMessage(err, "Failed to sync designations."));
     } finally {
       setSyncing(false);
     }
@@ -193,7 +194,7 @@ export function FacultyPanel({ role }: { role: AdminRole }) {
       setSelectedFaculties(new Set());
       toast.success(`Deleted ${selectedFaculties.size} faculties`);
     } catch (err: any) {
-      toast.error(err.message || "Failed to delete faculties");
+      toast.error(getFriendlyErrorMessage(err, "Failed to delete faculties. Please try again."));
     }
   };
 
@@ -206,7 +207,7 @@ export function FacultyPanel({ role }: { role: AdminRole }) {
       next.delete(id);
       setSelectedFaculties(next);
     } catch (err: any) {
-      toast.error(err.message || "Failed to delete faculty");
+      toast.error(getFriendlyErrorMessage(err, "Failed to delete faculty. Please try again."));
     }
   };
 

@@ -3,32 +3,11 @@ import { Lock } from "lucide-react";
 import { adminAuth } from "@/lib/auth";
 import { AdminButton, Field } from "./ui";
 
+import { getFriendlyErrorMessage } from "@/lib/friendly-errors";
+
 /** Turns raw sign-in failures into plain, readable messages. */
 function friendlyMessage(error: unknown): string {
-  const raw =
-    typeof error === "object" && error !== null && "code" in error
-      ? String((error as { code: unknown }).code)
-      : error instanceof Error
-        ? error.message
-        : String(error);
-
-  if (raw.includes("api-key-not-valid") || raw.includes("invalid-api-key")) {
-    return "Sign in is not set up correctly yet. Please contact the site owner.";
-  }
-  if (raw.includes("invalid-credential") || raw.includes("wrong-password")) {
-    return "Incorrect email or password.";
-  }
-  if (raw.includes("user-not-found")) return "No account found with that email.";
-  if (raw.includes("invalid-email")) return "Please enter a valid email address.";
-  if (raw.includes("missing-password")) return "Please enter your password.";
-  if (raw.includes("too-many-requests")) {
-    return "Too many attempts. Please wait a few minutes and try again.";
-  }
-  if (raw.includes("network-request-failed")) {
-    return "Connection problem. Check your internet and try again.";
-  }
-  if (raw.includes("user-disabled")) return "This account has been disabled.";
-  return "Sign in failed. Please try again.";
+  return getFriendlyErrorMessage(error, "Sign in failed. Please check your credentials and try again.");
 }
 
 export function AdminLogin({ denied, uid }: { denied?: boolean; uid?: string }) {

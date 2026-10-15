@@ -7,6 +7,7 @@ import { auth, db } from "@/lib/firebase";
 import { GoogleAuthProvider, signInWithPopup, signOut } from "firebase/auth";
 import { ref, get } from "firebase/database";
 import { Teacher } from "@/lib/types";
+import { getFriendlyErrorMessage } from "@/lib/friendly-errors";
 import { LogIn, ArrowRight, XCircle, CheckCircle2, User, Clock, Phone, CalendarCheck } from "lucide-react";
 
 type AuthState = "idle" | "loading" | "verifying" | "confirm_initial" | "denied";
@@ -44,11 +45,12 @@ export default function FacultyLoginPage() {
         await verifyFacultyEmail(result.user.email);
       } else {
         setAuthState("denied");
-        setErrorMsg("Failed to retrieve email from Google.");
+        setErrorMsg("Failed to retrieve a verified email address from Google.");
       }
     } catch (error: any) {
       console.error("Login failed:", error);
       setAuthState("idle");
+      setErrorMsg(getFriendlyErrorMessage(error, "Sign-in was not completed. Please try again."));
     }
   };
 
@@ -79,7 +81,7 @@ export default function FacultyLoginPage() {
     } catch (error) {
       console.error("Verification failed:", error);
       setAuthState("denied");
-      setErrorMsg("Error verifying faculty status.");
+      setErrorMsg(getFriendlyErrorMessage(error, "Unable to verify faculty profile. Please try again."));
     }
   };
 

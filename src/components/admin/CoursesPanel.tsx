@@ -3,6 +3,7 @@ import { Card, Panel, AdminButton, Field, SelectField } from "./ui";
 import { UploadCloud, Loader2, Trash2, Search, BookOpen } from "lucide-react";
 import { toast } from "sonner";
 import { useCourseMappings, dbWrite, useDepartments } from "@/lib/db";
+import { getFriendlyErrorMessage } from "@/lib/friendly-errors";
 import { formatDeptName } from "@/lib/departments";
 import { findDepartment } from "@/lib/departments";
 
@@ -81,7 +82,7 @@ export function CoursesPanel() {
         processCsv(text);
       }
     } catch (err: any) {
-      toast.error(err.message || "Failed to read file.");
+      toast.error(getFriendlyErrorMessage(err, "Failed to read file. Please verify the format."));
     } finally {
       setUploading(false);
       if (fileInputRef.current) fileInputRef.current.value = "";
@@ -168,7 +169,7 @@ export function CoursesPanel() {
         toast.error("No valid mappings found. Format should be: CourseCode, CourseName");
       }
     } catch (err: any) {
-      toast.error(err.message || "Failed to process data.");
+      toast.error(getFriendlyErrorMessage(err, "Failed to process course mappings."));
     }
   };
 
@@ -180,7 +181,7 @@ export function CoursesPanel() {
       await dbWrite.saveCourseMappings(departmentId, newMappings);
       toast.success(`Deleted mapping for ${code}`);
     } catch (err: any) {
-      toast.error(err.message || "Failed to delete mapping");
+      toast.error(getFriendlyErrorMessage(err, "Failed to delete mapping. Please try again."));
     }
   };
 

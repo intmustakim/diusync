@@ -13,6 +13,7 @@ import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { useMinLoadingTime } from "@/hooks/use-min-loading-time";
 import { PageLoader } from "@/components/PageLoader";
+import { getFriendlyErrorMessage } from "@/lib/friendly-errors";
 
 export default function ProfilePage() {
   const router = useRouter();
@@ -88,7 +89,7 @@ export default function ProfilePage() {
       }
     } catch (error: any) {
       console.error("Image upload failed", error);
-      alert(`Upload failed: ${error.message}`);
+      alert(getFriendlyErrorMessage(error, "Image upload failed. Please try again."));
     } finally {
       setUploadingImage(false);
     }
@@ -118,7 +119,7 @@ export default function ProfilePage() {
       setIsEditing(false);
     } catch (e) {
       console.error("Failed to save profile", e);
-      alert("Failed to save profile changes");
+      alert(getFriendlyErrorMessage(e, "Failed to save profile changes. Please try again."));
     } finally {
       setSaving(false);
     }

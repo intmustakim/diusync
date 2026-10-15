@@ -10,6 +10,7 @@ import {
 } from "@/lib/db";
 import { useDepartments } from "@/lib/db";
 import { formatDeptName } from "@/lib/departments";
+import { getFriendlyErrorMessage } from "@/lib/friendly-errors";
 import { TABS, PERMISSION_TABS, TABS_BY_SECTION } from "./tabs";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -207,7 +208,7 @@ export default function UsersPanel() {
           targetUid = userCredential.user.uid;
           await tempAuth.signOut();
         } catch (error: any) {
-          toast.error(error.message || "Failed to create authentication account");
+          toast.error(getFriendlyErrorMessage(error, "Failed to create authentication account"));
           await deleteApp(tempApp).catch(() => {});
           setSubmitting(false);
           return;
@@ -248,7 +249,7 @@ export default function UsersPanel() {
       setIsAddModalOpen(false);
       resetForm();
     } catch (error: any) {
-      toast.error(error.message || "An error occurred");
+      toast.error(getFriendlyErrorMessage(error, "An error occurred while saving the user."));
     } finally {
       setSubmitting(false);
     }
@@ -271,7 +272,7 @@ export default function UsersPanel() {
       });
       toast.success("Admin access revoked");
     } catch (error: any) {
-      toast.error("Failed to remove admin: " + error.message);
+      toast.error(getFriendlyErrorMessage(error, "Failed to revoke admin access."));
     }
   };
 

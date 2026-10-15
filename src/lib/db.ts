@@ -11,6 +11,7 @@ import {
   serverTimestamp,
 } from "firebase/database";
 import { db } from "./firebase";
+import { getFriendlyErrorMessage } from "./friendly-errors";
 import { DEFAULT_SITE_CONFIG } from "./defaults";
 import type {
   ClassEntry,
@@ -82,7 +83,7 @@ export function useDbValue<T>(path: string | null): {
         setLoading(false);
       },
       (err) => {
-        setError(err.message);
+        setError(getFriendlyErrorMessage(err, "Unable to load data at this time."));
         setLoading(false);
       },
     );
