@@ -3,6 +3,7 @@ import { toast } from "sonner";
 import { Download, FileImage, Printer, Share2, CalendarPlus } from "lucide-react";
 import type { ClassEntry } from "@/lib/types";
 import { renderRoutinePoster } from "@/lib/poster";
+import { renderExamRoutinePoster } from "@/lib/exam-poster";
 import { generateICS } from "@/lib/ics";
 import { getFriendlyErrorMessage } from "@/lib/friendly-errors";
 
@@ -20,6 +21,9 @@ export function ExportBar({
   teacherDetails,
   creditText,
   logoUrl,
+  isExam = false,
+  examTerm,
+  allDates,
 }: {
   classes: ClassEntry[];
   batch: string;
@@ -40,27 +44,50 @@ export function ExportBar({
   };
   creditText?: string;
   logoUrl?: string;
+  isExam?: boolean;
+  examTerm?: string;
+  allDates?: string[];
 }) {
   const [busy, setBusy] = useState<string | null>(null);
 
-  const poster = async () =>
-    renderRoutinePoster({
-      classes,
-      batch,
-      section,
-      semester,
-      university,
-      department,
-      motto,
-      notice,
-      ...(effectiveFrom ? { effectiveFrom } : {}),
-      ...(teacher ? { teacher } : {}),
-      ...(teacherDetails ? { teacherDetails } : {}),
-      ...(creditText ? { creditText } : {}),
-      ...(logoUrl ? { logoUrl } : {}),
-    });
+  const isExamMode = isExam || classes.some((c) => !!c.date);
 
-  const fileBase = teacher
+  const poster = async () =>
+    isExamMode
+      ? renderExamRoutinePoster({
+          classes,
+          batch,
+          section,
+          semester,
+          university,
+          department,
+          motto,
+          notice,
+          effectiveFrom,
+          examTerm,
+          creditText,
+          logoUrl,
+          allDates,
+        })
+      : renderRoutinePoster({
+          classes,
+          batch,
+          section,
+          semester,
+          university,
+          department,
+          motto,
+          notice,
+          ...(effectiveFrom ? { effectiveFrom } : {}),
+          ...(teacher ? { teacher } : {}),
+          ...(teacherDetails ? { teacherDetails } : {}),
+          ...(creditText ? { creditText } : {}),
+          ...(logoUrl ? { logoUrl } : {}),
+        });
+
+  const fileBase = isExamMode
+    ? `exam-routine-${batch}${section && section !== "ALL" ? `-${section}` : ""}`
+    : teacher
     ? `routine-teacher-${teacher.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`
     : `routine-${batch}-${section}`;
 

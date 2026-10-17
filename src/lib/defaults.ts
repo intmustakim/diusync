@@ -248,6 +248,13 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
     message: "We are currently uploading a new version of the routine. Please check back soon.",
     timerEndsAt: null,
   },
+  examMode: {
+    enabled: false,
+    term: "mid",
+    notice: "Examination Routine is currently in effect.",
+    updatedAt: 0,
+    updatedBy: "",
+  },
   promotion: {
     enabled: false,
     imageUrl: "",

@@ -39,7 +39,7 @@ export default function MyRoutinePage() {
   const batch = savedRoutine?.batch || "";
   const sectionKey = savedRoutine?.section || "";
   const department = findDepartment(departments, deptId);
-  const { versionId: studentVersionId } = useLiveRoutine(department.id);
+  const { versionId: studentVersionId, kind: studentKind, examLabel: studentExamLabel } = useLiveRoutine(department.id);
   const { classes: studentClasses, loading: studentLoading } = useClasses(studentVersionId, batch, sectionKey);
 
   // TEACHER DATA
@@ -109,6 +109,8 @@ export default function MyRoutinePage() {
           semester={meta?.semester || ""}
           effectiveFrom={meta?.effectiveFrom || (meta?.uploadedAt ? new Date(meta.uploadedAt).toLocaleDateString() : undefined)}
           teachers={teachers}
+          isExam={activeProfile === "student" && studentKind === "exam"}
+          examLabel={studentExamLabel || "Exam"}
           onRefresh={() => window.location.reload()}
           onSettings={() => router.push("/menu")}
       />

@@ -460,15 +460,17 @@ export default function Home() {
                 className="mx-auto mt-5 sm:mt-6 md:mt-7 max-w-3xl text-left"
               >
               <SearchBox
-                placeholder={config.search.placeholder}
+                placeholder={kind === "exam" ? "Type your batch number (e.g. 48, 49)" : config.search.placeholder}
                 examples={config.search.examples ?? []}
-                ctaText={config.homepage.ctaText}
+                ctaText={kind === "exam" ? "Find Exam Routine" : config.homepage.ctaText}
                 directory={directory}
                 departments={departments}
                 department={department.id}
                 teachers={teachers}
                 globalTeachers={globalTeachers}
                 onDepartmentChange={setSelected}
+                isExam={kind === "exam"}
+                examLabel={examLabel}
               />
             </motion.div>
 
@@ -481,12 +483,12 @@ export default function Home() {
               >
                 <CalendarClock className="h-4 w-4 text-warning shrink-0" />
                 <span>
-                  <span className="font-semibold">{examLabel} schedule</span> is live for{" "}
+                  <span className="font-semibold">{examLabel || "Exam"} Schedule</span> is live for{" "}
                   {department?.name ?? "the university"}
                   {examEndsAt
                     ? ` until ${new Date(examEndsAt).toLocaleDateString()}`
                     : ""}
-                  .
+                  {config.examMode?.notice ? ` · ${config.examMode.notice}` : "."}
                 </span>
               </motion.div>
             ) : null}

@@ -16,6 +16,7 @@ export async function POST(request: Request) {
     const formData = await request.formData();
     const file = formData.get('file') as File;
     const department = formData.get('department') as string;
+    const routineType = (formData.get('routineType') as string) || 'class';
 
     if (!file) {
       return NextResponse.json({ error: 'No file uploaded' }, { status: 400 });
@@ -32,6 +33,7 @@ export async function POST(request: Request) {
       const renderFormData = new FormData();
       renderFormData.append('file', file);
       renderFormData.append('department', department || "Auto Detect");
+      renderFormData.append('routine_type', routineType);
 
       try {
         const response = await fetch(API_URL, {
@@ -59,6 +61,7 @@ export async function POST(request: Request) {
         if (result.department && department !== 'Auto Detect') {
           result.department = department;
         }
+        result.routineType = routineType;
         return NextResponse.json(result);
       } catch (err: any) {
         console.error('Render API fetch error:', err);
@@ -82,7 +85,7 @@ export async function POST(request: Request) {
     let stdoutData = '';
     
     try {
-      const { stdout } = await execFileAsync(pythonExecutable, [cliScript, tempFilePath, department || "Auto Detect"], {
+      const { stdout } = await execFileAsync(pythonExecutable, [cliScript, tempFilePath, department || "Auto Detect", routineType], {
         maxBuffer: 1024 * 1024 * 50 // 50 MB buffer for large JSON
       });
       stdoutData = stdout;

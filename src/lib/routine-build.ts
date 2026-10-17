@@ -42,13 +42,13 @@ export function buildDraft(results: AiExtractionResult[]): Draft {
     // result no longer has semester etc, it is just { classes: [] }
     // These defaults can stay null
     for (const item of result.classes ?? []) {
-      const batch = String(item.batch ?? "").replace(/\D/g, "");
+      const rawBatch = String(item.batch ?? "").trim();
+      const numBatch = rawBatch.replace(/\D/g, "");
+      const batch = numBatch || rawBatch.toUpperCase();
       if (!batch) continue;
       
-      const section = String(item.section ?? "")
-        .trim()
-        .toUpperCase()
-        .replace(/[^A-Z]/g, "");
+      const rawSec = String(item.section ?? "ALL").trim().toUpperCase();
+      const section = rawSec.replace(/[^A-Z0-9]/g, "") || "ALL";
       if (!section) continue;
 
       const day = normalizeDay(item.day);
@@ -67,11 +67,11 @@ export function buildDraft(results: AiExtractionResult[]): Draft {
         section,
         labSection: labSection && labSection !== section ? labSection : null,
         day,
-        date: null,
+        date: item.date?.trim() || null,
         startTime: item.startTime ? formatTime(item.startTime) : null,
         endTime: item.endTime ? formatTime(item.endTime) : null,
         courseCode: item.courseCode?.trim() || null,
-        courseName: null,
+        courseName: item.courseName?.trim() || null,
         teacher: item.teacherInitials?.trim() || null,
         teacherInitials: item.teacherInitials?.trim() || null,
         room: item.room?.trim() || null,
@@ -180,8 +180,12 @@ export function detectConflicts<T extends ClassEntry | DraftClass>(
     return groups;
   };
 
-  // 1. Same batch + section + day
-  for (const [, group] of byDay((e) => (e.batch && e.section) ? (`${e.batch}-${e.section}-${e.day}` as const) : null)) {
+  // 1. Same batch + section + day/date
+  for (const [, group] of byDay((e) => {
+    if (!e.batch || !e.section) return null;
+    const dayKey = e.date ? e.date : e.day;
+    return `${e.batch}-${e.section}-${dayKey}` as const;
+  })) {
     const sorted = [...group].sort(
       (a, b) => timeToMinutes(a.startTime) - timeToMinutes(b.startTime),
     );
@@ -192,11 +196,17 @@ export function detectConflicts<T extends ClassEntry | DraftClass>(
         if (!overlap(a, b)) continue;
         // Two lab groups of the same section run side by side on purpose.
         if (a.labSection && b.labSection && a.labSection !== b.labSection) continue;
+        // Different majors (e.g. ST Major vs CS Major vs DS Major) run side by side for the same batch
+        const aMajor = (a as any).major?.trim();
+        const bMajor = (b as any).major?.trim();
+        if (aMajor && bMajor && aMajor !== bMajor) continue;
+        // Overlap exams for students with course overlaps
+        if (a.courseCode === "OVERLAP" || b.courseCode === "OVERLAP") continue;
         // Suppress conflicts between different courses (electives, overlapping labs/theory) 
         // to reduce false positives and improve user experience.
         if (!sameClass(a, b)) continue;
         
-        const label = `Batch ${a.batch}-${a.section} · ${a.day}`;
+        const label = `Batch ${a.batch}-${a.section} · ${a.date || a.day}`;
         push(
           a,
           b,
@@ -207,12 +217,20 @@ export function detectConflicts<T extends ClassEntry | DraftClass>(
     }
   }
 
-  // 2. Same room, same day, overlapping slots
+  // 2. Same room, same day/date, overlapping slots
   for (const [, group] of byDay((e) => {
     if (!e.room) return null;
     const roomUpper = e.room.trim().toUpperCase();
-    if (roomUpper.includes("ONLINE") || roomUpper === "VIRTUAL") return null;
-    return `${e.room.trim().toLowerCase()}-${e.day}` as const;
+    if (
+      roomUpper.includes("ONLINE") || 
+      roomUpper === "VIRTUAL" ||
+      roomUpper.includes("EXAM") ||
+      roomUpper.includes("HALL") ||
+      roomUpper === "TBA" ||
+      roomUpper === "TBD"
+    ) return null;
+    const dayKey = e.date ? e.date : e.day;
+    return `${e.room.trim().toLowerCase()}-${dayKey}` as const;
   })) {
     for (let i = 0; i < group.length; i++) {
       for (let j = i + 1; j < group.length; j++) {
@@ -220,22 +238,26 @@ export function detectConflicts<T extends ClassEntry | DraftClass>(
         const b = group[j]!;
         if (a.batch === b.batch && a.section === b.section) continue;
         if (!overlap(a, b)) continue;
-        push(a, b, `Room ${a.room} · ${a.day}`, "Room booked twice");
+        push(a, b, `Room ${a.room} · ${a.date || a.day}`, "Room booked twice");
       }
     }
   }
 
-  // 3. Same teacher, same day, overlapping slots
-  for (const [, group] of byDay((e) =>
-    e.teacher ? (`${e.teacher.trim().toLowerCase()}-${e.day}` as const) : null,
-  )) {
+  // 3. Same teacher, same day/date, overlapping slots
+  for (const [, group] of byDay((e) => {
+    if (!e.teacher) return null;
+    const teacherUpper = e.teacher.trim().toUpperCase();
+    if (teacherUpper === "TBA" || teacherUpper === "TBD") return null;
+    const dayKey = e.date ? e.date : e.day;
+    return `${e.teacher.trim().toLowerCase()}-${dayKey}` as const;
+  })) {
     for (let i = 0; i < group.length; i++) {
       for (let j = i + 1; j < group.length; j++) {
         const a = group[i]!;
         const b = group[j]!;
         if (a.batch === b.batch && a.section === b.section) continue;
         if (!overlap(a, b)) continue;
-        push(a, b, `${a.teacher} · ${a.day}`, "Teacher booked twice");
+        push(a, b, `${a.teacher} · ${a.date || a.day}`, "Teacher booked twice");
       }
     }
   }
@@ -252,6 +274,13 @@ export function confidenceLabel(confidence: number): {
   return { label: "Needs review", tone: "destructive" };
 }
 
+export function sanitizeFirebaseKey(raw: string): string {
+  return String(raw ?? "")
+    .replace(/[.#$\/\[\]]/g, "-")
+    .replace(/\s+/g, " ")
+    .trim() || "UNKNOWN";
+}
+
 /** Shape draft classes into the RTDB payload for a routine version. */
 export function draftToVersionPayload(classes: DraftClass[]) {
   const batches: Record<
@@ -264,16 +293,19 @@ export function draftToVersionPayload(classes: DraftClass[]) {
     type ExtendedDraftClass = DraftClass & { major?: string; facultyCode?: string; rawRoom?: string };
     const extEntry = entry as ExtendedDraftClass;
     const majorStr = extEntry.major?.trim() || "";
-    const sectionKey = majorStr ? `${majorStr}-${entry.section}` : entry.section;
+    const rawSection = majorStr ? `${majorStr}-${entry.section}` : (entry.section || "ALL");
+    const sectionKey = sanitizeFirebaseKey(rawSection);
+    const batchKey = sanitizeFirebaseKey(entry.batch || "UNKNOWN");
+    const classId = sanitizeFirebaseKey(entry.id);
     
-    batches[entry.batch] ??= { sections: {} };
-    const batchNode = batches[entry.batch]!;
+    batches[batchKey] ??= { sections: {} };
+    const batchNode = batches[batchKey]!;
     batchNode.sections[sectionKey] ??= { classes: {} };
     // faculty code: prefer the explicit facultyCode field (V2 parser), fall back to teacherInitials
     const facultyCode = extEntry.facultyCode ?? entry.teacherInitials ?? entry.teacher ?? null;
     const payload = {
-      batch: entry.batch,
-      section: entry.section,
+      batch: batchKey,
+      section: sanitizeFirebaseKey(entry.section || "ALL"),
       major: extEntry.major ?? null,
       labSection: entry.labSection ?? null,
       day: entry.day,
@@ -291,7 +323,7 @@ export function draftToVersionPayload(classes: DraftClass[]) {
       status: entry.status,
     };
     // Firebase rejects undefined values — strip every key with undefined
-    batchNode.sections[sectionKey]!.classes[entry.id] = Object.fromEntries(
+    batchNode.sections[sectionKey]!.classes[classId] = Object.fromEntries(
       Object.entries(payload).filter(([, v]) => v !== undefined)
     ) as unknown as ClassEntry;
   }

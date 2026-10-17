@@ -8,10 +8,11 @@ import { MapPin, RefreshCw, Coffee, Download, Settings, ChevronDown, Clock, User
 import Link from "next/link";
 import { RelaxMascot } from "./RelaxMascot";
 import { RoutineGrid } from "@/components/RoutineGrid"; 
+import { ExamRoutineGrid } from "./ExamRoutineGrid";
 import { motion, AnimatePresence } from "framer-motion";
 import { TeacherProfilePopup } from "./TeacherProfilePopup";
 import { renderRoutinePoster } from "@/lib/poster";
-import { TypoBackground } from "@/components/ui/TypoBackground";
+import { renderExamRoutinePoster } from "@/lib/exam-poster";
 import { useSiteConfig } from "@/lib/db";
 
 function groupByDay(classes: ClassEntry[]) {
@@ -47,6 +48,8 @@ export function MyRoutineView({
   semester,
   effectiveFrom,
   teachers,
+  isExam,
+  examLabel,
   onRefresh,
   onSettings,
 }: {
@@ -58,6 +61,8 @@ export function MyRoutineView({
   semester: string;
   effectiveFrom?: string;
   teachers?: Teacher[];
+  isExam?: boolean;
+  examLabel?: string;
   onRefresh?: () => void;
   onSettings?: () => void;
 }) {
@@ -71,23 +76,42 @@ export function MyRoutineView({
     if (isDownloading) return;
     setIsDownloading(true);
     try {
-      const canvas = await renderRoutinePoster({
-        classes,
-        batch: batch || "",
-        section: section || "",
-        semester,
-        university: config?.branding?.university || "DIUSync",
-        department: subtitle,
-        motto: config?.branding?.motto || "Commit to Excellence",
-        notice: config?.routine?.notice || "",
-        creditText: config?.branding?.creditText || "",
-        logoUrl: config?.branding?.posterLogoUrl || config?.branding?.logoUrl,
-        effectiveFrom,
-        teacher: !batch ? subtitle : undefined,
-      });
+      const isExamRoutine = isExam || classes.some((c) => Boolean(c.date));
+      let canvas: HTMLCanvasElement;
+      if (isExamRoutine) {
+        canvas = await renderExamRoutinePoster({
+          classes,
+          batch: batch || "",
+          section: section || "ALL",
+          semester,
+          university: config?.branding?.university || "DIUSync",
+          department: subtitle,
+          motto: config?.branding?.motto || "Commit to Excellence",
+          notice: config?.routine?.notice || "",
+          creditText: config?.branding?.creditText || "",
+          logoUrl: config?.branding?.posterLogoUrl || config?.branding?.logoUrl,
+          effectiveFrom,
+          examTerm: examLabel || "Exam Routine",
+        });
+      } else {
+        canvas = await renderRoutinePoster({
+          classes,
+          batch: batch || "",
+          section: section || "",
+          semester,
+          university: config?.branding?.university || "DIUSync",
+          department: subtitle,
+          motto: config?.branding?.motto || "Commit to Excellence",
+          notice: config?.routine?.notice || "",
+          creditText: config?.branding?.creditText || "",
+          logoUrl: config?.branding?.posterLogoUrl || config?.branding?.logoUrl,
+          effectiveFrom,
+          teacher: !batch ? subtitle : undefined,
+        });
+      }
       const dataUrl = canvas.toDataURL("image/png");
       const link = document.createElement("a");
-      link.download = `routine-${batch || 'my'}-${section || 'routine'}.png`;
+      link.download = `${isExamRoutine ? 'exam-routine' : 'routine'}-${batch || 'my'}-${section || 'routine'}.png`;
       link.href = dataUrl;
       link.click();
     } catch (err) {
@@ -217,11 +241,18 @@ export function MyRoutineView({
       <header className="px-6 pt-2 pb-4">
         <div className="flex items-start justify-between">
           <div className="flex flex-col gap-1">
-             <span className="text-muted-foreground font-bold tracking-widest uppercase text-[10px]">
-               {subtitle} {semester ? `• ${semester}` : ''}
-             </span>
+             <div className="flex items-center gap-2">
+               <span className="text-muted-foreground font-bold tracking-widest uppercase text-[10px]">
+                 {subtitle} {semester ? `• ${semester}` : ''}
+               </span>
+               {isExam && (
+                 <span className="inline-flex items-center gap-1 rounded-full border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-amber-500">
+                   {examLabel || "Exam Mode"}
+                 </span>
+               )}
+             </div>
              <h1 className="text-[42px] font-black tracking-tighter leading-[0.9] text-foreground">
-               Routine
+               {isExam ? (examLabel ? `${examLabel} Routine` : "Exam Routine") : "Routine"}
              </h1>
              {effectiveFrom && (
                <span className="text-[11px] font-medium text-muted-foreground mt-1">
@@ -394,8 +425,11 @@ export function MyRoutineView({
                             </div>
 
                             <div className="flex flex-col gap-1 pt-1.5">
-                              {/* Time Range */}
+                              {/* Time Range & Date */}
                               <div className="text-[12px] font-black text-muted-foreground tracking-widest uppercase flex items-center gap-2">
+                                {entry.date && (
+                                  <span className="text-primary font-bold">{entry.date} •</span>
+                                )}
                                 {formatTime(entry.startTime)} <span className="text-border/50 font-normal">—</span> {formatTime(entry.endTime)}
                               </div>
                               
@@ -427,7 +461,7 @@ export function MyRoutineView({
 
                                 <div className="bg-secondary px-3 py-1.5 rounded-full">
                                     <span className="text-[11px] font-bold text-muted-foreground uppercase tracking-widest">
-                                      {entry.batch}-{entry.section}{entry.labSection ? `(${entry.labSection})` : ''}
+                                      {entry.major ? `${entry.major} Major • ` : ''}Batch {entry.batch}{entry.section && entry.section !== 'ALL' ? `-${entry.section}` : ''}{entry.labSection ? `(${entry.labSection})` : ''}
                                     </span>
                                 </div>
                               </div>
@@ -488,9 +522,13 @@ export function MyRoutineView({
               </div>
 
               <div className="rounded-[2rem] border border-border/40 bg-card overflow-hidden">
-                 <div className="p-1">
+                <div className="p-1">
+                  {isExam ? (
+                    <ExamRoutineGrid classes={classes} examLabel={examLabel} />
+                  ) : (
                     <RoutineGrid classes={classes} showSection={false} />
-                 </div>
+                  )}
+                </div>
               </div>
             </motion.div>
           </AnimatePresence>

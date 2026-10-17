@@ -49,6 +49,7 @@ import { BloodDonorsPanel } from "./BloodDonorsPanel";
 import { CoursesPanel } from "./CoursesPanel";
 import { CRManagerPanel } from "./CRManagerPanel";
 import { FeedbackPanel } from "./FeedbackPanel";
+import { SettingsPanel } from "./SettingsPanel";
 import { AdminButton, Card, Panel, Stat } from "./ui";
 import {
   useActiveVersionId,
@@ -409,60 +410,3 @@ function Dashboard({ role }: { role: AdminRole }) {
   );
 }
 
-function SettingsPanel({ email, uid }: { email: string; uid: string }) {
-  const [status, setStatus] = useState<string>("Checking...");
-
-  useEffect(() => {
-    aiProviderStatus()
-      .then((result) =>
-        setStatus(
-          result.configured
-            ? `Connected`
-            : "Not configured — add an AI key to enable document extraction.",
-        ),
-      )
-      .catch(() => setStatus("Unavailable"));
-  }, []);
-
-  return (
-    <Panel title="Settings" description="Account and processing information.">
-      <Card className="space-y-2 text-sm">
-        <p className="break-words">
-          <span className="text-muted-foreground">Signed in as: </span>
-          <span className="font-semibold">{email}</span>
-        </p>
-        <p className="break-all">
-          <span className="text-muted-foreground">Account ID: </span>
-          <span className="font-mono text-xs">{uid}</span>
-        </p>
-        <p className="break-words flex items-center gap-2 flex-wrap">
-          <span className="text-muted-foreground">Document reader: </span>
-          <span className="font-semibold">{status}</span>
-          {status === "Connected" && (
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-primary/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-primary shadow-[0_0_10px_rgba(var(--primary),0.2)]">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75"></span>
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-primary"></span>
-              </span>
-              Algorithmic Engine · Deterministic Core v3.0
-            </span>
-          )}
-        </p>
-      </Card>
-      <Card>
-        <h2 className="text-sm font-semibold">Change password</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          A reset link will be sent to {email}.
-        </p>
-        <div className="mt-3">
-          <AdminButton
-            variant="ghost"
-            onClick={() => void adminAuth.resetPassword(email)}
-          >
-            Send reset email
-          </AdminButton>
-        </div>
-      </Card>
-    </Panel>
-  );
-}

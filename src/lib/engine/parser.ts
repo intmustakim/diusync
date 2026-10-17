@@ -3,9 +3,11 @@ export type AiExtractionResult = {
     batch: string;
     section: string;
     day: string;
+    date?: string;
     startTime: string;
     endTime: string;
     courseCode: string;
+    courseName?: string;
     teacherInitials: string;
     room: string;
     confidence?: number;

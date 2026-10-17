@@ -7,6 +7,7 @@ import { useTrackVisit } from "@/lib/analytics";
 import { SiteFooter } from "@/components/SiteFooter";
 import { RoutineView } from "@/components/RoutineView";
 import { RoutineGrid } from "@/components/RoutineGrid";
+import { ExamRoutineGrid } from "@/components/routine/ExamRoutineGrid";
 import { ExportBar } from "@/components/ExportBar";
 import {
   useLiveRoutine,
@@ -136,11 +137,13 @@ export default function RoutinePage({ params }: { params: Promise<{ dept: string
               Department of {department.name}
             </p>
             <p className="mt-6 text-2xl font-bold sm:text-4xl">
-              {config.routine.title}
+              {routineKind === "exam"
+                ? (examLabel ? `${examLabel} Routine` : "Exam Routine")
+                : config.routine.title}
               {semester ? `, ${semester}` : ""}
             </p>
             <p className="mt-4 inline-block rounded-full bg-white/15 px-5 py-2 text-sm font-semibold">
-              Batch {batch} {displayMajor ? `• Major ${displayMajor} ` : ""}• Section {displaySection}
+              Batch {batch} {displayMajor ? `• Major ${displayMajor} ` : ""}• {routineKind === "exam" && (displaySection.toUpperCase() === "ALL" || !displaySection) ? "Exam Schedule" : `Section ${displaySection}`}
             </p>
             <p className="mt-5 text-[11px] font-semibold tracking-[0.3em] opacity-75 sm:text-xs">
               {config.branding.motto}
@@ -166,6 +169,8 @@ export default function RoutinePage({ params }: { params: Promise<{ dept: string
               notice={config.routine.notice}
               creditText={config.branding.creditText}
               logoUrl={config.branding.posterLogoUrl || config.branding.logoUrl}
+              isExam={routineKind === "exam"}
+              examTerm={examLabel || "Exam Routine"}
               {...(meta?.effectiveFrom ? { effectiveFrom: meta.effectiveFrom } : {})}
             />
           </div>
@@ -235,7 +240,11 @@ export default function RoutinePage({ params }: { params: Promise<{ dept: string
             </div>
           ) : (
             <div className="space-y-8">
-              <RoutineGrid classes={mappedClasses as any} />
+              {routineKind === "exam" ? (
+                <ExamRoutineGrid classes={mappedClasses as any} examLabel={examLabel || undefined} />
+              ) : (
+                <RoutineGrid classes={mappedClasses as any} />
+              )}
               <RoutineView
                 classes={mappedClasses as any}
                 emptyMessage={config.messages.noRoutine}

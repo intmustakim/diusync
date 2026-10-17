@@ -3,38 +3,39 @@ import { Card, Panel, AdminButton, Field } from "./ui";
 import { CheckCircle2, Code2, AlertTriangle, FileJson, FolderTree, FileCode2 } from "lucide-react";
 
 export function ParserLibraryPanel() {
-  const [profiles, setProfiles] = useState([
+  const [activeTab, setActiveTab] = useState<"class" | "exam">("class");
+  const [classProfiles, setClassProfiles] = useState([
     {
-      parserId: "SWE_ROUTINE_V4",
+      parserId: "SWE_ROUTINE_V5",
       department: "SWE",
       documentType: "excel",
-      version: 4,
+      version: 5,
       layoutType: "multi_table",
       status: "active",
       confidence: 99.9,
-      path: "parser_engine/departments/swe/parser.py",
+      path: "parser_engine/departments/class_routine/swe/parser.py",
       schema: { row_offset: 2, columns: ["day", "time", "room", "course", "faculty"] }
     },
     {
-      parserId: "CSE_ROUTINE_V4.1",
+      parserId: "CSE_ROUTINE_V1",
       department: "CSE",
       documentType: "pdf",
-      version: 4.1,
+      version: 1,
       layoutType: "grid",
       status: "active",
       confidence: 100.0,
-      path: "parser_engine/departments/cse/parser.py",
-      schema: { boundary_boxes: true, fallback: "ocr", columns: ["class", "teacher"] }
+      path: "parser_engine/departments/class_routine/cse/parser.py",
+      schema: { boundary_boxes: true, fallback: "pdfplumber", columns: ["class", "course", "teacher"] }
     },
     {
-      parserId: "EEE_ROUTINE_V2",
+      parserId: "EEE_ROUTINE_V2.0",
       department: "EEE",
       documentType: "pdf",
       version: 2,
       layoutType: "grid",
       status: "active",
       confidence: 95.8,
-      path: "parser_engine/departments/eee/parser.py",
+      path: "parser_engine/departments/class_routine/eee/parser.py",
       schema: { boundary_boxes: true, merged_cells: "newline_split" }
     },
     {
@@ -45,7 +46,7 @@ export function ParserLibraryPanel() {
       layoutType: "grid",
       status: "active",
       confidence: 99.0,
-      path: "parser_engine/departments/fnb/parser.py",
+      path: "parser_engine/departments/class_routine/fnb/parser.py",
       schema: { row_offset: 3, merged_cells: "expand", columns: ["day", "time", "room", "course", "faculty", "batch"] }
     },
     {
@@ -56,8 +57,77 @@ export function ParserLibraryPanel() {
       layoutType: "grid",
       status: "active",
       confidence: 96.5,
-      path: "parser_engine/departments/thm/parser.py",
+      path: "parser_engine/departments/class_routine/thm/parser.py",
       schema: { boundary_boxes: false, text_extract: true, merged_cells: "newline_split" }
+    }
+  ]);
+
+  const [examProfiles] = useState([
+    {
+      parserId: "SWE_EXAM_V1",
+      department: "SWE",
+      documentType: "excel/pdf",
+      version: 1,
+      layoutType: "grid",
+      status: "ready",
+      confidence: 0,
+      path: "parser_engine/departments/exam_routine/swe/parser.py",
+      schema: { mode: "exam", columns: ["date", "time", "room", "course", "faculty"] }
+    },
+    {
+      parserId: "CSE_EXAM_V1",
+      department: "CSE",
+      documentType: "pdf",
+      version: 1,
+      layoutType: "grid",
+      status: "ready",
+      confidence: 0,
+      path: "parser_engine/departments/exam_routine/cse/parser.py",
+      schema: { mode: "exam", columns: ["date", "time", "room", "course", "faculty"] }
+    },
+    {
+      parserId: "EEE_EXAM_V1",
+      department: "EEE",
+      documentType: "pdf",
+      version: 1,
+      layoutType: "grid",
+      status: "ready",
+      confidence: 0,
+      path: "parser_engine/departments/exam_routine/eee/parser.py",
+      schema: { mode: "exam", columns: ["date", "time", "room", "course", "faculty"] }
+    },
+    {
+      parserId: "FNB_EXAM_V1",
+      department: "FNB",
+      documentType: "excel",
+      version: 1,
+      layoutType: "grid",
+      status: "ready",
+      confidence: 0,
+      path: "parser_engine/departments/exam_routine/fnb/parser.py",
+      schema: { mode: "exam", columns: ["date", "time", "room", "course", "faculty"] }
+    },
+    {
+      parserId: "THM_EXAM_V1",
+      department: "THM",
+      documentType: "pdf",
+      version: 1,
+      layoutType: "grid",
+      status: "ready",
+      confidence: 0,
+      path: "parser_engine/departments/exam_routine/thm/parser.py",
+      schema: { mode: "exam", columns: ["date", "time", "room", "course", "faculty"] }
+    },
+    {
+      parserId: "MCT_EXAM_V1",
+      department: "MCT",
+      documentType: "excel/pdf",
+      version: 1,
+      layoutType: "grid",
+      status: "ready",
+      confidence: 0,
+      path: "parser_engine/departments/exam_routine/mct/parser.py",
+      schema: { mode: "exam", columns: ["date", "time", "room", "course", "faculty"] }
     }
   ]);
   
@@ -65,53 +135,83 @@ export function ParserLibraryPanel() {
   const [createProfile, setCreateProfile] = useState(false);
   const [newProfileName, setNewProfileName] = useState("");
 
+  const profiles = activeTab === "class" ? classProfiles : examProfiles;
+
   return (
     <Panel
       title="Parser Library"
-      description="Manage and create deterministic extraction profiles for different document formats and departments. No AI dependency."
+      description="Manage and create deterministic extraction profiles for class and examination routines. No AI dependency."
     >
       <Card className="mb-6">
         <div className="flex items-start gap-3">
           <FolderTree className="h-5 w-5 text-primary shrink-0 mt-0.5" />
           <div className="w-full">
-            <h3 className="font-semibold mb-2">Engine File Map</h3>
+            <h3 className="font-semibold mb-2">Engine File Architecture</h3>
             <p className="text-sm text-muted-foreground mb-4">
-              Visual mapping of how document schemas route to specific deterministic parsers.
+              Dual-pipeline routing structure for Class Routines and Examination Routines.
             </p>
-            <div className="bg-secondary/20 p-4 rounded-xl border border-border font-mono text-sm overflow-x-auto">
+            <div className="bg-secondary/20 p-4 rounded-xl border border-border font-mono text-xs sm:text-sm overflow-x-auto space-y-2">
               <div className="flex items-center gap-2 text-primary font-semibold">
-                <FolderTree className="h-4 w-4" /> parser_engine/
+                <FolderTree className="h-4 w-4" /> parser_engine/departments/
               </div>
-              <div className="ml-4 mt-2 border-l-2 border-border/50 pl-4 space-y-3">
-                <div className="flex items-center gap-2 text-foreground font-medium">
-                  <FolderTree className="h-4 w-4 text-muted-foreground" /> departments/
+              
+              <div className="ml-4 border-l-2 border-border/50 pl-4 space-y-2">
+                {/* Class Routine Branch */}
+                <div className="flex items-center gap-2 text-foreground font-semibold">
+                  <FolderTree className="h-4 w-4 text-emerald-500" /> class_routine/
+                  <span className="text-[11px] bg-emerald-500/10 text-emerald-500 px-1.5 py-0.2 rounded border border-emerald-500/20">Active Class Parsers</span>
                 </div>
-                
-                {profiles.map((profile) => {
-                   const dept = profile.department.toLowerCase();
-                   return (
-                     <div key={dept} className="ml-4 relative">
-                       <div className="absolute -left-4 top-[10px] w-3 border-t-2 border-border/50"></div>
-                       <div className="flex items-center gap-2 text-foreground">
-                         <FolderTree className="h-4 w-4 text-muted-foreground" /> {dept}/
-                       </div>
-                       <div className="ml-4 mt-2 relative">
-                          <div className="absolute -left-4 top-[10px] w-3 border-t-2 border-border/50"></div>
-                          <div className="flex items-center gap-2 text-primary/80">
-                            <FileCode2 className="h-4 w-4" /> parser.py
-                            <span className="ml-2 text-xs bg-primary/10 px-1.5 py-0.5 rounded-md border border-primary/20 text-primary">
-                              {profile.parserId}
-                            </span>
-                          </div>
-                       </div>
-                     </div>
-                   );
-                })}
+                <div className="ml-6 border-l-2 border-border/30 pl-3 grid grid-cols-2 sm:grid-cols-3 gap-1 text-xs text-muted-foreground">
+                  <div>📁 swe/parser.py</div>
+                  <div>📁 cse/parser.py</div>
+                  <div>📁 eee/parser.py</div>
+                  <div>📁 fnb/parser.py</div>
+                  <div>📁 thm/parser.py</div>
+                  <div>📁 mct/</div>
+                </div>
+
+                {/* Exam Routine Branch */}
+                <div className="flex items-center gap-2 text-foreground font-semibold pt-2">
+                  <FolderTree className="h-4 w-4 text-amber-500" /> exam_routine/
+                  <span className="text-[11px] bg-amber-500/10 text-amber-500 px-1.5 py-0.2 rounded border border-amber-500/20">Exam Routine Pipeline</span>
+                </div>
+                <div className="ml-6 border-l-2 border-border/30 pl-3 grid grid-cols-2 sm:grid-cols-3 gap-1 text-xs text-muted-foreground">
+                  <div>📁 swe/</div>
+                  <div>📁 cse/</div>
+                  <div>📁 eee/</div>
+                  <div>📁 fnb/</div>
+                  <div>📁 thm/</div>
+                  <div>📁 mct/</div>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </Card>
+
+      {/* Routine Type Selector */}
+      <div className="flex gap-2 mb-4">
+        <button
+          onClick={() => setActiveTab("class")}
+          className={`px-4 py-2 rounded-xl text-sm font-semibold transition-all ${
+            activeTab === "class"
+              ? "bg-primary text-primary-foreground shadow-sm"
+              : "bg-secondary/40 text-muted-foreground hover:bg-secondary hover:text-foreground"
+          }`}
+        >
+          Class Routine Parsers ({classProfiles.length})
+        </button>
+        <button
+          onClick={() => setActiveTab("exam")}
+          className={`px-4 py-2 rounded-xl text-sm font-semibold transition-all ${
+            activeTab === "exam"
+              ? "bg-primary text-primary-foreground shadow-sm"
+              : "bg-secondary/40 text-muted-foreground hover:bg-secondary hover:text-foreground"
+          }`}
+        >
+          Exam Routine Parsers ({examProfiles.length})
+        </button>
+      </div>
 
       <Card className="space-y-4">
         <div className="flex items-center justify-between">
@@ -213,7 +313,7 @@ export function ParserLibraryPanel() {
               <AdminButton variant="ghost" onClick={() => setCreateProfile(false)}>Cancel</AdminButton>
               <AdminButton onClick={() => { 
                 if (newProfileName.trim()) {
-                  setProfiles(prev => [...prev, {
+                  setClassProfiles(prev => [...prev, {
                     parserId: newProfileName,
                     department: "NEW",
                     documentType: "excel",

@@ -207,6 +207,10 @@ export function DocumentsPanel({
       
       const deptNameStr = departmentId ? department.id : "Auto Detect";
       formData.append("department", deptNameStr);
+      formData.append("routineType", routineType);
+      if (routineType === "exam") {
+        formData.append("examTerm", examTerm);
+      }
 
       const response = await fetch("/api/process", {
         method: "POST",
@@ -271,7 +275,7 @@ export function DocumentsPanel({
           startTime: c.startTime ?? null,
           endTime: c.endTime ?? null,
           courseCode: c.courseCode ?? null,
-          courseName: null,                      // resolved later from course DB
+          courseName: c.courseName ?? null,                      // from parser or resolved later from course DB
           major: c.major ?? null,
           teacher: null,                          // resolved from faculty DB, never from parser
           teacherInitials: c.facultyCode ?? null, // raw Teacher cell
@@ -281,7 +285,7 @@ export function DocumentsPanel({
           batch: c.batch ?? 'UNKNOWN',
           section: c.section ?? 'UNKNOWN',
           labSection: c.labSection ?? null,
-          date: null,
+          date: c.date ?? null,
           // V2 parser is deterministic — confidence is always 1.0 (100%)
           // NaN would crash the ReviewPanel badge display
           confidence: 1,

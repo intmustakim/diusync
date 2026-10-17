@@ -224,7 +224,7 @@ export function CoursesPanel() {
 
               <div className="flex items-center justify-between text-xs text-muted-foreground px-1 bg-secondary/20 p-2.5 rounded-xl border border-border/50">
                 <span className="truncate">
-                  Department: <strong className="text-foreground">{formatDeptName(departments.find(d => d.id === departmentId) || { id: departmentId, name: departmentId })}</strong>
+                  Department: <strong className="text-foreground">{formatDeptName(departments.find(d => d.id === departmentId) || { id: departmentId, name: departmentId, shortName: departmentId })}</strong>
                 </span>
                 <span className="shrink-0 font-medium">
                   {filteredMappings.length} courses mapped

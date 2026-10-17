@@ -118,34 +118,45 @@ export function ReviewPanel({
     }
     setBusy(true);
     try {
-      const slug = `${(semester || "routine").toLowerCase().replace(/\s+/g, "-")}-${Date.now().toString(36)}`;
+      const slug = `${(semester || "routine").toLowerCase().replace(/[^a-z0-9_-]/g, "-")}-${Date.now().toString(36)}`;
       const endsAt = examEndsAt ? new Date(examEndsAt).getTime() : null;
+      const safeEndsAt = endsAt && !isNaN(endsAt) ? endsAt : null;
+      const deptId = department?.id || departmentId || "swe";
+      const deptName = department?.name || "Software Engineering";
+
+      const rawMetadata = {
+        id: slug,
+        semester: semester || "Unspecified",
+        academicYear: academicYear || "",
+        uploadedAt: Date.now(),
+        uploadedBy: userLabel || "Admin",
+        sourceDocument: documentId || null,
+        status: "published",
+        isActive: activate,
+        department: deptId,
+        departmentName: deptName,
+        effectiveFrom: effectiveFrom || "",
+        routineType,
+        examTerm: routineType === "exam" ? examTerm : null,
+        examEndsAt: routineType === "exam" ? safeEndsAt : null,
+        batchCount: new Set(approved.map((c) => c.batch)).size,
+        sectionCount: new Set(approved.map((c) => `${c.batch}-${c.section}`)).size,
+      };
+
+      const cleanMetadata = Object.fromEntries(
+        Object.entries(rawMetadata).filter(([, v]) => v !== undefined)
+      );
+
       await set(dbRef(db, `routines/versions/${slug}`), {
-        metadata: {
-          id: slug,
-          semester: semester || "Unspecified",
-          academicYear: academicYear || "",
-          uploadedAt: Date.now(),
-          uploadedBy: userLabel,
-          sourceDocument: documentId,
-          status: "published",
-          isActive: activate,
-          department: department.id,
-          departmentName: department.name,
-          effectiveFrom: effectiveFrom || "",
-          routineType,
-          examTerm: routineType === "exam" ? examTerm : null,
-          examEndsAt: routineType === "exam" ? endsAt : null,
-          batchCount: new Set(approved.map((c) => c.batch)).size,
-          sectionCount: new Set(approved.map((c) => `${c.batch}-${c.section}`)).size,
-        },
+        metadata: cleanMetadata,
         batches: draftToVersionPayload(approved),
       });
+
       if (activate) {
         if (routineType === "exam") {
-          await dbWrite.setActiveExamVersion(slug, department.id);
+          await dbWrite.setActiveExamVersion(slug, deptId);
         } else {
-          await dbWrite.setActiveVersion(slug, department.id);
+          await dbWrite.setActiveVersion(slug, deptId);
         }
       }
       if (documentId) {
@@ -159,9 +170,10 @@ export function ReviewPanel({
         `Published ${approved.length} classes as a new routine version${activate ? " and made it live" : ""}.`,
       );
       onPublished();
-    } catch (error) {
+    } catch (error: any) {
+      console.error("Save routine version error:", error);
       toast.error(
-        getFriendlyErrorMessage(error, "Could not save the routine version. Please try again.")
+        error?.message || getFriendlyErrorMessage(error, "Could not save the routine version. Please try again.")
       );
     } finally {
       setBusy(false);

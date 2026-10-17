@@ -25,6 +25,8 @@ export function SearchBox({
   teachers = [],
   globalTeachers = [],
   onDepartmentChange,
+  isExam = false,
+  examLabel,
 }: {
   placeholder: string;
   examples: string[];
@@ -35,6 +37,8 @@ export function SearchBox({
   teachers?: TeacherSummary[];
   globalTeachers?: Teacher[];
   onDepartmentChange: (department: string) => void;
+  isExam?: boolean;
+  examLabel?: string;
 }) {
   const router = useRouter();
   const [value, setValue] = useState("");
@@ -102,7 +106,11 @@ export function SearchBox({
       );
       for (const batch of batches) {
         const sections = directory[batch] ?? [];
-        if (parsed.section) {
+        if (isExam) {
+          // In exam mode, exam routine is batch-wide!
+          const targetSection = (sections.length > 0 ? sections[0] : "all") || "all";
+          out.push({ kind: "batch", batch, section: targetSection, sections });
+        } else if (parsed.section) {
           const qSec = (parsed.section as string).replace(/[^a-zA-Z]/g, "").toUpperCase();
           const matches = sections.filter((s) => {
             const normS = s.replace(/[^a-zA-Z]/g, "").toUpperCase();
@@ -121,10 +129,23 @@ export function SearchBox({
       }
     }
     return out.slice(0, 8);
-  }, [value, directory, teachers, globalTeachers]);
+  }, [value, directory, teachers, globalTeachers, isExam]);
 
   const dynamicChips = useMemo<string[]>(() => {
     const q = value.trim().toUpperCase();
+
+    // 0. If in exam mode, display available batches directly
+    if (isExam) {
+      const allBatches = Object.keys(directory).sort((a, b) => {
+        const numA = parseInt(a.replace(/[^0-9]/g, "")) || 0;
+        const numB = parseInt(b.replace(/[^0-9]/g, "")) || 0;
+        return numB - numA;
+      });
+      if (!q) {
+        return allBatches.slice(0, 6);
+      }
+      return allBatches.filter((b) => b.includes(q)).slice(0, 6);
+    }
 
     // 1. If empty, show recent batches for the department
     if (!q) {
@@ -173,7 +194,7 @@ export function SearchBox({
     }
 
     return examples;
-  }, [value, department, directory, suggestions, examples]);
+  }, [value, department, directory, suggestions, examples, isExam]);
 
   const go = (suggestion?: Suggestion) => {
     const picked = suggestion ?? suggestions[highlight] ?? suggestions[0];
@@ -215,7 +236,14 @@ export function SearchBox({
     const parsed = parseSearchQuery(value);
     const batch = picked?.batch ?? parsed.batch;
     if (!batch) return;
-    const section = picked?.section ?? parsed.section;
+    let section = picked?.section ?? parsed.section;
+    
+    // In exam mode, if no section was specified, default to directory section or "all"
+    if (isExam && !section) {
+      const availableSections = directory[batch] ?? [];
+      section = availableSections[0] || "all";
+    }
+
     setOpen(false);
     if (section) {
       const parts = section.split('-');
@@ -382,16 +410,18 @@ export function SearchBox({
                     </>
                   ) : (
                     <>
-                      <Layers className="mt-0.5 h-4 w-4 text-primary" />
+                      <Layers className={`mt-0.5 h-4 w-4 ${isExam ? "text-amber-500" : "text-primary"}`} />
                       <span>
                         <span className="block text-sm font-semibold">
                           Batch {suggestion.batch}
-                          {suggestion.section ? ` — Section ${suggestion.section}` : ""}
+                          {isExam ? ` — ${examLabel || "Exam Routine"}` : suggestion.section ? ` — Section ${suggestion.section}` : ""}
                         </span>
                         <span className="mt-0.5 block text-xs text-muted-foreground">
-                          {suggestion.section
-                            ? "Open routine"
-                            : `Sections: ${suggestion.sections.join(" ") || "none yet"}`}
+                          {isExam
+                            ? "View examination schedule"
+                            : suggestion.section
+                              ? "Open routine"
+                              : `Sections: ${suggestion.sections.join(" ") || "none yet"}`}
                         </span>
                       </span>
                     </>

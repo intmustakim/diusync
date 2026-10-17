@@ -21,6 +21,8 @@ export function parseSearchQuery(input: string): ParsedQuery {
     .replace(/\bsec\b/g, " ")
     .replace(/\broutine\b/g, " ")
     .replace(/\bclass\b/g, " ")
+    .replace(/\bexam\b/g, " ")
+    .replace(/\bexams\b/g, " ")
     .replace(/[-_/.,]/g, " ")
     .replace(/\s+/g, " ")
     .trim();

@@ -282,14 +282,12 @@ export function useLiveRoutine(department: string = DEFAULT_DEPARTMENT.id): {
   const { data: classMeta } = useDbValue<RoutineVersionMeta>(
     classId ? `routines/versions/${classId}/metadata` : null,
   );
+  const { data: examModeConfig } = useDbValue<{ enabled: boolean; term?: string; notice?: string }>("siteConfig/examMode");
   const now = useNow();
 
-  const examLive =
-    !!examId &&
-    examMeta?.hidden !== true &&
-    (!examMeta?.examEndsAt || now < examMeta.examEndsAt);
+  const isExamMode = examModeConfig?.enabled === true;
 
-  if (examLive) {
+  if (isExamMode && examId && examMeta?.hidden !== true) {
     return {
       versionId: examId,
       kind: "exam",
@@ -299,6 +297,7 @@ export function useLiveRoutine(department: string = DEFAULT_DEPARTMENT.id): {
     };
   }
 
+  // When Exam Mode is OFF, or if no exam routine is found for this department, show normal class routine
   return {
     versionId: classMeta?.hidden === true ? null : classId,
     kind: "class",
@@ -421,31 +420,37 @@ export function useGlobalLiveVersionIds(): {
   const { data: activeData, loading: activeLoading } = useDbValue<Record<string, string>>("routines/active");
   const { data: activeExamData, loading: examLoading } = useDbValue<Record<string, string>>("routines/activeExam");
   const { data: versionsData, loading: versionsLoading } = useDbValue<Record<string, RoutineVersion>>("routines/versions");
+  const { data: examModeConfig } = useDbValue<{ enabled: boolean }>("siteConfig/examMode");
+
+  const isExamMode = examModeConfig?.enabled === true;
 
   const versionIds = useMemo(() => {
     const liveVersionIds = new Set<string>();
-    
-    // Default department legacy support
-    const legacyActive = (activeData as any)?.activeVersion as string | undefined;
-    if (legacyActive && !activeData?.[DEFAULT_DEPARTMENT.id]) {
-      liveVersionIds.add(legacyActive);
-    }
-    
-    if (activeData) {
-      Object.values(activeData).forEach(id => {
-        if (typeof id === 'string') liveVersionIds.add(id);
-      });
-    }
-    
-    if (activeExamData) {
+
+    if (isExamMode && activeExamData) {
       Object.values(activeExamData).forEach(id => {
         if (typeof id === 'string') {
-            const meta = versionsData?.[id]?.metadata;
-            if (meta && !meta.hidden && (!meta.examEndsAt || Date.now() < meta.examEndsAt)) {
-                liveVersionIds.add(id);
-            }
+          const meta = versionsData?.[id]?.metadata;
+          if (meta && !meta.hidden) {
+            liveVersionIds.add(id);
+          }
         }
       });
+    }
+
+    // If not in exam mode or no exam versions found, use class routines
+    if (!isExamMode || liveVersionIds.size === 0) {
+      // Default department legacy support
+      const legacyActive = (activeData as any)?.activeVersion as string | undefined;
+      if (legacyActive && !activeData?.[DEFAULT_DEPARTMENT.id]) {
+        liveVersionIds.add(legacyActive);
+      }
+      
+      if (activeData) {
+        Object.values(activeData).forEach(id => {
+          if (typeof id === 'string') liveVersionIds.add(id);
+        });
+      }
     }
 
     const finalIds = [];
@@ -456,9 +461,12 @@ export function useGlobalLiveVersionIds(): {
       }
     }
     return finalIds;
-  }, [activeData, activeExamData, versionsData]);
+  }, [activeData, activeExamData, versionsData, isExamMode]);
 
-  return { versionIds, loading: activeLoading || examLoading || versionsLoading };
+  return {
+    versionIds,
+    loading: activeLoading || examLoading || versionsLoading,
+  };
 }
 
 /** Directory of batches -> sections for a version. */
@@ -561,20 +569,26 @@ export function useClasses(
     versionId && batch && section
       ? `routines/versions/${versionId}/batches/${batch}/sections/${section}/classes`
       : null;
-  const { data, loading } = useDbValue<Record<string, ClassEntry>>(path);
+  const allPath =
+    versionId && batch && section && section !== "ALL"
+      ? `routines/versions/${versionId}/batches/${batch}/sections/ALL/classes`
+      : null;
+  const { data, loading: loadingSpecific } = useDbValue<Record<string, ClassEntry>>(path);
+  const { data: allData, loading: loadingAll } = useDbValue<Record<string, ClassEntry>>(allPath);
 
   const classes = useMemo(() => {
-    if (!data) return [];
-    return Object.entries(data)
+    if (!data && !allData) return [];
+    const merged: Record<string, ClassEntry> = { ...(allData ?? {}), ...(data ?? {}) };
+    return Object.entries(merged)
       .map(([id, value]) => ({ ...value, id }))
       .sort(
         (a, b) =>
           dayIndex(a.day) - dayIndex(b.day) ||
           timeToMinutes(a.startTime) - timeToMinutes(b.startTime),
       );
-  }, [data]);
+  }, [data, allData]);
 
-  return { classes, loading, exists: !!data };
+  return { classes, loading: loadingSpecific || (allPath ? loadingAll : false), exists: !!data || !!allData };
 }
 
 /** Every class in a version, across all batches and sections. */
@@ -928,6 +942,7 @@ export const dbWrite = {
 
     return set(ref(db, `notes/${deviceId}/${id}`), clean);
   },
+  deleteNote: (deviceId: string, id: string) => remove(ref(db, `notes/${deviceId}/${id}`)),
   saveAdmin: (uid: string, data: Record<string, unknown>) => {
     const clean: Record<string, unknown> = {};
     for (const [key, value] of Object.entries(data)) {
@@ -974,7 +989,9 @@ export const dbWrite = {
     return remove(ref(db, `courses/${departmentId}`));
   },
 
-  saveContactMessage: (msg: Omit<ContactMessage, "id"> & { id?: string }) => {
+  saveContactMessage: (
+    msg: Omit<ContactMessage, "id" | "createdAt"> & { id?: string; createdAt?: number }
+  ) => {
     const id = msg.id || (push(ref(db, "contactMessages")).key as string);
     const { id: _, ...rest } = msg;
     void _;
@@ -995,7 +1012,11 @@ export const dbWrite = {
     update(ref(db, `contactMessages/${id}`), { read }),
 
   savePromotionRequest: (
-    req: Omit<PromotionRequest, "id"> & { id?: string }
+    req: Omit<PromotionRequest, "id" | "status" | "createdAt"> & {
+      id?: string;
+      status?: PromotionRequest["status"];
+      createdAt?: number;
+    }
   ) => {
     const id = req.id || (push(ref(db, "promotionRequests")).key as string);
     const { id: _, ...rest } = req;

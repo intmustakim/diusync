@@ -48,4 +48,12 @@ skills-lock.json
 /old_firebase_backup/
 service-account*.json
 
+# python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+
+
 

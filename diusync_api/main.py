@@ -28,6 +28,7 @@ fake_404_html = """
 async def parse_document(
     file: UploadFile = File(...), 
     department: str = Form("Auto Detect"),
+    routine_type: str = Form("class"),
     x_api_key: str = Header(None)
 ):
     # 1. Security Check (Stealth Mode)
@@ -47,7 +48,7 @@ async def parse_document(
         
         # Execute Python cli.py using the same python interpreter running FastAPI
         result = subprocess.run(
-            [sys.executable, cli_script, tmp_path, department],
+            [sys.executable, cli_script, tmp_path, department, routine_type],
             capture_output=True,
             text=True
         )

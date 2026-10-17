@@ -9,45 +9,113 @@ def main():
         
     file_path = sys.argv[1]
     department = sys.argv[2] if len(sys.argv) > 2 else "Auto Detect"
+    routine_type = sys.argv[3].lower() if len(sys.argv) > 3 else "class"
     
-    # Registry of available parsers
+    # Normalize routine_type to 'class' or 'exam'
+    if routine_type not in ["class", "exam"]:
+        routine_type = "class"
+
     AVAILABLE_PARSERS = {}
-    
-    try:
-        from departments.swe.parser import SWERoutineParserV5
-        AVAILABLE_PARSERS['swe'] = SWERoutineParserV5
-    except ImportError:
-        pass
-        
-    try:
-        from departments.fnb.parser import FNBRoutineParser
-        AVAILABLE_PARSERS['fnb'] = FNBRoutineParser
-    except ImportError:
-        pass
-        
-    try:
-        from departments.thm.parser import THMRoutineParser
-        AVAILABLE_PARSERS['thm'] = THMRoutineParser
-    except ImportError:
-        pass
-        
-    try:
-        from departments.cse.parser import CSERoutineParser
-        AVAILABLE_PARSERS['cse'] = CSERoutineParser
-    except ImportError:
-        pass
-        
-    try:
-        from departments.eee.parser import EEERoutineParser
-        AVAILABLE_PARSERS['eee'] = EEERoutineParser
-    except ImportError as e:
-        import traceback
-        print(json.dumps({"error": f"EEE Import Error: {str(e)}", "traceback": traceback.format_exc()}))
-        sys.exit(1)
-        
+
+    if routine_type == "exam":
+        # Load Exam Routine Parsers
+        try:
+            from departments.exam_routine.swe.parser import SWERoutineParserV5 as SWEExamParser
+            AVAILABLE_PARSERS['swe'] = SWEExamParser
+        except ImportError:
+            pass
+            
+        try:
+            from departments.exam_routine.cse.parser import CSERoutineParser as CSEExamParser
+            AVAILABLE_PARSERS['cse'] = CSEExamParser
+        except ImportError:
+            pass
+
+        try:
+            from departments.exam_routine.eee.parser import EEERoutineParser as EEEExamParser
+            AVAILABLE_PARSERS['eee'] = EEEExamParser
+        except ImportError:
+            pass
+
+        try:
+            from departments.exam_routine.fnb.parser import FNBRoutineParser as FNBExamParser
+            AVAILABLE_PARSERS['fnb'] = FNBExamParser
+        except ImportError:
+            pass
+
+        try:
+            from departments.exam_routine.thm.parser import THMRoutineParser as THMExamParser
+            AVAILABLE_PARSERS['thm'] = THMExamParser
+        except ImportError:
+            pass
+
+        try:
+            from departments.exam_routine.mct.parser import MCTRoutineParser as MCTExamParser
+            AVAILABLE_PARSERS['mct'] = MCTExamParser
+        except ImportError:
+            pass
+
+    else:
+        # Load Class Routine Parsers (class_routine folder with fallback)
+        try:
+            from departments.class_routine.swe.parser import SWERoutineParserV5
+            AVAILABLE_PARSERS['swe'] = SWERoutineParserV5
+        except ImportError:
+            try:
+                from departments.swe.parser import SWERoutineParserV5
+                AVAILABLE_PARSERS['swe'] = SWERoutineParserV5
+            except ImportError:
+                pass
+            
+        try:
+            from departments.class_routine.fnb.parser import FNBRoutineParser
+            AVAILABLE_PARSERS['fnb'] = FNBRoutineParser
+        except ImportError:
+            try:
+                from departments.fnb.parser import FNBRoutineParser
+                AVAILABLE_PARSERS['fnb'] = FNBRoutineParser
+            except ImportError:
+                pass
+            
+        try:
+            from departments.class_routine.thm.parser import THMRoutineParser
+            AVAILABLE_PARSERS['thm'] = THMRoutineParser
+        except ImportError:
+            try:
+                from departments.thm.parser import THMRoutineParser
+                AVAILABLE_PARSERS['thm'] = THMRoutineParser
+            except ImportError:
+                pass
+            
+        try:
+            from departments.class_routine.cse.parser import CSERoutineParser
+            AVAILABLE_PARSERS['cse'] = CSERoutineParser
+        except ImportError:
+            try:
+                from departments.cse.parser import CSERoutineParser
+                AVAILABLE_PARSERS['cse'] = CSERoutineParser
+            except ImportError:
+                pass
+            
+        try:
+            from departments.class_routine.eee.parser import EEERoutineParser
+            AVAILABLE_PARSERS['eee'] = EEERoutineParser
+        except ImportError:
+            try:
+                from departments.eee.parser import EEERoutineParser
+                AVAILABLE_PARSERS['eee'] = EEERoutineParser
+            except ImportError as e:
+                import traceback
+                print(json.dumps({"error": f"EEE Import Error: {str(e)}", "traceback": traceback.format_exc()}))
+                sys.exit(1)
 
     try:
         if department == "Auto Detect":
+            if not AVAILABLE_PARSERS:
+                msg = f"No {routine_type} routine parsers implemented yet. Please add a parser in departments/{routine_type}_routine/"
+                print(json.dumps({"error": msg}))
+                sys.exit(1)
+
             errors = []
             for dept_key, parser_class in AVAILABLE_PARSERS.items():
                 try:
@@ -56,13 +124,14 @@ def main():
                     # Assign department if it was auto-detected
                     if "department" not in result or result["department"] == "Unknown":
                         result["department"] = dept_key.upper()
+                    result["routineType"] = routine_type
                     print(json.dumps(result))
                     return
                 except Exception as e:
                     errors.append(f"{dept_key.upper()} Engine failed: {str(e)}")
                     
             print(json.dumps({
-                "error": "Auto Detect failed. All parser engines failed to process this document.", 
+                "error": f"Auto Detect failed for {routine_type} routine. All parser engines failed to process this document.", 
                 "details": errors
             }))
             sys.exit(1)
@@ -81,7 +150,9 @@ def main():
                 "finance": "fnb",
                 "tourism and hospitality management": "thm",
                 "thm": "thm",
-                "tourism": "thm"
+                "tourism": "thm",
+                "multimedia and creative technology": "mct",
+                "mct": "mct"
             }
             dept_key = dept_map.get(department.lower(), department.lower())
             
@@ -91,9 +162,13 @@ def main():
                 result = parser.parse()
                 if "department" not in result or result["department"] == "Unknown":
                     result["department"] = dept_key.upper()
+                result["routineType"] = routine_type
                 print(json.dumps(result))
             else:
-                print(json.dumps({"error": f"No parser implemented for department: {department}"}))
+                target_dir = f"departments/{routine_type}_routine/{dept_key}"
+                print(json.dumps({
+                    "error": f"No {routine_type} routine parser implemented for department: {department}. Engine ready for implementation in {target_dir}."
+                }))
                 sys.exit(1)
                 
     except Exception as e:

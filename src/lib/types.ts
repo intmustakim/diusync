@@ -391,6 +391,13 @@ export interface SiteConfig {
     message: string;
     timerEndsAt?: number | null; // Milliseconds timestamp
   };
+  examMode?: {
+    enabled: boolean;
+    term?: ExamTerm | "all";
+    notice?: string;
+    updatedAt?: number;
+    updatedBy?: string;
+  };
   promotion?: PromotionConfig;
   feedback?: FeedbackConfig;
   announcement: string;
@@ -416,8 +423,11 @@ export interface PromotionRequest {
   websiteUrl?: string;
   packageId: string;
   packageName: string;
+  packagePrice?: string;
+  packageDuration?: string;
   notes?: string;
   imageUrl?: string;
+  bannerImageUrl?: string;
   status: "pending" | "contacted" | "approved" | "rejected";
   createdAt: number;
   reviewedAt?: number;
