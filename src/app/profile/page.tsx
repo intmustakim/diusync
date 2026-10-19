@@ -72,9 +72,7 @@ export default function ProfilePage() {
       const formData = new FormData();
       formData.append('image', file);
       
-      const IMGBB_API_KEY = "d16f9e2279ed67d44e6531987b56a995"; 
-      
-      const res = await fetch(`https://api.imgbb.com/1/upload?key=${IMGBB_API_KEY}`, {
+      const res = await fetch('/api/upload', {
         method: 'POST',
         body: formData
       });

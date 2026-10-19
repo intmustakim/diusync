@@ -104,13 +104,10 @@ export default function ContactPage() {
     formData.append("image", file);
 
     try {
-      const res = await fetch(
-        "https://api.imgbb.com/1/upload?key=d16f9e2279ed67d44e6531987b56a995",
-        {
-          method: "POST",
-          body: formData,
-        }
-      );
+      const res = await fetch("/api/upload", {
+        method: "POST",
+        body: formData,
+      });
       const data = await res.json();
       if (data.success && data.data?.url) {
         setImageUrl(data.data.url);
