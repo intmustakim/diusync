@@ -254,6 +254,28 @@
     "live": {
       ".read": true,
       ".write": "auth != null"
+    },
+
+    // 24. Community Forum Topics, Messages & Members
+    "community": {
+      ".read": true,
+      ".write": true,
+      "topics": {
+        ".read": true,
+        ".write": "auth != null"
+      },
+      "messages": {
+        ".read": true,
+        "$topicId": {
+          ".read": true,
+          ".write": "auth != null",
+          ".indexOn": ["createdAt"]
+        }
+      },
+      "members": {
+        ".read": true,
+        ".write": "auth != null"
+      }
     }
   }
 }

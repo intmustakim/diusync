@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { GraduationCap, Bell, Settings, LayoutGrid, CalendarClock, Map, Settings2, UserCheck, LayoutDashboard } from "lucide-react";
+import { GraduationCap, Bell, Settings, LayoutGrid, CalendarClock, Map, Settings2, UserCheck, LayoutDashboard, MessageSquare } from "lucide-react";
 import Image from "next/image";
 import { useSiteConfig, useBroadcasts } from "@/lib/db";
 import { usePreferences } from "@/lib/preferences";
@@ -199,6 +199,17 @@ export function SiteHeader() {
             >
               <Map className="w-3.5 h-3.5 shrink-0" />
               <span>{t('rooms')}</span>
+            </Link>
+
+            <Link 
+              href="/community"
+              className={cn(
+                "px-2 lg:px-3.5 py-1 lg:py-1.5 rounded-full text-[11px] lg:text-xs xl:text-sm font-medium transition-colors flex items-center gap-1 lg:gap-1.5 shrink-0",
+                pathname === "/community" ? "bg-background text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
+              )}
+            >
+              <MessageSquare className="w-3.5 h-3.5 shrink-0 text-[#2ea6ff]" />
+              <span>Community</span>
             </Link>
 
             <Link 
