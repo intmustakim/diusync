@@ -202,6 +202,7 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
 
   // Message touch timers
   const msgTouchTimerRef = useRef<NodeJS.Timeout | null>(null);
@@ -229,6 +230,54 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
     };
     window.addEventListener("popstate", onPopState);
     return () => window.removeEventListener("popstate", onPopState);
+  }, []);
+
+  // Protection: Disable text selection highlighting, native right click, and mobile callout context menus
+  useEffect(() => {
+    const isInputOrTextarea = (target: EventTarget | null): boolean => {
+      if (!target || !(target instanceof HTMLElement)) return false;
+      const tag = target.tagName.toLowerCase();
+      return tag === "input" || tag === "textarea" || target.isContentEditable;
+    };
+
+    // 1. Completely disable native browser right-click context menu
+    const handleNativeContextMenu = (e: MouseEvent) => {
+      e.preventDefault();
+    };
+
+    // 2. Prevent text selection start outside of input/textarea
+    const handleSelectStart = (e: Event) => {
+      if (isInputOrTextarea(e.target)) return;
+      e.preventDefault();
+    };
+
+    // 3. Prevent native clipboard copy outside of input/textarea
+    const handleCopy = (e: ClipboardEvent) => {
+      if (isInputOrTextarea(e.target)) return;
+      e.preventDefault();
+    };
+
+    // 4. Prevent element/image dragging
+    const handleDragStart = (e: DragEvent) => {
+      e.preventDefault();
+    };
+
+    const container = rootRef.current;
+    if (container) {
+      container.addEventListener("contextmenu", handleNativeContextMenu, { capture: true });
+      container.addEventListener("selectstart", handleSelectStart, { capture: true });
+      container.addEventListener("copy", handleCopy, { capture: true });
+      container.addEventListener("dragstart", handleDragStart, { capture: true });
+    }
+
+    return () => {
+      if (container) {
+        container.removeEventListener("contextmenu", handleNativeContextMenu, { capture: true });
+        container.removeEventListener("selectstart", handleSelectStart, { capture: true });
+        container.removeEventListener("copy", handleCopy, { capture: true });
+        container.removeEventListener("dragstart", handleDragStart, { capture: true });
+      }
+    };
   }, []);
 
   // Community data hook
@@ -679,7 +728,11 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
   const hasActiveTopic = Boolean(selectedTopicId);
 
   return (
-    <div className="flex h-screen h-[100dvh] md:h-[calc(100dvh-4rem)] w-full overflow-hidden bg-[#f0f2f5] dark:bg-[#0e1621] text-[#111827] dark:text-[#f5f5f5] font-sans select-none relative">
+    <div
+      ref={rootRef}
+      onContextMenu={(e) => e.preventDefault()}
+      className="community-protected-view flex h-screen h-[100dvh] md:h-[calc(100dvh-4rem)] w-full overflow-hidden bg-[#f0f2f5] dark:bg-[#0e1621] text-[#111827] dark:text-[#f5f5f5] font-sans select-none relative"
+    >
       {/* =========================================================================
           LEFT COLUMN: TELEGRAM TOPICS SIDEBAR (Screenshot 1)
           - On Desktop (md:): Always visible (320px/360px).
@@ -1305,7 +1358,7 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
                         onTouchStart={(e) => handleMessageTouchStart(e, msg)}
                         onTouchMove={handleMessageTouchMove}
                         onTouchEnd={handleMessageTouchEnd}
-                        className={`relative max-w-[88%] sm:max-w-[75%] md:max-w-[70%] rounded-2xl p-2.5 sm:p-3 shadow-sm transition-all cursor-pointer active:scale-[0.99] select-text touch-pan-y ${
+                        className={`relative max-w-[88%] sm:max-w-[75%] md:max-w-[70%] rounded-2xl p-2.5 sm:p-3 shadow-sm transition-all cursor-pointer active:scale-[0.99] select-none touch-pan-y ${
                           msg.isSystemNotice && msg.noticeType === "moderation"
                             ? "bg-rose-50 dark:bg-rose-950/30 border border-rose-300 dark:border-rose-500/50 text-rose-800 dark:text-rose-200"
                             : isMyMessage
@@ -1364,7 +1417,8 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
                             <img
                               src={msg.imageUrl}
                               alt="Attachment"
-                              className="w-full h-auto object-cover max-h-72 rounded-xl cursor-pointer hover:opacity-95 transition-opacity"
+                              draggable={false}
+                              className="w-full h-auto object-cover max-h-72 rounded-xl cursor-pointer hover:opacity-95 transition-opacity select-none"
                               onClick={() => window.open(msg.imageUrl, "_blank")}
                             />
                           </div>
@@ -1390,7 +1444,7 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
                             onVote={(optId) => votePoll(selectedTopicId!, msg.id, optId)}
                           />
                         ) : (
-                          <p className="text-[14px] leading-relaxed whitespace-pre-wrap break-words selection:bg-blue-500/20">
+                          <p className="text-[14px] leading-relaxed whitespace-pre-wrap break-words select-none pointer-events-auto">
                             {msg.text}
                           </p>
                         )}

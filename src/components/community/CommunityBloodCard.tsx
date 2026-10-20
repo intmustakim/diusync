@@ -21,7 +21,7 @@ export function CommunityBloodCard({ data }: CommunityBloodCardProps) {
   };
 
   return (
-    <div className="my-2 rounded-2xl bg-gradient-to-b from-rose-50 via-white to-rose-50/50 dark:from-rose-950/40 dark:via-[#1e1c24] dark:to-[#171f28] border-2 border-rose-500/60 p-3.5 sm:p-4 text-gray-900 dark:text-white shadow-xl shadow-rose-950/10 dark:shadow-rose-950/20 max-w-md select-text">
+    <div className="my-2 rounded-2xl bg-gradient-to-b from-rose-50 via-white to-rose-50/50 dark:from-rose-950/40 dark:via-[#1e1c24] dark:to-[#171f28] border-2 border-rose-500/60 p-3.5 sm:p-4 text-gray-900 dark:text-white shadow-xl shadow-rose-950/10 dark:shadow-rose-950/20 max-w-md select-none">
       {/* Top Urgent Header */}
       <div className="flex items-center justify-between pb-2.5 mb-2.5 border-b border-rose-500/20 dark:border-rose-500/30">
         <div className="flex items-center gap-2">
@@ -111,7 +111,7 @@ interface MatchedDonorsCardProps {
 
 export function MatchedDonorsCard({ bloodGroup, donors }: MatchedDonorsCardProps) {
   return (
-    <div className="my-2 rounded-2xl bg-blue-50/90 dark:bg-[#142232] border border-blue-200 dark:border-[#2b5278] p-3.5 sm:p-4 text-gray-900 dark:text-white shadow-lg max-w-md select-text">
+    <div className="my-2 rounded-2xl bg-blue-50/90 dark:bg-[#142232] border border-blue-200 dark:border-[#2b5278] p-3.5 sm:p-4 text-gray-900 dark:text-white shadow-lg max-w-md select-none">
       {/* Bot Header */}
       <div className="flex items-center justify-between pb-2.5 mb-2.5 border-b border-blue-200/60 dark:border-[#243547]">
         <div className="flex items-center gap-2">
