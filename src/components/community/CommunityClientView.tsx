@@ -42,6 +42,7 @@ import {
   Bell,
   BellOff,
   ArrowRight,
+  ChevronDown,
 } from "lucide-react";
 import { containsPhishingOrScam, containsBadWords } from "@/lib/community-moderation";
 import { useCommunity } from "@/hooks/use-community";
@@ -157,7 +158,10 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
   const [isUploading, setIsUploading] = useState(false);
   const [isSending, setIsSending] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
+  const [topicCategory, setTopicCategory] = useState<"all" | "chat" | "blood" | "notice">("all");
   const [showEmojiPicker, setShowEmojiPicker] = useState(false);
+  const [showScrollBottom, setShowScrollBottom] = useState(false);
+  const messagesContainerRef = useRef<HTMLDivElement>(null);
 
   // Reply state
   const [replyTarget, setReplyTarget] = useState<{
@@ -389,17 +393,58 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, selectedTopicId]);
 
-  // Filter topics based on search
+  // Filter topics based on search & category
   const filteredTopics = useMemo(() => {
-    if (!searchQuery.trim()) return topics;
+    let list = topics;
+
+    // Filter by topic category
+    if (topicCategory === "chat") {
+      list = list.filter(
+        (t) =>
+          t.id === "main-chat" ||
+          t.id === "general" ||
+          t.icon === "MessageSquare" ||
+          t.icon === "Hash" ||
+          t.title.toLowerCase().includes("chat") ||
+          t.title.toLowerCase().includes("general")
+      );
+    } else if (topicCategory === "blood") {
+      list = list.filter(
+        (t) =>
+          t.id === "blood-donate" ||
+          t.icon === "HeartPulse" ||
+          t.title.toLowerCase().includes("blood")
+      );
+    } else if (topicCategory === "notice") {
+      list = list.filter(
+        (t) =>
+          t.id === "announcement" ||
+          t.id === "updates" ||
+          t.icon === "Megaphone" ||
+          t.icon === "Bot" ||
+          t.icon === "Bell" ||
+          t.title.toLowerCase().includes("announcement") ||
+          t.title.toLowerCase().includes("update") ||
+          t.title.toLowerCase().includes("notice")
+      );
+    }
+
+    if (!searchQuery.trim()) return list;
     const q = searchQuery.toLowerCase();
-    return topics.filter(
+    return list.filter(
       (t) =>
         t.title.toLowerCase().includes(q) ||
         (t.description && t.description.toLowerCase().includes(q)) ||
         (t.lastMessage && t.lastMessage.toLowerCase().includes(q))
     );
-  }, [topics, searchQuery]);
+  }, [topics, topicCategory, searchQuery]);
+
+  // Track chat scroll position to toggle the floating 'Scroll to Bottom' button
+  const handleMessagesScroll = (e: React.UIEvent<HTMLDivElement>) => {
+    const target = e.currentTarget;
+    const distanceToBottom = target.scrollHeight - target.scrollTop - target.clientHeight;
+    setShowScrollBottom(distanceToBottom > 240);
+  };
 
   // Instant topic selection with ZERO reload
   const handleSelectTopic = (topic: CommunityTopic) => {
@@ -890,6 +935,44 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
           </div>
         </div>
 
+        {/* Category Filter Chips Bar */}
+        <div className="px-3.5 py-2 shrink-0 border-b border-border/40 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+          {[
+            { id: "all", label: "All", count: topics.length },
+            { id: "chat", label: "💬 Chats" },
+            { id: "blood", label: "🩸 Blood", isAlert: true },
+            { id: "notice", label: "📢 Notices" },
+          ].map((cat) => {
+            const isActive = topicCategory === cat.id;
+            return (
+              <button
+                key={cat.id}
+                type="button"
+                onClick={() => setTopicCategory(cat.id as any)}
+                className={`px-2.5 py-1 rounded-full text-xs font-semibold shrink-0 transition-all flex items-center gap-1.5 cursor-pointer select-none ${
+                  isActive
+                    ? "bg-primary text-primary-foreground shadow-xs ring-1 ring-primary/40 scale-[1.02]"
+                    : "bg-muted/40 hover:bg-muted text-muted-foreground hover:text-foreground border border-border/40"
+                }`}
+              >
+                <span>{cat.label}</span>
+                {cat.isAlert && (
+                  <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />
+                )}
+                {cat.count !== undefined && (
+                  <span
+                    className={`text-[10px] px-1 rounded-full ${
+                      isActive ? "bg-white/20 text-white" : "bg-muted text-muted-foreground"
+                    }`}
+                  >
+                    {cat.count}
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </div>
+
         {/* Verification Alert Banner if Not Logged in or Non-DIU */}
         {!authLoading && !isAdmin && (!user || !isAuthorized) && (
           <div className="mx-3 my-2 p-3 rounded-2xl bg-primary/5 border border-primary/20 text-xs shrink-0 flex items-start gap-2.5">
@@ -1287,7 +1370,9 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
 
             {/* Messages Container with Bubbles & Avatars */}
             <div
-              className={`flex-1 overflow-y-auto px-3 sm:px-6 py-4 flex flex-col gap-3 custom-scrollbar transition-all ${
+              ref={messagesContainerRef}
+              onScroll={handleMessagesScroll}
+              className={`flex-1 overflow-y-auto px-3 sm:px-6 py-4 flex flex-col gap-3 custom-scrollbar transition-all relative ${
                 chatWallpaper === "doodle"
                   ? "bg-[radial-gradient(rgba(var(--foreground),0.035)_1px,transparent_1px)] [background-size:22px_22px]"
                   : ""
@@ -1346,7 +1431,7 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
                     >
                       {/* Left Avatar for Incoming Messages */}
                       {!isMyMessage && (
-                        <div className="w-8 h-8 rounded-full overflow-hidden shrink-0 self-end mb-0.5 shadow-xs border border-border/50 bg-muted/60">
+                        <div className="w-8 h-8 rounded-full overflow-hidden shrink-0 self-end mb-0.5 shadow-xs border border-border/50 bg-muted/60 ring-2 ring-background">
                           <img
                             src={avatarUrl}
                             alt={msg.userName}
@@ -1365,12 +1450,12 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
                         onTouchStart={(e) => handleMessageTouchStart(e, msg)}
                         onTouchMove={handleMessageTouchMove}
                         onTouchEnd={handleMessageTouchEnd}
-                        className={`relative max-w-[88%] sm:max-w-[75%] md:max-w-[70%] rounded-2xl p-3 shadow-xs transition-all cursor-pointer active:scale-[0.99] select-none touch-pan-y ${
+                        className={`relative max-w-[88%] sm:max-w-[75%] md:max-w-[70%] rounded-2xl p-3.5 transition-all cursor-pointer active:scale-[0.99] select-none touch-pan-y ${
                           msg.isSystemNotice && msg.noticeType === "moderation"
-                            ? "bg-rose-50 dark:bg-rose-950/40 border border-rose-300 dark:border-rose-500/40 text-rose-800 dark:text-rose-200"
+                            ? "bg-rose-50 dark:bg-rose-950/40 border border-rose-300 dark:border-rose-500/40 text-rose-800 dark:text-rose-200 shadow-sm"
                             : isMyMessage
-                            ? "bg-primary text-primary-foreground rounded-br-xs border border-primary/20 shadow-sm"
-                            : "bg-card dark:bg-card/90 text-foreground rounded-bl-xs border border-border/60 shadow-sm"
+                            ? "bg-gradient-to-tr from-primary via-primary to-primary/95 text-primary-foreground rounded-br-xs border border-primary/25 shadow-lift"
+                            : "bg-card/95 dark:bg-card/80 backdrop-blur-md text-foreground rounded-bl-xs border border-border/60 shadow-soft"
                         }`}
                       >
                         {/* Sender info */}
@@ -1387,15 +1472,15 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
                                 🤖 System
                               </span>
                             ) : msg.isAdmin ? (
-                              <span className="text-[10px] bg-amber-500/20 text-amber-700 dark:text-amber-300 font-bold px-1.5 py-0.5 rounded-full border border-amber-500/40 flex items-center gap-1">
+                              <span className="text-[10px] bg-gradient-to-r from-amber-500/20 to-orange-500/20 text-amber-700 dark:text-amber-300 font-bold px-2 py-0.5 rounded-full border border-amber-500/40 flex items-center gap-1 shadow-xs">
                                 👑 Admin
                               </span>
                             ) : msg.isFaculty ? (
-                              <span className="text-[10px] bg-amber-500/15 text-amber-700 dark:text-amber-300 font-bold px-1.5 py-0.5 rounded-full border border-amber-500/30 flex items-center gap-1">
+                              <span className="text-[10px] bg-gradient-to-r from-blue-500/15 to-indigo-500/15 text-blue-700 dark:text-indigo-300 font-bold px-2 py-0.5 rounded-full border border-blue-500/30 flex items-center gap-1 shadow-xs">
                                 <GraduationCap className="h-2.5 w-2.5" /> Faculty
                               </span>
                             ) : (
-                              <span className="text-[10px] bg-primary/10 text-primary font-semibold px-2 py-0.5 rounded-full border border-primary/20">
+                              <span className="text-[10px] bg-muted/70 text-muted-foreground font-semibold px-2 py-0.5 rounded-full border border-border/50">
                                 DIU Student
                               </span>
                             )}
@@ -1495,7 +1580,7 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
 
                       {/* Right Avatar for My Own Messages */}
                       {isMyMessage && (
-                        <div className="w-8 h-8 rounded-full overflow-hidden shrink-0 self-end mb-0.5 shadow-xs border border-primary/30 bg-primary/20">
+                        <div className="w-8 h-8 rounded-full overflow-hidden shrink-0 self-end mb-0.5 shadow-xs border border-primary/30 bg-primary/20 ring-2 ring-background">
                           <img
                             src={avatarUrl}
                             alt="Me"
@@ -1512,6 +1597,24 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
               )}
               <div ref={messagesEndRef} />
             </div>
+
+            {/* Floating Scroll to Bottom Button */}
+            <AnimatePresence>
+              {showScrollBottom && (
+                <motion.button
+                  initial={{ opacity: 0, scale: 0.8, y: 10 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.8, y: 10 }}
+                  transition={{ duration: 0.15 }}
+                  type="button"
+                  onClick={() => messagesEndRef.current?.scrollIntoView({ behavior: "smooth" })}
+                  className="absolute bottom-24 right-4 sm:right-6 z-30 w-10 h-10 rounded-full bg-card/90 dark:bg-card/85 backdrop-blur-xl border border-border/70 shadow-lift flex items-center justify-center text-foreground hover:text-primary hover:border-primary/40 transition-all hover:scale-105 active:scale-95 group cursor-pointer"
+                  title="Scroll to latest messages"
+                >
+                  <ChevronDown className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
+                </motion.button>
+              )}
+            </AnimatePresence>
 
             {/* Reply Dock (above input bar) */}
             {replyTarget && (
@@ -1783,60 +1886,121 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
             </div>
           </>
         ) : (
-          /* Desktop Bento Empty State (Screenshot screen) */
+          /* Desktop Bento Empty State */
           <div className="flex-1 flex flex-col items-center justify-center p-6 text-center relative overflow-hidden">
-            {/* Ambient Background Glow */}
+            {/* Ambient Multi-layer Glow */}
             <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-              <div className="w-96 h-96 bg-primary/10 rounded-full blur-[120px]" />
+              <div className="w-[500px] h-[500px] bg-gradient-to-tr from-primary/15 via-rose-500/10 to-indigo-500/10 rounded-full blur-[140px]" />
             </div>
 
             {/* Premium Bento Card */}
-            <div className="relative max-w-md w-full p-8 rounded-3xl bg-card/80 dark:bg-card/40 backdrop-blur-2xl border border-border/60 shadow-lift flex flex-col items-center text-center animate-in fade-in zoom-in-95 duration-300">
+            <div className="relative max-w-lg w-full p-6 sm:p-8 rounded-3xl bg-card/85 dark:bg-card/40 backdrop-blur-2xl border border-border/60 shadow-lift flex flex-col items-center text-center animate-in fade-in zoom-in-95 duration-300">
               {/* Badge */}
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold mb-5">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold mb-4">
                 <Sparkles className="w-3.5 h-3.5 animate-pulse" />
-                <span>DIU Sync Community</span>
-              </div>
-
-              {/* Glowing Icon Square */}
-              <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-primary to-primary/80 text-primary-foreground flex items-center justify-center mb-4 shadow-lg shadow-primary/25 ring-4 ring-primary/15">
-                <MessageSquare className="h-8 w-8" />
+                <span>DIU Sync Community Hub</span>
               </div>
 
               {/* Title & Description */}
-              <h2 className="text-2xl font-extrabold text-foreground tracking-tight mb-2">
-                Select a Topic to Start
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-foreground tracking-tight mb-2">
+                Join the Campus Conversation
               </h2>
-              <p className="text-sm text-muted-foreground leading-relaxed max-w-xs mb-6">
-                Choose an announcement, general chat, or emergency blood alerts from the left sidebar to join discussions.
+              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed max-w-sm mb-6">
+                Connect with Daffodil International University students and faculty in real-time. Pick a channel below to get started:
               </p>
 
-              {/* Primary Action Button */}
-              <button
-                type="button"
-                onClick={() => handleSelectTopic(topics[0] || ({ id: "main-chat" } as any))}
-                className="w-full py-3 px-5 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-sm shadow-md shadow-primary/20 hover:shadow-primary/30 transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-98"
-              >
-                <span>Open Main Chat</span>
-                <ArrowRight className="h-4 w-4" />
-              </button>
+              {/* 3 Interactive Quick Launch Cards */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 w-full mb-6">
+                {/* 1. Main Chat */}
+                <button
+                  type="button"
+                  onClick={() => {
+                    const t = topics.find((item) => item.id === "main-chat") || topics[0];
+                    if (t) handleSelectTopic(t);
+                  }}
+                  className="p-3.5 rounded-2xl bg-muted/40 hover:bg-primary/10 border border-border/50 hover:border-primary/40 text-left transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer group flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="w-9 h-9 rounded-xl bg-primary/15 text-primary flex items-center justify-center mb-2.5 group-hover:scale-110 transition-transform">
+                      <MessageSquare className="w-5 h-5" />
+                    </div>
+                    <p className="text-xs font-bold text-foreground group-hover:text-primary transition-colors">
+                      Main Chat
+                    </p>
+                    <p className="text-[11px] text-muted-foreground mt-0.5 line-clamp-2 leading-tight">
+                      Campus discussions & queries
+                    </p>
+                  </div>
+                  <span className="text-[10px] font-semibold text-primary mt-2.5 inline-flex items-center gap-1">
+                    Open <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
+                  </span>
+                </button>
+
+                {/* 2. Blood Alert */}
+                <button
+                  type="button"
+                  onClick={() => {
+                    const t = topics.find((item) => item.id === "blood-donate") || topics[0];
+                    if (t) handleSelectTopic(t);
+                  }}
+                  className="p-3.5 rounded-2xl bg-muted/40 hover:bg-rose-500/10 border border-border/50 hover:border-rose-500/40 text-left transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer group flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="w-9 h-9 rounded-xl bg-rose-500/15 text-rose-600 dark:text-rose-400 flex items-center justify-center mb-2.5 group-hover:scale-110 transition-transform relative">
+                      <HeartPulse className="w-5 h-5 animate-pulse" />
+                      <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-rose-500 animate-ping" />
+                    </div>
+                    <p className="text-xs font-bold text-foreground group-hover:text-rose-600 dark:group-hover:text-rose-400 transition-colors">
+                      Blood Alert
+                    </p>
+                    <p className="text-[11px] text-muted-foreground mt-0.5 line-clamp-2 leading-tight">
+                      Emergency blood requests
+                    </p>
+                  </div>
+                  <span className="text-[10px] font-semibold text-rose-600 dark:text-rose-400 mt-2.5 inline-flex items-center gap-1">
+                    Emergency <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
+                  </span>
+                </button>
+
+                {/* 3. Announcements */}
+                <button
+                  type="button"
+                  onClick={() => {
+                    const t = topics.find((item) => item.id === "announcement") || topics[0];
+                    if (t) handleSelectTopic(t);
+                  }}
+                  className="p-3.5 rounded-2xl bg-muted/40 hover:bg-amber-500/10 border border-border/50 hover:border-amber-500/40 text-left transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer group flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="w-9 h-9 rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center mb-2.5 group-hover:scale-110 transition-transform">
+                      <Sparkles className="w-5 h-5" />
+                    </div>
+                    <p className="text-xs font-bold text-foreground group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">
+                      Announcements
+                    </p>
+                    <p className="text-[11px] text-muted-foreground mt-0.5 line-clamp-2 leading-tight">
+                      Official DIU notices & news
+                    </p>
+                  </div>
+                  <span className="text-[10px] font-semibold text-amber-600 dark:text-amber-400 mt-2.5 inline-flex items-center gap-1">
+                    View <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
+                  </span>
+                </button>
+              </div>
 
               {/* Feature Highlights Bento Row */}
-              <div className="grid grid-cols-3 gap-2 w-full mt-6 pt-5 border-t border-border/40 text-[11px] text-muted-foreground">
-                <div className="flex flex-col items-center gap-1">
-                  <span className="text-base">💬</span>
-                  <span className="font-semibold text-foreground">Real-time</span>
-                  <span className="text-[10px] text-muted-foreground">Campus chat</span>
+              <div className="grid grid-cols-3 gap-2 w-full pt-4 border-t border-border/40 text-[11px]">
+                <div className="flex flex-col items-center gap-1 p-2 rounded-xl bg-muted/20">
+                  <span className="font-bold text-foreground">Verified</span>
+                  <span className="text-[10px] text-muted-foreground">DIU Mail Only</span>
                 </div>
-                <div className="flex flex-col items-center gap-1">
-                  <span className="text-base">🩸</span>
-                  <span className="font-semibold text-foreground">Blood Alert</span>
-                  <span className="text-[10px] text-muted-foreground">Push notifications</span>
+                <div className="flex flex-col items-center gap-1 p-2 rounded-xl bg-muted/20">
+                  <span className="font-bold text-emerald-600 dark:text-emerald-400">Live</span>
+                  <span className="text-[10px] text-muted-foreground">Instant Sync</span>
                 </div>
-                <div className="flex flex-col items-center gap-1">
-                  <span className="text-base">📊</span>
-                  <span className="font-semibold text-foreground">Polls</span>
-                  <span className="text-[10px] text-muted-foreground">Student voting</span>
+                <div className="flex flex-col items-center gap-1 p-2 rounded-xl bg-muted/20">
+                  <span className="font-bold text-foreground">Interactive</span>
+                  <span className="text-[10px] text-muted-foreground">Polls & Blood</span>
                 </div>
               </div>
             </div>

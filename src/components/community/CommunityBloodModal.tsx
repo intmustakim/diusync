@@ -86,29 +86,38 @@ export function CommunityBloodModal({ isOpen, onClose, onSubmit }: CommunityBloo
             </button>
           </div>
 
-          <form onSubmit={handleSubmit} className="space-y-3.5 pt-4 text-xs">
+          <form onSubmit={handleSubmit} className="space-y-4 pt-4 text-xs">
             {/* Blood Group Select & Quantity */}
-            <div className="grid grid-cols-2 gap-3">
-              <div>
-                <label className="text-foreground font-semibold block mb-1 flex items-center gap-1">
-                  <Droplets className="h-3.5 w-3.5 text-rose-500" />
-                  <span>🩸 রক্তের গ্রুপ *</span>
-                </label>
-                <select
-                  value={formData.bloodGroup}
-                  onChange={(e) => setFormData({ ...formData, bloodGroup: e.target.value })}
-                  className="w-full bg-muted/50 text-foreground font-bold text-sm px-3.5 py-2.5 rounded-2xl border border-border/50 outline-none focus:ring-2 focus:ring-rose-500/50"
-                >
-                  {BLOOD_GROUPS.map((bg) => (
-                    <option key={bg} value={bg}>
+            <div>
+              <label className="text-foreground font-semibold block mb-2 flex items-center gap-1.5">
+                <Droplets className="h-4 w-4 text-rose-500" />
+                <span>🩸 রক্তের গ্রুপ নির্বাচন করুন *</span>
+              </label>
+              <div className="grid grid-cols-4 sm:grid-cols-8 gap-2">
+                {BLOOD_GROUPS.map((bg) => {
+                  const isSelected = formData.bloodGroup === bg;
+                  return (
+                    <button
+                      key={bg}
+                      type="button"
+                      onClick={() => setFormData({ ...formData, bloodGroup: bg })}
+                      className={`py-2 px-1 rounded-xl text-xs font-bold transition-all text-center border cursor-pointer ${
+                        isSelected
+                          ? "bg-gradient-to-br from-red-600 to-rose-600 text-white border-rose-500 shadow-md shadow-rose-600/30 ring-2 ring-rose-400/40 scale-105"
+                          : "bg-muted/50 hover:bg-muted text-foreground border-border/50 hover:border-rose-500/30"
+                      }`}
+                    >
                       {bg}
-                    </option>
-                  ))}
-                </select>
+                    </button>
+                  );
+                })}
               </div>
+            </div>
 
+            {/* Quantity & Patient Issue */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="text-gray-700 dark:text-[#8ca1b7] font-semibold block mb-1">
+                <label className="text-foreground font-semibold block mb-1">
                   <span>🧪 রক্তের পরিমাণ</span>
                 </label>
                 <input
@@ -116,30 +125,29 @@ export function CommunityBloodModal({ isOpen, onClose, onSubmit }: CommunityBloo
                   value={formData.quantity}
                   onChange={(e) => setFormData({ ...formData, quantity: e.target.value })}
                   placeholder="যেমন: ১ ব্যাগ, ২ ব্যাগ"
-                  className="w-full bg-gray-50 dark:bg-[#242f3d] text-gray-900 dark:text-white px-3 py-2 rounded-xl border border-gray-300 dark:border-[#2b3a4a] outline-none focus:ring-1 focus:ring-rose-500"
+                  className="w-full bg-muted/50 text-foreground px-3.5 py-2.5 rounded-2xl border border-border/50 outline-none focus:ring-2 focus:ring-rose-500/40 focus:border-rose-500/50 transition-all"
+                />
+              </div>
+
+              <div>
+                <label className="text-foreground font-semibold block mb-1 flex items-center gap-1">
+                  <Activity className="h-3.5 w-3.5 text-rose-500" />
+                  <span>🤕 রোগীর সমস্যা *</span>
+                </label>
+                <input
+                  type="text"
+                  value={formData.patientIssue}
+                  onChange={(e) => setFormData({ ...formData, patientIssue: e.target.value })}
+                  placeholder="যেমন: সার্জারি, ডেঙ্গু, ডেলিভারি"
+                  className="w-full bg-muted/50 text-foreground px-3.5 py-2.5 rounded-2xl border border-border/50 outline-none focus:ring-2 focus:ring-rose-500/40 focus:border-rose-500/50 transition-all"
                 />
               </div>
             </div>
 
-            {/* Patient Issue */}
-            <div>
-              <label className="text-gray-700 dark:text-[#8ca1b7] font-semibold block mb-1 flex items-center gap-1">
-                <Activity className="h-3.5 w-3.5 text-rose-500" />
-                <span>🤕 রোগীর সমস্যা *</span>
-              </label>
-              <input
-                type="text"
-                value={formData.patientIssue}
-                onChange={(e) => setFormData({ ...formData, patientIssue: e.target.value })}
-                placeholder="যেমন: সার্জারি, ডেঙ্গু, থ্যালাসেমিয়া, ডেলিভারি"
-                className="w-full bg-gray-50 dark:bg-[#242f3d] text-gray-900 dark:text-white px-3 py-2 rounded-xl border border-gray-300 dark:border-[#2b3a4a] outline-none focus:ring-1 focus:ring-rose-500"
-              />
-            </div>
-
             {/* Hemoglobin & Donation Time */}
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="text-gray-700 dark:text-[#8ca1b7] font-semibold block mb-1">
+                <label className="text-foreground font-semibold block mb-1">
                   <span>💊 হিমোগ্লোবিন / প্লাটিলেট</span>
                 </label>
                 <input
@@ -147,12 +155,12 @@ export function CommunityBloodModal({ isOpen, onClose, onSubmit }: CommunityBloo
                   value={formData.hemoglobin}
                   onChange={(e) => setFormData({ ...formData, hemoglobin: e.target.value })}
                   placeholder="যেমন: ৭.২ gm/dL"
-                  className="w-full bg-gray-50 dark:bg-[#242f3d] text-gray-900 dark:text-white px-3 py-2 rounded-xl border border-gray-300 dark:border-[#2b3a4a] outline-none focus:ring-1 focus:ring-rose-500"
+                  className="w-full bg-muted/50 text-foreground px-3.5 py-2.5 rounded-2xl border border-border/50 outline-none focus:ring-2 focus:ring-rose-500/40 focus:border-rose-500/50 transition-all"
                 />
               </div>
 
               <div>
-                <label className="text-gray-700 dark:text-[#8ca1b7] font-semibold block mb-1 flex items-center gap-1">
+                <label className="text-foreground font-semibold block mb-1 flex items-center gap-1">
                   <Clock className="h-3.5 w-3.5 text-amber-500" />
                   <span>⏰ রক্তদানের সময়</span>
                 </label>
@@ -161,7 +169,7 @@ export function CommunityBloodModal({ isOpen, onClose, onSubmit }: CommunityBloo
                   value={formData.donationTime}
                   onChange={(e) => setFormData({ ...formData, donationTime: e.target.value })}
                   placeholder="যেমন: সকাল ১০:০০ টা / জরুরি"
-                  className="w-full bg-gray-50 dark:bg-[#242f3d] text-gray-900 dark:text-white px-3 py-2 rounded-xl border border-gray-300 dark:border-[#2b3a4a] outline-none focus:ring-1 focus:ring-rose-500"
+                  className="w-full bg-muted/50 text-foreground px-3.5 py-2.5 rounded-2xl border border-border/50 outline-none focus:ring-2 focus:ring-rose-500/40 focus:border-rose-500/50 transition-all"
                 />
               </div>
             </div>
@@ -169,7 +177,7 @@ export function CommunityBloodModal({ isOpen, onClose, onSubmit }: CommunityBloo
             {/* Date & Hospital */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="text-gray-700 dark:text-[#8ca1b7] font-semibold block mb-1 flex items-center gap-1">
+                <label className="text-foreground font-semibold block mb-1 flex items-center gap-1">
                   <Calendar className="h-3.5 w-3.5 text-blue-500" />
                   <span>📆 রক্তদানের তারিখ</span>
                 </label>
@@ -178,12 +186,12 @@ export function CommunityBloodModal({ isOpen, onClose, onSubmit }: CommunityBloo
                   value={formData.donationDate}
                   onChange={(e) => setFormData({ ...formData, donationDate: e.target.value })}
                   placeholder="যেমন: আজকের মধ্যে / ২০ অক্টোবর"
-                  className="w-full bg-gray-50 dark:bg-[#242f3d] text-gray-900 dark:text-white px-3 py-2 rounded-xl border border-gray-300 dark:border-[#2b3a4a] outline-none focus:ring-1 focus:ring-rose-500"
+                  className="w-full bg-muted/50 text-foreground px-3.5 py-2.5 rounded-2xl border border-border/50 outline-none focus:ring-2 focus:ring-rose-500/40 focus:border-rose-500/50 transition-all"
                 />
               </div>
 
               <div>
-                <label className="text-gray-700 dark:text-[#8ca1b7] font-semibold block mb-1 flex items-center gap-1">
+                <label className="text-foreground font-semibold block mb-1 flex items-center gap-1">
                   <Hospital className="h-3.5 w-3.5 text-rose-500" />
                   <span>🏥 হাসপাতালের নাম ও স্থান *</span>
                 </label>
@@ -192,14 +200,14 @@ export function CommunityBloodModal({ isOpen, onClose, onSubmit }: CommunityBloo
                   value={formData.hospital}
                   onChange={(e) => setFormData({ ...formData, hospital: e.target.value })}
                   placeholder="যেমন: এনাম মেডিকেল, সাভার"
-                  className="w-full bg-gray-50 dark:bg-[#242f3d] text-gray-900 dark:text-white px-3 py-2 rounded-xl border border-gray-300 dark:border-[#2b3a4a] outline-none focus:ring-1 focus:ring-rose-500"
+                  className="w-full bg-muted/50 text-foreground px-3.5 py-2.5 rounded-2xl border border-border/50 outline-none focus:ring-2 focus:ring-rose-500/40 focus:border-rose-500/50 transition-all"
                 />
               </div>
             </div>
 
             {/* Contact Number */}
             <div>
-              <label className="text-gray-700 dark:text-[#8ca1b7] font-semibold block mb-1 flex items-center gap-1">
+              <label className="text-foreground font-semibold block mb-1 flex items-center gap-1">
                 <Phone className="h-3.5 w-3.5 text-emerald-500" />
                 <span>📞 যোগাযোগ (মোবাইল নম্বর) *</span>
               </label>
@@ -208,28 +216,28 @@ export function CommunityBloodModal({ isOpen, onClose, onSubmit }: CommunityBloo
                 value={formData.contact}
                 onChange={(e) => setFormData({ ...formData, contact: e.target.value })}
                 placeholder="যেমন: 017xxxxxxxx, 018xxxxxxxx"
-                className="w-full bg-gray-50 dark:bg-[#242f3d] text-gray-900 dark:text-white px-3 py-2 rounded-xl border border-gray-300 dark:border-[#2b3a4a] outline-none focus:ring-1 focus:ring-emerald-500 font-semibold"
+                className="w-full bg-muted/50 text-foreground px-3.5 py-2.5 rounded-2xl border border-border/50 outline-none focus:ring-2 focus:ring-emerald-500/40 focus:border-emerald-500/50 transition-all font-semibold"
               />
             </div>
 
             {/* Info notice */}
-            <div className="p-2.5 rounded-xl bg-rose-50 dark:bg-rose-500/10 border border-rose-200 dark:border-rose-500/20 text-[11px] text-rose-700 dark:text-rose-300 leading-relaxed font-medium">
-              🔔 <strong>স্বয়ংক্রিয় সহায়তা:</strong> রিকোয়েস্ট সাবমিট করার সাথে সাথে DIU Sync Bot আমাদের ডেটাবেজ চেক করে ম্যাচিং ডোনারদের লিস্ট <strong>শুধুমাত্র আপনার চ্যাটে</strong> পাঠাবে এবং সকল সাবস্ক্রাইবারদের কাছে পুশ নোটিফিকেশন যাবে।
+            <div className="p-3 rounded-2xl bg-rose-500/10 border border-rose-500/20 text-[11px] text-rose-700 dark:text-rose-300 leading-relaxed font-medium">
+              🔔 <strong>স্বয়ংক্রিয় সহায়তা:</strong> আবেদন সাবমিট করার সাথে সাথে DIU Sync Bot আমাদের ডেটাবেজ চেক করে ম্যাচিং ডোনারদের তালিকা <strong>শুধুমাত্র আপনার চ্যাটে</strong> পাঠাবে এবং সকল সাবস্ক্রাইবারদের কাছে Firebase পুশ নোটিফিকেশন যাবে।
             </div>
 
             {/* Buttons */}
-            <div className="flex items-center justify-end gap-2 pt-2">
+            <div className="flex items-center justify-end gap-2.5 pt-2">
               <button
                 type="button"
                 onClick={onClose}
-                className="px-4 py-2.5 text-xs font-semibold text-muted-foreground hover:text-foreground rounded-xl hover:bg-muted/60 transition-colors"
+                className="px-4 py-2.5 text-xs font-semibold text-muted-foreground hover:text-foreground rounded-xl hover:bg-muted/60 transition-colors cursor-pointer"
               >
                 বাতিল
               </button>
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="px-5 py-2.5 text-xs font-bold text-white rounded-xl bg-rose-600 hover:bg-rose-500 transition-all shadow-md shadow-rose-900/30 flex items-center gap-1.5 disabled:opacity-50"
+                className="px-5 py-2.5 text-xs font-bold text-white rounded-xl bg-gradient-to-r from-red-600 to-rose-600 hover:from-red-500 hover:to-rose-500 transition-all shadow-md shadow-rose-900/30 flex items-center gap-1.5 disabled:opacity-50 cursor-pointer active:scale-95"
               >
                 <span>{isSubmitting ? "পোস্ট হচ্ছে..." : "জরুরি রক্ত রিকোয়েস্ট পাঠান 🩸"}</span>
               </button>

@@ -30,22 +30,22 @@ export interface AvailableTopicIcon {
 }
 
 export const TOPIC_SVG_ICONS: AvailableTopicIcon[] = [
-  { id: "MessageSquare", name: "Chat", icon: MessageSquare, colorClass: "text-primary", bgClass: "bg-primary/15" },
-  { id: "HeartPulse", name: "Blood", icon: HeartPulse, colorClass: "text-rose-500", bgClass: "bg-rose-500/15" },
-  { id: "Megaphone", name: "Notice", icon: Megaphone, colorClass: "text-amber-400", bgClass: "bg-amber-400/15" },
-  { id: "Bot", name: "Bot / Update", icon: Bot, colorClass: "text-cyan-400", bgClass: "bg-cyan-400/15" },
-  { id: "Hash", name: "General", icon: Hash, colorClass: "text-emerald-400", bgClass: "bg-emerald-400/15" },
-  { id: "Users", name: "Collab", icon: Users, colorClass: "text-purple-400", bgClass: "bg-purple-400/15" },
-  { id: "HelpCircle", name: "Feedback", icon: HelpCircle, colorClass: "text-yellow-400", bgClass: "bg-yellow-400/15" },
-  { id: "ShieldCheck", name: "CR Role", icon: ShieldCheck, colorClass: "text-indigo-400", bgClass: "bg-indigo-400/15" },
-  { id: "GraduationCap", name: "Academic", icon: GraduationCap, colorClass: "text-sky-400", bgClass: "bg-sky-400/15" },
-  { id: "BookOpen", name: "Routine", icon: BookOpen, colorClass: "text-blue-400", bgClass: "bg-blue-400/15" },
-  { id: "Code", name: "Dev / Tech", icon: Code, colorClass: "text-teal-400", bgClass: "bg-teal-400/15" },
-  { id: "Flame", name: "Popular", icon: Flame, colorClass: "text-orange-400", bgClass: "bg-orange-400/15" },
-  { id: "Compass", name: "Explore", icon: Compass, colorClass: "text-fuchsia-400", bgClass: "bg-fuchsia-400/15" },
-  { id: "Coffee", name: "Hangout", icon: Coffee, colorClass: "text-amber-600", bgClass: "bg-amber-600/15" },
-  { id: "Radio", name: "Broadcast", icon: Radio, colorClass: "text-pink-400", bgClass: "bg-pink-400/15" },
-  { id: "Sparkles", name: "Special", icon: Sparkles, colorClass: "text-emerald-300", bgClass: "bg-emerald-300/15" },
+  { id: "MessageSquare", name: "Chat", icon: MessageSquare, colorClass: "text-primary", bgClass: "bg-gradient-to-br from-primary/20 to-primary/5 border border-primary/25 shadow-xs" },
+  { id: "HeartPulse", name: "Blood", icon: HeartPulse, colorClass: "text-rose-500", bgClass: "bg-gradient-to-br from-rose-500/20 to-red-500/5 border border-rose-500/30 shadow-xs" },
+  { id: "Megaphone", name: "Notice", icon: Megaphone, colorClass: "text-amber-500", bgClass: "bg-gradient-to-br from-amber-500/20 to-yellow-500/5 border border-amber-500/30 shadow-xs" },
+  { id: "Bot", name: "Bot / Update", icon: Bot, colorClass: "text-cyan-500", bgClass: "bg-gradient-to-br from-cyan-500/20 to-blue-500/5 border border-cyan-500/30 shadow-xs" },
+  { id: "Hash", name: "General", icon: Hash, colorClass: "text-emerald-500", bgClass: "bg-gradient-to-br from-emerald-500/20 to-teal-500/5 border border-emerald-500/30 shadow-xs" },
+  { id: "Users", name: "Collab", icon: Users, colorClass: "text-purple-500", bgClass: "bg-gradient-to-br from-purple-500/20 to-indigo-500/5 border border-purple-500/30 shadow-xs" },
+  { id: "HelpCircle", name: "Feedback", icon: HelpCircle, colorClass: "text-amber-400", bgClass: "bg-gradient-to-br from-amber-400/20 to-orange-500/5 border border-amber-400/30 shadow-xs" },
+  { id: "ShieldCheck", name: "CR Role", icon: ShieldCheck, colorClass: "text-indigo-400", bgClass: "bg-gradient-to-br from-indigo-500/20 to-blue-500/5 border border-indigo-500/30 shadow-xs" },
+  { id: "GraduationCap", name: "Academic", icon: GraduationCap, colorClass: "text-sky-500", bgClass: "bg-gradient-to-br from-sky-500/20 to-blue-500/5 border border-sky-500/30 shadow-xs" },
+  { id: "BookOpen", name: "Routine", icon: BookOpen, colorClass: "text-blue-500", bgClass: "bg-gradient-to-br from-blue-500/20 to-indigo-500/5 border border-blue-500/30 shadow-xs" },
+  { id: "Code", name: "Dev / Tech", icon: Code, colorClass: "text-teal-500", bgClass: "bg-gradient-to-br from-teal-500/20 to-emerald-500/5 border border-teal-500/30 shadow-xs" },
+  { id: "Flame", name: "Popular", icon: Flame, colorClass: "text-orange-500", bgClass: "bg-gradient-to-br from-orange-500/20 to-amber-500/5 border border-orange-500/30 shadow-xs" },
+  { id: "Compass", name: "Explore", icon: Compass, colorClass: "text-fuchsia-500", bgClass: "bg-gradient-to-br from-fuchsia-500/20 to-pink-500/5 border border-fuchsia-500/30 shadow-xs" },
+  { id: "Coffee", name: "Hangout", icon: Coffee, colorClass: "text-amber-600", bgClass: "bg-gradient-to-br from-amber-600/20 to-yellow-600/5 border border-amber-600/30 shadow-xs" },
+  { id: "Radio", name: "Broadcast", icon: Radio, colorClass: "text-pink-500", bgClass: "bg-gradient-to-br from-pink-500/20 to-rose-500/5 border border-pink-500/30 shadow-xs" },
+  { id: "Sparkles", name: "Special", icon: Sparkles, colorClass: "text-emerald-400", bgClass: "bg-gradient-to-br from-emerald-400/20 to-teal-400/5 border border-emerald-400/30 shadow-xs" },
 ];
 
 export function getTopicIconDef(raw: string | undefined): AvailableTopicIcon {
