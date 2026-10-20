@@ -17,11 +17,11 @@ export function CommunityPollCard({ poll, currentUserId, onVote }: CommunityPoll
   );
 
   return (
-    <div className="my-2 rounded-2xl bg-white dark:bg-[#17212b] border border-gray-200 dark:border-[#242f3d] p-3.5 sm:p-4 text-gray-900 dark:text-white max-w-md shadow-md select-none">
+    <div className="my-2 rounded-2xl bg-card border border-border/60 p-3.5 sm:p-4 text-foreground max-w-md shadow-sm select-none">
       {/* Question Header */}
       <div className="flex items-start gap-2 mb-3">
-        <BarChart2 className="h-4 w-4 text-[#2481cc] dark:text-[#2ea6ff] shrink-0 mt-0.5" />
-        <h4 className="text-sm font-bold text-gray-900 dark:text-white leading-snug">{poll.question}</h4>
+        <BarChart2 className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+        <h4 className="text-sm font-bold text-foreground leading-snug">{poll.question}</h4>
       </div>
 
       {/* Options List */}
@@ -38,8 +38,8 @@ export function CommunityPollCard({ poll, currentUserId, onVote }: CommunityPoll
               onClick={() => onVote(option.id)}
               className={`w-full text-left relative overflow-hidden rounded-xl border p-2.5 transition-all flex items-center justify-between text-xs cursor-pointer ${
                 isMyVote
-                  ? "border-[#2481cc] dark:border-[#2ea6ff] bg-blue-50/80 dark:bg-[#243447]/60"
-                  : "border-gray-200 dark:border-[#242f3d] bg-gray-50 dark:bg-[#202b36] hover:border-blue-400 dark:hover:border-[#2b5278]"
+                  ? "border-primary/60 bg-primary/10"
+                  : "border-border/50 bg-muted/30 hover:border-primary/40 hover:bg-muted/50"
               }`}
             >
               {/* Animated Progress Fill Bar */}

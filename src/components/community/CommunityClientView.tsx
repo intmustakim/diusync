@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect, useMemo, useCallback } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
   ArrowLeft,
   Search,
@@ -40,6 +41,7 @@ import {
   Sparkles,
   Bell,
   BellOff,
+  ArrowRight,
 } from "lucide-react";
 import { containsPhishingOrScam, containsBadWords } from "@/lib/community-moderation";
 import { useCommunity } from "@/hooks/use-community";
@@ -731,31 +733,36 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
     <div
       ref={rootRef}
       onContextMenu={(e) => e.preventDefault()}
-      className="community-protected-view flex h-screen h-[100dvh] md:h-[calc(100dvh-4rem)] w-full overflow-hidden bg-[#f0f2f5] dark:bg-[#0e1621] text-[#111827] dark:text-[#f5f5f5] font-sans select-none relative"
+      className="community-protected-view flex h-screen h-[100dvh] md:h-[calc(100dvh-4rem)] w-full overflow-hidden bg-background text-foreground font-sans select-none relative"
     >
+      {/* Background Ambient Glow matching website */}
+      <div className="fixed top-0 left-1/2 -translate-x-1/2 w-full h-[50vh] bg-primary/5 blur-[130px] rounded-full pointer-events-none" />
+
       {/* =========================================================================
           LEFT COLUMN: TELEGRAM TOPICS SIDEBAR (Screenshot 1)
           - On Desktop (md:): Always visible (320px/360px).
           - On Mobile (< md): Visible ONLY when NO active topic is selected (/community).
          ========================================================================= */}
       <aside
-        className={`w-full md:w-[320px] lg:w-[360px] shrink-0 border-r border-[#e5e7eb] dark:border-[#101921] bg-[#ffffff] dark:bg-[#17212b] flex flex-col h-full z-20 ${
+        className={`w-full md:w-[320px] lg:w-[360px] shrink-0 border-r border-border/50 bg-card/85 dark:bg-card/40 backdrop-blur-2xl flex flex-col h-full z-20 ${
           hasActiveTopic ? "hidden md:flex" : "flex"
         }`}
       >
         {/* Sidebar Header (Screenshot 1 top bar) */}
-        <div className="h-[58px] px-3.5 flex items-center justify-between border-b border-[#e5e7eb] dark:border-[#101921] shrink-0 bg-[#ffffff] dark:bg-[#17212b]">
+        <div className="h-16 px-4 flex items-center justify-between border-b border-border/40 shrink-0 bg-card/60 backdrop-blur-xl">
           <div className="flex items-center gap-3">
             <Link
               href="/menu"
-              className="p-1.5 -ml-1 text-[#6b7280] hover:text-[#111827] dark:text-[#708499] dark:hover:text-[#f5f5f5] rounded-full hover:bg-[#f3f4f6] dark:hover:bg-[#202b36] transition-colors"
+              className="p-2 -ml-1 text-muted-foreground hover:text-foreground rounded-xl hover:bg-muted/60 transition-colors"
               title="Back to DIU Sync Menu"
             >
               <ArrowLeft className="h-5 w-5" />
             </Link>
             <div>
-              <h1 className="text-[17px] font-bold leading-tight text-[#111827] dark:text-[#f5f5f5]">DIU Sync</h1>
-              <p className="text-[13px] text-[#6b7280] dark:text-[#708499] leading-tight flex items-center gap-1.5">
+              <h1 className="text-[17px] font-bold leading-tight text-foreground flex items-center gap-1.5">
+                <span>DIU Sync</span>
+              </h1>
+              <p className="text-[12px] text-muted-foreground leading-tight flex items-center gap-1.5">
                 <span>{memberCount} members</span>
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block animate-pulse" />
               </p>
@@ -778,7 +785,7 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
                     isPrivate: false,
                   });
                 }}
-                className="px-2.5 py-1.5 bg-[#2b5278] hover:bg-[#346290] text-white rounded-xl transition-colors flex items-center gap-1 text-xs font-bold shadow-sm"
+                className="px-3 py-1.5 bg-primary hover:bg-primary/90 text-primary-foreground rounded-xl transition-all flex items-center gap-1 text-xs font-bold shadow-sm cursor-pointer"
                 title="Create New Topic (Admin)"
               >
                 <Plus className="h-4 w-4" />
@@ -789,7 +796,7 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <button
-                  className="p-2 text-gray-500 hover:text-gray-900 hover:bg-gray-100 dark:text-[#708499] dark:hover:text-[#f5f5f5] dark:hover:bg-[#202b36] rounded-full transition-colors"
+                  className="p-2 text-muted-foreground hover:text-foreground hover:bg-muted/60 rounded-xl transition-colors"
                   aria-label="Options"
                 >
                   <MoreVertical className="h-5 w-5" />
@@ -797,9 +804,9 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
               </DropdownMenuTrigger>
               <DropdownMenuContent
                 align="end"
-                className="w-56 bg-white dark:bg-[#17212b] border-gray-200 dark:border-[#242f3d] text-gray-900 dark:text-[#f5f5f5] shadow-2xl rounded-xl p-1"
+                className="w-56 bg-card border border-border/60 text-foreground shadow-lift rounded-2xl p-1.5"
               >
-                <div className="px-3 py-2 text-xs text-gray-500 dark:text-[#708499]">
+                <div className="px-3 py-2 text-xs text-muted-foreground">
                   {user ? (
                     <div>
                       <div className="flex items-center gap-2 mb-1.5">
@@ -809,7 +816,7 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
                           className="w-7 h-7 rounded-full object-cover"
                         />
                         <div className="min-w-0 flex-1">
-                          <p className="font-semibold text-gray-900 dark:text-white truncate">{user.displayName || "User"}</p>
+                          <p className="font-semibold text-foreground truncate">{user.displayName || "User"}</p>
                           <p className="truncate text-[11px] opacity-80">{user.email}</p>
                         </div>
                       </div>
@@ -831,11 +838,11 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
                     <p>Not signed in</p>
                   )}
                 </div>
-                <DropdownMenuSeparator className="bg-gray-200 dark:bg-[#242f3d]" />
+                <DropdownMenuSeparator className="bg-border/40" />
                 {user ? (
                   <DropdownMenuItem
                     onClick={logout}
-                    className="flex items-center gap-2 cursor-pointer text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-[#202b36] hover:text-rose-700 dark:hover:text-rose-300 rounded-lg text-xs font-semibold py-2"
+                    className="flex items-center gap-2 cursor-pointer text-rose-600 dark:text-rose-400 hover:bg-rose-500/10 hover:text-rose-700 dark:hover:text-rose-300 rounded-xl text-xs font-semibold py-2"
                   >
                     <LogOut className="h-4 w-4" />
                     <span>Sign Out</span>
@@ -843,17 +850,17 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
                 ) : (
                   <DropdownMenuItem
                     onClick={loginWithGoogle}
-                    className="flex items-center gap-2 cursor-pointer text-[#2481cc] dark:text-[#2ea6ff] hover:bg-gray-100 dark:hover:bg-[#202b36] rounded-lg text-xs font-semibold py-2"
+                    className="flex items-center gap-2 cursor-pointer text-primary hover:bg-muted/60 rounded-xl text-xs font-semibold py-2"
                   >
                     <LogIn className="h-4 w-4" />
                     <span>Sign In with DIU Email</span>
                   </DropdownMenuItem>
                 )}
-                <DropdownMenuSeparator className="bg-gray-200 dark:bg-[#242f3d]" />
+                <DropdownMenuSeparator className="bg-border/40" />
                 <DropdownMenuItem asChild>
                   <Link
                     href="/"
-                    className="flex items-center gap-2 cursor-pointer text-gray-600 dark:text-[#708499] hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-[#202b36] rounded-lg text-xs py-2"
+                    className="flex items-center gap-2 cursor-pointer text-muted-foreground hover:text-foreground hover:bg-muted/60 rounded-xl text-xs py-2"
                   >
                     <ExternalLink className="h-4 w-4" />
                     <span>Go to DIU Routine</span>
@@ -865,18 +872,18 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
         </div>
 
         {/* Topics Search Bar */}
-        <div className="px-3 py-2 shrink-0 border-b border-gray-100 dark:border-[#101921]/60">
-          <div className="relative flex items-center bg-gray-100 dark:bg-[#242f3d] rounded-[22px] px-3.5 py-1.5 focus-within:ring-1 focus-within:ring-[#2481cc] transition-all">
-            <Search className="h-4 w-4 text-gray-400 dark:text-[#708499] mr-2 shrink-0" />
+        <div className="px-3.5 py-2.5 shrink-0 border-b border-border/40">
+          <div className="relative flex items-center bg-muted/50 border border-border/40 rounded-2xl px-3.5 py-2 focus-within:ring-2 focus-within:ring-primary/40 focus-within:border-primary/50 transition-all">
+            <Search className="h-4 w-4 text-muted-foreground mr-2 shrink-0" />
             <input
               type="text"
               placeholder="Search topics..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-transparent text-sm text-gray-900 dark:text-[#f5f5f5] placeholder-gray-400 dark:placeholder-[#708499] outline-none"
+              className="w-full bg-transparent text-xs sm:text-sm text-foreground placeholder:text-muted-foreground outline-none"
             />
             {searchQuery && (
-              <button onClick={() => setSearchQuery("")} className="text-gray-400 dark:text-[#708499] hover:text-gray-700 dark:hover:text-white">
+              <button onClick={() => setSearchQuery("")} className="text-muted-foreground hover:text-foreground">
                 <X className="h-3.5 w-3.5" />
               </button>
             )}
@@ -885,19 +892,19 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
 
         {/* Verification Alert Banner if Not Logged in or Non-DIU */}
         {!authLoading && !isAdmin && (!user || !isAuthorized) && (
-          <div className="mx-2.5 my-2 p-2.5 rounded-xl bg-blue-50 dark:bg-[#202b36] border border-blue-200 dark:border-[#2b3a4a] text-xs shrink-0 flex items-start gap-2.5">
-            <ShieldCheck className="h-4 w-4 text-[#2481cc] dark:text-[#2ea6ff] shrink-0 mt-0.5" />
+          <div className="mx-3 my-2 p-3 rounded-2xl bg-primary/5 border border-primary/20 text-xs shrink-0 flex items-start gap-2.5">
+            <ShieldCheck className="h-4 w-4 text-primary shrink-0 mt-0.5" />
             <div className="flex-1 min-w-0">
-              <p className="text-[12px] font-semibold text-gray-900 dark:text-[#f5f5f5] leading-tight">
+              <p className="text-[12px] font-semibold text-foreground leading-tight">
                 DIU Email Required to Post
               </p>
-              <p className="text-[10px] text-gray-600 dark:text-[#708499] leading-tight mt-0.5">
-                Only <span className="text-[#2481cc] dark:text-[#2ea6ff] font-bold">@diu.edu.bd</span> &{" "}
-                <span className="text-[#2481cc] dark:text-[#2ea6ff] font-bold">@daffodilvarsity.edu.bd</span> accounts can send messages.
+              <p className="text-[10px] text-muted-foreground leading-tight mt-0.5">
+                Only <span className="text-primary font-bold">@diu.edu.bd</span> &{" "}
+                <span className="text-primary font-bold">@daffodilvarsity.edu.bd</span> accounts can send messages.
               </p>
               <button
                 onClick={loginWithGoogle}
-                className="mt-2 w-full py-1.5 px-2 bg-[#2481cc] hover:bg-[#1e6fb3] dark:bg-[#2b5278] dark:hover:bg-[#346290] text-white text-[11px] font-bold rounded-lg transition-colors flex items-center justify-center gap-1.5 shadow-sm"
+                className="mt-2 w-full py-1.5 px-2 bg-primary hover:bg-primary/90 text-primary-foreground text-[11px] font-bold rounded-xl transition-colors flex items-center justify-center gap-1.5 shadow-sm"
               >
                 <LogIn className="h-3.5 w-3.5" />
                 <span>Sign in with Google</span>
@@ -907,14 +914,14 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
         )}
 
         {/* Real-time Topics List (Right-Click and Long-Press enabled for Admin) */}
-        <div className="flex-1 overflow-y-auto divide-y divide-gray-100 dark:divide-[#101921]/20 custom-scrollbar">
+        <div className="flex-1 overflow-y-auto p-2 space-y-1 custom-scrollbar">
           {topicsLoading ? (
-            <div className="flex flex-col items-center justify-center h-40 text-gray-400 dark:text-[#708499]">
-              <Loader2 className="h-6 w-6 animate-spin mb-2" />
+            <div className="flex flex-col items-center justify-center h-40 text-muted-foreground">
+              <Loader2 className="h-6 w-6 animate-spin mb-2 text-primary" />
               <p className="text-xs">Loading topics...</p>
             </div>
           ) : filteredTopics.length === 0 ? (
-            <div className="text-center py-10 text-gray-400 dark:text-[#708499] text-xs">No topics found</div>
+            <div className="text-center py-10 text-muted-foreground text-xs">No topics found</div>
           ) : (
             filteredTopics.map((topic) => {
               const isSelected = selectedTopicId === topic.id;
@@ -928,15 +935,15 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
                   onTouchStart={(e) => handleTopicTouchStart(e, topic)}
                   onTouchMove={handleTopicTouchMove}
                   onTouchEnd={handleTopicTouchEnd}
-                  className={`px-3 py-2.5 flex items-center gap-3 cursor-pointer select-none transition-colors duration-150 touch-pan-y ${
+                  className={`px-3 py-2.5 flex items-center gap-3 cursor-pointer select-none rounded-2xl transition-all duration-150 touch-pan-y border ${
                     isSelected
-                      ? "bg-[#e8f3fc] dark:bg-[#2b5278]"
-                      : "hover:bg-gray-100 dark:hover:bg-[#202b36]"
+                      ? "bg-primary/10 dark:bg-primary/15 border-primary/25 shadow-xs"
+                      : "border-transparent hover:bg-muted/50 hover:border-border/30"
                   }`}
                   title="Right-click or long-press for topic options (Mute/Unmute)"
                 >
                   {/* Topic Icon Container */}
-                  <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 shadow-inner ${getTopicIconDef(topic.icon).bgClass}`}>
+                  <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 shadow-xs ${getTopicIconDef(topic.icon).bgClass}`}>
                     <TopicSvgIcon icon={topic.icon} size="md" />
                   </div>
 
@@ -945,10 +952,10 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
                     <div className="flex items-center justify-between gap-1">
                       <div className="flex items-center gap-1.5 truncate">
                         <h2
-                          className={`text-[15px] font-semibold truncate leading-tight ${
+                          className={`text-[14.5px] truncate leading-tight ${
                             isSelected
-                              ? "text-[#1d4ed8] dark:text-white font-bold"
-                              : "text-gray-900 dark:text-[#f5f5f5]"
+                              ? "text-primary font-bold"
+                              : "text-foreground font-semibold"
                           }`}
                         >
                           {topic.title}
@@ -960,18 +967,18 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
                         )}
                         {mutedTopicIds.includes(topic.id) && (
                           <span title="Notifications Muted" className="shrink-0">
-                            <BellOff className="h-3 w-3 text-gray-400 dark:text-[#708499]" />
+                            <BellOff className="h-3 w-3 text-muted-foreground" />
                           </span>
                         )}
                       </div>
 
-                      <div className="flex items-center gap-1 shrink-0 text-gray-400 dark:text-[#708499] text-[11px]">
+                      <div className="flex items-center gap-1 shrink-0 text-muted-foreground text-[11px]">
                         {topic.isLocked ? (
                           <span title="Locked">
-                            <Lock className="h-3 w-3 text-gray-400 dark:text-[#708499]" />
+                            <Lock className="h-3 w-3 text-muted-foreground" />
                           </span>
                         ) : (
-                          <Check className="h-3.5 w-3.5 text-[#2481cc] dark:text-[#54a3e3]" />
+                          <Check className="h-3.5 w-3.5 text-primary" />
                         )}
                         <span>
                           {topic.lastMessageTime
@@ -983,14 +990,14 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
 
                     <div className="flex items-center justify-between gap-1 mt-0.5">
                       <p
-                        className={`text-[13px] truncate leading-tight ${
-                          isSelected ? "text-[#2563eb] dark:text-[#c2dbf2] font-medium" : "text-gray-500 dark:text-[#708499]"
+                        className={`text-[12.5px] truncate leading-tight ${
+                          isSelected ? "text-primary/90 font-medium" : "text-muted-foreground"
                         }`}
                       >
                         {previewText}
                       </p>
                       {topic.isPinned && (
-                        <Pin className="h-3.5 w-3.5 text-gray-400 dark:text-[#708499] shrink-0 fill-gray-400 dark:fill-[#708499]" />
+                        <Pin className="h-3.5 w-3.5 text-primary shrink-0 fill-primary/30" />
                       )}
                     </div>
                   </div>
@@ -1007,52 +1014,52 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
           - On Mobile (< md): Visible ONLY when a topic is selected.
          ========================================================================= */}
       <main
-        className={`flex-1 flex flex-col h-full bg-[#f0f2f5] dark:bg-[#0e1621] relative overflow-hidden ${
+        className={`flex-1 flex flex-col h-full bg-background relative overflow-hidden ${
           !hasActiveTopic ? "hidden md:flex" : "flex"
         }`}
       >
         {activeTopic ? (
           <>
-            {/* Chat Header (Screenshot 2 top bar) */}
-            <div className="h-[58px] px-4 flex items-center justify-between border-b border-gray-200 dark:border-[#101921] bg-white dark:bg-[#17212b] shrink-0 z-10">
+            {/* Chat Header */}
+            <div className="h-16 px-4 sm:px-6 flex items-center justify-between border-b border-border/40 bg-card/80 dark:bg-card/40 backdrop-blur-xl shrink-0 z-10">
               <div className="flex items-center gap-3 min-w-0">
                 {/* Mobile Back Button: Instantly goes back to topic list without reload */}
                 <button
                   type="button"
                   onClick={handleBackToTopics}
-                  className="md:hidden p-1.5 -ml-1 text-gray-500 hover:text-gray-900 dark:text-[#708499] dark:hover:text-[#f5f5f5] rounded-full hover:bg-gray-100 dark:hover:bg-[#202b36] transition-colors"
+                  className="md:hidden p-2 -ml-1 text-muted-foreground hover:text-foreground rounded-xl hover:bg-muted/60 transition-colors"
                   aria-label="Back to topics"
                 >
                   <ArrowLeft className="h-5 w-5" />
                 </button>
 
-                <div className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 shadow-inner ${getTopicIconDef(activeTopic.icon).bgClass}`}>
+                <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 shadow-xs ${getTopicIconDef(activeTopic.icon).bgClass}`}>
                   <TopicSvgIcon icon={activeTopic.icon} size="md" />
                 </div>
 
                 <div className="min-w-0">
-                  <h2 className="text-[16px] font-bold text-gray-900 dark:text-[#f5f5f5] leading-tight truncate flex items-center gap-1.5">
+                  <h2 className="text-[15.5px] font-bold text-foreground leading-tight truncate flex items-center gap-1.5">
                     <span>{activeTopic.title}</span>
-                    {activeTopic.isLocked && <Lock className="h-3.5 w-3.5 text-gray-400 dark:text-[#708499]" />}
+                    {activeTopic.isLocked && <Lock className="h-3.5 w-3.5 text-muted-foreground" />}
                     {activeTopic.isPrivate && (
-                      <span className="text-[10px] text-amber-600 dark:text-amber-400 bg-amber-500/15 border border-amber-500/30 px-1.5 py-0.5 rounded font-bold">
+                      <span className="text-[10px] text-amber-600 dark:text-amber-400 bg-amber-500/15 border border-amber-500/30 px-1.5 py-0.5 rounded-md font-bold">
                         Private
                       </span>
                     )}
                   </h2>
-                  <p className="text-[12px] text-gray-500 dark:text-[#708499] leading-tight truncate">
+                  <p className="text-[12px] text-muted-foreground leading-tight truncate">
                     {typingUsers.length > 0 ? (
-                      <span className="text-[#2481cc] dark:text-[#2ea6ff] font-semibold flex items-center gap-1.5 animate-in fade-in duration-150">
+                      <span className="text-primary font-semibold flex items-center gap-1.5 animate-in fade-in duration-150">
                         <span className="inline-flex items-center gap-0.5">
-                          <span className="w-1.5 h-1.5 bg-[#2481cc] dark:bg-[#2ea6ff] rounded-full animate-bounce [animation-delay:-0.3s]" />
-                          <span className="w-1.5 h-1.5 bg-[#2481cc] dark:bg-[#2ea6ff] rounded-full animate-bounce [animation-delay:-0.15s]" />
-                          <span className="w-1.5 h-1.5 bg-[#2481cc] dark:bg-[#2ea6ff] rounded-full animate-bounce" />
+                          <span className="w-1.5 h-1.5 bg-primary rounded-full animate-bounce [animation-delay:-0.3s]" />
+                          <span className="w-1.5 h-1.5 bg-primary rounded-full animate-bounce [animation-delay:-0.15s]" />
+                          <span className="w-1.5 h-1.5 bg-primary rounded-full animate-bounce" />
                         </span>
                         <span>{typingUsers.join(", ")} {typingUsers.length === 1 ? "is" : "are"} typing...</span>
                       </span>
                     ) : (
                       <span className="flex items-center gap-1.5">
-                        <span className="inline-flex items-center gap-1 font-semibold text-emerald-600 dark:text-emerald-400">
+                        <span className="inline-flex items-center gap-1 font-semibold text-emerald-500">
                           <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shadow-sm shadow-emerald-500/50" />
                           <span>{topicOnlineCount} online</span>
                         </span>
@@ -1069,10 +1076,10 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
                 <button
                   type="button"
                   onClick={() => setShowInChatSearch(!showInChatSearch)}
-                  className={`p-2 rounded-full transition-colors ${
+                  className={`p-2 rounded-xl transition-colors ${
                     showInChatSearch
-                      ? "text-[#2481cc] bg-blue-50 dark:text-[#2ea6ff] dark:bg-[#202b36]"
-                      : "text-gray-500 hover:text-gray-900 hover:bg-gray-100 dark:text-[#708499] dark:hover:text-[#f5f5f5] dark:hover:bg-[#202b36]"
+                      ? "text-primary bg-primary/10 border border-primary/20"
+                      : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
                   }`}
                   title="Search in this topic"
                 >
@@ -1083,10 +1090,10 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
                 <button
                   type="button"
                   onClick={() => selectedTopicId && toggleMuteTopic(selectedTopicId)}
-                  className={`p-2 rounded-full transition-colors ${
+                  className={`p-2 rounded-xl transition-colors ${
                     selectedTopicId && isTopicMuted(selectedTopicId)
-                      ? "text-amber-500 bg-amber-50 dark:bg-amber-500/10 dark:text-amber-400"
-                      : "text-gray-500 hover:text-gray-900 hover:bg-gray-100 dark:text-[#708499] dark:hover:text-[#f5f5f5] dark:hover:bg-[#202b36]"
+                      ? "text-amber-500 bg-amber-500/10 border border-amber-500/20"
+                      : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
                   }`}
                   title={
                     selectedTopicId && isTopicMuted(selectedTopicId)
@@ -1109,16 +1116,16 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
                     setIsSoundMuted(muted);
                     toast.info(muted ? "Sound muted 🔇" : "Telegram sounds enabled 🔊");
                   }}
-                  className="p-2 text-gray-500 hover:text-gray-900 hover:bg-gray-100 dark:text-[#708499] dark:hover:text-[#f5f5f5] dark:hover:bg-[#202b36] rounded-full transition-colors"
+                  className="p-2 text-muted-foreground hover:text-foreground hover:bg-muted/60 rounded-xl transition-colors"
                   title={isSoundMuted ? "Unmute sound" : "Mute sound"}
                 >
-                  {isSoundMuted ? <VolumeX className="h-4 w-4 text-rose-500" /> : <Volume2 className="h-4 w-4 text-[#2481cc] dark:text-[#2ea6ff]" />}
+                  {isSoundMuted ? <VolumeX className="h-4 w-4 text-rose-500" /> : <Volume2 className="h-4 w-4 text-primary" />}
                 </button>
 
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
                     <button
-                      className="p-2 text-gray-500 hover:text-gray-900 hover:bg-gray-100 dark:text-[#708499] dark:hover:text-[#f5f5f5] rounded-full transition-colors"
+                      className="p-2 text-muted-foreground hover:text-foreground hover:bg-muted/60 rounded-xl transition-colors"
                       aria-label="Topic options"
                     >
                       <MoreVertical className="h-5 w-5" />
@@ -1126,11 +1133,11 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
                   </DropdownMenuTrigger>
                   <DropdownMenuContent
                     align="end"
-                    className="w-52 bg-white dark:bg-[#17212b] border-gray-200 dark:border-[#242f3d] text-gray-900 dark:text-[#f5f5f5] shadow-2xl rounded-xl p-1"
+                    className="w-56 bg-card/95 backdrop-blur-2xl border-border/60 text-foreground shadow-lift rounded-2xl p-1.5"
                   >
                     <DropdownMenuItem
                       onClick={() => selectedTopicId && toggleMuteTopic(selectedTopicId)}
-                      className="text-xs cursor-pointer hover:bg-gray-100 dark:hover:bg-[#202b36] py-2 flex items-center gap-2"
+                      className="text-xs cursor-pointer hover:bg-muted/70 rounded-xl py-2 flex items-center gap-2"
                     >
                       {selectedTopicId && isTopicMuted(selectedTopicId) ? (
                         <>
@@ -1148,12 +1155,12 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
                     <DropdownMenuItem
                       onClick={() => {
                         setChatWallpaper((prev) => (prev === "doodle" ? "clean" : "doodle"));
-                        toast.info(chatWallpaper === "doodle" ? "Wallpaper: Clean Mode" : "Wallpaper: Telegram Matrix Pattern");
+                        toast.info(chatWallpaper === "doodle" ? "Wallpaper: Clean Mode" : "Wallpaper: Subtle Grid Pattern");
                       }}
-                      className="text-xs cursor-pointer hover:bg-gray-100 dark:hover:bg-[#202b36] py-2 flex items-center gap-2"
+                      className="text-xs cursor-pointer hover:bg-muted/70 rounded-xl py-2 flex items-center gap-2"
                     >
-                      <Sparkles className="h-3.5 w-3.5 text-[#2481cc] dark:text-[#2ea6ff]" />
-                      <span>{chatWallpaper === "doodle" ? "Clean Background" : "Telegram Matrix Wallpaper"}</span>
+                      <Sparkles className="h-3.5 w-3.5 text-primary" />
+                      <span>{chatWallpaper === "doodle" ? "Clean Background" : "Subtle Grid Wallpaper"}</span>
                     </DropdownMenuItem>
 
                     <DropdownMenuItem
@@ -1163,49 +1170,49 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
                           toast.success("Topic link copied to clipboard");
                         }
                       }}
-                      className="text-xs cursor-pointer hover:bg-gray-100 dark:hover:bg-[#202b36] py-2"
+                      className="text-xs cursor-pointer hover:bg-muted/70 rounded-xl py-2"
                     >
                       Copy Topic Link
                     </DropdownMenuItem>
 
                     {isAdmin && (
                       <>
-                        <DropdownMenuSeparator className="bg-gray-100 dark:bg-[#242f3d]" />
+                        <DropdownMenuSeparator className="bg-border/40 my-1" />
                         <DropdownMenuItem
                           onClick={() => togglePinTopic(activeTopic)}
-                          className="text-xs cursor-pointer hover:bg-gray-100 dark:hover:bg-[#202b36] py-2"
+                          className="text-xs cursor-pointer hover:bg-muted/70 rounded-xl py-2"
                         >
-                          <Pin className="h-3.5 w-3.5 mr-2" />
+                          <Pin className="h-3.5 w-3.5 mr-2 text-primary" />
                           <span>{activeTopic.isPinned ? "Unpin Topic" : "Pin Topic"}</span>
                         </DropdownMenuItem>
                         <DropdownMenuItem
                           onClick={() => toggleLockTopic(activeTopic)}
-                          className="text-xs cursor-pointer hover:bg-gray-100 dark:hover:bg-[#202b36] py-2"
+                          className="text-xs cursor-pointer hover:bg-muted/70 rounded-xl py-2"
                         >
                           {activeTopic.isLocked ? (
                             <>
-                              <Unlock className="h-3.5 w-3.5 mr-2" />
+                              <Unlock className="h-3.5 w-3.5 mr-2 text-emerald-500" />
                               <span>Unlock Topic</span>
                             </>
                           ) : (
                             <>
-                              <Lock className="h-3.5 w-3.5 mr-2" />
+                              <Lock className="h-3.5 w-3.5 mr-2 text-amber-500" />
                               <span>Lock Topic</span>
                             </>
                           )}
                         </DropdownMenuItem>
                         <DropdownMenuItem
                           onClick={() => togglePrivateTopic(activeTopic)}
-                          className="text-xs cursor-pointer hover:bg-gray-100 dark:hover:bg-[#202b36] py-2"
+                          className="text-xs cursor-pointer hover:bg-muted/70 rounded-xl py-2"
                         >
                           {activeTopic.isPrivate ? (
                             <>
-                              <Eye className="h-3.5 w-3.5 mr-2" />
+                              <Eye className="h-3.5 w-3.5 mr-2 text-primary" />
                               <span>Make Public</span>
                             </>
                           ) : (
                             <>
-                              <EyeOff className="h-3.5 w-3.5 mr-2" />
+                              <EyeOff className="h-3.5 w-3.5 mr-2 text-amber-500" />
                               <span>Make Private</span>
                             </>
                           )}
@@ -1213,14 +1220,14 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
                       </>
                     )}
 
-                    <DropdownMenuSeparator className="bg-gray-100 dark:bg-[#242f3d]" />
+                    <DropdownMenuSeparator className="bg-border/40 my-1" />
                     <DropdownMenuItem
                       onClick={() =>
                         toast.info(
                           "Community rules: Be respectful, ask questions, and follow DIU code of conduct."
                         )
                       }
-                      className="text-xs cursor-pointer hover:bg-gray-100 dark:hover:bg-[#202b36] py-2"
+                      className="text-xs cursor-pointer hover:bg-muted/70 rounded-xl py-2"
                     >
                       Community Guidelines
                     </DropdownMenuItem>
@@ -1231,18 +1238,18 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
 
             {/* In-Chat Search Bar */}
             {showInChatSearch && (
-              <div className="bg-white dark:bg-[#17212b] border-b border-gray-200 dark:border-[#242f3d] px-4 py-2 flex items-center gap-2 z-20">
-                <Search className="h-4 w-4 text-gray-400 dark:text-[#708499] shrink-0" />
+              <div className="bg-card/90 backdrop-blur-xl border-b border-border/40 px-4 py-2.5 flex items-center gap-2 z-20">
+                <Search className="h-4 w-4 text-muted-foreground shrink-0" />
                 <input
                   type="text"
                   value={inChatSearch}
                   onChange={(e) => setInChatSearch(e.target.value)}
                   placeholder="Search in this topic..."
-                  className="flex-1 bg-transparent text-xs text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-[#708499] outline-none"
+                  className="flex-1 bg-transparent text-xs text-foreground placeholder:text-muted-foreground outline-none"
                   autoFocus
                 />
                 {inChatSearch && (
-                  <span className="text-[11px] text-gray-500 dark:text-[#708499] mr-1">
+                  <span className="text-[11px] text-muted-foreground mr-1">
                     {displayMessages.length} found
                   </span>
                 )}
@@ -1252,7 +1259,7 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
                     setInChatSearch("");
                     setShowInChatSearch(false);
                   }}
-                  className="p-1 text-gray-400 dark:text-[#708499] hover:text-gray-700 dark:hover:text-white rounded-md"
+                  className="p-1 text-muted-foreground hover:text-foreground rounded-lg"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -1278,25 +1285,25 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
               onUnpin={() => unpinTopicMessage(activeTopic.id)}
             />
 
-            {/* Messages Container with Telegram Bubbles & Avatars */}
+            {/* Messages Container with Bubbles & Avatars */}
             <div
               className={`flex-1 overflow-y-auto px-3 sm:px-6 py-4 flex flex-col gap-3 custom-scrollbar transition-all ${
                 chatWallpaper === "doodle"
-                  ? "bg-[radial-gradient(rgba(37,99,235,0.06)_1px,transparent_1px)] dark:bg-[radial-gradient(rgba(46,166,255,0.06)_1px,transparent_1px)] [background-size:22px_22px]"
+                  ? "bg-[radial-gradient(rgba(var(--foreground),0.035)_1px,transparent_1px)] [background-size:22px_22px]"
                   : ""
               }`}
               onClick={() => setShowEmojiPicker(false)}
             >
               {/* Centered Date Badge */}
               <div className="flex justify-center my-1.5">
-                <span className="px-3 py-1 rounded-full bg-white/80 dark:bg-[#182533]/80 backdrop-blur-md text-[12px] font-medium text-gray-600 dark:text-[#708499] shadow-xs select-none border border-gray-200/80 dark:border-[#243142]/40">
+                <span className="px-3.5 py-1 rounded-full bg-card/90 backdrop-blur-md text-[11.5px] font-medium text-muted-foreground shadow-xs select-none border border-border/50">
                   {activeTopic.createdAt ? formatTelegramDate(activeTopic.createdAt) : "Welcome"}
                 </span>
               </div>
 
               {/* System Announcement Badge */}
               <div className="flex justify-center my-1">
-                <div className="px-3.5 py-1.5 rounded-[16px] bg-white/80 dark:bg-[#182533]/90 text-[12px] text-gray-600 dark:text-[#8699a6] text-center max-w-sm border border-gray-200/80 dark:border-[#243142]/40 shadow-xs font-medium">
+                <div className="px-4 py-1.5 rounded-2xl bg-card/85 text-[12px] text-muted-foreground text-center max-w-sm border border-border/50 shadow-xs font-medium backdrop-blur-md">
                   {activeTopic.isLocked
                     ? `This topic is restricted for broadcasts`
                     : `The topic "${activeTopic.icon} ${activeTopic.title}" is active`}
@@ -1305,20 +1312,20 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
 
               {/* Messages Feed */}
               {messagesLoading ? (
-                <div className="flex items-center justify-center py-10 text-gray-400 dark:text-[#708499]">
-                  <Loader2 className="h-6 w-6 animate-spin" />
+                <div className="flex items-center justify-center py-10 text-muted-foreground">
+                  <Loader2 className="h-6 w-6 animate-spin text-primary" />
                 </div>
               ) : displayMessages.length === 0 ? (
-                <div className="flex-1 flex flex-col items-center justify-center text-center p-6 text-gray-400 dark:text-[#708499]">
-                  <div className="w-16 h-16 rounded-full bg-white dark:bg-[#182533] border border-gray-200 dark:border-transparent flex items-center justify-center text-3xl mb-3 shadow-inner">
+                <div className="flex-1 flex flex-col items-center justify-center text-center p-6 text-muted-foreground">
+                  <div className="w-16 h-16 rounded-2xl bg-card border border-border/60 flex items-center justify-center text-3xl mb-3 shadow-lift">
                     {inChatSearch ? "🔍" : activeTopic.icon || "💬"}
                   </div>
-                  <h3 className="text-base font-bold text-gray-900 dark:text-white mb-1">
+                  <h3 className="text-base font-bold text-foreground mb-1">
                     {inChatSearch
                       ? `No messages matching "${inChatSearch}"`
                       : `No messages in #${activeTopic.title} yet`}
                   </h3>
-                  <p className="text-xs max-w-xs leading-relaxed text-gray-500 dark:text-[#708499]">
+                  <p className="text-xs max-w-xs leading-relaxed text-muted-foreground">
                     {inChatSearch
                       ? "Try searching with different keywords."
                       : activeTopic.isLocked
@@ -1339,7 +1346,7 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
                     >
                       {/* Left Avatar for Incoming Messages */}
                       {!isMyMessage && (
-                        <div className="w-8 h-8 rounded-full overflow-hidden shrink-0 self-end mb-0.5 shadow-xs border border-gray-200 dark:border-[#243142]/60 bg-gray-100 dark:bg-[#182533]">
+                        <div className="w-8 h-8 rounded-full overflow-hidden shrink-0 self-end mb-0.5 shadow-xs border border-border/50 bg-muted/60">
                           <img
                             src={avatarUrl}
                             alt={msg.userName}
@@ -1358,17 +1365,17 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
                         onTouchStart={(e) => handleMessageTouchStart(e, msg)}
                         onTouchMove={handleMessageTouchMove}
                         onTouchEnd={handleMessageTouchEnd}
-                        className={`relative max-w-[88%] sm:max-w-[75%] md:max-w-[70%] rounded-2xl p-2.5 sm:p-3 shadow-sm transition-all cursor-pointer active:scale-[0.99] select-none touch-pan-y ${
+                        className={`relative max-w-[88%] sm:max-w-[75%] md:max-w-[70%] rounded-2xl p-3 shadow-xs transition-all cursor-pointer active:scale-[0.99] select-none touch-pan-y ${
                           msg.isSystemNotice && msg.noticeType === "moderation"
-                            ? "bg-rose-50 dark:bg-rose-950/30 border border-rose-300 dark:border-rose-500/50 text-rose-800 dark:text-rose-200"
+                            ? "bg-rose-50 dark:bg-rose-950/40 border border-rose-300 dark:border-rose-500/40 text-rose-800 dark:text-rose-200"
                             : isMyMessage
-                            ? "bg-[#2481cc] dark:bg-[#2b5278] text-white rounded-br-[4px]"
-                            : "bg-white dark:bg-[#182533] text-gray-900 dark:text-[#f5f5f5] rounded-bl-[4px] border border-gray-200/80 dark:border-[#243142]/40"
+                            ? "bg-primary text-primary-foreground rounded-br-xs border border-primary/20 shadow-sm"
+                            : "bg-card dark:bg-card/90 text-foreground rounded-bl-xs border border-border/60 shadow-sm"
                         }`}
                       >
                         {/* Sender info */}
                         {!isMyMessage && (
-                          <div className="flex items-center gap-2 mb-1">
+                          <div className="flex items-center gap-2 mb-1.5">
                             <span
                               className="font-bold text-[13px] leading-none"
                               style={{ color: nameColor }}
@@ -1388,7 +1395,7 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
                                 <GraduationCap className="h-2.5 w-2.5" /> Faculty
                               </span>
                             ) : (
-                              <span className="text-[10px] bg-cyan-50 dark:bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 font-medium px-1.5 py-0.5 rounded-full border border-cyan-200 dark:border-cyan-500/25">
+                              <span className="text-[10px] bg-primary/10 text-primary font-semibold px-2 py-0.5 rounded-full border border-primary/20">
                                 DIU Student
                               </span>
                             )}
@@ -1397,12 +1404,12 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
 
                         {/* Reply Preview inside Bubble */}
                         {msg.replyTo && (
-                          <div className={`mb-2 p-1.5 pl-2.5 rounded-lg text-xs ${
+                          <div className={`mb-2 p-1.5 pl-2.5 rounded-xl text-xs ${
                             isMyMessage
                               ? "bg-black/15 border-l-2 border-white/80 text-white/90"
-                              : "bg-gray-100 dark:bg-black/25 border-l-2 border-[#2481cc] dark:border-[#2ea6ff] text-gray-800 dark:text-[#c2dbf2]"
+                              : "bg-muted/60 border-l-2 border-primary text-foreground"
                           }`}>
-                            <p className={`font-bold text-[11px] leading-none mb-0.5 ${isMyMessage ? "text-white" : "text-[#2481cc] dark:text-[#2ea6ff]"}`}>
+                            <p className={`font-bold text-[11px] leading-none mb-0.5 ${isMyMessage ? "text-white" : "text-primary"}`}>
                               {msg.replyTo.userName}
                             </p>
                             <p className="text-[11px] truncate leading-tight opacity-90">
@@ -1413,7 +1420,7 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
 
                         {/* Image Attachment (if any) */}
                         {msg.imageUrl && (
-                          <div className="mb-2 overflow-hidden rounded-xl bg-black/5 dark:bg-black/20 max-w-sm">
+                          <div className="mb-2 overflow-hidden rounded-xl bg-muted/40 max-w-sm">
                             <img
                               src={msg.imageUrl}
                               alt="Attachment"
@@ -1451,7 +1458,7 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
 
                         {/* Message Reactions Pills */}
                         {msg.reactions && Object.keys(msg.reactions).length > 0 && (
-                          <div className="flex flex-wrap items-center gap-1 mt-2 mb-0.5">
+                          <div className="flex flex-wrap items-center gap-1 mt-2.5 mb-0.5">
                             {Object.entries(msg.reactions).map(([emoji, uids]) => {
                               const isMyReaction = user && Array.isArray(uids) && uids.includes(user.uid);
                               return (
@@ -1462,10 +1469,10 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
                                     e.stopPropagation();
                                     toggleReaction(selectedTopicId!, msg.id, emoji);
                                   }}
-                                  className={`px-2 py-0.5 rounded-full text-xs flex items-center gap-1 border transition-all ${
+                                  className={`px-2.5 py-0.5 rounded-full text-xs flex items-center gap-1 border transition-all ${
                                     isMyReaction
-                                      ? "bg-blue-50 border-[#2481cc] text-[#2481cc] dark:bg-[#2ea6ff]/25 dark:border-[#2ea6ff] dark:text-white scale-105"
-                                      : "bg-gray-100 hover:bg-gray-200 border-gray-200 dark:bg-black/30 dark:border-white/10 dark:hover:border-white/30 text-gray-700 dark:text-white/90"
+                                      ? "bg-primary/20 border-primary text-primary font-bold shadow-xs scale-105"
+                                      : "bg-muted/50 hover:bg-muted border-border/50 text-muted-foreground hover:text-foreground"
                                   }`}
                                   title={`Reacted by ${uids.length} member(s)`}
                                 >
@@ -1478,17 +1485,17 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
                         )}
 
                         {/* Message Meta: Time & Checkmark */}
-                        <div className="flex items-center justify-end gap-1 mt-1 -mb-1 select-none text-[11px]">
-                          <span className={isMyMessage ? "text-blue-100 dark:text-[#9cbcd9]" : "text-gray-400 dark:text-[#708499]"}>
+                        <div className="flex items-center justify-end gap-1 mt-1 -mb-0.5 select-none text-[11px]">
+                          <span className={isMyMessage ? "text-primary-foreground/75" : "text-muted-foreground"}>
                             {formatTelegramTime(msg.createdAt)}
                           </span>
-                          {isMyMessage && <CheckCheck className="h-3.5 w-3.5 text-white dark:text-[#54a3e3]" />}
+                          {isMyMessage && <CheckCheck className="h-3.5 w-3.5 text-primary-foreground" />}
                         </div>
                       </div>
 
                       {/* Right Avatar for My Own Messages */}
                       {isMyMessage && (
-                        <div className="w-8 h-8 rounded-full overflow-hidden shrink-0 self-end mb-0.5 shadow-xs border border-gray-200 dark:border-[#243142]/60 bg-[#2481cc] dark:bg-[#2b5278]">
+                        <div className="w-8 h-8 rounded-full overflow-hidden shrink-0 self-end mb-0.5 shadow-xs border border-primary/30 bg-primary/20">
                           <img
                             src={avatarUrl}
                             alt="Me"
@@ -1506,16 +1513,16 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
               <div ref={messagesEndRef} />
             </div>
 
-            {/* Telegram Reply Dock (above input bar) */}
+            {/* Reply Dock (above input bar) */}
             {replyTarget && (
-              <div className="bg-gray-50 dark:bg-[#1c2834] border-t border-gray-200 dark:border-[#101921] px-4 py-2 flex items-center justify-between gap-3 shrink-0">
+              <div className="bg-card/90 dark:bg-card/60 backdrop-blur-xl border-t border-border/40 px-4 py-2 flex items-center justify-between gap-3 shrink-0">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="w-1 h-8 rounded-full bg-[#2481cc] dark:bg-[#2ea6ff]" />
+                  <div className="w-1 h-8 rounded-full bg-primary" />
                   <div className="min-w-0">
-                    <p className="text-[12px] font-bold text-[#2481cc] dark:text-[#2ea6ff] leading-none mb-0.5">
+                    <p className="text-[12px] font-bold text-primary leading-none mb-0.5">
                       Replying to {replyTarget.userName}
                     </p>
-                    <p className="text-[12px] text-gray-600 dark:text-[#8699a6] truncate leading-tight">
+                    <p className="text-[12px] text-muted-foreground truncate leading-tight">
                       {replyTarget.text}
                     </p>
                   </div>
@@ -1523,7 +1530,7 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
                 <button
                   type="button"
                   onClick={() => setReplyTarget(null)}
-                  className="p-1 text-gray-400 hover:text-gray-700 dark:text-[#708499] dark:hover:text-white rounded-full hover:bg-gray-200 dark:hover:bg-[#2b3a4a] transition-colors"
+                  className="p-1 text-muted-foreground hover:text-foreground rounded-full hover:bg-muted/60 transition-colors"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -1531,12 +1538,12 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
             )}
 
             {/* Bottom Input Dock */}
-            <div className="shrink-0 bg-white dark:bg-[#17212b] border-t border-gray-200 dark:border-[#101921] px-3 sm:px-4 py-2.5 relative">
+            <div className="shrink-0 bg-card/85 dark:bg-card/40 backdrop-blur-2xl border-t border-border/40 px-3 sm:px-6 py-3 relative">
               {/* Case 1: User is restricted by Admin */}
               {restriction && !isAdmin ? (
-                <div className="flex items-center justify-between gap-3 p-3 rounded-xl bg-rose-50 dark:bg-rose-500/10 border border-rose-200 dark:border-rose-500/20 text-rose-800 dark:text-rose-200">
+                <div className="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-rose-500/10 border border-rose-500/20 text-rose-700 dark:text-rose-300">
                   <div className="flex items-center gap-2.5">
-                    <ShieldAlert className="h-5 w-5 text-rose-500 dark:text-rose-400 shrink-0" />
+                    <ShieldAlert className="h-5 w-5 text-rose-500 shrink-0" />
                     <div>
                       <p className="text-xs font-bold leading-tight">You are restricted from posting</p>
                       <p className="text-[11px] opacity-80 leading-tight mt-0.5">
@@ -1550,22 +1557,22 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
                 </div>
               ) : activeTopic.isLocked && !isAdmin ? (
                 /* Case 2: Topic is locked (bypassed for admins) */
-                <div className="flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-gray-100 dark:bg-[#202b36] text-gray-500 dark:text-[#708499] text-xs font-medium border border-gray-200 dark:border-[#2b3a4a]/50">
-                  <Lock className="h-4 w-4 text-gray-400 dark:text-[#708499]" />
+                <div className="flex items-center justify-center gap-2 py-3 px-4 rounded-2xl bg-muted/50 text-muted-foreground text-xs font-medium border border-border/50">
+                  <Lock className="h-4 w-4 text-muted-foreground" />
                   <span>Only administrators and moderators can post in this topic.</span>
                 </div>
               ) : !user ? (
                 /* Case 3: User is not logged in */
-                <div className="flex flex-col sm:flex-row items-center justify-between gap-3 p-3 rounded-xl bg-gray-50 dark:bg-[#202b36] border border-gray-200 dark:border-[#2b3a4a]/50">
+                <div className="flex flex-col sm:flex-row items-center justify-between gap-3 p-3.5 rounded-2xl bg-card border border-border/60 shadow-xs">
                   <div className="flex items-center gap-2.5 text-left">
-                    <div className="w-8 h-8 rounded-full bg-blue-500/15 flex items-center justify-center text-[#2481cc] dark:text-[#2ea6ff] shrink-0">
+                    <div className="w-8 h-8 rounded-full bg-primary/15 flex items-center justify-center text-primary shrink-0">
                       <ShieldCheck className="h-4 w-4" />
                     </div>
                     <div>
-                      <p className="text-xs font-bold text-gray-900 dark:text-white leading-tight">
+                      <p className="text-xs font-bold text-foreground leading-tight">
                         {selectedTopicId === "blood-donate" ? "জরুরি রক্ত রিকোয়েস্ট পাঠাতে সাইন ইন করুন" : "Join the Discussion"}
                       </p>
-                      <p className="text-[11px] text-gray-500 dark:text-[#708499] leading-tight">
+                      <p className="text-[11px] text-muted-foreground leading-tight">
                         {selectedTopicId === "blood-donate"
                           ? "রক্তের আবেদন পোস্ট করতে এবং ক্যাম্পাস ডোনারদের এলার্ট পাঠাতে DIU গুগল একাউন্ট প্রয়োজন।"
                           : "Sign in with your university Google account (@diu.edu.bd) to send messages."}
@@ -1574,7 +1581,7 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
                   </div>
                   <button
                     onClick={loginWithGoogle}
-                    className="w-full sm:w-auto px-4 py-2 bg-[#2481cc] hover:bg-[#1e6fb3] dark:bg-[#2ea6ff] dark:hover:bg-[#2595e8] text-white text-xs font-bold rounded-lg transition-colors flex items-center justify-center gap-2 shadow-sm shrink-0"
+                    className="w-full sm:w-auto px-4 py-2 bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-bold rounded-xl transition-colors flex items-center justify-center gap-2 shadow-xs shrink-0 cursor-pointer"
                   >
                     <LogIn className="h-3.5 w-3.5" />
                     <span>Sign in with DIU Email</span>
@@ -1582,9 +1589,9 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
                 </div>
               ) : !isAuthorized && !isAdmin ? (
                 /* Case 4: User is logged in with an unapproved email */
-                <div className="flex flex-col sm:flex-row items-center justify-between gap-3 p-3 rounded-xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/20">
+                <div className="flex flex-col sm:flex-row items-center justify-between gap-3 p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/20">
                   <div className="flex items-center gap-2.5 text-left">
-                    <AlertCircle className="h-5 w-5 text-amber-500 dark:text-amber-400 shrink-0" />
+                    <AlertCircle className="h-5 w-5 text-amber-500 shrink-0" />
                     <div>
                       <p className="text-xs font-bold text-amber-900 dark:text-amber-200 leading-tight">
                         Posting Restricted
@@ -1596,7 +1603,7 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
                   </div>
                   <button
                     onClick={loginWithGoogle}
-                    className="w-full sm:w-auto px-3.5 py-1.5 bg-amber-500 hover:bg-amber-600 text-black text-xs font-bold rounded-lg transition-colors shrink-0"
+                    className="w-full sm:w-auto px-3.5 py-1.5 bg-amber-500 hover:bg-amber-600 text-black text-xs font-bold rounded-xl transition-colors shrink-0 cursor-pointer"
                   >
                     Switch Account
                   </button>
@@ -1606,14 +1613,12 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
                 <div className="flex flex-col gap-2">
                   {/* Admin Broadcast Notice in locked topics */}
                   {activeTopic.isLocked && isAdmin && (
-                    <div className="flex items-center justify-center gap-2 py-1 px-3 rounded-lg bg-amber-500/15 text-amber-700 dark:text-amber-300 text-[11px] font-semibold border border-amber-500/30">
+                    <div className="flex items-center justify-center gap-2 py-1 px-3 rounded-xl bg-amber-500/15 text-amber-700 dark:text-amber-300 text-[11px] font-semibold border border-amber-500/30">
                       <span>👑 Administrator Broadcast Mode: You have posting privileges in this locked topic.</span>
                     </div>
                   )}
 
-                  {/* SPECIAL DOCK FOR /community/blood-donate:
-                      Removes write message text box and poll button;
-                      Renders ONLY a prominent, eye-catching Emergency Blood Request button! */}
+                  {/* SPECIAL DOCK FOR /community/blood-donate */}
                   {selectedTopicId === "blood-donate" ? (
                     <div className="w-full flex flex-col items-center py-1 sm:py-2">
                       <button
@@ -1635,7 +1640,7 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
                         </div>
                         <Sparkles className="h-5 w-5 text-rose-200 ml-auto hidden sm:block animate-pulse" />
                       </button>
-                      <p className="text-[11px] sm:text-xs text-gray-500 dark:text-[#8699a6] mt-2 text-center flex items-center justify-center gap-1.5 font-medium">
+                      <p className="text-[11px] sm:text-xs text-muted-foreground mt-2 text-center flex items-center justify-center gap-1.5 font-medium">
                         <HeartPulse className="h-3.5 w-3.5 text-red-500 shrink-0 animate-pulse" />
                         <span>আবেদন করলে তাৎক্ষণিকভাবে সকল সাবস্ক্রাইবারদের কাছে Firebase পুশ নোটিফিকেশন পৌঁছে যাবে এবং চ্যাটে পোস্ট হবে</span>
                       </p>
@@ -1644,22 +1649,22 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
                     <>
                       {/* Image attachment preview chip if selected */}
                       {imagePreview && (
-                        <div className="flex items-center gap-2 p-2 bg-gray-100 dark:bg-[#202b36] rounded-xl border border-gray-200 dark:border-[#2b3a4a] max-w-xs">
+                        <div className="flex items-center gap-2 p-2 bg-muted/60 rounded-xl border border-border/50 max-w-xs">
                           <img src={imagePreview} alt="Preview" className="w-12 h-12 object-cover rounded-lg" />
                           <div className="flex-1 min-w-0">
-                            <p className="text-[11px] font-bold text-gray-900 dark:text-white truncate">{selectedFile?.name}</p>
-                            <p className="text-[10px] text-gray-500 dark:text-[#708499]">Ready to send</p>
+                            <p className="text-[11px] font-bold text-foreground truncate">{selectedFile?.name}</p>
+                            <p className="text-[10px] text-muted-foreground">Ready to send</p>
                           </div>
                           <button
                             onClick={handleClearImage}
-                            className="p-1 hover:bg-gray-200 dark:hover:bg-[#2c3b4c] text-gray-500 dark:text-[#708499] hover:text-gray-900 dark:hover:text-white rounded-full"
+                            className="p-1 hover:bg-muted text-muted-foreground hover:text-foreground rounded-full"
                           >
                             <X className="h-4 w-4" />
                           </button>
                         </div>
                       )}
 
-                      {/* Telegram Full Emoji Picker Popover */}
+                      {/* Full Emoji Picker Popover */}
                       <AnimatePresence>
                         {showEmojiPicker && (
                           <motion.div
@@ -1677,10 +1682,10 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
                         )}
                       </AnimatePresence>
 
-                      {/* Real-time Content Safety Warning Badge */}
+                      {/* Content Safety Warning Badge */}
                       {inputSafetyWarning && (
-                        <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-amber-50 dark:bg-amber-500/10 border border-amber-300 dark:border-amber-500/30 text-amber-800 dark:text-amber-200 text-xs font-medium animate-in fade-in slide-in-from-bottom-1 duration-200 shadow-sm">
-                          <AlertCircle className="h-4 w-4 text-amber-600 dark:text-amber-400 shrink-0" />
+                        <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-800 dark:text-amber-200 text-xs font-medium animate-in fade-in slide-in-from-bottom-1 duration-200 shadow-xs">
+                          <AlertCircle className="h-4 w-4 text-amber-500 shrink-0" />
                           <span className="flex-1 leading-tight">{inputSafetyWarning.message}</span>
                         </div>
                       )}
@@ -1698,7 +1703,7 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
                         <button
                           type="button"
                           onClick={() => fileInputRef.current?.click()}
-                          className="p-2 text-gray-500 hover:text-gray-900 hover:bg-gray-100 dark:text-[#708499] dark:hover:text-[#f5f5f5] rounded-full dark:hover:bg-[#202b36] transition-colors shrink-0"
+                          className="p-2 text-muted-foreground hover:text-foreground hover:bg-muted/60 rounded-xl transition-colors shrink-0"
                           title="Attach image"
                           disabled={isUploading || isSending}
                         >
@@ -1709,29 +1714,29 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
                         <button
                           type="button"
                           onClick={() => setShowEmojiPicker(!showEmojiPicker)}
-                          className={`p-2 rounded-full transition-colors shrink-0 ${
+                          className={`p-2 rounded-xl transition-colors shrink-0 ${
                             showEmojiPicker
-                              ? "text-[#2481cc] bg-blue-50 dark:text-[#2ea6ff] dark:bg-[#202b36]"
-                              : "text-gray-500 hover:text-gray-900 hover:bg-gray-100 dark:text-[#708499] dark:hover:text-[#f5f5f5] dark:hover:bg-[#202b36]"
+                              ? "text-primary bg-primary/10 border border-primary/20"
+                              : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
                           }`}
                           title="Insert emoji"
                         >
                           <Smile className="h-5 w-5" />
                         </button>
 
-                        {/* Telegram Poll Button */}
+                        {/* Poll Button */}
                         <button
                           type="button"
                           onClick={() => setIsPollModalOpen(true)}
-                          className="p-2 text-gray-500 hover:text-[#2481cc] hover:bg-gray-100 dark:text-[#708499] dark:hover:text-[#2ea6ff] rounded-full dark:hover:bg-[#202b36] transition-colors shrink-0"
+                          className="p-2 text-muted-foreground hover:text-primary hover:bg-muted/60 rounded-xl transition-colors shrink-0"
                           title="Create Community Poll"
                           disabled={isUploading || isSending}
                         >
                           <BarChart3 className="h-5 w-5" />
                         </button>
 
-                        {/* Text Input */}
-                        <div className="flex-1 min-w-0 bg-gray-100 dark:bg-[#242f3d] rounded-[22px] px-4 py-2 flex items-center focus-within:ring-1 focus-within:ring-[#2481cc] transition-all">
+                        {/* Text Input Pill */}
+                        <div className="flex-1 min-w-0 bg-muted/50 border border-border/50 rounded-2xl px-4 py-2 flex items-center focus-within:ring-2 focus-within:ring-primary/40 focus-within:border-primary/50 transition-all">
                           <input
                             type="text"
                             value={inputText}
@@ -1748,7 +1753,7 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
                             onKeyDown={handleKeyDown}
                             placeholder={replyTarget ? `Reply to ${replyTarget.userName}...` : "Write a message..."}
                             disabled={isSending || isUploading}
-                            className="w-full bg-transparent text-[14px] text-gray-900 dark:text-[#f5f5f5] placeholder-gray-400 dark:placeholder-[#708499] outline-none"
+                            className="w-full bg-transparent text-[14px] text-foreground placeholder:text-muted-foreground outline-none"
                           />
                         </div>
 
@@ -1757,10 +1762,10 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
                           type="button"
                           onClick={handleSend}
                           disabled={isSending || isUploading || (!inputText.trim() && !selectedFile)}
-                          className={`w-10 h-10 rounded-full flex items-center justify-center transition-all shadow-md shrink-0 ${
+                          className={`w-10 h-10 rounded-xl flex items-center justify-center transition-all shadow-xs shrink-0 ${
                             inputText.trim() || selectedFile
-                              ? "bg-[#2481cc] hover:bg-[#1e6fb3] dark:bg-[#2ea6ff] dark:hover:bg-[#2595e8] active:scale-95 text-white cursor-pointer"
-                              : "bg-gray-200 dark:bg-[#242f3d] text-gray-400 dark:text-[#708499] cursor-not-allowed"
+                              ? "bg-primary hover:bg-primary/90 active:scale-95 text-primary-foreground cursor-pointer shadow-md"
+                              : "bg-muted/60 text-muted-foreground/40 cursor-not-allowed"
                           }`}
                           title="Send message"
                         >
@@ -1778,21 +1783,63 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
             </div>
           </>
         ) : (
-          /* Desktop placeholder when no topic is selected (at /community on desktop) */
-          <div className="flex-1 flex flex-col items-center justify-center p-8 text-center text-gray-500 dark:text-[#708499]">
-            <div className="w-16 h-16 rounded-full bg-white dark:bg-[#182533] border border-gray-200 dark:border-transparent flex items-center justify-center mb-4 text-[#2481cc] dark:text-[#2ea6ff] shadow-inner">
-              <MessageSquare className="h-8 w-8" />
+          /* Desktop Bento Empty State (Screenshot screen) */
+          <div className="flex-1 flex flex-col items-center justify-center p-6 text-center relative overflow-hidden">
+            {/* Ambient Background Glow */}
+            <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+              <div className="w-96 h-96 bg-primary/10 rounded-full blur-[120px]" />
             </div>
-            <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-2">Select a Topic to Start Chatting</h2>
-            <p className="text-sm max-w-sm text-gray-500 dark:text-[#708499] leading-relaxed">
-              Choose an announcement, general chat, or specific topic from the left sidebar to view messages and join discussions.
-            </p>
-            <button
-              onClick={() => handleSelectTopic(topics[0] || ({ id: "main-chat" } as any))}
-              className="mt-4 px-4 py-2 bg-[#2481cc] hover:bg-[#1e6fb3] dark:bg-[#2b5278] dark:hover:bg-[#346290] text-white text-xs font-semibold rounded-xl transition-colors inline-flex items-center gap-2 shadow-sm cursor-pointer"
-            >
-              <span>Open Main Chat</span>
-            </button>
+
+            {/* Premium Bento Card */}
+            <div className="relative max-w-md w-full p-8 rounded-3xl bg-card/80 dark:bg-card/40 backdrop-blur-2xl border border-border/60 shadow-lift flex flex-col items-center text-center animate-in fade-in zoom-in-95 duration-300">
+              {/* Badge */}
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold mb-5">
+                <Sparkles className="w-3.5 h-3.5 animate-pulse" />
+                <span>DIU Sync Community</span>
+              </div>
+
+              {/* Glowing Icon Square */}
+              <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-primary to-primary/80 text-primary-foreground flex items-center justify-center mb-4 shadow-lg shadow-primary/25 ring-4 ring-primary/15">
+                <MessageSquare className="h-8 w-8" />
+              </div>
+
+              {/* Title & Description */}
+              <h2 className="text-2xl font-extrabold text-foreground tracking-tight mb-2">
+                Select a Topic to Start
+              </h2>
+              <p className="text-sm text-muted-foreground leading-relaxed max-w-xs mb-6">
+                Choose an announcement, general chat, or emergency blood alerts from the left sidebar to join discussions.
+              </p>
+
+              {/* Primary Action Button */}
+              <button
+                type="button"
+                onClick={() => handleSelectTopic(topics[0] || ({ id: "main-chat" } as any))}
+                className="w-full py-3 px-5 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground font-bold text-sm shadow-md shadow-primary/20 hover:shadow-primary/30 transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-98"
+              >
+                <span>Open Main Chat</span>
+                <ArrowRight className="h-4 w-4" />
+              </button>
+
+              {/* Feature Highlights Bento Row */}
+              <div className="grid grid-cols-3 gap-2 w-full mt-6 pt-5 border-t border-border/40 text-[11px] text-muted-foreground">
+                <div className="flex flex-col items-center gap-1">
+                  <span className="text-base">💬</span>
+                  <span className="font-semibold text-foreground">Real-time</span>
+                  <span className="text-[10px] text-muted-foreground">Campus chat</span>
+                </div>
+                <div className="flex flex-col items-center gap-1">
+                  <span className="text-base">🩸</span>
+                  <span className="font-semibold text-foreground">Blood Alert</span>
+                  <span className="text-[10px] text-muted-foreground">Push notifications</span>
+                </div>
+                <div className="flex flex-col items-center gap-1">
+                  <span className="text-base">📊</span>
+                  <span className="font-semibold text-foreground">Polls</span>
+                  <span className="text-[10px] text-muted-foreground">Student voting</span>
+                </div>
+              </div>
+            </div>
           </div>
         )}
       </main>
@@ -1808,11 +1855,11 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
             exit={{ opacity: 0, scale: 0.95 }}
             transition={{ duration: 0.12 }}
             style={{ left: messageContextMenu.x, top: messageContextMenu.y }}
-            className="fixed z-50 w-56 bg-white/95 dark:bg-[#17212b]/95 backdrop-blur-xl border border-gray-200 dark:border-[#242f3d] text-gray-900 dark:text-[#f5f5f5] rounded-xl shadow-2xl p-1.5 flex flex-col divide-y divide-gray-100 dark:divide-[#242f3d]/60 select-none"
+            className="fixed z-50 w-56 bg-card/95 backdrop-blur-2xl border border-border/60 text-foreground rounded-2xl shadow-lift p-1.5 flex flex-col divide-y divide-border/40 select-none"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Quick Emoji Reactions */}
-            <div className="px-1.5 py-1 flex items-center justify-between gap-1 bg-gray-100 dark:bg-[#101921]/60 rounded-lg mb-1">
+            <div className="px-1.5 py-1 flex items-center justify-between gap-1 bg-muted/60 rounded-xl mb-1 border border-border/30">
               {["👍", "❤️", "🔥", "🩸", "👏", "😂", "🎉"].map((emoji) => (
                 <button
                   key={emoji}
@@ -1823,7 +1870,7 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
                       closeMessageContextMenu();
                     }
                   }}
-                  className="p-1 hover:scale-125 transition-transform text-sm select-none rounded hover:bg-gray-200 dark:hover:bg-white/10"
+                  className="p-1 hover:scale-125 transition-transform text-sm select-none rounded-lg hover:bg-muted"
                   title={`React ${emoji}`}
                 >
                   {emoji}
@@ -1832,8 +1879,8 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
             </div>
 
             {/* Header with Sender info */}
-            <div className="px-2.5 py-1.5 text-xs text-gray-500 dark:text-[#708499]">
-              <p className="font-bold text-gray-900 dark:text-white truncate">{messageContextMenu.message.userName}</p>
+            <div className="px-2.5 py-1.5 text-xs text-muted-foreground">
+              <p className="font-bold text-foreground truncate">{messageContextMenu.message.userName}</p>
               <p className="text-[10px] truncate opacity-80">{messageContextMenu.message.userEmail}</p>
             </div>
 
@@ -1842,9 +1889,9 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
               <button
                 type="button"
                 onClick={() => handleReplyToMessage(messageContextMenu.message!)}
-                className="w-full px-2.5 py-1.5 flex items-center gap-2.5 text-xs text-gray-700 dark:text-white hover:bg-gray-100 dark:hover:bg-[#202b36] rounded-lg transition-colors text-left"
+                className="w-full px-2.5 py-1.5 flex items-center gap-2.5 text-xs text-foreground hover:bg-muted/70 rounded-xl transition-colors text-left"
               >
-                <Reply className="h-4 w-4 text-[#2481cc] dark:text-[#2ea6ff]" />
+                <Reply className="h-4 w-4 text-primary" />
                 <span>Reply</span>
               </button>
 
@@ -1853,9 +1900,9 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
                 <button
                   type="button"
                   onClick={() => handleCopyMessageText(messageContextMenu.message!.text)}
-                  className="w-full px-2.5 py-1.5 flex items-center gap-2.5 text-xs text-gray-700 dark:text-white hover:bg-gray-100 dark:hover:bg-[#202b36] rounded-lg transition-colors text-left"
+                  className="w-full px-2.5 py-1.5 flex items-center gap-2.5 text-xs text-foreground hover:bg-muted/70 rounded-xl transition-colors text-left"
                 >
-                  <Copy className="h-4 w-4 text-gray-400 dark:text-[#708499]" />
+                  <Copy className="h-4 w-4 text-muted-foreground" />
                   <span>Copy Text</span>
                 </button>
               )}
@@ -1873,7 +1920,7 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
                       await pinTopicMessage(selectedTopicId, msg.id, msg.text || "Attached Media", msg.userName);
                     }
                   }}
-                  className="w-full px-2.5 py-1.5 flex items-center gap-2.5 text-xs text-gray-700 dark:text-white hover:bg-gray-100 dark:hover:bg-[#202b36] rounded-lg transition-colors text-left"
+                  className="w-full px-2.5 py-1.5 flex items-center gap-2.5 text-xs text-foreground hover:bg-muted/70 rounded-xl transition-colors text-left"
                 >
                   <Pin className={`h-4 w-4 ${activeTopic?.pinnedMessageId === messageContextMenu.message.id ? "text-amber-500 fill-amber-500" : "text-amber-500"}`} />
                   <span>{activeTopic?.pinnedMessageId === messageContextMenu.message.id ? "Unpin Message" : "Pin Message to Topic"}</span>
@@ -1887,7 +1934,7 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
                 <button
                   type="button"
                   onClick={() => handleDeleteFromContext(messageContextMenu.message!)}
-                  className="w-full px-2.5 py-1.5 flex items-center gap-2.5 text-xs text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-[#202b36] hover:text-rose-700 dark:hover:text-rose-300 rounded-lg transition-colors text-left font-medium"
+                  className="w-full px-2.5 py-1.5 flex items-center gap-2.5 text-xs text-rose-600 dark:text-rose-400 hover:bg-rose-500/10 hover:text-rose-700 dark:hover:text-rose-300 rounded-xl transition-colors text-left font-medium"
                 >
                   <Trash2 className="h-4 w-4" />
                   <span>Delete Message</span>
@@ -1901,7 +1948,7 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
                 <button
                   type="button"
                   onClick={() => handleOpenRestrictModal(messageContextMenu.message!)}
-                  className="w-full px-2.5 py-1.5 flex items-center gap-2.5 text-xs text-amber-600 dark:text-amber-400 hover:bg-amber-50 dark:hover:bg-[#202b36] hover:text-amber-700 dark:hover:text-amber-300 rounded-lg transition-colors text-left font-semibold"
+                  className="w-full px-2.5 py-1.5 flex items-center gap-2.5 text-xs text-amber-600 dark:text-amber-400 hover:bg-amber-500/10 rounded-xl transition-colors text-left font-semibold"
                 >
                   <Clock className="h-4 w-4" />
                   <span>Restrict User...</span>
@@ -1923,12 +1970,12 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
             exit={{ opacity: 0, scale: 0.95 }}
             transition={{ duration: 0.12 }}
             style={{ left: topicContextMenu.x, top: topicContextMenu.y }}
-            className="fixed z-50 w-56 bg-white/95 dark:bg-[#17212b]/95 backdrop-blur-xl border border-gray-200 dark:border-[#242f3d] text-gray-900 dark:text-[#f5f5f5] rounded-xl shadow-2xl p-1.5 flex flex-col divide-y divide-gray-100 dark:divide-[#242f3d]/60 select-none"
+            className="fixed z-50 w-56 bg-card/95 backdrop-blur-2xl border border-border/60 text-foreground rounded-2xl shadow-lift p-1.5 flex flex-col divide-y divide-border/40 select-none"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Topic Title Header */}
-            <div className="px-2.5 py-1.5 text-xs text-gray-500 dark:text-[#708499]">
-              <p className="font-bold text-gray-900 dark:text-white truncate flex items-center gap-2">
+            <div className="px-2.5 py-1.5 text-xs text-muted-foreground">
+              <p className="font-bold text-foreground truncate flex items-center gap-2">
                 <TopicSvgIcon icon={topicContextMenu.topic.icon} size="sm" />
                 <span>{topicContextMenu.topic.title}</span>
               </p>
@@ -1946,7 +1993,7 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
                   closeTopicContextMenu();
                   toggleMuteTopic(t.id);
                 }}
-                className="w-full px-2.5 py-1.5 flex items-center gap-2.5 text-xs text-gray-700 dark:text-white hover:bg-gray-100 dark:hover:bg-[#202b36] rounded-lg transition-colors text-left font-medium"
+                className="w-full px-2.5 py-1.5 flex items-center gap-2.5 text-xs text-foreground hover:bg-muted/70 rounded-xl transition-colors text-left font-medium"
               >
                 {isTopicMuted(topicContextMenu.topic.id) ? (
                   <>
@@ -1973,9 +2020,9 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
                     closeTopicContextMenu();
                     await togglePinTopic(t);
                   }}
-                  className="w-full px-2.5 py-1.5 flex items-center gap-2.5 text-xs text-gray-700 dark:text-white hover:bg-gray-100 dark:hover:bg-[#202b36] rounded-lg transition-colors text-left"
+                  className="w-full px-2.5 py-1.5 flex items-center gap-2.5 text-xs text-foreground hover:bg-muted/70 rounded-xl transition-colors text-left"
                 >
-                  <Pin className={`h-4 w-4 ${topicContextMenu.topic.isPinned ? "fill-amber-500 text-amber-500 dark:fill-amber-400 dark:text-amber-400" : "text-gray-400 dark:text-[#708499]"}`} />
+                  <Pin className={`h-4 w-4 ${topicContextMenu.topic.isPinned ? "fill-amber-500 text-amber-500 dark:fill-amber-400 dark:text-amber-400" : "text-muted-foreground"}`} />
                   <span>{topicContextMenu.topic.isPinned ? "Unpin Topic" : "Pin Topic to Top"}</span>
                 </button>
 
@@ -1987,7 +2034,7 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
                     closeTopicContextMenu();
                     await toggleLockTopic(t);
                   }}
-                  className="w-full px-2.5 py-1.5 flex items-center gap-2.5 text-xs text-gray-700 dark:text-white hover:bg-gray-100 dark:hover:bg-[#202b36] rounded-lg transition-colors text-left"
+                  className="w-full px-2.5 py-1.5 flex items-center gap-2.5 text-xs text-foreground hover:bg-muted/70 rounded-xl transition-colors text-left"
                 >
                   {topicContextMenu.topic.isLocked ? (
                     <>
@@ -2010,11 +2057,11 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
                     closeTopicContextMenu();
                     await togglePrivateTopic(t);
                   }}
-                  className="w-full px-2.5 py-1.5 flex items-center gap-2.5 text-xs text-gray-700 dark:text-white hover:bg-gray-100 dark:hover:bg-[#202b36] rounded-lg transition-colors text-left"
+                  className="w-full px-2.5 py-1.5 flex items-center gap-2.5 text-xs text-foreground hover:bg-muted/70 rounded-xl transition-colors text-left"
                 >
                   {topicContextMenu.topic.isPrivate ? (
                     <>
-                      <Eye className="h-4 w-4 text-[#2481cc] dark:text-[#2ea6ff]" />
+                      <Eye className="h-4 w-4 text-primary" />
                       <span>Make Public (All Students)</span>
                     </>
                   ) : (
@@ -2042,7 +2089,7 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
                       }
                     }
                   }}
-                  className="w-full px-2.5 py-1.5 flex items-center gap-2.5 text-xs text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-[#202b36] hover:text-rose-700 dark:hover:text-rose-300 rounded-lg transition-colors text-left font-semibold"
+                  className="w-full px-2.5 py-1.5 flex items-center gap-2.5 text-xs text-rose-600 dark:text-rose-400 hover:bg-rose-500/10 rounded-xl transition-colors text-left font-semibold"
                 >
                   <Trash2 className="h-4 w-4" />
                   <span>Delete Topic</span>
@@ -2063,16 +2110,16 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="w-full max-w-lg bg-white dark:bg-[#17212b] border border-gray-200 dark:border-[#242f3d] rounded-2xl shadow-2xl p-5 text-gray-900 dark:text-white max-h-[90vh] overflow-y-auto custom-scrollbar"
+              className="w-full max-w-lg bg-card border border-border/60 rounded-3xl shadow-lift p-6 text-foreground max-h-[90vh] overflow-y-auto custom-scrollbar"
             >
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-9 h-9 rounded-full bg-[#2481cc]/15 dark:bg-[#2ea6ff]/15 flex items-center justify-center text-[#2481cc] dark:text-[#2ea6ff]">
+                  <div className="w-10 h-10 rounded-2xl bg-primary/15 flex items-center justify-center text-primary">
                     <Layers className="h-5 w-5" />
                   </div>
                   <div>
-                    <h3 className="text-base font-bold text-gray-900 dark:text-white leading-tight">Create New Topic</h3>
-                    <p className="text-xs text-gray-500 dark:text-[#708499] leading-tight">
+                    <h3 className="text-base font-bold text-foreground leading-tight">Create New Topic</h3>
+                    <p className="text-xs text-muted-foreground leading-tight">
                       Add a discussion category to the DIU Community
                     </p>
                   </div>
@@ -2083,16 +2130,16 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
                     setShowTopicEmojiPicker(false);
                     setNewTopicModal((prev) => ({ ...prev, isOpen: false }));
                   }}
-                  className="p-1 text-gray-400 hover:text-gray-700 dark:text-[#708499] dark:hover:text-white rounded-full hover:bg-gray-100 dark:hover:bg-[#202b36]"
+                  className="p-1.5 text-muted-foreground hover:text-foreground rounded-full hover:bg-muted/60 transition-colors"
                 >
                   <X className="h-4 w-4" />
                 </button>
               </div>
 
               {/* Title & Icon Inputs */}
-              <div className="space-y-3 mb-4">
+              <div className="space-y-3.5 mb-4">
                 <div>
-                  <label className="text-xs text-gray-600 dark:text-[#708499] uppercase font-bold block mb-1.5">
+                  <label className="text-xs text-muted-foreground uppercase font-bold block mb-1.5">
                     Topic Title *
                   </label>
                   <input
@@ -2102,23 +2149,23 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
                       setNewTopicModal((prev) => ({ ...prev, title: e.target.value }))
                     }
                     placeholder="e.g. Blood Donation, Midterm Resources, Career"
-                    className="w-full bg-gray-50 dark:bg-[#242f3d] border border-gray-200 dark:border-transparent text-sm text-gray-900 dark:text-white px-3.5 py-2 rounded-xl outline-none focus:ring-2 focus:ring-[#2481cc] dark:focus:ring-[#2ea6ff]"
+                    className="w-full bg-muted/50 border border-border/50 text-sm text-foreground px-4 py-2.5 rounded-xl outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary/50 transition-all"
                   />
                 </div>
 
                 <div>
-                  <label className="text-xs text-gray-600 dark:text-[#708499] uppercase font-bold block mb-1.5">
+                  <label className="text-xs text-muted-foreground uppercase font-bold block mb-1.5">
                     Topic SVG Icon
                   </label>
 
                   {/* Selected Icon Highlight Preview */}
-                  <div className="flex items-center gap-3 p-3 rounded-xl bg-gray-50 dark:bg-[#202b36] border border-gray-200 dark:border-[#2b3a4a] mb-2.5">
-                    <div className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 shadow-sm ${getTopicIconDef(newTopicModal.icon).bgClass}`}>
+                  <div className="flex items-center gap-3 p-3 rounded-2xl bg-muted/40 border border-border/50 mb-2.5">
+                    <div className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 shadow-xs ${getTopicIconDef(newTopicModal.icon).bgClass}`}>
                       <TopicSvgIcon icon={newTopicModal.icon} size="lg" />
                     </div>
                     <div>
-                      <p className="text-sm font-bold text-gray-900 dark:text-white">{getTopicIconDef(newTopicModal.icon).name}</p>
-                      <p className="text-[11px] text-gray-500 dark:text-[#708499]">Vector SVG Channel Icon</p>
+                      <p className="text-sm font-bold text-foreground">{getTopicIconDef(newTopicModal.icon).name}</p>
+                      <p className="text-[11px] text-muted-foreground">Vector SVG Channel Icon</p>
                     </div>
                   </div>
 
@@ -2132,16 +2179,16 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
                           key={item.id}
                           type="button"
                           onClick={() => setNewTopicModal((prev) => ({ ...prev, icon: item.id }))}
-                          className={`p-2 rounded-xl flex flex-col items-center justify-center gap-1 border transition-all text-center ${
+                          className={`p-2.5 rounded-2xl flex flex-col items-center justify-center gap-1.5 border transition-all text-center ${
                             isSelected
-                              ? "bg-[#2481cc]/15 dark:bg-[#2ea6ff]/20 border-[#2481cc] dark:border-[#2ea6ff] scale-105 shadow-sm"
-                              : "bg-gray-50 dark:bg-[#202b36] border-gray-200 dark:border-[#2b3a4a]/60 hover:bg-gray-100 dark:hover:bg-[#283644] hover:border-[#2481cc]/40 dark:hover:border-[#2ea6ff]/40"
+                              ? "bg-primary/15 border-primary text-primary scale-105 shadow-xs"
+                              : "bg-muted/40 border-border/40 hover:bg-muted/70 hover:border-primary/40"
                           }`}
                         >
-                          <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${item.bgClass}`}>
+                          <div className={`w-8 h-8 rounded-xl flex items-center justify-center ${item.bgClass}`}>
                             <IconComp className={`w-4 h-4 ${item.colorClass}`} />
                           </div>
-                          <span className="text-[10px] font-semibold text-gray-800 dark:text-white/90 truncate w-full">
+                          <span className="text-[10px] font-semibold text-foreground truncate w-full">
                             {item.name}
                           </span>
                         </button>
@@ -2151,7 +2198,7 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
                 </div>
 
                 <div>
-                  <label className="text-xs text-gray-600 dark:text-[#708499] uppercase font-bold block mb-1.5">
+                  <label className="text-xs text-muted-foreground uppercase font-bold block mb-1.5">
                     Description
                   </label>
                   <input
@@ -2161,16 +2208,16 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
                       setNewTopicModal((prev) => ({ ...prev, description: e.target.value }))
                     }
                     placeholder="Brief info about this topic"
-                    className="w-full bg-gray-50 dark:bg-[#242f3d] border border-gray-200 dark:border-transparent text-sm text-gray-900 dark:text-white px-3.5 py-2 rounded-xl outline-none focus:ring-2 focus:ring-[#2481cc] dark:focus:ring-[#2ea6ff]"
+                    className="w-full bg-muted/50 border border-border/50 text-sm text-foreground px-4 py-2.5 rounded-xl outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary/50 transition-all"
                   />
                 </div>
               </div>
 
               {/* Toggles (Pinned, Locked, Private) */}
-              <div className="space-y-2 mb-5 p-3 rounded-xl bg-gray-50 dark:bg-[#202b36] border border-gray-200 dark:border-[#2b3a4a]/50 text-xs text-gray-700 dark:text-gray-200">
+              <div className="space-y-2 mb-5 p-3.5 rounded-2xl bg-muted/40 border border-border/50 text-xs text-foreground">
                 <label className="flex items-center justify-between cursor-pointer">
                   <div className="flex items-center gap-2">
-                    <Pin className="h-4 w-4 text-amber-500 dark:text-amber-400" />
+                    <Pin className="h-4 w-4 text-amber-500" />
                     <span>Pin to top of topic list</span>
                   </div>
                   <input
@@ -2179,13 +2226,13 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
                     onChange={(e) =>
                       setNewTopicModal((prev) => ({ ...prev, isPinned: e.target.checked }))
                     }
-                    className="rounded accent-[#2481cc] dark:accent-[#2ea6ff] w-4 h-4 cursor-pointer"
+                    className="rounded accent-primary w-4 h-4 cursor-pointer"
                   />
                 </label>
 
                 <label className="flex items-center justify-between cursor-pointer">
                   <div className="flex items-center gap-2">
-                    <Lock className="h-4 w-4 text-rose-500 dark:text-rose-400" />
+                    <Lock className="h-4 w-4 text-rose-500" />
                     <span>Lock topic (Only admins can post)</span>
                   </div>
                   <input
@@ -2194,13 +2241,13 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
                     onChange={(e) =>
                       setNewTopicModal((prev) => ({ ...prev, isLocked: e.target.checked }))
                     }
-                    className="rounded accent-[#2481cc] dark:accent-[#2ea6ff] w-4 h-4 cursor-pointer"
+                    className="rounded accent-primary w-4 h-4 cursor-pointer"
                   />
                 </label>
 
                 <label className="flex items-center justify-between cursor-pointer">
                   <div className="flex items-center gap-2">
-                    <EyeOff className="h-4 w-4 text-purple-500 dark:text-purple-400" />
+                    <EyeOff className="h-4 w-4 text-purple-500" />
                     <span>Private topic (Only admins can view)</span>
                   </div>
                   <input
@@ -2209,27 +2256,27 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
                     onChange={(e) =>
                       setNewTopicModal((prev) => ({ ...prev, isPrivate: e.target.checked }))
                     }
-                    className="rounded accent-[#2481cc] dark:accent-[#2ea6ff] w-4 h-4 cursor-pointer"
+                    className="rounded accent-primary w-4 h-4 cursor-pointer"
                   />
                 </label>
               </div>
 
               {/* Action Buttons */}
-              <div className="flex items-center justify-end gap-2">
+              <div className="flex items-center justify-end gap-2.5">
                 <button
                   type="button"
                   onClick={() => {
                     setShowTopicEmojiPicker(false);
                     setNewTopicModal((prev) => ({ ...prev, isOpen: false }));
                   }}
-                  className="px-4 py-2 text-xs font-semibold text-gray-600 dark:text-[#708499] hover:text-gray-900 dark:hover:text-white rounded-xl hover:bg-gray-100 dark:hover:bg-[#202b36] transition-colors"
+                  className="px-4 py-2 text-xs font-semibold text-muted-foreground hover:text-foreground rounded-xl hover:bg-muted/60 transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   type="button"
                   onClick={handleCreateNewTopic}
-                  className="px-4 py-2 text-xs font-bold text-white rounded-xl bg-[#2481cc] hover:bg-[#1e6fb3] dark:bg-[#2ea6ff] dark:hover:bg-[#2595e8] transition-all shadow-md flex items-center gap-1.5"
+                  className="px-4 py-2 text-xs font-bold text-primary-foreground rounded-xl bg-primary hover:bg-primary/90 transition-all shadow-md flex items-center gap-1.5 cursor-pointer"
                 >
                   <Plus className="h-4 w-4" />
                   <span>Create Topic</span>
@@ -2241,7 +2288,7 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
       </AnimatePresence>
 
       {/* =========================================================================
-          TELEGRAM RESTRICTION MODAL (Admin Time-Wise Mute/Ban)
+          RESTRICTION MODAL (Admin Time-Wise Mute/Ban)
          ========================================================================= */}
       <AnimatePresence>
         {restrictModal.isOpen && restrictModal.targetUser && (
@@ -2250,16 +2297,16 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="w-full max-w-md bg-white dark:bg-[#17212b] border border-gray-200 dark:border-[#242f3d] rounded-2xl shadow-2xl p-5 text-gray-900 dark:text-white"
+              className="w-full max-w-md bg-card border border-border/60 rounded-3xl shadow-lift p-6 text-foreground"
             >
               <div className="flex items-center justify-between mb-4">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-9 h-9 rounded-full bg-amber-500/15 flex items-center justify-center text-amber-500 dark:text-amber-400">
+                  <div className="w-10 h-10 rounded-2xl bg-amber-500/15 flex items-center justify-center text-amber-500">
                     <UserX className="h-5 w-5" />
                   </div>
                   <div>
-                    <h3 className="text-base font-bold text-gray-900 dark:text-white leading-tight">Restrict User</h3>
-                    <p className="text-xs text-gray-500 dark:text-[#708499] leading-tight">
+                    <h3 className="text-base font-bold text-foreground leading-tight">Restrict User</h3>
+                    <p className="text-xs text-muted-foreground leading-tight">
                       {restrictModal.targetUser.userName} ({restrictModal.targetUser.userEmail})
                     </p>
                   </div>
@@ -2267,7 +2314,7 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
                 <button
                   type="button"
                   onClick={() => setRestrictModal((prev) => ({ ...prev, isOpen: false }))}
-                  className="p-1 text-gray-400 hover:text-gray-700 dark:text-[#708499] dark:hover:text-white rounded-full hover:bg-gray-100 dark:hover:bg-[#202b36]"
+                  className="p-1.5 text-muted-foreground hover:text-foreground rounded-full hover:bg-muted/60 transition-colors"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -2275,7 +2322,7 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
 
               {/* Time Duration Selection */}
               <div className="mb-4">
-                <label className="text-xs text-gray-600 dark:text-[#708499] uppercase font-bold block mb-2">
+                <label className="text-xs text-muted-foreground uppercase font-bold block mb-2">
                   Restriction Duration
                 </label>
                 <div className="grid grid-cols-2 gap-2">
@@ -2292,12 +2339,12 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
                       onClick={() =>
                         setRestrictModal((prev) => ({ ...prev, durationMinutes: option.value }))
                       }
-                      className={`p-2 rounded-xl text-xs font-semibold border transition-all text-left ${
+                      className={`p-2.5 rounded-xl text-xs font-semibold border transition-all text-left ${
                         restrictModal.durationMinutes === option.value
-                          ? "bg-[#2481cc] dark:bg-[#2ea6ff] text-white border-[#2481cc] dark:border-[#2ea6ff]"
+                          ? "bg-primary text-primary-foreground border-primary shadow-xs"
                           : option.value === 0
-                          ? "bg-gray-50 dark:bg-[#202b36] text-emerald-600 dark:text-emerald-400 border-emerald-500/30 hover:bg-emerald-50 dark:hover:bg-[#283644]"
-                          : "bg-gray-50 dark:bg-[#202b36] text-gray-600 dark:text-[#708499] border-gray-200 dark:border-[#2b3a4a] hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-[#283644]"
+                          ? "bg-muted/40 text-emerald-600 dark:text-emerald-400 border-emerald-500/30 hover:bg-emerald-500/10"
+                          : "bg-muted/40 text-muted-foreground border-border/40 hover:text-foreground hover:bg-muted/70"
                       }`}
                     >
                       {option.label}
@@ -2308,7 +2355,7 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
 
               {/* Reason */}
               <div className="mb-5">
-                <label className="text-xs text-gray-600 dark:text-[#708499] uppercase font-bold block mb-1.5">
+                <label className="text-xs text-muted-foreground uppercase font-bold block mb-1.5">
                   Reason (Optional)
                 </label>
                 <input
@@ -2318,16 +2365,16 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
                     setRestrictModal((prev) => ({ ...prev, reason: e.target.value }))
                   }
                   placeholder="e.g. Spam, offensive language, or rule violation"
-                  className="w-full bg-gray-50 dark:bg-[#242f3d] border border-gray-200 dark:border-transparent text-sm text-gray-900 dark:text-white px-3.5 py-2 rounded-xl outline-none focus:ring-2 focus:ring-[#2481cc] dark:focus:ring-[#2ea6ff]"
+                  className="w-full bg-muted/50 border border-border/50 text-sm text-foreground px-4 py-2.5 rounded-xl outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary/50 transition-all"
                 />
               </div>
 
               {/* Buttons */}
-              <div className="flex items-center justify-end gap-2">
+              <div className="flex items-center justify-end gap-2.5">
                 <button
                   type="button"
                   onClick={() => setRestrictModal((prev) => ({ ...prev, isOpen: false }))}
-                  className="px-4 py-2 text-xs font-semibold text-gray-600 dark:text-[#708499] hover:text-gray-900 dark:hover:text-white rounded-xl hover:bg-gray-100 dark:hover:bg-[#202b36] transition-colors"
+                  className="px-4 py-2 text-xs font-semibold text-muted-foreground hover:text-foreground rounded-xl hover:bg-muted/60 transition-colors"
                 >
                   Cancel
                 </button>
@@ -2337,7 +2384,7 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
                   className={`px-4 py-2 text-xs font-bold text-white rounded-xl transition-all shadow-md ${
                     restrictModal.durationMinutes === 0
                       ? "bg-emerald-600 hover:bg-emerald-700"
-                      : "bg-[#2481cc] hover:bg-[#1e6fb3] dark:bg-[#2ea6ff] dark:hover:bg-[#2595e8]"
+                      : "bg-primary hover:bg-primary/90 text-primary-foreground"
                   }`}
                 >
                   {restrictModal.durationMinutes === 0 ? "Lift Restriction" : "Apply Restriction"}

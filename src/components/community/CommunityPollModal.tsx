@@ -70,17 +70,17 @@ export function CommunityPollModal({ isOpen, onClose, onSubmit }: CommunityPollM
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.95 }}
-          className="w-full max-w-md bg-white dark:bg-[#17212b] border border-gray-200 dark:border-[#242f3d] rounded-2xl shadow-2xl p-5 text-gray-900 dark:text-white max-h-[90vh] overflow-y-auto custom-scrollbar"
+          className="w-full max-w-md bg-card border border-border/60 rounded-3xl shadow-lift p-6 text-foreground max-h-[90vh] overflow-y-auto custom-scrollbar"
         >
           {/* Header */}
-          <div className="flex items-center justify-between pb-3 border-b border-gray-200 dark:border-[#242f3d]">
+          <div className="flex items-center justify-between pb-4 border-b border-border/40">
             <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-full bg-blue-500/15 flex items-center justify-center text-[#2481cc] dark:text-[#2ea6ff]">
+              <div className="w-10 h-10 rounded-2xl bg-primary/15 border border-primary/25 flex items-center justify-center text-primary">
                 <BarChart3 className="h-5 w-5" />
               </div>
               <div>
-                <h3 className="text-base font-bold text-gray-900 dark:text-white leading-tight">নতুন পোল তৈরি করুন</h3>
-                <p className="text-[11px] text-gray-500 dark:text-[#708499] leading-tight font-medium">
+                <h3 className="text-base font-bold text-foreground leading-tight">নতুন পোল তৈরি করুন</h3>
+                <p className="text-[11px] text-muted-foreground leading-tight font-medium mt-0.5">
                   কমিউনিটি মেম্বারদের মতামত সংগ্রহ ও ভোটিং
                 </p>
               </div>
@@ -88,7 +88,7 @@ export function CommunityPollModal({ isOpen, onClose, onSubmit }: CommunityPollM
             <button
               type="button"
               onClick={onClose}
-              className="p-1.5 text-gray-400 hover:text-gray-700 dark:text-[#708499] dark:hover:text-white rounded-full hover:bg-gray-100 dark:hover:bg-[#202b36] transition-colors"
+              className="p-1.5 text-muted-foreground hover:text-foreground rounded-full hover:bg-muted/60 transition-colors"
             >
               <X className="h-4 w-4" />
             </button>
@@ -97,7 +97,7 @@ export function CommunityPollModal({ isOpen, onClose, onSubmit }: CommunityPollM
           <form onSubmit={handleSubmit} className="space-y-4 pt-4 text-xs">
             {/* Poll Question */}
             <div>
-              <label className="text-gray-700 dark:text-[#8ca1b7] font-semibold block mb-1.5">
+              <label className="text-foreground font-semibold block mb-1.5">
                 প্রশ্ন বা বিষয়বস্তু *
               </label>
               <input
@@ -105,7 +105,7 @@ export function CommunityPollModal({ isOpen, onClose, onSubmit }: CommunityPollM
                 value={question}
                 onChange={(e) => setQuestion(e.target.value)}
                 placeholder="যেমন: শুক্রবার মেকআপ ক্লাস কখন হবে?"
-                className="w-full bg-gray-50 dark:bg-[#242f3d] text-gray-900 dark:text-white px-3.5 py-2.5 rounded-xl border border-gray-300 dark:border-[#2b3a4a] outline-none focus:ring-1 focus:ring-[#2481cc] text-sm"
+                className="w-full bg-muted/50 text-foreground px-3.5 py-2.5 rounded-2xl border border-border/50 outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary/50 text-sm placeholder:text-muted-foreground"
               />
             </div>
 
@@ -151,18 +151,18 @@ export function CommunityPollModal({ isOpen, onClose, onSubmit }: CommunityPollM
             </div>
 
             {/* Buttons */}
-            <div className="flex items-center justify-end gap-2 pt-3 border-t border-gray-200 dark:border-[#242f3d]">
+            <div className="flex items-center justify-end gap-2 pt-3 border-t border-border/40">
               <button
                 type="button"
                 onClick={onClose}
-                className="px-4 py-2 text-xs font-semibold text-gray-600 dark:text-[#708499] hover:text-gray-900 dark:hover:text-white rounded-xl hover:bg-gray-100 dark:hover:bg-[#202b36] transition-colors"
+                className="px-4 py-2.5 text-xs font-semibold text-muted-foreground hover:text-foreground rounded-xl hover:bg-muted/60 transition-colors"
               >
                 বাতিল
               </button>
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="px-4 py-2 text-xs font-bold text-white rounded-xl bg-[#2481cc] hover:bg-[#1e6fb3] dark:bg-[#2ea6ff] dark:hover:bg-[#2595e8] transition-all shadow-md flex items-center gap-1.5 disabled:opacity-50"
+                className="px-5 py-2.5 text-xs font-bold text-primary-foreground rounded-xl bg-primary hover:bg-primary/90 transition-all shadow-md flex items-center gap-1.5 disabled:opacity-50"
               >
                 <span>{isSubmitting ? "তৈরি হচ্ছে..." : "পোল প্রকাশ করুন 📊"}</span>
               </button>

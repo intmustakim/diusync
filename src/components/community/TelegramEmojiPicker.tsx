@@ -191,25 +191,25 @@ export function TelegramEmojiPicker({ onSelectEmoji, onClose }: TelegramEmojiPic
 
   return (
     <div
-      className="w-[calc(100vw-1.5rem)] max-w-[420px] bg-white dark:bg-[#17212b] border border-gray-200 dark:border-[#242f3d] text-gray-900 dark:text-[#f5f5f5] rounded-2xl shadow-2xl p-2.5 flex flex-col z-30 select-none backdrop-blur-xl animate-in fade-in zoom-in-95 duration-150"
+      className="w-[calc(100vw-1.5rem)] max-w-[420px] bg-card/95 border border-border/60 text-foreground rounded-3xl shadow-lift p-3 flex flex-col z-30 select-none backdrop-blur-2xl animate-in fade-in zoom-in-95 duration-150"
       onClick={(e) => e.stopPropagation()}
     >
       {/* Top Search Bar */}
       <div className="flex items-center gap-2 mb-2 px-1">
-        <div className="flex-1 flex items-center bg-gray-100 dark:bg-[#242f3d] rounded-xl px-2.5 py-1.5 focus-within:ring-1 focus-within:ring-[#2481cc] transition-all">
-          <Search className="h-3.5 w-3.5 text-gray-400 dark:text-[#708499] mr-2 shrink-0" />
+        <div className="flex-1 flex items-center bg-muted/50 border border-border/40 rounded-2xl px-3 py-1.5 focus-within:ring-2 focus-within:ring-primary/40 focus-within:border-primary/50 transition-all">
+          <Search className="h-3.5 w-3.5 text-muted-foreground mr-2 shrink-0" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search emojis... (e.g. blood, love, diu, fire)"
-            className="w-full bg-transparent text-xs text-gray-900 dark:text-[#f5f5f5] placeholder-gray-400 dark:placeholder-[#708499] outline-none"
+            className="w-full bg-transparent text-xs text-foreground placeholder:text-muted-foreground outline-none"
           />
           {searchQuery && (
             <button
               type="button"
               onClick={() => setSearchQuery("")}
-              className="text-gray-400 hover:text-gray-700 dark:text-[#708499] dark:hover:text-white"
+              className="text-muted-foreground hover:text-foreground"
             >
               <X className="h-3 w-3" />
             </button>
@@ -218,7 +218,7 @@ export function TelegramEmojiPicker({ onSelectEmoji, onClose }: TelegramEmojiPic
         <button
           type="button"
           onClick={onClose}
-          className="p-1.5 text-gray-400 hover:text-gray-700 dark:text-[#708499] dark:hover:text-white hover:bg-gray-100 dark:hover:bg-[#202b36] rounded-lg transition-colors"
+          className="p-1.5 text-muted-foreground hover:text-foreground hover:bg-muted/60 rounded-xl transition-colors"
           title="Close emoji picker"
         >
           <X className="h-4 w-4" />
@@ -227,7 +227,7 @@ export function TelegramEmojiPicker({ onSelectEmoji, onClose }: TelegramEmojiPic
 
       {/* Categories Bar */}
       {!searchQuery && (
-        <div className="flex items-center gap-1 overflow-x-auto custom-scrollbar px-1 pb-1.5 mb-1.5 border-b border-gray-200 dark:border-[#242f3d]/60 shrink-0">
+        <div className="flex items-center gap-1 overflow-x-auto custom-scrollbar px-1 pb-1.5 mb-1.5 border-b border-border/40 shrink-0">
           {EMOJI_CATEGORIES.map((cat) => {
             const isActive = activeCategoryId === cat.id;
             return (
@@ -237,8 +237,8 @@ export function TelegramEmojiPicker({ onSelectEmoji, onClose }: TelegramEmojiPic
                 onClick={() => setActiveCategoryId(cat.id)}
                 className={`p-1.5 rounded-xl text-base transition-all shrink-0 flex items-center gap-1 ${
                   isActive
-                    ? "bg-[#2481cc] dark:bg-[#2b5278] text-white scale-105 shadow-xs"
-                    : "text-gray-500 dark:text-[#708499] hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-[#202b36]"
+                    ? "bg-primary text-primary-foreground scale-105 shadow-sm"
+                    : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
                 }`}
                 title={cat.name}
               >

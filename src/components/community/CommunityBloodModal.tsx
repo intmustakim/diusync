@@ -60,19 +60,19 @@ export function CommunityBloodModal({ isOpen, onClose, onSubmit }: CommunityBloo
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.95 }}
-          className="w-full max-w-lg bg-white dark:bg-[#17212b] border border-rose-500/40 rounded-2xl shadow-2xl p-5 text-gray-900 dark:text-white max-h-[92vh] overflow-y-auto custom-scrollbar"
+          className="w-full max-w-lg bg-card border border-border/60 rounded-3xl shadow-lift p-6 text-foreground max-h-[92vh] overflow-y-auto custom-scrollbar"
         >
           {/* Header */}
-          <div className="flex items-center justify-between pb-3 border-b border-gray-200 dark:border-[#242f3d]">
+          <div className="flex items-center justify-between pb-4 border-b border-border/40">
             <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-full bg-rose-500/20 border border-rose-500/40 flex items-center justify-center text-rose-600 dark:text-rose-400">
+              <div className="w-10 h-10 rounded-2xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center text-rose-600 dark:text-rose-400">
                 <HeartHandshake className="h-5 w-5" />
               </div>
               <div>
-                <h3 className="text-base font-bold text-gray-900 dark:text-white leading-tight flex items-center gap-1.5">
+                <h3 className="text-base font-bold text-foreground leading-tight flex items-center gap-1.5">
                   <span>🚨 জরুরি রক্ত রিকোয়েস্ট</span>
                 </h3>
-                <p className="text-[11px] text-gray-500 dark:text-[#708499] leading-tight font-medium">
+                <p className="text-[11px] text-muted-foreground leading-tight font-medium mt-0.5">
                   কমিউনিটিতে প্রচার ও ম্যাচিং ডোনারদের নোটিফাই করুন
                 </p>
               </div>
@@ -80,7 +80,7 @@ export function CommunityBloodModal({ isOpen, onClose, onSubmit }: CommunityBloo
             <button
               type="button"
               onClick={onClose}
-              className="p-1.5 text-gray-400 hover:text-gray-700 dark:text-[#708499] dark:hover:text-white rounded-full hover:bg-gray-100 dark:hover:bg-[#202b36] transition-colors"
+              className="p-1.5 text-muted-foreground hover:text-foreground rounded-full hover:bg-muted/60 transition-colors"
             >
               <X className="h-4 w-4" />
             </button>
@@ -90,14 +90,14 @@ export function CommunityBloodModal({ isOpen, onClose, onSubmit }: CommunityBloo
             {/* Blood Group Select & Quantity */}
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="text-gray-700 dark:text-[#8ca1b7] font-semibold block mb-1 flex items-center gap-1">
+                <label className="text-foreground font-semibold block mb-1 flex items-center gap-1">
                   <Droplets className="h-3.5 w-3.5 text-rose-500" />
                   <span>🩸 রক্তের গ্রুপ *</span>
                 </label>
                 <select
                   value={formData.bloodGroup}
                   onChange={(e) => setFormData({ ...formData, bloodGroup: e.target.value })}
-                  className="w-full bg-gray-50 dark:bg-[#242f3d] text-gray-900 dark:text-white font-bold text-sm px-3 py-2 rounded-xl border border-gray-300 dark:border-[#2b3a4a] outline-none focus:ring-1 focus:ring-rose-500"
+                  className="w-full bg-muted/50 text-foreground font-bold text-sm px-3.5 py-2.5 rounded-2xl border border-border/50 outline-none focus:ring-2 focus:ring-rose-500/50"
                 >
                   {BLOOD_GROUPS.map((bg) => (
                     <option key={bg} value={bg}>
@@ -222,14 +222,14 @@ export function CommunityBloodModal({ isOpen, onClose, onSubmit }: CommunityBloo
               <button
                 type="button"
                 onClick={onClose}
-                className="px-4 py-2 text-xs font-semibold text-gray-600 dark:text-[#708499] hover:text-gray-900 dark:hover:text-white rounded-xl hover:bg-gray-100 dark:hover:bg-[#202b36] transition-colors"
+                className="px-4 py-2.5 text-xs font-semibold text-muted-foreground hover:text-foreground rounded-xl hover:bg-muted/60 transition-colors"
               >
                 বাতিল
               </button>
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="px-4 py-2 text-xs font-bold text-white rounded-xl bg-rose-600 hover:bg-rose-500 transition-all shadow-md shadow-rose-900/30 flex items-center gap-1.5 disabled:opacity-50"
+                className="px-5 py-2.5 text-xs font-bold text-white rounded-xl bg-rose-600 hover:bg-rose-500 transition-all shadow-md shadow-rose-900/30 flex items-center gap-1.5 disabled:opacity-50"
               >
                 <span>{isSubmitting ? "পোস্ট হচ্ছে..." : "জরুরি রক্ত রিকোয়েস্ট পাঠান 🩸"}</span>
               </button>

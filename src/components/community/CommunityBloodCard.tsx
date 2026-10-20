@@ -111,18 +111,18 @@ interface MatchedDonorsCardProps {
 
 export function MatchedDonorsCard({ bloodGroup, donors }: MatchedDonorsCardProps) {
   return (
-    <div className="my-2 rounded-2xl bg-blue-50/90 dark:bg-[#142232] border border-blue-200 dark:border-[#2b5278] p-3.5 sm:p-4 text-gray-900 dark:text-white shadow-lg max-w-md select-none">
+    <div className="my-2 rounded-2xl bg-card border border-border/60 p-3.5 sm:p-4 text-foreground shadow-sm max-w-md select-none">
       {/* Bot Header */}
-      <div className="flex items-center justify-between pb-2.5 mb-2.5 border-b border-blue-200/60 dark:border-[#243547]">
+      <div className="flex items-center justify-between pb-2.5 mb-2.5 border-b border-border/40">
         <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-full bg-blue-600 dark:bg-[#2b5278] flex items-center justify-center text-lg text-white">
+          <div className="w-8 h-8 rounded-full bg-primary/15 border border-primary/25 flex items-center justify-center text-lg text-primary">
             🤖
           </div>
           <div>
-            <h4 className="text-xs font-bold text-gray-900 dark:text-white leading-tight">
+            <h4 className="text-xs font-bold text-foreground leading-tight">
               DIU Sync Assistant • ম্যাচিং ডোনার
             </h4>
-            <p className="text-[10px] text-gray-600 dark:text-[#708499]">
+            <p className="text-[10px] text-muted-foreground">
               ডেটাবেজে {donors.length} জন {bloodGroup} ডোনার পাওয়া গেছে
             </p>
           </div>

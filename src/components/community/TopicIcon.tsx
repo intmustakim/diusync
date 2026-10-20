@@ -30,7 +30,7 @@ export interface AvailableTopicIcon {
 }
 
 export const TOPIC_SVG_ICONS: AvailableTopicIcon[] = [
-  { id: "MessageSquare", name: "Chat", icon: MessageSquare, colorClass: "text-[#2ea6ff]", bgClass: "bg-[#2ea6ff]/15" },
+  { id: "MessageSquare", name: "Chat", icon: MessageSquare, colorClass: "text-primary", bgClass: "bg-primary/15" },
   { id: "HeartPulse", name: "Blood", icon: HeartPulse, colorClass: "text-rose-500", bgClass: "bg-rose-500/15" },
   { id: "Megaphone", name: "Notice", icon: Megaphone, colorClass: "text-amber-400", bgClass: "bg-amber-400/15" },
   { id: "Bot", name: "Bot / Update", icon: Bot, colorClass: "text-cyan-400", bgClass: "bg-cyan-400/15" },
