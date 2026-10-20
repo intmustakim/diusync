@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { adminDb } from "@/lib/firebase-admin";
 
 export const maxDuration = 30;
 
@@ -7,29 +8,73 @@ export async function POST(request: NextRequest) {
     const formData = await request.formData();
     const file = formData.get("image") || formData.get("file");
 
-    if (!file) {
+    if (!file || typeof file === "string") {
       return NextResponse.json(
         { success: false, error: { message: "No image file provided" } },
         { status: 400 }
       );
     }
 
-    const apiKey =
-      process.env.IMGBB_API_KEY ||
-      process.env.NEXT_PUBLIC_IMGBB_API_KEY ||
-      "d16f9e2279ed67d44e6531987b56a995";
+    const fileBlob = file as File;
+    const arrayBuffer = await fileBlob.arrayBuffer();
+    const buffer = Buffer.from(arrayBuffer);
+    const base64Data = buffer.toString("base64");
+    const mimeType = fileBlob.type || "image/jpeg";
 
-    const uploadData = new FormData();
-    uploadData.append("image", file);
+    // 1. Try ImgBB if environment variable is set
+    const apiKey = process.env.IMGBB_API_KEY || process.env.NEXT_PUBLIC_IMGBB_API_KEY;
 
-    const res = await fetch(`https://api.imgbb.com/1/upload?key=${apiKey}`, {
-      method: "POST",
-      body: uploadData,
+    if (apiKey) {
+      try {
+        const uploadData = new FormData();
+        uploadData.append("image", base64Data);
+
+        const res = await fetch(`https://api.imgbb.com/1/upload?key=${apiKey}`, {
+          method: "POST",
+          body: uploadData,
+        });
+
+        const data = await res.json();
+        if (data.status === 200 && data.data?.url) {
+          return NextResponse.json({
+            success: true,
+            data: {
+              url: data.data.url,
+            },
+          });
+        }
+      } catch (imgbbErr) {
+        console.warn("ImgBB upload attempt failed, falling back to database storage:", imgbbErr);
+      }
+    }
+
+    // 2. Reliable Fallback: Save directly to Firebase Database
+    if (adminDb) {
+      const imageId = `${Date.now()}_${Math.random().toString(36).substring(2, 9)}`;
+      await adminDb.ref(`community/images/${imageId}`).set({
+        contentType: mimeType,
+        data: base64Data,
+        name: fileBlob.name || "image.png",
+        size: buffer.length,
+        createdAt: Date.now(),
+      });
+
+      return NextResponse.json({
+        success: true,
+        data: {
+          url: `/api/community-image?id=${imageId}`,
+        },
+      });
+    }
+
+    // 3. Fallback to inline Data URL if database is unavailable
+    const inlineDataUrl = `data:${mimeType};base64,${base64Data}`;
+    return NextResponse.json({
+      success: true,
+      data: {
+        url: inlineDataUrl,
+      },
     });
-
-    const data = await res.json();
-
-    return NextResponse.json(data, { status: res.status });
   } catch (error: any) {
     console.error("Image upload API error:", error);
     return NextResponse.json(

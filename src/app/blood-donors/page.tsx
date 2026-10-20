@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Card, CardContent } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import Link from "next/link";
-import { Heart, Search, Phone, Calendar as CalendarIcon, MapPin, Loader2, Plus, ArrowLeft } from "lucide-react";
+import { Heart, Search, Phone, Calendar as CalendarIcon, MapPin, Loader2, Plus, ArrowLeft, HeartPulse } from "lucide-react";
 import { db } from "@/lib/firebase";
 import { ref, onValue, push, set } from "firebase/database";
 import { toast } from "sonner";
@@ -141,12 +141,23 @@ export default function BloodDonorsPage() {
             </div>
           </div>
 
-          <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
-            <DialogTrigger asChild>
-              <Button className="w-full sm:w-auto bg-red-500 hover:bg-red-600 text-white font-bold rounded-xl border-none shadow-[0_0_15px_rgba(239,68,68,0.25)] h-11 px-5">
-                <Plus className="mr-2 h-4 w-4" /> Register as Donor
+          <div className="flex items-center gap-2.5 w-full sm:w-auto">
+            <Link href="/community/blood-donate" className="flex-1 sm:flex-initial">
+              <Button
+                variant="outline"
+                className="w-full sm:w-auto border-red-500/40 hover:bg-red-500/10 text-red-500 font-bold rounded-xl h-11 px-4 flex items-center justify-center gap-2 shadow-sm"
+              >
+                <HeartPulse className="h-4 w-4 text-red-500 animate-pulse" />
+                <span>রক্তের আবেদন</span>
               </Button>
-            </DialogTrigger>
+            </Link>
+
+            <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+              <DialogTrigger asChild>
+                <Button className="flex-1 sm:flex-initial bg-red-500 hover:bg-red-600 text-white font-bold rounded-xl border-none shadow-[0_0_15px_rgba(239,68,68,0.25)] h-11 px-5">
+                  <Plus className="mr-2 h-4 w-4" /> Register as Donor
+                </Button>
+              </DialogTrigger>
             <DialogContent className="w-[95vw] max-w-[440px] max-h-[90vh] overflow-y-auto rounded-3xl p-5 sm:p-6 bg-card border-border shadow-2xl">
               <DialogHeader>
                 <DialogTitle className="text-xl font-bold text-foreground">Register as Blood Donor</DialogTitle>
@@ -225,6 +236,7 @@ export default function BloodDonorsPage() {
             </DialogContent>
           </Dialog>
         </div>
+      </div>
 
         {/* Filters */}
         <div className="flex flex-col sm:flex-row gap-3">

@@ -275,6 +275,31 @@
       "members": {
         ".read": true,
         ".write": "auth != null"
+      },
+      "typing": {
+        ".read": true,
+        ".write": true
+      },
+      "online": {
+        ".read": true,
+        ".write": true
+      },
+      "user_settings": {
+        "$userId": {
+          ".read": true,
+          ".write": "auth != null && auth.uid === $userId"
+        }
+      },
+      "strikes": {
+        ".read": true,
+        ".write": "auth != null"
+      },
+      "restrictions": {
+        ".read": true,
+        "$userId": {
+          ".read": true,
+          ".write": "auth != null"
+        }
       }
     }
   }

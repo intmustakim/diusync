@@ -33,7 +33,8 @@ import {
   FaFacebook, FaInstagram, FaTwitter, FaLinkedin, FaGithub, 
   FaYoutube, FaDiscord, FaTwitch, FaSlack, FaTrello, FaFigma 
 } from "react-icons/fa";
-import { useMenuSections } from "@/lib/db";
+import NextImage from "next/image";
+import { useMenuSections, useSiteConfig } from "@/lib/db";
 import { InstallPWAButton } from "@/components/InstallPWAButton";
 import { motion } from "framer-motion";
 import { usePersonalization } from "@/hooks/use-personalization";
@@ -55,6 +56,7 @@ const IconMap: Record<string, any> = {
 
 export default function MenuPage() {
   const { menuSections } = useMenuSections();
+  const { config } = useSiteConfig();
   const { facultyTeacherId } = usePersonalization();
 
   const [crStatus, setCrStatus] = useState<"none" | "pending" | "approved">("none");
@@ -228,19 +230,25 @@ export default function MenuPage() {
             </div>
           </div>
 
-          {/* DIU Community (Telegram Forum) */}
+          {/* DIU Sync Community (Telegram Forum) */}
           <Link
             href="/community"
             className="col-span-2 group relative overflow-hidden rounded-[24px] bg-gradient-to-br from-[#2ea6ff]/15 via-[#2b5278]/10 to-transparent border border-[#2ea6ff]/30 p-5 flex items-center justify-between active:scale-[0.98] transition-all duration-300 shadow-sm hover:border-[#2ea6ff]/50"
           >
             <div className="absolute right-0 top-0 w-1/2 h-full bg-gradient-to-l from-[#2ea6ff]/10 to-transparent blur-xl" />
             <div className="flex items-center gap-4 relative z-10">
-              <div className="w-12 h-12 rounded-[16px] bg-[#2ea6ff]/20 border border-[#2ea6ff]/30 flex items-center justify-center group-hover:scale-110 transition-transform duration-300 text-2xl shadow-[0_0_15px_rgba(46,166,255,0.25)]">
-                💬
+              <div className="w-12 h-12 rounded-[16px] bg-[#2ea6ff]/20 border border-[#2ea6ff]/30 flex items-center justify-center group-hover:scale-110 transition-transform duration-300 p-2 shadow-[0_0_15px_rgba(46,166,255,0.25)] overflow-hidden">
+                <NextImage
+                  src={config?.branding?.logoUrl || "/logo.png"}
+                  alt="DIU Sync Logo"
+                  width={36}
+                  height={36}
+                  className="w-full h-full object-contain"
+                />
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <h3 className="font-black text-foreground text-lg">DIU Community</h3>
+                  <h3 className="font-black text-foreground text-lg">DIU Sync Community</h3>
                   <span className="text-[10px] bg-[#2ea6ff]/20 text-[#2ea6ff] font-bold px-2 py-0.5 rounded-full border border-[#2ea6ff]/30">
                     Live Chat
                   </span>
@@ -253,80 +261,80 @@ export default function MenuPage() {
             </div>
           </Link>
 
-          {/* Attendance Tracker (Spans 2 cols) */}
+          {/* Row 1: Attendance Tracker (1 col) */}
           <Link
             href="/attendance"
-            className="col-span-2 group relative overflow-hidden rounded-[24px] bg-gradient-to-br from-primary/10 to-primary/5 border border-primary/20 p-5 flex items-center justify-between active:scale-[0.98] transition-all duration-300"
+            className="col-span-1 group relative overflow-hidden rounded-[24px] bg-gradient-to-br from-primary/10 to-primary/5 border border-primary/20 p-4 sm:p-5 flex items-center justify-between active:scale-[0.98] transition-all duration-300"
           >
             <div className="absolute right-0 top-0 w-1/2 h-full bg-gradient-to-l from-primary/10 to-transparent blur-xl" />
-            <div className="flex items-center gap-4 relative z-10">
-              <div className="w-12 h-12 rounded-[16px] bg-primary/20 flex items-center justify-center group-hover:scale-110 transition-transform duration-300 shadow-[0_0_15px_rgba(var(--primary),0.3)]">
-                <CheckCircle2 className="text-primary h-6 w-6" />
+            <div className="flex items-center gap-3 sm:gap-4 relative z-10 min-w-0">
+              <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-[14px] sm:rounded-[16px] bg-primary/20 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform duration-300 shadow-[0_0_15px_rgba(var(--primary),0.3)]">
+                <CheckCircle2 className="text-primary h-5 w-5 sm:h-6 sm:w-6" />
               </div>
-              <div>
-                <h3 className="font-black text-foreground text-lg">Attendance</h3>
-                <p className="text-[12px] font-medium text-muted-foreground">Track your performance</p>
+              <div className="min-w-0">
+                <h3 className="font-black text-foreground text-sm sm:text-base leading-tight truncate">Attendance</h3>
+                <p className="text-[10px] sm:text-[11px] font-medium text-muted-foreground mt-0.5 truncate">Track performance</p>
               </div>
             </div>
-            <div className="w-8 h-8 rounded-full bg-background/50 flex items-center justify-center backdrop-blur-sm relative z-10">
-              <ChevronRight className="text-primary h-4 w-4 group-hover:translate-x-1 transition-transform" />
+            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-background/50 flex items-center justify-center backdrop-blur-sm relative z-10 shrink-0 ml-1">
+              <ChevronRight className="text-primary h-3.5 w-3.5 sm:h-4 sm:w-4 group-hover:translate-x-1 transition-transform" />
             </div>
           </Link>
 
-          {/* Registered Courses (Spans 2 cols) */}
+          {/* Row 1: Registered Courses (1 col) */}
           <Link
             href="/registered-courses"
-            className="col-span-2 group relative overflow-hidden rounded-[24px] bg-card border border-border/40 p-5 flex items-center justify-between active:scale-[0.98] transition-all duration-300"
+            className="col-span-1 group relative overflow-hidden rounded-[24px] bg-card border border-border/40 p-4 sm:p-5 flex items-center justify-between active:scale-[0.98] transition-all duration-300"
           >
-            <div className="flex items-center gap-4">
-              <div className="w-12 h-12 rounded-[16px] bg-blue-500/10 border border-blue-500/20 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                <ListTodo className="text-blue-500 h-6 w-6" />
+            <div className="flex items-center gap-3 sm:gap-4 min-w-0">
+              <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-[14px] sm:rounded-[16px] bg-blue-500/10 border border-blue-500/20 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform duration-300">
+                <ListTodo className="text-blue-500 h-5 w-5 sm:h-6 sm:w-6" />
               </div>
-              <div>
-                <h3 className="font-black text-foreground text-lg">My Courses</h3>
-                <p className="text-[12px] font-medium text-muted-foreground">Manage your schedule</p>
+              <div className="min-w-0">
+                <h3 className="font-black text-foreground text-sm sm:text-base leading-tight truncate">My Courses</h3>
+                <p className="text-[10px] sm:text-[11px] font-medium text-muted-foreground mt-0.5 truncate">Manage schedule</p>
               </div>
             </div>
-            <div className="w-8 h-8 rounded-full bg-secondary flex items-center justify-center group-hover:bg-blue-500/10 transition-colors">
-              <ChevronRight className="text-muted-foreground group-hover:text-blue-500 h-4 w-4 transition-colors" />
+            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-secondary flex items-center justify-center group-hover:bg-blue-500/10 transition-colors shrink-0 ml-1">
+              <ChevronRight className="text-muted-foreground group-hover:text-blue-500 h-3.5 w-3.5 sm:h-4 sm:w-4 transition-colors" />
             </div>
           </Link>
           
-          {/* Transport Schedule (Spans 2 cols) */}
+          {/* Row 2: Transport Schedule (1 col) */}
           <Link
             href="/transport"
-            className="col-span-2 group relative overflow-hidden rounded-[24px] bg-card border border-border/40 p-5 flex items-center justify-between active:scale-[0.98] transition-all duration-300"
+            className="col-span-1 group relative overflow-hidden rounded-[24px] bg-card border border-border/40 p-4 sm:p-5 flex items-center justify-between active:scale-[0.98] transition-all duration-300"
           >
-            <div className="flex items-center gap-4">
-              <div className="w-12 h-12 rounded-[16px] bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                <Map className="text-emerald-500 h-6 w-6" />
+            <div className="flex items-center gap-3 sm:gap-4 min-w-0">
+              <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-[14px] sm:rounded-[16px] bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform duration-300">
+                <Map className="text-emerald-500 h-5 w-5 sm:h-6 sm:w-6" />
               </div>
-              <div>
-                <h3 className="font-black text-foreground text-lg">Transport</h3>
-                <p className="text-[12px] font-medium text-muted-foreground">University bus schedule</p>
+              <div className="min-w-0">
+                <h3 className="font-black text-foreground text-sm sm:text-base leading-tight truncate">Transport</h3>
+                <p className="text-[10px] sm:text-[11px] font-medium text-muted-foreground mt-0.5 truncate">Bus schedule</p>
               </div>
             </div>
-            <div className="w-8 h-8 rounded-full bg-secondary flex items-center justify-center group-hover:bg-emerald-500/10 transition-colors">
-              <ChevronRight className="text-muted-foreground group-hover:text-emerald-500 h-4 w-4 transition-colors" />
+            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-secondary flex items-center justify-center group-hover:bg-emerald-500/10 transition-colors shrink-0 ml-1">
+              <ChevronRight className="text-muted-foreground group-hover:text-emerald-500 h-3.5 w-3.5 sm:h-4 sm:w-4 transition-colors" />
             </div>
           </Link>
 
-          {/* Support & Feedback (Spans 2 cols) */}
+          {/* Row 2: Support & Feedback (1 col) */}
           <Link
             href="/feedback"
-            className="col-span-2 group relative overflow-hidden rounded-[24px] bg-gradient-to-br from-amber-500/10 via-amber-500/5 to-transparent border border-amber-500/25 p-5 flex items-center justify-between active:scale-[0.98] transition-all duration-300"
+            className="col-span-1 group relative overflow-hidden rounded-[24px] bg-gradient-to-br from-amber-500/10 via-amber-500/5 to-transparent border border-amber-500/25 p-4 sm:p-5 flex items-center justify-between active:scale-[0.98] transition-all duration-300"
           >
-            <div className="flex items-center gap-4">
-              <div className="w-12 h-12 rounded-[16px] bg-amber-500/10 border border-amber-500/20 flex items-center justify-center group-hover:scale-110 transition-transform duration-300 shadow-[0_0_15px_rgba(245,158,11,0.2)]">
-                <Heart className="text-amber-500 h-6 w-6 fill-amber-500/20" />
+            <div className="flex items-center gap-3 sm:gap-4 min-w-0">
+              <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-[14px] sm:rounded-[16px] bg-amber-500/10 border border-amber-500/20 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform duration-300 shadow-[0_0_15px_rgba(245,158,11,0.2)]">
+                <Heart className="text-amber-500 h-5 w-5 sm:h-6 sm:w-6 fill-amber-500/20" />
               </div>
-              <div>
-                <h3 className="font-black text-foreground text-lg">Support & Feedback</h3>
-                <p className="text-[12px] font-medium text-muted-foreground">Reviews, suggestions & student help desk</p>
+              <div className="min-w-0">
+                <h3 className="font-black text-foreground text-sm sm:text-base leading-tight truncate">Feedback</h3>
+                <p className="text-[10px] sm:text-[11px] font-medium text-muted-foreground mt-0.5 truncate">Help desk</p>
               </div>
             </div>
-            <div className="w-8 h-8 rounded-full bg-secondary flex items-center justify-center group-hover:bg-amber-500/10 transition-colors">
-              <ChevronRight className="text-muted-foreground group-hover:text-amber-500 h-4 w-4 transition-colors" />
+            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-secondary flex items-center justify-center group-hover:bg-amber-500/10 transition-colors shrink-0 ml-1">
+              <ChevronRight className="text-muted-foreground group-hover:text-amber-500 h-3.5 w-3.5 sm:h-4 sm:w-4 transition-colors" />
             </div>
           </Link>
         </div>
