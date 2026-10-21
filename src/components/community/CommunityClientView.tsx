@@ -90,7 +90,7 @@ import { TopicSvgIcon, TOPIC_SVG_ICONS, getTopicIconDef } from "@/components/com
 import { CommunityNoticeCard, CommunityBroadcastCard } from "@/components/community/CommunityNoticeCard";
 import { cleanNoticeHtml, Notice, NoticeDetail } from "@/lib/notice-utils";
 import { useBroadcasts } from "@/lib/db";
-import { ref, onValue, set } from "firebase/database";
+import { ref, onValue, set, get } from "firebase/database";
 import { db } from "@/lib/firebase";
 import { Calendar, Share2, FileText, Download, Building2, FolderOpen } from "lucide-react";
 
@@ -379,14 +379,56 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
     return () => unsub();
   }, []);
 
+  // Firebase Realtime Sync for Academic Notices (Synced like Notification Model)
+  useEffect(() => {
+    const noticesRef = ref(db, "academicNotices");
+    const unsub = onValue(
+      noticesRef,
+      (snapshot) => {
+        if (snapshot.exists()) {
+          const val = snapshot.val();
+          const list: Notice[] = Array.isArray(val) ? val : Object.values(val);
+          if (list && list.length > 0) {
+            setAcademicNotices(list);
+            setLoadingAcademicNotices(false);
+            if (typeof window !== "undefined") {
+              localStorage.setItem("diu_cached_notices", JSON.stringify(list));
+            }
+          }
+        }
+      },
+      (err) => console.warn("Firebase academicNotices note:", err)
+    );
+    return () => unsub();
+  }, []);
+
+  // Sync to Firebase only if Firebase is empty (first initialization)
   useEffect(() => {
     if (selectedTopicId === "diu-notice" && academicNotices.length === 0) {
+      if (typeof window !== "undefined") {
+        const local = localStorage.getItem("diu_cached_notices");
+        if (local) {
+          try {
+            const parsed = JSON.parse(local);
+            if (Array.isArray(parsed) && parsed.length > 0) {
+              setAcademicNotices(parsed);
+              set(ref(db, "academicNotices"), parsed).catch(() => {});
+              return;
+            }
+          } catch (e) {}
+        }
+      }
+
       setLoadingAcademicNotices(true);
       fetch("https://webbackend.daffodilvarsity.edu.bd/api/v1/public/notice?per_page=35&page=1")
         .then((res) => res.json())
         .then((json) => {
           if (json && json.data) {
             setAcademicNotices(json.data);
+            set(ref(db, "academicNotices"), json.data).catch(console.error);
+            if (typeof window !== "undefined") {
+              localStorage.setItem("diu_cached_notices", JSON.stringify(json.data));
+            }
           }
         })
         .catch(console.error)
@@ -394,6 +436,7 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
     }
   }, [selectedTopicId, academicNotices.length]);
 
+  // Open Notice Detail: Cached in Firebase & LocalStorage, zero repeated API hits
   const handleOpenNoticeDetail = async (notice: Notice) => {
     setLoadingNoticeDetail(true);
     setSelectedNoticeDetail({
@@ -408,15 +451,51 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
       console.warn("View tracking error:", e);
     }
 
+    const cacheKey = `diu_notice_detail_${notice.slug || notice.id}`;
+    if (typeof window !== "undefined") {
+      const local = localStorage.getItem(cacheKey);
+      if (local) {
+        try {
+          const parsed = JSON.parse(local);
+          if (parsed && parsed.article_content) {
+            setSelectedNoticeDetail(parsed);
+            setLoadingNoticeDetail(false);
+            return;
+          }
+        } catch (e) {}
+      }
+    }
+
+    try {
+      const snap = await get(ref(db, `noticeDetails/${notice.id}`));
+      if (snap.exists()) {
+        const fbDetail = snap.val();
+        if (fbDetail && fbDetail.article_content) {
+          setSelectedNoticeDetail(fbDetail);
+          if (typeof window !== "undefined") {
+            localStorage.setItem(cacheKey, JSON.stringify(fbDetail));
+          }
+          setLoadingNoticeDetail(false);
+          return;
+        }
+      }
+    } catch (e) {
+      console.warn("Firebase notice detail check:", e);
+    }
+
     try {
       const res = await fetch(`https://webbackend.daffodilvarsity.edu.bd/api/v1/public/notice/${notice.slug}`);
       const json = await res.json();
       if (json && json.data) {
         setSelectedNoticeDetail(json.data);
+        set(ref(db, `noticeDetails/${notice.id}`), json.data).catch(console.error);
+        if (typeof window !== "undefined") {
+          localStorage.setItem(cacheKey, JSON.stringify(json.data));
+        }
       }
     } catch (e) {
       console.error("Notice detail error:", e);
-      toast.error("Could not load notice content from DIU CMS");
+      toast.error("Could not load notice description");
     } finally {
       setLoadingNoticeDetail(false);
     }
@@ -1692,25 +1771,32 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
                             <p className="leading-relaxed font-medium">{msg.text}</p>
                           </div>
                         ) : msg.noticeData ? (
-                          <div className="space-y-2 select-none">
-                            <p className="text-[13px] leading-relaxed font-medium text-foreground">
-                              📢 <span className="font-bold">Official Campus Notice Published:</span>
-                            </p>
-                            <CommunityNoticeCard
-                              notice={msg.noticeData}
-                              views={(msg.noticeData.view_counter || 0) + (noticeViews[msg.noticeData.id] || 0)}
-                              onOpenDetail={() => handleOpenNoticeDetail(msg.noticeData)}
-                            />
-                          </div>
+                          <CommunityNoticeCard
+                            notice={msg.noticeData}
+                            views={(msg.noticeData.view_counter || 0) + (noticeViews[msg.noticeData.id] || 0)}
+                            onOpenDetail={() => handleOpenNoticeDetail(msg.noticeData)}
+                          />
                         ) : msg.broadcastData ? (
-                          <div className="space-y-2 select-none">
-                            <p className="text-[13px] leading-relaxed font-medium text-foreground">
-                              📢 <span className="font-bold">DIU Sync Broadcast Alert:</span>
-                            </p>
-                            <CommunityBroadcastCard
-                              broadcast={msg.broadcastData}
-                            />
-                          </div>
+                          <CommunityBroadcastCard
+                            broadcast={msg.broadcastData}
+                            onOpenDetail={() => {
+                              setSelectedNoticeDetail({
+                                id: msg.broadcastData.id,
+                                title: msg.broadcastData.title,
+                                slug: "",
+                                view_counter: 0,
+                                notice_category: "Broadcast",
+                                department: "Campus Alert",
+                                create_at: new Date(msg.broadcastData.createdAt).toLocaleDateString([], {
+                                  month: "short",
+                                  day: "numeric",
+                                  year: "numeric",
+                                }),
+                                article_content: `<div class="space-y-3"><p class="text-base">${(msg.broadcastData.message || "").replace(/\n/g, '<br/>')}</p>${msg.broadcastData.link ? `<p><a href="${msg.broadcastData.link}" target="_blank" class="text-primary underline font-bold">Open Attachment Link</a></p>` : ''}</div>`,
+                                noticeFiles: msg.broadcastData.link ? [{ id: 1, file_title: "Attached Document", file_name: msg.broadcastData.link }] : [],
+                              });
+                            }}
+                          />
                         ) : msg.bloodRequest ? (
                           <CommunityBloodCard data={msg.bloodRequest} />
                         ) : msg.botData?.matchedDonors ? (

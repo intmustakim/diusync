@@ -5,7 +5,7 @@ import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Bell, Info, AlertTriangle, CheckCircle2, ArrowLeft, ArrowRight, Building2, FolderOpen, Eye, FileText, Download, Filter } from "lucide-react";
 import { useBroadcasts } from "@/lib/db";
-import { ref, onValue, set } from "firebase/database";
+import { ref, onValue, set, get } from "firebase/database";
 import { db } from "@/lib/firebase";
 import { cleanNoticeHtml, Notice, NoticeDetail, DEPARTMENTS } from "@/lib/notice-utils";
 
@@ -13,7 +13,6 @@ interface NotificationsDrawerProps {
   isOpen: boolean;
   onClose: () => void;
 }
-
 
 export function NotificationsDrawer({ isOpen, onClose }: NotificationsDrawerProps) {
   const { broadcasts, loading: broadcastsLoading } = useBroadcasts();
@@ -60,6 +59,23 @@ export function NotificationsDrawer({ isOpen, onClose }: NotificationsDrawerProp
   }, [isOpen, activeTab, departmentId]);
 
   const fetchNotices = async (deptId: string) => {
+    // 1. Check Firebase first if all departments
+    if (!deptId) {
+      try {
+        const snap = await get(ref(db, "academicNotices"));
+        if (snap.exists()) {
+          const val = snap.val();
+          const list: Notice[] = Array.isArray(val) ? val : Object.values(val);
+          if (list && list.length > 0) {
+            setNotices(list);
+            return;
+          }
+        }
+      } catch (e) {
+        console.warn("Firebase academicNotices read:", e);
+      }
+    }
+
     setLoadingNotices(true);
     try {
       const url = `https://webbackend.daffodilvarsity.edu.bd/api/v1/public/notice?per_page=15&page=1${
@@ -69,6 +85,9 @@ export function NotificationsDrawer({ isOpen, onClose }: NotificationsDrawerProp
       const json = await res.json();
       if (json.data) {
         setNotices(json.data);
+        if (!deptId) {
+          set(ref(db, "academicNotices"), json.data).catch(() => {});
+        }
       }
     } catch (e) {
       console.error(e);
@@ -89,11 +108,27 @@ export function NotificationsDrawer({ isOpen, onClose }: NotificationsDrawerProp
       console.error("View track error:", e);
     }
 
+    // 1. Check Firebase cache first
+    try {
+      const snap = await get(ref(db, `noticeDetails/${notice.id}`));
+      if (snap.exists()) {
+        const fbDetail = snap.val();
+        if (fbDetail && fbDetail.article_content) {
+          setSelectedNotice(fbDetail);
+          setLoadingDetail(false);
+          return;
+        }
+      }
+    } catch (e) {
+      console.warn("Firebase notice detail check:", e);
+    }
+
     try {
       const res = await fetch(`https://webbackend.daffodilvarsity.edu.bd/api/v1/public/notice/${notice.slug}`);
       const json = await res.json();
       if (json.data) {
         setSelectedNotice(json.data);
+        set(ref(db, `noticeDetails/${notice.id}`), json.data).catch(() => {});
       }
     } catch (e) {
       console.error(e);
