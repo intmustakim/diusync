@@ -87,7 +87,12 @@ import { CommunityPollCard } from "@/components/community/CommunityPollCard";
 import { TelegramPinnedBanner } from "@/components/community/TelegramPinnedBanner";
 import { soundEngine } from "@/lib/community-sounds";
 import { TopicSvgIcon, TOPIC_SVG_ICONS, getTopicIconDef } from "@/components/community/TopicIcon";
-import { CommunityNoticeFeed } from "@/components/community/CommunityNoticeFeed";
+import { CommunityNoticeCard, CommunityBroadcastCard } from "@/components/community/CommunityNoticeCard";
+import { cleanNoticeHtml, Notice, NoticeDetail } from "@/lib/notice-utils";
+import { useBroadcasts } from "@/lib/db";
+import { ref, onValue, set } from "firebase/database";
+import { db } from "@/lib/firebase";
+import { Calendar, Share2, FileText, Download, Building2, FolderOpen } from "lucide-react";
 
 // Telegram Name Colors based on string hash
 const NAME_COLORS = [
@@ -352,6 +357,71 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
   const [chatWallpaper, setChatWallpaper] = useState<"doodle" | "clean">("doodle");
   const typingTimerRef = useRef<NodeJS.Timeout | null>(null);
 
+  // DIU Notice Bot & Notification Sync State
+  const { broadcasts: syncBroadcasts } = useBroadcasts();
+  const [academicNotices, setAcademicNotices] = useState<Notice[]>([]);
+  const [loadingAcademicNotices, setLoadingAcademicNotices] = useState(false);
+  const [selectedNoticeDetail, setSelectedNoticeDetail] = useState<NoticeDetail | null>(null);
+  const [loadingNoticeDetail, setLoadingNoticeDetail] = useState(false);
+  const [noticeViews, setNoticeViews] = useState<Record<string, number>>({});
+
+  useEffect(() => {
+    const viewsRef = ref(db, "noticeViews");
+    const unsub = onValue(
+      viewsRef,
+      (snapshot) => {
+        if (snapshot.exists()) {
+          setNoticeViews(snapshot.val());
+        }
+      },
+      (err) => console.warn("Notice views note:", err)
+    );
+    return () => unsub();
+  }, []);
+
+  useEffect(() => {
+    if (selectedTopicId === "diu-notice" && academicNotices.length === 0) {
+      setLoadingAcademicNotices(true);
+      fetch("https://webbackend.daffodilvarsity.edu.bd/api/v1/public/notice?per_page=35&page=1")
+        .then((res) => res.json())
+        .then((json) => {
+          if (json && json.data) {
+            setAcademicNotices(json.data);
+          }
+        })
+        .catch(console.error)
+        .finally(() => setLoadingAcademicNotices(false));
+    }
+  }, [selectedTopicId, academicNotices.length]);
+
+  const handleOpenNoticeDetail = async (notice: Notice) => {
+    setLoadingNoticeDetail(true);
+    setSelectedNoticeDetail({
+      ...notice,
+      article_content: "",
+    });
+
+    try {
+      const currentViews = noticeViews[notice.id] || 0;
+      set(ref(db, `noticeViews/${notice.id}`), currentViews + 1).catch(console.error);
+    } catch (e) {
+      console.warn("View tracking error:", e);
+    }
+
+    try {
+      const res = await fetch(`https://webbackend.daffodilvarsity.edu.bd/api/v1/public/notice/${notice.slug}`);
+      const json = await res.json();
+      if (json && json.data) {
+        setSelectedNoticeDetail(json.data);
+      }
+    } catch (e) {
+      console.error("Notice detail error:", e);
+      toast.error("Could not load notice content from DIU CMS");
+    } finally {
+      setLoadingNoticeDetail(false);
+    }
+  };
+
   // Real-time bad-word & phishing safety check on message input
   const inputSafetyWarning = useMemo(() => {
     if (!inputText.trim() || isAdmin) return null;
@@ -382,9 +452,60 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
     return topics.find((t) => t.id === selectedTopicId) || topics[0] || null;
   }, [topics, selectedTopicId]);
 
-  // Filter messages for display (privacy filter & in-chat search)
+  // Filter messages for display (privacy filter, in-chat search & bot notice sync)
   const displayMessages = useMemo(() => {
     let list = messages;
+
+    // If selectedTopicId is "diu-notice", automatically synthesize bot messages from DIU notices & broadcasts
+    if (selectedTopicId === "diu-notice") {
+      const botMessages: CommunityMessage[] = [];
+
+      // 1. Add DIU Sync Broadcasts as bot messages
+      const activeBroadcasts = syncBroadcasts.filter((b) => b.active);
+      activeBroadcasts.forEach((b) => {
+        botMessages.push({
+          id: `broadcast-${b.id}`,
+          topicId: "diu-notice",
+          userId: "diu-sync-bot",
+          userName: "DIU Sync Bot",
+          userEmail: "bot@diu.edu.bd",
+          userPhoto: "https://api.dicebear.com/7.x/bottts/svg?seed=diusync-bot",
+          isBot: true,
+          text: b.title,
+          createdAt: b.createdAt || Date.now(),
+          broadcastData: b,
+        });
+      });
+
+      // 2. Add DIU Academic Notices as bot messages
+      academicNotices.forEach((n, idx) => {
+        const timeParsed = n.create_at ? new Date(n.create_at).getTime() : 0;
+        const msgTime = !isNaN(timeParsed) && timeParsed > 0
+          ? timeParsed
+          : Date.now() - (idx * 3600000);
+
+        botMessages.push({
+          id: `notice-${n.id}`,
+          topicId: "diu-notice",
+          userId: "diu-sync-bot",
+          userName: "DIU Sync Bot",
+          userEmail: "bot@diu.edu.bd",
+          userPhoto: "https://api.dicebear.com/7.x/bottts/svg?seed=diusync-bot",
+          isBot: true,
+          text: n.title,
+          createdAt: msgTime,
+          noticeData: n,
+        });
+      });
+
+      // Combine admin/manual messages with bot messages
+      const existingIds = new Set(messages.map((m) => m.id));
+      const newBotMessages = botMessages.filter((bm) => !existingIds.has(bm.id));
+
+      list = [...list, ...newBotMessages];
+      list.sort((a, b) => a.createdAt - b.createdAt);
+    }
+
     // Privacy filter: if targetUserId is set, only that user and admins see it
     list = list.filter((msg) => {
       if (msg.targetUserId) {
@@ -398,6 +519,15 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
     return list.filter((m) => {
       if (m.text.toLowerCase().includes(q)) return true;
       if (m.userName.toLowerCase().includes(q)) return true;
+      if (m.noticeData) {
+        if (m.noticeData.title?.toLowerCase().includes(q)) return true;
+        if (m.noticeData.department?.toLowerCase().includes(q)) return true;
+        if (m.noticeData.notice_category?.toLowerCase().includes(q)) return true;
+      }
+      if (m.broadcastData) {
+        if (m.broadcastData.title?.toLowerCase().includes(q)) return true;
+        if (m.broadcastData.message?.toLowerCase().includes(q)) return true;
+      }
       if (m.bloodRequest) {
         if (m.bloodRequest.bloodGroup.toLowerCase().includes(q)) return true;
         if (m.bloodRequest.hospital.toLowerCase().includes(q)) return true;
@@ -406,7 +536,7 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
       if (m.poll && m.poll.question.toLowerCase().includes(q)) return true;
       return false;
     });
-  }, [messages, inChatSearch, user, isAdmin]);
+  }, [messages, selectedTopicId, syncBroadcasts, academicNotices, inChatSearch, user, isAdmin]);
 
   // Scroll to bottom on new messages
   useEffect(() => {
@@ -1035,7 +1165,10 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
           ) : (
             filteredTopics.map((topic) => {
               const isSelected = selectedTopicId === topic.id;
-              const previewText = topic.lastMessage || topic.description || "No messages yet";
+              const previewText =
+                topic.id === "diu-notice" && academicNotices.length > 0
+                  ? `🤖 ${academicNotices[0].title}`
+                  : topic.lastMessage || topic.description || "No messages yet";
 
               return (
                 <div
@@ -1376,13 +1509,8 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
               </div>
             )}
 
-            {/* If Topic is diu-notice: Render Synchronized DIU Notice & Broadcast Feed */}
-            {selectedTopicId === "diu-notice" ? (
-              <CommunityNoticeFeed isAdmin={isAdmin} />
-            ) : (
-              <>
-                {/* Telegram Pinned Message Banner */}
-                <TelegramPinnedBanner
+            {/* Telegram Pinned Message Banner */}
+            <TelegramPinnedBanner
               pinnedMessageId={activeTopic.pinnedMessageId}
               pinnedMessageText={activeTopic.pinnedMessageText}
               pinnedMessageAuthor={activeTopic.pinnedMessageAuthor}
@@ -1421,14 +1549,16 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
               {/* System Announcement Badge */}
               <div className="flex justify-center my-1">
                 <div className="px-4 py-1.5 rounded-2xl bg-card/85 text-[12px] text-muted-foreground text-center max-w-sm border border-border/50 shadow-xs font-medium backdrop-blur-md">
-                  {activeTopic.isLocked
+                  {selectedTopicId === "diu-notice"
+                    ? "🤖 DIU Sync Bot automatically pushes all official DIU notices & campus alerts here"
+                    : activeTopic.isLocked
                     ? `This topic is restricted for broadcasts`
                     : `The topic "${activeTopic.icon} ${activeTopic.title}" is active`}
                 </div>
               </div>
 
               {/* Messages Feed */}
-              {messagesLoading ? (
+              {messagesLoading || (selectedTopicId === "diu-notice" && loadingAcademicNotices && displayMessages.length === 0) ? (
                 <div className="flex items-center justify-center py-10 text-muted-foreground">
                   <Loader2 className="h-6 w-6 animate-spin text-primary" />
                 </div>
@@ -1463,10 +1593,17 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
                     >
                       {/* Left Avatar for Incoming Messages */}
                       {!isMyMessage && (
-                        <Avatar className="w-8 h-8 rounded-full overflow-hidden shrink-0 self-end mb-0.5 shadow-xs border border-border/50 ring-2 ring-background">
-                          <AvatarImage src={avatarUrl} alt={msg.userName} />
+                        <Avatar className={`w-8 h-8 rounded-full overflow-hidden shrink-0 self-end mb-0.5 shadow-xs border ${
+                          msg.isBot || msg.userId === "diu-sync-bot"
+                            ? "border-cyan-500/50 bg-cyan-500/10 ring-2 ring-cyan-500/20"
+                            : "border-border/50 ring-2 ring-background"
+                        }`}>
+                          <AvatarImage
+                            src={msg.isBot || msg.userId === "diu-sync-bot" ? "https://api.dicebear.com/7.x/bottts/svg?seed=diusync-bot" : avatarUrl}
+                            alt={msg.userName}
+                          />
                           <AvatarFallback className="text-[10px] font-bold bg-muted text-muted-foreground">
-                            {msg.userName ? msg.userName.slice(0, 2).toUpperCase() : "U"}
+                            {msg.isBot || msg.userId === "diu-sync-bot" ? "🤖" : msg.userName ? msg.userName.slice(0, 2).toUpperCase() : "U"}
                           </AvatarFallback>
                         </Avatar>
                       )}
@@ -1491,11 +1628,15 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
                           <div className="flex items-center gap-2 mb-1.5">
                             <span
                               className="font-bold text-[13px] leading-none"
-                              style={{ color: nameColor }}
+                              style={{ color: msg.isBot || msg.userId === "diu-sync-bot" ? "#06b6d4" : nameColor }}
                             >
                               {msg.userName}
                             </span>
-                            {msg.isSystemNotice ? (
+                            {msg.isBot || msg.userId === "diu-sync-bot" ? (
+                              <Badge variant="outline" className="text-[10px] bg-cyan-500/15 border-cyan-500/30 text-cyan-700 dark:text-cyan-300 font-bold px-2 py-0.5 rounded-full gap-1 shadow-xs">
+                                🤖 DIU Sync Bot
+                              </Badge>
+                            ) : msg.isSystemNotice ? (
                               <Badge variant="destructive" className="text-[10px] font-bold px-1.5 py-0.5 rounded-full gap-1">
                                 🤖 System
                               </Badge>
@@ -1544,11 +1685,31 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
                           </div>
                         )}
 
-                        {/* Card Views: Blood Request, Matched Donors, Poll or Text */}
+                        {/* Card Views: Blood Request, Matched Donors, Poll, DIU Notice, Broadcast or Text */}
                         {msg.isSystemNotice && msg.noticeType === "moderation" ? (
                           <div className="flex items-start gap-2 text-rose-600 dark:text-rose-300 text-xs py-1">
                             <ShieldAlert className="h-4 w-4 text-rose-500 dark:text-rose-400 shrink-0 mt-0.5" />
                             <p className="leading-relaxed font-medium">{msg.text}</p>
+                          </div>
+                        ) : msg.noticeData ? (
+                          <div className="space-y-2 select-none">
+                            <p className="text-[13px] leading-relaxed font-medium text-foreground">
+                              📢 <span className="font-bold">Official Campus Notice Published:</span>
+                            </p>
+                            <CommunityNoticeCard
+                              notice={msg.noticeData}
+                              views={(msg.noticeData.view_counter || 0) + (noticeViews[msg.noticeData.id] || 0)}
+                              onOpenDetail={() => handleOpenNoticeDetail(msg.noticeData)}
+                            />
+                          </div>
+                        ) : msg.broadcastData ? (
+                          <div className="space-y-2 select-none">
+                            <p className="text-[13px] leading-relaxed font-medium text-foreground">
+                              📢 <span className="font-bold">DIU Sync Broadcast Alert:</span>
+                            </p>
+                            <CommunityBroadcastCard
+                              broadcast={msg.broadcastData}
+                            />
                           </div>
                         ) : msg.bloodRequest ? (
                           <CommunityBloodCard data={msg.bloodRequest} />
@@ -1944,8 +2105,6 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
               )}
             </div>
           </>
-        )}
-      </>
         ) : (
           /* Desktop Bento Empty State */
           <div className="flex-1 flex flex-col items-center justify-center p-6 text-center relative overflow-hidden">
@@ -2620,6 +2779,160 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
           }}
         />
       )}
+
+      {/* Notice Detail Responsive Dialog (Light & Dark Mode 100% adapted) */}
+      <Dialog
+        open={Boolean(selectedNoticeDetail)}
+        onOpenChange={(open) => !open && setSelectedNoticeDetail(null)}
+      >
+        <DialogContent className="max-w-3xl w-[95vw] max-h-[90vh] overflow-hidden flex flex-col p-0 rounded-3xl border-border/60 bg-card text-foreground shadow-2xl">
+          {/* Header */}
+          <div className="p-4 sm:p-6 border-b border-border/50 bg-muted/20 shrink-0">
+            <div className="flex items-center gap-2 text-xs font-bold text-primary mb-2">
+              <Bell className="w-4 h-4 animate-pulse" />
+              <span>DIU Official Academic Notice</span>
+              {selectedNoticeDetail?.create_at && (
+                <>
+                  <span className="text-muted-foreground">•</span>
+                  <span className="text-muted-foreground flex items-center gap-1 font-normal">
+                    <Calendar className="w-3.5 h-3.5" />
+                    {selectedNoticeDetail.create_at}
+                  </span>
+                </>
+              )}
+            </div>
+            <DialogTitle className="text-base sm:text-xl font-extrabold text-foreground leading-snug">
+              {selectedNoticeDetail?.title}
+            </DialogTitle>
+            <div className="flex flex-wrap items-center gap-2 mt-3 text-xs">
+              {selectedNoticeDetail?.department && (
+                <Badge variant="secondary" className="gap-1 font-semibold">
+                  <Building2 className="w-3 h-3 text-sky-500" />
+                  <span>{selectedNoticeDetail.department}</span>
+                </Badge>
+              )}
+              {selectedNoticeDetail?.notice_category && (
+                <Badge variant="outline" className="gap-1 font-semibold bg-amber-500/10 text-amber-700 dark:text-amber-300 border-amber-500/30">
+                  <FolderOpen className="w-3 h-3 text-amber-500" />
+                  <span>{selectedNoticeDetail.notice_category}</span>
+                </Badge>
+              )}
+              {selectedNoticeDetail && (
+                <Badge variant="outline" className="gap-1 font-semibold ml-auto text-muted-foreground">
+                  <Eye className="w-3 h-3 text-primary" />
+                  <span>
+                    {(selectedNoticeDetail.view_counter || 0) + (noticeViews[selectedNoticeDetail.id] || 0)} views
+                  </span>
+                </Badge>
+              )}
+            </div>
+          </div>
+
+          {/* Body Content */}
+          <div className="p-4 sm:p-6 overflow-y-auto flex-1 custom-scrollbar space-y-4">
+            {loadingNoticeDetail ? (
+              <div className="flex flex-col items-center justify-center py-16 gap-3 text-muted-foreground">
+                <Loader2 className="w-8 h-8 animate-spin text-primary" />
+                <p className="text-xs font-medium">Loading notice details from DIU server...</p>
+              </div>
+            ) : selectedNoticeDetail?.article_content ? (
+              <div
+                className="notice-article-content text-foreground text-sm leading-relaxed"
+                dangerouslySetInnerHTML={{
+                  __html: cleanNoticeHtml(selectedNoticeDetail.article_content),
+                }}
+              />
+            ) : (
+              <div className="text-center py-12 text-muted-foreground text-xs">
+                No description provided in this notice. Please check attachments below.
+              </div>
+            )}
+
+            {/* Attached Documents */}
+            {selectedNoticeDetail?.noticeFiles && selectedNoticeDetail.noticeFiles.length > 0 && (
+              <div className="mt-6 pt-4 border-t border-border/50 space-y-2">
+                <h4 className="text-xs font-bold text-muted-foreground uppercase tracking-wider flex items-center gap-1.5">
+                  <FileText className="w-3.5 h-3.5 text-primary" />
+                  <span>Attached Documents & Routine ({selectedNoticeDetail.noticeFiles.length})</span>
+                </h4>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  {selectedNoticeDetail.noticeFiles.map((file) => (
+                    <a
+                      key={file.id}
+                      href={file.file_name}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center justify-between gap-3 p-3 rounded-2xl bg-muted/40 hover:bg-muted/70 border border-border/50 text-xs transition-all group/file cursor-pointer"
+                    >
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <div className="w-8 h-8 rounded-xl bg-primary/10 flex items-center justify-center text-primary shrink-0 group-hover/file:bg-primary group-hover/file:text-primary-foreground transition-colors">
+                          <FileText className="w-4 h-4" />
+                        </div>
+                        <span className="font-semibold text-foreground truncate">
+                          {file.file_title}
+                        </span>
+                      </div>
+                      <span className="inline-flex items-center gap-1 font-bold text-primary shrink-0">
+                        <Download className="w-3.5 h-3.5" />
+                        Download
+                      </span>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* Footer Actions */}
+          <div className="p-3.5 sm:p-4 border-t border-border/50 bg-muted/20 flex items-center justify-between gap-2 shrink-0">
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => {
+                if (typeof window !== "undefined" && selectedNoticeDetail) {
+                  navigator.clipboard.writeText(
+                    `https://daffodilvarsity.edu.bd/notice/${selectedNoticeDetail.slug}`
+                  );
+                  toast.success("Notice link copied to clipboard");
+                }
+              }}
+              className="rounded-xl text-xs font-semibold gap-1.5"
+            >
+              <Share2 className="w-3.5 h-3.5" />
+              <span>Share Link</span>
+            </Button>
+            <div className="flex items-center gap-2">
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                onClick={() => setSelectedNoticeDetail(null)}
+                className="rounded-xl text-xs font-semibold"
+              >
+                Close
+              </Button>
+              {selectedNoticeDetail?.slug && (
+                <Button
+                  type="button"
+                  size="sm"
+                  asChild
+                  className="rounded-xl text-xs font-bold gap-1.5 shadow-sm"
+                >
+                  <a
+                    href={`https://daffodilvarsity.edu.bd/notice/${selectedNoticeDetail.slug}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span>Open on DIU Portal</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                </Button>
+              )}
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

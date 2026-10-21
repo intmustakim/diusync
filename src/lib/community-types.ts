@@ -77,6 +77,9 @@ export interface CommunityMessage {
     matchedDonors?: MatchedDonor[];
     bloodGroup?: string;
   };
+  noticeData?: any;
+  broadcastData?: any;
+  isBot?: boolean;
 }
 
 export interface CommunityMember {
