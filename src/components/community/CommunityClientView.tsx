@@ -58,6 +58,25 @@ import {
   DropdownMenuTrigger,
   DropdownMenuSeparator,
 } from "@/components/ui/dropdown-menu";
+import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Input } from "@/components/ui/input";
+import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+} from "@/components/ui/dialog";
+import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 import { motion, AnimatePresence } from "framer-motion";
 import { TelegramEmojiPicker } from "@/components/community/TelegramEmojiPicker";
@@ -854,29 +873,30 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
                 <div className="px-3 py-2 text-xs text-muted-foreground">
                   {user ? (
                     <div>
-                      <div className="flex items-center gap-2 mb-1.5">
-                        <img
-                          src={getUserAvatarUrl(user.photoURL, user.email, user.displayName)}
-                          alt="avatar"
-                          className="w-7 h-7 rounded-full object-cover"
-                        />
+                      <div className="flex items-center gap-2.5 mb-1.5">
+                        <Avatar className="w-8 h-8 rounded-full border border-border/50">
+                          <AvatarImage src={getUserAvatarUrl(user.photoURL, user.email, user.displayName)} alt="avatar" />
+                          <AvatarFallback className="text-[10px] font-bold bg-primary text-primary-foreground">
+                            {user.displayName?.slice(0, 2).toUpperCase() || "U"}
+                          </AvatarFallback>
+                        </Avatar>
                         <div className="min-w-0 flex-1">
                           <p className="font-semibold text-foreground truncate">{user.displayName || "User"}</p>
                           <p className="truncate text-[11px] opacity-80">{user.email}</p>
                         </div>
                       </div>
                       {isAdmin ? (
-                        <span className="inline-flex items-center gap-1 text-[10px] text-amber-600 dark:text-amber-400 font-bold mt-0.5">
+                        <Badge variant="outline" className="border-amber-500/40 bg-amber-500/15 text-amber-700 dark:text-amber-300 text-[10px] font-bold mt-0.5">
                           👑 Administrator
-                        </span>
+                        </Badge>
                       ) : isAuthorized ? (
-                        <span className="inline-flex items-center gap-1 text-[10px] text-emerald-600 dark:text-emerald-400 font-bold mt-0.5">
+                        <Badge variant="outline" className="border-emerald-500/40 bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-[10px] font-bold mt-0.5 gap-1">
                           <ShieldCheck className="h-3 w-3" /> DIU Verified
-                        </span>
+                        </Badge>
                       ) : (
-                        <span className="inline-flex items-center gap-1 text-[10px] text-amber-600 dark:text-amber-400 font-bold mt-0.5">
+                        <Badge variant="outline" className="border-amber-500/40 bg-amber-500/15 text-amber-600 dark:text-amber-400 text-[10px] font-bold mt-0.5 gap-1">
                           <AlertCircle className="h-3 w-3" /> Not a DIU Email
-                        </span>
+                        </Badge>
                       )}
                     </div>
                   ) : (
@@ -918,17 +938,21 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
 
         {/* Topics Search Bar */}
         <div className="px-3.5 py-2.5 shrink-0 border-b border-border/40">
-          <div className="relative flex items-center bg-muted/50 border border-border/40 rounded-2xl px-3.5 py-2 focus-within:ring-2 focus-within:ring-primary/40 focus-within:border-primary/50 transition-all">
-            <Search className="h-4 w-4 text-muted-foreground mr-2 shrink-0" />
-            <input
+          <div className="relative flex items-center">
+            <Search className="h-4 w-4 text-muted-foreground absolute left-3 pointer-events-none" />
+            <Input
               type="text"
               placeholder="Search topics..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-transparent text-xs sm:text-sm text-foreground placeholder:text-muted-foreground outline-none"
+              className="pl-9 pr-8 h-9 text-xs rounded-xl bg-muted/40 border-border/50 focus-visible:ring-primary/40 placeholder:text-muted-foreground"
             />
             {searchQuery && (
-              <button onClick={() => setSearchQuery("")} className="text-muted-foreground hover:text-foreground">
+              <button
+                type="button"
+                onClick={() => setSearchQuery("")}
+                className="absolute right-2.5 text-muted-foreground hover:text-foreground p-0.5 rounded-full hover:bg-muted cursor-pointer"
+              >
                 <X className="h-3.5 w-3.5" />
               </button>
             )}
@@ -945,14 +969,16 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
           ].map((cat) => {
             const isActive = topicCategory === cat.id;
             return (
-              <button
+              <Button
                 key={cat.id}
                 type="button"
+                variant={isActive ? "default" : "outline"}
+                size="sm"
                 onClick={() => setTopicCategory(cat.id as any)}
-                className={`px-2.5 py-1 rounded-full text-xs font-semibold shrink-0 transition-all flex items-center gap-1.5 cursor-pointer select-none ${
+                className={`h-7 px-3 rounded-full text-xs font-semibold shrink-0 gap-1.5 ${
                   isActive
-                    ? "bg-primary text-primary-foreground shadow-xs ring-1 ring-primary/40 scale-[1.02]"
-                    : "bg-muted/40 hover:bg-muted text-muted-foreground hover:text-foreground border border-border/40"
+                    ? "shadow-xs scale-[1.02]"
+                    : "border-border/50 bg-muted/30 hover:bg-muted text-muted-foreground hover:text-foreground"
                 }`}
               >
                 <span>{cat.label}</span>
@@ -960,15 +986,14 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
                   <span className="w-1.5 h-1.5 rounded-full bg-red-500 animate-pulse" />
                 )}
                 {cat.count !== undefined && (
-                  <span
-                    className={`text-[10px] px-1 rounded-full ${
-                      isActive ? "bg-white/20 text-white" : "bg-muted text-muted-foreground"
-                    }`}
+                  <Badge
+                    variant={isActive ? "secondary" : "outline"}
+                    className="text-[10px] h-4 px-1 rounded-full font-bold ml-0.5"
                   >
                     {cat.count}
-                  </span>
+                  </Badge>
                 )}
-              </button>
+              </Button>
             );
           })}
         </div>
@@ -1431,16 +1456,12 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
                     >
                       {/* Left Avatar for Incoming Messages */}
                       {!isMyMessage && (
-                        <div className="w-8 h-8 rounded-full overflow-hidden shrink-0 self-end mb-0.5 shadow-xs border border-border/50 bg-muted/60 ring-2 ring-background">
-                          <img
-                            src={avatarUrl}
-                            alt={msg.userName}
-                            className="w-full h-full object-cover"
-                            onError={(e) => {
-                              (e.target as HTMLImageElement).src = `https://ui-avatars.com/api/?name=${encodeURIComponent(msg.userName)}&background=2b5278&color=fff&bold=true`;
-                            }}
-                          />
-                        </div>
+                        <Avatar className="w-8 h-8 rounded-full overflow-hidden shrink-0 self-end mb-0.5 shadow-xs border border-border/50 ring-2 ring-background">
+                          <AvatarImage src={avatarUrl} alt={msg.userName} />
+                          <AvatarFallback className="text-[10px] font-bold bg-muted text-muted-foreground">
+                            {msg.userName ? msg.userName.slice(0, 2).toUpperCase() : "U"}
+                          </AvatarFallback>
+                        </Avatar>
                       )}
 
                       {/* Message Bubble with Desktop Right-Click & Mobile Long-Press */}
@@ -1468,21 +1489,21 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
                               {msg.userName}
                             </span>
                             {msg.isSystemNotice ? (
-                              <span className="text-[10px] bg-rose-500/20 text-rose-600 dark:text-rose-300 font-bold px-1.5 py-0.5 rounded-full border border-rose-500/30 flex items-center gap-1">
+                              <Badge variant="destructive" className="text-[10px] font-bold px-1.5 py-0.5 rounded-full gap-1">
                                 🤖 System
-                              </span>
+                              </Badge>
                             ) : msg.isAdmin ? (
-                              <span className="text-[10px] bg-gradient-to-r from-amber-500/20 to-orange-500/20 text-amber-700 dark:text-amber-300 font-bold px-2 py-0.5 rounded-full border border-amber-500/40 flex items-center gap-1 shadow-xs">
+                              <Badge variant="outline" className="text-[10px] bg-amber-500/15 border-amber-500/40 text-amber-700 dark:text-amber-300 font-bold px-2 py-0.5 rounded-full gap-1 shadow-xs">
                                 👑 Admin
-                              </span>
+                              </Badge>
                             ) : msg.isFaculty ? (
-                              <span className="text-[10px] bg-gradient-to-r from-blue-500/15 to-indigo-500/15 text-blue-700 dark:text-indigo-300 font-bold px-2 py-0.5 rounded-full border border-blue-500/30 flex items-center gap-1 shadow-xs">
+                              <Badge variant="outline" className="text-[10px] bg-blue-500/15 border-blue-500/30 text-blue-700 dark:text-indigo-300 font-bold px-2 py-0.5 rounded-full gap-1 shadow-xs">
                                 <GraduationCap className="h-2.5 w-2.5" /> Faculty
-                              </span>
+                              </Badge>
                             ) : (
-                              <span className="text-[10px] bg-muted/70 text-muted-foreground font-semibold px-2 py-0.5 rounded-full border border-border/50">
+                              <Badge variant="secondary" className="text-[10px] font-semibold px-2 py-0.5 rounded-full">
                                 DIU Student
-                              </span>
+                              </Badge>
                             )}
                           </div>
                         )}
@@ -1580,16 +1601,12 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
 
                       {/* Right Avatar for My Own Messages */}
                       {isMyMessage && (
-                        <div className="w-8 h-8 rounded-full overflow-hidden shrink-0 self-end mb-0.5 shadow-xs border border-primary/30 bg-primary/20 ring-2 ring-background">
-                          <img
-                            src={avatarUrl}
-                            alt="Me"
-                            className="w-full h-full object-cover"
-                            onError={(e) => {
-                              (e.target as HTMLImageElement).src = `https://ui-avatars.com/api/?name=${encodeURIComponent(msg.userName)}&background=2b5278&color=fff&bold=true`;
-                            }}
-                          />
-                        </div>
+                        <Avatar className="w-8 h-8 rounded-full overflow-hidden shrink-0 self-end mb-0.5 shadow-xs border border-primary/30 ring-2 ring-background">
+                          <AvatarImage src={avatarUrl} alt="Me" />
+                          <AvatarFallback className="text-[10px] font-bold bg-primary text-primary-foreground">
+                            ME
+                          </AvatarFallback>
+                        </Avatar>
                       )}
                     </div>
                   );
@@ -1601,18 +1618,31 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
             {/* Floating Scroll to Bottom Button */}
             <AnimatePresence>
               {showScrollBottom && (
-                <motion.button
+                <motion.div
                   initial={{ opacity: 0, scale: 0.8, y: 10 }}
                   animate={{ opacity: 1, scale: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.8, y: 10 }}
                   transition={{ duration: 0.15 }}
-                  type="button"
-                  onClick={() => messagesEndRef.current?.scrollIntoView({ behavior: "smooth" })}
-                  className="absolute bottom-24 right-4 sm:right-6 z-30 w-10 h-10 rounded-full bg-card/90 dark:bg-card/85 backdrop-blur-xl border border-border/70 shadow-lift flex items-center justify-center text-foreground hover:text-primary hover:border-primary/40 transition-all hover:scale-105 active:scale-95 group cursor-pointer"
-                  title="Scroll to latest messages"
+                  className="absolute bottom-24 right-4 sm:right-6 z-30"
                 >
-                  <ChevronDown className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
-                </motion.button>
+                  <TooltipProvider>
+                    <Tooltip>
+                      <TooltipTrigger asChild>
+                        <Button
+                          size="icon"
+                          variant="outline"
+                          onClick={() => messagesEndRef.current?.scrollIntoView({ behavior: "smooth" })}
+                          className="w-10 h-10 rounded-full bg-card/90 dark:bg-card/85 backdrop-blur-xl border border-border/70 shadow-lift hover:scale-105 active:scale-95 cursor-pointer"
+                        >
+                          <ChevronDown className="w-5 h-5 text-muted-foreground hover:text-primary transition-colors" />
+                        </Button>
+                      </TooltipTrigger>
+                      <TooltipContent side="left">
+                        <p className="text-xs">Scroll to latest</p>
+                      </TooltipContent>
+                    </Tooltip>
+                  </TooltipProvider>
+                </motion.div>
               )}
             </AnimatePresence>
 
@@ -1803,44 +1833,70 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
                           onChange={handleFileChange}
                           className="hidden"
                         />
-                        <button
-                          type="button"
-                          onClick={() => fileInputRef.current?.click()}
-                          className="p-2 text-muted-foreground hover:text-foreground hover:bg-muted/60 rounded-xl transition-colors shrink-0"
-                          title="Attach image"
-                          disabled={isUploading || isSending}
-                        >
-                          <Paperclip className="h-5 w-5" />
-                        </button>
+                        <TooltipProvider>
+                          <Tooltip>
+                            <TooltipTrigger asChild>
+                              <Button
+                                type="button"
+                                variant="ghost"
+                                size="icon"
+                                onClick={() => fileInputRef.current?.click()}
+                                className="h-9 w-9 text-muted-foreground hover:text-foreground rounded-xl shrink-0"
+                                disabled={isUploading || isSending}
+                              >
+                                <Paperclip className="h-4 w-4" />
+                              </Button>
+                            </TooltipTrigger>
+                            <TooltipContent side="top">
+                              <p className="text-xs">Attach image</p>
+                            </TooltipContent>
+                          </Tooltip>
+                        </TooltipProvider>
 
                         {/* Emoji Toggle */}
-                        <button
-                          type="button"
-                          onClick={() => setShowEmojiPicker(!showEmojiPicker)}
-                          className={`p-2 rounded-xl transition-colors shrink-0 ${
-                            showEmojiPicker
-                              ? "text-primary bg-primary/10 border border-primary/20"
-                              : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
-                          }`}
-                          title="Insert emoji"
-                        >
-                          <Smile className="h-5 w-5" />
-                        </button>
+                        <TooltipProvider>
+                          <Tooltip>
+                            <TooltipTrigger asChild>
+                              <Button
+                                type="button"
+                                variant={showEmojiPicker ? "secondary" : "ghost"}
+                                size="icon"
+                                onClick={() => setShowEmojiPicker(!showEmojiPicker)}
+                                className="h-9 w-9 rounded-xl shrink-0"
+                              >
+                                <Smile className="h-4 w-4" />
+                              </Button>
+                            </TooltipTrigger>
+                            <TooltipContent side="top">
+                              <p className="text-xs">Emoji & stickers</p>
+                            </TooltipContent>
+                          </Tooltip>
+                        </TooltipProvider>
 
                         {/* Poll Button */}
-                        <button
-                          type="button"
-                          onClick={() => setIsPollModalOpen(true)}
-                          className="p-2 text-muted-foreground hover:text-primary hover:bg-muted/60 rounded-xl transition-colors shrink-0"
-                          title="Create Community Poll"
-                          disabled={isUploading || isSending}
-                        >
-                          <BarChart3 className="h-5 w-5" />
-                        </button>
+                        <TooltipProvider>
+                          <Tooltip>
+                            <TooltipTrigger asChild>
+                              <Button
+                                type="button"
+                                variant="ghost"
+                                size="icon"
+                                onClick={() => setIsPollModalOpen(true)}
+                                className="h-9 w-9 text-muted-foreground hover:text-primary rounded-xl shrink-0"
+                                disabled={isUploading || isSending}
+                              >
+                                <BarChart3 className="h-4 w-4" />
+                              </Button>
+                            </TooltipTrigger>
+                            <TooltipContent side="top">
+                              <p className="text-xs">Create poll</p>
+                            </TooltipContent>
+                          </Tooltip>
+                        </TooltipProvider>
 
                         {/* Text Input Pill */}
-                        <div className="flex-1 min-w-0 bg-muted/50 border border-border/50 rounded-2xl px-4 py-2 flex items-center focus-within:ring-2 focus-within:ring-primary/40 focus-within:border-primary/50 transition-all">
-                          <input
+                        <div className="flex-1 min-w-0">
+                          <Input
                             type="text"
                             value={inputText}
                             onChange={(e) => {
@@ -1856,28 +1912,24 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
                             onKeyDown={handleKeyDown}
                             placeholder={replyTarget ? `Reply to ${replyTarget.userName}...` : "Write a message..."}
                             disabled={isSending || isUploading}
-                            className="w-full bg-transparent text-[14px] text-foreground placeholder:text-muted-foreground outline-none"
+                            className="h-10 text-xs sm:text-sm rounded-2xl bg-muted/40 border-border/50 focus-visible:ring-primary/40 focus-visible:border-primary/50 px-4 placeholder:text-muted-foreground"
                           />
                         </div>
 
                         {/* Send Button */}
-                        <button
+                        <Button
                           type="button"
+                          size="icon"
                           onClick={handleSend}
                           disabled={isSending || isUploading || (!inputText.trim() && !selectedFile)}
-                          className={`w-10 h-10 rounded-xl flex items-center justify-center transition-all shadow-xs shrink-0 ${
-                            inputText.trim() || selectedFile
-                              ? "bg-primary hover:bg-primary/90 active:scale-95 text-primary-foreground cursor-pointer shadow-md"
-                              : "bg-muted/60 text-muted-foreground/40 cursor-not-allowed"
-                          }`}
-                          title="Send message"
+                          className="h-10 w-10 rounded-2xl shadow-md shrink-0 cursor-pointer"
                         >
                           {isSending || isUploading ? (
                             <Loader2 className="h-4 w-4 animate-spin" />
                           ) : (
                             <Send className="h-4 w-4 ml-0.5" />
                           )}
-                        </button>
+                        </Button>
                       </div>
                     </>
                   )}
@@ -1894,20 +1946,20 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
             </div>
 
             {/* Premium Bento Card */}
-            <div className="relative max-w-lg w-full p-6 sm:p-8 rounded-3xl bg-card/85 dark:bg-card/40 backdrop-blur-2xl border border-border/60 shadow-lift flex flex-col items-center text-center animate-in fade-in zoom-in-95 duration-300">
+            <Card className="relative max-w-lg w-full p-6 sm:p-8 rounded-3xl bg-card/85 dark:bg-card/40 backdrop-blur-2xl border-border/60 shadow-lift flex flex-col items-center text-center animate-in fade-in zoom-in-95 duration-300">
               {/* Badge */}
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-bold mb-4">
+              <Badge variant="outline" className="px-3.5 py-1.5 rounded-full bg-primary/10 border-primary/20 text-primary text-xs font-bold mb-4 gap-1.5">
                 <Sparkles className="w-3.5 h-3.5 animate-pulse" />
                 <span>DIU Sync Community Hub</span>
-              </div>
+              </Badge>
 
               {/* Title & Description */}
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-foreground tracking-tight mb-2">
+              <CardTitle className="text-2xl sm:text-3xl font-extrabold text-foreground tracking-tight mb-2">
                 Join the Campus Conversation
-              </h2>
-              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed max-w-sm mb-6">
+              </CardTitle>
+              <CardDescription className="text-xs sm:text-sm text-muted-foreground leading-relaxed max-w-sm mb-6">
                 Connect with Daffodil International University students and faculty in real-time. Pick a channel below to get started:
-              </p>
+              </CardDescription>
 
               {/* 3 Interactive Quick Launch Cards */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 w-full mb-6">
@@ -2003,7 +2055,7 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
                   <span className="text-[10px] text-muted-foreground">Polls & Blood</span>
                 </div>
               </div>
-            </div>
+            </Card>
           </div>
         )}
       </main>
@@ -2267,297 +2319,276 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
       {/* =========================================================================
           CREATE NEW TOPIC MODAL (Admin Only)
          ========================================================================= */}
-      <AnimatePresence>
-        {newTopicModal.isOpen && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              className="w-full max-w-lg bg-card border border-border/60 rounded-3xl shadow-lift p-6 text-foreground max-h-[90vh] overflow-y-auto custom-scrollbar"
-            >
-              <div className="flex items-center justify-between mb-4">
-                <div className="flex items-center gap-2.5">
-                  <div className="w-10 h-10 rounded-2xl bg-primary/15 flex items-center justify-center text-primary">
-                    <Layers className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <h3 className="text-base font-bold text-foreground leading-tight">Create New Topic</h3>
-                    <p className="text-xs text-muted-foreground leading-tight">
-                      Add a discussion category to the DIU Community
-                    </p>
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setShowTopicEmojiPicker(false);
-                    setNewTopicModal((prev) => ({ ...prev, isOpen: false }));
-                  }}
-                  className="p-1.5 text-muted-foreground hover:text-foreground rounded-full hover:bg-muted/60 transition-colors"
-                >
-                  <X className="h-4 w-4" />
-                </button>
+      <Dialog
+        open={newTopicModal.isOpen}
+        onOpenChange={(open) => {
+          if (!open) {
+            setShowTopicEmojiPicker(false);
+          }
+          setNewTopicModal((prev) => ({ ...prev, isOpen: open }));
+        }}
+      >
+        <DialogContent className="sm:max-w-lg max-h-[90vh] overflow-y-auto custom-scrollbar p-6 rounded-3xl border-border/60 bg-card text-foreground">
+          <DialogHeader className="space-y-1.5 pb-2">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-2xl bg-primary/15 flex items-center justify-center text-primary shrink-0">
+                <Layers className="h-5 w-5" />
               </div>
+              <div className="text-left">
+                <DialogTitle className="text-lg font-bold">Create New Topic</DialogTitle>
+                <DialogDescription className="text-xs text-muted-foreground">
+                  Add a discussion category to the DIU Community
+                </DialogDescription>
+              </div>
+            </div>
+          </DialogHeader>
 
-              {/* Title & Icon Inputs */}
-              <div className="space-y-3.5 mb-4">
+          {/* Title & Icon Inputs */}
+          <div className="space-y-4 my-2">
+            <div className="space-y-1.5">
+              <Label className="text-xs text-muted-foreground uppercase font-bold tracking-wider">
+                Topic Title *
+              </Label>
+              <Input
+                type="text"
+                value={newTopicModal.title}
+                onChange={(e) =>
+                  setNewTopicModal((prev) => ({ ...prev, title: e.target.value }))
+                }
+                placeholder="e.g. Blood Donation, Midterm Resources, Career"
+                className="h-10 text-sm rounded-xl bg-muted/40 border-border/50 focus-visible:ring-primary/40"
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label className="text-xs text-muted-foreground uppercase font-bold tracking-wider">
+                Topic SVG Icon
+              </Label>
+
+              {/* Selected Icon Highlight Preview */}
+              <div className="flex items-center gap-3 p-3 rounded-2xl bg-muted/40 border border-border/50">
+                <div className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 shadow-xs ${getTopicIconDef(newTopicModal.icon).bgClass}`}>
+                  <TopicSvgIcon icon={newTopicModal.icon} size="lg" />
+                </div>
                 <div>
-                  <label className="text-xs text-muted-foreground uppercase font-bold block mb-1.5">
-                    Topic Title *
-                  </label>
-                  <input
-                    type="text"
-                    value={newTopicModal.title}
-                    onChange={(e) =>
-                      setNewTopicModal((prev) => ({ ...prev, title: e.target.value }))
-                    }
-                    placeholder="e.g. Blood Donation, Midterm Resources, Career"
-                    className="w-full bg-muted/50 border border-border/50 text-sm text-foreground px-4 py-2.5 rounded-xl outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary/50 transition-all"
-                  />
-                </div>
-
-                <div>
-                  <label className="text-xs text-muted-foreground uppercase font-bold block mb-1.5">
-                    Topic SVG Icon
-                  </label>
-
-                  {/* Selected Icon Highlight Preview */}
-                  <div className="flex items-center gap-3 p-3 rounded-2xl bg-muted/40 border border-border/50 mb-2.5">
-                    <div className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 shadow-xs ${getTopicIconDef(newTopicModal.icon).bgClass}`}>
-                      <TopicSvgIcon icon={newTopicModal.icon} size="lg" />
-                    </div>
-                    <div>
-                      <p className="text-sm font-bold text-foreground">{getTopicIconDef(newTopicModal.icon).name}</p>
-                      <p className="text-[11px] text-muted-foreground">Vector SVG Channel Icon</p>
-                    </div>
-                  </div>
-
-                  {/* SVG Icon Selector Grid */}
-                  <div className="grid grid-cols-4 gap-2 max-h-48 overflow-y-auto custom-scrollbar p-1">
-                    {TOPIC_SVG_ICONS.map((item) => {
-                      const IconComp = item.icon;
-                      const isSelected = newTopicModal.icon === item.id;
-                      return (
-                        <button
-                          key={item.id}
-                          type="button"
-                          onClick={() => setNewTopicModal((prev) => ({ ...prev, icon: item.id }))}
-                          className={`p-2.5 rounded-2xl flex flex-col items-center justify-center gap-1.5 border transition-all text-center ${
-                            isSelected
-                              ? "bg-primary/15 border-primary text-primary scale-105 shadow-xs"
-                              : "bg-muted/40 border-border/40 hover:bg-muted/70 hover:border-primary/40"
-                          }`}
-                        >
-                          <div className={`w-8 h-8 rounded-xl flex items-center justify-center ${item.bgClass}`}>
-                            <IconComp className={`w-4 h-4 ${item.colorClass}`} />
-                          </div>
-                          <span className="text-[10px] font-semibold text-foreground truncate w-full">
-                            {item.name}
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                <div>
-                  <label className="text-xs text-muted-foreground uppercase font-bold block mb-1.5">
-                    Description
-                  </label>
-                  <input
-                    type="text"
-                    value={newTopicModal.description}
-                    onChange={(e) =>
-                      setNewTopicModal((prev) => ({ ...prev, description: e.target.value }))
-                    }
-                    placeholder="Brief info about this topic"
-                    className="w-full bg-muted/50 border border-border/50 text-sm text-foreground px-4 py-2.5 rounded-xl outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary/50 transition-all"
-                  />
+                  <p className="text-sm font-bold text-foreground">{getTopicIconDef(newTopicModal.icon).name}</p>
+                  <p className="text-[11px] text-muted-foreground">Vector SVG Channel Icon</p>
                 </div>
               </div>
 
-              {/* Toggles (Pinned, Locked, Private) */}
-              <div className="space-y-2 mb-5 p-3.5 rounded-2xl bg-muted/40 border border-border/50 text-xs text-foreground">
-                <label className="flex items-center justify-between cursor-pointer">
-                  <div className="flex items-center gap-2">
-                    <Pin className="h-4 w-4 text-amber-500" />
-                    <span>Pin to top of topic list</span>
-                  </div>
-                  <input
-                    type="checkbox"
-                    checked={newTopicModal.isPinned}
-                    onChange={(e) =>
-                      setNewTopicModal((prev) => ({ ...prev, isPinned: e.target.checked }))
-                    }
-                    className="rounded accent-primary w-4 h-4 cursor-pointer"
-                  />
-                </label>
-
-                <label className="flex items-center justify-between cursor-pointer">
-                  <div className="flex items-center gap-2">
-                    <Lock className="h-4 w-4 text-rose-500" />
-                    <span>Lock topic (Only admins can post)</span>
-                  </div>
-                  <input
-                    type="checkbox"
-                    checked={newTopicModal.isLocked}
-                    onChange={(e) =>
-                      setNewTopicModal((prev) => ({ ...prev, isLocked: e.target.checked }))
-                    }
-                    className="rounded accent-primary w-4 h-4 cursor-pointer"
-                  />
-                </label>
-
-                <label className="flex items-center justify-between cursor-pointer">
-                  <div className="flex items-center gap-2">
-                    <EyeOff className="h-4 w-4 text-purple-500" />
-                    <span>Private topic (Only admins can view)</span>
-                  </div>
-                  <input
-                    type="checkbox"
-                    checked={newTopicModal.isPrivate}
-                    onChange={(e) =>
-                      setNewTopicModal((prev) => ({ ...prev, isPrivate: e.target.checked }))
-                    }
-                    className="rounded accent-primary w-4 h-4 cursor-pointer"
-                  />
-                </label>
+              {/* SVG Icon Selector Grid */}
+              <div className="grid grid-cols-4 gap-2 max-h-44 overflow-y-auto custom-scrollbar p-1">
+                {TOPIC_SVG_ICONS.map((item) => {
+                  const IconComp = item.icon;
+                  const isSelected = newTopicModal.icon === item.id;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      onClick={() => setNewTopicModal((prev) => ({ ...prev, icon: item.id }))}
+                      className={`p-2.5 rounded-2xl flex flex-col items-center justify-center gap-1.5 border transition-all text-center cursor-pointer ${
+                        isSelected
+                          ? "bg-primary/15 border-primary text-primary scale-105 shadow-xs"
+                          : "bg-muted/40 border-border/40 hover:bg-muted/70 hover:border-primary/40"
+                      }`}
+                    >
+                      <div className={`w-8 h-8 rounded-xl flex items-center justify-center ${item.bgClass}`}>
+                        <IconComp className={`w-4 h-4 ${item.colorClass}`} />
+                      </div>
+                      <span className="text-[10px] font-semibold text-foreground truncate w-full">
+                        {item.name}
+                      </span>
+                    </button>
+                  );
+                })}
               </div>
+            </div>
 
-              {/* Action Buttons */}
-              <div className="flex items-center justify-end gap-2.5">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setShowTopicEmojiPicker(false);
-                    setNewTopicModal((prev) => ({ ...prev, isOpen: false }));
-                  }}
-                  className="px-4 py-2 text-xs font-semibold text-muted-foreground hover:text-foreground rounded-xl hover:bg-muted/60 transition-colors"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="button"
-                  onClick={handleCreateNewTopic}
-                  className="px-4 py-2 text-xs font-bold text-primary-foreground rounded-xl bg-primary hover:bg-primary/90 transition-all shadow-md flex items-center gap-1.5 cursor-pointer"
-                >
-                  <Plus className="h-4 w-4" />
-                  <span>Create Topic</span>
-                </button>
-              </div>
-            </motion.div>
+            <div className="space-y-1.5">
+              <Label className="text-xs text-muted-foreground uppercase font-bold tracking-wider">
+                Description
+              </Label>
+              <Input
+                type="text"
+                value={newTopicModal.description}
+                onChange={(e) =>
+                  setNewTopicModal((prev) => ({ ...prev, description: e.target.value }))
+                }
+                placeholder="Brief info about this topic"
+                className="h-10 text-sm rounded-xl bg-muted/40 border-border/50 focus-visible:ring-primary/40"
+              />
+            </div>
           </div>
-        )}
-      </AnimatePresence>
+
+          {/* Toggles (Pinned, Locked, Private) */}
+          <div className="space-y-2.5 my-2 p-3.5 rounded-2xl bg-muted/40 border border-border/50 text-xs text-foreground">
+            <label className="flex items-center justify-between cursor-pointer">
+              <div className="flex items-center gap-2">
+                <Pin className="h-4 w-4 text-amber-500" />
+                <span className="font-medium">Pin to top of topic list</span>
+              </div>
+              <input
+                type="checkbox"
+                checked={newTopicModal.isPinned}
+                onChange={(e) =>
+                  setNewTopicModal((prev) => ({ ...prev, isPinned: e.target.checked }))
+                }
+                className="rounded accent-primary w-4 h-4 cursor-pointer"
+              />
+            </label>
+
+            <label className="flex items-center justify-between cursor-pointer">
+              <div className="flex items-center gap-2">
+                <Lock className="h-4 w-4 text-rose-500" />
+                <span className="font-medium">Lock topic (Only admins can post)</span>
+              </div>
+              <input
+                type="checkbox"
+                checked={newTopicModal.isLocked}
+                onChange={(e) =>
+                  setNewTopicModal((prev) => ({ ...prev, isLocked: e.target.checked }))
+                }
+                className="rounded accent-primary w-4 h-4 cursor-pointer"
+              />
+            </label>
+
+            <label className="flex items-center justify-between cursor-pointer">
+              <div className="flex items-center gap-2">
+                <EyeOff className="h-4 w-4 text-purple-500" />
+                <span className="font-medium">Private topic (Only admins can view)</span>
+              </div>
+              <input
+                type="checkbox"
+                checked={newTopicModal.isPrivate}
+                onChange={(e) =>
+                  setNewTopicModal((prev) => ({ ...prev, isPrivate: e.target.checked }))
+                }
+                className="rounded accent-primary w-4 h-4 cursor-pointer"
+              />
+            </label>
+          </div>
+
+          {/* Action Buttons */}
+          <div className="flex items-center justify-end gap-2.5 pt-3">
+            <Button
+              type="button"
+              variant="ghost"
+              onClick={() => {
+                setShowTopicEmojiPicker(false);
+                setNewTopicModal((prev) => ({ ...prev, isOpen: false }));
+              }}
+              className="rounded-xl text-xs font-semibold"
+            >
+              Cancel
+            </Button>
+            <Button
+              type="button"
+              onClick={handleCreateNewTopic}
+              className="rounded-xl text-xs font-bold gap-1.5 shadow-md"
+            >
+              <Plus className="h-4 w-4" />
+              <span>Create Topic</span>
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
 
       {/* =========================================================================
           RESTRICTION MODAL (Admin Time-Wise Mute/Ban)
          ========================================================================= */}
-      <AnimatePresence>
-        {restrictModal.isOpen && restrictModal.targetUser && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              className="w-full max-w-md bg-card border border-border/60 rounded-3xl shadow-lift p-6 text-foreground"
-            >
-              <div className="flex items-center justify-between mb-4">
-                <div className="flex items-center gap-2.5">
-                  <div className="w-10 h-10 rounded-2xl bg-amber-500/15 flex items-center justify-center text-amber-500">
-                    <UserX className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <h3 className="text-base font-bold text-foreground leading-tight">Restrict User</h3>
-                    <p className="text-xs text-muted-foreground leading-tight">
-                      {restrictModal.targetUser.userName} ({restrictModal.targetUser.userEmail})
-                    </p>
-                  </div>
-                </div>
+      <Dialog
+        open={restrictModal.isOpen && Boolean(restrictModal.targetUser)}
+        onOpenChange={(open) => setRestrictModal((prev) => ({ ...prev, isOpen: open }))}
+      >
+        <DialogContent className="sm:max-w-md p-6 rounded-3xl border-border/60 bg-card text-foreground">
+          <DialogHeader className="space-y-1.5 pb-2">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-2xl bg-amber-500/15 flex items-center justify-center text-amber-500 shrink-0">
+                <UserX className="h-5 w-5" />
+              </div>
+              <div className="text-left">
+                <DialogTitle className="text-lg font-bold">Restrict User</DialogTitle>
+                <DialogDescription className="text-xs text-muted-foreground truncate max-w-[260px]">
+                  {restrictModal.targetUser?.userName} ({restrictModal.targetUser?.userEmail})
+                </DialogDescription>
+              </div>
+            </div>
+          </DialogHeader>
+
+          {/* Time Duration Selection */}
+          <div className="space-y-2.5 my-2">
+            <Label className="text-xs text-muted-foreground uppercase font-bold tracking-wider">
+              Restriction Duration
+            </Label>
+            <div className="grid grid-cols-2 gap-2">
+              {[
+                { label: "1 Hour", value: 60 },
+                { label: "24 Hours (1 Day)", value: 1440 },
+                { label: "7 Days", value: 10080 },
+                { label: "Permanent Ban", value: -1 },
+                { label: "Lift Restriction (Unmute)", value: 0 },
+              ].map((option) => (
                 <button
+                  key={option.value}
                   type="button"
-                  onClick={() => setRestrictModal((prev) => ({ ...prev, isOpen: false }))}
-                  className="p-1.5 text-muted-foreground hover:text-foreground rounded-full hover:bg-muted/60 transition-colors"
-                >
-                  <X className="h-4 w-4" />
-                </button>
-              </div>
-
-              {/* Time Duration Selection */}
-              <div className="mb-4">
-                <label className="text-xs text-muted-foreground uppercase font-bold block mb-2">
-                  Restriction Duration
-                </label>
-                <div className="grid grid-cols-2 gap-2">
-                  {[
-                    { label: "1 Hour", value: 60 },
-                    { label: "24 Hours (1 Day)", value: 1440 },
-                    { label: "7 Days", value: 10080 },
-                    { label: "Permanent Ban", value: -1 },
-                    { label: "Lift Restriction (Unmute)", value: 0 },
-                  ].map((option) => (
-                    <button
-                      key={option.value}
-                      type="button"
-                      onClick={() =>
-                        setRestrictModal((prev) => ({ ...prev, durationMinutes: option.value }))
-                      }
-                      className={`p-2.5 rounded-xl text-xs font-semibold border transition-all text-left ${
-                        restrictModal.durationMinutes === option.value
-                          ? "bg-primary text-primary-foreground border-primary shadow-xs"
-                          : option.value === 0
-                          ? "bg-muted/40 text-emerald-600 dark:text-emerald-400 border-emerald-500/30 hover:bg-emerald-500/10"
-                          : "bg-muted/40 text-muted-foreground border-border/40 hover:text-foreground hover:bg-muted/70"
-                      }`}
-                    >
-                      {option.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {/* Reason */}
-              <div className="mb-5">
-                <label className="text-xs text-muted-foreground uppercase font-bold block mb-1.5">
-                  Reason (Optional)
-                </label>
-                <input
-                  type="text"
-                  value={restrictModal.reason}
-                  onChange={(e) =>
-                    setRestrictModal((prev) => ({ ...prev, reason: e.target.value }))
+                  onClick={() =>
+                    setRestrictModal((prev) => ({ ...prev, durationMinutes: option.value }))
                   }
-                  placeholder="e.g. Spam, offensive language, or rule violation"
-                  className="w-full bg-muted/50 border border-border/50 text-sm text-foreground px-4 py-2.5 rounded-xl outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary/50 transition-all"
-                />
-              </div>
-
-              {/* Buttons */}
-              <div className="flex items-center justify-end gap-2.5">
-                <button
-                  type="button"
-                  onClick={() => setRestrictModal((prev) => ({ ...prev, isOpen: false }))}
-                  className="px-4 py-2 text-xs font-semibold text-muted-foreground hover:text-foreground rounded-xl hover:bg-muted/60 transition-colors"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="button"
-                  onClick={handleApplyRestriction}
-                  className={`px-4 py-2 text-xs font-bold text-white rounded-xl transition-all shadow-md ${
-                    restrictModal.durationMinutes === 0
-                      ? "bg-emerald-600 hover:bg-emerald-700"
-                      : "bg-primary hover:bg-primary/90 text-primary-foreground"
+                  className={`p-2.5 rounded-xl text-xs font-semibold border transition-all text-left cursor-pointer ${
+                    restrictModal.durationMinutes === option.value
+                      ? "bg-primary text-primary-foreground border-primary shadow-xs"
+                      : option.value === 0
+                      ? "bg-muted/40 text-emerald-600 dark:text-emerald-400 border-emerald-500/30 hover:bg-emerald-500/10"
+                      : "bg-muted/40 text-muted-foreground border-border/40 hover:text-foreground hover:bg-muted/70"
                   }`}
                 >
-                  {restrictModal.durationMinutes === 0 ? "Lift Restriction" : "Apply Restriction"}
+                  {option.label}
                 </button>
-              </div>
-            </motion.div>
+              ))}
+            </div>
           </div>
-        )}
-      </AnimatePresence>
+
+          {/* Reason */}
+          <div className="space-y-1.5 my-2">
+            <Label className="text-xs text-muted-foreground uppercase font-bold tracking-wider">
+              Reason (Optional)
+            </Label>
+            <Input
+              type="text"
+              value={restrictModal.reason}
+              onChange={(e) =>
+                setRestrictModal((prev) => ({ ...prev, reason: e.target.value }))
+              }
+              placeholder="e.g. Spam, offensive language, or rule violation"
+              className="h-10 text-sm rounded-xl bg-muted/40 border-border/50 focus-visible:ring-primary/40"
+            />
+          </div>
+
+          {/* Buttons */}
+          <div className="flex items-center justify-end gap-2.5 pt-3">
+            <Button
+              type="button"
+              variant="ghost"
+              onClick={() => setRestrictModal((prev) => ({ ...prev, isOpen: false }))}
+              className="rounded-xl text-xs font-semibold"
+            >
+              Cancel
+            </Button>
+            <Button
+              type="button"
+              onClick={handleApplyRestriction}
+              variant={restrictModal.durationMinutes === 0 ? "outline" : "default"}
+              className={`rounded-xl text-xs font-bold transition-all shadow-md ${
+                restrictModal.durationMinutes === 0
+                  ? "bg-emerald-600 hover:bg-emerald-700 text-white border-transparent"
+                  : ""
+              }`}
+            >
+              {restrictModal.durationMinutes === 0 ? "Lift Restriction" : "Apply Restriction"}
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
 
       {/* Emergency Blood Request Modal */}
       {selectedTopicId && (
