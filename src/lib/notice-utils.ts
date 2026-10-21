@@ -205,3 +205,32 @@ export function setCachedNotices(notices: Notice[]): void {
     sessionStorage.setItem("notices_cache_all", JSON.stringify(notices));
   } catch (e) {}
 }
+
+/**
+ * Masks external notice file URLs with our own website's domain route (/api/notice-file/...).
+ * Example:
+ * Input: "https://webbackend.daffodilvarsity.edu.bd/noticeFile/notice-on-durga-puja.pdf"
+ * Output: "/api/notice-file/notice-on-durga-puja.pdf"
+ */
+export function getMaskedNoticeFileUrl(rawUrl?: string, title?: string): string {
+  if (!rawUrl) return "";
+
+  // If already masked or internal path, return as is
+  if (rawUrl.startsWith("/api/notice-file")) return rawUrl;
+
+  const diuPrefix = "https://webbackend.daffodilvarsity.edu.bd/noticeFile/";
+  if (rawUrl.startsWith(diuPrefix)) {
+    const filename = rawUrl.slice(diuPrefix.length);
+    const query = title ? `?title=${encodeURIComponent(title)}` : "";
+    return `/api/notice-file/${filename}${query}`;
+  }
+
+  if (rawUrl.startsWith("http://") || rawUrl.startsWith("https://")) {
+    const params = new URLSearchParams();
+    params.set("url", rawUrl);
+    if (title) params.set("title", title);
+    return `/api/notice-file?${params.toString()}`;
+  }
+
+  return rawUrl;
+}

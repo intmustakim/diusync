@@ -97,6 +97,7 @@ import {
   setCachedNotices,
   isNoticeCacheFresh,
   parseNoticeDate,
+  getMaskedNoticeFileUrl,
 } from "@/lib/notice-utils";
 import { useBroadcasts } from "@/lib/db";
 import { ref, onValue, set } from "firebase/database";
@@ -2930,9 +2931,10 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
                   {selectedNoticeDetail.noticeFiles.map((file) => (
                     <a
                       key={file.id}
-                      href={file.file_name}
+                      href={getMaskedNoticeFileUrl(file.file_name, file.file_title)}
                       target="_blank"
                       rel="noopener noreferrer"
+                      download
                       className="flex items-center justify-between gap-3 p-3 rounded-2xl bg-muted/40 hover:bg-muted/70 border border-border/50 text-xs transition-all group/file cursor-pointer"
                     >
                       <div className="flex items-center gap-2.5 min-w-0">

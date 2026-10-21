@@ -2,7 +2,7 @@
 
 import React from "react";
 import { FileText, Download, Calendar } from "lucide-react";
-import { Notice } from "@/lib/notice-utils";
+import { Notice, getMaskedNoticeFileUrl } from "@/lib/notice-utils";
 import { toast } from "sonner";
 
 interface CommunityNoticeCardProps {
@@ -21,7 +21,7 @@ export function CommunityNoticeCard({
   const handleDownload = (e: React.MouseEvent) => {
     e.stopPropagation();
     if (primaryFile && primaryFile.file_name) {
-      window.open(primaryFile.file_name, "_blank");
+      window.open(getMaskedNoticeFileUrl(primaryFile.file_name, primaryFile.file_title || notice.title), "_blank");
     } else {
       toast.info("No file attached to this notice. Click Details to view description.");
     }
@@ -68,7 +68,7 @@ export function CommunityNoticeCard({
 
         {primaryFile ? (
           <a
-            href={primaryFile.file_name}
+            href={getMaskedNoticeFileUrl(primaryFile.file_name, primaryFile.file_title || notice.title)}
             target="_blank"
             rel="noopener noreferrer"
             download

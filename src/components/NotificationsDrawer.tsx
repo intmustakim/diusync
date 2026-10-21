@@ -7,7 +7,7 @@ import { X, Bell, Info, AlertTriangle, CheckCircle2, ArrowLeft, ArrowRight, Buil
 import { useBroadcasts } from "@/lib/db";
 import { ref, onValue, set } from "firebase/database";
 import { db } from "@/lib/firebase";
-import { cleanNoticeHtml, Notice, NoticeDetail, DEPARTMENTS, getCachedNotices, setCachedNotices, isNoticeCacheFresh } from "@/lib/notice-utils";
+import { cleanNoticeHtml, Notice, NoticeDetail, DEPARTMENTS, getCachedNotices, setCachedNotices, isNoticeCacheFresh, getMaskedNoticeFileUrl } from "@/lib/notice-utils";
 
 interface NotificationsDrawerProps {
   isOpen: boolean;
@@ -262,9 +262,10 @@ export function NotificationsDrawer({ isOpen, onClose }: NotificationsDrawerProp
                                   <p className="text-xs font-semibold text-foreground truncate">{file.file_title}</p>
                                 </div>
                                 <a
-                                  href={file.file_name}
+                                  href={getMaskedNoticeFileUrl(file.file_name, file.file_title)}
                                   target="_blank"
                                   rel="noopener noreferrer"
+                                  download
                                   className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary/10 hover:bg-primary/20 text-xs font-bold text-primary transition-colors shrink-0"
                                 >
                                   <Download className="h-3.5 w-3.5" />
