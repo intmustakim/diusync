@@ -124,3 +124,84 @@ export function cleanNoticeHtml(rawHtml: string): string {
 
   return cleaned;
 }
+
+export const DIU_NOTICES_CACHE_KEY = "diu_synced_notices_v4";
+export const DIU_NOTICES_CACHE_TTL = 5 * 60 * 1000; // 5 minutes
+
+export interface CachedNoticesPayload {
+  timestamp: number;
+  data: Notice[];
+}
+
+/**
+ * Robust date parser for DIU notice date strings (e.g., "18 Oct, 2026,  12:59 PM").
+ */
+export function parseNoticeDate(dateStr?: string): number {
+  if (!dateStr) return 0;
+  try {
+    const cleaned = dateStr.replace(/\s+/g, " ").trim();
+    const parsed = new Date(cleaned).getTime();
+    if (!isNaN(parsed) && parsed > 0) return parsed;
+
+    // Fallback: handle comma-separated parts "18 Oct, 2026, 12:59 PM"
+    const parts = cleaned.split(",");
+    if (parts.length >= 2) {
+      const datePart = parts[0].trim() + (parts[1] ? " " + parts[1].trim() : "");
+      const p = new Date(datePart).getTime();
+      if (!isNaN(p) && p > 0) return p;
+    }
+  } catch (e) {}
+  return 0;
+}
+
+/**
+ * Retrieves cached notices from localStorage if present.
+ * Purges old stale unversioned caches (diu_cached_notices_v2).
+ */
+export function getCachedNotices(): Notice[] | null {
+  if (typeof window === "undefined") return null;
+  try {
+    // Invalidate old unexpiring cache keys
+    localStorage.removeItem("diu_cached_notices_v2");
+    localStorage.removeItem("diu_cached_notices");
+
+    const raw = localStorage.getItem(DIU_NOTICES_CACHE_KEY);
+    if (!raw) return null;
+    const parsed: CachedNoticesPayload = JSON.parse(raw);
+    if (parsed && Array.isArray(parsed.data) && parsed.data.length > 0) {
+      return parsed.data;
+    }
+  } catch (e) {}
+  return null;
+}
+
+/**
+ * Checks whether the notice cache is fresh (< 5 minutes old).
+ */
+export function isNoticeCacheFresh(): boolean {
+  if (typeof window === "undefined") return false;
+  try {
+    const raw = localStorage.getItem(DIU_NOTICES_CACHE_KEY);
+    if (!raw) return false;
+    const parsed: CachedNoticesPayload = JSON.parse(raw);
+    if (parsed && parsed.timestamp) {
+      return Date.now() - parsed.timestamp < DIU_NOTICES_CACHE_TTL;
+    }
+  } catch (e) {}
+  return false;
+}
+
+/**
+ * Updates localStorage and sessionStorage with latest notices and current timestamp.
+ */
+export function setCachedNotices(notices: Notice[]): void {
+  if (typeof window === "undefined") return;
+  try {
+    const payload: CachedNoticesPayload = {
+      timestamp: Date.now(),
+      data: notices,
+    };
+    localStorage.setItem(DIU_NOTICES_CACHE_KEY, JSON.stringify(payload));
+    sessionStorage.setItem("notices_cache_all", JSON.stringify(notices));
+  } catch (e) {}
+}

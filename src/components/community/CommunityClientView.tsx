@@ -43,6 +43,7 @@ import {
   BellOff,
   ArrowRight,
   ChevronDown,
+  RotateCw,
 } from "lucide-react";
 import { containsPhishingOrScam, containsBadWords } from "@/lib/community-moderation";
 import { useCommunity } from "@/hooks/use-community";
@@ -88,7 +89,15 @@ import { TelegramPinnedBanner } from "@/components/community/TelegramPinnedBanne
 import { soundEngine } from "@/lib/community-sounds";
 import { TopicSvgIcon, TOPIC_SVG_ICONS, getTopicIconDef } from "@/components/community/TopicIcon";
 import { CommunityNoticeCard, CommunityBroadcastCard } from "@/components/community/CommunityNoticeCard";
-import { cleanNoticeHtml, Notice, NoticeDetail } from "@/lib/notice-utils";
+import {
+  cleanNoticeHtml,
+  Notice,
+  NoticeDetail,
+  getCachedNotices,
+  setCachedNotices,
+  isNoticeCacheFresh,
+  parseNoticeDate,
+} from "@/lib/notice-utils";
 import { useBroadcasts } from "@/lib/db";
 import { ref, onValue, set } from "firebase/database";
 import { db } from "@/lib/firebase";
@@ -379,37 +388,46 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
     return () => unsub();
   }, []);
 
-  // Cached Academic Notices (Zero Firebase Permission errors, zero repeated DIU API spam)
-  useEffect(() => {
-    if (selectedTopicId === "diu-notice" && academicNotices.length === 0) {
-      if (typeof window !== "undefined") {
-        const local = localStorage.getItem("diu_cached_notices_v2");
-        if (local) {
-          try {
-            const parsed = JSON.parse(local);
-            if (Array.isArray(parsed) && parsed.length > 0) {
-              setAcademicNotices(parsed);
-              return;
-            }
-          } catch (e) {}
+  // Load & Sync Academic Notices with SWR (Stale-While-Revalidate)
+  const fetchAcademicNotices = useCallback(async (force = false) => {
+    // 1. Immediately hydrate from cache if available so UI renders without delay
+    if (!force) {
+      const cached = getCachedNotices();
+      if (cached && cached.length > 0) {
+        setAcademicNotices(cached);
+        // If cache is fresh (< 5 mins), return early without redundant network hit
+        if (isNoticeCacheFresh()) {
+          return;
         }
       }
-
-      setLoadingAcademicNotices(true);
-      fetch("https://webbackend.daffodilvarsity.edu.bd/api/v1/public/notice?per_page=35&page=1")
-        .then((res) => res.json())
-        .then((json) => {
-          if (json && json.data) {
-            setAcademicNotices(json.data);
-            if (typeof window !== "undefined") {
-              localStorage.setItem("diu_cached_notices_v2", JSON.stringify(json.data));
-            }
-          }
-        })
-        .catch(() => {})
-        .finally(() => setLoadingAcademicNotices(false));
     }
-  }, [selectedTopicId, academicNotices.length]);
+
+    setLoadingAcademicNotices(true);
+    try {
+      const res = await fetch("https://webbackend.daffodilvarsity.edu.bd/api/v1/public/notice?per_page=35&page=1");
+      const json = await res.json();
+      if (json && Array.isArray(json.data) && json.data.length > 0) {
+        setAcademicNotices(json.data);
+        setCachedNotices(json.data);
+        if (force) {
+          toast.success("DIU notices updated to latest!");
+        }
+      }
+    } catch (e) {
+      console.warn("DIU notice fetch note:", e);
+      if (force) {
+        toast.error("Could not sync with DIU server right now.");
+      }
+    } finally {
+      setLoadingAcademicNotices(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (selectedTopicId === "diu-notice") {
+      fetchAcademicNotices(false);
+    }
+  }, [selectedTopicId, fetchAcademicNotices]);
 
   // Open Notice Detail: Cached in LocalStorage, zero repeated API hits
   const handleOpenNoticeDetail = async (notice: Notice) => {
@@ -512,8 +530,8 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
 
       // 2. Add DIU Academic Notices as bot messages
       academicNotices.forEach((n, idx) => {
-        const timeParsed = n.create_at ? new Date(n.create_at).getTime() : 0;
-        const msgTime = !isNaN(timeParsed) && timeParsed > 0
+        const timeParsed = parseNoticeDate(n.create_at);
+        const msgTime = timeParsed > 0
           ? timeParsed
           : Date.now() - (idx * 3600000);
 
@@ -571,10 +589,10 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
     });
   }, [messages, selectedTopicId, syncBroadcasts, academicNotices, inChatSearch, user, isAdmin]);
 
-  // Scroll to bottom on new messages
+  // Scroll to bottom on new messages or when academic notices load
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages, selectedTopicId]);
+  }, [messages, academicNotices.length, selectedTopicId]);
 
   // Filter topics based on search & category
   const filteredTopics = useMemo(() => {
@@ -1348,6 +1366,19 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
               </div>
 
               <div className="flex items-center gap-1 shrink-0">
+                {/* DIU Notice Sync / Refresh Button */}
+                {selectedTopicId === "diu-notice" && (
+                  <button
+                    type="button"
+                    onClick={() => fetchAcademicNotices(true)}
+                    disabled={loadingAcademicNotices}
+                    className="p-2 rounded-xl text-primary bg-primary/10 hover:bg-primary/20 border border-primary/20 transition-all active:scale-95 cursor-pointer disabled:opacity-50"
+                    title="Sync latest notices from DIU Server"
+                  >
+                    <RotateCw className={`h-4 w-4 ${loadingAcademicNotices ? "animate-spin" : ""}`} />
+                  </button>
+                )}
+
                 {/* Search In Chat Toggle */}
                 <button
                   type="button"

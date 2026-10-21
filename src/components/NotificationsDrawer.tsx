@@ -7,7 +7,7 @@ import { X, Bell, Info, AlertTriangle, CheckCircle2, ArrowLeft, ArrowRight, Buil
 import { useBroadcasts } from "@/lib/db";
 import { ref, onValue, set } from "firebase/database";
 import { db } from "@/lib/firebase";
-import { cleanNoticeHtml, Notice, NoticeDetail, DEPARTMENTS } from "@/lib/notice-utils";
+import { cleanNoticeHtml, Notice, NoticeDetail, DEPARTMENTS, getCachedNotices, setCachedNotices, isNoticeCacheFresh } from "@/lib/notice-utils";
 
 interface NotificationsDrawerProps {
   isOpen: boolean;
@@ -59,9 +59,17 @@ export function NotificationsDrawer({ isOpen, onClose }: NotificationsDrawerProp
   }, [isOpen, activeTab, departmentId]);
 
   const fetchNotices = async (deptId: string) => {
-    // 1. Check local cache first to avoid repeated API calls
-    const cacheKey = `notices_cache_${deptId || "all"}`;
-    if (typeof window !== "undefined") {
+    // 1. Check local / shared cache first to avoid repeated API calls
+    if (!deptId) {
+      const cached = getCachedNotices();
+      if (cached && cached.length > 0) {
+        setNotices(cached.slice(0, 15));
+        if (isNoticeCacheFresh()) {
+          return;
+        }
+      }
+    } else if (typeof window !== "undefined") {
+      const cacheKey = `notices_cache_${deptId}`;
       const cached = sessionStorage.getItem(cacheKey);
       if (cached) {
         try {
@@ -81,10 +89,12 @@ export function NotificationsDrawer({ isOpen, onClose }: NotificationsDrawerProp
       }`;
       const res = await fetch(url);
       const json = await res.json();
-      if (json.data) {
+      if (json && Array.isArray(json.data)) {
         setNotices(json.data);
-        if (typeof window !== "undefined") {
-          sessionStorage.setItem(cacheKey, JSON.stringify(json.data));
+        if (!deptId) {
+          setCachedNotices(json.data);
+        } else if (typeof window !== "undefined") {
+          sessionStorage.setItem(`notices_cache_${deptId}`, JSON.stringify(json.data));
         }
       }
     } catch (e) {
