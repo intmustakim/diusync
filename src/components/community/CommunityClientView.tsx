@@ -87,6 +87,7 @@ import { CommunityPollCard } from "@/components/community/CommunityPollCard";
 import { TelegramPinnedBanner } from "@/components/community/TelegramPinnedBanner";
 import { soundEngine } from "@/lib/community-sounds";
 import { TopicSvgIcon, TOPIC_SVG_ICONS, getTopicIconDef } from "@/components/community/TopicIcon";
+import { CommunityNoticeFeed } from "@/components/community/CommunityNoticeFeed";
 
 // Telegram Name Colors based on string hash
 const NAME_COLORS = [
@@ -437,14 +438,15 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
     } else if (topicCategory === "notice") {
       list = list.filter(
         (t) =>
+          t.id === "diu-notice" ||
           t.id === "announcement" ||
           t.id === "updates" ||
+          t.icon === "Bell" ||
           t.icon === "Megaphone" ||
           t.icon === "Bot" ||
-          t.icon === "Bell" ||
+          t.title.toLowerCase().includes("notice") ||
           t.title.toLowerCase().includes("announcement") ||
-          t.title.toLowerCase().includes("update") ||
-          t.title.toLowerCase().includes("notice")
+          t.title.toLowerCase().includes("update")
       );
     }
 
@@ -1374,8 +1376,13 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
               </div>
             )}
 
-            {/* Telegram Pinned Message Banner */}
-            <TelegramPinnedBanner
+            {/* If Topic is diu-notice: Render Synchronized DIU Notice & Broadcast Feed */}
+            {selectedTopicId === "diu-notice" ? (
+              <CommunityNoticeFeed isAdmin={isAdmin} />
+            ) : (
+              <>
+                {/* Telegram Pinned Message Banner */}
+                <TelegramPinnedBanner
               pinnedMessageId={activeTopic.pinnedMessageId}
               pinnedMessageText={activeTopic.pinnedMessageText}
               pinnedMessageAuthor={activeTopic.pinnedMessageAuthor}
@@ -1937,6 +1944,8 @@ export function CommunityClientView({ initialTopicId = null }: CommunityClientVi
               )}
             </div>
           </>
+        )}
+      </>
         ) : (
           /* Desktop Bento Empty State */
           <div className="flex-1 flex flex-col items-center justify-center p-6 text-center relative overflow-hidden">

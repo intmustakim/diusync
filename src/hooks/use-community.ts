@@ -197,6 +197,12 @@ export function useCommunity(activeTopicId?: string | null) {
             id,
             ...val,
           }));
+          // Ensure essential built-in topics like diu-notice exist in list
+          for (const dt of DEFAULT_TOPICS) {
+            if (!list.some((t) => t.id === dt.id)) {
+              list.push(dt);
+            }
+          }
           list.sort((a, b) => {
             if (a.isPinned && !b.isPinned) return -1;
             if (!a.isPinned && b.isPinned) return 1;

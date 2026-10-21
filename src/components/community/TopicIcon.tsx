@@ -18,6 +18,7 @@ import {
   Layers,
   Sparkles,
   Droplet,
+  Bell,
   LucideIcon,
 } from "lucide-react";
 
@@ -30,6 +31,7 @@ export interface AvailableTopicIcon {
 }
 
 export const TOPIC_SVG_ICONS: AvailableTopicIcon[] = [
+  { id: "Bell", name: "DIU Notice", icon: Bell, colorClass: "text-amber-500", bgClass: "bg-gradient-to-br from-amber-500/20 to-yellow-500/5 border border-amber-500/30 shadow-xs" },
   { id: "MessageSquare", name: "Chat", icon: MessageSquare, colorClass: "text-primary", bgClass: "bg-gradient-to-br from-primary/20 to-primary/5 border border-primary/25 shadow-xs" },
   { id: "HeartPulse", name: "Blood", icon: HeartPulse, colorClass: "text-rose-500", bgClass: "bg-gradient-to-br from-rose-500/20 to-red-500/5 border border-rose-500/30 shadow-xs" },
   { id: "Megaphone", name: "Notice", icon: Megaphone, colorClass: "text-amber-500", bgClass: "bg-gradient-to-br from-amber-500/20 to-yellow-500/5 border border-amber-500/30 shadow-xs" },
@@ -53,15 +55,20 @@ export function getTopicIconDef(raw: string | undefined): AvailableTopicIcon {
 
   // Map legacy emojis or names to modern SVG icons
   switch (raw) {
+    case "🔔":
+    case "Bell":
+    case "diu-notice":
+      return TOPIC_SVG_ICONS.find((i) => i.id === "Bell") || TOPIC_SVG_ICONS[0];
+
     case "📢":
     case "Megaphone":
     case "announcement":
-      return TOPIC_SVG_ICONS.find((i) => i.id === "Megaphone") || TOPIC_SVG_ICONS[2];
+      return TOPIC_SVG_ICONS.find((i) => i.id === "Megaphone") || TOPIC_SVG_ICONS[3];
 
     case "💬":
     case "MessageSquare":
     case "main-chat":
-      return TOPIC_SVG_ICONS.find((i) => i.id === "MessageSquare") || TOPIC_SVG_ICONS[0];
+      return TOPIC_SVG_ICONS.find((i) => i.id === "MessageSquare") || TOPIC_SVG_ICONS[1];
 
     case "🩸":
     case "💉":

@@ -1,98 +1,19 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Bell, Info, AlertTriangle, CheckCircle2, ArrowLeft, Building2, FolderOpen, Eye, FileText, Download, Filter } from "lucide-react";
+import { X, Bell, Info, AlertTriangle, CheckCircle2, ArrowLeft, ArrowRight, Building2, FolderOpen, Eye, FileText, Download, Filter } from "lucide-react";
 import { useBroadcasts } from "@/lib/db";
 import { ref, onValue, set } from "firebase/database";
 import { db } from "@/lib/firebase";
+import { cleanNoticeHtml, Notice, NoticeDetail, DEPARTMENTS } from "@/lib/notice-utils";
 
 interface NotificationsDrawerProps {
   isOpen: boolean;
   onClose: () => void;
 }
 
-interface Notice {
-  id: number;
-  title: string;
-  slug: string;
-  view_counter: number;
-  notice_category: string;
-  department: string;
-  create_at: string;
-  noticeFiles: { id: number; file_title: string; file_name: string }[];
-}
-
-interface NoticeDetail extends Notice {
-  article_content: string;
-}
-
-const DEPARTMENTS = [
-  {
-    faculty: "FSIT",
-    depts: [
-      { id: "1", label: "Computer Science & Engineering" },
-      { id: "2", label: "Software Engineering" },
-      { id: "3", label: "Multimedia & Creative Technology" },
-      { id: "5", label: "Environmental Science" },
-      { id: "6", label: "Computing and Information System" },
-      { id: "25", label: "Information Technology & Management" },
-      { id: "39", label: "Physical Education & Sports" },
-    ]
-  },
-  {
-    faculty: "Engineering",
-    depts: [
-      { id: "16", label: "Information & Communication Eng." },
-      { id: "17", label: "Textile Engineering" },
-      { id: "18", label: "Electrical & Electronic Eng." },
-      { id: "19", label: "Architecture" },
-      { id: "20", label: "Civil Engineering" },
-    ]
-  },
-  {
-    faculty: "FBE",
-    depts: [
-      { id: "7", label: "Business Administration" },
-      { id: "8", label: "Management" },
-      { id: "9", label: "Real Estate" },
-      { id: "10", label: "Tourism & Hospitality" },
-      { id: "11", label: "Innovation & Entrepreneurship" },
-      { id: "45", label: "Marketing" },
-    ]
-  },
-  {
-    faculty: "FHSS",
-    depts: [
-      { id: "12", label: "English" },
-      { id: "13", label: "Law" },
-      { id: "14", label: "Journalism & Media" },
-      { id: "15", label: "Development Studies" },
-      { id: "28", label: "Information Science & Library" },
-    ]
-  },
-  {
-    faculty: "Allied Health Sciences",
-    depts: [
-      { id: "21", label: "Pharmacy" },
-      { id: "22", label: "Nutrition and Food Eng." },
-      { id: "23", label: "Public Health" },
-      { id: "40", label: "Agricultural Science" },
-      { id: "48", label: "Fisheries" },
-    ]
-  },
-  {
-    faculty: "Other / Admin",
-    depts: [
-      { id: "4", label: "General Educational Development" },
-      { id: "29", label: "Accounts Section" },
-      { id: "33", label: "Exam Office" },
-      { id: "36", label: "Registrar Office" },
-      { id: "38", label: "Transport" },
-      { id: "41", label: "DSC Hall" },
-    ]
-  }
-];
 
 export function NotificationsDrawer({ isOpen, onClose }: NotificationsDrawerProps) {
   const { broadcasts, loading: broadcastsLoading } = useBroadcasts();
@@ -234,47 +155,75 @@ export function NotificationsDrawer({ isOpen, onClose }: NotificationsDrawerProp
                     <>
                       {/* Top Card */}
                       <div className="rounded-2xl bg-card p-5 border border-border shadow-sm">
-                        <div className="flex items-center gap-4 text-xs text-muted-foreground mb-3">
-                          <span className="flex items-center gap-1.5">
-                            <Eye className="h-4 w-4" /> {(selectedNotice.view_counter || 0) + (firebaseViews[selectedNotice.id] || 0)} Views
+                        <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground mb-3">
+                          <span className="flex items-center gap-1.5 bg-muted/60 px-2.5 py-1 rounded-full">
+                            <Eye className="h-3.5 w-3.5 text-primary" /> {(selectedNotice.view_counter || 0) + (firebaseViews[selectedNotice.id] || 0)} Views
                           </span>
-                          <span className="flex items-center gap-1.5">
-                            <FolderOpen className="h-4 w-4" /> {selectedNotice.notice_category}
+                          <span className="flex items-center gap-1.5 bg-muted/60 px-2.5 py-1 rounded-full">
+                            <FolderOpen className="h-3.5 w-3.5 text-amber-500" /> {selectedNotice.notice_category}
                           </span>
+                          {selectedNotice.department && (
+                            <span className="flex items-center gap-1.5 bg-muted/60 px-2.5 py-1 rounded-full">
+                              <Building2 className="h-3.5 w-3.5 text-sky-500" /> {selectedNotice.department}
+                            </span>
+                          )}
                         </div>
-                        <h3 className="text-lg font-semibold leading-tight">
+                        <h3 className="text-lg font-bold leading-tight text-foreground">
                           {selectedNotice.title}
                         </h3>
+                        {selectedNotice.create_at && (
+                          <p className="text-xs text-muted-foreground mt-2">
+                            Published on: {selectedNotice.create_at}
+                          </p>
+                        )}
                       </div>
 
-                      {/* Content Card */}
-                      <div className="rounded-2xl bg-card p-5 border border-border shadow-sm">
+                      {/* Shortcut to Community Channel */}
+                      <Link
+                        href="/community/diu-notice"
+                        onClick={onClose}
+                        className="flex items-center justify-between p-3.5 rounded-2xl bg-primary/10 hover:bg-primary/15 border border-primary/20 text-xs font-semibold text-primary transition-all group"
+                      >
+                        <div className="flex items-center gap-2.5">
+                          <div className="w-7 h-7 rounded-lg bg-primary/20 flex items-center justify-center text-primary">
+                            <Bell className="h-4 w-4" />
+                          </div>
+                          <span>Open in DIU Notice Community Channel</span>
+                        </div>
+                        <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
+                      </Link>
+
+                      {/* Content Card with Light & Dark Mode 100% Responsive Sanitization */}
+                      <div className="rounded-2xl bg-card p-4 sm:p-6 border border-border shadow-sm overflow-hidden">
                         <div
-                          className="prose prose-sm dark:prose-invert max-w-none [&>p]:mb-4"
-                          dangerouslySetInnerHTML={{ __html: selectedNotice.article_content || "" }}
+                          className="notice-article-content prose prose-sm sm:prose-base dark:prose-invert max-w-none text-foreground break-words overflow-x-hidden"
+                          dangerouslySetInnerHTML={{ __html: cleanNoticeHtml(selectedNotice.article_content || "") }}
                         />
                       </div>
 
                       {/* Attachments */}
                       {selectedNotice.noticeFiles?.length > 0 && (
                         <div className="rounded-2xl bg-card p-5 border border-border shadow-sm mt-4">
-                          <h4 className="text-sm font-medium mb-3">Attached File(s)</h4>
-                          <div className="flex flex-col gap-3">
+                          <h4 className="text-sm font-bold text-foreground mb-3 flex items-center gap-2">
+                            <FileText className="h-4 w-4 text-primary" />
+                            <span>Attached File(s)</span>
+                          </h4>
+                          <div className="flex flex-col gap-2.5">
                             {selectedNotice.noticeFiles.map((file) => (
-                              <div key={file.id} className="flex items-center gap-3">
-                                <div className="h-10 w-10 shrink-0 rounded-lg bg-red-500/10 flex items-center justify-center text-red-500">
-                                  <FileText className="h-5 w-5" />
+                              <div key={file.id} className="flex items-center gap-3 p-3 rounded-xl bg-muted/40 border border-border/50">
+                                <div className="h-9 w-9 shrink-0 rounded-lg bg-rose-500/10 flex items-center justify-center text-rose-500">
+                                  <FileText className="h-4 w-4" />
                                 </div>
                                 <div className="flex-1 min-w-0">
-                                  <p className="text-sm truncate">{file.file_title}</p>
+                                  <p className="text-xs font-semibold text-foreground truncate">{file.file_title}</p>
                                 </div>
                                 <a
                                   href={file.file_name}
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="flex items-center gap-1 text-sm font-medium text-primary hover:text-primary/80 transition"
+                                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-primary/10 hover:bg-primary/20 text-xs font-bold text-primary transition-colors shrink-0"
                                 >
-                                  <Download className="h-4 w-4" />
+                                  <Download className="h-3.5 w-3.5" />
                                   Download
                                 </a>
                               </div>

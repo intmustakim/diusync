@@ -132,6 +132,16 @@ export function getUserAvatarUrl(
 
 export const DEFAULT_TOPICS: CommunityTopic[] = [
   {
+    id: "diu-notice",
+    title: "DIU Notice",
+    icon: "Bell",
+    description: "Live DIU official notices & DIU Sync campus broadcasts",
+    isLocked: true,
+    isPinned: true,
+    createdAt: 1727827200000,
+    order: 0,
+  },
+  {
     id: "announcement",
     title: "Announcement",
     icon: "Megaphone",
