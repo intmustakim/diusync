@@ -238,12 +238,16 @@
       ".write": "auth != null"
     },
     "telegramUsers": {
-      ".read": "auth != null",
-      ".write": "auth != null"
+      ".read": true,
+      ".write": true
+    },
+    "telegramVerified": {
+      ".read": true,
+      ".write": true
     },
     "botState": {
-      ".read": "auth != null",
-      ".write": "auth != null"
+      ".read": true,
+      ".write": true
     },
 
     // 23. Bot REST Endpoints
