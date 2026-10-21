@@ -5,7 +5,7 @@ import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Bell, Info, AlertTriangle, CheckCircle2, ArrowLeft, ArrowRight, Building2, FolderOpen, Eye, FileText, Download, Filter } from "lucide-react";
 import { useBroadcasts } from "@/lib/db";
-import { ref, onValue, set, get } from "firebase/database";
+import { ref, onValue, set } from "firebase/database";
 import { db } from "@/lib/firebase";
 import { cleanNoticeHtml, Notice, NoticeDetail, DEPARTMENTS } from "@/lib/notice-utils";
 
@@ -59,20 +59,18 @@ export function NotificationsDrawer({ isOpen, onClose }: NotificationsDrawerProp
   }, [isOpen, activeTab, departmentId]);
 
   const fetchNotices = async (deptId: string) => {
-    // 1. Check Firebase first if all departments
-    if (!deptId) {
-      try {
-        const snap = await get(ref(db, "academicNotices"));
-        if (snap.exists()) {
-          const val = snap.val();
-          const list: Notice[] = Array.isArray(val) ? val : Object.values(val);
-          if (list && list.length > 0) {
-            setNotices(list);
+    // 1. Check local cache first to avoid repeated API calls
+    const cacheKey = `notices_cache_${deptId || "all"}`;
+    if (typeof window !== "undefined") {
+      const cached = sessionStorage.getItem(cacheKey);
+      if (cached) {
+        try {
+          const parsed = JSON.parse(cached);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            setNotices(parsed);
             return;
           }
-        }
-      } catch (e) {
-        console.warn("Firebase academicNotices read:", e);
+        } catch (e) {}
       }
     }
 
@@ -85,12 +83,12 @@ export function NotificationsDrawer({ isOpen, onClose }: NotificationsDrawerProp
       const json = await res.json();
       if (json.data) {
         setNotices(json.data);
-        if (!deptId) {
-          set(ref(db, "academicNotices"), json.data).catch(() => {});
+        if (typeof window !== "undefined") {
+          sessionStorage.setItem(cacheKey, JSON.stringify(json.data));
         }
       }
     } catch (e) {
-      console.error(e);
+      console.warn("Notice fetch note:", e);
     } finally {
       setLoadingNotices(false);
     }
@@ -100,27 +98,26 @@ export function NotificationsDrawer({ isOpen, onClose }: NotificationsDrawerProp
     setLoadingDetail(true);
     setSelectedNotice({} as NoticeDetail);
     
-    // Increment Firebase View
+    // Increment Firebase View safely
     try {
       const currentViews = firebaseViews[notice.id] || 0;
-      set(ref(db, `noticeViews/${notice.id}`), currentViews + 1).catch(console.error);
-    } catch (e) {
-      console.error("View track error:", e);
-    }
+      set(ref(db, `noticeViews/${notice.id}`), currentViews + 1).catch(() => {});
+    } catch (e) {}
 
-    // 1. Check Firebase cache first
-    try {
-      const snap = await get(ref(db, `noticeDetails/${notice.id}`));
-      if (snap.exists()) {
-        const fbDetail = snap.val();
-        if (fbDetail && fbDetail.article_content) {
-          setSelectedNotice(fbDetail);
-          setLoadingDetail(false);
-          return;
-        }
+    // Check local session cache first
+    const cacheKey = `notice_slug_${notice.slug}`;
+    if (typeof window !== "undefined") {
+      const cached = sessionStorage.getItem(cacheKey);
+      if (cached) {
+        try {
+          const parsed = JSON.parse(cached);
+          if (parsed && parsed.article_content) {
+            setSelectedNotice(parsed);
+            setLoadingDetail(false);
+            return;
+          }
+        } catch (e) {}
       }
-    } catch (e) {
-      console.warn("Firebase notice detail check:", e);
     }
 
     try {
@@ -128,10 +125,12 @@ export function NotificationsDrawer({ isOpen, onClose }: NotificationsDrawerProp
       const json = await res.json();
       if (json.data) {
         setSelectedNotice(json.data);
-        set(ref(db, `noticeDetails/${notice.id}`), json.data).catch(() => {});
+        if (typeof window !== "undefined") {
+          sessionStorage.setItem(cacheKey, JSON.stringify(json.data));
+        }
       }
     } catch (e) {
-      console.error(e);
+      console.warn("Notice detail note:", e);
       setSelectedNotice(null);
     } finally {
       setLoadingDetail(false);
