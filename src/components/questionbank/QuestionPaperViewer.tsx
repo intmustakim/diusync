@@ -200,7 +200,7 @@ export function QuestionPaperViewer({
               )}
               <span className="text-muted-foreground">·</span>
               <span className="text-muted-foreground truncate max-w-[160px] sm:max-w-[200px]">
-                Shared by {activeSubmission?.uploader?.name || "Student Contributor"}
+                Shared by DIU Sync
               </span>
             </div>
 
@@ -440,7 +440,7 @@ export function QuestionPaperViewer({
                     <div className="min-w-0 flex-1">
                       <p className="text-xs font-bold truncate">{label}</p>
                       <p className="text-[11px] text-muted-foreground truncate">
-                        {sub.uploader?.name || "Anonymous student"}
+                        Shared by DIU Sync
                       </p>
                     </div>
 

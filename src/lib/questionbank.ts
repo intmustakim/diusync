@@ -421,6 +421,10 @@ export async function fetchQuestionDetail(id: number | string): Promise<Question
           if (sub.fileUrl) {
             sub.fileId = registerPdfFile(sub.fileUrl);
           }
+          sub.uploader = {
+            id: 'diusync',
+            name: 'DIU Sync',
+          };
         });
       }
       return data;
