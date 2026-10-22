@@ -202,17 +202,6 @@ export function SiteHeader() {
             </Link>
 
             <Link 
-              href="/community"
-              className={cn(
-                "px-2 lg:px-3.5 py-1 lg:py-1.5 rounded-full text-[11px] lg:text-xs xl:text-sm font-medium transition-colors flex items-center gap-1 lg:gap-1.5 shrink-0",
-                pathname === "/community" ? "bg-background text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
-              )}
-            >
-              <MessageSquare className="w-3.5 h-3.5 shrink-0 text-[#2ea6ff]" />
-              <span>Community</span>
-            </Link>
-
-            <Link 
               href="/questionbank"
               className={cn(
                 "px-2 lg:px-3.5 py-1 lg:py-1.5 rounded-full text-[11px] lg:text-xs xl:text-sm font-medium transition-colors flex items-center gap-1 lg:gap-1.5 shrink-0",

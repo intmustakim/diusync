@@ -11,14 +11,5 @@ export function GlobalHeader() {
     return null;
   }
   
-  // On /community, show header on desktop mode
-  if (pathname?.startsWith("/community")) {
-    return (
-      <div className="hidden md:block">
-        <SiteHeader />
-      </div>
-    );
-  }
-  
   return <SiteHeader />;
 }

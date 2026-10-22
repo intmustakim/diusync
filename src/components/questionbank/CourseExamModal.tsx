@@ -10,16 +10,24 @@ interface CourseExamModalProps {
   course: Course | null;
   onClose: () => void;
   onSelectQuestion: (question: QuestionSummary) => void;
+  initialExamType?: string;
+  initialSemester?: string;
 }
 
 export function CourseExamModal({
   course,
   onClose,
   onSelectQuestion,
+  initialExamType = "All",
+  initialSemester = "All",
 }: CourseExamModalProps) {
   const [questions, setQuestions] = useState<QuestionSummary[]>([]);
   const [loading, setLoading] = useState(false);
-  const [filterType, setFilterType] = useState<string>("All");
+  const [filterType, setFilterType] = useState<string>(initialExamType);
+
+  useEffect(() => {
+    if (initialExamType) setFilterType(initialExamType);
+  }, [initialExamType]);
 
   useEffect(() => {
     if (!course) return;

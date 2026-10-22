@@ -1,13 +1,15 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
 import { 
   ArrowLeft, Download, Share2, Bookmark, Check, ThumbsUp, ThumbsDown, 
-  FileText, ExternalLink, Eye, Calendar, User, Sparkles, Layers, RefreshCw
+  FileText, ExternalLink, Eye, Calendar, User, Sparkles, Layers, RefreshCw,
+  Sun, Moon, Search
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { QuestionDetail, QuestionSummary, Submission } from "@/lib/questionbank";
+import { saveRecentQuestion } from "./RecentlyViewedSection";
 
 interface QuestionPaperViewerProps {
   question: QuestionDetail;
@@ -32,6 +34,21 @@ export function QuestionPaperViewer({
   const [activeTab, setActiveTab] = useState<"pdf" | "text">("pdf");
   const [copiedLink, setCopiedLink] = useState(false);
   const [feedback, setFeedback] = useState<"up" | "down" | null>(null);
+  const [isPdfDarkMode, setIsPdfDarkMode] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+
+  // Record to Recent History
+  useEffect(() => {
+    if (question?.id && question?.course?.name) {
+      saveRecentQuestion({
+        id: question.id,
+        courseName: question.course.name,
+        departmentShortName: question.department?.shortName,
+        examTypeName: question.examType?.name,
+        semesterName: question.semester?.name,
+      });
+    }
+  }, [question]);
 
   const activeIndex = useMemo(() => {
     if (!activeSubmission) return 0;
@@ -170,7 +187,7 @@ export function QuestionPaperViewer({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6">
         {/* Left Column (8 cols): PDF / OCR Text Viewer */}
         <div className="lg:col-span-8 flex flex-col gap-3.5">
-          {/* Paper Info & View Mode Toggle */}
+          {/* Paper Info & View Mode Toggle & Search */}
           <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-2xl bg-card border border-border/80 shadow-xs">
             <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-foreground">
               <span className="px-2.5 py-0.5 rounded-lg bg-primary/10 text-primary font-bold">
@@ -182,35 +199,64 @@ export function QuestionPaperViewer({
                 </span>
               )}
               <span className="text-muted-foreground">·</span>
-              <span className="text-muted-foreground truncate max-w-[200px]">
+              <span className="text-muted-foreground truncate max-w-[160px] sm:max-w-[200px]">
                 Shared by {activeSubmission?.uploader?.name || "Student Contributor"}
               </span>
             </div>
 
-            {/* Mode Selector */}
-            <div className="flex items-center gap-1 bg-muted/60 p-1 rounded-xl">
-              <button
-                onClick={() => setActiveTab("pdf")}
-                className={`px-3 py-1 rounded-lg text-xs font-bold transition-all ${
-                  activeTab === "pdf"
-                    ? "bg-background text-foreground shadow-xs"
-                    : "text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                PDF View
-              </button>
+            <div className="flex items-center gap-2 flex-wrap">
+              {/* In-paper Keyword Search Input */}
               {activeSubmission?.text && (
+                <div className="relative flex items-center">
+                  <Search className="w-3.5 h-3.5 text-muted-foreground absolute left-2.5 pointer-events-none" />
+                  <input
+                    type="text"
+                    placeholder="Search in questions..."
+                    value={searchQuery}
+                    onChange={(e) => {
+                      setSearchQuery(e.target.value);
+                      if (e.target.value.trim() && activeTab !== "text") {
+                        setActiveTab("text");
+                      }
+                    }}
+                    className="pl-8 pr-6 py-1 text-xs rounded-xl border border-border/80 bg-background text-foreground placeholder:text-muted-foreground w-36 sm:w-52 focus:w-60 focus:outline-none focus:ring-1 focus:ring-primary transition-all"
+                  />
+                  {searchQuery && (
+                    <button
+                      onClick={() => setSearchQuery("")}
+                      className="absolute right-2 text-muted-foreground hover:text-foreground text-xs font-bold"
+                    >
+                      ×
+                    </button>
+                  )}
+                </div>
+              )}
+
+              {/* Mode Selector */}
+              <div className="flex items-center gap-1 bg-muted/60 p-1 rounded-xl">
                 <button
-                  onClick={() => setActiveTab("text")}
+                  onClick={() => setActiveTab("pdf")}
                   className={`px-3 py-1 rounded-lg text-xs font-bold transition-all ${
-                    activeTab === "text"
+                    activeTab === "pdf"
                       ? "bg-background text-foreground shadow-xs"
                       : "text-muted-foreground hover:text-foreground"
                   }`}
                 >
-                  Questions / Text
+                  PDF View
                 </button>
-              )}
+                {activeSubmission?.text && (
+                  <button
+                    onClick={() => setActiveTab("text")}
+                    className={`px-3 py-1 rounded-lg text-xs font-bold transition-all ${
+                      activeTab === "text"
+                        ? "bg-background text-foreground shadow-xs"
+                        : "text-muted-foreground hover:text-foreground"
+                    }`}
+                  >
+                    Questions / Text
+                  </button>
+                )}
+              </div>
             </div>
           </div>
 
@@ -224,7 +270,25 @@ export function QuestionPaperViewer({
                     {question.course?.name} · {question.examType?.name}
                   </span>
                   
-                  <div className="flex items-center gap-3">
+                  <div className="flex items-center gap-2">
+                    {/* PDF Night Mode Toggle */}
+                    <button
+                      onClick={() => setIsPdfDarkMode(!isPdfDarkMode)}
+                      className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold transition-all ${
+                        isPdfDarkMode
+                          ? "bg-amber-400 text-slate-950 shadow-xs"
+                          : "bg-white/15 hover:bg-white/25 text-white"
+                      }`}
+                      title="Night Mode (Inverts bright white PDF background for comfortable night studying)"
+                    >
+                      {isPdfDarkMode ? (
+                        <Sun className="w-3.5 h-3.5 text-amber-950" />
+                      ) : (
+                        <Moon className="w-3.5 h-3.5 text-amber-300" />
+                      )}
+                      <span>{isPdfDarkMode ? "Light Mode" : "Night Mode"}</span>
+                    </button>
+
                     <a
                       href={pdfFileUrl}
                       target="_blank"
@@ -237,8 +301,15 @@ export function QuestionPaperViewer({
                   </div>
                 </div>
 
-                {/* PDF Object Embed with Fallback */}
-                <div className="relative w-full flex-1 min-h-[520px] sm:min-h-[650px]">
+                {/* PDF Object Embed with Fallback and Night Mode filter */}
+                <div
+                  className="relative w-full flex-1 min-h-[520px] sm:min-h-[650px] transition-all duration-300"
+                  style={
+                    isPdfDarkMode
+                      ? { filter: "invert(0.9) hue-rotate(180deg) contrast(1.15) brightness(0.95)" }
+                      : undefined
+                  }
+                >
                   <object
                     data={`${pdfFileUrl}#toolbar=1&navpanes=0&scrollbar=1`}
                     type="application/pdf"
@@ -265,28 +336,59 @@ export function QuestionPaperViewer({
                 </div>
               </div>
             ) : (
-              /* Text OCR Reading Tab */
+              /* Text OCR Reading Tab with Highlighted Search */
               <div className="p-6 sm:p-8 overflow-y-auto max-h-[680px]">
-                <div className="flex items-center justify-between pb-4 border-b border-border/60 mb-6">
+                <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-border/60 mb-6">
                   <div>
                     <h3 className="text-base font-bold text-foreground">Extracted Exam Questions</h3>
-                    <p className="text-xs text-muted-foreground">Parsed question text for rapid study and problem-solving</p>
+                    <p className="text-xs text-muted-foreground">
+                      Parsed question text for rapid study and keyword searching
+                    </p>
                   </div>
-                  <button
-                    onClick={() => {
-                      if (activeSubmission?.text) {
-                        navigator.clipboard.writeText(activeSubmission.text);
-                        alert("Question text copied to clipboard!");
-                      }
-                    }}
-                    className="px-3.5 py-1.5 rounded-xl border border-border/80 text-xs font-bold hover:bg-muted transition-colors"
-                  >
-                    Copy Text
-                  </button>
+
+                  <div className="flex items-center gap-2">
+                    {searchQuery.trim() && (
+                      <span className="text-xs font-bold px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-600 dark:text-amber-400">
+                        Searching: &quot;{searchQuery}&quot;
+                      </span>
+                    )}
+                    <button
+                      onClick={() => {
+                        if (activeSubmission?.text) {
+                          navigator.clipboard.writeText(activeSubmission.text);
+                          alert("Question text copied to clipboard!");
+                        }
+                      }}
+                      className="px-3.5 py-1.5 rounded-xl border border-border/80 text-xs font-bold hover:bg-muted transition-colors"
+                    >
+                      Copy Text
+                    </button>
+                  </div>
                 </div>
 
                 <div className="whitespace-pre-wrap font-mono text-xs sm:text-sm leading-relaxed text-foreground/90 selection:bg-primary/20">
-                  {activeSubmission?.text || "No text available for this paper."}
+                  {activeSubmission?.text ? (
+                    searchQuery.trim() ? (
+                      activeSubmission.text
+                        .split(new RegExp(`(${searchQuery.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")})`, "gi"))
+                        .map((part, i) =>
+                          part.toLowerCase() === searchQuery.toLowerCase() ? (
+                            <mark
+                              key={i}
+                              className="bg-amber-300 dark:bg-amber-400 text-slate-950 font-black px-1 py-0.5 rounded shadow-xs"
+                            >
+                              {part}
+                            </mark>
+                          ) : (
+                            part
+                          )
+                        )
+                    ) : (
+                      activeSubmission.text
+                    )
+                  ) : (
+                    "No text available for this paper."
+                  )}
                 </div>
               </div>
             )}
