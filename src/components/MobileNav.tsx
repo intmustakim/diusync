@@ -25,7 +25,7 @@ export function MobileNav() {
     { name: t('rooms'), href: "/empty-rooms", icon: Map },
   ];
 
-  if (pathname.startsWith("/notes") || pathname.startsWith("/main/system") || pathname.startsWith("/control-room") || pathname.startsWith("/community")) {
+  if (pathname.startsWith("/notes") || pathname.startsWith("/main/system") || pathname.startsWith("/control-room") || pathname.startsWith("/community") || pathname.startsWith("/questionbank/")) {
     return null;
   }
 
