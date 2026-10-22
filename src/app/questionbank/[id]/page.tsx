@@ -18,8 +18,12 @@ export default function QuestionDetailPage({
   const initialSubmissionId = searchParams.get("submission")
     ? parseInt(searchParams.get("submission")!, 10)
     : undefined;
-  const initialCopy = searchParams.get("copy")
-    ? parseInt(searchParams.get("copy")!, 10)
+  const copyQuery = searchParams.get("copy") || undefined;
+  const initialCopy = copyQuery && /^\d+$/.test(copyQuery)
+    ? parseInt(copyQuery, 10)
+    : undefined;
+  const initialCopyCode = copyQuery && !/^\d+$/.test(copyQuery)
+    ? copyQuery
     : undefined;
 
   const [question, setQuestion] = useState<QuestionDetail | null>(null);
@@ -82,6 +86,7 @@ export default function QuestionDetailPage({
         relatedExams={relatedExams}
         initialSubmissionId={initialSubmissionId}
         initialCopy={initialCopy}
+        initialCopyCode={initialCopyCode}
       />
     </div>
   );

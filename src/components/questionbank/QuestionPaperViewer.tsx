@@ -17,6 +17,17 @@ interface QuestionPaperViewerProps {
   onBack?: () => void;
   initialSubmissionId?: number;
   initialCopy?: number;
+  initialCopyCode?: string;
+}
+
+export function getCopyCode(sub?: Submission | null, idx: number = 0): string {
+  if (sub?.copyCode) return sub.copyCode;
+  if (sub?.fileId && sub.fileId.length >= 6) return sub.fileId.slice(0, 6).toLowerCase();
+  if (sub?.fileUrl) {
+    const match = sub.fileUrl.match(/([a-f0-9]{6})/i);
+    if (match) return match[1].toLowerCase();
+  }
+  return `cp${idx + 1}`.padEnd(6, '0');
 }
 
 export function QuestionPaperViewer({
@@ -25,10 +36,21 @@ export function QuestionPaperViewer({
   onBack,
   initialSubmissionId,
   initialCopy,
+  initialCopyCode,
 }: QuestionPaperViewerProps) {
   const submissions = question.submissions || [];
   
   const resolveInitialSub = () => {
+    if (initialCopyCode) {
+      const match = submissions.find(
+        (s, idx) => getCopyCode(s, idx).toLowerCase() === initialCopyCode.toLowerCase()
+      );
+      if (match) return match;
+      const num = parseInt(initialCopyCode, 10);
+      if (!isNaN(num) && num >= 1 && num <= submissions.length) {
+        return submissions[num - 1];
+      }
+    }
     if (typeof initialCopy === "number" && initialCopy >= 1 && initialCopy <= submissions.length) {
       return submissions[initialCopy - 1];
     }
@@ -66,46 +88,47 @@ export function QuestionPaperViewer({
     }
   }, [question]);
 
-  // Sync if initialCopy or initialSubmissionId prop changes
+  // Sync if initialCopyCode, initialCopy or initialSubmissionId prop changes
   useEffect(() => {
     const sub = resolveInitialSub();
     if (sub) {
       setActiveSubmission(sub);
     }
-  }, [initialCopy, initialSubmissionId, question.id]);
+  }, [initialCopyCode, initialCopy, initialSubmissionId, question.id]);
 
-  // Keep URL in sync on initial mount if copy parameter is not present
+  // Keep URL in sync on initial mount with the professional 6-letter copy code path
   useEffect(() => {
     if (typeof window !== "undefined" && submissions.length > 0) {
-      const url = new URL(window.location.href);
-      if (!url.searchParams.has("copy") && !url.searchParams.has("submission")) {
-        const copyNum = activeIndex >= 0 ? activeIndex + 1 : 1;
-        url.searchParams.set("copy", String(copyNum));
-        window.history.replaceState(null, "", url.toString());
+      const currentIdx = activeIndex >= 0 ? activeIndex : 0;
+      const targetSub = activeSubmission || submissions[0];
+      const code = getCopyCode(targetSub, currentIdx);
+      const expectedPath = `/questionbank/${question.id}/${code}`;
+      if (window.location.pathname !== expectedPath) {
+        window.history.replaceState(null, "", expectedPath);
       }
     }
-  }, [submissions.length, activeIndex]);
+  }, [submissions.length, activeIndex, question.id, activeSubmission]);
 
   // Handle browser back/forward buttons
   useEffect(() => {
     const handlePopState = () => {
       if (typeof window === "undefined") return;
+      const pathname = window.location.pathname;
+      const parts = pathname.split("/").filter(Boolean);
+      if (parts.length >= 3 && parts[0] === "questionbank") {
+        const urlCode = parts[2].toLowerCase();
+        const match = submissions.find((s, idx) => getCopyCode(s, idx).toLowerCase() === urlCode);
+        if (match) {
+          setActiveSubmission(match);
+          return;
+        }
+      }
       const params = new URLSearchParams(window.location.search);
       const copyParam = params.get("copy");
-      const subParam = params.get("submission");
       if (copyParam) {
         const c = parseInt(copyParam, 10);
         if (c >= 1 && c <= submissions.length) {
           setActiveSubmission(submissions[c - 1]);
-          return;
-        }
-      }
-      if (subParam) {
-        const sId = parseInt(subParam, 10);
-        const match = submissions.find((s) => s.id === sId);
-        if (match) {
-          setActiveSubmission(match);
-          return;
         }
       }
     };
@@ -113,27 +136,28 @@ export function QuestionPaperViewer({
     return () => window.removeEventListener("popstate", handlePopState);
   }, [submissions]);
 
+  const getShareUrl = (sub: Submission | null, idx: number) => {
+    if (typeof window === "undefined") return "";
+    const code = getCopyCode(sub, idx);
+    return `${window.location.origin}/questionbank/${question.id}/${code}`;
+  };
+
   const handleSelectSubmission = (sub: Submission, index: number) => {
     setActiveSubmission(sub);
     if (!sub.text && activeTab === "text") {
       setActiveTab("pdf");
     }
     if (typeof window !== "undefined") {
-      const url = new URL(window.location.href);
-      url.searchParams.set("copy", String(index + 1));
-      url.searchParams.delete("submission");
-      window.history.replaceState(null, "", url.toString());
+      const code = getCopyCode(sub, index);
+      const newPath = `/questionbank/${question.id}/${code}`;
+      window.history.replaceState(null, "", newPath);
     }
   };
 
   const handleShare = () => {
     if (typeof window !== "undefined") {
-      const url = new URL(window.location.href);
-      const copyNum = activeIndex >= 0 ? activeIndex + 1 : 1;
-      url.searchParams.set("copy", String(copyNum));
-      url.searchParams.delete("submission");
-      const shareUrl = url.toString();
-
+      const currentIdx = activeIndex >= 0 ? activeIndex : 0;
+      const shareUrl = getShareUrl(activeSubmission, currentIdx);
       navigator.clipboard.writeText(shareUrl);
       setCopiedLink(true);
       setTimeout(() => setCopiedLink(false), 2000);
@@ -143,11 +167,8 @@ export function QuestionPaperViewer({
   const handleCopySpecificCopyLink = (e: React.MouseEvent, copyIdx: number) => {
     e.stopPropagation();
     if (typeof window !== "undefined") {
-      const url = new URL(window.location.href);
-      url.searchParams.set("copy", String(copyIdx + 1));
-      url.searchParams.delete("submission");
-      const shareUrl = url.toString();
-
+      const targetSub = submissions[copyIdx];
+      const shareUrl = getShareUrl(targetSub, copyIdx);
       navigator.clipboard.writeText(shareUrl);
       setCopiedCopyIndex(copyIdx);
       setTimeout(() => setCopiedCopyIndex(null), 2000);
@@ -233,21 +254,17 @@ export function QuestionPaperViewer({
           <button
             onClick={handleShare}
             className="p-2.5 rounded-xl border border-border/80 hover:bg-muted text-foreground transition-colors flex items-center gap-1.5 text-xs font-semibold shadow-xs"
-            title={`Share Paper Copy ${activeIndex + 1} Link`}
+            title="Share"
           >
             {copiedLink ? (
               <>
                 <Check className="w-4 h-4 text-emerald-500" />
-                <span className="text-emerald-500 font-bold">
-                  {submissions.length > 1 ? `Copied Copy ${activeIndex + 1} Link!` : "Link Copied!"}
-                </span>
+                <span className="text-emerald-500 font-bold">Copied!</span>
               </>
             ) : (
               <>
                 <Share2 className="w-4 h-4" />
-                <span className="hidden sm:inline">
-                  {submissions.length > 1 ? `Share Copy ${activeIndex + 1}` : "Share"}
-                </span>
+                <span className="hidden sm:inline">Share</span>
               </>
             )}
           </button>

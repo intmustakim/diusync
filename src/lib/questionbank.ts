@@ -53,6 +53,7 @@ export interface Submission {
   };
   fileUrl: string;
   fileId?: string; // Clean 12-char ID, e.g. "082c4edd94d2"
+  copyCode?: string; // Clean 6-char code, e.g. "082c4e"
   text?: string;
 }
 
@@ -417,9 +418,19 @@ export async function fetchQuestionDetail(id: number | string): Promise<Question
       const data: QuestionDetail = await res.json();
       // Register all submission files with clean 12-character IDs
       if (Array.isArray(data.submissions)) {
-        data.submissions.forEach((sub) => {
+        data.submissions.forEach((sub, idx) => {
           if (sub.fileUrl) {
             sub.fileId = registerPdfFile(sub.fileUrl);
+          }
+          if (sub.fileId && sub.fileId.length >= 6) {
+            sub.copyCode = sub.fileId.slice(0, 6).toLowerCase();
+          } else {
+            sub.copyCode = crypto
+              .createHash('md5')
+              .update(`${data.id}_${sub.id}_${idx}`)
+              .digest('hex')
+              .slice(0, 6)
+              .toLowerCase();
           }
           sub.uploader = {
             id: 'diusync',
