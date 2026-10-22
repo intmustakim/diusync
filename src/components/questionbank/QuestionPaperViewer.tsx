@@ -16,6 +16,7 @@ interface QuestionPaperViewerProps {
   relatedExams?: QuestionSummary[];
   onBack?: () => void;
   initialSubmissionId?: number;
+  initialCopy?: number;
 }
 
 export function QuestionPaperViewer({
@@ -23,19 +24,34 @@ export function QuestionPaperViewer({
   relatedExams = [],
   onBack,
   initialSubmissionId,
+  initialCopy,
 }: QuestionPaperViewerProps) {
   const submissions = question.submissions || [];
   
-  const defaultSub = initialSubmissionId
-    ? submissions.find((s) => s.id === initialSubmissionId) || submissions[0]
-    : submissions[0];
+  const resolveInitialSub = () => {
+    if (typeof initialCopy === "number" && initialCopy >= 1 && initialCopy <= submissions.length) {
+      return submissions[initialCopy - 1];
+    }
+    if (typeof initialSubmissionId === "number") {
+      const match = submissions.find((s) => s.id === initialSubmissionId);
+      if (match) return match;
+    }
+    return submissions[0] || null;
+  };
 
-  const [activeSubmission, setActiveSubmission] = useState<Submission | null>(defaultSub || null);
+  const [activeSubmission, setActiveSubmission] = useState<Submission | null>(resolveInitialSub());
   const [activeTab, setActiveTab] = useState<"pdf" | "text">("pdf");
   const [copiedLink, setCopiedLink] = useState(false);
+  const [copiedCopyIndex, setCopiedCopyIndex] = useState<number | null>(null);
   const [feedback, setFeedback] = useState<"up" | "down" | null>(null);
   const [isPdfDarkMode, setIsPdfDarkMode] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
+
+  const activeIndex = useMemo(() => {
+    if (!activeSubmission) return 0;
+    const idx = submissions.findIndex((s) => s.id === activeSubmission.id);
+    return idx >= 0 ? idx : 0;
+  }, [submissions, activeSubmission]);
 
   // Record to Recent History
   useEffect(() => {
@@ -50,16 +66,91 @@ export function QuestionPaperViewer({
     }
   }, [question]);
 
-  const activeIndex = useMemo(() => {
-    if (!activeSubmission) return 0;
-    return submissions.findIndex((s) => s.id === activeSubmission.id);
-  }, [submissions, activeSubmission]);
+  // Sync if initialCopy or initialSubmissionId prop changes
+  useEffect(() => {
+    const sub = resolveInitialSub();
+    if (sub) {
+      setActiveSubmission(sub);
+    }
+  }, [initialCopy, initialSubmissionId, question.id]);
+
+  // Keep URL in sync on initial mount if copy parameter is not present
+  useEffect(() => {
+    if (typeof window !== "undefined" && submissions.length > 0) {
+      const url = new URL(window.location.href);
+      if (!url.searchParams.has("copy") && !url.searchParams.has("submission")) {
+        const copyNum = activeIndex >= 0 ? activeIndex + 1 : 1;
+        url.searchParams.set("copy", String(copyNum));
+        window.history.replaceState(null, "", url.toString());
+      }
+    }
+  }, [submissions.length, activeIndex]);
+
+  // Handle browser back/forward buttons
+  useEffect(() => {
+    const handlePopState = () => {
+      if (typeof window === "undefined") return;
+      const params = new URLSearchParams(window.location.search);
+      const copyParam = params.get("copy");
+      const subParam = params.get("submission");
+      if (copyParam) {
+        const c = parseInt(copyParam, 10);
+        if (c >= 1 && c <= submissions.length) {
+          setActiveSubmission(submissions[c - 1]);
+          return;
+        }
+      }
+      if (subParam) {
+        const sId = parseInt(subParam, 10);
+        const match = submissions.find((s) => s.id === sId);
+        if (match) {
+          setActiveSubmission(match);
+          return;
+        }
+      }
+    };
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
+  }, [submissions]);
+
+  const handleSelectSubmission = (sub: Submission, index: number) => {
+    setActiveSubmission(sub);
+    if (!sub.text && activeTab === "text") {
+      setActiveTab("pdf");
+    }
+    if (typeof window !== "undefined") {
+      const url = new URL(window.location.href);
+      url.searchParams.set("copy", String(index + 1));
+      url.searchParams.delete("submission");
+      window.history.replaceState(null, "", url.toString());
+    }
+  };
 
   const handleShare = () => {
     if (typeof window !== "undefined") {
-      navigator.clipboard.writeText(window.location.href);
+      const url = new URL(window.location.href);
+      const copyNum = activeIndex >= 0 ? activeIndex + 1 : 1;
+      url.searchParams.set("copy", String(copyNum));
+      url.searchParams.delete("submission");
+      const shareUrl = url.toString();
+
+      navigator.clipboard.writeText(shareUrl);
       setCopiedLink(true);
       setTimeout(() => setCopiedLink(false), 2000);
+    }
+  };
+
+  const handleCopySpecificCopyLink = (e: React.MouseEvent, copyIdx: number) => {
+    e.stopPropagation();
+    if (typeof window !== "undefined") {
+      const url = new URL(window.location.href);
+      url.searchParams.set("copy", String(copyIdx + 1));
+      url.searchParams.delete("submission");
+      const shareUrl = url.toString();
+
+      navigator.clipboard.writeText(shareUrl);
+      setCopiedCopyIndex(copyIdx);
+      setTimeout(() => setCopiedCopyIndex(null), 2000);
     }
   };
 
@@ -142,17 +233,21 @@ export function QuestionPaperViewer({
           <button
             onClick={handleShare}
             className="p-2.5 rounded-xl border border-border/80 hover:bg-muted text-foreground transition-colors flex items-center gap-1.5 text-xs font-semibold shadow-xs"
-            title="Share Question Link"
+            title={`Share Paper Copy ${activeIndex + 1} Link`}
           >
             {copiedLink ? (
               <>
                 <Check className="w-4 h-4 text-emerald-500" />
-                <span className="text-emerald-500">Copied!</span>
+                <span className="text-emerald-500 font-bold">
+                  {submissions.length > 1 ? `Copied Copy ${activeIndex + 1} Link!` : "Link Copied!"}
+                </span>
               </>
             ) : (
               <>
                 <Share2 className="w-4 h-4" />
-                <span className="hidden sm:inline">Share</span>
+                <span className="hidden sm:inline">
+                  {submissions.length > 1 ? `Share Copy ${activeIndex + 1}` : "Share"}
+                </span>
               </>
             )}
           </button>
@@ -418,12 +513,20 @@ export function QuestionPaperViewer({
                   : `Paper Copy ${idx + 1}`;
 
                 return (
-                  <button
+                  <div
                     key={sub.id}
-                    onClick={() => setActiveSubmission(sub)}
-                    className={`w-full flex items-center gap-3 p-3 rounded-2xl border text-left transition-all ${
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => handleSelectSubmission(sub, idx)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        handleSelectSubmission(sub, idx);
+                      }
+                    }}
+                    className={`w-full flex items-center gap-3 p-3 rounded-2xl border text-left cursor-pointer transition-all ${
                       isSelected
-                        ? "bg-primary/10 border-primary text-primary shadow-xs"
+                        ? "bg-primary/10 border-primary text-primary shadow-xs ring-1 ring-primary/30"
                         : "bg-muted/30 border-border/60 hover:bg-muted/70 text-foreground"
                     }`}
                   >
@@ -444,10 +547,30 @@ export function QuestionPaperViewer({
                       </p>
                     </div>
 
-                    <div className="text-[10px] text-muted-foreground shrink-0 font-medium">
-                      {sub.viewCount || 0} views
+                    <div className="flex items-center gap-2 shrink-0">
+                      <span className="text-[10px] text-muted-foreground font-medium">
+                        {sub.viewCount || 0} views
+                      </span>
+                      <button
+                        type="button"
+                        onClick={(e) => handleCopySpecificCopyLink(e, idx)}
+                        className={`p-1.5 rounded-lg border transition-all ${
+                          copiedCopyIndex === idx
+                            ? "bg-emerald-500/10 border-emerald-500/40 text-emerald-500"
+                            : isSelected
+                            ? "bg-primary/20 border-primary/30 text-primary hover:bg-primary/30"
+                            : "border-border/60 hover:bg-background hover:text-foreground text-muted-foreground"
+                        }`}
+                        title={`Copy direct link for Paper Copy ${idx + 1}`}
+                      >
+                        {copiedCopyIndex === idx ? (
+                          <Check className="w-3.5 h-3.5 text-emerald-500" />
+                        ) : (
+                          <Share2 className="w-3.5 h-3.5" />
+                        )}
+                      </button>
                     </div>
-                  </button>
+                  </div>
                 );
               })}
             </div>
