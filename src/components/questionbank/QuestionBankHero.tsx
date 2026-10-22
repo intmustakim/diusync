@@ -56,6 +56,11 @@ export function QuestionBankHero({
   const topDeptShortNames = ["SWE", "CSE", "EEE", "CIS", "AS", "GEB"];
   const displayDepartments = departments.length > 0
     ? [...departments].sort((a, b) => {
+        const isSweA = a.shortName.toUpperCase() === "SWE" || a.name.toLowerCase().includes("software engineering");
+        const isSweB = b.shortName.toUpperCase() === "SWE" || b.name.toLowerCase().includes("software engineering");
+        if (isSweA && !isSweB) return -1;
+        if (!isSweA && isSweB) return 1;
+
         const aIndex = topDeptShortNames.indexOf(a.shortName);
         const bIndex = topDeptShortNames.indexOf(b.shortName);
         if (aIndex !== -1 && bIndex !== -1) return aIndex - bIndex;

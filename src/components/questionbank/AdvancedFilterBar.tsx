@@ -54,6 +54,21 @@ export function AdvancedFilterBar({
     filterState.examType !== "All" ||
     filterState.level !== "all";
 
+  // SWE is strictly at the very top of the department list
+  const sortedDepartments = useMemo(() => {
+    return [...departments].sort((a, b) => {
+      const isSweA =
+        a.shortName.toUpperCase() === "SWE" ||
+        a.name.toLowerCase().includes("software engineering");
+      const isSweB =
+        b.shortName.toUpperCase() === "SWE" ||
+        b.name.toLowerCase().includes("software engineering");
+      if (isSweA && !isSweB) return -1;
+      if (!isSweA && isSweB) return 1;
+      return a.shortName.localeCompare(b.shortName);
+    });
+  }, [departments]);
+
   return (
     <div className="w-full rounded-3xl border border-border/80 bg-card/80 backdrop-blur-xl p-4 sm:p-5 shadow-xs mb-8 transition-all">
       <div className="flex flex-wrap items-center justify-between gap-3 pb-3.5 border-b border-border/60">
@@ -83,7 +98,7 @@ export function AdvancedFilterBar({
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-3.5">
-        {/* 1. Department Filter */}
+        {/* 1. Department Filter (SWE is placed first) */}
         <div className="flex flex-col gap-1.5">
           <label className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider">
             Department
@@ -98,7 +113,7 @@ export function AdvancedFilterBar({
               className="w-full appearance-none rounded-xl border border-border/80 bg-background px-3 py-2 text-xs font-semibold text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 transition-shadow"
             >
               <option value="all">All Departments</option>
-              {departments.map((d) => (
+              {sortedDepartments.map((d) => (
                 <option key={d.id} value={d.id}>
                   {d.shortName} - {d.name}
                 </option>
