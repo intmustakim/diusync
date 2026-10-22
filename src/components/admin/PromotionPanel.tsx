@@ -3,6 +3,7 @@
 import { useEffect, useState, useRef, useMemo } from "react";
 import Image from "next/image";
 import { toast } from "sonner";
+import { uploadImageSafe } from "@/lib/image-upload";
 import {
   Save,
   Loader2,
@@ -156,21 +157,14 @@ export function PromotionPanel() {
     if (!file) return;
 
     setUploadingImage(true);
-    const formDataObj = new FormData();
-    formDataObj.append("image", file);
-
     try {
-      const res = await fetch("/api/upload", {
-        method: "POST",
-        body: formDataObj,
-      });
-      const data = await res.json();
-      if (data.success) {
+      const res = await uploadImageSafe(file);
+      if (res.success && res.url) {
         setDirty(true);
-        setPromotion((prev) => ({ ...prev, imageUrl: data.data.url }));
+        setPromotion((prev) => ({ ...prev, imageUrl: res.url! }));
         toast.success("Banner image uploaded successfully");
       } else {
-        toast.error("Failed to upload image: " + data.error?.message);
+        toast.error(res.error || "Failed to upload image");
       }
     } catch {
       toast.error("Error uploading image");

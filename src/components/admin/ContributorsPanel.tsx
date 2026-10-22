@@ -6,6 +6,7 @@ import { getFriendlyErrorMessage } from "@/lib/friendly-errors";
 import { Code, Briefcase, UserX, Edit2, Loader2, Eye, EyeOff } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Switch } from "@/components/ui/switch";
+import { uploadImageSafe } from "@/lib/image-upload";
 
 export function ContributorsPanel() {
   const { contributors, loading } = useContributors();
@@ -44,20 +45,13 @@ export function ContributorsPanel() {
     if (!file) return;
 
     setUploadingImage(true);
-    const formDataObj = new FormData();
-    formDataObj.append("image", file);
-
     try {
-      const res = await fetch("/api/upload", {
-        method: "POST",
-        body: formDataObj,
-      });
-      const data = await res.json();
-      if (data.success) {
-        setFormData(prev => ({ ...prev, imageUrl: data.data.url }));
+      const res = await uploadImageSafe(file);
+      if (res.success && res.url) {
+        setFormData(prev => ({ ...prev, imageUrl: res.url! }));
         toast.success("Image uploaded successfully");
       } else {
-        toast.error("Failed to upload image. Please try another file.");
+        toast.error(res.error || "Failed to upload image. Please try another file.");
       }
     } catch (err: any) {
       toast.error(getFriendlyErrorMessage(err, "Error uploading image. Please check your connection."));

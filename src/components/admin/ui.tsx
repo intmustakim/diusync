@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from "react";
 import { toast } from "sonner";
 import { Loader2, Upload } from "lucide-react";
+import { uploadImageSafe } from "@/lib/image-upload";
 
 export function Panel({
   title,
@@ -176,22 +177,15 @@ export function ImageField({
     if (!file) return;
 
     setUploading(true);
-    const formDataObj = new FormData();
-    formDataObj.append("image", file);
-
     try {
-      const res = await fetch("/api/upload", {
-        method: "POST",
-        body: formDataObj,
-      });
-      const data = await res.json();
-      if (data.success) {
-        onChange(data.data.url);
+      const res = await uploadImageSafe(file);
+      if (res.success && res.url) {
+        onChange(res.url);
         toast.success("Image uploaded successfully");
       } else {
-        toast.error("Failed to upload image: " + data.error?.message);
+        toast.error(res.error || "Failed to upload image");
       }
-    } catch (err: any) {
+    } catch {
       toast.error("Error uploading image");
     } finally {
       setUploading(false);

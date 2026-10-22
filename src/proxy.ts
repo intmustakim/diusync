@@ -66,8 +66,14 @@ export function proxy(request: NextRequest) {
   const xForwardedFor = request.headers.get('x-forwarded-for');
   const clientIp = cfConnectingIp || (xForwardedFor ? xForwardedFor.split(',')[0] : 'unknown');
 
-  // Exception for cron jobs
-  if (request.nextUrl.pathname.startsWith('/api/cron')) {
+  // Exception for multipart upload endpoints and cron jobs:
+  // Edge middleware stream inspection interferes with multipart/form-data body streams
+  // in Next.js Serverless runtime, causing unexpected empty responses on file uploads.
+  if (
+    request.nextUrl.pathname.startsWith('/api/cron') ||
+    request.nextUrl.pathname.startsWith('/api/upload') ||
+    request.nextUrl.pathname.startsWith('/api/process')
+  ) {
     return NextResponse.next();
   }
 

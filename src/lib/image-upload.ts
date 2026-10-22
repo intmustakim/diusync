@@ -1,0 +1,143 @@
+/**
+ * Safe client-side image processing and upload helper.
+ * - Auto-compresses high-res camera/phone photos before uploading using HTML5 Canvas.
+ * - Validates file size to never exceed Vercel's 4.5MB limit.
+ * - Safely handles API responses without crashing on empty or non-JSON payloads.
+ */
+
+export async function compressImage(
+  file: File,
+  maxWidth = 1200,
+  maxHeight = 1200,
+  quality = 0.85
+): Promise<File> {
+  if (typeof window === "undefined") return file;
+
+  // Don't compress non-raster images or already small files (< 350 KB)
+  if (
+    file.type === "image/svg+xml" ||
+    file.type === "image/gif" ||
+    file.size < 350 * 1024
+  ) {
+    return file;
+  }
+
+  return new Promise((resolve) => {
+    const img = new Image();
+    const url = URL.createObjectURL(file);
+
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      let { width, height } = img;
+
+      if (width > maxWidth || height > maxHeight) {
+        if (width > height) {
+          height = Math.round((height * maxWidth) / width);
+          width = maxWidth;
+        } else {
+          width = Math.round((width * maxHeight) / height);
+          height = maxHeight;
+        }
+      }
+
+      const canvas = document.createElement("canvas");
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext("2d");
+
+      if (!ctx) return resolve(file);
+
+      ctx.drawImage(img, 0, 0, width, height);
+
+      canvas.toBlob(
+        (blob) => {
+          if (!blob || blob.size >= file.size) return resolve(file);
+          const compressed = new File(
+            [blob],
+            file.name.replace(/\.[^.]+$/, ".webp"),
+            {
+              type: "image/webp",
+              lastModified: Date.now(),
+            }
+          );
+          resolve(compressed);
+        },
+        "image/webp",
+        quality
+      );
+    };
+
+    img.onerror = () => {
+      URL.revokeObjectURL(url);
+      resolve(file);
+    };
+
+    img.src = url;
+  });
+}
+
+export interface UploadResult {
+  success: boolean;
+  url?: string;
+  error?: string;
+}
+
+export async function uploadImageSafe(file: File): Promise<UploadResult> {
+  try {
+    // 1. Auto-compress high-res image
+    const processedFile = await compressImage(file);
+
+    // 2. Client-side size guard (Vercel has 4.5MB Serverless Function payload limit)
+    if (processedFile.size > 4.5 * 1024 * 1024) {
+      return {
+        success: false,
+        error: "Image file is too large (max 4.5 MB). Please choose a smaller photo.",
+      };
+    }
+
+    // 3. Prepare FormData
+    const formData = new FormData();
+    formData.append("image", processedFile);
+
+    // 4. Send upload request
+    const res = await fetch("/api/upload", {
+      method: "POST",
+      body: formData,
+    });
+
+    // 5. Read response text safely before parsing JSON
+    const text = await res.text();
+    let data: any = null;
+    try {
+      data = text ? JSON.parse(text) : null;
+    } catch {
+      data = null;
+    }
+
+    if (res.ok && data?.success && data?.data?.url) {
+      return {
+        success: true,
+        url: data.data.url,
+      };
+    }
+
+    const errorMsg =
+      data?.error?.message ||
+      (res.status === 413
+        ? "File size exceeds server limit (max 4.5 MB)."
+        : res.status === 429
+        ? "Upload rate limit reached. Please wait a minute and try again."
+        : "Failed to upload image. Please try again or use another file.");
+
+    return {
+      success: false,
+      error: errorMsg,
+    };
+  } catch (err: any) {
+    return {
+      success: false,
+      error:
+        err?.message || "Error uploading image. Please check your internet connection.",
+    };
+  }
+}
