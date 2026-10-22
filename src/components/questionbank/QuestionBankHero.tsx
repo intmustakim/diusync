@@ -296,8 +296,8 @@ export function QuestionBankHero({
           </motion.div>
         </div>
 
-        {/* Right Column: Academic Stats Glass Deck */}
-        <div className="w-full lg:w-auto flex justify-center lg:justify-end shrink-0 pt-2 lg:pt-0">
+        {/* Right Column: Academic Stats Glass Deck (Hidden on mobile devices) */}
+        <div className="hidden lg:flex lg:w-auto justify-end shrink-0">
           <AcademicStatsDeck
             papersCount={papersCount}
             coursesCount={courseCount}
