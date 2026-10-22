@@ -61,12 +61,24 @@ export interface QuestionDetail extends QuestionSummary {
   viewToken?: string;
 }
 
+export interface ExamType {
+  id: number;
+  name: string;
+}
+
+export interface Semester {
+  id: number;
+  name: string;
+}
+
 export interface QuestionBankHomeData {
   papers: number;
   courseTotal: number;
   popularQuestions: QuestionSummary[];
   newestQuestions: QuestionSummary[];
   departments: Department[];
+  semesters?: Semester[];
+  examTypes?: ExamType[];
 }
 
 // -------------------------------------------------------------
@@ -299,12 +311,18 @@ export async function fetchQuestionBankHome(): Promise<QuestionBankHomeData> {
 
       if (homeRoute) {
         const payload = homeRoute.data || homeRoute;
+        const [semesters, examTypes] = await Promise.all([
+          fetchSemesters(),
+          fetchExamTypes(),
+        ]);
         const result: QuestionBankHomeData = {
           papers: payload.papers || 2730,
           courseTotal: payload.courseTotal || 293,
           popularQuestions: payload.popular?.questions || [],
           newestQuestions: payload.newest || [],
           departments: payload.departments || [],
+          semesters,
+          examTypes,
         };
 
         cachedHomeData = { data: result, timestamp: now };
@@ -316,10 +334,12 @@ export async function fetchQuestionBankHome(): Promise<QuestionBankHomeData> {
   }
 
   try {
-    const [deptRes, questionsRes, coursesRes] = await Promise.all([
+    const [deptRes, questionsRes, coursesRes, semesters, examTypes] = await Promise.all([
       fetch('https://ourdiu.com/api/v1/departments', { next: { revalidate: 300 } }),
       fetch('https://ourdiu.com/api/v1/questions?page=1&pageSize=20', { next: { revalidate: 180 } }),
       fetch('https://ourdiu.com/questions/search-index', { next: { revalidate: 600 } }),
+      fetchSemesters(),
+      fetchExamTypes(),
     ]);
 
     const deptsJson = deptRes.ok ? await deptRes.json() : { items: [] };
@@ -332,18 +352,26 @@ export async function fetchQuestionBankHome(): Promise<QuestionBankHomeData> {
       popularQuestions: questionsJson.items.slice(0, 4),
       newestQuestions: questionsJson.items.slice(0, 6),
       departments: deptsJson.items || [],
+      semesters,
+      examTypes,
     };
 
     cachedHomeData = { data: result, timestamp: now };
     return result;
   } catch (fallbackErr) {
     console.error('Fatal question bank fetch error:', fallbackErr);
+    const [semesters, examTypes] = await Promise.all([
+      fetchSemesters(),
+      fetchExamTypes(),
+    ]);
     return {
       papers: 2730,
       courseTotal: 293,
       popularQuestions: [],
       newestQuestions: [],
       departments: [],
+      semesters,
+      examTypes,
     };
   }
 }
@@ -425,6 +453,89 @@ export async function fetchCourseQuestions(
     }
   } catch (err) {
     console.error(`Error fetching questions for course ${courseId}:`, err);
+  }
+  return { items: [], total: 0 };
+}
+
+export async function fetchSemesters(): Promise<Semester[]> {
+  try {
+    const res = await fetch('https://ourdiu.com/api/v1/semesters', {
+      headers: { 'User-Agent': 'Mozilla/5.0', Accept: 'application/json' },
+      next: { revalidate: 600 },
+    });
+    if (res.ok) {
+      const data = await res.json();
+      return Array.isArray(data) ? data : data.items || [];
+    }
+  } catch (err) {}
+  return [
+    { id: 20, name: 'Fall 26' },
+    { id: 15, name: 'Summer 26' },
+    { id: 12, name: 'Spring 26' },
+    { id: 11, name: 'Fall 25' },
+    { id: 9, name: 'Summer 25' },
+    { id: 13, name: 'Spring 25' },
+    { id: 10, name: 'Fall 24' },
+    { id: 21, name: 'Summer 24' },
+    { id: 1, name: 'Spring 24' },
+    { id: 2, name: 'Fall 23' },
+    { id: 3, name: 'Spring 23' },
+    { id: 4, name: 'Fall 22' },
+    { id: 5, name: 'Summer 22' },
+    { id: 7, name: 'Spring 22' },
+  ];
+}
+
+export async function fetchExamTypes(): Promise<ExamType[]> {
+  try {
+    const res = await fetch('https://ourdiu.com/api/v1/exam-types', {
+      headers: { 'User-Agent': 'Mozilla/5.0', Accept: 'application/json' },
+      next: { revalidate: 600 },
+    });
+    if (res.ok) {
+      const data = await res.json();
+      return Array.isArray(data) ? data : data.items || [];
+    }
+  } catch (err) {}
+  return [
+    { id: 4, name: 'Midterm' },
+    { id: 1, name: 'Final' },
+    { id: 5, name: 'Quiz' },
+    { id: 3, name: 'Lab Midterm' },
+    { id: 2, name: 'Lab Final' },
+  ];
+}
+
+export async function fetchFilteredQuestions(params: {
+  departmentId?: number | null;
+  examTypeId?: number | null;
+  semesterId?: number | null;
+  courseId?: number | null;
+  page?: number;
+  pageSize?: number;
+}): Promise<{ items: QuestionSummary[]; total: number }> {
+  try {
+    const query = new URLSearchParams();
+    if (params.departmentId) query.set('departmentId', String(params.departmentId));
+    if (params.examTypeId) query.set('examTypeId', String(params.examTypeId));
+    if (params.semesterId) query.set('semesterId', String(params.semesterId));
+    if (params.courseId) query.set('courseId', String(params.courseId));
+    query.set('page', String(params.page || 1));
+    query.set('pageSize', String(params.pageSize || 30));
+
+    const res = await fetch(`https://ourdiu.com/api/v1/questions?${query.toString()}`, {
+      headers: {
+        'User-Agent': 'Mozilla/5.0',
+        Accept: 'application/json',
+      },
+      next: { revalidate: 120 },
+    });
+
+    if (res.ok) {
+      return await res.json();
+    }
+  } catch (err) {
+    console.error('Error fetching filtered questions:', err);
   }
   return { items: [], total: 0 };
 }

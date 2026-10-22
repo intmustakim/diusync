@@ -6,12 +6,20 @@ import { QuestionBankHero } from "@/components/questionbank/QuestionBankHero";
 import { MostViewedSection } from "@/components/questionbank/MostViewedSection";
 import { RecentlyAddedSection } from "@/components/questionbank/RecentlyAddedSection";
 import { RecentlyViewedSection } from "@/components/questionbank/RecentlyViewedSection";
-import { AdvancedFilterBar, FilterState } from "@/components/questionbank/AdvancedFilterBar";
+import { 
+  AdvancedFilterBar, 
+  FilterState, 
+  DEFAULT_EXAM_TYPES, 
+  DEFAULT_SEMESTERS 
+} from "@/components/questionbank/AdvancedFilterBar";
 import { CourseExamModal } from "@/components/questionbank/CourseExamModal";
 import { 
   Department, Course, QuestionSummary, QuestionBankHomeData 
 } from "@/lib/questionbank";
-import { Loader2, ArrowRight, BookOpen, Layers, Sparkles, Filter, X } from "lucide-react";
+import { 
+  Loader2, ArrowRight, BookOpen, Layers, Sparkles, Filter, X, 
+  Calendar, Eye, FileText 
+} from "lucide-react";
 
 export default function QuestionBankPage() {
   const router = useRouter();
@@ -24,10 +32,15 @@ export default function QuestionBankPage() {
   // Advanced Filter state
   const [filters, setFilters] = useState<FilterState>({
     departmentId: null,
-    semester: "All",
-    examType: "All",
+    semesterId: null,
+    examTypeId: null,
     level: "all",
   });
+
+  // State for dynamically filtered questions from API
+  const [filteredQuestions, setFilteredQuestions] = useState<QuestionSummary[]>([]);
+  const [filteredTotal, setFilteredTotal] = useState<number>(0);
+  const [filterLoading, setFilterLoading] = useState(false);
 
   useEffect(() => {
     Promise.all([
@@ -45,6 +58,50 @@ export default function QuestionBankPage() {
       });
   }, []);
 
+  const isFilterActive =
+    filters.departmentId !== null ||
+    filters.semesterId !== null ||
+    filters.examTypeId !== null ||
+    filters.level !== "all";
+
+  // When any filter changes, query the API dynamically
+  useEffect(() => {
+    if (!isFilterActive) {
+      setFilteredQuestions([]);
+      setFilteredTotal(0);
+      return;
+    }
+
+    setFilterLoading(true);
+    const query = new URLSearchParams();
+    if (filters.departmentId) query.set("departmentId", String(filters.departmentId));
+    if (filters.examTypeId) query.set("examTypeId", String(filters.examTypeId));
+    if (filters.semesterId) query.set("semesterId", String(filters.semesterId));
+    query.set("page", "1");
+    query.set("pageSize", "40");
+
+    fetch(`/api/questionbank/questions?${query.toString()}`)
+      .then((res) => res.json())
+      .then((data) => {
+        let items: QuestionSummary[] = data.items || [];
+        // Apply level filter client-side if specified
+        if (filters.level !== "all") {
+          const targetPrefix = filters.level.charAt(0);
+          items = items.filter((q) => {
+            const match = q.course?.name?.match(/\b([1-4]\d{2})\b/);
+            return match ? match[1].startsWith(targetPrefix) : true;
+          });
+        }
+        setFilteredQuestions(items);
+        setFilteredTotal(data.total || items.length);
+        setFilterLoading(false);
+      })
+      .catch((err) => {
+        console.error("Error fetching filtered questions:", err);
+        setFilterLoading(false);
+      });
+  }, [filters.departmentId, filters.examTypeId, filters.semesterId, filters.level, isFilterActive]);
+
   const handleSelectQuestion = (q: QuestionSummary) => {
     router.push(`/questionbank/${q.id}`);
   };
@@ -60,38 +117,20 @@ export default function QuestionBankPage() {
     }));
   };
 
-  // Filter courses based on department and course level (100, 200, 300, 400)
-  const filteredCourses = useMemo(() => {
-    return allCourses.filter((c) => {
-      // 1. Department Filter
-      if (filters.departmentId !== null && c.departmentId !== filters.departmentId) {
-        return false;
-      }
+  // Filter courses based on department
+  const departmentCourses = useMemo(() => {
+    if (!filters.departmentId) return [];
+    return allCourses.filter((c) => c.departmentId === filters.departmentId);
+  }, [allCourses, filters.departmentId]);
 
-      // 2. Level Filter (e.g., 100 level for 1st Year)
-      if (filters.level !== "all") {
-        const targetPrefix = filters.level.charAt(0); // '1', '2', '3', '4'
-        const match = c.name.match(/\b([1-4]\d{2})\b/);
-        if (match) {
-          if (!match[1].startsWith(targetPrefix)) return false;
-        } else {
-          // If level is specified but course has no code match, omit
-          return false;
-        }
-      }
-
-      return true;
-    });
-  }, [allCourses, filters.departmentId, filters.level]);
-
-  const isFilterActive =
-    filters.departmentId !== null ||
-    filters.semester !== "All" ||
-    filters.examType !== "All" ||
-    filters.level !== "all";
-
-  const selectedDeptObj = homeData?.departments.find(
+  const selectedDeptObj = (homeData?.departments || []).find(
     (d) => d.id === filters.departmentId
+  );
+  const selectedExamObj = (homeData?.examTypes || DEFAULT_EXAM_TYPES).find(
+    (t) => t.id === filters.examTypeId
+  );
+  const selectedSemesterObj = (homeData?.semesters || DEFAULT_SEMESTERS).find(
+    (s) => s.id === filters.semesterId
   );
 
   return (
@@ -108,26 +147,28 @@ export default function QuestionBankPage() {
           onSelectCourse={handleSelectCourse}
         />
 
-        {/* 2. Advanced Filter Bar (Department, Semester, Exam Type, Level) */}
+        {/* 2. Advanced Filter Bar (Department with SWE on top, Exam Type with Quiz, Semester, Level) */}
         {!loading && (
           <AdvancedFilterBar
             departments={homeData?.departments || []}
+            semesters={homeData?.semesters || DEFAULT_SEMESTERS}
+            examTypes={homeData?.examTypes || DEFAULT_EXAM_TYPES}
             filterState={filters}
             onFilterChange={setFilters}
             onReset={() =>
               setFilters({
                 departmentId: null,
-                semester: "All",
-                examType: "All",
+                semesterId: null,
+                examTypeId: null,
                 level: "all",
               })
             }
-            totalFilteredCount={isFilterActive ? filteredCourses.length : undefined}
+            totalFilteredCount={isFilterActive ? filteredTotal : undefined}
           />
         )}
 
-        {/* 3. Recently Viewed Question Papers (Feature 7: History saved from localStorage) */}
-        {!loading && (
+        {/* 3. Recently Viewed Question Papers (Saved in localStorage) */}
+        {!loading && !isFilterActive && (
           <RecentlyViewedSection
             onSelectQuestion={(id) => router.push(`/questionbank/${id}`)}
           />
@@ -141,35 +182,40 @@ export default function QuestionBankPage() {
           </div>
         )}
 
-        {/* 4. Filtered Course Catalog View (When any filter is active) */}
+        {/* 4. Filtered Question Papers View (When any filter is active) */}
         {!loading && isFilterActive && (
           <section className="pt-2 pb-12">
             <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
               <div>
                 <h2 className="text-2xl font-black text-foreground tracking-tight flex items-center gap-2">
-                  <span>Filtered Course Papers</span>
+                  <span>Filtered Examination Papers</span>
                   <span className="text-sm font-bold px-2.5 py-0.5 rounded-full bg-primary/10 text-primary">
-                    {filteredCourses.length} {filteredCourses.length === 1 ? "course" : "courses"}
+                    {filteredTotal} {filteredTotal === 1 ? "paper" : "papers"} found
                   </span>
                 </h2>
-                <div className="flex items-center gap-2 mt-1 text-xs text-muted-foreground flex-wrap">
+
+                {/* Active Filter Badges */}
+                <div className="flex items-center gap-2 mt-1.5 text-xs text-muted-foreground flex-wrap">
                   {selectedDeptObj && (
-                    <span className="font-bold text-foreground bg-muted px-2 py-0.5 rounded-md">
-                      Dept: {selectedDeptObj.name}
+                    <span className="font-bold text-foreground bg-muted px-2.5 py-0.5 rounded-md flex items-center gap-1">
+                      <span>Dept:</span>
+                      <span className="text-primary">{selectedDeptObj.shortName}</span>
                     </span>
                   )}
-                  {filters.examType !== "All" && (
-                    <span className="font-bold text-primary bg-primary/10 px-2 py-0.5 rounded-md">
-                      Exam: {filters.examType}
+                  {selectedExamObj && (
+                    <span className="font-bold bg-amber-500/15 text-amber-600 dark:text-amber-400 px-2.5 py-0.5 rounded-md flex items-center gap-1">
+                      <span>Exam:</span>
+                      <span>{selectedExamObj.name}</span>
                     </span>
                   )}
-                  {filters.semester !== "All" && (
-                    <span className="font-bold text-foreground bg-muted px-2 py-0.5 rounded-md">
-                      Semester: {filters.semester}
+                  {selectedSemesterObj && (
+                    <span className="font-bold text-foreground bg-muted px-2.5 py-0.5 rounded-md flex items-center gap-1">
+                      <span>Semester:</span>
+                      <span className="text-primary">{selectedSemesterObj.name}</span>
                     </span>
                   )}
                   {filters.level !== "all" && (
-                    <span className="font-bold text-foreground bg-muted px-2 py-0.5 rounded-md">
+                    <span className="font-bold text-foreground bg-muted px-2.5 py-0.5 rounded-md">
                       Level: {filters.level}
                     </span>
                   )}
@@ -180,8 +226,8 @@ export default function QuestionBankPage() {
                 onClick={() =>
                   setFilters({
                     departmentId: null,
-                    semester: "All",
-                    examType: "All",
+                    semesterId: null,
+                    examTypeId: null,
                     level: "all",
                   })
                 }
@@ -191,19 +237,24 @@ export default function QuestionBankPage() {
               </button>
             </div>
 
-            {filteredCourses.length === 0 ? (
+            {filterLoading ? (
+              <div className="py-16 flex flex-col items-center justify-center gap-2 text-muted-foreground">
+                <Loader2 className="w-6 h-6 animate-spin text-primary" />
+                <p className="text-xs font-semibold">Applying filters...</p>
+              </div>
+            ) : filteredQuestions.length === 0 ? (
               <div className="p-12 text-center rounded-3xl border border-dashed border-border bg-card/50 flex flex-col items-center justify-center gap-2">
                 <BookOpen className="w-8 h-8 text-muted-foreground" />
-                <h3 className="font-bold text-foreground text-base">No matching courses found</h3>
+                <h3 className="font-bold text-foreground text-base">No examination papers found</h3>
                 <p className="text-xs text-muted-foreground max-w-sm">
-                  Try adjusting or resetting your filters to view more courses and examination papers.
+                  No question papers match this exact combination of department, exam type, and semester. Try adjusting your filters.
                 </p>
                 <button
                   onClick={() =>
                     setFilters({
                       departmentId: null,
-                      semester: "All",
-                      examType: "All",
+                      semesterId: null,
+                      examTypeId: null,
                       level: "all",
                     })
                   }
@@ -213,32 +264,91 @@ export default function QuestionBankPage() {
                 </button>
               </div>
             ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-                {filteredCourses.map((c) => (
-                  <button
-                    key={c.id}
-                    onClick={() => handleSelectCourse(c)}
-                    className="p-4 rounded-2xl border border-border/70 bg-card hover:bg-muted/40 transition-all text-left flex items-center justify-between group shadow-xs hover:shadow-md hover:border-primary/40"
-                  >
-                    <div className="min-w-0 pr-2">
-                      <p className="text-sm font-bold text-foreground group-hover:text-primary transition-colors truncate">
-                        {c.name}
-                      </p>
-                      <div className="flex items-center gap-2 mt-1 text-xs text-muted-foreground">
-                        <span className="font-semibold text-primary">
-                          {c.publishedCount} {c.publishedCount === 1 ? "paper" : "papers"}
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                {filteredQuestions.map((q) => {
+                  const examName = q.examType?.name || "Exam";
+                  const isQuiz = examName.toLowerCase().includes("quiz");
+                  const isFinal = examName.toLowerCase().includes("final");
+                  const isMidterm = examName.toLowerCase().includes("mid");
+
+                  const examBadgeClass = isQuiz
+                    ? "bg-amber-500/15 text-amber-600 dark:text-amber-400"
+                    : isFinal
+                    ? "bg-purple-500/15 text-purple-600 dark:text-purple-400"
+                    : "bg-primary/15 text-primary";
+
+                  return (
+                    <div
+                      key={q.id}
+                      onClick={() => handleSelectQuestion(q)}
+                      className="group cursor-pointer rounded-2xl border border-border/70 bg-card hover:bg-muted/30 p-4 transition-all duration-200 hover:shadow-md hover:border-primary/40 flex flex-col justify-between"
+                    >
+                      <div>
+                        {/* Top Badges */}
+                        <div className="flex items-center justify-between gap-2 mb-2">
+                          <span className="text-[11px] font-bold px-2 py-0.5 rounded-md bg-muted text-foreground">
+                            {q.department?.shortName || "DIU"}
+                          </span>
+                          <span className={`text-[11px] font-bold px-2 py-0.5 rounded-md ${examBadgeClass}`}>
+                            {examName}
+                          </span>
+                        </div>
+
+                        {/* Course Name */}
+                        <h3 className="font-bold text-sm text-foreground group-hover:text-primary transition-colors line-clamp-2 mb-2 leading-snug">
+                          {q.course?.name}
+                        </h3>
+                      </div>
+
+                      {/* Footer Info */}
+                      <div className="pt-3 border-t border-border/50 flex items-center justify-between text-xs text-muted-foreground mt-2">
+                        <span className="flex items-center gap-1 text-[11px] font-medium">
+                          <Calendar className="w-3.5 h-3.5 text-muted-foreground" />
+                          <span>{q.semester?.name || "Semester"}</span>
                         </span>
-                        {c.departmentShortName && (
-                          <>
-                            <span>·</span>
-                            <span>{c.departmentShortName}</span>
-                          </>
-                        )}
+
+                        <span className="inline-flex items-center gap-1 text-primary font-bold text-xs group-hover:translate-x-1 transition-transform">
+                          <span>View</span>
+                          <ArrowRight className="w-3.5 h-3.5" />
+                        </span>
                       </div>
                     </div>
-                    <ArrowRight className="w-4 h-4 text-muted-foreground group-hover:text-primary group-hover:translate-x-1 transition-all shrink-0" />
-                  </button>
-                ))}
+                  );
+                })}
+              </div>
+            )}
+
+            {/* If department is selected, also offer quick browsing of courses */}
+            {filters.departmentId && departmentCourses.length > 0 && (
+              <div className="mt-12 pt-8 border-t border-border/70">
+                <div className="mb-4">
+                  <h3 className="text-lg font-black text-foreground tracking-tight">
+                    {selectedDeptObj?.name || "Department"} Courses ({departmentCourses.length})
+                  </h3>
+                  <p className="text-xs text-muted-foreground mt-0.5">
+                    Click any course to explore all its archived examination papers
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                  {departmentCourses.slice(0, 15).map((c) => (
+                    <button
+                      key={c.id}
+                      onClick={() => handleSelectCourse(c)}
+                      className="p-3.5 rounded-xl border border-border/60 bg-card hover:bg-muted/40 transition-all text-left flex items-center justify-between group shadow-xs"
+                    >
+                      <div className="min-w-0 pr-2">
+                        <p className="text-xs font-bold text-foreground group-hover:text-primary transition-colors truncate">
+                          {c.name}
+                        </p>
+                        <p className="text-[11px] text-muted-foreground mt-0.5">
+                          {c.publishedCount} {c.publishedCount === 1 ? "paper" : "papers"}
+                        </p>
+                      </div>
+                      <ArrowRight className="w-3.5 h-3.5 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 transition-all shrink-0" />
+                    </button>
+                  ))}
+                </div>
               </div>
             )}
           </section>
@@ -267,8 +377,8 @@ export default function QuestionBankPage() {
         course={activeCourseModal}
         onClose={() => setActiveCourseModal(null)}
         onSelectQuestion={handleSelectQuestion}
-        initialExamType={filters.examType !== "All" ? filters.examType : "All"}
-        initialSemester={filters.semester !== "All" ? filters.semester : "All"}
+        initialExamType={selectedExamObj?.name || "All"}
+        initialSemester={selectedSemesterObj?.name || "All"}
       />
     </div>
   );

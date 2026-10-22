@@ -1,37 +1,50 @@
 "use client";
 
-import { useState, useMemo } from "react";
-import { Filter, Calendar, GraduationCap, Sparkles, X, ChevronDown, Check } from "lucide-react";
-import { Department } from "@/lib/questionbank";
+import { useMemo } from "react";
+import { Filter, X, ChevronDown } from "lucide-react";
+import { Department, Semester, ExamType } from "@/lib/questionbank";
 
 export interface FilterState {
   departmentId: number | null;
-  semester: string;
-  examType: string;
-  level: string;
+  semesterId: number | null;
+  examTypeId: number | null;
+  level: string; // "all", "100", "200", "300", "400"
 }
 
 interface AdvancedFilterBarProps {
   departments: Department[];
+  semesters?: Semester[];
+  examTypes?: ExamType[];
   filterState: FilterState;
   onFilterChange: (filters: FilterState) => void;
   onReset: () => void;
   totalFilteredCount?: number;
 }
 
-export const SEMESTERS = [
-  "All",
-  "Spring 2024",
-  "Fall 2023",
-  "Summer 2023",
-  "Spring 2023",
-  "Fall 2022",
-  "Summer 2022",
-  "Spring 2022",
-  "Fall 2021",
+export const DEFAULT_EXAM_TYPES: ExamType[] = [
+  { id: 4, name: "Midterm" },
+  { id: 1, name: "Final" },
+  { id: 5, name: "Quiz" },
+  { id: 3, name: "Lab Midterm" },
+  { id: 2, name: "Lab Final" },
 ];
 
-export const EXAM_TYPES = ["All", "Midterm", "Final"];
+export const DEFAULT_SEMESTERS: Semester[] = [
+  { id: 20, name: "Fall 26" },
+  { id: 15, name: "Summer 26" },
+  { id: 12, name: "Spring 26" },
+  { id: 11, name: "Fall 25" },
+  { id: 9, name: "Summer 25" },
+  { id: 13, name: "Spring 25" },
+  { id: 10, name: "Fall 24" },
+  { id: 21, name: "Summer 24" },
+  { id: 1, name: "Spring 24" },
+  { id: 2, name: "Fall 23" },
+  { id: 3, name: "Spring 23" },
+  { id: 4, name: "Fall 22" },
+  { id: 5, name: "Summer 22" },
+  { id: 7, name: "Spring 22" },
+];
 
 export const COURSE_LEVELS = [
   { label: "All Levels", value: "all" },
@@ -43,6 +56,8 @@ export const COURSE_LEVELS = [
 
 export function AdvancedFilterBar({
   departments,
+  semesters = DEFAULT_SEMESTERS,
+  examTypes = DEFAULT_EXAM_TYPES,
   filterState,
   onFilterChange,
   onReset,
@@ -50,8 +65,8 @@ export function AdvancedFilterBar({
 }: AdvancedFilterBarProps) {
   const isFiltered =
     filterState.departmentId !== null ||
-    filterState.semester !== "All" ||
-    filterState.examType !== "All" ||
+    filterState.semesterId !== null ||
+    filterState.examTypeId !== null ||
     filterState.level !== "all";
 
   // SWE is strictly at the very top of the department list
@@ -69,6 +84,9 @@ export function AdvancedFilterBar({
     });
   }, [departments]);
 
+  const activeSemesters = semesters.length > 0 ? semesters : DEFAULT_SEMESTERS;
+  const activeExamTypes = examTypes.length > 0 ? examTypes : DEFAULT_EXAM_TYPES;
+
   return (
     <div className="w-full rounded-3xl border border-border/80 bg-card/80 backdrop-blur-xl p-4 sm:p-5 shadow-xs mb-8 transition-all">
       <div className="flex flex-wrap items-center justify-between gap-3 pb-3.5 border-b border-border/60">
@@ -80,8 +98,8 @@ export function AdvancedFilterBar({
             Advanced Question Filters
           </span>
           {typeof totalFilteredCount === "number" && (
-            <span className="text-xs px-2 py-0.5 rounded-full bg-primary/10 text-primary font-bold">
-              {totalFilteredCount} matching {totalFilteredCount === 1 ? "course" : "courses"}
+            <span className="text-xs px-2.5 py-0.5 rounded-full bg-primary/10 text-primary font-bold">
+              {totalFilteredCount} matching {totalFilteredCount === 1 ? "paper" : "papers"} found
             </span>
           )}
         </div>
@@ -123,22 +141,24 @@ export function AdvancedFilterBar({
           </div>
         </div>
 
-        {/* 2. Exam Type Filter */}
+        {/* 2. Exam Type Filter (Includes Midterm, Final, Quiz, Lab) */}
         <div className="flex flex-col gap-1.5">
           <label className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider">
             Exam Type
           </label>
           <div className="relative">
             <select
-              value={filterState.examType}
-              onChange={(e) =>
-                onFilterChange({ ...filterState, examType: e.target.value })
-              }
+              value={filterState.examTypeId ?? "all"}
+              onChange={(e) => {
+                const val = e.target.value === "all" ? null : parseInt(e.target.value, 10);
+                onFilterChange({ ...filterState, examTypeId: val });
+              }}
               className="w-full appearance-none rounded-xl border border-border/80 bg-background px-3 py-2 text-xs font-semibold text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 transition-shadow"
             >
-              {EXAM_TYPES.map((t) => (
-                <option key={t} value={t}>
-                  {t === "All" ? "All Exams (Mid & Final)" : `${t} Examination`}
+              <option value="all">All Exams (Mid, Final, Quiz)</option>
+              {activeExamTypes.map((t) => (
+                <option key={t.id} value={t.id}>
+                  {t.name}
                 </option>
               ))}
             </select>
@@ -153,15 +173,17 @@ export function AdvancedFilterBar({
           </label>
           <div className="relative">
             <select
-              value={filterState.semester}
-              onChange={(e) =>
-                onFilterChange({ ...filterState, semester: e.target.value })
-              }
+              value={filterState.semesterId ?? "all"}
+              onChange={(e) => {
+                const val = e.target.value === "all" ? null : parseInt(e.target.value, 10);
+                onFilterChange({ ...filterState, semesterId: val });
+              }}
               className="w-full appearance-none rounded-xl border border-border/80 bg-background px-3 py-2 text-xs font-semibold text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 transition-shadow"
             >
-              {SEMESTERS.map((s) => (
-                <option key={s} value={s}>
-                  {s === "All" ? "All Semesters" : s}
+              <option value="all">All Semesters</option>
+              {activeSemesters.map((s) => (
+                <option key={s.id} value={s.id}>
+                  {s.name}
                 </option>
               ))}
             </select>
