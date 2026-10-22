@@ -134,7 +134,12 @@ export default function QuestionBankPage() {
   );
 
   return (
-    <div className="min-h-screen bg-background font-sans antialiased text-foreground">
+    <div className="min-h-screen bg-background font-sans antialiased text-foreground relative selection:bg-primary/20 selection:text-primary overflow-x-hidden">
+      {/* Decorative ambient background gradients */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-[400px] bg-gradient-to-b from-primary/5 via-sky-500/5 to-transparent blur-3xl pointer-events-none -z-10" />
+      <div className="absolute top-24 -left-48 w-96 h-96 bg-primary/5 rounded-full blur-3xl pointer-events-none -z-10" />
+      <div className="absolute top-48 -right-48 w-96 h-96 bg-sky-500/5 rounded-full blur-3xl pointer-events-none -z-10" />
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-16 sm:pb-24">
         {/* 1. Hero Section */}
         <QuestionBankHero

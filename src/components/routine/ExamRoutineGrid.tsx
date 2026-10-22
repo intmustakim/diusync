@@ -155,26 +155,26 @@ export function ExamRoutineGrid({
   }
 
   return (
-    <div className="overflow-x-auto rounded-3xl border border-white/10 bg-[#090d14] p-3 shadow-2xl sm:p-4">
+    <div className="relative overflow-x-auto rounded-3xl border border-border/80 bg-card/90 dark:bg-card/70 p-3 sm:p-4 shadow-md dark:shadow-2xl transition-colors">
       <div
-        className="min-w-[900px]"
+        className="min-w-[680px] sm:min-w-[850px] lg:min-w-[1000px]"
         style={{
-          minWidth: `${Math.max(900, 140 + dateColumns.length * 170)}px`,
+          minWidth: `${Math.max(680, 110 + dateColumns.length * 145)}px`,
         }}
       >
         <div
-          className="grid gap-2.5 sm:gap-3"
+          className="grid gap-2 sm:gap-2.5"
           style={{
-            gridTemplateColumns: `130px repeat(${dateColumns.length}, minmax(160px, 1fr))`,
+            gridTemplateColumns: `105px repeat(${dateColumns.length}, minmax(135px, 1fr))`,
           }}
         >
           {/* Top Left: Time Header */}
-          <div className="sticky left-0 z-10 flex flex-col items-center justify-center gap-1 rounded-2xl border border-white/5 bg-[#131924] px-2 py-3.5 text-center shadow-sm">
-            <span className="flex items-center gap-1.5 text-sm sm:text-base font-bold text-white">
-              <Clock className="h-4 w-4 text-[#38bdf8]" />
+          <div className="sticky left-0 z-20 flex flex-col items-center justify-center gap-1 rounded-2xl border border-border/70 bg-card/95 dark:bg-[#131924]/95 backdrop-blur-md px-2 py-3.5 text-center shadow-xs">
+            <span className="flex items-center gap-1.5 text-xs sm:text-sm font-bold text-foreground">
+              <Clock className="h-4 w-4 text-primary" />
               Time
             </span>
-            <span className="text-[10px] sm:text-[11px] font-bold text-slate-500 uppercase tracking-widest">
+            <span className="text-[10px] font-extrabold text-muted-foreground uppercase tracking-widest">
               SLOT
             </span>
           </div>
@@ -190,17 +190,17 @@ export function ExamRoutineGrid({
             return (
               <div
                 key={col.key}
-                className="flex flex-col items-center justify-center rounded-2xl p-2.5 sm:p-3 text-center transition-all shadow-sm"
+                className="flex flex-col items-center justify-center rounded-2xl p-2.5 sm:p-3 text-center transition-all shadow-xs border border-black/5 dark:border-white/10"
                 style={{ backgroundColor: style.bg, color: style.text }}
               >
                 {/* Day Name with Calendar Icon */}
-                <span className="flex items-center justify-center gap-1.5 text-sm sm:text-base font-black tracking-tight">
+                <span className="flex items-center justify-center gap-1.5 text-xs sm:text-sm font-black tracking-tight">
                   <CalendarDays className="h-4 w-4 shrink-0" />
                   <span>{col.day}</span>
                 </span>
 
                 {/* Exact Exam Date text directly underneath */}
-                <span className="mt-1 text-sm sm:text-[15px] font-black tracking-wide">
+                <span className="mt-1 text-xs sm:text-sm font-black tracking-wide">
                   {col.date}
                 </span>
               </div>
@@ -211,12 +211,12 @@ export function ExamRoutineGrid({
           {slots.map((slot) => (
             <div key={slot.label} className="contents">
               {/* Sticky Slot Time Label */}
-              <div className="sticky left-0 z-10 flex flex-col items-center justify-center rounded-2xl border border-white/5 bg-[#131924] px-2 py-4 shadow-sm">
-                <span className="text-center text-xs sm:text-[13px] font-black text-white">
+              <div className="sticky left-0 z-20 flex flex-col items-center justify-center rounded-2xl border border-border/70 bg-card/95 dark:bg-[#131924]/95 backdrop-blur-md px-2 py-4 shadow-xs">
+                <span className="text-center text-xs sm:text-[13px] font-black text-foreground">
                   {slot.label.split(" - ")[0]}
                 </span>
-                <span className="my-0.5 text-[11px] text-slate-500 font-semibold">to</span>
-                <span className="text-center text-xs sm:text-[13px] font-black text-white">
+                <span className="my-0.5 text-[10px] sm:text-[11px] text-muted-foreground font-semibold">to</span>
+                <span className="text-center text-xs sm:text-[13px] font-black text-foreground">
                   {slot.label.split(" - ")[1]}
                 </span>
               </div>
@@ -245,7 +245,7 @@ export function ExamRoutineGrid({
                   return (
                     <div
                       key={col.key}
-                      className="flex items-center justify-center rounded-2xl border border-white/5 bg-[#131924] py-6 text-sm font-bold text-slate-700 shadow-sm"
+                      className="flex items-center justify-center rounded-2xl border border-border/40 bg-muted/30 dark:bg-muted/15 py-6 text-sm font-bold text-muted-foreground/40 shadow-xs"
                     >
                       —
                     </div>
@@ -255,7 +255,7 @@ export function ExamRoutineGrid({
                 return (
                   <div
                     key={col.key}
-                    className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#131924] p-3 sm:p-3.5 flex flex-col justify-center shadow-sm"
+                    className="relative overflow-hidden rounded-2xl border border-border/70 bg-card/90 dark:bg-[#131924]/80 p-3 sm:p-3.5 flex flex-col justify-center shadow-xs transition-all hover:border-border hover:shadow-sm"
                   >
                     {/* Left Accent Bar */}
                     <span
@@ -267,7 +267,7 @@ export function ExamRoutineGrid({
                       {entries.map((item, pos) => (
                         <div
                           key={item.id ?? pos}
-                          className={`${pos > 0 ? "border-t border-white/10 pt-2 mt-1.5" : ""}`}
+                          className={`${pos > 0 ? "border-t border-border/50 pt-2 mt-1.5" : ""}`}
                         >
                           {/* Course Code */}
                           <div className="flex items-center justify-between gap-1">
@@ -286,18 +286,18 @@ export function ExamRoutineGrid({
 
                           {/* Course Title */}
                           {item.courseName && (
-                            <p className="mt-0.5 text-[11px] sm:text-xs font-bold text-white line-clamp-2 leading-snug">
+                            <p className="mt-0.5 text-[11px] sm:text-xs font-bold text-foreground line-clamp-2 leading-snug">
                               {item.courseName}
                             </p>
                           )}
 
                           {/* Room & Batch details */}
                           <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[11px]">
-                            <span className="flex items-center gap-1 font-bold text-[#38bdf8]">
+                            <span className="flex items-center gap-1 font-bold text-primary">
                               <MapPin className="h-3 w-3 shrink-0" />
                               {item.rawRoom || item.room || "Exam Hall"}
                             </span>
-                            <span className="text-slate-500 font-medium">
+                            <span className="text-muted-foreground font-medium">
                               • Batch {item.batch || "48"}
                             </span>
                           </div>

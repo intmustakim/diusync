@@ -230,37 +230,6 @@ export default function MenuPage() {
             </div>
           </div>
 
-          {/* DIU Sync Community (Telegram Forum) */}
-          <Link
-            href="/community"
-            className="col-span-2 group relative overflow-hidden rounded-[24px] bg-gradient-to-br from-[#2ea6ff]/15 via-[#2b5278]/10 to-transparent border border-[#2ea6ff]/30 p-5 flex items-center justify-between active:scale-[0.98] transition-all duration-300 shadow-sm hover:border-[#2ea6ff]/50"
-          >
-            <div className="absolute right-0 top-0 w-1/2 h-full bg-gradient-to-l from-[#2ea6ff]/10 to-transparent blur-xl" />
-            <div className="flex items-center gap-4 relative z-10">
-              <div className="w-12 h-12 rounded-[16px] bg-[#2ea6ff]/20 border border-[#2ea6ff]/30 flex items-center justify-center group-hover:scale-110 transition-transform duration-300 p-2 shadow-[0_0_15px_rgba(46,166,255,0.25)] overflow-hidden">
-                <NextImage
-                  src={config?.branding?.logoUrl || "/logo.png"}
-                  alt="DIU Sync Logo"
-                  width={36}
-                  height={36}
-                  className="w-full h-full object-contain"
-                />
-              </div>
-              <div>
-                <div className="flex items-center gap-2">
-                  <h3 className="font-black text-foreground text-lg">DIU Sync Community</h3>
-                  <span className="text-[10px] bg-[#2ea6ff]/20 text-[#2ea6ff] font-bold px-2 py-0.5 rounded-full border border-[#2ea6ff]/30">
-                    Live Chat
-                  </span>
-                </div>
-                <p className="text-[12px] font-medium text-muted-foreground">Ask questions & discuss with verified students</p>
-              </div>
-            </div>
-            <div className="w-8 h-8 rounded-full bg-background/50 flex items-center justify-center backdrop-blur-sm relative z-10">
-              <ChevronRight className="text-[#2ea6ff] h-4 w-4 group-hover:translate-x-1 transition-transform" />
-            </div>
-          </Link>
-
           {/* Row 1: Attendance Tracker (1 col) */}
           <Link
             href="/attendance"

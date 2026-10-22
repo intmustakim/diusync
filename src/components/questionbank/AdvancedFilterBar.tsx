@@ -118,8 +118,11 @@ export function AdvancedFilterBar({
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-3.5">
         {/* 1. Department Filter (SWE is placed first) */}
         <div className="flex flex-col gap-1.5">
-          <label className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider">
-            Department
+          <label className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider flex items-center justify-between">
+            <span>Department</span>
+            {filterState.departmentId && (
+              <span className="w-1.5 h-1.5 rounded-full bg-primary" />
+            )}
           </label>
           <div className="relative">
             <select
@@ -128,7 +131,11 @@ export function AdvancedFilterBar({
                 const val = e.target.value === "all" ? null : parseInt(e.target.value, 10);
                 onFilterChange({ ...filterState, departmentId: val });
               }}
-              className="w-full appearance-none rounded-xl border border-border/80 bg-background px-3 py-2 text-xs font-semibold text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 transition-shadow"
+              className={`w-full appearance-none rounded-xl border px-3 py-2 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-primary/40 transition-all ${
+                filterState.departmentId
+                  ? "border-primary bg-primary/5 text-primary font-bold shadow-xs ring-1 ring-primary/20"
+                  : "border-border/80 bg-background text-foreground hover:border-border"
+              }`}
             >
               <option value="all">All Departments</option>
               {sortedDepartments.map((d) => (
@@ -143,8 +150,11 @@ export function AdvancedFilterBar({
 
         {/* 2. Exam Type Filter (Includes Midterm, Final, Quiz, Lab) */}
         <div className="flex flex-col gap-1.5">
-          <label className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider">
-            Exam Type
+          <label className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider flex items-center justify-between">
+            <span>Exam Type</span>
+            {filterState.examTypeId && (
+              <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
+            )}
           </label>
           <div className="relative">
             <select
@@ -153,7 +163,11 @@ export function AdvancedFilterBar({
                 const val = e.target.value === "all" ? null : parseInt(e.target.value, 10);
                 onFilterChange({ ...filterState, examTypeId: val });
               }}
-              className="w-full appearance-none rounded-xl border border-border/80 bg-background px-3 py-2 text-xs font-semibold text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 transition-shadow"
+              className={`w-full appearance-none rounded-xl border px-3 py-2 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-primary/40 transition-all ${
+                filterState.examTypeId
+                  ? "border-amber-500 bg-amber-500/10 text-amber-600 dark:text-amber-400 font-bold shadow-xs ring-1 ring-amber-500/20"
+                  : "border-border/80 bg-background text-foreground hover:border-border"
+              }`}
             >
               <option value="all">All Exams (Mid, Final, Quiz)</option>
               {activeExamTypes.map((t) => (
@@ -168,8 +182,11 @@ export function AdvancedFilterBar({
 
         {/* 3. Semester Filter */}
         <div className="flex flex-col gap-1.5">
-          <label className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider">
-            Semester
+          <label className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider flex items-center justify-between">
+            <span>Semester</span>
+            {filterState.semesterId && (
+              <span className="w-1.5 h-1.5 rounded-full bg-primary" />
+            )}
           </label>
           <div className="relative">
             <select
@@ -178,7 +195,11 @@ export function AdvancedFilterBar({
                 const val = e.target.value === "all" ? null : parseInt(e.target.value, 10);
                 onFilterChange({ ...filterState, semesterId: val });
               }}
-              className="w-full appearance-none rounded-xl border border-border/80 bg-background px-3 py-2 text-xs font-semibold text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 transition-shadow"
+              className={`w-full appearance-none rounded-xl border px-3 py-2 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-primary/40 transition-all ${
+                filterState.semesterId
+                  ? "border-primary bg-primary/5 text-primary font-bold shadow-xs ring-1 ring-primary/20"
+                  : "border-border/80 bg-background text-foreground hover:border-border"
+              }`}
             >
               <option value="all">All Semesters</option>
               {activeSemesters.map((s) => (
@@ -193,8 +214,11 @@ export function AdvancedFilterBar({
 
         {/* 4. Batch / Year Level Filter */}
         <div className="flex flex-col gap-1.5">
-          <label className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider">
-            Year / Level
+          <label className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider flex items-center justify-between">
+            <span>Year / Level</span>
+            {filterState.level !== "all" && (
+              <span className="w-1.5 h-1.5 rounded-full bg-primary" />
+            )}
           </label>
           <div className="relative">
             <select
@@ -202,7 +226,11 @@ export function AdvancedFilterBar({
               onChange={(e) =>
                 onFilterChange({ ...filterState, level: e.target.value })
               }
-              className="w-full appearance-none rounded-xl border border-border/80 bg-background px-3 py-2 text-xs font-semibold text-foreground focus:outline-none focus:ring-2 focus:ring-primary/40 transition-shadow"
+              className={`w-full appearance-none rounded-xl border px-3 py-2 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-primary/40 transition-all ${
+                filterState.level !== "all"
+                  ? "border-primary bg-primary/5 text-primary font-bold shadow-xs ring-1 ring-primary/20"
+                  : "border-border/80 bg-background text-foreground hover:border-border"
+              }`}
             >
               {COURSE_LEVELS.map((lvl) => (
                 <option key={lvl.value} value={lvl.value}>
