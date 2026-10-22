@@ -99,7 +99,7 @@ export function QuickServicesGrid() {
   return (
     <section
       id="services-hub"
-      className="relative border-b border-border/40 overflow-hidden bg-background min-h-[calc(100vh-4rem)] min-h-[calc(100dvh-4rem)] flex flex-col justify-center py-8 sm:py-10 lg:py-12 scroll-mt-16"
+      className="relative border-b border-border/40 overflow-hidden bg-background py-8 sm:py-10 lg:py-6 min-h-[calc(100vh-4rem)] min-h-[calc(100dvh-4rem)] flex flex-col justify-center scroll-mt-16"
     >
       {/* Background subtle radial ambient highlight */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-primary/[0.03] blur-3xl rounded-full pointer-events-none" />
