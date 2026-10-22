@@ -415,20 +415,68 @@ export function QuestionPaperViewer({
 
                 {/* PDF Object Embed with Fallback and Night Mode filter */}
                 <div
-                  className="relative w-full flex-1 min-h-[520px] sm:min-h-[650px] transition-all duration-300"
+                  className="relative w-full flex-1 min-h-[420px] sm:min-h-[650px] transition-all duration-300 flex flex-col"
                   style={
                     isPdfDarkMode
                       ? { filter: "invert(0.9) hue-rotate(180deg) contrast(1.15) brightness(0.95)" }
                       : undefined
                   }
                 >
+                  {/* Mobile-Optimized PDF Card: Mobile browsers (e.g. Android Chrome) cannot render inline object/iframe PDFs */}
+                  <div className="sm:hidden p-6 flex flex-col items-center justify-center text-center gap-4 bg-card/90 dark:bg-card/40 rounded-2xl border border-border/80 my-auto py-10 mx-3 shadow-xs">
+                    <div className="w-16 h-16 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary shadow-xs">
+                      <FileText className="w-8 h-8" />
+                    </div>
+                    
+                    <div className="space-y-1">
+                      <h4 className="text-base font-bold text-foreground">
+                        {question.course?.name || "Exam Question Paper"}
+                      </h4>
+                      <p className="text-xs text-muted-foreground">
+                        {question.examType?.name} · {question.semester?.name}
+                      </p>
+                    </div>
+
+                    <div className="flex flex-col gap-2.5 w-full max-w-xs pt-2">
+                      <a
+                        href={pdfFileUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground text-sm font-bold shadow-xs transition-transform active:scale-95"
+                      >
+                        <ExternalLink className="w-4 h-4" />
+                        <span>Open & Read Full PDF</span>
+                      </a>
+
+                      <a
+                        href={pdfFileUrl}
+                        download={`${question.course?.name || "exam"}-${question.examType?.name || "question"}.pdf`}
+                        className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-border/80 bg-background/50 hover:bg-muted text-foreground text-xs font-semibold transition-colors"
+                      >
+                        <Download className="w-4 h-4" />
+                        <span>Download PDF File</span>
+                      </a>
+
+                      {activeSubmission?.text && (
+                        <button
+                          onClick={() => setActiveTab("text")}
+                          className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl text-primary hover:bg-primary/10 text-xs font-semibold transition-colors"
+                        >
+                          <FileText className="w-3.5 h-3.5" />
+                          <span>View Extracted Questions (Text)</span>
+                        </button>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Desktop / Tablet Inline PDF Viewer */}
                   <object
-                    data={`${pdfFileUrl}#toolbar=1&navpanes=0&scrollbar=1`}
+                    data={pdfFileUrl}
                     type="application/pdf"
-                    className="w-full h-full min-h-[520px] sm:min-h-[650px] border-0"
+                    className="hidden sm:block w-full h-full min-h-[520px] sm:min-h-[650px] border-0"
                   >
                     <iframe
-                      src={`${pdfFileUrl}#toolbar=1&navpanes=0&scrollbar=1`}
+                      src={pdfFileUrl}
                       className="w-full h-full min-h-[520px] sm:min-h-[650px] border-0"
                       title="DIUSync Question Paper"
                     >

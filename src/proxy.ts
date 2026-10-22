@@ -41,7 +41,7 @@ function checkRateLimit(ip: string): boolean {
 // 2. WAF (Web Application Firewall) RULES
 // --------------------------------------------------------------------------
 const suspiciousPatterns = [
-  /(\%27)|(\')|(\-\-)|(\%23)|(#)/i, // Basic SQL Injection
+  /(\%27)|(\')|(\-\-)|(\%23)/i, // Basic SQL Injection
   /(<script>)|(%3Cscript%3E)/i,      // Basic XSS
   /(\.\.\/)|(\.\.\\)/i,              // Path Traversal
 ];
@@ -71,6 +71,19 @@ export function proxy(request: NextRequest) {
     return NextResponse.next();
   }
 
+  // Public media & file streaming endpoints must be accessible by mobile PDF viewers,
+  // download managers, and in-app browsers without cross-site or missing header blocks.
+  const isPublicFileRoute =
+    request.nextUrl.pathname.startsWith('/api/questionbank/file/') ||
+    request.nextUrl.pathname.startsWith('/api/questionbank/pdf-proxy') ||
+    request.nextUrl.pathname.startsWith('/api/notice-file/');
+
+  // Allow top-level browser navigations (e.g., clicking a link from Telegram/Facebook
+  // or mobile Chrome PDF plugin sandbox)
+  const secFetchMode = request.headers.get('sec-fetch-mode');
+  const secFetchDest = request.headers.get('sec-fetch-dest');
+  const isTopLevelNavigation = secFetchMode === 'navigate' || secFetchDest === 'document';
+
   // =========================================================================
   // LAYER 1: WEB SERVER FILTERING (Cloudflare Verification)
   // =========================================================================
@@ -99,14 +112,23 @@ export function proxy(request: NextRequest) {
   // =========================================================================
   // LAYER 3: BROWSER CORS & ANTI-SCRAPING CHECKS
   // =========================================================================
-  if (secFetchSite === 'cross-site') {
+  // Public files and user-initiated navigations are exempt from cross-site block
+  if (secFetchSite === 'cross-site' && !isPublicFileRoute && !isTopLevelNavigation) {
     return new NextResponse('Forbidden: Cross-site API access is strictly prohibited.', { status: 403 });
   }
 
   if (origin) {
     try {
       const originUrl = new URL(origin);
-      if (originUrl.host !== host && !originUrl.host.includes('localhost')) {
+      const originHost = originUrl.hostname.toLowerCase();
+      const currentHost = (host || '').split(':')[0].toLowerCase();
+      const isAllowedHost =
+        originHost === currentHost ||
+        originHost.endsWith('diusync.com') ||
+        originHost.includes('localhost') ||
+        originHost.includes('127.0.0.1');
+
+      if (!isAllowedHost && !isPublicFileRoute) {
         return new NextResponse('Forbidden: Invalid Origin.', { status: 403 });
       }
     } catch (e) {
@@ -114,14 +136,15 @@ export function proxy(request: NextRequest) {
     }
   }
 
-  if (!origin && !referer && !secFetchSite && !host?.includes('localhost')) {
-      return new NextResponse('Forbidden: Direct third-party API access is disabled.', { status: 403 });
+  if (!origin && !referer && !secFetchSite && !isPublicFileRoute && !isTopLevelNavigation && !host?.includes('localhost')) {
+    return new NextResponse('Forbidden: Direct third-party API access is disabled.', { status: 403 });
   }
 
   // =========================================================================
   // LAYER 4: SERVER SIDE THROTTLING & RATE LIMITING (2nd Layer)
   // =========================================================================
-  if (!host?.includes('localhost')) {
+  // File routes have their own dedicated rate limiter in their route handlers.
+  if (!host?.includes('localhost') && !isPublicFileRoute) {
     const isAllowed = checkRateLimit(clientIp);
     if (!isAllowed) {
       return new NextResponse('Too Many Requests: Rate limit exceeded.', { 
