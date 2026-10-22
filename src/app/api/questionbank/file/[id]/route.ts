@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { resolvePdfFile, processAndWatermarkPdf } from '@/lib/questionbank';
+import { sanitizeId, isAllowedProxyUrl, SECURITY_HEADERS } from '@/lib/security';
+import { checkRateLimit, getClientIp } from '@/lib/rate-limit';
 
 export const runtime = 'nodejs';
 
@@ -8,34 +10,49 @@ const pdfBufferCache = new Map<string, { buffer: Uint8Array; timestamp: number }
 const CACHE_TTL = 15 * 60 * 1000; // 15 minutes
 
 export async function GET(
-  _req: NextRequest,
+  req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    // 1. Rate Limiting Protection (Max 120 requests/min per IP)
+    const clientIp = getClientIp(req);
+    const rateCheck = checkRateLimit(`pdf_file_${clientIp}`, { limit: 120, windowMs: 60 * 1000 });
+    if (!rateCheck.allowed) {
+      return NextResponse.json(
+        { error: 'Too many requests. Please slow down.' },
+        { status: 429, headers: { 'Retry-After': '60' } }
+      );
+    }
+
     const { id } = await params;
     if (!id) {
       return NextResponse.json({ error: 'File ID is required' }, { status: 400 });
     }
 
-    const cleanId = id.replace(/\.pdf$/i, '').trim().toLowerCase();
+    // 2. Strict ID Sanitization (alphanumeric and hyphens only, min 4, max 64)
+    const cleanId = sanitizeId(id);
+    if (!cleanId || cleanId.length < 4 || cleanId.length > 64) {
+      return NextResponse.json({ error: 'Invalid file ID format' }, { status: 400 });
+    }
 
-    // Check in-memory processed cache
+    const responseHeaders: Record<string, string> = {
+      'Content-Type': 'application/pdf',
+      'Content-Disposition': `inline; filename="${cleanId}.pdf"`,
+      'Cache-Control': 'public, max-age=86400, s-maxage=86400',
+      'Access-Control-Allow-Origin': '*',
+      ...SECURITY_HEADERS,
+    };
+
+    // 3. Check in-memory processed cache
     const cached = pdfBufferCache.get(cleanId);
     if (cached && Date.now() - cached.timestamp < CACHE_TTL) {
       return new Response(Buffer.from(cached.buffer), {
         status: 200,
-        headers: {
-          'Content-Type': 'application/pdf',
-          'Content-Disposition': `inline; filename="${cleanId}.pdf"`,
-          'Cache-Control': 'public, max-age=86400, s-maxage=86400',
-          'Access-Control-Allow-Origin': '*',
-          'X-Frame-Options': 'SAMEORIGIN',
-          'Content-Security-Policy': "frame-ancestors 'self'",
-        },
+        headers: responseHeaders,
       });
     }
 
-    // Resolve upstream URL from clean ID
+    // 4. Resolve upstream URL from clean ID
     const upstreamUrl = await resolvePdfFile(cleanId);
     if (!upstreamUrl) {
       return NextResponse.json(
@@ -44,7 +61,16 @@ export async function GET(
       );
     }
 
-    // Fetch upstream PDF
+    // 5. SSRF Whitelist Validation
+    if (!isAllowedProxyUrl(upstreamUrl)) {
+      console.warn(`[Security] Blocked unauthorized upstream PDF target: ${upstreamUrl}`);
+      return NextResponse.json(
+        { error: 'Forbidden: Untrusted upstream resource target' },
+        { status: 403 }
+      );
+    }
+
+    // 6. Fetch upstream PDF securely
     const upstreamRes = await fetch(upstreamUrl, {
       headers: {
         'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)',
@@ -60,7 +86,7 @@ export async function GET(
 
     const rawBuffer = Buffer.from(await upstreamRes.arrayBuffer());
 
-    // Process: Strip all ourdiu watermarks & render DIUSync.com/QuestionBank watermark
+    // 7. Process: Strip all ourdiu watermarks & render DIUSync.com/QuestionBank watermark
     const processedBytes = await processAndWatermarkPdf(rawBuffer);
 
     // Save to cache
@@ -71,14 +97,7 @@ export async function GET(
 
     return new Response(Buffer.from(processedBytes), {
       status: 200,
-      headers: {
-        'Content-Type': 'application/pdf',
-        'Content-Disposition': `inline; filename="${cleanId}.pdf"`,
-        'Cache-Control': 'public, max-age=86400, s-maxage=86400',
-        'Access-Control-Allow-Origin': '*',
-        'X-Frame-Options': 'SAMEORIGIN',
-        'Content-Security-Policy': "frame-ancestors 'self'",
-      },
+      headers: responseHeaders,
     });
   } catch (err: any) {
     console.error('Error serving question PDF:', err);

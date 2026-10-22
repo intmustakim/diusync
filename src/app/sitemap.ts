@@ -6,6 +6,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const routes: { path: string; priority: number; changeFrequency: 'always' | 'hourly' | 'daily' | 'weekly' | 'monthly' | 'yearly' | 'never' }[] = [
     { path: '', priority: 1.0, changeFrequency: 'daily' },
+    { path: '/questionbank', priority: 0.95, changeFrequency: 'daily' },
     { path: '/routine/my-routine', priority: 0.95, changeFrequency: 'daily' },
     { path: '/batches', priority: 0.9, changeFrequency: 'daily' },
     { path: '/promotion', priority: 0.9, changeFrequency: 'daily' },
@@ -14,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/academic', priority: 0.85, changeFrequency: 'daily' },
     { path: '/routine-matcher', priority: 0.85, changeFrequency: 'daily' },
     { path: '/faculty', priority: 0.85, changeFrequency: 'daily' },
+    { path: '/questions', priority: 0.85, changeFrequency: 'daily' },
     { path: '/cgpa', priority: 0.8, changeFrequency: 'weekly' },
     { path: '/attendance', priority: 0.8, changeFrequency: 'weekly' },
     { path: '/blood-donors', priority: 0.8, changeFrequency: 'daily' },
@@ -26,9 +28,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/contact', priority: 0.8, changeFrequency: 'weekly' },
     { path: '/contributor', priority: 0.8, changeFrequency: 'weekly' },
     { path: '/about', priority: 0.8, changeFrequency: 'monthly' },
+    { path: '/feedback', priority: 0.75, changeFrequency: 'monthly' },
     { path: '/bug', priority: 0.7, changeFrequency: 'monthly' },
     { path: '/faculty/login', priority: 0.7, changeFrequency: 'monthly' },
     { path: '/privacy', priority: 0.5, changeFrequency: 'monthly' },
+    { path: '/privacy-policy', priority: 0.5, changeFrequency: 'monthly' },
   ];
 
   return routes.map((item) => ({

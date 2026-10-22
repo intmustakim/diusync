@@ -1,16 +1,32 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { fetchQuestionDetail, fetchCourseQuestions } from '@/lib/questionbank';
+import { sanitizeId } from '@/lib/security';
+import { checkRateLimit, getClientIp } from '@/lib/rate-limit';
 
 export const runtime = 'nodejs';
 export const revalidate = 120;
 
 export async function GET(
-  _req: NextRequest,
+  req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const clientIp = getClientIp(req);
+    const rateCheck = checkRateLimit(`qb_detail_${clientIp}`, { limit: 180, windowMs: 60 * 1000 });
+    if (!rateCheck.allowed) {
+      return NextResponse.json(
+        { error: 'Too many requests. Please slow down.' },
+        { status: 429, headers: { 'Retry-After': '60' } }
+      );
+    }
+
     const { id } = await params;
-    const question = await fetchQuestionDetail(id);
+    const cleanId = sanitizeId(id);
+    if (!cleanId) {
+      return NextResponse.json({ error: 'Valid Question ID is required' }, { status: 400 });
+    }
+
+    const question = await fetchQuestionDetail(cleanId);
 
     if (!question) {
       return NextResponse.json({ error: 'Question not found' }, { status: 404 });

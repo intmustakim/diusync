@@ -1,20 +1,34 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { fetchCourseSearchIndex } from '@/lib/questionbank';
+import { checkRateLimit, getClientIp } from '@/lib/rate-limit';
 
 export const runtime = 'nodejs';
 export const revalidate = 600;
 
 export async function GET(req: NextRequest) {
   try {
+    const clientIp = getClientIp(req);
+    const rateCheck = checkRateLimit(`qb_courses_${clientIp}`, { limit: 180, windowMs: 60 * 1000 });
+    if (!rateCheck.allowed) {
+      return NextResponse.json(
+        { error: 'Too many requests. Please slow down.' },
+        { status: 429, headers: { 'Retry-After': '60' } }
+      );
+    }
+
     const { searchParams } = new URL(req.url);
-    const q = (searchParams.get('q') || '').trim().toLowerCase();
+    const rawQ = searchParams.get('q') || '';
+    // Truncate query to 100 chars and strip control characters
+    const q = rawQ.slice(0, 100).replace(/[\u0000-\u001F\u007F-\u009F]/g, "").trim().toLowerCase();
     const departmentId = searchParams.get('departmentId');
 
     let courses = await fetchCourseSearchIndex();
 
     if (departmentId) {
       const deptIdNum = parseInt(departmentId, 10);
-      courses = courses.filter((c) => c.departmentId === deptIdNum);
+      if (!isNaN(deptIdNum)) {
+        courses = courses.filter((c) => c.departmentId === deptIdNum);
+      }
     }
 
     if (q) {

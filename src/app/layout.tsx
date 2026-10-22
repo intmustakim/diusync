@@ -7,8 +7,14 @@ export const metadata: Metadata = {
     default: "DIU Routine | Daffodil University Class Schedule",
     template: "%s | DIU Sync"
   },
-  description: "Get the latest DIU class routine, academic schedule, empty rooms, faculty info, and student portal updates for Daffodil International University (DIU).",
+  description: "Get the latest DIU class routine, question bank past papers, bus transport schedules, empty rooms, faculty directory, CR contacts, and CGPA calculator for Daffodil International University (DIU).",
   keywords: [
+    "DIU Question Bank", "DIU Question Papers", "DIU past questions", "DIU exam questions",
+    "DIU midterm questions", "DIU final questions", "DIU previous year questions", "DIU quiz questions",
+    "DIU Transport", "DIU Bus Schedule", "DIU Bus Routes", "DIU Campus Shuttle",
+    "DIU CGPA Calculator", "DIU SGPA Calculator", "DIU Grading System",
+    "DIU Faculty Directory", "DIU Teacher Initial", "DIU Empty Classrooms", "DIU Room Finder",
+    "DIU CR Directory", "DIU Class Representative", "DIU Notes", "DIU Attendance Tracker",
     "DIU Routine", "DIU routine", "DIUSync", "DIU Sync", "DIU-Sync", "DIU Schedule", 
     "DIU Class Routine", "DIU Class Schedule", "DIU Academic Routine", "DIU Academic Schedule", 
     "DIU Student Portal", "DIU Students", "DIU Student", "DIU University", "DIU Campus", 

@@ -57,11 +57,11 @@ export default function Home() {
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "WebSite",
-            "name": config?.branding?.siteName || "University Routine",
-            "url": config?.branding?.logoUrl ? new URL(config.branding.logoUrl).origin : "https://routine.example.com/",
+            "name": config?.branding?.siteName || "DIU Sync",
+            "url": config?.branding?.logoUrl ? new URL(config.branding.logoUrl).origin : "https://diusync.com",
             "potentialAction": {
               "@type": "SearchAction",
-              "target": `${config?.branding?.logoUrl ? new URL(config.branding.logoUrl).origin : "https://routine.example.com/"}/batches`,
+              "target": `${config?.branding?.logoUrl ? new URL(config.branding.logoUrl).origin : "https://diusync.com"}/batches?q={search_term_string}`,
               "query-input": "required name=search_term_string"
             }
           }),
@@ -73,10 +73,12 @@ export default function Home() {
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "Organization",
-            "name": config?.branding?.siteName || "University Routine",
-            "url": config?.branding?.logoUrl ? new URL(config.branding.logoUrl).origin : "https://routine.example.com/",
-            "logo": config?.branding?.logoUrl || "",
-            "sameAs": []
+            "name": config?.branding?.siteName || "DIU Sync",
+            "url": config?.branding?.logoUrl ? new URL(config.branding.logoUrl).origin : "https://diusync.com",
+            "logo": config?.branding?.logoUrl || "https://diusync.com/logo.png",
+            "sameAs": [
+              "https://www.facebook.com/diusync"
+            ]
           }),
         }}
       />
