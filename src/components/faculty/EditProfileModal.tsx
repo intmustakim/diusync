@@ -4,6 +4,7 @@ import { Teacher } from "@/lib/types";
 import { db } from "@/lib/firebase";
 import { ref, update } from "firebase/database";
 import { X, Upload, Loader2, Save, Image as ImageIcon } from "lucide-react";
+import { uploadImageSafe } from "@/lib/image-upload";
 
 interface EditProfileModalProps {
   isOpen: boolean;
@@ -24,19 +25,11 @@ export default function EditProfileModal({ isOpen, onClose, faculty }: EditProfi
 
     try {
       setIsUploading(true);
-      const formData = new FormData();
-      formData.append("image", file);
-
-      const res = await fetch("/api/upload", {
-        method: "POST",
-        body: formData,
-      });
-
-      const data = await res.json();
-      if (data.success) {
-        setImageUrl(data.data.url);
+      const res = await uploadImageSafe(file);
+      if (res.success && res.url) {
+        setImageUrl(res.url);
       } else {
-        alert("Failed to upload image to ImgBB.");
+        alert(res.error || "Failed to upload image.");
       }
     } catch (error) {
       console.error("Upload error:", error);

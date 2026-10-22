@@ -3,6 +3,7 @@
 import { useState, useRef } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
+import { uploadImageSafe } from "@/lib/image-upload";
 import {
   Mail,
   Phone,
@@ -100,20 +101,14 @@ export default function ContactPage() {
     }
 
     setUploadingImage(true);
-    const formData = new FormData();
-    formData.append("image", file);
 
     try {
-      const res = await fetch("/api/upload", {
-        method: "POST",
-        body: formData,
-      });
-      const data = await res.json();
-      if (data.success && data.data?.url) {
-        setImageUrl(data.data.url);
+      const res = await uploadImageSafe(file);
+      if (res.success && res.url) {
+        setImageUrl(res.url);
         toast.success("Screenshot uploaded successfully!");
       } else {
-        toast.error("Failed to upload image: " + (data.error?.message || "Please try again."));
+        toast.error(res.error || "Failed to upload image. Please try again.");
       }
     } catch {
       toast.error("Network error while uploading image. Please try again.");

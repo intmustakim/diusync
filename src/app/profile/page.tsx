@@ -14,6 +14,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useMinLoadingTime } from "@/hooks/use-min-loading-time";
 import { PageLoader } from "@/components/PageLoader";
 import { getFriendlyErrorMessage } from "@/lib/friendly-errors";
+import { uploadImageSafe } from "@/lib/image-upload";
 
 export default function ProfilePage() {
   const router = useRouter();
@@ -68,22 +69,11 @@ export default function ProfilePage() {
 
     try {
       setUploadingImage(true);
-      
-      const formData = new FormData();
-      formData.append('image', file);
-      
-      const res = await fetch('/api/upload', {
-        method: 'POST',
-        body: formData
-      });
-      
-      const data = await res.json();
-      
-      if (data.success) {
-        const imageUrl = data.data.url;
-        setEditPhotoUrl(imageUrl);
+      const res = await uploadImageSafe(file);
+      if (res.success && res.url) {
+        setEditPhotoUrl(res.url);
       } else {
-        throw new Error(data.error?.message || "Upload failed");
+        throw new Error(res.error || "Upload failed");
       }
     } catch (error: any) {
       console.error("Image upload failed", error);

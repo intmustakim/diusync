@@ -3,15 +3,33 @@ import { adminDb } from "@/lib/firebase-admin";
 
 export const maxDuration = 30;
 
+const CORS_HEADERS = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+  "Access-Control-Allow-Headers": "Content-Type, Authorization, X-Requested-With",
+};
+
+export async function OPTIONS() {
+  return new NextResponse(null, {
+    status: 200,
+    headers: CORS_HEADERS,
+  });
+}
+
 export async function POST(request: NextRequest) {
   try {
+    const origin =
+      request.headers.get("origin") ||
+      request.nextUrl.origin ||
+      "https://diusync.com";
+
     const formData = await request.formData();
     const file = formData.get("image") || formData.get("file");
 
     if (!file || typeof file === "string") {
       return NextResponse.json(
         { success: false, error: { message: "No image file provided" } },
-        { status: 400 }
+        { status: 400, headers: CORS_HEADERS }
       );
     }
 
@@ -24,7 +42,7 @@ export async function POST(request: NextRequest) {
           success: false,
           error: { message: "File size exceeds 4.5MB limit. Please choose a smaller image." },
         },
-        { status: 413 }
+        { status: 413, headers: CORS_HEADERS }
       );
     }
 
@@ -55,12 +73,15 @@ export async function POST(request: NextRequest) {
         }
 
         if (res.ok && data?.status === 200 && data.data?.url) {
-          return NextResponse.json({
-            success: true,
-            data: {
-              url: data.data.url,
+          return NextResponse.json(
+            {
+              success: true,
+              data: {
+                url: data.data.url,
+              },
             },
-          });
+            { headers: CORS_HEADERS }
+          );
         }
       } catch (imgbbErr) {
         console.warn("ImgBB upload attempt failed, falling back to database storage:", imgbbErr);
@@ -78,22 +99,31 @@ export async function POST(request: NextRequest) {
         createdAt: Date.now(),
       });
 
-      return NextResponse.json({
-        success: true,
-        data: {
-          url: `/api/community-image?id=${imageId}`,
+      const fullImageUrl = `${origin}/api/community-image?id=${imageId}`;
+
+      return NextResponse.json(
+        {
+          success: true,
+          data: {
+            url: fullImageUrl,
+            relativeUrl: `/api/community-image?id=${imageId}`,
+          },
         },
-      });
+        { headers: CORS_HEADERS }
+      );
     }
 
     // 3. Fallback to inline Data URL if database is unavailable
     const inlineDataUrl = `data:${mimeType};base64,${base64Data}`;
-    return NextResponse.json({
-      success: true,
-      data: {
-        url: inlineDataUrl,
+    return NextResponse.json(
+      {
+        success: true,
+        data: {
+          url: inlineDataUrl,
+        },
       },
-    });
+      { headers: CORS_HEADERS }
+    );
   } catch (error: any) {
     console.error("Image upload API error:", error);
     return NextResponse.json(
@@ -101,7 +131,7 @@ export async function POST(request: NextRequest) {
         success: false,
         error: { message: error?.message || "Failed to process image upload" },
       },
-      { status: 500 }
+      { status: 500, headers: CORS_HEADERS }
     );
   }
 }

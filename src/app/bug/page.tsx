@@ -21,6 +21,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { dbWrite, useMenuSections, useSiteConfig } from "@/lib/db";
 import { useMinLoadingTime } from "@/hooks/use-min-loading-time";
 import { PageLoader } from "@/components/PageLoader";
+import { uploadImageSafe } from "@/lib/image-upload";
 
 // Helper to ensure only internal public website pages are shown (no external, no admin panel)
 function isInternalPublicPage(url: string): boolean {
@@ -184,20 +185,14 @@ export default function BugReportPage() {
     }
 
     setUploadingImage(true);
-    const formData = new FormData();
-    formData.append("image", file);
 
     try {
-      const res = await fetch("/api/upload", {
-        method: "POST",
-        body: formData,
-      });
-      const data = await res.json();
-      if (data.success && data.data?.url) {
-        setImageUrl(data.data.url);
+      const res = await uploadImageSafe(file);
+      if (res.success && res.url) {
+        setImageUrl(res.url);
         toast.success("Screenshot uploaded successfully!");
       } else {
-        toast.error("Failed to upload image: " + (data.error?.message || "Please try again."));
+        toast.error(res.error || "Failed to upload image. Please try again.");
       }
     } catch {
       toast.error("Network error while uploading image.");

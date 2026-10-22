@@ -99,8 +99,11 @@ export async function uploadImageSafe(file: File): Promise<UploadResult> {
     const formData = new FormData();
     formData.append("image", processedFile);
 
-    // 4. Send upload request
-    const res = await fetch("/api/upload", {
+    // 4. Send upload request with full base URL
+    const baseUrl = typeof window !== "undefined" ? window.location.origin : "";
+    const uploadUrl = `${baseUrl}/api/upload`;
+
+    const res = await fetch(uploadUrl, {
       method: "POST",
       body: formData,
     });
@@ -114,10 +117,15 @@ export async function uploadImageSafe(file: File): Promise<UploadResult> {
       data = null;
     }
 
-    if (res.ok && data?.success && data?.data?.url) {
+    if (res.ok && data?.success && (data?.data?.url || data?.url)) {
+      let finalUrl = (data?.data?.url || data?.url) as string;
+      // If server returned a relative path, resolve it with base URL
+      if (finalUrl.startsWith("/") && typeof window !== "undefined") {
+        finalUrl = `${window.location.origin}${finalUrl}`;
+      }
       return {
         success: true,
-        url: data.data.url,
+        url: finalUrl,
       };
     }
 

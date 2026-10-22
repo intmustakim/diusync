@@ -3,6 +3,7 @@
 import { useState, useRef, useMemo } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
+import { uploadImageSafe } from "@/lib/image-upload";
 import {
   Megaphone,
   CheckCircle2,
@@ -134,19 +135,12 @@ export default function PromotionPage() {
     setUploadingImage(true);
 
     try {
-      const formData = new FormData();
-      formData.append("image", file);
-
-      const res = await fetch("/api/upload", {
-        method: "POST",
-        body: formData,
-      });
-      const data = await res.json();
-      if (data.success && data.data?.url) {
-        setBannerImageUrl(data.data.url);
+      const res = await uploadImageSafe(file);
+      if (res.success && res.url) {
+        setBannerImageUrl(res.url);
         toast.success("Banner image uploaded successfully!");
       } else {
-        toast.error("Failed to upload image: " + (data.error?.message || "Please try again."));
+        toast.error(res.error || "Failed to upload image. Please try again.");
       }
     } catch {
       toast.error("Network error while uploading image.");

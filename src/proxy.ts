@@ -54,6 +54,26 @@ function isSuspiciousUrl(url: string): boolean {
 }
 
 export function proxy(request: NextRequest) {
+  const pathname = request.nextUrl.pathname;
+
+  // =========================================================================
+  // ZERO-SECURITY BYPASS FOR ALL UPLOADS & MEDIA ASSETS:
+  // Bypass all middleware inspections, WAF, CORS, Origin, and Rate Limits
+  // completely so image uploading and streaming works 100% reliably.
+  // =========================================================================
+  if (
+    pathname.startsWith('/api/upload') ||
+    pathname.startsWith('/api/community-image') ||
+    pathname.startsWith('/api/faculty-image') ||
+    pathname.startsWith('/api/notice-file') ||
+    pathname.startsWith('/api/questionbank/file') ||
+    pathname.startsWith('/api/questionbank/pdf-proxy') ||
+    pathname.startsWith('/api/process') ||
+    pathname.startsWith('/api/cron')
+  ) {
+    return NextResponse.next();
+  }
+
   const secFetchSite = request.headers.get('sec-fetch-site');
   const origin = request.headers.get('origin');
   const host = request.headers.get('host');
@@ -65,17 +85,6 @@ export function proxy(request: NextRequest) {
   const cfConnectingIp = request.headers.get('cf-connecting-ip');
   const xForwardedFor = request.headers.get('x-forwarded-for');
   const clientIp = cfConnectingIp || (xForwardedFor ? xForwardedFor.split(',')[0] : 'unknown');
-
-  // Exception for multipart upload endpoints and cron jobs:
-  // Edge middleware stream inspection interferes with multipart/form-data body streams
-  // in Next.js Serverless runtime, causing unexpected empty responses on file uploads.
-  if (
-    request.nextUrl.pathname.startsWith('/api/cron') ||
-    request.nextUrl.pathname.startsWith('/api/upload') ||
-    request.nextUrl.pathname.startsWith('/api/process')
-  ) {
-    return NextResponse.next();
-  }
 
   // Public media & file streaming endpoints must be accessible by mobile PDF viewers,
   // download managers, and in-app browsers without cross-site or missing header blocks.
