@@ -11,6 +11,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SearchBox } from "@/components/SearchBox";
 import { PromotionSection } from "@/components/PromotionSection";
 import { MaintenanceOverlay } from "@/components/MaintenanceOverlay";
+import { QuickServicesGrid } from "@/components/home/QuickServicesGrid";
 import {
   useLiveRoutine,
   useAllClasses,
@@ -537,6 +538,8 @@ export default function Home() {
             </MaintenanceOverlay>
           </div>
         </section>
+
+        {!minimalMode && <QuickServicesGrid />}
 
         {!minimalMode && (
           <section className="mx-auto max-w-6xl px-4 pt-8 pb-14 sm:pt-10 sm:pb-16 mt-[20px]">
