@@ -152,7 +152,7 @@ function sameClass(a: ClassEntry | DraftClass, b: ClassEntry | DraftClass): bool
  */
 export function detectConflicts<T extends ClassEntry | DraftClass>(
   classes: T[],
-  routineType?: RoutineType,
+  routineType?: "class" | "exam",
 ): Conflict[] {
   const conflicts: Conflict[] = [];
   const seenPairs = new Set<string>();

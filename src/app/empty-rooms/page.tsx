@@ -19,6 +19,7 @@ import {
   Search,
   MapPin,
   Building,
+  Building2,
   AlertTriangle,
   DoorOpen,
   CalendarClock,

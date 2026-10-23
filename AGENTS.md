@@ -17,3 +17,13 @@ You MUST ALWAYS simultaneously replicate and keep the exact same files updated i
 - Any dependencies in `requirements.txt` / `pyproject.toml`
 
 The `diusync_api/` folder is deployed to the Render / FastAPI backend in production, while `parser_engine/` is used for local Python execution in development. Both must always be kept 100% in sync automatically.
+
+# Mandatory Pre-Build & Pre-Push Verification Rule
+
+Before pushing any code to GitHub or completing any build task:
+1. ALWAYS run `npx tsc --noEmit` across the entire project to verify that:
+   - There are zero missing imports (e.g. Lucide icons or component tags like `<Building2 />`).
+   - There are zero undefined identifiers, missing types, or broken references.
+   - All pages and components compile cleanly without runtime ReferenceErrors.
+2. ALWAYS ensure `next.config.ts` enforces `typescript: { ignoreBuildErrors: false }` so that TypeScript validation is never silently ignored during Next.js builds.
+3. ALWAYS run a full `npm run build` and confirm exit code 0 before committing and pushing to GitHub.
