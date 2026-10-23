@@ -7,3 +7,13 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+# DIUSync API & Parser Synchronization Rule
+
+Whenever any routine parser, script, utility, or CLI configuration is created or updated in `parser_engine/`:
+You MUST ALWAYS simultaneously replicate and keep the exact same files updated in `diusync_api/`:
+- `parser_engine/departments/...` <-> `diusync_api/departments/...`
+- `parser_engine/cli.py` <-> `diusync_api/cli.py`
+- Any dependencies in `requirements.txt` / `pyproject.toml`
+
+The `diusync_api/` folder is deployed to the Render / FastAPI backend in production, while `parser_engine/` is used for local Python execution in development. Both must always be kept 100% in sync automatically.
