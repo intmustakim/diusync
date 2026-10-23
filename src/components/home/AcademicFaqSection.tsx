@@ -121,6 +121,7 @@ const FAQS: FAQItem[] = [
 export function AcademicFaqSection() {
   const [openIds, setOpenIds] = useState<Record<string, boolean>>({
     "routine-fetch": true,
+    "quick-search": true,
   });
 
   const toggle = (id: string) => {
@@ -144,6 +145,82 @@ export function AcademicFaqSection() {
     })),
   };
 
+  const col1 = FAQS.filter((_, i) => i % 2 === 0);
+  const col2 = FAQS.filter((_, i) => i % 2 === 1);
+
+  const renderCard = (faq: FAQItem, index: number) => {
+    const isOpen = Boolean(openIds[faq.id]);
+    return (
+      <motion.div
+        key={faq.id}
+        initial={{ opacity: 0, y: 10 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ delay: index * 0.03 }}
+        className={`rounded-2xl border transition-all duration-200 overflow-hidden ${
+          isOpen
+            ? "bg-card border-primary/40 shadow-sm"
+            : "bg-card/60 border-border/60 hover:border-border hover:bg-card/90"
+        }`}
+      >
+        <button
+          type="button"
+          onClick={() => toggle(faq.id)}
+          className="w-full p-4 sm:p-5 text-left flex items-start justify-between gap-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          aria-expanded={isOpen}
+        >
+          <div className="space-y-1.5 flex-1 min-w-0">
+            <div className="flex items-center gap-2">
+              <span className="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20">
+                {faq.badge}
+              </span>
+            </div>
+            <h3 className="text-sm sm:text-base font-bold text-foreground tracking-tight pt-0.5">
+              {faq.question}
+            </h3>
+          </div>
+          <div
+            className={`h-8 w-8 rounded-xl flex items-center justify-center shrink-0 border transition-transform duration-200 ${
+              isOpen
+                ? "bg-primary text-primary-foreground border-primary rotate-180"
+                : "bg-secondary text-muted-foreground border-border/80"
+            }`}
+          >
+            <ChevronDown className="h-4 w-4" />
+          </div>
+        </button>
+
+        <AnimatePresence initial={false}>
+          {isOpen && (
+            <motion.div
+              key="content"
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.22, ease: "easeInOut" }}
+              className="overflow-hidden"
+            >
+              <div className="px-4 pb-5 sm:px-5 sm:pb-6 pt-1 border-t border-border/40 text-xs sm:text-sm text-muted-foreground leading-relaxed space-y-3">
+                <p>{faq.fullAnswer}</p>
+                {faq.linkText && faq.linkHref && (
+                  <div className="pt-1">
+                    <Link
+                      href={faq.linkHref}
+                      className="inline-flex items-center gap-1.5 font-semibold text-primary hover:underline text-xs"
+                    >
+                      <span>{faq.linkText}</span>
+                      <ArrowRight className="h-3 w-3" />
+                    </Link>
+                  </div>
+                )}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </motion.div>
+    );
+  };
+
   return (
     <section className="relative mx-auto max-w-6xl px-4 py-16 sm:py-24 border-t border-border/60">
       <script
@@ -165,85 +242,19 @@ export function AcademicFaqSection() {
         </p>
       </div>
 
-      {/* Accordion Grid: 1 column on mobile, 2 columns on desktop */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 items-start max-w-6xl mx-auto">
-        {FAQS.map((faq, index) => {
-          const isOpen = Boolean(openIds[faq.id]);
-          return (
-            <motion.div
-              key={faq.id}
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.04 }}
-              className={`rounded-2xl border transition-all duration-200 overflow-hidden h-fit ${
-                isOpen
-                  ? "bg-card border-primary/40 shadow-sm"
-                  : "bg-card/60 border-border/60 hover:border-border hover:bg-card/90"
-              }`}
-            >
-              <button
-                type="button"
-                onClick={() => toggle(faq.id)}
-                className="w-full p-4 sm:p-5 text-left flex items-start justify-between gap-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-                aria-expanded={isOpen}
-              >
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2">
-                    <span className="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20">
-                      {faq.badge}
-                    </span>
-                  </div>
-                  <h3 className="text-sm sm:text-base font-bold text-foreground tracking-tight pt-0.5">
-                    {faq.question}
-                  </h3>
-                  {!isOpen && (
-                    <p className="text-xs text-muted-foreground line-clamp-1 pt-0.5">
-                      {faq.shortAnswer}
-                    </p>
-                  )}
-                </div>
-                <div
-                  className={`h-8 w-8 rounded-xl flex items-center justify-center shrink-0 border transition-transform duration-200 ${
-                    isOpen
-                      ? "bg-primary text-primary-foreground border-primary rotate-180"
-                      : "bg-secondary text-muted-foreground border-border/80"
-                  }`}
-                >
-                  <ChevronDown className="h-4 w-4" />
-                </div>
-              </button>
+      {/* Mobile view (< md): sequential single column */}
+      <div className="flex flex-col gap-4 md:hidden">
+        {FAQS.map((faq, index) => renderCard(faq, index))}
+      </div>
 
-              <AnimatePresence initial={false}>
-                {isOpen && (
-                  <motion.div
-                    key="content"
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: "auto", opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.22, ease: "easeInOut" }}
-                    className="overflow-hidden"
-                  >
-                    <div className="px-4 pb-5 sm:px-5 sm:pb-6 pt-1 border-t border-border/40 text-xs sm:text-sm text-muted-foreground leading-relaxed space-y-3">
-                      <p>{faq.fullAnswer}</p>
-                      {faq.linkText && faq.linkHref && (
-                        <div className="pt-1">
-                          <Link
-                            href={faq.linkHref}
-                            className="inline-flex items-center gap-1.5 font-semibold text-primary hover:underline text-xs"
-                          >
-                            <span>{faq.linkText}</span>
-                            <ArrowRight className="h-3 w-3" />
-                          </Link>
-                        </div>
-                      )}
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </motion.div>
-          );
-        })}
+      {/* Desktop view (>= md): 2 balanced independent columns */}
+      <div className="hidden md:grid md:grid-cols-2 gap-5 items-start max-w-6xl mx-auto">
+        <div className="flex flex-col gap-5">
+          {col1.map((faq, index) => renderCard(faq, index * 2))}
+        </div>
+        <div className="flex flex-col gap-5">
+          {col2.map((faq, index) => renderCard(faq, index * 2 + 1))}
+        </div>
       </div>
 
       {/* Bottom Knowledge Callout */}
