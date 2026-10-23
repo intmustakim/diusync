@@ -75,12 +75,13 @@ export const DEFAULT_FOOTER_SECTIONS: FooterSection[] = [
   },
   {
     id: "sec-company",
-    title: "COMPANY",
+    title: "POLICIES & LEGAL",
     links: [
-      { id: "l11", label: "Contact", url: "/contact", icon: "Mail" },
+      { id: "l11", label: "Contact Us", url: "/contact", icon: "Mail" },
+      { id: "l-terms", label: "Terms of Service", url: "/terms", icon: "FileText" },
       { id: "l12", label: "Privacy Policy", url: "/privacy", icon: "Lock" },
-      { id: "l13", label: "Cookie Policy", url: "/about#cookies", icon: "Cookie" },
-      { id: "l14", label: "DMCA Policy", url: "/about#dmca", icon: "Scale" },
+      { id: "l13", label: "Cookie Policy", url: "/cookies", icon: "Cookie" },
+      { id: "l14", label: "DMCA Policy", url: "/dmca", icon: "Scale" },
       { id: "l15", label: "Advertise", url: "/promotion", icon: "Megaphone" },
     ],
   },

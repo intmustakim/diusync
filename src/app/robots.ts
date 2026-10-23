@@ -4,16 +4,22 @@ export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
       {
-        userAgent: '*',
+        userAgent: 'Mediapartners-Google',
         allow: '/',
-        disallow: ['/admin/', '/api/', '/main/', '/control-room/'],
       },
       {
-        // Block AI crawlers and scrapers (Google Extended, OpenAI, Anthropic, etc.)
+        userAgent: 'Googlebot',
+        allow: '/',
+        disallow: ['/admin/', '/main/', '/control-room/'],
+      },
+      {
+        userAgent: '*',
+        allow: '/',
+        disallow: ['/admin/', '/main/', '/control-room/'],
+      },
+      {
+        // Restrict aggressive AI scrapers from crawling non-public data
         userAgent: [
-          'Google-Extended', 
-          'GPTBot', 
-          'ChatGPT-User', 
           'CCBot', 
           'Anthropic-ai', 
           'Claude-Web', 
@@ -22,10 +28,9 @@ export default function robots(): MetadataRoute.Robots {
           'Omgili', 
           'FacebookBot', 
           'Bytespider',
-          'PerplexityBot',
           'Diffbot'
         ],
-        disallow: '/',
+        disallow: ['/admin/', '/main/', '/control-room/'],
       }
     ],
     sitemap: 'https://diusync.com/sitemap.xml',

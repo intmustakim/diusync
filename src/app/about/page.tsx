@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useTrackVisit } from "@/lib/analytics";
 import { SiteFooter } from "@/components/SiteFooter";
 import { useSiteConfig, useContributors } from "@/lib/db";
-import { Brain, Search, Shield, Code, Briefcase, ExternalLink, Info, BookOpen, Map, Settings, Bell, Download, MonitorSmartphone, GraduationCap, CalendarClock, UserCheck, Droplet, Calculator, Users, Link as LinkIcon } from "lucide-react";
+import { Brain, Search, Shield, Code, Briefcase, ExternalLink, Info, BookOpen, Map, Settings, Bell, Download, MonitorSmartphone, GraduationCap, CalendarClock, UserCheck, Droplet, Calculator, Users, Link as LinkIcon, HandHeart, Mail } from "lucide-react";
 import { useMinLoadingTime } from "@/hooks/use-min-loading-time";
 import { PageLoader } from "@/components/PageLoader";
 
@@ -314,6 +314,38 @@ export default function About() {
               </div>
             </div>
           
+            {/* Community Support & Voluntary Contribution Section */}
+            <div id="donate" className="scroll-mt-24 mt-12 p-6 sm:p-8 rounded-3xl border border-primary/20 bg-gradient-to-br from-primary/5 via-card to-card text-left space-y-4">
+              <div className="flex items-center gap-3">
+                <div className="h-10 w-10 rounded-2xl bg-primary/10 text-primary flex items-center justify-center shrink-0 border border-primary/20 shadow-xs">
+                  <HandHeart className="h-5 w-5" />
+                </div>
+                <div>
+                  <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">Support Our Student Project</h3>
+                  <p className="text-xs text-muted-foreground">Free, independent, and student-maintained academic infrastructure.</p>
+                </div>
+              </div>
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                DIUSync is operated voluntarily by engineering students without administrative funding. We cover cloud database hosting, real-time PDF parsing compute, and domain fees out of pocket. If you find DIUSync helpful in your university life, consider supporting the project by sharing it with classmates, submitting routine corrections, or volunteering as a contributor.
+              </p>
+              <div className="flex flex-wrap items-center gap-3 pt-2">
+                <Link
+                  href="/feedback"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-primary text-primary-foreground font-semibold text-xs hover:bg-primary/90 transition-all shadow-xs"
+                >
+                  <HandHeart className="h-3.5 w-3.5" />
+                  <span>Send Support or Feedback</span>
+                </Link>
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-border bg-card text-foreground font-semibold text-xs hover:bg-secondary transition-all shadow-xs"
+                >
+                  <Mail className="h-3.5 w-3.5" />
+                  <span>Contact Maintainers</span>
+                </Link>
+              </div>
+            </div>
+
             {/* Contact Information (if any) */}
             {(config.contact.email || config.contact.phone) && (
               <div className="text-center mt-16 pt-12 border-t border-border/30">

@@ -10,9 +10,20 @@ export function SiteFooter({ showVisitorStats = false }: { showVisitorStats?: bo
   const { config } = useSiteConfig();
 
   // Dynamic sections from admin configuration, fallback to default sections
-  const sections = (config.footer?.sections && config.footer.sections.length > 0)
+  const rawSections = (config.footer?.sections && config.footer.sections.length > 0)
     ? config.footer.sections
     : DEFAULT_FOOTER_SECTIONS;
+
+  // Normalize legacy anchor links to real dedicated routes
+  const sections = rawSections.map((sec) => ({
+    ...sec,
+    links: sec.links.map((link) => {
+      let url = link.url;
+      if (url === "/about#cookies") url = "/cookies";
+      if (url === "/about#dmca") url = "/dmca";
+      return { ...link, url };
+    }),
+  }));
 
   return (
     <footer className="mt-12 sm:mt-20 relative w-full border-t border-dashed border-border/80 dark:border-white/10 bg-background/50 dark:bg-background overflow-hidden">

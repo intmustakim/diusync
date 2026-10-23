@@ -12,6 +12,7 @@ import { SearchBox } from "@/components/SearchBox";
 import { PromotionSection } from "@/components/PromotionSection";
 import { MaintenanceOverlay } from "@/components/MaintenanceOverlay";
 import { QuickServicesGrid } from "@/components/home/QuickServicesGrid";
+import { AcademicFaqSection } from "@/components/home/AcademicFaqSection";
 import {
   useLiveRoutine,
   useAllClasses,
@@ -584,6 +585,8 @@ export default function Home() {
         {config.promotion ? (
           <PromotionSection promotion={config.promotion} />
         ) : null}
+
+        <AcademicFaqSection />
       </main>
 
       <SiteFooter showVisitorStats={true} />

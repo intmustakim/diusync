@@ -31,7 +31,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/feedback', priority: 0.75, changeFrequency: 'monthly' },
     { path: '/bug', priority: 0.7, changeFrequency: 'monthly' },
     { path: '/faculty/login', priority: 0.7, changeFrequency: 'monthly' },
-    { path: '/privacy', priority: 0.5, changeFrequency: 'monthly' },
+    { path: '/terms', priority: 0.6, changeFrequency: 'monthly' },
+    { path: '/privacy', priority: 0.6, changeFrequency: 'monthly' },
+    { path: '/cookies', priority: 0.6, changeFrequency: 'monthly' },
+    { path: '/dmca', priority: 0.6, changeFrequency: 'monthly' },
     { path: '/privacy-policy', priority: 0.5, changeFrequency: 'monthly' },
   ];
 

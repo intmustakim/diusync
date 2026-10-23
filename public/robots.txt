@@ -1,43 +1,21 @@
 # https://www.robotstxt.org/robotstxt.html
-User-agent: *
+User-agent: Mediapartners-Google
 Allow: /
-Disallow: /main/system/login
-Disallow: /main/system
 
 User-agent: Googlebot
 Allow: /
-Disallow: /main/system/login
-Disallow: /main/system
+Disallow: /admin/
+Disallow: /main/
+Disallow: /control-room/
 
-# Google Images — explicitly allow all images sitewide
 User-agent: Googlebot-Image
 Allow: /
-Disallow: /main/system/login
-Disallow: /main/system
 
-User-agent: Bingbot
+User-agent: *
 Allow: /
-Disallow: /main/system/login
-Disallow: /main/system
+Disallow: /admin/
+Disallow: /main/
+Disallow: /control-room/
 
-User-agent: Twitterbot
-Allow: /
-
-User-agent: facebookexternalhit
-Allow: /
-
-User-agent: LinkedInBot
-Allow: /
-
-# AI crawlers — allow indexing
-User-agent: GPTBot
-Allow: /
-
-User-agent: ChatGPT-User
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
-Host: https://www.diusync.com 
-Sitemap: https://www.diusync.com/sitemap.xml
+Host: https://diusync.com
+Sitemap: https://diusync.com/sitemap.xml
