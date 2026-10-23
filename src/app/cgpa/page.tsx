@@ -2,11 +2,12 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Plus, Trash2, Calculator, Info, ArrowLeft } from "lucide-react";
+import { Plus, Trash2, Calculator, Info, ArrowLeft, GraduationCap, Award, BookOpen, CheckCircle2, ShieldCheck, Scale, AlertTriangle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { SiteFooter } from "@/components/SiteFooter";
 
 // DIU Grading System
 const GRADE_POINTS: Record<string, number> = {
@@ -199,7 +200,152 @@ export default function CGPACalculator() {
           </CardContent>
         </Card>
 
+        {/* Comprehensive DIU Grading System & Academic Regulations Guide */}
+        <section className="mt-12 pt-8 border-t border-border/60 space-y-8">
+          <div className="space-y-2">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold uppercase tracking-wider border border-primary/20">
+              <GraduationCap className="h-3.5 w-3.5" />
+              <span>Academic Regulations & Guidelines</span>
+            </div>
+            <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-foreground">
+              Daffodil International University (DIU) Grading System & CGPA Manual
+            </h2>
+            <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+              Understand how credit hours, grade points, SGPA, and cumulative CGPA are calculated across all undergraduate and graduate departments.
+            </p>
+          </div>
+
+          {/* Official Grade Scale Table */}
+          <div className="rounded-2xl border border-border/80 bg-card overflow-hidden">
+            <div className="p-4 bg-muted/40 border-b border-border/80 font-bold text-xs uppercase tracking-wider text-foreground">
+              Official DIU Numerical & Letter Grade Equivalents
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs sm:text-sm">
+                <thead className="bg-muted/20 border-b border-border/60 text-muted-foreground font-semibold">
+                  <tr>
+                    <th className="p-3 sm:p-3.5">Numerical Score</th>
+                    <th className="p-3 sm:p-3.5">Letter Grade</th>
+                    <th className="p-3 sm:p-3.5">Grade Point</th>
+                    <th className="p-3 sm:p-3.5">Assessment Status</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-border/60 text-muted-foreground">
+                  <tr>
+                    <td className="p-3 sm:p-3.5 font-medium text-foreground">80% and above</td>
+                    <td className="p-3 sm:p-3.5 font-bold text-emerald-600 dark:text-emerald-400">A+</td>
+                    <td className="p-3 sm:p-3.5 font-mono">4.00</td>
+                    <td className="p-3 sm:p-3.5">Outstanding</td>
+                  </tr>
+                  <tr>
+                    <td className="p-3 sm:p-3.5 font-medium text-foreground">75% to below 80%</td>
+                    <td className="p-3 sm:p-3.5 font-bold text-emerald-600 dark:text-emerald-400">A</td>
+                    <td className="p-3 sm:p-3.5 font-mono">3.75</td>
+                    <td className="p-3 sm:p-3.5">Excellent</td>
+                  </tr>
+                  <tr>
+                    <td className="p-3 sm:p-3.5 font-medium text-foreground">70% to below 75%</td>
+                    <td className="p-3 sm:p-3.5 font-bold text-blue-600 dark:text-blue-400">A-</td>
+                    <td className="p-3 sm:p-3.5 font-mono">3.50</td>
+                    <td className="p-3 sm:p-3.5">Very Good</td>
+                  </tr>
+                  <tr>
+                    <td className="p-3 sm:p-3.5 font-medium text-foreground">65% to below 70%</td>
+                    <td className="p-3 sm:p-3.5 font-bold text-blue-600 dark:text-blue-400">B+</td>
+                    <td className="p-3 sm:p-3.5 font-mono">3.25</td>
+                    <td className="p-3 sm:p-3.5">Good</td>
+                  </tr>
+                  <tr>
+                    <td className="p-3 sm:p-3.5 font-medium text-foreground">60% to below 65%</td>
+                    <td className="p-3 sm:p-3.5 font-bold text-foreground">B</td>
+                    <td className="p-3 sm:p-3.5 font-mono">3.00</td>
+                    <td className="p-3 sm:p-3.5">Satisfactory</td>
+                  </tr>
+                  <tr>
+                    <td className="p-3 sm:p-3.5 font-medium text-foreground">55% to below 60%</td>
+                    <td className="p-3 sm:p-3.5 font-bold text-foreground">B-</td>
+                    <td className="p-3 sm:p-3.5 font-mono">2.75</td>
+                    <td className="p-3 sm:p-3.5">Above Average</td>
+                  </tr>
+                  <tr>
+                    <td className="p-3 sm:p-3.5 font-medium text-foreground">50% to below 55%</td>
+                    <td className="p-3 sm:p-3.5 font-bold text-amber-600 dark:text-amber-400">C+</td>
+                    <td className="p-3 sm:p-3.5 font-mono">2.50</td>
+                    <td className="p-3 sm:p-3.5">Average</td>
+                  </tr>
+                  <tr>
+                    <td className="p-3 sm:p-3.5 font-medium text-foreground">45% to below 50%</td>
+                    <td className="p-3 sm:p-3.5 font-bold text-amber-600 dark:text-amber-400">C</td>
+                    <td className="p-3 sm:p-3.5 font-mono">2.25</td>
+                    <td className="p-3 sm:p-3.5">Below Average</td>
+                  </tr>
+                  <tr>
+                    <td className="p-3 sm:p-3.5 font-medium text-foreground">40% to below 45%</td>
+                    <td className="p-3 sm:p-3.5 font-bold text-amber-700 dark:text-amber-300">D</td>
+                    <td className="p-3 sm:p-3.5 font-mono">2.00</td>
+                    <td className="p-3 sm:p-3.5">Pass</td>
+                  </tr>
+                  <tr>
+                    <td className="p-3 sm:p-3.5 font-medium text-foreground">Below 40%</td>
+                    <td className="p-3 sm:p-3.5 font-bold text-red-600 dark:text-red-400">F</td>
+                    <td className="p-3 sm:p-3.5 font-mono">0.00</td>
+                    <td className="p-3 sm:p-3.5">Fail</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          {/* Academic Policies Cards */}
+          <div className="grid sm:grid-cols-2 gap-5">
+            <div className="p-5 rounded-2xl border border-border/80 bg-card/70 space-y-2">
+              <h3 className="font-bold text-sm text-foreground flex items-center gap-2">
+                <Scale className="h-4 w-4 text-primary" />
+                How SGPA is Calculated
+              </h3>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                Semester Grade Point Average (SGPA) is the weighted average of grade points earned in all courses taken in a single term:
+              </p>
+              <div className="p-2.5 rounded-xl bg-secondary/80 text-[11px] font-mono text-foreground border border-border/60">
+                SGPA = &Sigma;(Credit Hours &times; Grade Point) / &Sigma;(Total Credit Hours)
+              </div>
+            </div>
+
+            <div className="p-5 rounded-2xl border border-border/80 bg-card/70 space-y-2">
+              <h3 className="font-bold text-sm text-foreground flex items-center gap-2">
+                <AlertTriangle className="h-4 w-4 text-amber-500" />
+                Academic Probation Policy
+              </h3>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                Students must maintain a minimum cumulative CGPA of 2.00 to avoid probation. If a student&apos;s CGPA falls below 2.00 in two consecutive terms, counseling and credit reduction are instituted by the department.
+              </p>
+            </div>
+
+            <div className="p-5 rounded-2xl border border-border/80 bg-card/70 space-y-2">
+              <h3 className="font-bold text-sm text-foreground flex items-center gap-2">
+                <Award className="h-4 w-4 text-purple-500" />
+                Dean&apos;s Honor & Scholarships
+              </h3>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                Students earning an SGPA of 3.80 or higher with a minimum full course load (12+ credits) and zero incomplete/F grades become eligible for the prestigious Dean&apos;s Honor List and semester tuition waivers.
+              </p>
+            </div>
+
+            <div className="p-5 rounded-2xl border border-border/80 bg-card/70 space-y-2">
+              <h3 className="font-bold text-sm text-foreground flex items-center gap-2">
+                <BookOpen className="h-4 w-4 text-emerald-500" />
+                Course Retake & Improvement
+              </h3>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                Students receiving a grade of &apos;B-&apos; or lower (below 2.75) may retake the course once for grade improvement. When repeated, the higher grade earned is incorporated into the cumulative CGPA.
+              </p>
+            </div>
+          </div>
+        </section>
+
       </main>
+
+      <SiteFooter />
     </div>
   );
 }

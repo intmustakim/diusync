@@ -11,6 +11,7 @@ import { DEFAULT_DEPARTMENT } from "@/lib/departments";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Drawer, DrawerContent } from "@/components/ui/drawer";
 import { motion, AnimatePresence } from "framer-motion";
+import { SiteFooter } from "@/components/SiteFooter";
 
 export default function CRInfoPage() {
   const [crs, setCrs] = useState<any[]>([]);
@@ -210,6 +211,8 @@ export default function CRInfoPage() {
         cr={selectedCR} 
         onClose={() => setSelectedCR(null)} 
       />
+
+      <SiteFooter />
     </div>
   );
 }

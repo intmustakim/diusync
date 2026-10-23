@@ -19,6 +19,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
+import { SiteFooter } from "@/components/SiteFooter";
 
 interface Donor {
   id: string;
@@ -325,6 +326,8 @@ export default function BloodDonorsPage() {
         )}
 
       </main>
+
+      <SiteFooter />
     </div>
   );
 }

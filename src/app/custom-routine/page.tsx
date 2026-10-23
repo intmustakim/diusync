@@ -12,6 +12,7 @@ import { timeToMinutes, formatTime } from "@/lib/normalize";
 import { useTrackVisit } from "@/lib/analytics";
 import { useMinLoadingTime } from "@/hooks/use-min-loading-time";
 import { PageLoader } from "@/components/PageLoader";
+import { SiteFooter } from "@/components/SiteFooter";
 
 export default function CustomRoutineBuilder() {
   const router = useRouter();
@@ -380,6 +381,8 @@ export default function CustomRoutineBuilder() {
 
         </div>
       </div>
+
+      <SiteFooter />
     </div>
   );
 }

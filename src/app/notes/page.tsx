@@ -9,6 +9,7 @@ import { formatDistanceToNow } from "date-fns";
 import { motion, AnimatePresence } from "framer-motion";
 import { NotesEmptyMascot } from "@/components/notes/NotesEmptyMascot";
 import { TypoBackground } from "@/components/ui/TypoBackground";
+import { SiteFooter } from "@/components/SiteFooter";
 
 export default function NotesPage() {
   const { deviceId, isLoaded } = usePersonalization();
@@ -137,6 +138,8 @@ export default function NotesPage() {
           </div>
         </Link>
       </div>
+
+      <SiteFooter />
     </div>
   );
 }

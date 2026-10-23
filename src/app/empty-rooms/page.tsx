@@ -370,6 +370,45 @@ function EmptyRoomsContent() {
             />
           </TabsContent>
         </Tabs>
+
+        {/* Comprehensive DIU Campus Study Spaces & Facility Guide */}
+        <section className="mt-16 pt-10 border-t border-border/60 space-y-8">
+          <div className="space-y-2">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold uppercase tracking-wider border border-primary/20">
+              <Building2 className="h-3.5 w-3.5" />
+              <span>Campus Facility Guide</span>
+            </div>
+            <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-foreground">
+              Finding Vacant Classrooms & Collaborative Study Spaces at DIU
+            </h2>
+            <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+              A student resource for locating quiet study rooms, group project meeting zones, and computer laboratory sessions across Daffodil International University campus towers.
+            </p>
+          </div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="p-5 rounded-2xl border border-border/70 bg-card/60 space-y-2.5">
+              <h3 className="font-bold text-sm text-foreground">Knowledge Tower & Academic Blocks</h3>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                Lectures across CSE, SWE, EEE, and Business departments alternate across Knowledge Tower (KT) and Academic Buildings (AB). Rooms are numbered systematically by block and floor for rapid navigation.
+              </p>
+            </div>
+
+            <div className="p-5 rounded-2xl border border-border/70 bg-card/60 space-y-2.5">
+              <h3 className="font-bold text-sm text-foreground">Real-Time Occupancy Algorithm</h3>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                DIUSync scans schedules across every departmental curriculum simultaneously. If no class is scheduled for a given 1.5-hour slot, the room is confirmed vacant for self-study.
+              </p>
+            </div>
+
+            <div className="p-5 rounded-2xl border border-border/70 bg-card/60 space-y-2.5">
+              <h3 className="font-bold text-sm text-foreground">Campus Etiquette & Lab Rules</h3>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                Students utilizing vacant rooms must maintain quiet study etiquette, preserve whiteboard notes, keep air conditioning controls standard, and leave rooms clean before the next scheduled class commences.
+              </p>
+            </div>
+          </div>
+        </section>
       </main>
 
       <SiteFooter />

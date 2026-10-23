@@ -16,6 +16,7 @@ import { ExamDeadlineModal } from "@/components/academic/ExamDeadlineModal";
 import { AnnouncementModal } from "@/components/academic/AnnouncementModal";
 import { TaskDetailsModal } from "@/components/academic/TaskDetailsModal";
 import { format, formatDistanceToNow } from "date-fns";
+import { SiteFooter } from "@/components/SiteFooter";
 
 type TabType = "Exams" | "Deadlines" | "CR Announcements" | "Academic Notes";
 type ExamFilterType = "Quizzes & Labs" | "Mid/Final";
@@ -450,6 +451,8 @@ export default function AcademicHub() {
         task={selectedViewTask}
         renderFormattedText={renderFormattedText}
       />
+
+      <SiteFooter />
     </div>
   );
 }

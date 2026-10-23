@@ -18,8 +18,10 @@ import {
 } from "@/lib/questionbank";
 import { 
   Loader2, ArrowRight, BookOpen, Layers, Sparkles, Filter, X, 
-  Calendar, Eye, FileText 
+  Calendar, Eye, FileText, GraduationCap, CheckCircle2, ShieldCheck, 
+  HelpCircle, Award, Lightbulb, Clock, Download
 } from "lucide-react";
+import { SiteFooter } from "@/components/SiteFooter";
 
 export default function QuestionBankPage() {
   const router = useRouter();
@@ -375,6 +377,89 @@ export default function QuestionBankPage() {
             />
           </>
         )}
+
+        {/* 6. Comprehensive Academic Guide & Exam Preparation Manual */}
+        <section className="mt-16 sm:mt-24 pt-12 border-t border-border/60">
+          <div className="max-w-4xl mx-auto space-y-12">
+            {/* Header */}
+            <div className="text-center space-y-3">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-semibold uppercase tracking-wider border border-primary/20">
+                <GraduationCap className="h-3.5 w-3.5" />
+                <span>Student Academic Resource</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground">
+                Daffodil International University (DIU) Examination Preparation Manual
+              </h2>
+              <p className="text-sm text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+                A structured guide on leveraging the DIU Question Bank to understand examination patterns, question weightings, and score higher in Midterm and Final evaluations.
+              </p>
+            </div>
+
+            {/* Grid of Key Insights */}
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div className="p-5 rounded-2xl border border-border/70 bg-card/60 space-y-2.5">
+                <div className="h-10 w-10 rounded-xl bg-blue-500/10 text-blue-500 flex items-center justify-center border border-blue-500/20">
+                  <Award className="h-5 w-5" />
+                </div>
+                <h3 className="font-bold text-base text-foreground">Marks Distribution</h3>
+                <p className="text-xs text-muted-foreground leading-relaxed">
+                  DIU courses typically allocate 35 marks to Continuous Assessment (quizzes, assignments, attendance, presentation), 25 marks to the Midterm, and 40 marks to the comprehensive Final Examination.
+                </p>
+              </div>
+
+              <div className="p-5 rounded-2xl border border-border/70 bg-card/60 space-y-2.5">
+                <div className="h-10 w-10 rounded-xl bg-purple-500/10 text-purple-500 flex items-center justify-center border border-purple-500/20">
+                  <Lightbulb className="h-5 w-5" />
+                </div>
+                <h3 className="font-bold text-base text-foreground">Bloom&apos;s Taxonomy</h3>
+                <p className="text-xs text-muted-foreground leading-relaxed">
+                  Examination questions are formulated according to Outcome-Based Education (OBE) principles, spanning remembering, analytical reasoning, system design, and practical programming problems.
+                </p>
+              </div>
+
+              <div className="p-5 rounded-2xl border border-border/70 bg-card/60 space-y-2.5">
+                <div className="h-10 w-10 rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center border border-emerald-500/20">
+                  <Clock className="h-5 w-5" />
+                </div>
+                <h3 className="font-bold text-base text-foreground">Exam Time Management</h3>
+                <p className="text-xs text-muted-foreground leading-relaxed">
+                  Midterm exams are typically 1.5 to 2 hours, while Final exams are 2 to 3 hours. Allocate approximately 1.5 to 2 minutes per mark to ensure ample time for review and verification.
+                </p>
+              </div>
+            </div>
+
+            {/* In-depth Article */}
+            <div className="rounded-3xl border border-border/80 bg-card/70 p-6 sm:p-8 space-y-6 text-sm text-muted-foreground leading-relaxed">
+              <h3 className="text-lg font-bold text-foreground">
+                How to Effectively Study with DIU Previous Year Questions
+              </h3>
+              <p>
+                Practicing previous year question papers is one of the most reliable techniques for scoring high marks in university semester examinations. Here is how top students utilize the DIUSync Question Bank archive:
+              </p>
+              <ul className="list-disc list-inside space-y-2 ml-1 text-xs sm:text-sm">
+                <li>
+                  <strong className="text-foreground">Identify Core Topic Recurrence:</strong> Most course syllabi contain 4 to 6 critical thematic modules that faculty members test consistently across successive academic terms (Spring, Summer, Fall).
+                </li>
+                <li>
+                  <strong className="text-foreground">Simulate Timed Practice:</strong> Set a countdown timer and attempt answering an entire previous question paper without open notes to evaluate real exam condition speed.
+                </li>
+                <li>
+                  <strong className="text-foreground">Compare Question Nuances Across Semesters:</strong> Different faculty coordination groups may frame algorithms or case studies differently. Comparing 3 or 4 historical papers reveals both standard theoretical and scenario-based questions.
+                </li>
+                <li>
+                  <strong className="text-foreground">Focus on Clean Documentation:</strong> In computer science, software engineering, and mathematical papers, clear indentation, state diagrams, and well-commented pseudocode often earn partial marks even if the final calculation is incomplete.
+                </li>
+              </ul>
+
+              <div className="p-4 rounded-2xl bg-secondary/60 border border-border/80 space-y-1 text-xs">
+                <span className="font-bold text-foreground block">Academic Fair Use & Contribution Notice:</span>
+                <p>
+                  All examination question papers archived in DIUSync are contributed voluntarily by students and class representatives under Academic Fair Use doctrine solely for personal review, study, and educational research. DIUSync does not sell examination materials or claim proprietary authorship over official course questions.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
       </div>
 
       {/* Course Exams Modal */}
@@ -385,6 +470,8 @@ export default function QuestionBankPage() {
         initialExamType={selectedExamObj?.name || "All"}
         initialSemester={selectedSemesterObj?.name || "All"}
       />
+
+      <SiteFooter />
     </div>
   );
 }

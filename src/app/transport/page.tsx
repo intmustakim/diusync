@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowLeft, Map, Loader2, Bus, Clock, MapPin, AlertCircle, RefreshCw } from "lucide-react";
+import { ArrowLeft, Map, Loader2, Bus, Clock, MapPin, AlertCircle, RefreshCw, ShieldCheck, Compass, Info, PhoneCall } from "lucide-react";
 import Link from "next/link";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Badge } from "@/components/ui/badge";
@@ -10,6 +10,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ref, get } from "firebase/database";
 import { db } from "@/lib/firebase";
 import { getFriendlyErrorMessage } from "@/lib/friendly-errors";
+import { SiteFooter } from "@/components/SiteFooter";
 
 interface Schedule {
   id: number;
@@ -316,7 +317,82 @@ export default function TransportPage() {
             </motion.div>
           ) : null}
         </AnimatePresence>
+
+        {/* Informative DIU Campus Transit & Commuting Manual */}
+        <section className="mt-16 sm:mt-24 pt-12 border-t border-border/60">
+          <div className="space-y-10">
+            {/* Header */}
+            <div className="text-center space-y-3">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-semibold uppercase tracking-wider border border-primary/20">
+                <Compass className="h-3.5 w-3.5" />
+                <span>Campus Commuter Guide</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground">
+                Daffodil International University (DIU) Transport & Shuttle System
+              </h2>
+              <p className="text-sm text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+                A complete operational guide for students, faculty, and administrative staff traveling to and from DIU Smart City Campus, Ashulia.
+              </p>
+            </div>
+
+            {/* Grid of Key Transport Pillars */}
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div className="p-5 rounded-2xl border border-border/70 bg-card/60 space-y-2.5">
+                <div className="h-10 w-10 rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center border border-emerald-500/20">
+                  <Bus className="h-5 w-5" />
+                </div>
+                <h3 className="font-bold text-base text-foreground">Extensive Route Coverage</h3>
+                <p className="text-xs text-muted-foreground leading-relaxed">
+                  More than 50 university buses operate daily, connecting Uttara, Mirpur, Dhanmondi, Farmgate, Motijheel, and Gazipur directly to the permanent campus gates.
+                </p>
+              </div>
+
+              <div className="p-5 rounded-2xl border border-border/70 bg-card/60 space-y-2.5">
+                <div className="h-10 w-10 rounded-xl bg-blue-500/10 text-blue-500 flex items-center justify-center border border-blue-500/20">
+                  <Clock className="h-5 w-5" />
+                </div>
+                <h3 className="font-bold text-base text-foreground">Timed Slot Departures</h3>
+                <p className="text-xs text-muted-foreground leading-relaxed">
+                  Morning buses depart between 6:40 AM and 7:45 AM from designated city hubs to arrive ahead of 8:30 AM classes. Return trips run continuously from 1:30 PM to 5:45 PM.
+                </p>
+              </div>
+
+              <div className="p-5 rounded-2xl border border-border/70 bg-card/60 space-y-2.5">
+                <div className="h-10 w-10 rounded-xl bg-amber-500/10 text-amber-500 flex items-center justify-center border border-amber-500/20">
+                  <ShieldCheck className="h-5 w-5" />
+                </div>
+                <h3 className="font-bold text-base text-foreground">Safety & Etiquette</h3>
+                <p className="text-xs text-muted-foreground leading-relaxed">
+                  Students must carry their valid university Student ID and RFID Transport Pass. Priority seating is reserved for female students, faculty members, and senior staff.
+                </p>
+              </div>
+            </div>
+
+            {/* In-Depth Transit Rules & Commuter Advice */}
+            <div className="rounded-3xl border border-border/80 bg-card/70 p-6 sm:p-8 space-y-6 text-sm text-muted-foreground leading-relaxed">
+              <h3 className="text-lg font-bold text-foreground">
+                Key Guidelines for Daily Bus Commuters
+              </h3>
+              <ul className="list-disc list-inside space-y-2 ml-1 text-xs sm:text-sm">
+                <li>
+                  <strong className="text-foreground">Be at Stoppages 10 Minutes Early:</strong> Traffic fluctuations along the Mirpur-Beribadh and Abdullahpur-Ashulia highways mean departure timings are strictly maintained.
+                </li>
+                <li>
+                  <strong className="text-foreground">Friday & Holiday Schedules Differ:</strong> Friday schedules are tailored specifically for evening and executive programs, with distinct departure windows compared to regular weekdays (Saturday to Thursday).
+                </li>
+                <li>
+                  <strong className="text-foreground">Campus Shuttle Service:</strong> For students residing near Ashulia, Savar, or local student residences, high-frequency shuttle loops connect local bus stops directly to the Academic Building and Knowledge Tower.
+                </li>
+                <li>
+                  <strong className="text-foreground">Lost & Found on Buses:</strong> If you accidentally leave personal belongings, notebooks, or student ID cards on a bus, report it immediately to the DIU Central Transport Office located near the Main Gate.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
       </main>
+
+      <SiteFooter />
     </div>
   );
 }

@@ -137,6 +137,45 @@ export default function Batches() {
             </div>
           </section>
         ) : null}
+
+        {/* Comprehensive Academic Routine Structure Guide */}
+        <section className="mt-16 pt-10 border-t border-border/60 space-y-8">
+          <div className="space-y-2">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold uppercase tracking-wider border border-primary/20">
+              <Layers className="h-3.5 w-3.5" />
+              <span>Academic Scheduling Architecture</span>
+            </div>
+            <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-foreground">
+              Understanding DIU Batch & Section Organization
+            </h2>
+            <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+              A comprehensive reference on how academic departments at Daffodil International University partition cohorts, assign room numbers, and coordinate weekly schedules.
+            </p>
+          </div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="p-5 rounded-2xl border border-border/70 bg-card/60 space-y-2.5">
+              <h3 className="font-bold text-sm text-foreground">Batch & Section Partitioning</h3>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                Undergraduate cohorts are indexed by admission batch numbers (e.g., 48, 49, 52, 60). Within each batch, students are divided into sections (e.g., A, B, C, D, E) to keep class sizes optimized between 35 and 45 students per lecture.
+              </p>
+            </div>
+
+            <div className="p-5 rounded-2xl border border-border/70 bg-card/60 space-y-2.5">
+              <h3 className="font-bold text-sm text-foreground">Theory vs. Lab Alignments</h3>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                Standard theory courses run for 1 hour and 30 minutes per class, meeting twice a week. Practical laboratory courses run in continuous 3-hour blocks once a week in designated computing or electronics laboratories.
+              </p>
+            </div>
+
+            <div className="p-5 rounded-2xl border border-border/70 bg-card/60 space-y-2.5">
+              <h3 className="font-bold text-sm text-foreground">Conflict Resolution & CR Verification</h3>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                When room maintenance or faculty substitutions occur, Class Representatives (CRs) coordinate directly with departmental routine committees. DIUSync’s deterministic parser automatically verifies conflict-free room schedules.
+              </p>
+            </div>
+          </div>
+        </section>
       </main>
       <SiteFooter />
     </div>

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowLeft, Book, GraduationCap } from "lucide-react";
 import { usePersonalization } from "@/hooks/use-personalization";
 import { useLiveVersionId, useClasses, useCourseMappings } from "@/lib/db";
+import { SiteFooter } from "@/components/SiteFooter";
 
 export default function RegisteredCoursesPage() {
   const { savedRoutine, isLoaded } = usePersonalization();
@@ -103,6 +104,8 @@ export default function RegisteredCoursesPage() {
           </div>
         )}
       </div>
+
+      <SiteFooter />
     </div>
   );
 }

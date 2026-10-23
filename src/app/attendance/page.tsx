@@ -11,6 +11,7 @@ import { ChevronLeft, Check, X, BarChart2, Award, Clock, GraduationCap, Calendar
 import { useTrackVisit } from "@/lib/analytics";
 import { useMinLoadingTime } from "@/hooks/use-min-loading-time";
 import { PageLoader } from "@/components/PageLoader";
+import { SiteFooter } from "@/components/SiteFooter";
 
 export default function AttendanceTrackerPage() {
   const router = useRouter();
@@ -330,6 +331,8 @@ export default function AttendanceTrackerPage() {
           </div>
         )}
       </div>
+
+      <SiteFooter />
     </div>
   );
 }
