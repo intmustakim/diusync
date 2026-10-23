@@ -75,30 +75,36 @@ export function SiteHeader() {
 
   const renderDesktopLoginButton = () => {
     if (facultyTeacherId) {
+      const isActive = pathname?.startsWith("/faculty");
       return (
         <Link 
           href="/faculty/dashboard"
           className={cn(
-            "px-2 lg:px-3.5 py-1 lg:py-1.5 rounded-full text-[11px] lg:text-xs xl:text-sm font-medium transition-colors flex items-center gap-1 lg:gap-1.5 shrink-0",
-            pathname?.startsWith("/faculty") ? "bg-background text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
+            "px-3 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 flex items-center gap-1.5 shrink-0 select-none shadow-xs active:scale-95",
+            isActive
+              ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 font-bold"
+              : "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/20 border border-emerald-500/20"
           )}
         >
-          <LayoutDashboard className="w-3.5 h-3.5 shrink-0" />
+          <LayoutDashboard className="w-3.5 h-3.5 shrink-0" strokeWidth={2} />
           <span>{t('facultyPortal')}</span>
         </Link>
       );
     }
     
     if (crStatus === "approved") {
+      const isActive = pathname === "/profile";
       return (
         <Link 
           href="/profile"
           className={cn(
-            "px-2 lg:px-3.5 py-1 lg:py-1.5 rounded-full text-[11px] lg:text-xs xl:text-sm font-medium transition-colors flex items-center gap-1 lg:gap-1.5 shrink-0",
-            pathname === "/profile" ? "bg-background text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
+            "px-3 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 flex items-center gap-1.5 shrink-0 select-none shadow-xs active:scale-95",
+            isActive
+              ? "bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 border border-indigo-500/30 font-bold"
+              : "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-500/20 border border-indigo-500/20"
           )}
         >
-          <ShieldCheck className="w-3.5 h-3.5 shrink-0 text-primary" />
+          <ShieldCheck className="w-3.5 h-3.5 shrink-0 text-indigo-500" strokeWidth={2} />
           <span>Profile</span>
         </Link>
       );
@@ -108,9 +114,9 @@ export function SiteHeader() {
       return (
         <button 
           onClick={() => setIsCRModalOpen(true)}
-          className="px-2 lg:px-3.5 py-1 lg:py-1.5 rounded-full text-[11px] lg:text-xs xl:text-sm font-medium transition-colors flex items-center gap-1 lg:gap-1.5 shrink-0 text-muted-foreground hover:text-foreground hover:bg-muted/50"
+          className="px-3 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 flex items-center gap-1.5 shrink-0 select-none bg-amber-500/10 text-amber-600 dark:text-amber-400 hover:bg-amber-500/20 border border-amber-500/20 shadow-xs active:scale-95"
         >
-          <ShieldCheck className="w-3.5 h-3.5 shrink-0 text-amber-500" />
+          <ShieldCheck className="w-3.5 h-3.5 shrink-0 text-amber-500" strokeWidth={2} />
           <span>Status</span>
         </button>
       );
@@ -119,9 +125,9 @@ export function SiteHeader() {
     return (
       <button 
         onClick={() => setIsOuterDrawerOpen(true)}
-        className="px-2 lg:px-3.5 py-1 lg:py-1.5 rounded-full text-[11px] lg:text-xs xl:text-sm font-medium transition-colors flex items-center gap-1 lg:gap-1.5 shrink-0 text-muted-foreground hover:text-foreground hover:bg-muted/50"
+        className="px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 flex items-center gap-1.5 shrink-0 select-none bg-primary/10 hover:bg-primary/20 text-primary dark:bg-primary/15 dark:hover:bg-primary/25 border border-primary/25 hover:border-primary/40 shadow-xs active:scale-95"
       >
-        <UserCheck className="w-3.5 h-3.5 shrink-0" />
+        <UserCheck className="w-3.5 h-3.5 shrink-0" strokeWidth={2} />
         <span>Login</span>
       </button>
     );
@@ -129,125 +135,145 @@ export function SiteHeader() {
 
   return (
     <>
-      <header className={`sticky top-0 z-40 transition-all duration-300 ${minimalMode ? 'bg-background border-b border-border' : 'border-b border-border/40 bg-background/70 backdrop-blur-xl shadow-sm'}`}>
+      <header className={`sticky top-0 z-40 transition-all duration-300 ${minimalMode ? 'bg-background border-b border-border' : 'border-b border-border/50 bg-background/80 dark:bg-[#0c1017]/80 backdrop-blur-2xl shadow-xs supports-[backdrop-filter]:bg-background/65'}`}>
         {config.announcement ? (
-          <div className="bg-primary px-4 py-1.5 text-center text-[11px] font-bold tracking-wider text-primary-foreground uppercase shadow-sm">
+          <div className="bg-primary px-4 py-1.5 text-center text-[11px] font-bold tracking-wider text-primary-foreground uppercase shadow-xs">
             {config.announcement}
           </div>
         ) : null}
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-3 sm:px-4 gap-2">
-          <Link href="/" className="group flex items-center gap-2 sm:gap-2.5 shrink-0 transition-transform hover:scale-[1.02]">
-            <Image
-              src={config.branding.logoUrl || "/favicon.ico"}
-              alt={`${config.branding.university} logo`}
-              width={40}
-              height={40}
-              priority
-              className="h-8 w-8 sm:h-9 sm:w-9 lg:h-10 lg:w-10 object-contain drop-shadow-sm transition-transform duration-300 group-hover:rotate-[-5deg]"
-            />
-            <span className="leading-tight shrink-0">
-              <span className="block text-xs sm:text-sm font-bold tracking-tight text-foreground group-hover:text-primary transition-colors">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-3 sm:px-6 gap-2 sm:gap-4">
+          {/* Logo & University Brand */}
+          <Link href="/" className="group flex items-center gap-2.5 sm:gap-3 shrink-0 select-none">
+            <div className="relative flex items-center justify-center h-9 w-9 sm:h-10 sm:w-10 rounded-xl bg-gradient-to-br from-primary/10 via-background to-primary/5 dark:from-white/10 dark:via-white/[0.03] dark:to-transparent border border-border/70 dark:border-white/10 p-1.5 shadow-xs transition-all duration-300 group-hover:scale-105 group-hover:border-primary/40 group-hover:shadow-[0_0_15px_rgba(var(--primary),0.15)]">
+              <Image
+                src={config.branding.logoUrl || "/favicon.ico"}
+                alt={`${config.branding.university} logo`}
+                width={36}
+                height={36}
+                priority
+                className="h-full w-full object-contain drop-shadow-xs transition-transform duration-300 group-hover:scale-105"
+              />
+            </div>
+            <div className="flex flex-col leading-tight">
+              <span className="text-xs sm:text-sm font-extrabold tracking-tight text-foreground transition-colors group-hover:text-primary">
                 {config.branding.siteName}
               </span>
-              <span className="block text-[9px] sm:text-[10px] lg:text-[11px] font-semibold tracking-wide text-foreground/70 uppercase">
-                {config.branding.department}
+              <span className="inline-flex items-center gap-1 text-[9px] sm:text-[10px] font-semibold tracking-wider text-muted-foreground uppercase">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 ring-2 ring-emerald-500/20" />
+                {config.branding.department || "All Departments"}
               </span>
-            </span>
+            </div>
           </Link>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-0.5 lg:gap-1 mx-1 lg:mx-3 bg-muted/30 p-0.5 lg:p-1 rounded-full border border-border/50 shrink-0">
+          {/* Desktop Navigation - Ultra-minimal Floating Capsule */}
+          <nav className="hidden md:flex items-center gap-0.5 lg:gap-1 bg-muted/40 dark:bg-card/40 p-1 rounded-full border border-border/70 dark:border-white/10 shadow-[0_2px_12px_rgba(0,0,0,0.03)] dark:shadow-[0_4px_24px_rgba(0,0,0,0.25)] backdrop-blur-md shrink-0">
             <Link 
               href="/"
               className={cn(
-                "px-2 lg:px-3.5 py-1 lg:py-1.5 rounded-full text-[11px] lg:text-xs xl:text-sm font-medium transition-colors flex items-center gap-1 lg:gap-1.5 shrink-0",
-                pathname === "/" ? "bg-background text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
+                "px-2.5 lg:px-3 py-1.5 rounded-full text-xs lg:text-[13px] transition-all duration-200 flex items-center gap-1.5 shrink-0 select-none",
+                pathname === "/" 
+                  ? "bg-background dark:bg-white/[0.09] text-foreground dark:text-white font-bold shadow-xs border border-border/70 dark:border-white/10" 
+                  : "text-muted-foreground hover:text-foreground hover:bg-muted/60 dark:hover:bg-white/[0.04] font-medium"
               )}
             >
-              <LayoutGrid className="w-3.5 h-3.5 shrink-0" />
+              <LayoutGrid className={cn("w-3.5 h-3.5 shrink-0 transition-colors", pathname === "/" ? "text-primary" : "opacity-80")} strokeWidth={2} />
               <span>{t('dashboard')}</span>
             </Link>
             
             <Link 
               href={routineHref}
               className={cn(
-                "px-2 lg:px-3.5 py-1 lg:py-1.5 rounded-full text-[11px] lg:text-xs xl:text-sm font-medium transition-colors flex items-center gap-1 lg:gap-1.5 shrink-0",
-                pathname?.startsWith("/routine") || pathname?.startsWith("/teacher/") ? "bg-background text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
+                "px-2.5 lg:px-3 py-1.5 rounded-full text-xs lg:text-[13px] transition-all duration-200 flex items-center gap-1.5 shrink-0 select-none",
+                pathname?.startsWith("/routine") || pathname?.startsWith("/teacher/")
+                  ? "bg-background dark:bg-white/[0.09] text-foreground dark:text-white font-bold shadow-xs border border-border/70 dark:border-white/10" 
+                  : "text-muted-foreground hover:text-foreground hover:bg-muted/60 dark:hover:bg-white/[0.04] font-medium"
               )}
             >
-              <CalendarClock className="w-3.5 h-3.5 shrink-0" />
+              <CalendarClock className={cn("w-3.5 h-3.5 shrink-0 transition-colors", (pathname?.startsWith("/routine") || pathname?.startsWith("/teacher/")) ? "text-primary" : "opacity-80")} strokeWidth={2} />
               <span>{t('routine')}</span>
             </Link>
 
             <Link 
               href="/academic"
               className={cn(
-                "px-2 lg:px-3.5 py-1 lg:py-1.5 rounded-full text-[11px] lg:text-xs xl:text-sm font-medium transition-colors flex items-center gap-1 lg:gap-1.5 shrink-0",
-                pathname === "/academic" ? "bg-background text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
+                "px-2.5 lg:px-3 py-1.5 rounded-full text-xs lg:text-[13px] transition-all duration-200 flex items-center gap-1.5 shrink-0 select-none",
+                pathname === "/academic" 
+                  ? "bg-background dark:bg-white/[0.09] text-foreground dark:text-white font-bold shadow-xs border border-border/70 dark:border-white/10" 
+                  : "text-muted-foreground hover:text-foreground hover:bg-muted/60 dark:hover:bg-white/[0.04] font-medium"
               )}
             >
-              <GraduationCap className="w-3.5 h-3.5 shrink-0" />
+              <GraduationCap className={cn("w-3.5 h-3.5 shrink-0 transition-colors", pathname === "/academic" ? "text-primary" : "opacity-80")} strokeWidth={2} />
               <span>Academic</span>
             </Link>
 
             <Link 
               href="/empty-rooms"
               className={cn(
-                "px-2 lg:px-3.5 py-1 lg:py-1.5 rounded-full text-[11px] lg:text-xs xl:text-sm font-medium transition-colors flex items-center gap-1 lg:gap-1.5 shrink-0",
-                pathname === "/empty-rooms" ? "bg-background text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
+                "px-2.5 lg:px-3 py-1.5 rounded-full text-xs lg:text-[13px] transition-all duration-200 flex items-center gap-1.5 shrink-0 select-none",
+                pathname === "/empty-rooms" 
+                  ? "bg-background dark:bg-white/[0.09] text-foreground dark:text-white font-bold shadow-xs border border-border/70 dark:border-white/10" 
+                  : "text-muted-foreground hover:text-foreground hover:bg-muted/60 dark:hover:bg-white/[0.04] font-medium"
               )}
             >
-              <Map className="w-3.5 h-3.5 shrink-0" />
+              <Map className={cn("w-3.5 h-3.5 shrink-0 transition-colors", pathname === "/empty-rooms" ? "text-primary" : "opacity-80")} strokeWidth={2} />
               <span>{t('rooms')}</span>
             </Link>
 
             <Link 
               href="/questionbank"
               className={cn(
-                "px-2 lg:px-3.5 py-1 lg:py-1.5 rounded-full text-[11px] lg:text-xs xl:text-sm font-medium transition-colors flex items-center gap-1 lg:gap-1.5 shrink-0",
-                pathname?.startsWith("/questionbank") ? "bg-background text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
+                "px-2.5 lg:px-3 py-1.5 rounded-full text-xs lg:text-[13px] transition-all duration-200 flex items-center gap-1.5 shrink-0 select-none",
+                pathname?.startsWith("/questionbank") 
+                  ? "bg-background dark:bg-white/[0.09] text-foreground dark:text-white font-bold shadow-xs border border-border/70 dark:border-white/10" 
+                  : "text-muted-foreground hover:text-foreground hover:bg-muted/60 dark:hover:bg-white/[0.04] font-medium"
               )}
             >
-              <FileQuestion className="w-3.5 h-3.5 shrink-0 text-primary" />
+              <FileQuestion className={cn("w-3.5 h-3.5 shrink-0 transition-colors", pathname?.startsWith("/questionbank") ? "text-primary" : "opacity-80")} strokeWidth={2} />
               <span>Q. Bank</span>
             </Link>
 
             <Link 
               href="/menu"
               className={cn(
-                "px-2 lg:px-3.5 py-1 lg:py-1.5 rounded-full text-[11px] lg:text-xs xl:text-sm font-medium transition-colors flex items-center gap-1 lg:gap-1.5 shrink-0",
-                pathname === "/menu" ? "bg-background text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground hover:bg-muted/50"
+                "px-2.5 lg:px-3 py-1.5 rounded-full text-xs lg:text-[13px] transition-all duration-200 flex items-center gap-1.5 shrink-0 select-none",
+                pathname === "/menu" 
+                  ? "bg-background dark:bg-white/[0.09] text-foreground dark:text-white font-bold shadow-xs border border-border/70 dark:border-white/10" 
+                  : "text-muted-foreground hover:text-foreground hover:bg-muted/60 dark:hover:bg-white/[0.04] font-medium"
               )}
             >
-              <Settings2 className="w-3.5 h-3.5 shrink-0" />
+              <Settings2 className={cn("w-3.5 h-3.5 shrink-0 transition-colors", pathname === "/menu" ? "text-primary" : "opacity-80")} strokeWidth={2} />
               <span>{t('menu')}</span>
             </Link>
 
-            <div className="w-px h-4 lg:h-5 bg-border mx-0.5 lg:mx-1" />
+            <div className="w-px h-4 bg-border/80 dark:bg-white/15 mx-0.5 lg:mx-1 shrink-0" />
 
             {renderDesktopLoginButton()}
           </nav>
 
-          <nav className="flex items-center gap-2">
+          {/* Right Action Icons Cluster */}
+          <div className="flex items-center gap-1 bg-muted/40 dark:bg-card/40 p-1 rounded-full border border-border/70 dark:border-white/10 shadow-xs backdrop-blur-md shrink-0">
             <button
               onClick={() => setNotificationsOpen(true)}
               aria-label="Notifications"
-              className="relative rounded-full p-2 text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
+              className="relative flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground hover:text-foreground hover:bg-background/80 dark:hover:bg-white/10 transition-all active:scale-95"
             >
-              <Bell className="h-5 w-5" />
+              <Bell className="h-4 w-4" strokeWidth={2} />
               {activeBroadcasts.length > 0 && (
-                <span className="absolute right-1.5 top-1.5 flex h-3 w-3 items-center justify-center rounded-full bg-blue-500 ring-2 ring-background">
+                <span className="absolute top-1.5 right-1.5 flex h-2 w-2">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-500 ring-2 ring-background"></span>
                 </span>
               )}
             </button>
+            <div className="w-px h-3.5 bg-border/80 dark:bg-white/15 shrink-0" />
             <button
               onClick={() => setSettingsOpen(true)}
               aria-label="Settings"
-              className="rounded-full p-2 text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
+              className="flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground hover:text-foreground hover:bg-background/80 dark:hover:bg-white/10 transition-all active:scale-95 active:rotate-45 duration-300"
             >
-              <Settings className="h-5 w-5" />
+              <Settings className="h-4 w-4" strokeWidth={2} />
             </button>
-          </nav>
+          </div>
         </div>
       </header>
       
@@ -262,12 +288,22 @@ export function SiteHeader() {
 
       {/* Modals outside conditional render tree */}
       <Drawer open={isOuterDrawerOpen} onOpenChange={setIsOuterDrawerOpen}>
-        <DrawerContent className="bg-[#1a1c23] border-none text-slate-100 p-6 max-w-sm mx-auto w-full outline-none">
-          <DrawerTitle className="text-xl font-bold mb-4 text-center">Login Options</DrawerTitle>
+        <DrawerContent className="bg-card border-t border-border/70 text-foreground p-6 max-w-sm mx-auto w-full outline-none rounded-t-3xl shadow-2xl">
+          <DrawerTitle className="text-lg font-extrabold mb-1 text-center tracking-tight">Login Portal</DrawerTitle>
+          <p className="text-xs text-muted-foreground text-center mb-5">Select your role to continue</p>
           <div className="flex flex-col gap-3">
-            <Link href="/faculty/login" onClick={() => setIsOuterDrawerOpen(false)} className="bg-blue-600 hover:bg-blue-700 text-white p-4 rounded-xl flex items-center gap-3 transition-colors">
-              <UserCheck className="w-5 h-5" />
-              <span className="font-semibold">Login as Faculty</span>
+            <Link 
+              href="/faculty/login" 
+              onClick={() => setIsOuterDrawerOpen(false)} 
+              className="bg-primary/10 hover:bg-primary/15 text-primary border border-primary/25 p-3.5 rounded-2xl flex items-center gap-3.5 transition-all shadow-xs active:scale-[0.98]"
+            >
+              <div className="h-9 w-9 rounded-xl bg-primary/20 flex items-center justify-center shrink-0">
+                <UserCheck className="w-5 h-5 text-primary" strokeWidth={2.2} />
+              </div>
+              <div className="text-left">
+                <span className="block text-sm font-bold text-foreground">Login as Faculty</span>
+                <span className="block text-[11px] text-muted-foreground">Manage schedules and classes</span>
+              </div>
             </Link>
             
             <button 
@@ -275,13 +311,18 @@ export function SiteHeader() {
                 setIsOuterDrawerOpen(false);
                 setTimeout(() => setIsCRModalOpen(true), 150);
               }}
-              className="bg-indigo-600 hover:bg-indigo-700 text-white p-4 rounded-xl flex items-center gap-3 transition-colors text-left w-full"
+              className="bg-indigo-500/10 hover:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 border border-indigo-500/25 p-3.5 rounded-2xl flex items-center gap-3.5 transition-all text-left w-full shadow-xs active:scale-[0.98]"
             >
-              <ShieldCheck className="w-5 h-5" />
-              <span className="font-semibold">Login as CR</span>
+              <div className="h-9 w-9 rounded-xl bg-indigo-500/20 flex items-center justify-center shrink-0">
+                <ShieldCheck className="w-5 h-5 text-indigo-500" strokeWidth={2.2} />
+              </div>
+              <div className="text-left">
+                <span className="block text-sm font-bold text-foreground">Login as CR</span>
+                <span className="block text-[11px] text-muted-foreground">Post class announcements and notices</span>
+              </div>
             </button>
           </div>
-          <DrawerClose className="mt-4 p-3 w-full border border-slate-700 rounded-xl text-slate-300 font-medium hover:bg-slate-800 transition-colors">
+          <DrawerClose className="mt-4 p-2.5 w-full border border-border/80 rounded-2xl text-muted-foreground font-semibold text-xs hover:bg-muted hover:text-foreground transition-colors">
             Cancel
           </DrawerClose>
         </DrawerContent>

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutGrid, CalendarClock, BookOpenText, Map, Settings2, GraduationCap } from "lucide-react";
+import { LayoutGrid, CalendarClock, GraduationCap, Map, Settings2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { usePersonalization } from "@/hooks/use-personalization";
 import { useLanguage } from "@/lib/i18n/context";
@@ -19,61 +19,86 @@ export function MobileNav() {
       : "/batches";
 
   const navItems = [
-    { name: t('dashboard'), href: "/", icon: LayoutGrid },
-    { name: t('routine'), href: routineHref, icon: CalendarClock },
-    { name: "Academic", href: "/academic", icon: GraduationCap },
-    { name: t('rooms'), href: "/empty-rooms", icon: Map },
+    { 
+      name: t('dashboard') || "Home", 
+      href: "/", 
+      icon: LayoutGrid, 
+      isActive: pathname === "/" 
+    },
+    { 
+      name: t('routine') || "Routine", 
+      href: routineHref, 
+      icon: CalendarClock, 
+      isActive: pathname?.startsWith("/routine") || pathname?.startsWith("/teacher/") || pathname === "/batches"
+    },
+    { 
+      name: "Academic", 
+      href: "/academic", 
+      icon: GraduationCap, 
+      isActive: pathname === "/academic" || pathname?.startsWith("/academic/")
+    },
+    { 
+      name: t('rooms') || "Rooms", 
+      href: "/empty-rooms", 
+      icon: Map, 
+      isActive: pathname === "/empty-rooms" || pathname?.startsWith("/empty-rooms/")
+    },
+    { 
+      name: t('menu') || "Menu", 
+      href: "/menu", 
+      icon: Settings2, 
+      isActive: pathname === "/menu" || pathname?.startsWith("/menu/")
+    },
   ];
 
-  if (pathname.startsWith("/notes") || pathname.startsWith("/main/system") || pathname.startsWith("/control-room") || pathname.startsWith("/questionbank/")) {
+  if (
+    pathname?.startsWith("/notes") || 
+    pathname?.startsWith("/main/system") || 
+    pathname?.startsWith("/control-room") || 
+    pathname?.startsWith("/questionbank/")
+  ) {
     return null;
   }
 
   return (
-    <>
-      <div className="md:hidden fixed bottom-[14px] left-1/2 -translate-x-1/2 z-40 pb-safe w-full max-w-[320px]">
-        <div className="flex h-[60px] w-full items-center justify-between px-6 rounded-[30px] border border-black/5 dark:border-white/10 bg-background/80 dark:bg-[#121214]/80 backdrop-blur-2xl shadow-[0_8px_32px_rgba(0,0,0,0.1)] dark:shadow-[0_8px_32px_rgba(0,0,0,0.5)]">
-          {navItems.map((item) => {
-            const Icon = item.icon;
-            const isActive = pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href));
-            
-            return (
-              <Link
-                key={item.name}
-                href={item.href}
-                aria-label={item.name}
-                className={cn(
-                  "relative flex flex-col items-center justify-center h-full transition-all duration-300",
-                  isActive ? "text-primary" : "text-muted-foreground hover:text-foreground"
-                )}
-              >
-                <div className="relative flex flex-col items-center justify-center">
-                  <Icon className={cn("transition-all duration-300", isActive ? "h-6 w-6" : "h-[22px] w-[22px] opacity-80")} strokeWidth={isActive ? 2.5 : 2} />
-                  {isActive && (
-                    <span className="absolute -bottom-2.5 w-1.5 h-1.5 rounded-full bg-primary shadow-[0_0_8px_var(--primary)]" />
-                  )}
-                </div>
-              </Link>
-            );
-          })}
+    <div className="md:hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-40 pb-safe w-auto max-w-[340px] pointer-events-none select-none">
+      <nav 
+        aria-label="Mobile Navigation"
+        className="pointer-events-auto flex h-[58px] items-center justify-between px-3 gap-1 rounded-full border border-black/10 dark:border-white/10 bg-background/80 dark:bg-[#0c1017]/85 backdrop-blur-2xl shadow-[0_12px_36px_rgba(0,0,0,0.16)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.7)] ring-1 ring-black/5 dark:ring-white/5"
+      >
+        {navItems.map((item) => {
+          const Icon = item.icon;
+          const active = item.isActive;
           
-          <Link
-            href="/menu"
-            aria-label="Menu"
-            className={cn(
-              "relative flex flex-col items-center justify-center h-full transition-all duration-300",
-              pathname === "/menu" ? "text-primary" : "text-muted-foreground hover:text-foreground"
-            )}
-          >
-            <div className="relative flex flex-col items-center justify-center">
-              <Settings2 className={cn("transition-all duration-300", pathname === "/menu" ? "h-6 w-6" : "h-[22px] w-[22px] opacity-80")} strokeWidth={pathname === "/menu" ? 2.5 : 2} />
-              {pathname === "/menu" && (
-                <span className="absolute -bottom-2.5 w-1.5 h-1.5 rounded-full bg-primary shadow-[0_0_8px_var(--primary)]" />
+          return (
+            <Link
+              key={item.name}
+              href={item.href}
+              aria-label={item.name}
+              title={item.name}
+              className={cn(
+                "relative flex items-center justify-center h-11 w-11 rounded-full transition-all duration-200 active:scale-85",
+                active 
+                  ? "text-primary bg-primary/10 dark:bg-primary/15 shadow-xs" 
+                  : "text-muted-foreground hover:text-foreground hover:bg-muted/50 dark:hover:bg-white/5"
               )}
-            </div>
-          </Link>
-        </div>
-      </div>
-    </>
+            >
+              {active && (
+                <span className="absolute -top-1 left-1/2 -translate-x-1/2 w-6 h-[3px] rounded-full bg-primary shadow-[0_0_8px_var(--primary)]" />
+              )}
+              <Icon 
+                className={cn(
+                  "transition-all duration-200", 
+                  active 
+                    ? "h-[22px] w-[22px] scale-105 drop-shadow-[0_0_8px_rgba(var(--primary),0.35)]" 
+                    : "h-5 w-5 opacity-75"
+                )} 
+                strokeWidth={active ? 2.4 : 1.9} 
+              />
+            </Link>
+          );
+        })}
+      </nav>
+    </div>
   );
 }
