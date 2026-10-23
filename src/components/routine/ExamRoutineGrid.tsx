@@ -92,7 +92,24 @@ export function ExamRoutineGrid({
   allDates?: string[];
   examLabel?: string;
 }) {
-  const slots = useMemo(() => getExamSlots(classes), [classes]);
+  // Deduplicate classes so the same exam is never rendered more than once per slot/date
+  const uniqueClasses = useMemo(() => {
+    const seen = new Set<string>();
+    return classes.filter((c) => {
+      const d = cleanExamDate(c.date || (c as any).raw?.date) || String(c.day).trim().toLowerCase();
+      const sStart = (c.startTime || "").trim();
+      const sEnd = (c.endTime || "").trim();
+      const code = (c.courseCode || "").replace(/\s+/g, "").toUpperCase();
+      const b = (c.batch || "").trim();
+      const maj = ((c as any).major || "").trim();
+      const key = `${code}_${d}_${sStart}_${sEnd}_${b}_${maj}`;
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+  }, [classes]);
+
+  const slots = useMemo(() => getExamSlots(uniqueClasses), [uniqueClasses]);
 
   // Derive unique date columns sorted chronologically
   const dateColumns = useMemo<ExamDateColumn[]>(() => {
@@ -103,7 +120,7 @@ export function ExamRoutineGrid({
       for (const d of allDates) {
         const cleanD = cleanExamDate(d);
         if (cleanD && !dateMap.has(cleanD)) {
-          const matching = classes.find((c) => cleanExamDate(c.date) === cleanD);
+          const matching = uniqueClasses.find((c) => cleanExamDate(c.date) === cleanD);
           const computedDay = matching?.day ? String(matching.day) : getDayFromDate(cleanD);
           dateMap.set(cleanD, {
             date: cleanD,
@@ -114,7 +131,7 @@ export function ExamRoutineGrid({
     }
 
     // Also collect all dates present in the current classes
-    for (const entry of classes) {
+    for (const entry of uniqueClasses) {
       const d = cleanExamDate(entry.date || (entry as any).raw?.date);
       if (d && !dateMap.has(d)) {
         const computedDay = entry.day ? String(entry.day) : getDayFromDate(d);
@@ -127,7 +144,7 @@ export function ExamRoutineGrid({
 
     // If no dates found at all, fallback to days
     if (dateMap.size === 0) {
-      for (const entry of classes) {
+      for (const entry of uniqueClasses) {
         const d = String(entry.day);
         if (!dateMap.has(d)) {
           dateMap.set(d, { date: d, day: d });
@@ -148,7 +165,7 @@ export function ExamRoutineGrid({
         };
       })
       .sort((a, b) => a.timestamp - b.timestamp);
-  }, [classes, allDates]);
+  }, [uniqueClasses, allDates]);
 
   if (slots.length === 0 || dateColumns.length === 0) {
     return null;
@@ -231,7 +248,7 @@ export function ExamRoutineGrid({
 
                 // Find entries matching this exact date and slot
                 const cleanColDate = cleanExamDate(col.date);
-                const entries = classes.filter((c) => {
+                const entries = uniqueClasses.filter((c) => {
                   const entryDate = cleanExamDate(c.date || (c as any).raw?.date);
                   const dateMatches = entryDate && cleanColDate ? entryDate === cleanColDate : String(c.day) === col.day;
                   if (!dateMatches) return false;
@@ -295,7 +312,12 @@ export function ExamRoutineGrid({
                           <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[11px]">
                             <span className="flex items-center gap-1 font-bold text-primary">
                               <MapPin className="h-3 w-3 shrink-0" />
-                              {item.rawRoom || item.room || "Exam Hall (Sitting Arrangement)"}
+                              {(() => {
+                                const r = item.rawRoom || item.room;
+                                if (!r || r === "—") return "Exam Hall (Sitting Arrangement)";
+                                if (/^\d+$/.test(r)) return `Room ${r}`;
+                                return r;
+                              })()}
                             </span>
                             <span className="text-muted-foreground font-medium">
                               • Batch {item.batch || "48"}

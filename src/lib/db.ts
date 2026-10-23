@@ -579,13 +579,31 @@ export function useClasses(
   const classes = useMemo(() => {
     if (!data && !allData) return [];
     const merged: Record<string, ClassEntry> = { ...(allData ?? {}), ...(data ?? {}) };
-    return Object.entries(merged)
-      .map(([id, value]) => ({ ...value, id }))
-      .sort(
-        (a, b) =>
-          dayIndex(a.day) - dayIndex(b.day) ||
-          timeToMinutes(a.startTime) - timeToMinutes(b.startTime),
-      );
+    const rawList = Object.entries(merged).map(([id, value]) => ({ ...value, id }));
+
+    // Deduplicate identical classes (e.g. if an exam exists in both ALL and specific section)
+    const seen = new Set<string>();
+    const deduped: ClassEntry[] = [];
+    for (const item of rawList) {
+      const code = (item.courseCode || "").replace(/\s+/g, "").toUpperCase();
+      const day = (item.day || "").trim().toLowerCase();
+      const date = (item.date || (item as any).raw?.date || "").trim();
+      const sStart = (item.startTime || "").trim();
+      const sEnd = (item.endTime || "").trim();
+      const b = (item.batch || "").trim();
+      const maj = ((item as any).major || "").trim();
+      const key = `${code}_${date || day}_${sStart}_${sEnd}_${b}_${maj}`;
+      if (!seen.has(key)) {
+        seen.add(key);
+        deduped.push(item);
+      }
+    }
+
+    return deduped.sort(
+      (a, b) =>
+        dayIndex(a.day) - dayIndex(b.day) ||
+        timeToMinutes(a.startTime) - timeToMinutes(b.startTime),
+    );
   }, [data, allData]);
 
   return { classes, loading: loadingSpecific || (allPath ? loadingAll : false), exists: !!data || !!allData };

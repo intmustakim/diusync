@@ -35,12 +35,28 @@ export function RoutineView({
   const today = todayName();
   const { minimalMode } = usePreferences();
 
+  const uniqueClasses = useMemo(() => {
+    const seen = new Set<string>();
+    return classes.filter((c) => {
+      const d = (c.date || (c as any).raw?.date || String(c.day)).trim().toLowerCase();
+      const sStart = (c.startTime || "").trim();
+      const sEnd = (c.endTime || "").trim();
+      const code = (c.courseCode || "").replace(/\s+/g, "").toUpperCase();
+      const b = (c.batch || "").trim();
+      const maj = ((c as any).major || "").trim();
+      const key = `${code}_${d}_${sStart}_${sEnd}_${b}_${maj}`;
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+  }, [classes]);
+
   const visible = useMemo(
     () =>
       mode === "today"
-        ? classes.filter((entry) => String(entry.day) === today)
-        : classes,
-    [classes, mode, today],
+        ? uniqueClasses.filter((entry) => String(entry.day) === today)
+        : uniqueClasses,
+    [uniqueClasses, mode, today],
   );
 
   const grouped = useMemo(() => groupByDay(visible), [visible]);
@@ -145,7 +161,12 @@ export function RoutineView({
                       <td className="px-5 py-4">
                         <span className={`inline-flex items-center gap-2 px-3 py-1.5 text-sm font-semibold rounded-lg ${isWarning ? "bg-red-500/20 text-red-600" : "bg-secondary"}`}>
                           <School className="h-4 w-4 text-primary" />
-                          {entry.rawRoom || entry.room || "—"}
+                          {(() => {
+                            const r = entry.rawRoom || entry.room;
+                            if (!r || r === "—") return "—";
+                            if (/^\d+$/.test(r)) return `Room ${r}`;
+                            return r;
+                          })()}
                         </span>
                       </td>
                     </tr>
@@ -198,12 +219,17 @@ export function RoutineView({
                             </span>
                           ) : null;
                         })()}
-                        {(entry.rawRoom || entry.room) ? (
-                          <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 font-medium rounded-md bg-secondary`}>
-                            <School className="h-3.5 w-3.5" />
-                            Room {entry.rawRoom || entry.room}
-                          </span>
-                        ) : null}
+                        {(() => {
+                          const r = entry.rawRoom || entry.room;
+                          if (!r || r === "—") return null;
+                          const display = /^\d+$/.test(r) ? `Room ${r}` : r;
+                          return (
+                            <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 font-medium rounded-md bg-secondary`}>
+                              <School className="h-3.5 w-3.5" />
+                              {display}
+                            </span>
+                          );
+                        })()}
                       </div>
                     </motion.article>
                   ))}

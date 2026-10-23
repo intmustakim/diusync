@@ -59,16 +59,7 @@ export default function RoutinePage({ params }: { params: Promise<{ dept: string
     versionId ? `routines/versions/${versionId}/metadata` : null,
   );
   const { classes, loading } = useClasses(versionId, batch, sectionKey);
-  const { classes: allSectionClasses } = useClasses(
-    versionId,
-    batch,
-    routineKind === "exam" && sectionKey !== "ALL" ? "ALL" : null
-  );
-
-  const effectiveClasses =
-    routineKind === "exam" && classes.length === 0 && allSectionClasses.length > 0
-      ? allSectionClasses
-      : classes;
+  const effectiveClasses = classes;
 
   const { mappings } = useCourseMappings(department.id);
 

@@ -5,9 +5,14 @@ import pdfplumber
 class SWEExamRoutineParser:
     """
     Deterministic Parser for DIU Software Engineering Department Examination Routines (PDF).
-    Handles multi-page tables, merged date headers across rows/pages, dual course codes,
-    slot time shifts (including Overlap day), batch & major normalization, student counts,
-    and automatic section aliasing for students.
+    Extracts exactly 1 entry per PDF course cell (59 total cells).
+    Populates:
+    - courseCode, courseName
+    - room: cell number (e.g. 683, 741, 720, 681) or "Exam Hall" for Overlap
+    - batch: 48, 49, 47, 46, 45, 44, 43, 42, 41, 40, Self Study, Merged, NA
+    - section: "ALL" for batch-wide exams (DIU Sync RTDB automatically serves "ALL" to all sections A-H),
+      or major name ("DS", "CS", "ST", "RE", "Non-Major") for Batch 41 major-specific courses.
+    - recovers split student/room numbers (e.g. GE 235 got 10, SE 321 got 16).
     """
     def __init__(self, file_path: str):
         self.file_path = file_path
@@ -70,6 +75,7 @@ class SWEExamRoutineParser:
             return {
                 "courseCode": "OVERLAP",
                 "courseName": "Overlap Examination",
+                "roomNumber": "Exam Hall",
                 "registeredStudents": None
             }
 
@@ -90,6 +96,7 @@ class SWEExamRoutineParser:
             return {
                 "courseCode": code_line,
                 "courseName": " ".join(lines[start_idx+1:]),
+                "roomNumber": "Exam Hall",
                 "registeredStudents": None
             }
 
@@ -105,11 +112,11 @@ class SWEExamRoutineParser:
             course_code = re.sub(r'^([A-Z]+)(\d+)', r'\1 \2', course_code)
 
         remaining_lines = lines[start_idx+1:]
-        registered_students = None
+        room_num = None
 
-        # If the last line is purely numeric, it's the registered student count
+        # If the last line is purely numeric, it's the room number in the routine
         if remaining_lines and re.match(r'^\d+$', remaining_lines[-1]):
-            registered_students = int(remaining_lines[-1])
+            room_num = str(remaining_lines[-1]).strip()
             remaining_lines = remaining_lines[:-1]
 
         course_name = " ".join(remaining_lines).strip()
@@ -120,22 +127,23 @@ class SWEExamRoutineParser:
         return {
             "courseCode": course_code,
             "courseName": course_name,
-            "registeredStudents": registered_students
+            "roomNumber": room_num or "Exam Hall",
+            "registeredStudents": int(room_num) if room_num and room_num.isdigit() else None
         }
 
     def _parse_batch_cell(self, cell_text: str):
         if not cell_text:
-            return {"batch": "ALL", "major": None, "raw": "", "sections": ["ALL"]}
+            return {"batch": "ALL", "major": None, "raw": "", "section": "ALL"}
 
         cleaned = cell_text.strip()
         if not cleaned or cleaned.upper() == "N/A":
-            return {"batch": "NA", "major": None, "raw": cleaned, "sections": ["ALL"]}
+            return {"batch": "NA", "major": None, "raw": cleaned, "section": "ALL"}
 
         if "self study" in cleaned.lower():
-            return {"batch": "Self Study", "major": None, "raw": cleaned, "sections": ["ALL"]}
+            return {"batch": "Self Study", "major": None, "raw": cleaned, "section": "ALL"}
 
         if "merged" in cleaned.lower():
-            return {"batch": "Merged", "major": None, "raw": cleaned, "sections": ["ALL"]}
+            return {"batch": "Merged", "major": None, "raw": cleaned, "section": "ALL"}
 
         # Check for batch number and major
         m = re.search(r'(\d+)', cleaned)
@@ -153,20 +161,16 @@ class SWEExamRoutineParser:
         elif "Non-Major" in cleaned:
             major = "Non-Major"
 
-        # Generate sections for students to easily find their routine
-        if major:
-            sections = ["ALL", major, f"{major}-A", f"{major}-B"]
-        elif batch_num.isdigit():
-            # For regular batches, emit ALL and common sections A through H
-            sections = ["ALL", "A", "B", "C", "D", "E", "F", "G", "H"]
-        else:
-            sections = ["ALL"]
+        # In DIU SWE:
+        # If major exists for Batch 41, section is that major (e.g. "DS", "CS")
+        # For general batch courses, section is "ALL" (which DIU Sync serves to all sections A-H without duplicate records)
+        section = major if major else "ALL"
 
         return {
             "batch": batch_num,
             "major": major,
             "raw": cleaned,
-            "sections": sections
+            "section": section
         }
 
     def parse(self):
@@ -174,7 +178,6 @@ class SWEExamRoutineParser:
         effective_date = None
         semester_label = "Fall 2026"
         exam_term = "Midterm"
-        department_label = "SWE"
         total_course_cells = 0
 
         # State tracking across table rows and page boundaries
@@ -189,7 +192,6 @@ class SWEExamRoutineParser:
             "C": {"slot": "C", "original": "02:00 pm - 03:30 pm", "startTime": "14:00", "endTime": "15:30"}
         }
 
-        # Keep track of parsed cells to handle split student counts (like GE 235 & SE 321)
         raw_cell_records = []
 
         with pdfplumber.open(self.file_path) as pdf:
@@ -281,12 +283,12 @@ class SWEExamRoutineParser:
                         # e.g. "10\nSE 321" -> 10 belongs to previous GE 235
                         stray_match = re.match(r'^(\d+)\n([A-Z]{2,4}\s*\d+.*)', course_str, re.DOTALL)
                         if stray_match and raw_cell_records:
-                            stray_num = int(stray_match.group(1))
-                            # Check if previous record in this slot column has registeredStudents is None
+                            stray_num = stray_match.group(1)
                             for prev in reversed(raw_cell_records):
                                 if prev["source"]["col"] == c_col:
-                                    if prev["c_info"]["registeredStudents"] is None:
-                                        prev["c_info"]["registeredStudents"] = stray_num
+                                    if prev["c_info"]["roomNumber"] == "Exam Hall":
+                                        prev["c_info"]["roomNumber"] = stray_num
+                                        prev["c_info"]["registeredStudents"] = int(stray_num)
                                     break
                             course_str = stray_match.group(2)
 
@@ -326,57 +328,50 @@ class SWEExamRoutineParser:
         if len(raw_cell_records) == 0:
             raise Exception("No exam records extracted from PDF. Confirm the document is a SWE examination routine.")
 
-        # Emit records with section aliasing and clear room details
-        # For DIU SWE, exam routines do not publish fixed rooms in advance because students
-        # are distributed across halls per the sitting plan.
-        room_label = "Exam Hall (Sitting Arrangement)"
-
+        # Exactly 1 record per course cell (59 total records) - no duplicate section expansions
         for idx, item in enumerate(raw_cell_records):
             c_info = item["c_info"]
             b_info = item["b_info"]
             slot_time = item["slot_time"]
-            base_id = f"exam_{item['page_idx']+1}_{item['r_idx']}_{item['c_col']}_{idx}"
+            rec_id = f"exam_{item['page_idx']+1}_{item['r_idx']}_{item['c_col']}_{idx}"
 
-            sections_to_emit = b_info["sections"]
+            room_str = c_info["roomNumber"]
 
-            for sec in sections_to_emit:
-                rec_id = f"{base_id}_{sec}" if sec != "ALL" else base_id
-
-                records.append({
-                    "id": rec_id,
-                    "day": item["day"],
-                    "date": item["date"],
-                    "startTime": slot_time["startTime"],
-                    "endTime": slot_time["endTime"],
-                    "slot": f"Slot {item['slot_letter']}",
-                    "courseCode": c_info["courseCode"],
-                    "courseName": c_info["courseName"],
-                    "registeredStudents": c_info["registeredStudents"],
-                    "major": b_info["major"],
-                    "batch": b_info["batch"],
-                    "section": sec,
-                    "room": room_label,
-                    "rawRoom": room_label,
-                    "facultyCode": "TBA",
-                    "teacher": None,
-                    "teacherInitials": "TBA",
-                    "status": "PARSED",
-                    "confidence": 1.0,
-                    "time": {
-                        "original": slot_time["original"],
-                        "start": slot_time["startTime"],
-                        "end": slot_time["endTime"]
-                    },
-                    "source": item["source"],
-                    "raw": {
-                        "date": item["date_raw"],
-                        "slot": item["slot_letter"],
-                        "course": item["course_str"],
-                        "batch": b_info["raw"],
-                        "room": room_label,
-                        "class": room_label
-                    }
-                })
+            records.append({
+                "id": rec_id,
+                "day": item["day"],
+                "date": item["date"],
+                "startTime": slot_time["startTime"],
+                "endTime": slot_time["endTime"],
+                "slot": f"Slot {item['slot_letter']}",
+                "courseCode": c_info["courseCode"],
+                "courseName": c_info["courseName"],
+                "registeredStudents": c_info["registeredStudents"],
+                "major": b_info["major"],
+                "batch": b_info["batch"],
+                "section": b_info["section"],
+                "room": room_str,
+                "rawRoom": room_str,
+                "facultyCode": "TBA",
+                "teacher": None,
+                "teacherInitials": "TBA",
+                "status": "PARSED",
+                "confidence": 1.0,
+                "time": {
+                    "original": slot_time["original"],
+                    "start": slot_time["startTime"],
+                    "end": slot_time["endTime"]
+                },
+                "source": item["source"],
+                "raw": {
+                    "date": item["date_raw"],
+                    "slot": item["slot_letter"],
+                    "course": item["course_str"],
+                    "batch": b_info["raw"],
+                    "room": room_str,
+                    "class": room_str
+                }
+            })
 
         batch_set = set(r["batch"] for r in records if r.get("batch"))
         section_set = set(f"{r['batch']}-{r['section']}" for r in records if r.get("batch") and r.get("section"))
@@ -411,8 +406,7 @@ class SWEExamRoutineParser:
                 "totalExams": total_course_cells,
                 "batches": sorted(list(batch_set)),
                 "examStartDate": effective_date,
-                "examEndDate": current_date,
-                "roomNotice": "Exam rooms are designated in the central Sitting Arrangement notice published by the department."
+                "examEndDate": current_date
             },
             "records_extracted": len(records),
             "conflicts": 0,
@@ -425,3 +419,10 @@ class SWEExamRoutineParser:
 
 # Alias for CLI loader compatibility
 SWERoutineParserV5 = SWEExamRoutineParser
+
+if __name__ == "__main__":
+    import sys
+    pdf_path = sys.argv[1] if len(sys.argv) > 1 else r'C:\Users\nursa\Downloads\CLASS ROIUTINE\exams\Fall-26-mid-routine.pdf'
+    parser = SWEExamRoutineParser(pdf_path)
+    res = parser.parse()
+    print(json.dumps(res, indent=2))
