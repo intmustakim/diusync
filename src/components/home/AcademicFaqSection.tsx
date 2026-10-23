@@ -119,10 +119,15 @@ const FAQS: FAQItem[] = [
 ];
 
 export function AcademicFaqSection() {
-  const [openId, setOpenId] = useState<string | null>("routine-fetch");
+  const [openIds, setOpenIds] = useState<Record<string, boolean>>({
+    "routine-fetch": true,
+  });
 
   const toggle = (id: string) => {
-    setOpenId((prev) => (prev === id ? null : id));
+    setOpenIds((prev) => ({
+      ...prev,
+      [id]: !prev[id],
+    }));
   };
 
   // Structured Data (Schema.org FAQPage) for Google Search Rich Snippets & AdSense Review
@@ -140,7 +145,7 @@ export function AcademicFaqSection() {
   };
 
   return (
-    <section className="relative mx-auto max-w-5xl px-4 py-16 sm:py-24 border-t border-border/60">
+    <section className="relative mx-auto max-w-6xl px-4 py-16 sm:py-24 border-t border-border/60">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
@@ -160,10 +165,10 @@ export function AcademicFaqSection() {
         </p>
       </div>
 
-      {/* Accordion Grid */}
-      <div className="space-y-3.5 max-w-3xl mx-auto">
+      {/* Accordion Grid: 1 column on mobile, 2 columns on desktop */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 items-start max-w-6xl mx-auto">
         {FAQS.map((faq, index) => {
-          const isOpen = openId === faq.id;
+          const isOpen = Boolean(openIds[faq.id]);
           return (
             <motion.div
               key={faq.id}
@@ -171,7 +176,7 @@ export function AcademicFaqSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.04 }}
-              className={`rounded-2xl border transition-all duration-200 overflow-hidden ${
+              className={`rounded-2xl border transition-all duration-200 overflow-hidden h-fit ${
                 isOpen
                   ? "bg-card border-primary/40 shadow-sm"
                   : "bg-card/60 border-border/60 hover:border-border hover:bg-card/90"
@@ -242,7 +247,7 @@ export function AcademicFaqSection() {
       </div>
 
       {/* Bottom Knowledge Callout */}
-      <div className="mt-12 sm:mt-16 p-6 sm:p-8 rounded-3xl border border-border/80 bg-gradient-to-br from-secondary/50 via-card to-card text-center max-w-3xl mx-auto shadow-xs space-y-3">
+      <div className="mt-12 sm:mt-16 p-6 sm:p-8 rounded-3xl border border-border/80 bg-gradient-to-br from-secondary/50 via-card to-card text-center max-w-4xl mx-auto shadow-xs space-y-3">
         <div className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-primary/10 text-primary border border-primary/20 mx-auto">
           <HelpCircle className="h-5 w-5" />
         </div>
