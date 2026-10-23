@@ -58,7 +58,10 @@ export function ReviewPanel({
   const [sectionFilter, setSectionFilter] = useState("all");
   const [showPreview, setShowPreview] = useState(true);
 
-  const conflicts = useMemo(() => detectConflicts(classes), [classes]);
+  const conflicts = useMemo(
+    () => detectConflicts(classes, routineType),
+    [classes, routineType],
+  );
 
   const batchOptions = useMemo(
     () =>

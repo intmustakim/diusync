@@ -152,9 +152,14 @@ function sameClass(a: ClassEntry | DraftClass, b: ClassEntry | DraftClass): bool
  */
 export function detectConflicts<T extends ClassEntry | DraftClass>(
   classes: T[],
+  routineType?: RoutineType,
 ): Conflict[] {
   const conflicts: Conflict[] = [];
   const seenPairs = new Set<string>();
+
+  // In exam routines, multiple batches/sections sit in the same exam room at the same time by design,
+  // and invigilators supervise multiple groups. Room and teacher sharing must not be flagged as conflicts.
+  const isExam = routineType === "exam" || classes.some((e) => Boolean(e.date));
 
   const push = (a: T, b: T, label: string, reason: string) => {
     const key = [a.id ?? "", b.id ?? "", reason].sort().join("|");
@@ -217,47 +222,51 @@ export function detectConflicts<T extends ClassEntry | DraftClass>(
     }
   }
 
-  // 2. Same room, same day/date, overlapping slots
-  for (const [, group] of byDay((e) => {
-    if (!e.room) return null;
-    const roomUpper = e.room.trim().toUpperCase();
-    if (
-      roomUpper.includes("ONLINE") || 
-      roomUpper === "VIRTUAL" ||
-      roomUpper.includes("EXAM") ||
-      roomUpper.includes("HALL") ||
-      roomUpper === "TBA" ||
-      roomUpper === "TBD"
-    ) return null;
-    const dayKey = e.date ? e.date : e.day;
-    return `${e.room.trim().toLowerCase()}-${dayKey}` as const;
-  })) {
-    for (let i = 0; i < group.length; i++) {
-      for (let j = i + 1; j < group.length; j++) {
-        const a = group[i]!;
-        const b = group[j]!;
-        if (a.batch === b.batch && a.section === b.section) continue;
-        if (!overlap(a, b)) continue;
-        push(a, b, `Room ${a.room} · ${a.date || a.day}`, "Room booked twice");
+  // 2. Same room, same day/date, overlapping slots (Skipped for exam routines where room sharing is standard)
+  if (!isExam) {
+    for (const [, group] of byDay((e) => {
+      if (!e.room) return null;
+      const roomUpper = e.room.trim().toUpperCase();
+      if (
+        roomUpper.includes("ONLINE") || 
+        roomUpper === "VIRTUAL" ||
+        roomUpper.includes("EXAM") ||
+        roomUpper.includes("HALL") ||
+        roomUpper === "TBA" ||
+        roomUpper === "TBD"
+      ) return null;
+      const dayKey = e.date ? e.date : e.day;
+      return `${e.room.trim().toLowerCase()}-${dayKey}` as const;
+    })) {
+      for (let i = 0; i < group.length; i++) {
+        for (let j = i + 1; j < group.length; j++) {
+          const a = group[i]!;
+          const b = group[j]!;
+          if (a.batch === b.batch && a.section === b.section) continue;
+          if (!overlap(a, b)) continue;
+          push(a, b, `Room ${a.room} · ${a.date || a.day}`, "Room booked twice");
+        }
       }
     }
   }
 
-  // 3. Same teacher, same day/date, overlapping slots
-  for (const [, group] of byDay((e) => {
-    if (!e.teacher) return null;
-    const teacherUpper = e.teacher.trim().toUpperCase();
-    if (teacherUpper === "TBA" || teacherUpper === "TBD") return null;
-    const dayKey = e.date ? e.date : e.day;
-    return `${e.teacher.trim().toLowerCase()}-${dayKey}` as const;
-  })) {
-    for (let i = 0; i < group.length; i++) {
-      for (let j = i + 1; j < group.length; j++) {
-        const a = group[i]!;
-        const b = group[j]!;
-        if (a.batch === b.batch && a.section === b.section) continue;
-        if (!overlap(a, b)) continue;
-        push(a, b, `${a.teacher} · ${a.date || a.day}`, "Teacher booked twice");
+  // 3. Same teacher, same day/date, overlapping slots (Skipped for exam routines where invigilation is shared)
+  if (!isExam) {
+    for (const [, group] of byDay((e) => {
+      if (!e.teacher) return null;
+      const teacherUpper = e.teacher.trim().toUpperCase();
+      if (teacherUpper === "TBA" || teacherUpper === "TBD") return null;
+      const dayKey = e.date ? e.date : e.day;
+      return `${e.teacher.trim().toLowerCase()}-${dayKey}` as const;
+    })) {
+      for (let i = 0; i < group.length; i++) {
+        for (let j = i + 1; j < group.length; j++) {
+          const a = group[i]!;
+          const b = group[j]!;
+          if (a.batch === b.batch && a.section === b.section) continue;
+          if (!overlap(a, b)) continue;
+          push(a, b, `${a.teacher} · ${a.date || a.day}`, "Teacher booked twice");
+        }
       }
     }
   }
