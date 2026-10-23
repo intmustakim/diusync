@@ -179,6 +179,10 @@ class SWEExamRoutineParser:
         }
 
         with pdfplumber.open(self.file_path) as pdf:
+            first_page_text = (pdf.pages[0].extract_text() or "").lower()
+            if "software engineering" not in first_page_text and "department of swe" not in first_page_text:
+                raise Exception("Document does not appear to be a SWE examination routine.")
+
             for page_idx, page in enumerate(pdf.pages):
                 tables = page.extract_tables()
                 if not tables:

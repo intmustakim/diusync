@@ -112,11 +112,11 @@ export function ParserLibraryPanel() {
       department: "THM",
       documentType: "pdf",
       version: 1,
-      layoutType: "grid",
-      status: "ready",
-      confidence: 0,
+      layoutType: "tabular",
+      status: "active",
+      confidence: 100,
       path: "parser_engine/departments/exam_routine/thm/parser.py",
-      schema: { mode: "exam", columns: ["date", "time", "room", "course", "faculty"] }
+      schema: { mode: "exam", columns: ["date", "day", "time", "courseCode", "courseTitle", "batchSection", "totalStudents", "room", "teacher"] }
     },
     {
       parserId: "MCT_EXAM_V1",

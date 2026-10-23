@@ -116,8 +116,35 @@ def main():
                 print(json.dumps({"error": msg}))
                 sys.exit(1)
 
+            # Detect department from PDF text
+            ordered_parsers = list(AVAILABLE_PARSERS.items())
+            try:
+                import pdfplumber
+                with pdfplumber.open(file_path) as pdf:
+                    header_text = (pdf.pages[0].extract_text() or "").lower()
+                    detected = None
+                    if "tourism" in header_text or "hospitality" in header_text or "bthm" in header_text:
+                        detected = "thm"
+                    elif "software engineering" in header_text or "department of swe" in header_text:
+                        detected = "swe"
+                    elif "computer science" in header_text or "department of cse" in header_text:
+                        detected = "cse"
+                    elif "electrical" in header_text or "department of eee" in header_text:
+                        detected = "eee"
+                    elif "finance" in header_text or "department of fnb" in header_text:
+                        detected = "fnb"
+                    elif "multimedia" in header_text or "department of mct" in header_text:
+                        detected = "mct"
+
+                    if detected and detected in AVAILABLE_PARSERS:
+                        # Put detected parser first
+                        detected_item = (detected, AVAILABLE_PARSERS[detected])
+                        ordered_parsers = [detected_item] + [item for item in ordered_parsers if item[0] != detected]
+            except Exception:
+                pass
+
             errors = []
-            for dept_key, parser_class in AVAILABLE_PARSERS.items():
+            for dept_key, parser_class in ordered_parsers:
                 try:
                     parser = parser_class(file_path)
                     result = parser.parse()
