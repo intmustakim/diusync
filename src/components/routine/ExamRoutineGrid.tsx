@@ -295,7 +295,7 @@ export function ExamRoutineGrid({
                           <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[11px]">
                             <span className="flex items-center gap-1 font-bold text-primary">
                               <MapPin className="h-3 w-3 shrink-0" />
-                              {item.rawRoom || item.room || "Exam Hall"}
+                              {item.rawRoom || item.room || "Exam Hall (Sitting Arrangement)"}
                             </span>
                             <span className="text-muted-foreground font-medium">
                               • Batch {item.batch || "48"}

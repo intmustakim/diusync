@@ -59,17 +59,28 @@ export default function RoutinePage({ params }: { params: Promise<{ dept: string
     versionId ? `routines/versions/${versionId}/metadata` : null,
   );
   const { classes, loading } = useClasses(versionId, batch, sectionKey);
+  const { classes: allSectionClasses } = useClasses(
+    versionId,
+    batch,
+    routineKind === "exam" && sectionKey !== "ALL" ? "ALL" : null
+  );
+
+  const effectiveClasses =
+    routineKind === "exam" && classes.length === 0 && allSectionClasses.length > 0
+      ? allSectionClasses
+      : classes;
+
   const { mappings } = useCourseMappings(department.id);
 
   // Map course names
-  const mappedClasses = classes.map(c => ({
+  const mappedClasses = effectiveClasses.map((c) => ({
     ...c,
-    courseName: mappings[c.courseCode || ""] || c.courseName || undefined
+    courseName: mappings[c.courseCode || ""] || c.courseName || undefined,
   }));
 
   const availableSections = directory[batch] ?? [];
   const sectionMissing =
-    !loading && !versionLoading && availableSections.length > 0 && classes.length === 0;
+    !loading && !versionLoading && availableSections.length > 0 && effectiveClasses.length === 0;
   const semester = meta?.semester ?? "";
   const lastUpdated = meta?.uploadedAt
     ? new Date(meta.uploadedAt).toLocaleDateString()

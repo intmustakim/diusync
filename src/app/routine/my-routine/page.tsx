@@ -41,6 +41,16 @@ export default function MyRoutinePage() {
   const department = findDepartment(departments, deptId);
   const { versionId: studentVersionId, kind: studentKind, examLabel: studentExamLabel } = useLiveRoutine(department.id);
   const { classes: studentClasses, loading: studentLoading } = useClasses(studentVersionId, batch, sectionKey);
+  const { classes: studentAllClasses } = useClasses(
+    studentVersionId,
+    batch,
+    studentKind === "exam" && sectionKey !== "ALL" ? "ALL" : null
+  );
+
+  const effectiveStudentClasses =
+    studentKind === "exam" && studentClasses.length === 0 && studentAllClasses.length > 0
+      ? studentAllClasses
+      : studentClasses;
 
   // TEACHER DATA
   const { versionIds, loading: versionLoading } = useGlobalLiveVersionIds();
@@ -61,7 +71,7 @@ export default function MyRoutinePage() {
   const loading = activeProfile === "student" ? studentLoading : (versionLoading || globalLoading);
   
   // Map course names for active classes
-  const rawActiveClasses = activeProfile === "student" ? studentClasses : teacherClasses;
+  const rawActiveClasses = activeProfile === "student" ? effectiveStudentClasses : teacherClasses;
   const activeClasses = useMemo(() => {
     return rawActiveClasses.map(c => ({
       ...c,
