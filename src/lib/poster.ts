@@ -145,33 +145,22 @@ export async function renderRoutinePoster(input: PosterInput & { logoUrl?: strin
   const muted = "#94a3b8";
   const borderCol = "rgba(255, 255, 255, 0.1)";
 
-  // Load Logo safely
+  // Load Logo safely - Always use official PWA app logo
   let logoImage: HTMLImageElement | null = null;
-  const logoSrc = input.logoUrl || "/favicon.ico";
-  try {
-    const isExternal = logoSrc.startsWith("http");
-    let safeSrc = logoSrc;
-    
-    if (isExternal) {
-      // Fetch as blob to guarantee CORS check passes and never taints canvas
-      const res = await fetch(logoSrc, { mode: "cors" });
-      if (!res.ok) throw new Error("Failed to fetch logo");
-      const blob = await res.blob();
-      safeSrc = URL.createObjectURL(blob);
+  const pwaCandidates = ["/icon-512x512.png", "/icon-192x192.png", "/logo.png"];
+  for (const src of pwaCandidates) {
+    try {
+      logoImage = await new Promise<HTMLImageElement>((resolve, reject) => {
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        img.onload = () => resolve(img);
+        img.onerror = reject;
+        img.src = src;
+      });
+      if (logoImage && logoImage.naturalWidth > 0) break;
+    } catch {
+      logoImage = null;
     }
-    
-    logoImage = await new Promise((resolve, reject) => {
-      const img = new Image();
-      img.onload = () => resolve(img);
-      img.onerror = reject;
-      img.src = safeSrc;
-    });
-    
-    if (isExternal) {
-      URL.revokeObjectURL(safeSrc);
-    }
-  } catch (e) {
-    console.warn("Failed to load logo for poster:", e);
   }
 
   // ---------------------------------------------------------------- background (Modern Dark Gradient)

@@ -3,7 +3,7 @@ import { useRouter } from "next/navigation";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { toast } from "sonner";
 import { AnimatePresence, motion } from "framer-motion";
-import { Search, ArrowRight, Layers, Building2, UserRound, AlertCircle } from "lucide-react";
+import { Search, ArrowRight, Layers, Building2, UserRound, AlertCircle, ChevronRight } from "lucide-react";
 import { parseSearchQuery } from "@/lib/normalize";
 import { type Department, formatDeptName } from "@/lib/departments";
 import { matchTeachers, type TeacherSummary } from "@/lib/teachers";
@@ -46,6 +46,7 @@ export function SearchBox({
   const [highlight, setHighlight] = useState(0);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const listRef = useRef<HTMLUListElement | null>(null);
 
   useEffect(() => {
     if (errorMsg) setErrorMsg(null);
@@ -57,79 +58,114 @@ export function SearchBox({
     }
 
     const out: Suggestion[] = [];
-    for (const teacher of matchTeachers(teachers, value, 5)) {
-      out.push({ kind: "teacher", teacher });
-    }
+    if (!isExam) {
+      for (const teacher of matchTeachers(teachers, value, 5)) {
+        out.push({ kind: "teacher", teacher });
+      }
 
-    const q = value.trim().toLowerCase();
-    if (globalTeachers.length > 0 && q) {
-      const localKeys = new Set(out.filter(s => s.kind === "teacher").map(s => (s as any).teacher.key));
-      
-      // Filter global teachers by the selected department
-      const deptObj = departments.find(d => d.id === department);
-      const targetGlobalTeachers = globalTeachers.filter(t => {
-        if (!t.department || !deptObj) return false;
-        const tDept = t.department.toLowerCase();
-        return tDept === deptObj.id.toLowerCase() || 
-               tDept === deptObj.name.toLowerCase() || 
-               (deptObj.shortName && tDept === deptObj.shortName.toLowerCase());
-      });
-
-      const scoredGlobal = targetGlobalTeachers
-        .map((t) => {
-          if (!t.initial) return { teacher: t, score: -1 };
-          const initialKey = t.initial.replace(/[^a-z0-9]+/gi, "").toLowerCase();
-          if (localKeys.has(initialKey)) return { teacher: t, score: -1 };
-          
-          const initials = t.initial.toLowerCase();
-          const name = (t.name || "").toLowerCase();
-          let score = -1;
-          if (initials === q) score = 0;
-          else if (initials.startsWith(q)) score = 1;
-          else if (name.startsWith(q)) score = 2;
-          else if (name.includes(q)) score = 3;
-          else if (initials.includes(q)) score = 4;
-          return { teacher: t, score };
-        })
-        .filter((item) => item.score >= 0)
-        .sort((a, b) => a.score - b.score || (a.teacher.initial || "").localeCompare(b.teacher.initial || ""));
+      const q = value.trim().toLowerCase();
+      if (globalTeachers.length > 0 && q) {
+        const localKeys = new Set(out.filter(s => s.kind === "teacher").map(s => (s as any).teacher.key));
         
-      for (const item of scoredGlobal.slice(0, 5)) {
-        out.push({ kind: "global_teacher", teacher: item.teacher });
+        // Filter global teachers by the selected department
+        const deptObj = departments.find(d => d.id === department);
+        const targetGlobalTeachers = globalTeachers.filter(t => {
+          if (!t.department || !deptObj) return false;
+          const tDept = t.department.toLowerCase();
+          return tDept === deptObj.id.toLowerCase() || 
+                 tDept === deptObj.name.toLowerCase() || 
+                 (deptObj.shortName && tDept === deptObj.shortName.toLowerCase());
+        });
+
+        const scoredGlobal = targetGlobalTeachers
+          .map((t) => {
+            if (!t.initial) return { teacher: t, score: -1 };
+            const initialKey = t.initial.replace(/[^a-z0-9]+/gi, "").toLowerCase();
+            if (localKeys.has(initialKey)) return { teacher: t, score: -1 };
+            
+            const initials = t.initial.toLowerCase();
+            const name = (t.name || "").toLowerCase();
+            let score = -1;
+            if (initials === q) score = 0;
+            else if (initials.startsWith(q)) score = 1;
+            else if (name.startsWith(q)) score = 2;
+            else if (name.includes(q)) score = 3;
+            else if (initials.includes(q)) score = 4;
+            return { teacher: t, score };
+          })
+          .filter((item) => item.score >= 0)
+          .sort((a, b) => a.score - b.score || (a.teacher.initial || "").localeCompare(b.teacher.initial || ""));
+          
+        for (const item of scoredGlobal.slice(0, 5)) {
+          out.push({ kind: "global_teacher", teacher: item.teacher });
+        }
       }
     }
 
     const parsed = parseSearchQuery(value);
     if (parsed.batch) {
-      const batches = Object.keys(directory).filter((b) =>
-        b.startsWith(parsed.batch as string),
-      );
+      const batches = Object.keys(directory)
+        .filter((b) => b.startsWith(parsed.batch as string))
+        .sort((a, b) => {
+          if (a === parsed.batch) return -1;
+          if (b === parsed.batch) return 1;
+          const numA = parseInt(a.replace(/[^0-9]/g, "")) || 0;
+          const numB = parseInt(b.replace(/[^0-9]/g, "")) || 0;
+          return numB - numA;
+        });
+
       for (const batch of batches) {
         const sections = directory[batch] ?? [];
+        const sortedSections = [...sections].sort((a, b) =>
+          a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" })
+        );
+
         if (isExam) {
-          // In exam mode, exam routine is batch-wide!
-          const targetSection = (sections.length > 0 ? sections[0] : "all") || "all";
-          out.push({ kind: "batch", batch, section: targetSection, sections });
+          if (parsed.section) {
+            const qSec = (parsed.section as string).replace(/[^a-zA-Z0-9]/g, "").toUpperCase();
+            const matches = sortedSections.filter((s) => {
+              const normS = s.replace(/[^a-zA-Z0-9]/g, "").toUpperCase();
+              return normS === qSec || normS.startsWith(qSec) || normS.endsWith(qSec);
+            });
+            for (const section of matches) {
+              out.push({ kind: "batch", batch, section, sections: sortedSections });
+            }
+            if (matches.length === 0) {
+              out.push({ kind: "batch", batch, section: (parsed.section as string).toUpperCase(), sections: sortedSections });
+            }
+          } else {
+            out.push({ kind: "batch", batch, section: "all", sections: sortedSections });
+            for (const section of sortedSections) {
+              out.push({ kind: "batch", batch, section, sections: sortedSections });
+            }
+          }
         } else if (parsed.section) {
-          const qSec = (parsed.section as string).replace(/[^a-zA-Z]/g, "").toUpperCase();
-          const matches = sections.filter((s) => {
-            const normS = s.replace(/[^a-zA-Z]/g, "").toUpperCase();
+          const qSec = (parsed.section as string).replace(/[^a-zA-Z0-9]/g, "").toUpperCase();
+          const matches = sortedSections.filter((s) => {
+            const normS = s.replace(/[^a-zA-Z0-9]/g, "").toUpperCase();
             return normS === qSec || normS.startsWith(qSec) || normS.endsWith(qSec);
           });
           
           for (const section of matches) {
-            out.push({ kind: "batch", batch, section, sections });
+            out.push({ kind: "batch", batch, section, sections: sortedSections });
           }
           if (matches.length === 0) {
-            out.push({ kind: "batch", batch, section: null, sections });
+            out.push({ kind: "batch", batch, section: (parsed.section as string).toUpperCase(), sections: sortedSections });
           }
         } else {
-          out.push({ kind: "batch", batch, section: null, sections });
+          // In normal class routine, there is NO "ALL" routine!
+          // Directly show all individual sections for the batch so students can select their exact section
+          for (const section of sortedSections) {
+            out.push({ kind: "batch", batch, section, sections: sortedSections });
+          }
+          if (sortedSections.length === 0) {
+            out.push({ kind: "batch", batch, section: null, sections: sortedSections });
+          }
         }
       }
     }
-    return out.slice(0, 8);
-  }, [value, directory, teachers, globalTeachers, isExam]);
+    return out.slice(0, 30);
+  }, [value, directory, teachers, globalTeachers, isExam, department, departments]);
 
   const dynamicChips = useMemo<string[]>(() => {
     const q = value.trim().toUpperCase();
@@ -238,86 +274,193 @@ export function SearchBox({
     if (!batch) return;
     let section = picked?.section ?? parsed.section;
     
-    // In exam mode, if no section was specified, default to directory section or "all"
-    if (isExam && !section) {
+    // In exam mode, route to clean /exams/${department}/${batch}/${section}
+    if (isExam) {
+      setOpen(false);
       const availableSections = directory[batch] ?? [];
-      section = availableSections[0] || "all";
+      const targetSec = section || availableSections[0] || "all";
+      if (targetSec && targetSec.toLowerCase() !== "all") {
+        const parts = targetSec.split('-');
+        if (parts.length === 2) {
+          router.push(`/exams/${department}/${batch}/${parts[0].toLowerCase()}/${parts[1].toLowerCase()}`);
+        } else {
+          router.push(`/exams/${department}/${batch}/${targetSec.toLowerCase()}`);
+        }
+      } else {
+        router.push(`/exams/${department}/${batch}/all`);
+      }
+      return;
     }
 
     setOpen(false);
-    if (section) {
-      const parts = section.split('-');
+    const availableSections = directory[batch] ?? [];
+    const targetSec = section || availableSections[0];
+    if (targetSec) {
+      const parts = targetSec.split('-');
       if (parts.length === 2) {
         router.push(`/routine/${department}/${batch}/${parts[0].toLowerCase()}/${parts[1].toLowerCase()}`);
       } else {
-        router.push(`/routine/${department}/${batch}/${section.toLowerCase()}`);
+        router.push(`/routine/${department}/${batch}/${targetSec.toLowerCase()}`);
       }
     } else {
-      router.push(`/batches#${batch}`); // Note: since /batch route doesn't exist but /batches does
+      router.push(`/batches#${batch}`);
     }
   };
 
   return (
     <div className="relative w-full font-['Geist_Mono',monospace]">
-      <div className="flex flex-col gap-1.5 rounded-2xl border border-border bg-card p-1.5 shadow-[var(--shadow-lift)] md:flex-row md:items-center md:gap-2 md:p-2">
-        <div className="flex items-center gap-2 md:w-52 lg:w-56 min-w-0 shrink-0">
-          <Select value={department || "All"} onValueChange={(val) => onDepartmentChange(val === "All" ? "" : val)}>
-            <SelectTrigger aria-label="Select department" className="w-full h-11 md:h-12 bg-secondary/60 border-none font-semibold focus:ring-0">
-              <div className="flex items-center gap-2 overflow-hidden flex-1">
-                <Building2 className="h-4 w-4 shrink-0 text-primary" />
-                <span className="truncate text-left text-xs sm:text-sm">
-                  <SelectValue placeholder="All Departments" />
-                </span>
-              </div>
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="All">All Departments</SelectItem>
-              {departments.map((item) => (
-                <SelectItem key={item.id} value={item.id}>
-                  {formatDeptName(item)}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+      <div className="relative">
+        <div className="flex flex-col gap-1.5 rounded-2xl border border-border bg-card p-1.5 shadow-[var(--shadow-lift)] md:flex-row md:items-center md:gap-2 md:p-2">
+          <div className="flex items-center gap-2 md:w-52 lg:w-56 min-w-0 shrink-0">
+            <Select value={department || "All"} onValueChange={(val) => onDepartmentChange(val === "All" ? "" : val)}>
+              <SelectTrigger aria-label="Select department" className="w-full h-11 md:h-12 bg-secondary/60 border-none font-semibold focus:ring-0">
+                <div className="flex items-center gap-2 overflow-hidden flex-1">
+                  <Building2 className="h-4 w-4 shrink-0 text-primary" />
+                  <span className="truncate text-left text-xs sm:text-sm">
+                    <SelectValue placeholder="All Departments" />
+                  </span>
+                </div>
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="All">All Departments</SelectItem>
+                {departments.map((item) => (
+                  <SelectItem key={item.id} value={item.id}>
+                    {formatDeptName(item)}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+
+          <div className="flex flex-1 items-center gap-2 md:gap-3 px-2 md:px-3 min-w-0">
+            <Search className="h-4 w-4 md:h-5 md:w-5 shrink-0 text-muted-foreground" />
+            <input
+              ref={inputRef}
+              value={value}
+              aria-label="Search batch and section"
+              placeholder={placeholder}
+              onChange={(event) => {
+                setValue(event.target.value);
+                setOpen(true);
+                setHighlight(0);
+              }}
+              onFocus={() => setOpen(true)}
+              onKeyDown={(event) => {
+                if (event.key === "ArrowDown") {
+                  event.preventDefault();
+                  setHighlight((h) => Math.min(h + 1, suggestions.length - 1));
+                } else if (event.key === "ArrowUp") {
+                  event.preventDefault();
+                  setHighlight((h) => Math.max(h - 1, 0));
+                } else if (event.key === "Enter") {
+                  event.preventDefault();
+                  go();
+                } else if (event.key === "Escape") {
+                  setOpen(false);
+                }
+              }}
+              className="h-11 md:h-12 w-full bg-transparent text-sm sm:text-base outline-none placeholder:text-muted-foreground truncate"
+            />
+          </div>
+          <button
+            onClick={() => go()}
+            className="inline-flex h-11 md:h-12 w-full md:w-auto items-center justify-center gap-2 rounded-xl bg-primary px-5 md:px-6 text-xs sm:text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90 shrink-0"
+          >
+            {ctaText}
+            <ArrowRight className="h-4 w-4" />
+          </button>
         </div>
 
-        <div className="flex flex-1 items-center gap-2 md:gap-3 px-2 md:px-3 min-w-0">
-          <Search className="h-4 w-4 md:h-5 md:w-5 shrink-0 text-muted-foreground" />
-          <input
-            ref={inputRef}
-            value={value}
-            aria-label="Search batch and section"
-            placeholder={placeholder}
-            onChange={(event) => {
-              setValue(event.target.value);
-              setOpen(true);
-              setHighlight(0);
-            }}
-            onFocus={() => setOpen(true)}
-            onKeyDown={(event) => {
-              if (event.key === "ArrowDown") {
-                event.preventDefault();
-                setHighlight((h) => Math.min(h + 1, suggestions.length - 1));
-              } else if (event.key === "ArrowUp") {
-                event.preventDefault();
-                setHighlight((h) => Math.max(h - 1, 0));
-              } else if (event.key === "Enter") {
-                event.preventDefault();
-                go();
-              } else if (event.key === "Escape") {
-                setOpen(false);
-              }
-            }}
-            className="h-11 md:h-12 w-full bg-transparent text-sm sm:text-base outline-none placeholder:text-muted-foreground truncate"
-          />
-        </div>
-        <button
-          onClick={() => go()}
-          className="inline-flex h-11 md:h-12 w-full md:w-auto items-center justify-center gap-2 rounded-xl bg-primary px-5 md:px-6 text-xs sm:text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90 shrink-0"
-        >
-          {ctaText}
-          <ArrowRight className="h-4 w-4" />
-        </button>
+        <AnimatePresence>
+          {open && suggestions.length > 0 ? (
+            <motion.ul
+              ref={listRef}
+              initial={{ opacity: 0, y: -4, scale: 0.99 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -4, scale: 0.99 }}
+              transition={{ duration: 0.15, ease: "easeOut" }}
+              className="absolute right-0 left-0 top-full z-50 mt-2 max-h-60 sm:max-h-64 overflow-y-auto rounded-2xl border border-border/80 bg-popover/95 p-1.5 shadow-2xl backdrop-blur-xl"
+            >
+              {suggestions.map((suggestion, index) => (
+                <li
+                  key={
+                    suggestion.kind === "teacher"
+                      ? `teacher-${suggestion.teacher.key}`
+                      : suggestion.kind === "global_teacher"
+                        ? `global-teacher-${suggestion.teacher.id}`
+                        : `${suggestion.batch}-${suggestion.section ?? "all"}`
+                  }
+                >
+                  <button
+                    onMouseEnter={() => setHighlight(index)}
+                    onClick={() => go(suggestion)}
+                    className={`flex w-full items-center gap-3 px-3.5 py-2.5 sm:py-3 text-left transition-colors rounded-xl ${
+                      index === highlight ? "bg-secondary text-foreground" : "hover:bg-secondary/60 text-muted-foreground hover:text-foreground"
+                    }`}
+                  >
+                    {suggestion.kind === "teacher" ? (
+                      <>
+                        <UserRound className="h-4 w-4 shrink-0 text-primary" />
+                        <span className="min-w-0 flex-1">
+                          <span className="block text-sm font-semibold text-foreground truncate">
+                            {suggestion.teacher.initials}
+                            {suggestion.teacher.name !== suggestion.teacher.initials
+                              ? ` — ${suggestion.teacher.name}`
+                              : ""}
+                          </span>
+                          <span className="mt-0.5 block text-xs text-muted-foreground truncate">
+                            Teacher routine · {suggestion.teacher.classCount} classes
+                          </span>
+                        </span>
+                        <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground/40" />
+                      </>
+                    ) : suggestion.kind === "global_teacher" ? (
+                      <>
+                        <UserRound className="h-4 w-4 shrink-0 text-primary" />
+                        <span className="min-w-0 flex-1">
+                          <span className="block text-sm font-semibold text-foreground truncate">
+                            {suggestion.teacher.initial}
+                            {suggestion.teacher.name && suggestion.teacher.name !== suggestion.teacher.initial
+                              ? ` — ${suggestion.teacher.name}`
+                              : ""}
+                          </span>
+                          <span className="mt-0.5 block text-xs text-muted-foreground truncate">
+                            {suggestion.teacher.department ? `Department of ${suggestion.teacher.department}` : "Teacher profile"}
+                          </span>
+                        </span>
+                        <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground/40" />
+                      </>
+                    ) : (
+                      <>
+                        <Layers className={`h-4 w-4 shrink-0 ${isExam ? "text-amber-500" : "text-primary"}`} />
+                        <span className="min-w-0 flex-1">
+                          <span className="block text-sm font-semibold text-foreground truncate">
+                            Batch {suggestion.batch}
+                            {suggestion.section && suggestion.section.toLowerCase() !== "all"
+                              ? ` — Section ${suggestion.section}${isExam ? ` (${examLabel || "Exam"})` : ""}`
+                              : isExam
+                                ? ` — ${examLabel || "Exam Routine"}`
+                                : ""}
+                          </span>
+                          <span className="mt-0.5 block text-xs text-muted-foreground truncate">
+                            {isExam
+                              ? suggestion.section && suggestion.section.toLowerCase() !== "all"
+                                ? `View Section ${suggestion.section} seat plan & routine`
+                                : "View batch examination schedule"
+                              : suggestion.section
+                                ? "Open class routine"
+                                : `Sections: ${suggestion.sections.join(" ") || "none yet"}`}
+                          </span>
+                        </span>
+                        <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground/40" />
+                      </>
+                    )}
+                  </button>
+                </li>
+              ))}
+            </motion.ul>
+          ) : null}
+        </AnimatePresence>
       </div>
       
       <AnimatePresence>
@@ -351,87 +494,6 @@ export function SearchBox({
           </button>
         ))}
       </div>
-
-      <AnimatePresence>
-        {open && suggestions.length > 0 ? (
-          <motion.ul
-            initial={{ opacity: 0, y: -6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.15 }}
-            className="absolute right-0 left-0 top-full z-50 mt-2 max-h-80 overflow-y-auto rounded-xl border border-border bg-popover shadow-[var(--shadow-lift)]"
-          >
-            {suggestions.map((suggestion, index) => (
-              <li
-                key={
-                  suggestion.kind === "teacher"
-                    ? `teacher-${suggestion.teacher.key}`
-                    : suggestion.kind === "global_teacher"
-                      ? `global-teacher-${suggestion.teacher.id}`
-                      : `${suggestion.batch}-${suggestion.section ?? "all"}`
-                }
-              >
-                <button
-                  onMouseEnter={() => setHighlight(index)}
-                  onClick={() => go(suggestion)}
-                  className={`flex w-full items-start gap-3 px-4 py-3 text-left transition-colors ${
-                    index === highlight ? "bg-secondary" : ""
-                  }`}
-                >
-                  {suggestion.kind === "teacher" ? (
-                    <>
-                      <UserRound className="mt-0.5 h-4 w-4 text-primary" />
-                      <span>
-                        <span className="block text-sm font-semibold">
-                          {suggestion.teacher.initials}
-                          {suggestion.teacher.name !== suggestion.teacher.initials
-                            ? ` — ${suggestion.teacher.name}`
-                            : ""}
-                        </span>
-                        <span className="mt-0.5 block text-xs text-muted-foreground">
-                          Teacher routine · {suggestion.teacher.classCount} classes
-                        </span>
-                      </span>
-                    </>
-                  ) : suggestion.kind === "global_teacher" ? (
-                    <>
-                      <UserRound className="mt-0.5 h-4 w-4 text-primary" />
-                      <span>
-                        <span className="block text-sm font-semibold">
-                          {suggestion.teacher.initial}
-                          {suggestion.teacher.name && suggestion.teacher.name !== suggestion.teacher.initial
-                            ? ` — ${suggestion.teacher.name}`
-                            : ""}
-                        </span>
-                        <span className="mt-0.5 block text-xs text-muted-foreground">
-                          {suggestion.teacher.department ? `Department of ${suggestion.teacher.department}` : "Teacher profile"}
-                        </span>
-                      </span>
-                    </>
-                  ) : (
-                    <>
-                      <Layers className={`mt-0.5 h-4 w-4 ${isExam ? "text-amber-500" : "text-primary"}`} />
-                      <span>
-                        <span className="block text-sm font-semibold">
-                          Batch {suggestion.batch}
-                          {isExam ? ` — ${examLabel || "Exam Routine"}` : suggestion.section ? ` — Section ${suggestion.section}` : ""}
-                        </span>
-                        <span className="mt-0.5 block text-xs text-muted-foreground">
-                          {isExam
-                            ? "View examination schedule"
-                            : suggestion.section
-                              ? "Open routine"
-                              : `Sections: ${suggestion.sections.join(" ") || "none yet"}`}
-                        </span>
-                      </span>
-                    </>
-                  )}
-                </button>
-              </li>
-            ))}
-          </motion.ul>
-        ) : null}
-      </AnimatePresence>
     </div>
   );
 }

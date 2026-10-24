@@ -70,13 +70,13 @@ export function SiteFooter({ showVisitorStats = false }: { showVisitorStats?: bo
           {/* Brand & Platform Info Column (Hidden on mobile, visible on tablet & desktop) */}
           <div className="hidden sm:block space-y-2.5">
             <div className="flex items-center gap-2.5">
-              <div className="h-9 w-9 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/20 shadow-xs shrink-0 relative overflow-hidden">
+              <div className="h-9 w-9 shrink-0 relative flex items-center justify-center">
                 <Image 
-                  src={config.branding.logoUrl || "/favicon.ico"} 
-                  className="h-5 w-5 object-contain" 
+                  src="/icon-512x512.png" 
+                  className="h-full w-full object-contain" 
                   alt={config.branding.siteName || "Logo"} 
-                  width={20}
-                  height={20}
+                  width={36}
+                  height={36}
                 />
               </div>
               <div className="min-w-0">

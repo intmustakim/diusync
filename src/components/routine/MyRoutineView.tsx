@@ -14,6 +14,7 @@ import { TeacherProfilePopup } from "./TeacherProfilePopup";
 import { renderRoutinePoster } from "@/lib/poster";
 import { renderExamRoutinePoster } from "@/lib/exam-poster";
 import { useSiteConfig } from "@/lib/db";
+import { useTheme } from "next-themes";
 
 function groupByDay(classes: ClassEntry[]) {
   const groups = new Map<string, ClassEntry[]>();
@@ -69,6 +70,8 @@ export function MyRoutineView({
   const [mode, setMode] = useState<"daily" | "weekly">("daily");
   const [selectedTeacher, setSelectedTeacher] = useState<{ initials: string, color: string, departmentId?: string } | null>(null);
   const { config } = useSiteConfig();
+  const { theme, resolvedTheme } = useTheme();
+  const activeTheme = resolvedTheme || theme;
 
   const [isDownloading, setIsDownloading] = useState(false);
   
@@ -89,9 +92,10 @@ export function MyRoutineView({
           motto: config?.branding?.motto || "Commit to Excellence",
           notice: config?.routine?.notice || "",
           creditText: config?.branding?.creditText || "",
-          logoUrl: config?.branding?.posterLogoUrl || config?.branding?.logoUrl,
+          logoUrl: "/icon-512x512.png",
           effectiveFrom,
           examTerm: examLabel || "Exam Routine",
+          theme: activeTheme,
         });
       } else {
         canvas = await renderRoutinePoster({
@@ -104,7 +108,7 @@ export function MyRoutineView({
           motto: config?.branding?.motto || "Commit to Excellence",
           notice: config?.routine?.notice || "",
           creditText: config?.branding?.creditText || "",
-          logoUrl: config?.branding?.posterLogoUrl || config?.branding?.logoUrl,
+          logoUrl: "/icon-512x512.png",
           effectiveFrom,
           teacher: !batch ? subtitle : undefined,
         });

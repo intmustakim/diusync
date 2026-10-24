@@ -113,6 +113,11 @@ export function useSiteConfig(): { config: SiteConfig; loading: boolean; error: 
       });
     }
 
+    // Enforce official PWA app logo across all pages, routines, and branding
+    merged.branding.logoUrl = "/icon-512x512.png";
+    merged.branding.posterLogoUrl = "/icon-512x512.png";
+    merged.branding.faviconUrl = "/icon-512x512.png";
+
     // Translate texts if available in translations
     merged.branding.university = t(merged.branding.university);
     merged.branding.motto = t(merged.branding.motto);

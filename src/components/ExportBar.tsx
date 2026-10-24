@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTheme } from "next-themes";
 import { toast } from "sonner";
 import { Download, FileImage, Printer, Share2, CalendarPlus } from "lucide-react";
 import type { ClassEntry } from "@/lib/types";
@@ -49,6 +50,8 @@ export function ExportBar({
   allDates?: string[];
 }) {
   const [busy, setBusy] = useState<string | null>(null);
+  const { theme, resolvedTheme } = useTheme();
+  const activeTheme = resolvedTheme || theme;
 
   const isExamMode = isExam || classes.some((c) => !!c.date);
 
@@ -66,8 +69,9 @@ export function ExportBar({
           effectiveFrom,
           examTerm,
           creditText,
-          logoUrl,
+          logoUrl: "/icon-512x512.png",
           allDates,
+          theme: activeTheme,
         })
       : renderRoutinePoster({
           classes,
@@ -82,7 +86,7 @@ export function ExportBar({
           ...(teacher ? { teacher } : {}),
           ...(teacherDetails ? { teacherDetails } : {}),
           ...(creditText ? { creditText } : {}),
-          ...(logoUrl ? { logoUrl } : {}),
+          logoUrl: "/icon-512x512.png",
         });
 
   const fileBase = isExamMode

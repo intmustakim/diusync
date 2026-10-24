@@ -66,10 +66,10 @@ export function MaintenanceOverlay({
   };
 
   return (
-    <div className="relative">
+    <div className="relative z-30">
       {/* Background Content (Disabled if maintenance is active) */}
       <div
-        className={`transition-all duration-500 ${
+        className={`relative z-30 transition-all duration-500 ${
           isMaintenanceActive && isClient ? "pointer-events-none blur-sm opacity-50 grayscale-[50%]" : ""
         }`}
       >

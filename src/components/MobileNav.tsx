@@ -23,13 +23,13 @@ export function MobileNav() {
       name: t('dashboard') || "Home", 
       href: "/", 
       icon: LayoutGrid, 
-      isActive: pathname === "/" 
+      isActive: pathname === "/" || pathname === "/exams" 
     },
     { 
       name: t('routine') || "Routine", 
       href: routineHref, 
       icon: CalendarClock, 
-      isActive: pathname?.startsWith("/routine") || pathname?.startsWith("/teacher/") || pathname === "/batches"
+      isActive: pathname?.startsWith("/routine") || pathname?.startsWith("/teacher/") || pathname === "/batches" || pathname?.startsWith("/exams/") || pathname?.startsWith("/exam/")
     },
     { 
       name: "Academic", 

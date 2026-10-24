@@ -144,14 +144,14 @@ export function SiteHeader() {
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-3 sm:px-6 gap-2 sm:gap-4">
           {/* Logo & University Brand */}
           <Link href="/" className="group flex items-center gap-2.5 sm:gap-3 shrink-0 select-none">
-            <div className="relative flex items-center justify-center h-9 w-9 sm:h-10 sm:w-10 rounded-xl bg-gradient-to-br from-primary/10 via-background to-primary/5 dark:from-white/10 dark:via-white/[0.03] dark:to-transparent border border-border/70 dark:border-white/10 p-1.5 shadow-xs transition-all duration-300 group-hover:scale-105 group-hover:border-primary/40 group-hover:shadow-[0_0_15px_rgba(var(--primary),0.15)]">
+            <div className="relative flex items-center justify-center h-9 w-9 sm:h-10 sm:w-10 shrink-0 transition-transform duration-300 group-hover:scale-105">
               <Image
-                src={config.branding.logoUrl || "/favicon.ico"}
-                alt={`${config.branding.university} logo`}
-                width={36}
-                height={36}
+                src="/icon-512x512.png"
+                alt={`${config.branding.university || "DIU Sync"} logo`}
+                width={40}
+                height={40}
                 priority
-                className="h-full w-full object-contain drop-shadow-xs transition-transform duration-300 group-hover:scale-105"
+                className="h-full w-full object-contain drop-shadow-xs"
               />
             </div>
             <div className="flex flex-col leading-tight">
@@ -171,12 +171,12 @@ export function SiteHeader() {
               href="/"
               className={cn(
                 "px-2.5 lg:px-3 py-1.5 rounded-full text-xs lg:text-[13px] transition-all duration-200 flex items-center gap-1.5 shrink-0 select-none",
-                pathname === "/" 
+                (pathname === "/" || pathname === "/exams")
                   ? "bg-background dark:bg-white/[0.09] text-foreground dark:text-white font-bold shadow-xs border border-border/70 dark:border-white/10" 
                   : "text-muted-foreground hover:text-foreground hover:bg-muted/60 dark:hover:bg-white/[0.04] font-medium"
               )}
             >
-              <LayoutGrid className={cn("w-3.5 h-3.5 shrink-0 transition-colors", pathname === "/" ? "text-primary" : "opacity-80")} strokeWidth={2} />
+              <LayoutGrid className={cn("w-3.5 h-3.5 shrink-0 transition-colors", (pathname === "/" || pathname === "/exams") ? "text-primary" : "opacity-80")} strokeWidth={2} />
               <span>{t('dashboard')}</span>
             </Link>
             
@@ -184,12 +184,12 @@ export function SiteHeader() {
               href={routineHref}
               className={cn(
                 "px-2.5 lg:px-3 py-1.5 rounded-full text-xs lg:text-[13px] transition-all duration-200 flex items-center gap-1.5 shrink-0 select-none",
-                pathname?.startsWith("/routine") || pathname?.startsWith("/teacher/")
+                pathname?.startsWith("/routine") || pathname?.startsWith("/teacher/") || pathname?.startsWith("/exams/") || pathname?.startsWith("/exam/")
                   ? "bg-background dark:bg-white/[0.09] text-foreground dark:text-white font-bold shadow-xs border border-border/70 dark:border-white/10" 
                   : "text-muted-foreground hover:text-foreground hover:bg-muted/60 dark:hover:bg-white/[0.04] font-medium"
               )}
             >
-              <CalendarClock className={cn("w-3.5 h-3.5 shrink-0 transition-colors", (pathname?.startsWith("/routine") || pathname?.startsWith("/teacher/")) ? "text-primary" : "opacity-80")} strokeWidth={2} />
+              <CalendarClock className={cn("w-3.5 h-3.5 shrink-0 transition-colors", (pathname?.startsWith("/routine") || pathname?.startsWith("/teacher/") || pathname?.startsWith("/exams/") || pathname?.startsWith("/exam/")) ? "text-primary" : "opacity-80")} strokeWidth={2} />
               <span>{t('routine')}</span>
             </Link>
 

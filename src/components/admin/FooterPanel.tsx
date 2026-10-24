@@ -381,13 +381,13 @@ export function FooterPanel() {
             {/* Brand Block */}
             <div className="space-y-2.5">
               <div className="flex items-center gap-2">
-                <div className="h-8 w-8 rounded-lg bg-primary/10 flex items-center justify-center border border-primary/20 shadow-xs shrink-0 relative overflow-hidden">
+                <div className="h-8 w-8 shrink-0 relative flex items-center justify-center">
                   <Image 
-                    src={config.branding.logoUrl || "/favicon.ico"} 
-                    className="h-5 w-5 object-contain" 
+                    src="/icon-512x512.png" 
+                    className="h-full w-full object-contain" 
                     alt="Logo" 
-                    width={20}
-                    height={20}
+                    width={32}
+                    height={32}
                   />
                 </div>
                 <div className="min-w-0">

@@ -20,12 +20,6 @@ def main():
     if routine_type == "exam":
         # Load Exam Routine Parsers
         try:
-            from departments.exam_routine.swe.parser import SWERoutineParserV5 as SWEExamParser
-            AVAILABLE_PARSERS['swe'] = SWEExamParser
-        except ImportError:
-            pass
-            
-        try:
             from departments.exam_routine.cse.parser import CSERoutineParser as CSEExamParser
             AVAILABLE_PARSERS['cse'] = CSEExamParser
         except ImportError:
@@ -66,7 +60,7 @@ def main():
                 AVAILABLE_PARSERS['swe'] = SWERoutineParserV5
             except ImportError:
                 pass
-            
+
         try:
             from departments.class_routine.fnb.parser import FNBRoutineParser
             AVAILABLE_PARSERS['fnb'] = FNBRoutineParser
@@ -183,6 +177,12 @@ def main():
             }
             dept_key = dept_map.get(department.lower(), department.lower())
             
+            if dept_key == "swe" and routine_type == "exam":
+                print(json.dumps({
+                    "error": "SWE Department exam routine is automated directly via live official API (https://swe-exam.vercel.app / /api/seatplan). Manual exam file parsing for SWE is disabled."
+                }))
+                sys.exit(1)
+
             if dept_key in AVAILABLE_PARSERS:
                 parser_class = AVAILABLE_PARSERS[dept_key]
                 parser = parser_class(file_path)

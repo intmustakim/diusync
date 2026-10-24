@@ -31,6 +31,7 @@ export interface ClassEntry {
   courseCode: string | null;
   courseName: string | null;
   major?: string | null;
+  slot?: string | null;
 
   /** Resolved full name from faculty DB — never set by parser */
   teacher: string | null;

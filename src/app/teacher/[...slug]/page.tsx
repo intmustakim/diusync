@@ -169,16 +169,12 @@ export default function UnifiedTeacherRoutinePage({ params }: { params: Promise<
       <main className="mx-auto w-full max-w-6xl flex-1 px-3 py-8 sm:px-4 sm:py-10">
         <section className="overflow-hidden rounded-3xl border border-border bg-navy text-navy-foreground shadow-[var(--shadow-lift)]">
           <div className="hero-glow px-4 py-8 text-center sm:px-6 sm:py-10">
-            <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-white/10">
-              {config.branding.logoUrl ? (
-                <img
-                  src={config.branding.logoUrl}
-                  alt={`${config.branding.university} logo`}
-                  className="h-8 w-8 object-contain"
-                />
-              ) : (
-                <GraduationCap className="h-6 w-6" />
-              )}
+            <span className="mx-auto flex h-12 w-12 items-center justify-center">
+              <img
+                src="/icon-512x512.png"
+                alt={`${config.branding.university || "DIU Sync"} logo`}
+                className="h-full w-full object-contain"
+              />
             </span>
             <h1 className="mt-4 text-xl font-bold sm:text-3xl">
               {config.branding.university}

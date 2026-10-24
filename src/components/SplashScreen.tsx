@@ -51,7 +51,7 @@ export function SplashScreen({ children }: { children: React.ReactNode }) {
                 
                 {/* Main Logo */}
                 <motion.img 
-                  src="/logo.png" 
+                  src="/icon-512x512.png" 
                   alt="DIUSync Logo" 
                   className="w-28 h-28 md:w-36 md:h-36 object-contain relative z-10 drop-shadow-2xl"
                   animate={{ 
