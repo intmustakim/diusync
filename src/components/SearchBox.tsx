@@ -178,9 +178,9 @@ export function SearchBox({
         return numB - numA;
       });
       if (!q) {
-        return allBatches.slice(0, 6);
+        return allBatches.slice(0, 5);
       }
-      return allBatches.filter((b) => b.includes(q)).slice(0, 6);
+      return allBatches.filter((b) => b.includes(q)).slice(0, 5);
     }
 
     // 1. If empty, show recent batches for the department
@@ -310,7 +310,7 @@ export function SearchBox({
   return (
     <div className="relative w-full font-['Geist_Mono',monospace]">
       <div className="relative">
-        <div className="flex flex-col gap-1.5 rounded-2xl border border-border bg-card p-1.5 shadow-[var(--shadow-lift)] md:flex-row md:items-center md:gap-2 md:p-2">
+        <div className="flex flex-col gap-1.5 rounded-2xl border border-border bg-card p-1.5 shadow-[var(--shadow-lift)] md:flex-row md:items-center md:gap-2 md:p-2 w-full">
           <div className="flex items-center gap-2 md:w-52 lg:w-56 min-w-0 shrink-0">
             <Select value={department || "All"} onValueChange={(val) => onDepartmentChange(val === "All" ? "" : val)}>
               <SelectTrigger aria-label="Select department" className="w-full h-11 md:h-12 bg-secondary/60 border-none font-semibold focus:ring-0">

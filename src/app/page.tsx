@@ -588,7 +588,7 @@ export default function Home({ initialTab = "class" }: { initialTab?: "class" | 
                     transition={{ duration: 0.22, ease: "easeOut" }}
                     className="relative z-40 w-full"
                   >
-                    <div className="relative z-40 mx-auto mt-4 sm:mt-5 max-w-3xl text-left">
+                    <div className="relative z-40 mx-auto mt-4 sm:mt-5 w-full max-w-3xl text-left">
                       <SearchBox
                         placeholder={config.search.placeholder}
                         examples={config.search.examples ?? []}
@@ -612,7 +612,7 @@ export default function Home({ initialTab = "class" }: { initialTab?: "class" | 
                     transition={{ duration: 0.22, ease: "easeOut" }}
                     className="relative z-40 w-full"
                   >
-                    <div className="relative z-40 mx-auto mt-4 sm:mt-5 max-w-3xl text-left">
+                    <div className="relative z-40 mx-auto mt-4 sm:mt-5 w-full max-w-3xl text-left">
                       <SearchBox
                         placeholder="Type your batch number (e.g. 45, 46, 47, 48)"
                         examples={examBatches.slice(0, 5)}
