@@ -266,55 +266,32 @@ function useNow(intervalMs = 30000): number {
 }
 
 /**
- * What the public site should show for a department.
- *
- * While an exam routine is pinned and its last exam has not finished yet, the
- * exam routine wins. The moment the last exam ends, the class routine comes
- * back automatically.
+ * Live class routine for a department.
+ * Exam routines are strictly isolated to /exams routes and will not override class routines here.
  */
 export function useLiveRoutine(department: string = DEFAULT_DEPARTMENT.id): {
   versionId: string | null;
-  kind: "class" | "exam";
-  examEndsAt: number | null;
-  examLabel: string | null;
+  kind: "class";
+  examEndsAt: null;
+  examLabel: null;
   loading: boolean;
 } {
   const { versionId: classId, loading } = useActiveVersionId(department);
-  const { versionId: examId, loading: examLoading } = useActiveExamVersionId(department);
-  const { data: examMeta } = useDbValue<RoutineVersionMeta>(
-    examId ? `routines/versions/${examId}/metadata` : null,
-  );
   const { data: classMeta } = useDbValue<RoutineVersionMeta>(
     classId ? `routines/versions/${classId}/metadata` : null,
   );
-  const { data: examModeConfig } = useDbValue<{ enabled: boolean; term?: string; notice?: string }>("siteConfig/examMode");
-  const now = useNow();
 
-  const isExamMode = examModeConfig?.enabled === true;
-
-  if (isExamMode && examId && examMeta?.hidden !== true) {
-    return {
-      versionId: examId,
-      kind: "exam",
-      examEndsAt: examMeta?.examEndsAt ?? null,
-      examLabel: examMeta?.examTerm === "final" ? "Final exam" : "Mid exam",
-      loading: examLoading,
-    };
-  }
-
-  // When Exam Mode is OFF, or if no exam routine is found for this department, show normal class routine
   return {
     versionId: classMeta?.hidden === true ? null : classId,
     kind: "class",
     examEndsAt: null,
     examLabel: null,
-    loading: loading || examLoading,
+    loading,
   };
 }
 
 /**
- * The version the public site should show: the active one, unless an admin
- * has hidden it. Exam routines take over automatically while they are running.
+ * The live class routine version for a department.
  */
 export function useLiveVersionId(
   department: string = DEFAULT_DEPARTMENT.id,
@@ -363,7 +340,6 @@ export function useGlobalStats(): {
   loading: boolean;
 } {
   const { data: activeData, loading: activeLoading } = useDbValue<Record<string, string>>("routines/active");
-  const { data: activeExamData, loading: examLoading } = useDbValue<Record<string, string>>("routines/activeExam");
   const { data: versionsData, loading: versionsLoading } = useDbValue<Record<string, RoutineVersion>>("routines/versions");
   
   const stats = useMemo(() => {
@@ -371,36 +347,31 @@ export function useGlobalStats(): {
     let totalSections = 0;
     
     if (versionsData) {
-      // Find all live version IDs (combining active and activeExam, similar to useLiveRoutine logic)
       const liveVersionIds = new Set<string>();
       
       // Default department legacy support
       const legacyActive = (activeData as any)?.activeVersion as string | undefined;
       if (legacyActive && !activeData?.[DEFAULT_DEPARTMENT.id]) {
-        liveVersionIds.add(legacyActive);
+        const meta = versionsData[legacyActive]?.metadata;
+        if (meta && !meta.hidden && meta.routineType !== "exam") {
+          liveVersionIds.add(legacyActive);
+        }
       }
       
       if (activeData) {
-        Object.values(activeData).forEach(id => {
-          if (typeof id === 'string') liveVersionIds.add(id);
-        });
-      }
-      
-      if (activeExamData) {
-        Object.values(activeExamData).forEach(id => {
-          if (typeof id === 'string') {
-             const meta = versionsData[id]?.metadata;
-             // If exam is live and not expired
-             if (meta && !meta.hidden && (!meta.examEndsAt || Date.now() < meta.examEndsAt)) {
-                 liveVersionIds.add(id);
-             }
+        Object.entries(activeData).forEach(([dept, id]) => {
+          if (typeof id === 'string' && dept !== "activeVersion") {
+            const meta = versionsData[id]?.metadata;
+            if (meta && !meta.hidden && meta.routineType !== "exam") {
+              liveVersionIds.add(id);
+            }
           }
         });
       }
       
       for (const id of liveVersionIds) {
         const meta = versionsData[id]?.metadata;
-        if (meta && !meta.hidden) {
+        if (meta && !meta.hidden && meta.routineType !== "exam") {
            totalBatches += (meta.batchCount || 0);
            totalSections += (meta.sectionCount || 0);
         }
@@ -408,9 +379,9 @@ export function useGlobalStats(): {
     }
     
     return { totalBatches, totalSections };
-  }, [activeData, activeExamData, versionsData]);
+  }, [activeData, versionsData]);
 
-  const isLoading = activeLoading || examLoading || versionsLoading;
+  const isLoading = activeLoading || versionsLoading;
   return { 
     totalBatches: isLoading && stats.totalBatches === 0 ? 50 : stats.totalBatches, 
     totalSections: isLoading && stats.totalSections === 0 ? 355 : stats.totalSections, 
@@ -423,54 +394,70 @@ export function useGlobalLiveVersionIds(): {
   loading: boolean;
 } {
   const { data: activeData, loading: activeLoading } = useDbValue<Record<string, string>>("routines/active");
-  const { data: activeExamData, loading: examLoading } = useDbValue<Record<string, string>>("routines/activeExam");
   const { data: versionsData, loading: versionsLoading } = useDbValue<Record<string, RoutineVersion>>("routines/versions");
-  const { data: examModeConfig } = useDbValue<{ enabled: boolean }>("siteConfig/examMode");
-
-  const isExamMode = examModeConfig?.enabled === true;
 
   const versionIds = useMemo(() => {
     const liveVersionIds = new Set<string>();
 
-    if (isExamMode && activeExamData) {
-      Object.values(activeExamData).forEach(id => {
-        if (typeof id === 'string') {
+    // 1. Default department legacy support
+    const legacyActive = (activeData as any)?.activeVersion as string | undefined;
+    if (legacyActive && !activeData?.[DEFAULT_DEPARTMENT.id]) {
+      const meta = versionsData?.[legacyActive]?.metadata;
+      if (meta && !meta.hidden && meta.routineType !== "exam") {
+        liveVersionIds.add(legacyActive);
+      }
+    }
+
+    // 2. Active class versions set per department in routines/active
+    if (activeData) {
+      Object.entries(activeData).forEach(([dept, id]) => {
+        if (typeof id === "string" && dept !== "activeVersion") {
           const meta = versionsData?.[id]?.metadata;
-          if (meta && !meta.hidden) {
+          // Must not be hidden and must NOT be an exam routine
+          if (meta && !meta.hidden && meta.routineType !== "exam") {
             liveVersionIds.add(id);
           }
         }
       });
     }
 
-    // If not in exam mode or no exam versions found, use class routines
-    if (!isExamMode || liveVersionIds.size === 0) {
-      // Default department legacy support
-      const legacyActive = (activeData as any)?.activeVersion as string | undefined;
-      if (legacyActive && !activeData?.[DEFAULT_DEPARTMENT.id]) {
-        liveVersionIds.add(legacyActive);
+    // 3. Department fallback: If a department exists in versionsData with published class routines,
+    // but was not explicitly set in routines/active, include its latest published class routine version.
+    if (versionsData) {
+      const coveredDepts = new Set<string>();
+      for (const id of liveVersionIds) {
+        const meta = versionsData[id]?.metadata;
+        const dept = (meta?.department || id.split("-")[0] || "").toLowerCase();
+        if (dept) coveredDepts.add(dept);
       }
-      
-      if (activeData) {
-        Object.values(activeData).forEach(id => {
-          if (typeof id === 'string') liveVersionIds.add(id);
-        });
-      }
+
+      const deptLatestMap = new Map<string, { id: string; uploadedAt: number }>();
+      Object.entries(versionsData).forEach(([id, version]) => {
+        const meta = version?.metadata;
+        if (!meta || meta.hidden || meta.status === "draft" || meta.routineType === "exam") {
+          return;
+        }
+        const dept = (meta.department || id.split("-")[0] || "").toLowerCase();
+        if (!dept || coveredDepts.has(dept)) return;
+
+        const current = deptLatestMap.get(dept);
+        const uploadedAt = meta.uploadedAt || 0;
+        if (!current || uploadedAt > current.uploadedAt) {
+          deptLatestMap.set(dept, { id, uploadedAt });
+        }
+      });
+
+      deptLatestMap.forEach(({ id }) => {
+        liveVersionIds.add(id);
+      });
     }
 
-    const finalIds = [];
-    for (const id of liveVersionIds) {
-      const meta = versionsData?.[id]?.metadata;
-      if (meta && !meta.hidden) {
-        finalIds.push(id);
-      }
-    }
-    return finalIds;
-  }, [activeData, activeExamData, versionsData, isExamMode]);
+    return Array.from(liveVersionIds);
+  }, [activeData, versionsData]);
 
   return {
     versionIds,
-    loading: activeLoading || examLoading || versionsLoading,
+    loading: activeLoading || versionsLoading,
   };
 }
 
@@ -656,16 +643,21 @@ export function useAllGlobalClasses(versionIds: string[]): {
     for (const vid of versionIds) {
       const version = data[vid];
       if (!version) continue;
+      // Safety guard: NEVER include exam routines in global class listings
+      if (version.metadata?.routineType === "exam") continue;
+
+      const dept = (version.metadata?.department || vid.split("-")[0] || "").toLowerCase();
       const batches = version.batches ?? {};
       for (const [batch, batchNode] of Object.entries(batches)) {
         for (const [section, sectionNode] of Object.entries((batchNode as any)?.sections ?? {})) {
           for (const [id, entry] of Object.entries((sectionNode as any)?.classes ?? {})) {
+            const entryDept = ((entry as any).department || dept || "").toLowerCase();
             out.push({ 
               ...(entry as any), 
               id, 
               batch: (entry as any).batch ?? batch, 
               section: (entry as any).section ?? section,
-              department: version.metadata?.department || undefined
+              department: entryDept || undefined
             });
           }
         }

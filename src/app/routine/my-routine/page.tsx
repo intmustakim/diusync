@@ -39,18 +39,10 @@ export default function MyRoutinePage() {
   const batch = savedRoutine?.batch || "";
   const sectionKey = savedRoutine?.section || "";
   const department = findDepartment(departments, deptId);
-  const { versionId: studentVersionId, kind: studentKind, examLabel: studentExamLabel } = useLiveRoutine(department.id);
+  const { versionId: studentVersionId } = useLiveRoutine(department.id);
   const { classes: studentClasses, loading: studentLoading } = useClasses(studentVersionId, batch, sectionKey);
-  const { classes: studentAllClasses } = useClasses(
-    studentVersionId,
-    batch,
-    studentKind === "exam" && sectionKey !== "ALL" ? "ALL" : null
-  );
 
-  const effectiveStudentClasses =
-    studentKind === "exam" && studentClasses.length === 0 && studentAllClasses.length > 0
-      ? studentAllClasses
-      : studentClasses;
+  const effectiveStudentClasses = studentClasses;
 
   // TEACHER DATA
   const { versionIds, loading: versionLoading } = useGlobalLiveVersionIds();
@@ -119,8 +111,7 @@ export default function MyRoutinePage() {
           semester={meta?.semester || ""}
           effectiveFrom={meta?.effectiveFrom || (meta?.uploadedAt ? new Date(meta.uploadedAt).toLocaleDateString() : undefined)}
           teachers={teachers}
-          isExam={activeProfile === "student" && studentKind === "exam"}
-          examLabel={studentExamLabel || "Exam"}
+          isExam={false}
           onRefresh={() => window.location.reload()}
           onSettings={() => router.push("/menu")}
       />

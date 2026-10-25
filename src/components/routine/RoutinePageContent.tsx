@@ -87,7 +87,9 @@ export function RoutinePageContent({
   } = useLiveRoutine(department.id);
 
   const isSwe = department.id.toLowerCase() === "swe";
-  const isSweExam = isSwe && (isExplicitExam || liveKind === "exam");
+  // Exam routine ONLY runs when explicitly requested (/exams/...).
+  // Normal class routine (/routine/...) is strictly isolated and never affected.
+  const isSweExam = isSwe && isExplicitExam;
 
   const { savedRoutine, saveRoutine, isLoaded } = usePersonalization();
 
@@ -105,17 +107,17 @@ export function RoutinePageContent({
     enabled: isSweExam,
   });
 
-  const versionId = isExplicitExam && activeExamId ? activeExamId : liveVersionId;
-  const routineKind = isSweExam ? "exam" : (isExplicitExam && activeExamId ? "exam" : liveKind);
+  const versionId = isExplicitExam ? activeExamId : liveVersionId;
+  const routineKind: "class" | "exam" = isExplicitExam ? "exam" : "class";
   const examLabel = isSweExam
     ? (sweExamMeta.examTerm === "final" ? "Final exam" : "Mid exam")
     : isExplicitExam && activeExamId
       ? (activeExamMeta?.examTerm === "final" ? "Final exam" : "Mid exam")
-      : liveExamLabel;
+      : null;
   const examEndsAt = isSweExam ? null : isExplicitExam && activeExamId
     ? (activeExamMeta?.examEndsAt ?? null)
-    : liveExamEndsAt;
-  const versionLoading = isSweExam ? sweLoading : (isExplicitExam && activeExamId ? examLoading : liveLoading);
+    : null;
+  const versionLoading = isSweExam ? sweLoading : (isExplicitExam ? examLoading : liveLoading);
 
   const { directory } = useDirectory(versionId);
   const { data: meta } = useDbValue<RoutineVersionMeta>(

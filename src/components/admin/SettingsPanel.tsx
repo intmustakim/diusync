@@ -132,7 +132,7 @@ export function SettingsPanel({ email, uid }: { email: string; uid: string }) {
               )}
             </div>
             <p className="text-xs sm:text-sm text-muted-foreground max-w-2xl leading-relaxed">
-              When Exam Mode is <strong>ON</strong>, the website displays the <strong>Examination Routine</strong> across the Homepage, Batch Wise Search, and My Routine with the exact same layout and interface. Turning it <strong>OFF</strong> instantly switches back to normal Class Routines.
+              When Exam Mode is <strong>ON</strong>, the official <strong>Exam Routine & Seat Plan Hub</strong> at <code>/exams</code> is activated and highlighted on the Homepage for students. Normal class routines and faculty routines remain completely separate and unaffected.
             </p>
           </div>
 

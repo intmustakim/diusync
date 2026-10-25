@@ -72,38 +72,52 @@ function RoutineMatcherContent() {
   }, [searchParams]);
 
   const { options, optionsMap, allDepartments } = useMemo(() => {
-    if (!classes.length) return { options: [], optionsMap: new Map<string, any>(), allDepartments: [] };
+    const deptsSet = new Set<string>();
+    // 1. Always include all departments from configured departments
+    departments.forEach(d => {
+      if (d.id) deptsSet.add(d.id.toLowerCase());
+    });
 
-    const sections = new Set<string>();
     const uniqueDepts = new Set<string>();
+    const sections = new Set<string>();
     classes.forEach(c => {
-      if (c.department) uniqueDepts.add(c.department);
-      if (c.department && c.batch && c.section) {
-        sections.add(`SECTION:${c.department}-${c.batch}-${c.section}`);
+      const d = (c.department || "").toLowerCase();
+      if (d) {
+        uniqueDepts.add(d);
+        deptsSet.add(d);
+      }
+      if (d && c.batch && c.section) {
+        sections.add(`SECTION:${d}-${c.batch}-${c.section}`);
       }
     });
 
     const teachers = collectTeachers(classes);
     const teacherSet = new Set<string>();
     teachers.forEach(t => {
-      teacherSet.add(`TEACHER:${t.initials}-${t.department}`);
+      const d = (t.department || "").toLowerCase();
+      teacherSet.add(`TEACHER:${t.initials}-${d}`);
     });
 
     const opts = [
       ...Array.from(sections).map(s => {
-        const dept = s.replace("SECTION:", "").split("-")[0];
+        const payload = s.replace("SECTION:", "");
+        const firstDash = payload.indexOf("-");
+        const dept = firstDash !== -1 ? payload.slice(0, firstDash).toLowerCase() : "";
         return {
           value: s,
-          label: s.replace("SECTION:", ""),
+          label: payload,
           type: "Section",
           department: dept,
         };
       }),
       ...Array.from(teacherSet).map(t => {
-        const dept = t.replace("TEACHER:", "").split("-")[1];
+        const payload = t.replace("TEACHER:", "");
+        const lastDash = payload.lastIndexOf("-");
+        const initials = lastDash !== -1 ? payload.slice(0, lastDash) : payload;
+        const dept = lastDash !== -1 ? payload.slice(lastDash + 1).toLowerCase() : "";
         return {
           value: t,
-          label: t.replace("TEACHER:", "").replace("-", " (") + ")",
+          label: dept ? `${initials} (${dept.toUpperCase()})` : initials,
           type: "Teacher",
           department: dept,
         };
@@ -116,18 +130,21 @@ function RoutineMatcherContent() {
     const map = new Map();
     opts.forEach(o => map.set(o.value, o));
     
-    const depts = Array.from(uniqueDepts).sort((a, b) => {
-      if (a.toLowerCase() === "swe" && b.toLowerCase() !== "swe") return -1;
-      if (b.toLowerCase() === "swe" && a.toLowerCase() !== "swe") return 1;
+    const depts = Array.from(deptsSet).sort((a, b) => {
+      if (a === "swe" && b !== "swe") return -1;
+      if (b === "swe" && a !== "swe") return 1;
+      if (a === "cse" && b !== "cse") return -1;
+      if (b === "cse" && a !== "cse") return 1;
       return a.localeCompare(b);
     });
 
     return { options: opts, optionsMap: map, allDepartments: depts };
-  }, [classes]);
+  }, [classes, departments]);
 
   const filteredOptions = useMemo(() => {
     if (selectedDepartment === "all") return options;
-    return options.filter(o => o.department === selectedDepartment);
+    const target = selectedDepartment.toLowerCase();
+    return options.filter(o => o.department?.toLowerCase() === target);
   }, [options, selectedDepartment]);
 
   const toggleParticipant = (val: string) => {
@@ -146,15 +163,24 @@ function RoutineMatcherContent() {
     // Build schedules for selected participants
     const schedules = participants.map(p => {
       if (p.startsWith("SECTION:")) {
-        const [dept, batch, section] = p.replace("SECTION:", "").split("-");
+        const payload = p.replace("SECTION:", "");
+        const firstDash = payload.indexOf("-");
+        const dept = firstDash !== -1 ? payload.slice(0, firstDash).toLowerCase() : "";
+        const rest = firstDash !== -1 ? payload.slice(firstDash + 1) : "";
+        const secondDash = rest.indexOf("-");
+        const batch = secondDash !== -1 ? rest.slice(0, secondDash) : rest;
+        const section = secondDash !== -1 ? rest.slice(secondDash + 1) : "";
         return classes.filter(c => 
-          c.department === dept && c.batch === batch && c.section === section
+          (c.department || "").toLowerCase() === dept && c.batch === batch && c.section === section
         );
       } else if (p.startsWith("TEACHER:")) {
-        const [initials, dept] = p.replace("TEACHER:", "").split("-");
+        const payload = p.replace("TEACHER:", "");
+        const lastDash = payload.lastIndexOf("-");
+        const initials = lastDash !== -1 ? payload.slice(0, lastDash) : payload;
+        const dept = lastDash !== -1 ? payload.slice(lastDash + 1).toLowerCase() : "";
         const tKey = teacherKey(initials);
         return classes.filter(c => {
-          if (c.department !== dept) return false;
+          if (dept && (c.department || "").toLowerCase() !== dept) return false;
           return teacherKey(c.teacherInitials) === tKey || teacherKey(c.teacher) === tKey;
         });
       }
@@ -261,7 +287,7 @@ function RoutineMatcherContent() {
                 <SelectContent>
                   <SelectItem value="all">All Departments</SelectItem>
                   {allDepartments.map(dept => {
-                    const fullDept = departments.find(d => d.id === dept);
+                    const fullDept = departments.find(d => d.id.toLowerCase() === dept.toLowerCase());
                     const name = fullDept ? formatDeptName(fullDept) : dept.toUpperCase();
                     return (
                       <SelectItem key={dept} value={dept}>{name}</SelectItem>
