@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 
-const BASE_API = "https://swe-exam.vercel.app";
+const BASE_API = "https://swe-exams-v1.vercel.app";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 60;
