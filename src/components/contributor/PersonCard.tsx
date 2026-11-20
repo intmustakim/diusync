@@ -5,6 +5,7 @@ import Image from "next/image";
 import { GraduationCap, Code2, Bug, ExternalLink } from "lucide-react";
 import type { Contributor } from "@/lib/types";
 import { GithubIcon, LinkedinIcon } from "./Icons";
+import { normalizeMediaUrl } from "@/lib/utils";
 
 interface PersonCardProps {
   person: Contributor;
@@ -46,13 +47,13 @@ export function PersonCard({ person }: PersonCardProps) {
         <span className="av">
           {person.imageUrl && !imageError ? (
             <Image
-              src={person.imageUrl}
+              src={normalizeMediaUrl(person.imageUrl)}
               alt={person.name}
               fill
               sizes="56px"
               className="object-cover"
               onError={() => setImageError(true)}
-              unoptimized={person.imageUrl.startsWith("http")}
+              unoptimized
             />
           ) : (
             <span>{initials}</span>

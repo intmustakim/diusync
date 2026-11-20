@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import type { Contributor } from "@/lib/types";
 import { GithubIcon } from "./Icons";
+import { normalizeMediaUrl } from "@/lib/utils";
 
 interface LeadCardProps {
   person: Contributor;
@@ -61,13 +62,13 @@ export function LeadCard({ person }: LeadCardProps) {
       <span className="av on">
         {person.imageUrl && !imageError ? (
           <Image
-            src={person.imageUrl}
+            src={normalizeMediaUrl(person.imageUrl)}
             alt={person.name}
             fill
             sizes="(max-width: 700px) 96px, 128px"
             className="object-cover"
             onError={() => setImageError(true)}
-            unoptimized={person.imageUrl.startsWith("http")}
+            unoptimized
           />
         ) : (
           <span>{initials}</span>

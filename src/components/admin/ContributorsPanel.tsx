@@ -29,6 +29,36 @@ import { normalizeMediaUrl } from "@/lib/utils";
 import { ImageCropperModal } from "@/components/ui/ImageCropperModal";
 import "./admin-dashboard.css";
 
+function ContributorAvatar({ name, imageUrl }: { name: string; imageUrl?: string }) {
+  const [hasError, setHasError] = useState(false);
+  const normalized = normalizeMediaUrl(imageUrl);
+  const initials = useMemo(() => {
+    const parts = name.trim().split(/\s+/);
+    if (parts.length === 0) return "";
+    if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+    return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+  }, [name]);
+
+  return (
+    <div className="relative h-12 w-12 rounded-full overflow-hidden border border-[var(--bd)] bg-[var(--sub)] shrink-0 flex items-center justify-center select-none">
+      {normalized && !hasError ? (
+        <Image
+          src={normalized}
+          alt={name}
+          fill
+          className="object-cover"
+          unoptimized
+          onError={() => setHasError(true)}
+        />
+      ) : (
+        <span className="font-bold text-xs text-[var(--fg)]">
+          {initials}
+        </span>
+      )}
+    </div>
+  );
+}
+
 export function ContributorsPanel() {
   const { contributors, loading } = useContributors();
   const [modalOpen, setModalOpen] = useState(false);
@@ -304,21 +334,7 @@ export function ContributorsPanel() {
                 <div className="space-y-3">
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-3">
-                      <div className="relative h-12 w-12 rounded-full overflow-hidden border border-[var(--bd)] bg-[var(--sub)] shrink-0 flex items-center justify-center">
-                        {c.imageUrl ? (
-                          <Image
-                            src={normalizeMediaUrl(c.imageUrl)}
-                            alt={c.name}
-                            fill
-                            className="object-cover"
-                            unoptimized
-                          />
-                        ) : (
-                          <span className="font-bold text-xs text-[var(--fg)]">
-                            {c.name.slice(0, 2).toUpperCase()}
-                          </span>
-                        )}
-                      </div>
+                      <ContributorAvatar name={c.name} imageUrl={c.imageUrl} />
 
                       <div className="min-w-0">
                         <h3 className="text-sm font-bold text-[var(--fg)] truncate">
@@ -481,11 +497,14 @@ export function ContributorsPanel() {
                 <label className="text-xs font-semibold text-[var(--fg)]">Avatar Image (1:1 Ratio)</label>
                 <div className="flex items-center gap-3">
                   {formData.imageUrl ? (
-                    <div className="relative h-11 w-11 rounded-xl border border-[var(--bd)] overflow-hidden shrink-0 bg-[var(--sub)]">
+                    <div className="relative h-11 w-11 rounded-xl border border-[var(--bd)] overflow-hidden shrink-0 bg-[var(--sub)] flex items-center justify-center">
                       <img
                         src={normalizeMediaUrl(formData.imageUrl)}
                         alt="Contributor Preview"
                         className="h-full w-full object-cover"
+                        onError={(e) => {
+                          (e.currentTarget as HTMLElement).style.display = "none";
+                        }}
                       />
                     </div>
                   ) : null}

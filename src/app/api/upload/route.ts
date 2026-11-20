@@ -243,16 +243,52 @@ export async function POST(request: NextRequest) {
     }
 
     // 5. Secure Fallback: Save directly to Firebase Database (Community Images)
-    if (adminDb) {
-      const imageId = `${Date.now()}_${Math.random().toString(36).substring(2, 9)}`;
-      await adminDb.ref(`community/images/${imageId}`).set({
-        contentType: mimeType,
-        data: base64Data,
-        name: (fileBlob.name || "image.png").replace(/[^a-zA-Z0-9._-]/g, "_"),
-        size: buffer.length,
-        createdAt: Date.now(),
-      });
+    const imageId = `${Date.now()}_${Math.random().toString(36).substring(2, 9)}`;
+    const imagePayload = {
+      contentType: mimeType,
+      data: base64Data,
+      name: safeFilename,
+      size: buffer.length,
+      createdAt: Date.now(),
+    };
 
+    let storedInDb = false;
+
+    // 5a. Try Firebase Admin SDK if available
+    if (adminDb) {
+      try {
+        await adminDb.ref(`community/images/${imageId}`).set(imagePayload);
+        storedInDb = true;
+      } catch (adminErr) {
+        console.warn("adminDb image save failed, trying REST API:", adminErr);
+      }
+    }
+
+    // 5b. Universal REST API fallback (works 100% on Vercel without service account credentials)
+    if (!storedInDb) {
+      try {
+        const DEFAULT_DB_URL = "https://diusyncs-default-rtdb.firebaseio.com";
+        const dbBase = (
+          process.env.NEXT_PUBLIC_FIREBASE_DATABASE_URL ||
+          process.env.FIREBASE_DATABASE_URL ||
+          DEFAULT_DB_URL
+        ).replace(/\/$/, "");
+
+        const restRes = await fetch(`${dbBase}/community/images/${imageId}.json`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(imagePayload),
+        });
+
+        if (restRes.ok) {
+          storedInDb = true;
+        }
+      } catch (restErr) {
+        console.warn("REST fallback image save failed:", restErr);
+      }
+    }
+
+    if (storedInDb) {
       // Root-relative URL: completely portable across localhost, Vercel preview domains, and production
       const url = `/api/community-image?id=${imageId}`;
 
