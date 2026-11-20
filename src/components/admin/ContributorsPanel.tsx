@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import Image from "next/image";
 import { toast } from "sonner";
 import { useContributors, dbWrite } from "@/lib/db";
@@ -31,7 +31,13 @@ import "./admin-dashboard.css";
 
 function ContributorAvatar({ name, imageUrl }: { name: string; imageUrl?: string }) {
   const [hasError, setHasError] = useState(false);
-  const normalized = normalizeMediaUrl(imageUrl);
+  const [currentSrc, setCurrentSrc] = useState(() => normalizeMediaUrl(imageUrl));
+
+  useEffect(() => {
+    setHasError(false);
+    setCurrentSrc(normalizeMediaUrl(imageUrl));
+  }, [imageUrl]);
+
   const initials = useMemo(() => {
     const parts = name.trim().split(/\s+/);
     if (parts.length === 0) return "";
@@ -41,14 +47,25 @@ function ContributorAvatar({ name, imageUrl }: { name: string; imageUrl?: string
 
   return (
     <div className="relative h-12 w-12 rounded-full overflow-hidden border border-[var(--bd)] bg-[var(--sub)] shrink-0 flex items-center justify-center select-none">
-      {normalized && !hasError ? (
+      {currentSrc && !hasError ? (
         <Image
-          src={normalized}
+          src={currentSrc}
           alt={name}
           fill
           className="object-cover"
           unoptimized
-          onError={() => setHasError(true)}
+          onError={() => {
+            if (imageUrl && imageUrl.includes("ibb.co") && currentSrc.includes("/api/image?url=")) {
+              try {
+                const raw = decodeURIComponent(currentSrc.split("/api/image?url=")[1]);
+                if (raw && raw !== currentSrc) {
+                  setCurrentSrc(raw);
+                  return;
+                }
+              } catch {}
+            }
+            setHasError(true);
+          }}
         />
       ) : (
         <span className="font-bold text-xs text-[var(--fg)]">
@@ -501,11 +518,25 @@ export function ContributorsPanel() {
                       <img
                         src={normalizeMediaUrl(formData.imageUrl)}
                         alt="Contributor Preview"
-                        className="h-full w-full object-cover"
+                        className="h-full w-full object-cover relative z-10"
                         onError={(e) => {
-                          (e.currentTarget as HTMLElement).style.display = "none";
+                          const target = e.currentTarget as HTMLImageElement;
+                          // If masked URL failed, fall back to direct raw URL
+                          if (formData.imageUrl.includes("ibb.co") && target.src.includes("/api/image?url=")) {
+                            try {
+                              const raw = decodeURIComponent(target.src.split("/api/image?url=")[1]);
+                              if (target.src !== raw) {
+                                target.src = raw;
+                                return;
+                              }
+                            } catch {}
+                          }
+                          target.style.display = "none";
                         }}
                       />
+                      <span className="font-bold text-xs text-[var(--fg)] select-none absolute z-0">
+                        {(formData.name || "DIU").slice(0, 2).toUpperCase()}
+                      </span>
                     </div>
                   ) : null}
 

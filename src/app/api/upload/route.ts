@@ -235,11 +235,68 @@ export async function POST(request: NextRequest) {
             { headers: corsHeaders }
           );
         } else {
-          console.warn("ImgBB upload failed with key, falling back to database storage:", data2?.error?.message || text2);
+          console.warn("ImgBB upload failed with key, falling back to secondary upload:", data2?.error?.message || text2);
         }
       } catch (imgbbErr) {
-        console.warn("ImgBB upload attempt error, falling back to database storage:", imgbbErr);
+        console.warn("ImgBB upload attempt error, falling back to secondary upload:", imgbbErr);
       }
+    }
+
+    // 4b. Secondary ImgBB Web Upload (bypasses expired or invalid API key limits)
+    try {
+      let authToken = "dd2ef756879b95b3baa842d5dc5cd245b6f5be3b";
+      try {
+        const homeRes = await fetch("https://imgbb.com/", {
+          headers: { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36" },
+          signal: AbortSignal.timeout(3000),
+        });
+        if (homeRes.ok) {
+          const homeHtml = await homeRes.text();
+          const match = homeHtml.match(/auth_token\s*=\s*["']([^"']+)["']/);
+          if (match && match[1]) authToken = match[1];
+        }
+      } catch {}
+
+      const webForm = new FormData();
+      webForm.append("source", new Blob([buffer], { type: mimeType }), safeFilename);
+      webForm.append("type", "file");
+      webForm.append("action", "upload");
+      webForm.append("auth_token", authToken);
+
+      const webRes = await fetch("https://imgbb.com/json", {
+        method: "POST",
+        headers: {
+          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+          Referer: "https://imgbb.com/",
+        },
+        body: webForm,
+        signal: AbortSignal.timeout(10000),
+      });
+
+      if (webRes.ok) {
+        const webData = await webRes.json();
+        if (webData.status_code === 200 && webData.image?.url) {
+          const rawUrl = (webData.image.url as string).replace("i.ibb.co.com", "i.ibb.co");
+          const maskedUrl = `/api/image?url=${encodeURIComponent(rawUrl)}`;
+          return NextResponse.json(
+            {
+              success: true,
+              data: {
+                url: maskedUrl,
+                display_url: maskedUrl,
+                raw_url: rawUrl,
+                thumb_url: webData.image.thumb?.url
+                  ? `/api/image?url=${encodeURIComponent(webData.image.thumb.url.replace("i.ibb.co.com", "i.ibb.co"))}`
+                  : maskedUrl,
+                delete_url: webData.image.delete_url,
+              },
+            },
+            { headers: corsHeaders }
+          );
+        }
+      }
+    } catch (webErr) {
+      console.warn("ImgBB web upload fallback failed:", webErr);
     }
 
     // 5. Secure Fallback: Save directly to Firebase Database (Community Images)

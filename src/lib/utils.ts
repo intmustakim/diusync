@@ -34,8 +34,9 @@ export function normalizeMediaUrl(url?: string | null): string {
   }
 
   // Mask ImgBB URLs through our internal application proxy to prevent external tracking/adblocker blocks
-  if (/^https?:\/\/(i\.)?ibb\.co\//i.test(trimmed)) {
-    return `/api/image?url=${encodeURIComponent(trimmed)}`;
+  if (/^https?:\/\/(i\.)?ibb\.co(\.com)?\//i.test(trimmed)) {
+    const cleanUrl = trimmed.replace("i.ibb.co.com", "i.ibb.co").replace("ibb.co.com", "ibb.co");
+    return `/api/image?url=${encodeURIComponent(cleanUrl)}`;
   }
 
   // If it's a localhost/127.0.0.1 absolute URL pointing to static files or API:

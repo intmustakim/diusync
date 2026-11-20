@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import {
   Crown,
@@ -30,6 +30,13 @@ function getInitials(name: string): string {
 
 export function LeadCard({ person }: LeadCardProps) {
   const [imageError, setImageError] = useState(false);
+  const [currentSrc, setCurrentSrc] = useState(() => normalizeMediaUrl(person.imageUrl));
+
+  useEffect(() => {
+    setImageError(false);
+    setCurrentSrc(normalizeMediaUrl(person.imageUrl));
+  }, [person.imageUrl]);
+
   const initials = getInitials(person.name);
 
   // Skill mapping
@@ -60,14 +67,25 @@ export function LeadCard({ person }: LeadCardProps) {
   return (
     <div className="lead">
       <span className="av on">
-        {person.imageUrl && !imageError ? (
+        {currentSrc && !imageError ? (
           <Image
-            src={normalizeMediaUrl(person.imageUrl)}
+            src={currentSrc}
             alt={person.name}
             fill
             sizes="(max-width: 700px) 96px, 128px"
             className="object-cover"
-            onError={() => setImageError(true)}
+            onError={() => {
+              if (person.imageUrl && person.imageUrl.includes("ibb.co") && currentSrc.includes("/api/image?url=")) {
+                try {
+                  const raw = decodeURIComponent(currentSrc.split("/api/image?url=")[1]);
+                  if (raw && raw !== currentSrc) {
+                    setCurrentSrc(raw);
+                    return;
+                  }
+                } catch {}
+              }
+              setImageError(true);
+            }}
             unoptimized
           />
         ) : (

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import { GraduationCap, Code2, Bug, ExternalLink } from "lucide-react";
 import type { Contributor } from "@/lib/types";
@@ -20,6 +20,13 @@ function getInitials(name: string): string {
 
 export function PersonCard({ person }: PersonCardProps) {
   const [imageError, setImageError] = useState(false);
+  const [currentSrc, setCurrentSrc] = useState(() => normalizeMediaUrl(person.imageUrl));
+
+  useEffect(() => {
+    setImageError(false);
+    setCurrentSrc(normalizeMediaUrl(person.imageUrl));
+  }, [person.imageUrl]);
+
   const initials = getInitials(person.name);
 
   // Role icon determination
@@ -45,14 +52,25 @@ export function PersonCard({ person }: PersonCardProps) {
     <div className="pc">
       <div className="top">
         <span className="av">
-          {person.imageUrl && !imageError ? (
+          {currentSrc && !imageError ? (
             <Image
-              src={normalizeMediaUrl(person.imageUrl)}
+              src={currentSrc}
               alt={person.name}
               fill
               sizes="56px"
               className="object-cover"
-              onError={() => setImageError(true)}
+              onError={() => {
+                if (person.imageUrl && person.imageUrl.includes("ibb.co") && currentSrc.includes("/api/image?url=")) {
+                  try {
+                    const raw = decodeURIComponent(currentSrc.split("/api/image?url=")[1]);
+                    if (raw && raw !== currentSrc) {
+                      setCurrentSrc(raw);
+                      return;
+                    }
+                  } catch {}
+                }
+                setImageError(true);
+              }}
               unoptimized
             />
           ) : (
