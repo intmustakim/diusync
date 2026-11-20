@@ -361,7 +361,7 @@ export function MyRoutineView({
       <div className="w w-full max-w-[1120px] mx-auto px-5">
       <div className="ph">
         <div className="top">
-          <div>
+          <div className="top-title-col">
             <span className="pill">
               <span className="pill-desktop">{subtitle}</span>
               <span className="pill-mobile">{mobileSubtitle}</span>

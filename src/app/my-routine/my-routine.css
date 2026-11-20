@@ -9,11 +9,15 @@ padding:15px 0 0
 }
 
 .my-routine-page .top {
-display:flex;justify-content:space-between;align-items:flex-start;gap:16px
+display:flex;justify-content:space-between;align-items:flex-start;gap:12px
+}
+
+.my-routine-page .top-title-col {
+min-width:0;flex:1
 }
 
 .my-routine-page .pill {
-display:inline-flex;align-items:center;height:28px;padding:0 12px;border:1px solid var(--bd);border-radius:99px;background:var(--card);font-size:12.5px;font-weight:500
+display:inline-flex;align-items:center;max-width:100%;height:28px;padding:0 12px;border:1px solid var(--bd);border-radius:99px;background:var(--card);font-size:12.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis
 }
 
 .my-routine-page .pill-desktop {
@@ -41,11 +45,11 @@ color:var(--mut);font-size:14px;margin-top:8px
 }
 
 .my-routine-page .acts {
-display:flex;flex:none;border:1px solid var(--bd);border-radius:12px;overflow:hidden;background:var(--card)
+display:inline-flex;align-items:center;flex:none;border:1px solid var(--bd);border-radius:12px;overflow:hidden;background:var(--card);box-sizing:border-box
 }
 
 .my-routine-page .acts .btn {
-width:auto;height:42px;padding:0 13px;border:0;border-radius:0;background:none;gap:8px;font-size:14px
+display:inline-flex;align-items:center;justify-content:center;flex:none;width:40px;height:40px;padding:0;border:0;border-radius:0;background:none;gap:8px;font-size:14px;color:var(--fg);cursor:pointer;box-sizing:border-box;text-decoration:none;line-height:1
 }
 
 .my-routine-page .acts .btn+.btn {
@@ -58,6 +62,11 @@ background:var(--sub)
 
 .my-routine-page .acts .lb {
 display:none
+}
+
+.my-routine-page .acts .btn svg,
+.my-routine-page .acts .btn .i {
+width:18px!important;height:18px!important;min-width:18px!important;min-height:18px!important;max-width:18px!important;max-height:18px!important;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none!important;display:block!important;box-sizing:content-box
 }
 
 .my-routine-page .acts .sp svg {
@@ -304,6 +313,9 @@ padding-top:15px
 .my-routine-page .ds {
 gap:10px
 }
+.my-routine-page .acts .btn {
+width:auto;height:42px;padding:0 13px
+}
 .my-routine-page .acts .lb {
 display:inline
 }
@@ -397,10 +409,6 @@ margin-top:22px
 touch-action:pan-y
 }
 
-.my-routine-page .acts .btn {
-height:44px
-}
-
 @keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .my-routine-page .tk, .my-routine-page .brk, .my-routine-page .sm, .my-routine-page .off, .my-routine-page .wd {
 animation:up .35s cubic-bezier(.2,.7,.2,1) both
@@ -418,9 +426,6 @@ animation-delay:.15s
 
 @media(max-width:379px){.my-routine-page .ph h1 {
 font-size:34px
-}
-.my-routine-page .acts .btn {
-padding:0 11px
 }
 .my-routine-page .dy b {
 font-size:18px
