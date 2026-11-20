@@ -145,30 +145,32 @@ export function MyRoutineView({
     return todayIndex !== -1 ? todayIndex : 2;
   });
 
-  // Shortened mobile subtitle (e.g. "Dept of SWE")
+  // Shortened mobile subtitle (e.g. "Dept of SWE- Fall")
   const mobileSubtitle = useMemo(() => {
     if (!subtitle) return "";
     const lower = subtitle.toLowerCase();
+    let deptShort = "";
     if (lower.includes("software engineering") || departmentId?.toLowerCase() === "swe") {
-      return "Dept of SWE";
+      deptShort = "Dept of SWE";
+    } else if (lower.includes("computer science") || departmentId?.toLowerCase() === "cse") {
+      deptShort = "Dept of CSE";
+    } else if (lower.includes("electrical") || departmentId?.toLowerCase() === "eee") {
+      deptShort = "Dept of EEE";
+    } else if (lower.includes("food") || departmentId?.toLowerCase() === "fnb" || departmentId?.toLowerCase() === "f-b") {
+      deptShort = "Dept of F&B";
+    } else if (lower.includes("tourism") || departmentId?.toLowerCase() === "thm") {
+      deptShort = "Dept of THM";
+    } else if (lower.startsWith("dept")) {
+      deptShort = subtitle.replace(/^dept\.?\s+of\s+/i, "Dept of ");
+    } else {
+      deptShort = subtitle;
     }
-    if (lower.includes("computer science") || departmentId?.toLowerCase() === "cse") {
-      return "Dept of CSE";
+
+    if (semester) {
+      return `${deptShort}- ${semester}`;
     }
-    if (lower.includes("electrical") || departmentId?.toLowerCase() === "eee") {
-      return "Dept of EEE";
-    }
-    if (lower.includes("food") || departmentId?.toLowerCase() === "fnb" || departmentId?.toLowerCase() === "f-b") {
-      return "Dept of F&B";
-    }
-    if (lower.includes("tourism") || departmentId?.toLowerCase() === "thm") {
-      return "Dept of THM";
-    }
-    if (lower.startsWith("dept")) {
-      return subtitle.replace(/^dept\.?\s+of\s+/i, "Dept of ");
-    }
-    return subtitle;
-  }, [subtitle, departmentId]);
+    return deptShort;
+  }, [subtitle, departmentId, semester]);
 
   // Group classes by each day of week
   const classesByDay = useMemo(() => {

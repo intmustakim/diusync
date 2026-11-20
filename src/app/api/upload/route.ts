@@ -1,9 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
-import { adminDb } from "@/lib/firebase-admin";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 import { normalizeMediaUrl } from "@/lib/utils";
 
 export const maxDuration = 30;
+
+const DEFAULT_DB_URL = "https://diusyncs-default-rtdb.firebaseio.com";
+const DEFAULT_IMGBB_KEY = "d16f9e2279ed67d44e6531987b56a995";
 
 function getAllowedOrigin(request: Request): string {
   const origin = request.headers.get("origin");
@@ -149,158 +151,54 @@ export async function POST(request: NextRequest) {
     const safeFilename = (fileBlob.name || "image.jpg").replace(/[^a-zA-Z0-9._-]/g, "_");
 
     // 4. Resolve ImgBB API Key:
-    // Priority: (1) Process env IMGBB_API_KEY, (2) NEXT_PUBLIC_IMGBB_API_KEY, (3) Realtime Database siteConfig/imgbbApiKey
-    let apiKey = process.env.IMGBB_API_KEY || process.env.NEXT_PUBLIC_IMGBB_API_KEY;
-    if (!apiKey && adminDb) {
-      try {
-        const snapshot = await adminDb.ref("siteConfig/imgbbApiKey").once("value");
-        const dbKey = snapshot.val();
-        if (typeof dbKey === "string" && dbKey.trim()) {
-          apiKey = dbKey.trim();
-        }
-      } catch (e) {
-        console.warn("Could not fetch imgbbApiKey from database:", e);
-      }
-    }
+    const apiKey =
+      process.env.IMGBB_API_KEY ||
+      process.env.NEXT_PUBLIC_IMGBB_API_KEY ||
+      DEFAULT_IMGBB_KEY;
 
-    if (apiKey) {
-      try {
-        // Attempt 1: Upload binary Blob directly to ImgBB
-        const uploadData = new FormData();
-        const blob = new Blob([buffer], { type: mimeType });
-        uploadData.append("image", blob, safeFilename);
-
-        const res = await fetch(`https://api.imgbb.com/1/upload?key=${apiKey}`, {
-          method: "POST",
-          body: uploadData,
-        });
-
-        const text = await res.text();
-        let data: any = null;
-        try {
-          data = JSON.parse(text);
-        } catch {
-          data = null;
-        }
-
-        if (res.ok && data?.status === 200 && data.data?.url) {
-          const rawUrl = data.data.url;
-          const cleanUrl = normalizeMediaUrl(rawUrl);
-          return NextResponse.json(
-            {
-              success: true,
-              data: {
-                url: cleanUrl,
-                display_url: cleanUrl,
-                raw_url: rawUrl,
-                thumb_url: data.data.thumb?.url ? normalizeMediaUrl(data.data.thumb.url) : cleanUrl,
-                delete_url: data.data.delete_url,
-              },
-            },
-            { headers: corsHeaders }
-          );
-        }
-
-        // Attempt 2: Fallback to base64 payload if binary formData returned error
-        console.warn("ImgBB binary upload unsuccessful, trying base64 fallback:", res.status, data?.error?.message || text);
-        const b64Data = new FormData();
-        b64Data.append("image", base64Data);
-
-        const res2 = await fetch(`https://api.imgbb.com/1/upload?key=${apiKey}`, {
-          method: "POST",
-          body: b64Data,
-        });
-
-        const text2 = await res2.text();
-        let data2: any = null;
-        try {
-          data2 = JSON.parse(text2);
-        } catch {
-          data2 = null;
-        }
-
-        if (res2.ok && data2?.status === 200 && data2.data?.url) {
-          const rawUrl = data2.data.url;
-          const cleanUrl = normalizeMediaUrl(rawUrl);
-          return NextResponse.json(
-            {
-              success: true,
-              data: {
-                url: cleanUrl,
-                display_url: cleanUrl,
-                raw_url: rawUrl,
-                thumb_url: data2.data.thumb?.url ? normalizeMediaUrl(data2.data.thumb.url) : cleanUrl,
-                delete_url: data2.data.delete_url,
-              },
-            },
-            { headers: corsHeaders }
-          );
-        } else {
-          console.warn("ImgBB upload failed with key, falling back to secondary upload:", data2?.error?.message || text2);
-        }
-      } catch (imgbbErr) {
-        console.warn("ImgBB upload attempt error, falling back to secondary upload:", imgbbErr);
-      }
-    }
-
-    // 4b. Secondary ImgBB Web Upload (bypasses expired or invalid API key limits)
     try {
-      let authToken = "dd2ef756879b95b3baa842d5dc5cd245b6f5be3b";
-      try {
-        const homeRes = await fetch("https://imgbb.com/", {
-          headers: { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36" },
-          signal: AbortSignal.timeout(3000),
-        });
-        if (homeRes.ok) {
-          const homeHtml = await homeRes.text();
-          const match = homeHtml.match(/auth_token\s*=\s*["']([^"']+)["']/);
-          if (match && match[1]) authToken = match[1];
-        }
-      } catch {}
+      const uploadData = new FormData();
+      const blob = new Blob([buffer], { type: mimeType });
+      uploadData.append("image", blob, safeFilename);
 
-      const webForm = new FormData();
-      webForm.append("source", new Blob([buffer], { type: mimeType }), safeFilename);
-      webForm.append("type", "file");
-      webForm.append("action", "upload");
-      webForm.append("auth_token", authToken);
-
-      const webRes = await fetch("https://imgbb.com/json", {
+      const res = await fetch(`https://api.imgbb.com/1/upload?key=${apiKey}`, {
         method: "POST",
-        headers: {
-          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
-          Referer: "https://imgbb.com/",
-        },
-        body: webForm,
-        signal: AbortSignal.timeout(10000),
+        body: uploadData,
+        signal: AbortSignal.timeout(12000),
       });
 
-      if (webRes.ok) {
-        const webData = await webRes.json();
-        if (webData.status_code === 200 && webData.image?.url) {
-          const rawUrl = (webData.image.url as string).replace("i.ibb.co.com", "i.ibb.co");
-          const cleanUrl = normalizeMediaUrl(rawUrl);
-          return NextResponse.json(
-            {
-              success: true,
-              data: {
-                url: cleanUrl,
-                display_url: cleanUrl,
-                raw_url: rawUrl,
-                thumb_url: webData.image.thumb?.url
-                  ? normalizeMediaUrl(webData.image.thumb.url.replace("i.ibb.co.com", "i.ibb.co"))
-                  : cleanUrl,
-                delete_url: webData.image.delete_url,
-              },
-            },
-            { headers: corsHeaders }
-          );
-        }
+      const text = await res.text();
+      let data: any = null;
+      try {
+        data = JSON.parse(text);
+      } catch {
+        data = null;
       }
-    } catch (webErr) {
-      console.warn("ImgBB web upload fallback failed:", webErr);
+
+      if (res.ok && data?.status === 200 && data.data?.url) {
+        const rawUrl = data.data.url;
+        const cleanUrl = normalizeMediaUrl(rawUrl);
+        return NextResponse.json(
+          {
+            success: true,
+            data: {
+              url: cleanUrl,
+              display_url: cleanUrl,
+              raw_url: rawUrl,
+              thumb_url: data.data.thumb?.url ? normalizeMediaUrl(data.data.thumb.url) : cleanUrl,
+              delete_url: data.data.delete_url,
+            },
+          },
+          { headers: corsHeaders }
+        );
+      } else {
+        console.warn("ImgBB upload failed, falling back to Firebase RTDB:", data?.error?.message || text);
+      }
+    } catch (imgbbErr) {
+      console.warn("ImgBB request exception, falling back to Firebase RTDB:", imgbbErr);
     }
 
-    // 5. Secure Fallback: Save directly to Firebase Database (Community Images)
+    // 5. High-Reliability Fallback: Save directly to Firebase Database via REST API
     const imageId = `${Date.now()}_${Math.random().toString(36).substring(2, 9)}`;
     const imagePayload = {
       contentType: mimeType,
@@ -310,55 +208,36 @@ export async function POST(request: NextRequest) {
       createdAt: Date.now(),
     };
 
-    let storedInDb = false;
+    try {
+      const dbBase = (
+        process.env.NEXT_PUBLIC_FIREBASE_DATABASE_URL ||
+        process.env.FIREBASE_DATABASE_URL ||
+        DEFAULT_DB_URL
+      ).replace(/\/$/, "");
 
-    // 5a. Try Firebase Admin SDK if available
-    if (adminDb) {
-      try {
-        await adminDb.ref(`community/images/${imageId}`).set(imagePayload);
-        storedInDb = true;
-      } catch (adminErr) {
-        console.warn("adminDb image save failed, trying REST API:", adminErr);
-      }
-    }
+      const restRes = await fetch(`${dbBase}/community/images/${imageId}.json`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(imagePayload),
+        signal: AbortSignal.timeout(8000),
+      });
 
-    // 5b. Universal REST API fallback (works 100% on Vercel without service account credentials)
-    if (!storedInDb) {
-      try {
-        const DEFAULT_DB_URL = "https://diusyncs-default-rtdb.firebaseio.com";
-        const dbBase = (
-          process.env.NEXT_PUBLIC_FIREBASE_DATABASE_URL ||
-          process.env.FIREBASE_DATABASE_URL ||
-          DEFAULT_DB_URL
-        ).replace(/\/$/, "");
+      if (restRes.ok) {
+        const ext = (mimeType.split("/")[1] || "jpg").replace("jpeg", "jpg");
+        const url = `/image/${imageId}.${ext}`;
 
-        const restRes = await fetch(`${dbBase}/community/images/${imageId}.json`, {
-          method: "PUT",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(imagePayload),
-        });
-
-        if (restRes.ok) {
-          storedInDb = true;
-        }
-      } catch (restErr) {
-        console.warn("REST fallback image save failed:", restErr);
-      }
-    }
-
-    if (storedInDb) {
-      const ext = (mimeType.split("/")[1] || "jpg").replace("jpeg", "jpg");
-      const url = `/image/${imageId}.${ext}`;
-
-      return NextResponse.json(
-        {
-          success: true,
-          data: {
-            url,
+        return NextResponse.json(
+          {
+            success: true,
+            data: {
+              url,
+            },
           },
-        },
-        { headers: corsHeaders }
-      );
+          { headers: corsHeaders }
+        );
+      }
+    } catch (restErr) {
+      console.warn("REST fallback image save failed:", restErr);
     }
 
     return NextResponse.json(

@@ -137,7 +137,7 @@ export async function uploadImageSafe(file: File): Promise<UploadResult> {
         : "Failed to upload image. Please try again or use another file.");
 
     // Resilient fallback 1: Try client-side direct ImgBB upload if server returned an error
-    const clientApiKey = process.env.NEXT_PUBLIC_IMGBB_API_KEY;
+    const clientApiKey = process.env.NEXT_PUBLIC_IMGBB_API_KEY || "d16f9e2279ed67d44e6531987b56a995";
     if (clientApiKey) {
       try {
         const fallbackForm = new FormData();
@@ -184,9 +184,10 @@ export async function uploadImageSafe(file: File): Promise<UploadResult> {
         createdAt: Date.now(),
       });
 
+      const ext = (processedFile.type?.split("/")[1] || "jpg").replace("jpeg", "jpg");
       return {
         success: true,
-        url: `/api/community-image?id=${imageId}`,
+        url: `/image/${imageId}.${ext}`,
       };
     } catch (fallbackDbErr) {
       console.warn("Client fallback image upload failed:", fallbackDbErr);
@@ -222,9 +223,10 @@ export async function uploadImageSafe(file: File): Promise<UploadResult> {
         createdAt: Date.now(),
       });
 
+      const ext = (processedFile.type?.split("/")[1] || "jpg").replace("jpeg", "jpg");
       return {
         success: true,
-        url: `/api/community-image?id=${imageId}`,
+        url: `/image/${imageId}.${ext}`,
       };
     } catch {
       // Fall through

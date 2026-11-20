@@ -48,12 +48,10 @@ function ContributorAvatar({ name, imageUrl }: { name: string; imageUrl?: string
   return (
     <div className="relative h-12 w-12 rounded-full overflow-hidden border border-[var(--bd)] bg-[var(--sub)] shrink-0 flex items-center justify-center select-none">
       {currentSrc && !hasError ? (
-        <Image
+        <img
           src={currentSrc}
-          alt={name}
-          fill
-          className="object-cover"
-          unoptimized
+          alt=""
+          className="h-full w-full object-cover"
           onError={() => {
             if (currentSrc.startsWith("/image/")) {
               const filename = currentSrc.replace("/image/", "");
@@ -169,7 +167,10 @@ export function ContributorsPanel() {
     setCropperOpen(true);
   };
 
-  const handleCropComplete = async (croppedFile: File) => {
+  const handleCropComplete = async (croppedFile: File, previewUrl?: string) => {
+    if (previewUrl) {
+      setFormData((prev) => ({ ...prev, imageUrl: previewUrl }));
+    }
     setUploadingImage(true);
     try {
       const res = await uploadImageSafe(croppedFile);
@@ -521,10 +522,24 @@ export function ContributorsPanel() {
                     <div className="relative h-11 w-11 rounded-xl border border-[var(--bd)] overflow-hidden shrink-0 bg-[var(--sub)] flex items-center justify-center">
                       <img
                         src={normalizeMediaUrl(formData.imageUrl)}
-                        alt="Contributor Preview"
+                        alt=""
                         className="h-full w-full object-cover relative z-10"
                         onError={(e) => {
                           const target = e.currentTarget as HTMLImageElement;
+                          const src = target.src;
+                          if (src.includes("/image/")) {
+                            const filename = src.split("/image/")[1];
+                            const parts = filename.split(".");
+                            const id = parts[0];
+                            const ext = parts[1] || "jpg";
+                            if (id.length <= 16 && !id.startsWith("community_")) {
+                              const fallbackUrl = `https://i.ibb.co/${id}/image.${ext}`;
+                              if (target.src !== fallbackUrl) {
+                                target.src = fallbackUrl;
+                                return;
+                              }
+                            }
+                          }
                           // If masked URL failed, fall back to direct raw URL
                           if (formData.imageUrl.includes("ibb.co") && target.src.includes("/api/image?url=")) {
                             try {
