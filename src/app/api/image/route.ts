@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { createFallbackImageResponse } from "@/lib/fallback-image";
 
 export const maxDuration = 30;
 
@@ -13,7 +14,7 @@ export async function GET(req: NextRequest) {
   const targetUrl = searchParams.get("url");
 
   if (!targetUrl) {
-    return new NextResponse("Image URL parameter is required", { status: 400 });
+    return createFallbackImageResponse("Image URL Required", "Image URL parameter is required");
   }
 
   // Safety check: ensure target is an authentic http/https URL
@@ -21,10 +22,10 @@ export async function GET(req: NextRequest) {
   try {
     parsed = new URL(targetUrl);
     if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
-      return new NextResponse("Invalid protocol", { status: 400 });
+      return createFallbackImageResponse("Invalid Protocol", "Only HTTP and HTTPS image protocols are supported");
     }
   } catch {
-    return new NextResponse("Invalid URL format", { status: 400 });
+    return createFallbackImageResponse("Invalid URL", "The requested image URL format is invalid");
   }
 
   // Redirect to clean vanity path if target is an ImgBB URL

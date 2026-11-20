@@ -88,7 +88,7 @@ export function LeadCard({ person }: LeadCardProps) {
                   }
                 }
               }
-              setImageError(true);
+              setCurrentSrc("/fallback-avatar.svg");
             }}
             unoptimized
           />

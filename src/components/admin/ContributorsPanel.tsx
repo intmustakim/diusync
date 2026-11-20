@@ -66,7 +66,7 @@ function ContributorAvatar({ name, imageUrl }: { name: string; imageUrl?: string
                 }
               }
             }
-            setHasError(true);
+            setCurrentSrc("/fallback-avatar.svg");
           }}
         />
       ) : (
@@ -550,7 +550,7 @@ export function ContributorsPanel() {
                               }
                             } catch {}
                           }
-                          target.style.display = "none";
+                          target.src = "/fallback-avatar.svg";
                         }}
                       />
                       <span className="font-bold text-xs text-[var(--fg)] select-none absolute z-0">

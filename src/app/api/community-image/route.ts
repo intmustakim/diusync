@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { createFallbackImageResponse } from "@/lib/fallback-image";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 30;
@@ -10,13 +11,13 @@ export async function GET(req: NextRequest) {
   const id = searchParams.get("id");
 
   if (!id) {
-    return new NextResponse("Image ID is required", { status: 400 });
+    return createFallbackImageResponse("Image ID Required", "No image identifier was provided");
   }
 
   // Sanitize id: only allow alphanumeric, underscores, hyphens
   const cleanId = id.replace(/[^a-zA-Z0-9_-]/g, "");
   if (!cleanId) {
-    return new NextResponse("Invalid Image ID", { status: 400 });
+    return createFallbackImageResponse("Invalid Image ID", "The provided image ID contains unsupported characters");
   }
 
   try {
@@ -35,12 +36,12 @@ export async function GET(req: NextRequest) {
     });
 
     if (!res.ok) {
-      return new NextResponse("Image not found", { status: 404 });
+      return createFallbackImageResponse("Image Not Found", "The requested community image was not found or has expired");
     }
 
     const item = await res.json();
     if (!item || !item.data) {
-      return new NextResponse("Image not found", { status: 404 });
+      return createFallbackImageResponse("Image Not Found", "The requested community image was not found or has expired");
     }
 
     const contentType = item.contentType || "image/jpeg";
@@ -57,6 +58,6 @@ export async function GET(req: NextRequest) {
     });
   } catch (err: any) {
     console.error("Community image fetch error:", err);
-    return new NextResponse("Internal server error", { status: 500 });
+    return createFallbackImageResponse("Image Unavailable", "Unable to load the requested image at this time");
   }
 }

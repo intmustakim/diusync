@@ -73,7 +73,7 @@ export function PersonCard({ person }: PersonCardProps) {
                     }
                   }
                 }
-                setImageError(true);
+                setCurrentSrc("/fallback-avatar.svg");
               }}
               unoptimized
             />
