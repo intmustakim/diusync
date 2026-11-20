@@ -681,13 +681,21 @@ export function MyRoutineView({
               const dayClasses = classesByDay[i] || [];
               const isToday = item.isToday;
               return (
-                <button
-                  type="button"
-                  key={item.name}
+                <div
+                  key={`${item.name}-${item.dayNumber}`}
+                  role="button"
+                  tabIndex={0}
                   className={cn("wd", isToday && "td")}
                   onClick={() => {
                     setSelectedDayIndex(i);
                     setMode("daily");
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      setSelectedDayIndex(i);
+                      setMode("daily");
+                    }
                   }}
                 >
                   <div className="h">
@@ -723,7 +731,7 @@ export function MyRoutineView({
                       Day off
                     </div>
                   )}
-                </button>
+                </div>
               );
             })}
           </div>

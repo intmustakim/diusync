@@ -261,7 +261,7 @@ display:grid;gap:12px;margin-top:24px
 }
 
 .my-routine-page .wd {
-display:flex;flex-direction:column;gap:12px;padding:18px;border:1px solid var(--bd);border-radius:18px;background:var(--card);text-align:left;color:var(--fg);transition:border-color .2s
+display:flex;flex-direction:column;gap:12px;padding:18px;border:1px solid var(--bd);border-radius:18px;background:var(--card);text-align:left;color:var(--fg);transition:border-color .2s;cursor:pointer;width:100%;box-sizing:border-box
 }
 
 .my-routine-page .wd:hover {
@@ -272,7 +272,7 @@ border-color:var(--fg)
 }
 
 .my-routine-page .wd .h {
-display:flex;justify-content:space-between;align-items:baseline
+display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px
 }
 
 .my-routine-page .wd .h b {

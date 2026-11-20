@@ -184,18 +184,16 @@ export function useDbValue<T>(path: string | null): {
   const [data, setData] = useState<T | null>(() => cachedVal);
   const [loading, setLoading] = useState<boolean>(() => !cachedVal && !!path);
   const [error, setError] = useState<string | null>(null);
-  const prevPathRef = useRef<string | null>(path);
+  const [prevPath, setPrevPath] = useState<string | null>(path);
 
-  // Synchronously compute loading state if path changes to avoid 1-frame skeleton disappearance
-  const isPathChanged = prevPathRef.current !== path;
-  if (isPathChanged) {
-    prevPathRef.current = path;
+  // Synchronously sync state during render if path changes to avoid 1-frame tearing/stale data
+  if (path !== prevPath) {
+    setPrevPath(path);
+    const freshCached = path ? getDbCache<T>(path) : null;
+    setData(freshCached);
+    setLoading(!freshCached && !!path);
+    setError(null);
   }
-
-  const freshCached = isPathChanged && path ? getDbCache<T>(path) : null;
-  const actualLoading = isPathChanged ? (!freshCached && !!path) : loading;
-  const actualData = isPathChanged ? freshCached : data;
-  const actualError = isPathChanged ? null : error;
 
   useEffect(() => {
     if (!path) {
@@ -266,7 +264,7 @@ export function useDbValue<T>(path: string | null): {
     };
   }, [path]);
 
-  return { data: actualData, loading: actualLoading, error: actualError };
+  return { data, loading, error };
 }
 
 export function useSiteConfig(): { config: SiteConfig; loading: boolean; error: string | null } {

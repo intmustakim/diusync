@@ -17,6 +17,7 @@ import {
   Code2,
 } from "lucide-react";
 import { usePersonalization } from "@/hooks/use-personalization";
+import "@/components/home/home-v2.css";
 
 const SERVICES = [
   {
@@ -90,50 +91,53 @@ export function HomeSkeleton({
       aria-busy="true"
       aria-label="Loading DIU Sync Homepage"
     >
-      {/* 1. HERO SECTION matching exact .hero grid layout in globals.css */}
-      <div className="w hero">
-        {/* Daffodil International University Tag */}
-        <span className="tag">
-          <i />
-          Daffodil International University
-        </span>
+      {/* 1. HERO SECTION matching exact .hm-hero layout in home-v2.css */}
+      <div className="w">
+        <div className="hm-hero">
+          {/* DIU Pill Badge */}
+          <span className="hm-pill">
+            <i />
+            Daffodil International University
+          </span>
 
-        {/* Display Heading matching clamp typography and breakpoints with sleek shimmering bars */}
-        <h1 className="d select-none">
-          <div className="flex flex-col gap-3 my-2">
-            <div className="h-10 sm:h-14 md:h-16 w-4/5 max-w-[480px] rounded-2xl skeleton-box" />
-            <div className="h-10 sm:h-14 md:h-16 w-3/5 max-w-[340px] rounded-2xl skeleton-box" />
-          </div>
-        </h1>
+          {/* Heading and Subtitle matching .hm-hero-top */}
+          <div className="hm-hero-top">
+            <h1>
+              <span className="hm-h1-1">
+                <div className="h-10 sm:h-14 md:h-16 w-4/5 max-w-[480px] rounded-2xl skeleton-box" />
+              </span>
+              <span className="hm-h1-2 mt-2">
+                <div className="h-10 sm:h-14 md:h-16 w-3/5 max-w-[340px] rounded-2xl skeleton-box" />
+              </span>
+            </h1>
 
-        {/* Subtitle matching .sub clamp text */}
-        <div className="sub select-none">
-          <div className="flex flex-col gap-2 mb-2">
-            <div className="h-4 w-full max-w-[320px] rounded-md skeleton-box" />
-            <div className="h-4 w-4/5 max-w-[240px] rounded-md skeleton-box" />
-          </div>
-        </div>
-
-        {/* Search Command Box matching .cmd in globals.css */}
-        <div className="cmd" role="search">
-          {/* Segmented Switcher */}
-          {isExamEnabled && (
-            <div className="seg" role="tablist">
-              <div className="h-9 flex-1 rounded-[10px] bg-[var(--card)] shadow-xs flex items-center justify-center">
-                <div className="h-3.5 w-24 rounded-md skeleton-box" />
-              </div>
-              <div className="h-9 flex-1 rounded-[10px] flex items-center justify-center opacity-40">
-                <div className="h-3.5 w-24 rounded-md skeleton-box" />
+            <div className="hm-sub select-none">
+              <div className="flex flex-col gap-2">
+                <div className="h-4 w-full max-w-[320px] rounded-md skeleton-box" />
+                <div className="h-4 w-4/5 max-w-[240px] rounded-md skeleton-box" />
               </div>
             </div>
-          )}
+          </div>
 
-          {/* Search Row matching .row layout in globals.css */}
-          <div className="relative">
-            <div className="row">
+          {/* Search Box matching .hm-find and .hm-row */}
+          <div className="hm-find" role="search">
+            {/* Segmented Switcher */}
+            {isExamEnabled && (
+              <div className="seg" role="tablist">
+                <div className="h-9 flex-1 rounded-[10px] bg-[var(--card)] shadow-xs flex items-center justify-center">
+                  <div className="h-3.5 w-24 rounded-md skeleton-box" />
+                </div>
+                <div className="h-9 flex-1 rounded-[10px] flex items-center justify-center opacity-40">
+                  <div className="h-3.5 w-24 rounded-md skeleton-box" />
+                </div>
+              </div>
+            )}
+
+            {/* Inputs Row matching .hm-row */}
+            <div className="hm-row">
               {/* Department Dropdown Placeholder */}
-              <div className="dp min-w-[220px]">
-                <div className="h-[48px] rounded-[12px] bg-[var(--fld)] border border-[var(--fbd)] flex items-center px-3.5 gap-2.5">
+              <div className="hm-sel">
+                <div className="h-[58px] rounded-[18px] bg-[var(--sub)] border border-transparent flex items-center px-4 gap-2.5">
                   <Building2 className="w-4 h-4 text-[var(--mut)] shrink-0 opacity-40" strokeWidth={1.7} />
                   <div className="h-3.5 w-32 rounded-md skeleton-box" />
                   <ChevronDown className="w-4 h-4 text-[var(--mut)] ml-auto shrink-0 opacity-30" strokeWidth={1.7} />
@@ -141,119 +145,149 @@ export function HomeSkeleton({
               </div>
 
               {/* Search Input Placeholder */}
-              <div className="fl q">
+              <div className="hm-q">
                 <Search className="i opacity-40" strokeWidth={1.7} />
                 <div className="h-3.5 w-44 rounded-md skeleton-box" />
               </div>
 
               {/* Submit Button Placeholder */}
-              <div className="btn p pointer-events-none opacity-90 shrink-0 flex items-center justify-center gap-2">
-                <div className="h-3.5 w-20 rounded-md bg-white/40 dark:bg-white/40 bg-black/20" />
+              <div className="hm-go pointer-events-none opacity-90">
+                <span className="hm-go-tx">
+                  <div className="h-3.5 w-20 rounded-md bg-white/40 dark:bg-white/40 bg-black/20" />
+                </span>
                 <ArrowRight className="i opacity-80" strokeWidth={1.7} />
               </div>
             </div>
-          </div>
 
-          {/* Quick Batch Chips */}
-          <div className="chips" id="ch">
-            <span>Batch</span>
-            {[1, 2, 3, 4, 5, 6].map((i) => (
-              <div key={i} className="chip flex items-center justify-center">
-                <div className="h-3 w-5 rounded skeleton-box" />
+            {/* Quick Batch Chips matching .hm-meta and .hm-b */}
+            <div className="hm-meta">
+              <span className="l">Batch</span>
+              {[1, 2, 3, 4, 5, 6].map((i) => (
+                <div key={i} className="hm-b flex items-center justify-center">
+                  <div className="h-3 w-6 rounded skeleton-box" />
+                </div>
+              ))}
+            </div>
+
+            {/* Personalization Anchor (if routine saved) */}
+            {savedRoutine?.batch ? (
+              <div className="my pointer-events-none opacity-80">
+                <GraduationCap className="i opacity-60" strokeWidth={1.7} />
+                <span className="mt">
+                  <small className="opacity-60">Jump to my routine</small>
+                  <b>
+                    Batch {savedRoutine.batch} · Section {savedRoutine.section?.replace("-", " ")}
+                  </b>
+                </span>
+                <span className="st opacity-60">
+                  <Bookmark className="i" strokeWidth={1.7} />
+                  Saved in this browser
+                </span>
+                <ArrowRight className="i opacity-60" strokeWidth={1.7} />
               </div>
-            ))}
-            <span className="hint">
-              <div className="h-3 w-40 rounded skeleton-box" />
-            </span>
+            ) : savedTeacher?.initials ? (
+              <div className="my pointer-events-none opacity-80">
+                <GraduationCap className="i opacity-60" strokeWidth={1.7} />
+                <span className="mt">
+                  <small className="opacity-60">Jump to my profile</small>
+                  <b>Teacher {savedTeacher.initials}</b>
+                </span>
+                <span className="st opacity-60">
+                  <Bookmark className="i" strokeWidth={1.7} />
+                  Saved in this browser
+                </span>
+                <ArrowRight className="i opacity-60" strokeWidth={1.7} />
+              </div>
+            ) : null}
           </div>
 
-          {/* Personalization Anchor (if routine saved) */}
-          {savedRoutine?.batch ? (
-            <div className="my pointer-events-none opacity-80">
-              <GraduationCap className="i opacity-60" strokeWidth={1.7} />
-              <span className="mt">
-                <small className="opacity-60">Jump to my routine</small>
-                <b>
-                  Batch {savedRoutine.batch} · Section {savedRoutine.section?.replace("-", " ")}
-                </b>
-              </span>
-              <span className="st opacity-60">
-                <Bookmark className="i" strokeWidth={1.7} />
-                Saved in this browser
-              </span>
-              <ArrowRight className="i opacity-60" strokeWidth={1.7} />
+          {/* Stats Bar matching .hm-st */}
+          <div className="hm-st select-none">
+            <div>
+              <b className="flex items-center justify-center">
+                <div className="h-10 min-[700px]:h-14 w-14 rounded-xl skeleton-box" />
+              </b>
+              <span>Departments</span>
             </div>
-          ) : savedTeacher?.initials ? (
-            <div className="my pointer-events-none opacity-80">
-              <GraduationCap className="i opacity-60" strokeWidth={1.7} />
-              <span className="mt">
-                <small className="opacity-60">Jump to my profile</small>
-                <b>Teacher {savedTeacher.initials}</b>
-              </span>
-              <span className="st opacity-60">
-                <Bookmark className="i" strokeWidth={1.7} />
-                Saved in this browser
-              </span>
-              <ArrowRight className="i opacity-60" strokeWidth={1.7} />
+            <div>
+              <b className="flex items-center justify-center">
+                <div className="h-10 min-[700px]:h-14 w-16 rounded-xl skeleton-box" />
+              </b>
+              <span>Batches</span>
             </div>
-          ) : null}
+            <div>
+              <b className="flex items-center justify-center">
+                <div className="h-10 min-[700px]:h-14 w-20 rounded-xl skeleton-box" />
+              </b>
+              <span>Sections</span>
+            </div>
+          </div>
+
+          {/* Browse all batches link matching .hm-brw */}
+          <div className="hm-brw">
+            <div className="inline-flex items-center gap-2 pb-0.5 opacity-50">
+              <div className="h-3.5 w-60 rounded skeleton-box" />
+              <ArrowRight className="i" strokeWidth={1.7} />
+            </div>
+          </div>
         </div>
       </div>
 
-      {/* 2. STATS BAR matching .stats in globals.css */}
-      <div className="w" style={{ textAlign: "center" }}>
-        <div className="stats select-none">
-          <div>
-            <b className="d flex items-center">
-              <div className="h-10 min-[700px]:h-14 w-14 rounded-xl skeleton-box" />
-            </b>
-            <span>Departments</span>
-          </div>
-          <div>
-            <b className="d flex items-center">
-              <div className="h-10 min-[700px]:h-14 w-16 rounded-xl skeleton-box" />
-            </b>
-            <span>Batches</span>
-          </div>
-          <div>
-            <b className="d flex items-center">
-              <div className="h-10 min-[700px]:h-14 w-20 rounded-xl skeleton-box" />
-            </b>
-            <span>Sections</span>
-          </div>
-        </div>
-
-        <div className="inline-flex items-center gap-2 mt-5 border-b border-[var(--fg)] pb-0.5 opacity-50">
-          <div className="h-3.5 w-60 rounded skeleton-box" />
-          <ArrowRight className="i" strokeWidth={1.7} />
-        </div>
-      </div>
-
-      {/* 3. QUICK SERVICES GRID matching #tools in globals.css */}
-      <section id="tools">
+      {/* 2. PROMOTION SECTION SKELETON matching .diu-promo-section */}
+      <section className="sp diu-promo-section" aria-label="Sponsored Preview">
         <div className="w">
-          <div className="hd">
+          <article className="ad diu-promo-card">
+            <div className="ad-media diu-promo-media">
+              <span className="ph diu-promo-ph skeleton-box flex items-center justify-center" aria-hidden="true">
+                <div className="w-16 h-16 rounded-2xl skeleton-box opacity-30" />
+              </span>
+              <span className="spb diu-promo-spb">
+                <i />
+                <div className="h-3 w-16 rounded skeleton-box" />
+              </span>
+            </div>
+            <div className="ad-body diu-promo-body">
+              <div className="ad-top diu-promo-top">
+                <span className="ad-brand diu-promo-brand">
+                  <i />
+                  <div className="h-3.5 w-20 rounded skeleton-box" />
+                </span>
+                <span className="ad-adv diu-promo-adv opacity-50">
+                  <div className="h-3.5 w-28 rounded skeleton-box" />
+                </span>
+              </div>
+              <div className="h-6 w-3/4 max-w-[400px] rounded-lg skeleton-box my-3" />
+              <div className="h-10 w-28 rounded-xl skeleton-box" />
+            </div>
+          </article>
+        </div>
+      </section>
+
+      {/* 3. QUICK SERVICES GRID matching .hm-sec and .hm-tools */}
+      <section className="hm-sec" id="tools">
+        <div className="w">
+          <div className="hm-sh">
             <div>
               <h2>What do you need today?</h2>
               <p>Hand notes, teacher directories, campus transport and student utilities, all in one place.</p>
             </div>
-            <span className="u opacity-60">Explore all tools</span>
+            <span className="ex opacity-60">Explore all tools</span>
           </div>
 
-          <div className="sv">
+          <div className="hm-tools">
             {SERVICES.map((s, idx) => {
               const Icon = s.icon;
               return (
                 <div
                   key={idx}
-                  className="rounded-[18px] border border-[var(--bd)] bg-[var(--card)] p-[22px] max-[699px]:p-[14px] max-[699px]:rounded-[16px] flex flex-col justify-between min-h-[175px]"
+                  className="hm-t flex flex-col justify-between"
                 >
                   <div>
-                    <div className="top flex justify-between items-start mb-6 max-[699px]:mb-4">
-                      <span className="ic w-11 h-11 max-[699px]:w-[38px] max-[699px]:h-[38px] rounded-[12px] skeleton-box grid place-items-center text-[var(--fg)] opacity-70">
+                    <div className="hm-ti">
+                      <span className="ic skeleton-box grid place-items-center opacity-70">
                         <Icon className="i" strokeWidth={1.7} />
                       </span>
-                      <span className="go w-8 h-8 max-[699px]:w-7 max-[699px]:h-7 rounded-full border border-[var(--bd)] grid place-items-center text-[var(--mut)] opacity-40">
+                      <span className="go grid place-items-center opacity-40">
                         <ArrowUpRight className="i" strokeWidth={1.7} />
                       </span>
                     </div>
@@ -261,7 +295,7 @@ export function HomeSkeleton({
                     <div className="h-3.5 w-full rounded skeleton-box mb-1.5" />
                     <div className="h-3.5 w-3/4 rounded skeleton-box" />
                   </div>
-                  <div className="tg flex flex-wrap gap-1.5 pt-4 max-[699px]:pt-3">
+                  <div className="hm-tg">
                     {s.tags.map((_, ti) => (
                       <div
                         key={ti}
