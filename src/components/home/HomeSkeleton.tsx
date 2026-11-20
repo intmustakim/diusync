@@ -234,25 +234,25 @@ export function HomeSkeleton({
       </div>
 
       {/* 2. PROMOTION SECTION SKELETON matching .diu-promo-section */}
-      <section className="sp diu-promo-section" aria-label="Sponsored Preview">
+      <section className="diu-promo-section" aria-label="Sponsored Preview">
         <div className="w">
-          <article className="ad diu-promo-card">
-            <div className="ad-media diu-promo-media">
-              <span className="ph diu-promo-ph skeleton-box flex items-center justify-center" aria-hidden="true">
+          <article className="diu-promo-card">
+            <div className="diu-promo-media">
+              <span className="diu-promo-ph skeleton-box flex items-center justify-center" aria-hidden="true">
                 <div className="w-16 h-16 rounded-2xl skeleton-box opacity-30" />
               </span>
-              <span className="spb diu-promo-spb">
+              <span className="diu-promo-spb">
                 <i />
                 <div className="h-3 w-16 rounded skeleton-box" />
               </span>
             </div>
-            <div className="ad-body diu-promo-body">
-              <div className="ad-top diu-promo-top">
-                <span className="ad-brand diu-promo-brand">
+            <div className="diu-promo-body">
+              <div className="diu-promo-top">
+                <span className="diu-promo-brand">
                   <i />
                   <div className="h-3.5 w-20 rounded skeleton-box" />
                 </span>
-                <span className="ad-adv diu-promo-adv opacity-50">
+                <span className="diu-promo-adv opacity-50">
                   <div className="h-3.5 w-28 rounded skeleton-box" />
                 </span>
               </div>

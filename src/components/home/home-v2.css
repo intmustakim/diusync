@@ -653,22 +653,19 @@
 }
 
 /* ==========================================================================
-   SPONSORED PROMOTION CARD SECTION (EXACT 1:1 MATCH OF USER HTML FILE)
-   Supports both .ad / .sp and adblock-immune .diu-promo-*
+   SPONSORED PROMOTION CARD SECTION
+   Strictly scoped under .diu-promo-* to prevent cross-page CSS leakage
    ========================================================================== */
-.sp,
 .diu-promo-section {
   padding: 64px 0;
 }
 
 @media (min-width: 700px) {
-  .sp,
   .diu-promo-section {
     padding: 96px 0;
   }
 }
 
-.ad,
 .diu-promo-card {
   position: relative;
   border: 1px solid var(--bd);
@@ -678,13 +675,11 @@
   transition: border-color .25s, box-shadow .25s, transform .25s;
 }
 
-.ad:hover,
 .diu-promo-card:hover {
   border-color: var(--fg);
   box-shadow: 0 30px 60px -36px rgba(0, 0, 0, .5);
 }
 
-.ad-media,
 .diu-promo-media {
   position: relative;
   display: block;
@@ -695,16 +690,12 @@
 }
 
 @media (min-width: 700px) {
-  .ad-media,
   .diu-promo-media {
     aspect-ratio: 8/3;
   }
 }
 
-.ad-media img,
 .diu-promo-media img,
-.ad-media .ph,
-.diu-promo-media .ph,
 .diu-promo-ph {
   position: absolute;
   inset: 0;
@@ -714,22 +705,16 @@
   transition: transform .8s cubic-bezier(.2, .7, .2, 1);
 }
 
-.ad:hover .ad-media img,
 .diu-promo-card:hover .diu-promo-media img,
-.ad:hover .ad-media .ph,
 .diu-promo-card:hover .diu-promo-ph {
   transform: scale(1.025);
 }
 
-.ad-media .ph,
-.diu-promo-media .ph,
 .diu-promo-ph {
   display: grid;
   place-items: center;
 }
 
-.ad-media .ph svg,
-.diu-promo-media .ph svg,
 .diu-promo-ph svg {
   width: clamp(96px, 22%, 210px);
   height: auto;
@@ -737,8 +722,6 @@
   opacity: .92;
 }
 
-.ad-media .ph small,
-.diu-promo-media .ph small,
 .diu-promo-ph small {
   position: absolute;
   right: 16px;
@@ -748,7 +731,6 @@
   color: var(--mut);
 }
 
-.spb,
 .diu-promo-spb {
   position: absolute;
   left: 16px;
@@ -768,7 +750,6 @@
   z-index: 3;
 }
 
-.spb i,
 .diu-promo-spb i {
   width: 6px;
   height: 6px;
@@ -776,7 +757,6 @@
   background: var(--mut);
 }
 
-.ad-body,
 .diu-promo-body {
   display: grid !important;
   gap: 18px 28px;
@@ -784,7 +764,6 @@
 }
 
 @media (min-width: 700px) {
-  .ad-body,
   .diu-promo-body {
     grid-template-columns: 1fr auto !important;
     align-items: end;
@@ -792,7 +771,6 @@
   }
 }
 
-.ad-top,
 .diu-promo-top {
   display: flex !important;
   align-items: center;
@@ -801,13 +779,11 @@
 }
 
 @media (min-width: 700px) {
-  .ad-top,
   .diu-promo-top {
     grid-column: 1 / -1;
   }
 }
 
-.ad-brand,
 .diu-promo-brand {
   display: inline-flex !important;
   align-items: center;
@@ -823,7 +799,6 @@
   color: var(--fg);
 }
 
-.ad-brand i,
 .diu-promo-brand i {
   width: 7px;
   height: 7px;
@@ -831,7 +806,6 @@
   background: var(--fg);
 }
 
-.ad-adv,
 .diu-promo-adv {
   display: inline-flex !important;
   align-items: center;
@@ -844,7 +818,6 @@
   transition: color .15s, border-color .15s;
 }
 
-.ad-adv svg,
 .diu-promo-adv svg {
   width: 15px;
   height: 15px;
@@ -856,13 +829,11 @@
   flex: none;
 }
 
-.ad-adv:hover,
 .diu-promo-adv:hover {
   color: var(--fg);
   border-color: var(--fg);
 }
 
-.ad-title,
 .diu-promo-title {
   display: block !important;
   font: 800 clamp(26px, 5.2vw, 44px) / 1.04 "Bricolage Grotesque", Geist, sans-serif !important;
@@ -872,7 +843,6 @@
   margin: 0;
 }
 
-.ad-cta,
 .diu-promo-cta {
   display: inline-flex !important;
   align-items: center;
@@ -891,7 +861,6 @@
   text-decoration: none !important;
 }
 
-.ad-cta svg,
 .diu-promo-cta svg {
   width: 18px;
   height: 18px;
@@ -904,27 +873,22 @@
   transition: transform .25s;
 }
 
-.ad-cta:hover,
 .diu-promo-cta:hover {
   opacity: .9;
 }
 
-.ad-cta:hover svg,
 .diu-promo-cta:hover svg {
   transform: translate(3px, -3px);
 }
 
-.ad-cta:active,
 .diu-promo-cta:active {
   transform: scale(.98);
 }
 
 @media (max-width: 699px) {
-  .ad-cta,
   .diu-promo-cta {
     width: 100% !important;
   }
-  .ad,
   .diu-promo-card {
     border-radius: 24px;
   }

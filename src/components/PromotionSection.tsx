@@ -26,11 +26,11 @@ export function PromotionSection({
   const showImage = Boolean(normalizedImageUrl && !imageFailed);
 
   return (
-    <section className="sp diu-promo-section" aria-label="Sponsored">
+    <section className="diu-promo-section" aria-label="Sponsored">
       <div className="w">
-        <article className="ad diu-promo-card">
+        <article className="diu-promo-card">
           <a
-            className="ad-media diu-promo-media"
+            className="diu-promo-media"
             href={targetLink}
             target="_blank"
             rel="sponsored noopener"
@@ -47,7 +47,7 @@ export function PromotionSection({
                 onError={() => setImageFailed(true)}
               />
             ) : (
-              <span className="ph diu-promo-ph" aria-hidden="true">
+              <span className="diu-promo-ph" aria-hidden="true">
                 <svg viewBox="150 150 720 720" fill="currentColor">
                   <path
                     fillRule="evenodd"
@@ -72,19 +72,19 @@ export function PromotionSection({
                 <small>Banner area · 1200 × 450</small>
               </span>
             )}
-            <span className="spb diu-promo-spb">
+            <span className="diu-promo-spb">
               <i />
               {badgeText}
             </span>
           </a>
 
-          <div className="ad-body diu-promo-body">
-            <div className="ad-top diu-promo-top">
-              <span className="ad-brand diu-promo-brand">
+          <div className="diu-promo-body">
+            <div className="diu-promo-top">
+              <span className="diu-promo-brand">
                 <i />
                 {brandName}
               </span>
-              <Link className="ad-adv diu-promo-adv" href="/promotion">
+              <Link className="diu-promo-adv" href="/promotion">
                 <svg
                   className="i"
                   viewBox="0 0 24 24"
@@ -100,10 +100,10 @@ export function PromotionSection({
               </Link>
             </div>
 
-            <h3 className="ad-title diu-promo-title">{headline}</h3>
+            <h3 className="diu-promo-title">{headline}</h3>
 
             <a
-              className="ad-cta diu-promo-cta"
+              className="diu-promo-cta"
               href={targetLink}
               target="_blank"
               rel="sponsored noopener"

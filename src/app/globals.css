@@ -2014,9 +2014,12 @@ footer {
   overflow: hidden;
 }
 
-.fc .sp {
+.fc .sp,
+.fc span.sp {
   flex: 1;
   min-height: 14px;
+  padding: 0 !important;
+  margin: 0 !important;
 }
 
 .bt2 {
