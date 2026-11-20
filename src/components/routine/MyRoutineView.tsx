@@ -110,37 +110,31 @@ export function MyRoutineView({
     ];
   }, [hasSunday, hasFriday]);
 
-  // Compute dates for the current calendar week
+  // Rolling 6-day window: Today is ALWAYS at 3rd position (index 2)
+  // [-2, -1, 0, 1, 2, 3] -> (Today-2, Today-1, Today, Today+1, Today+2, Today+3)
   const weekDateItems = useMemo(() => {
     const now = new Date();
-    const currentDayJsIndex = now.getDay(); // 0: Sun, 1: Mon, ..., 6: Sat
+    const offsets = [-2, -1, 0, 1, 2, 3];
 
-    const firstDayName = weekDays[0].name;
-    let firstDayJsIndex = 1; // Mon
-    if (firstDayName === "Saturday") firstDayJsIndex = 6;
-    else if (firstDayName === "Sunday") firstDayJsIndex = 0;
+    return offsets.map((offset) => {
+      const dayDate = new Date(now);
+      dayDate.setDate(now.getDate() + offset);
+      dayDate.setHours(0, 0, 0, 0);
 
-    let diff = currentDayJsIndex - firstDayJsIndex;
-    if (diff < 0) diff += 7;
+      const name = dayDate.toLocaleDateString("en-US", { weekday: "long" });
+      const short = dayDate.toLocaleDateString("en-US", { weekday: "short" });
+      const isToday = offset === 0;
 
-    const firstDate = new Date(now);
-    firstDate.setDate(now.getDate() - diff);
-    firstDate.setHours(0, 0, 0, 0);
-
-    return weekDays.map((d, idx) => {
-      const dayDate = new Date(firstDate);
-      dayDate.setDate(firstDate.getDate() + idx);
-      const isToday = dayDate.toDateString() === now.toDateString();
       return {
-        name: d.name,
-        short: d.short,
+        name,
+        short,
         date: dayDate,
         dayNumber: dayDate.getDate(),
         monthShort: dayDate.toLocaleDateString("en-US", { month: "short" }),
         isToday,
       };
     });
-  }, [weekDays]);
+  }, []);
 
   const todayIndex = useMemo(
     () => weekDateItems.findIndex((d) => d.isToday),
@@ -148,17 +142,33 @@ export function MyRoutineView({
   );
 
   const [selectedDayIndex, setSelectedDayIndex] = useState<number>(() => {
-    const now = new Date();
-    const currentDayJsIndex = now.getDay();
-    const firstDayName = weekDays[0].name;
-    let firstDayJsIndex = 1;
-    if (firstDayName === "Saturday") firstDayJsIndex = 6;
-    else if (firstDayName === "Sunday") firstDayJsIndex = 0;
-    let diff = currentDayJsIndex - firstDayJsIndex;
-    if (diff < 0) diff += 7;
-    if (diff < weekDays.length) return diff;
-    return 0;
+    return todayIndex !== -1 ? todayIndex : 2;
   });
+
+  // Shortened mobile subtitle (e.g. "Dept of SWE")
+  const mobileSubtitle = useMemo(() => {
+    if (!subtitle) return "";
+    const lower = subtitle.toLowerCase();
+    if (lower.includes("software engineering") || departmentId?.toLowerCase() === "swe") {
+      return "Dept of SWE";
+    }
+    if (lower.includes("computer science") || departmentId?.toLowerCase() === "cse") {
+      return "Dept of CSE";
+    }
+    if (lower.includes("electrical") || departmentId?.toLowerCase() === "eee") {
+      return "Dept of EEE";
+    }
+    if (lower.includes("food") || departmentId?.toLowerCase() === "fnb" || departmentId?.toLowerCase() === "f-b") {
+      return "Dept of F&B";
+    }
+    if (lower.includes("tourism") || departmentId?.toLowerCase() === "thm") {
+      return "Dept of THM";
+    }
+    if (lower.startsWith("dept")) {
+      return subtitle.replace(/^dept\.?\s+of\s+/i, "Dept of ");
+    }
+    return subtitle;
+  }, [subtitle, departmentId]);
 
   // Group classes by each day of week
   const classesByDay = useMemo(() => {
@@ -353,7 +363,8 @@ export function MyRoutineView({
         <div className="top">
           <div>
             <span className="pill">
-              {subtitle}
+              <span className="pill-desktop">{subtitle}</span>
+              <span className="pill-mobile">{mobileSubtitle}</span>
               {semester ? ` · ${semester}` : ""}
               {isExam && examLabel ? ` · ${examLabel}` : ""}
             </span>

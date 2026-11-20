@@ -16,6 +16,22 @@ display:flex;justify-content:space-between;align-items:flex-start;gap:16px
 display:inline-flex;align-items:center;height:28px;padding:0 12px;border:1px solid var(--bd);border-radius:99px;background:var(--card);font-size:12.5px;font-weight:500
 }
 
+.my-routine-page .pill-desktop {
+  display: none;
+}
+.my-routine-page .pill-mobile {
+  display: inline;
+}
+
+@media (min-width: 640px) {
+  .my-routine-page .pill-desktop {
+    display: inline;
+  }
+  .my-routine-page .pill-mobile {
+    display: none;
+  }
+}
+
 .my-routine-page .ph h1 {
 font-family:"Bricolage Grotesque",Geist,sans-serif;font-weight:800;font-size:clamp(36px,8vw,64px);line-height:1;letter-spacing:-.045em;margin:14px 0 0
 }
