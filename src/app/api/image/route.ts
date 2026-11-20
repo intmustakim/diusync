@@ -27,6 +27,16 @@ export async function GET(req: NextRequest) {
     return new NextResponse("Invalid URL format", { status: 400 });
   }
 
+  // Redirect to clean vanity path if target is an ImgBB URL
+  const ibbMatch = targetUrl.match(/^https?:\/\/(?:i\.)?ibb\.co(?:\.com)?\/([a-zA-Z0-9_-]+)(?:\/([^/?#]+))?/i);
+  if (ibbMatch) {
+    const id = ibbMatch[1];
+    const filename = ibbMatch[2] || "";
+    const extMatch = filename.match(/\.([a-zA-Z0-9]+)$/);
+    const ext = extMatch ? extMatch[1].toLowerCase() : "jpg";
+    return NextResponse.redirect(new URL(`/image/${id}.${ext}`, req.url), { status: 307 });
+  }
+
   try {
     const upstreamRes = await fetch(targetUrl, {
       headers: {

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { adminDb } from "@/lib/firebase-admin";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+import { normalizeMediaUrl } from "@/lib/utils";
 
 export const maxDuration = 30;
 
@@ -184,15 +185,15 @@ export async function POST(request: NextRequest) {
 
         if (res.ok && data?.status === 200 && data.data?.url) {
           const rawUrl = data.data.url;
-          const maskedUrl = `/api/image?url=${encodeURIComponent(rawUrl)}`;
+          const cleanUrl = normalizeMediaUrl(rawUrl);
           return NextResponse.json(
             {
               success: true,
               data: {
-                url: maskedUrl,
-                display_url: maskedUrl,
+                url: cleanUrl,
+                display_url: cleanUrl,
                 raw_url: rawUrl,
-                thumb_url: data.data.thumb?.url ? `/api/image?url=${encodeURIComponent(data.data.thumb.url)}` : maskedUrl,
+                thumb_url: data.data.thumb?.url ? normalizeMediaUrl(data.data.thumb.url) : cleanUrl,
                 delete_url: data.data.delete_url,
               },
             },
@@ -220,15 +221,15 @@ export async function POST(request: NextRequest) {
 
         if (res2.ok && data2?.status === 200 && data2.data?.url) {
           const rawUrl = data2.data.url;
-          const maskedUrl = `/api/image?url=${encodeURIComponent(rawUrl)}`;
+          const cleanUrl = normalizeMediaUrl(rawUrl);
           return NextResponse.json(
             {
               success: true,
               data: {
-                url: maskedUrl,
-                display_url: maskedUrl,
+                url: cleanUrl,
+                display_url: cleanUrl,
                 raw_url: rawUrl,
-                thumb_url: data2.data.thumb?.url ? `/api/image?url=${encodeURIComponent(data2.data.thumb.url)}` : maskedUrl,
+                thumb_url: data2.data.thumb?.url ? normalizeMediaUrl(data2.data.thumb.url) : cleanUrl,
                 delete_url: data2.data.delete_url,
               },
             },
@@ -277,17 +278,17 @@ export async function POST(request: NextRequest) {
         const webData = await webRes.json();
         if (webData.status_code === 200 && webData.image?.url) {
           const rawUrl = (webData.image.url as string).replace("i.ibb.co.com", "i.ibb.co");
-          const maskedUrl = `/api/image?url=${encodeURIComponent(rawUrl)}`;
+          const cleanUrl = normalizeMediaUrl(rawUrl);
           return NextResponse.json(
             {
               success: true,
               data: {
-                url: maskedUrl,
-                display_url: maskedUrl,
+                url: cleanUrl,
+                display_url: cleanUrl,
                 raw_url: rawUrl,
                 thumb_url: webData.image.thumb?.url
-                  ? `/api/image?url=${encodeURIComponent(webData.image.thumb.url.replace("i.ibb.co.com", "i.ibb.co"))}`
-                  : maskedUrl,
+                  ? normalizeMediaUrl(webData.image.thumb.url.replace("i.ibb.co.com", "i.ibb.co"))
+                  : cleanUrl,
                 delete_url: webData.image.delete_url,
               },
             },
@@ -346,8 +347,8 @@ export async function POST(request: NextRequest) {
     }
 
     if (storedInDb) {
-      // Root-relative URL: completely portable across localhost, Vercel preview domains, and production
-      const url = `/api/community-image?id=${imageId}`;
+      const ext = (mimeType.split("/")[1] || "jpg").replace("jpeg", "jpg");
+      const url = `/image/${imageId}.${ext}`;
 
       return NextResponse.json(
         {

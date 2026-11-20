@@ -8,40 +8,61 @@ export function cn(...inputs: ClassValue[]) {
 /**
  * Normalizes image and media URLs so that images uploaded in development (localhost)
  * or via third-party storage (ImgBB) correctly display and are masked across all environments,
- * including production Vercel preview domains, custom domains, and mobile devices.
+ * formatting them cleanly as `/image/{id}.{ext}` (e.g. `/image/b5gsGs1Q.jpg`).
  */
 export function normalizeMediaUrl(url?: string | null): string {
   if (!url || typeof url !== "string") return "";
-  const trimmed = url.trim();
+  let trimmed = url.trim();
   if (!trimmed) return "";
 
-  // If already masked or community image relative path, return directly
-  if (trimmed.startsWith("/api/image") || trimmed.startsWith("/api/community-image")) {
+  // 1. If it's already a clean root-relative vanity URL: /image/{id}.{ext}
+  if (/^\/image\/[a-zA-Z0-9_-]+(?:\.[a-zA-Z0-9]+)?$/i.test(trimmed)) {
     return trimmed;
   }
 
-  // If the URL references our community-image endpoint, always use root-relative path
-  // so it loads seamlessly from whatever origin (localhost, vercel.app, diusync.com) the user is on.
-  if (trimmed.includes("/api/community-image?id=")) {
-    const idx = trimmed.indexOf("/api/community-image?id=");
-    return trimmed.substring(idx);
+  // 2. If it has a host before /image/{file} (e.g. https://diusync.com/image/... or http://localhost:3000/image/...)
+  if (trimmed.includes("/image/")) {
+    const idx = trimmed.indexOf("/image/");
+    const candidate = trimmed.substring(idx);
+    if (/^\/image\/[a-zA-Z0-9_-]+(?:\.[a-zA-Z0-9]+)?$/i.test(candidate)) {
+      return candidate;
+    }
   }
 
-  // If it references our masked image proxy with a host, strip the host to keep it root-relative
+  // 3. Unpack legacy masked URLs: /api/image?url=...
   if (trimmed.includes("/api/image?url=")) {
-    const idx = trimmed.indexOf("/api/image?url=");
-    return trimmed.substring(idx);
+    try {
+      const raw = decodeURIComponent(trimmed.split("/api/image?url=")[1].split("&")[0]);
+      if (raw && raw !== trimmed) {
+        trimmed = raw;
+      }
+    } catch {}
   }
 
-  // Mask ImgBB URLs through our internal application proxy to prevent external tracking/adblocker blocks
-  if (/^https?:\/\/(i\.)?ibb\.co(\.com)?\//i.test(trimmed)) {
-    const cleanUrl = trimmed.replace("i.ibb.co.com", "i.ibb.co").replace("ibb.co.com", "ibb.co");
-    return `/api/image?url=${encodeURIComponent(cleanUrl)}`;
+  // 4. Handle ImgBB URLs: https://i.ibb.co/{id}/{filename} or https://ibb.co/{id}
+  const ibbMatch = trimmed.match(
+    /^https?:\/\/(?:i\.)?ibb\.co(?:\.com)?\/([a-zA-Z0-9_-]+)(?:\/([^/?#]+))?/i
+  );
+  if (ibbMatch) {
+    const id = ibbMatch[1];
+    const filename = ibbMatch[2] || "";
+    const extMatch = filename.match(/\.([a-zA-Z0-9]+)$/);
+    const ext = extMatch ? extMatch[1].toLowerCase() : "jpg";
+    return `/image/${id}.${ext}`;
   }
 
-  // If it's a localhost/127.0.0.1 absolute URL pointing to static files or API:
+  // 5. Handle Community Image IDs: /api/community-image?id=...
+  if (trimmed.includes("/api/community-image?id=")) {
+    const id = trimmed.split("/api/community-image?id=")[1].split("&")[0].replace(/[^a-zA-Z0-9_-]/g, "");
+    if (id) {
+      return `/image/${id}.jpg`;
+    }
+  }
+
+  // 6. Strip localhost / 127.0.0.1 origins
   if (/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//i.test(trimmed)) {
-    return trimmed.replace(/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?/i, "");
+    const relative = trimmed.replace(/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?/i, "");
+    return normalizeMediaUrl(relative);
   }
 
   return trimmed;

@@ -75,14 +75,18 @@ export function LeadCard({ person }: LeadCardProps) {
             sizes="(max-width: 700px) 96px, 128px"
             className="object-cover"
             onError={() => {
-              if (person.imageUrl && person.imageUrl.includes("ibb.co") && currentSrc.includes("/api/image?url=")) {
-                try {
-                  const raw = decodeURIComponent(currentSrc.split("/api/image?url=")[1]);
-                  if (raw && raw !== currentSrc) {
-                    setCurrentSrc(raw);
+              if (currentSrc.startsWith("/image/")) {
+                const filename = currentSrc.replace("/image/", "");
+                const parts = filename.split(".");
+                const id = parts[0];
+                const ext = parts[1] || "jpg";
+                if (id.length <= 16 && !id.startsWith("community_")) {
+                  const fallbackUrl = `https://i.ibb.co/${id}/image.${ext}`;
+                  if (currentSrc !== fallbackUrl) {
+                    setCurrentSrc(fallbackUrl);
                     return;
                   }
-                } catch {}
+                }
               }
               setImageError(true);
             }}
