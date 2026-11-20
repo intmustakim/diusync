@@ -136,7 +136,7 @@ export async function uploadImageSafe(file: File): Promise<UploadResult> {
         ? "Upload rate limit reached. Please wait a minute and try again."
         : "Failed to upload image. Please try again or use another file.");
 
-    // Resilient fallback: Try client-side direct ImgBB upload if server returned an error
+    // Resilient fallback 1: Try client-side direct ImgBB upload if server returned an error
     const clientApiKey = process.env.NEXT_PUBLIC_IMGBB_API_KEY;
     if (clientApiKey) {
       try {
@@ -151,13 +151,45 @@ export async function uploadImageSafe(file: File): Promise<UploadResult> {
           if (directData?.status === 200 && directData?.data?.url) {
             return {
               success: true,
-              url: directData.data.url,
+              url: normalizeMediaUrl(directData.data.url),
             };
           }
         }
       } catch {
-        // Fall through to error
+        // Fall through to client Firebase storage fallback
       }
+    }
+
+    // Resilient fallback 2: Save directly to Firebase Realtime Database using client SDK
+    try {
+      const { db } = await import("@/lib/firebase");
+      const { ref, set } = await import("firebase/database");
+      const reader = new FileReader();
+      const base64Data = await new Promise<string>((resolve, reject) => {
+        reader.onload = () => {
+          const res = reader.result as string;
+          const commaIdx = res.indexOf(",");
+          resolve(commaIdx !== -1 ? res.slice(commaIdx + 1) : res);
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(processedFile);
+      });
+
+      const imageId = `${Date.now()}_${Math.random().toString(36).substring(2, 9)}`;
+      await set(ref(db, `community/images/${imageId}`), {
+        contentType: processedFile.type || "image/jpeg",
+        data: base64Data,
+        name: (processedFile.name || "image.png").replace(/[^a-zA-Z0-9._-]/g, "_"),
+        size: processedFile.size,
+        createdAt: Date.now(),
+      });
+
+      return {
+        success: true,
+        url: `/api/community-image?id=${imageId}`,
+      };
+    } catch (fallbackDbErr) {
+      console.warn("Client fallback image upload failed:", fallbackDbErr);
     }
 
     return {
@@ -165,29 +197,37 @@ export async function uploadImageSafe(file: File): Promise<UploadResult> {
       error: errorMsg,
     };
   } catch (err: any) {
-    // Ultimate network recovery fallback
-    const clientApiKey = process.env.NEXT_PUBLIC_IMGBB_API_KEY;
-    if (clientApiKey) {
-      try {
-        const processedFile = await compressImage(file);
-        const fallbackForm = new FormData();
-        fallbackForm.append("image", processedFile);
-        const directRes = await fetch(`https://api.imgbb.com/1/upload?key=${clientApiKey}`, {
-          method: "POST",
-          body: fallbackForm,
-        });
-        if (directRes.ok) {
-          const directData = await directRes.json();
-          if (directData?.status === 200 && directData?.data?.url) {
-            return {
-              success: true,
-              url: directData.data.url,
-            };
-          }
-        }
-      } catch {
-        // Fall through
-      }
+    // Ultimate client Firebase recovery fallback
+    try {
+      const processedFile = await compressImage(file);
+      const { db } = await import("@/lib/firebase");
+      const { ref, set } = await import("firebase/database");
+      const reader = new FileReader();
+      const base64Data = await new Promise<string>((resolve, reject) => {
+        reader.onload = () => {
+          const res = reader.result as string;
+          const commaIdx = res.indexOf(",");
+          resolve(commaIdx !== -1 ? res.slice(commaIdx + 1) : res);
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(processedFile);
+      });
+
+      const imageId = `${Date.now()}_${Math.random().toString(36).substring(2, 9)}`;
+      await set(ref(db, `community/images/${imageId}`), {
+        contentType: processedFile.type || "image/jpeg",
+        data: base64Data,
+        name: (processedFile.name || "image.png").replace(/[^a-zA-Z0-9._-]/g, "_"),
+        size: processedFile.size,
+        createdAt: Date.now(),
+      });
+
+      return {
+        success: true,
+        url: `/api/community-image?id=${imageId}`,
+      };
+    } catch {
+      // Fall through
     }
 
     return {

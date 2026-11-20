@@ -721,13 +721,15 @@
   transform: scale(1.025);
 }
 
-.ph,
+.ad-media .ph,
+.diu-promo-media .ph,
 .diu-promo-ph {
   display: grid;
   place-items: center;
 }
 
-.ph svg,
+.ad-media .ph svg,
+.diu-promo-media .ph svg,
 .diu-promo-ph svg {
   width: clamp(96px, 22%, 210px);
   height: auto;
@@ -735,7 +737,8 @@
   opacity: .92;
 }
 
-.ph small,
+.ad-media .ph small,
+.diu-promo-media .ph small,
 .diu-promo-ph small {
   position: absolute;
   right: 16px;

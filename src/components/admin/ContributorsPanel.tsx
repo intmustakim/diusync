@@ -124,7 +124,7 @@ export function ContributorsPanel() {
       const res = await uploadImageSafe(croppedFile);
       if (res.success && res.url) {
         setFormData((prev) => ({ ...prev, imageUrl: normalizeMediaUrl(res.url!) }));
-        toast.success("1:1 Cropped image uploaded to ImgBB successfully.");
+        toast.success("1:1 Cropped image uploaded successfully.");
       } else {
         toast.error(res.error || "Failed to upload image. Please try another file.");
       }

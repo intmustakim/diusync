@@ -174,7 +174,7 @@ export function PromotionPanel() {
       if (res.success && res.url) {
         setDirty(true);
         setPromotion((prev) => ({ ...prev, imageUrl: res.url! }));
-        toast.success("1:1 Cropped banner image uploaded to ImgBB successfully");
+        toast.success("1:1 Cropped banner image uploaded successfully");
       } else {
         toast.error(res.error || "Failed to upload image");
       }

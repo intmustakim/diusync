@@ -183,13 +183,16 @@ export async function POST(request: NextRequest) {
         }
 
         if (res.ok && data?.status === 200 && data.data?.url) {
+          const rawUrl = data.data.url;
+          const maskedUrl = `/api/image?url=${encodeURIComponent(rawUrl)}`;
           return NextResponse.json(
             {
               success: true,
               data: {
-                url: data.data.url,
-                display_url: data.data.display_url || data.data.url,
-                thumb_url: data.data.thumb?.url,
+                url: maskedUrl,
+                display_url: maskedUrl,
+                raw_url: rawUrl,
+                thumb_url: data.data.thumb?.url ? `/api/image?url=${encodeURIComponent(data.data.thumb.url)}` : maskedUrl,
                 delete_url: data.data.delete_url,
               },
             },
@@ -216,13 +219,16 @@ export async function POST(request: NextRequest) {
         }
 
         if (res2.ok && data2?.status === 200 && data2.data?.url) {
+          const rawUrl = data2.data.url;
+          const maskedUrl = `/api/image?url=${encodeURIComponent(rawUrl)}`;
           return NextResponse.json(
             {
               success: true,
               data: {
-                url: data2.data.url,
-                display_url: data2.data.display_url || data2.data.url,
-                thumb_url: data2.data.thumb?.url,
+                url: maskedUrl,
+                display_url: maskedUrl,
+                raw_url: rawUrl,
+                thumb_url: data2.data.thumb?.url ? `/api/image?url=${encodeURIComponent(data2.data.thumb.url)}` : maskedUrl,
                 delete_url: data2.data.delete_url,
               },
             },
