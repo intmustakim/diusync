@@ -1,0 +1,72 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Midterm Examination, Summer 2025",
+    "courseCode": "CSE413",
+    "courseTitle": "Computer Architecture and Organization",
+    "sectionsAndTeachers": "Level:3 Term:1 Batch:64",
+    "time": "01:30 Hrs",
+    "marks": "25",
+    "answerAll": "Answer ALL the Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Over the decades, computers have evolved from huge machines to portable devices. Illustrate the key technology used in each generation of computers (first to fifth generation). How did these changes impact the size and cost of computers?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Suppose your system has a main memory with a page size of 8 bits (i.e., each memory location can store 8 bits or 1 byte). You need to store a 28-bit hexadecimal number starting at memory address A1EF0. a) First, assume any 28-bit hexadecimal number, convert it into binary representation. b) Then, demonstrate how this 28-bit binary number would be stored in memory in Little-Endian formats.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Apply the following instruction operand techniques to evaluate the operation: $z = (a + b) \\times (c - d) / e$ a) Zero-operand (stack-based) instruction sequencing. b) Two-operand instruction sequencing. Assume all variables are in memory and follow standard operator precedence system to solve the operation.",
+          "displayMath": "z = (a + b) \\times (c - d) / e",
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Assume, you are designing a voting system that accepts votes from three judges (A, B, C). The system should output a 1 (True) if at least two judges vote Yes (1), and 0 (False) otherwise. Now, sketch a logic circuit using universal gates only to implement this above scenario along with the truth table from above scenario. And briefly explain why using universal gates are advantageous in this scenario.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Suppose, you are given two 8-bit unsigned binary numbers whose corresponding decimal values are 247 and 108. Now, using the 2's complement method, perform the subtraction $247 - 108$. Show the complete step-by-step in binary using 2's complement including all necessary binary conversions, intermediate steps and the final binary and decimal result.",
+          "displayMath": "247 - 108",
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

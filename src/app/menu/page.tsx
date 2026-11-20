@@ -64,22 +64,34 @@ export default function MenuPage() {
   const [isCRModalOpen, setIsCRModalOpen] = useState(false);
 
   useEffect(() => {
-    let unsubscribeDb: () => void;
+    let unsubscribeDb: (() => void) | undefined;
     const unsubscribeAuth = onAuthStateChanged(auth, (user) => {
+      if (unsubscribeDb) {
+        unsubscribeDb();
+        unsubscribeDb = undefined;
+      }
       if (user) {
-        const requestsRef = ref(db, 'crRequests');
-        unsubscribeDb = onValue(requestsRef, (snapshot) => {
-          if (snapshot.exists()) {
-            const data = snapshot.val();
-            const reqs = Object.values(data) as any[];
-            const myReq = reqs.find((r) => r.userEmail === user.email);
-            if (myReq) {
-              setCrStatus(myReq.status);
+        const requestsRef = ref(db, "crRequests");
+        unsubscribeDb = onValue(
+          requestsRef,
+          (snapshot) => {
+            if (snapshot.exists()) {
+              const data = snapshot.val();
+              const reqs = Object.values(data) as any[];
+              const myReq = reqs.find((r) => r.userEmail === user.email);
+              if (myReq) {
+                setCrStatus(myReq.status);
+              } else {
+                setCrStatus("none");
+              }
             } else {
               setCrStatus("none");
             }
+          },
+          (err) => {
+            console.warn("Menu crRequests listener error:", err);
           }
-        });
+        );
       } else {
         setCrStatus("none");
       }
@@ -93,137 +105,127 @@ export default function MenuPage() {
   const renderLoginButton = () => {
     if (facultyTeacherId) {
       return (
-        <Link href="/faculty/dashboard" className="flex-1 group relative overflow-hidden rounded-[20px] bg-card border border-border/40 p-4 shadow-sm active:scale-95 transition-all duration-300 flex items-center gap-3 w-full text-left">
-          <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
-            <LayoutDashboard className="w-5 h-5 text-primary" />
+        <Link href="/faculty/dashboard" className="flex-1 group relative overflow-hidden rounded-[18px] bg-card border border-border p-4 shadow-xs active:scale-95 transition-all duration-200 flex items-center gap-3 w-full text-left hover:border-foreground/30">
+          <div className="w-10 h-10 rounded-[12px] bg-secondary border border-border flex items-center justify-center shrink-0 text-foreground">
+            <LayoutDashboard className="w-5 h-5" />
           </div>
           <div className="text-left flex-1 min-w-0">
-            <h3 className="font-bold text-foreground text-sm leading-tight group-hover:text-primary transition-colors">
+            <h3 className="font-display font-bold text-foreground text-sm leading-tight">
               Dashboard
             </h3>
             <p className="text-[10px] text-muted-foreground font-medium truncate">Faculty</p>
           </div>
-          <div className="absolute top-0 right-0 w-16 h-16 bg-primary/5 rounded-bl-full translate-x-8 -translate-y-8 group-hover:scale-150 transition-transform duration-500 ease-out" />
         </Link>
       );
     }
     
     if (crStatus === "approved") {
       return (
-        <Link href="/profile" className="flex-1 group relative overflow-hidden rounded-[20px] bg-card border border-border/40 p-4 shadow-sm active:scale-95 transition-all duration-300 flex items-center gap-3 w-full text-left">
-          <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
-            <ShieldCheck className="w-5 h-5 text-primary" />
+        <Link href="/profile" className="flex-1 group relative overflow-hidden rounded-[18px] bg-card border border-border p-4 shadow-xs active:scale-95 transition-all duration-200 flex items-center gap-3 w-full text-left hover:border-foreground/30">
+          <div className="w-10 h-10 rounded-[12px] bg-secondary border border-border flex items-center justify-center shrink-0 text-foreground">
+            <ShieldCheck className="w-5 h-5" />
           </div>
           <div className="text-left flex-1 min-w-0">
-            <h3 className="font-bold text-foreground text-sm leading-tight group-hover:text-primary transition-colors">
+            <h3 className="font-display font-bold text-foreground text-sm leading-tight">
               Profile
             </h3>
             <p className="text-[10px] text-muted-foreground font-medium truncate">Class Representative</p>
           </div>
-          <div className="absolute top-0 right-0 w-16 h-16 bg-primary/5 rounded-bl-full translate-x-8 -translate-y-8 group-hover:scale-150 transition-transform duration-500 ease-out" />
         </Link>
       );
     }
 
     if (crStatus === "pending") {
       return (
-        <button onClick={() => setIsCRModalOpen(true)} className="flex-1 group relative overflow-hidden rounded-[20px] bg-card border border-border/40 p-4 shadow-sm active:scale-95 transition-all duration-300 flex items-center gap-3 w-full text-left">
-          <div className="w-10 h-10 rounded-full bg-amber-500/10 flex items-center justify-center shrink-0">
-            <ShieldCheck className="w-5 h-5 text-amber-500" />
+        <button onClick={() => setIsCRModalOpen(true)} className="flex-1 group relative overflow-hidden rounded-[18px] bg-card border border-border p-4 shadow-xs active:scale-95 transition-all duration-200 flex items-center gap-3 w-full text-left hover:border-foreground/30">
+          <div className="w-10 h-10 rounded-[12px] bg-secondary border border-border flex items-center justify-center shrink-0 text-foreground">
+            <ShieldCheck className="w-5 h-5" />
           </div>
           <div className="text-left flex-1 min-w-0">
-            <h3 className="font-bold text-foreground text-sm leading-tight group-hover:text-amber-500 transition-colors">
+            <h3 className="font-display font-bold text-foreground text-sm leading-tight">
               Status
             </h3>
             <p className="text-[10px] text-muted-foreground font-medium truncate">Pending Approval</p>
           </div>
-          <div className="absolute top-0 right-0 w-16 h-16 bg-amber-500/5 rounded-bl-full translate-x-8 -translate-y-8 group-hover:scale-150 transition-transform duration-500 ease-out" />
         </button>
       );
     }
 
     return (
-      <button onClick={() => setIsOuterDrawerOpen(true)} className="flex-1 group relative overflow-hidden rounded-[20px] bg-card border border-border/40 p-4 shadow-sm active:scale-95 transition-all duration-300 flex items-center gap-3 w-full text-left">
-        <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
-          <UserCheck className="w-5 h-5 text-primary" />
+      <button onClick={() => setIsOuterDrawerOpen(true)} className="flex-1 group relative overflow-hidden rounded-[18px] bg-card border border-border p-4 shadow-xs active:scale-95 transition-all duration-200 flex items-center gap-3 w-full text-left hover:border-foreground/30">
+        <div className="w-10 h-10 rounded-[12px] bg-secondary border border-border flex items-center justify-center shrink-0 text-foreground">
+          <UserCheck className="w-5 h-5" />
         </div>
         <div className="text-left flex-1 min-w-0">
-          <h3 className="font-bold text-foreground text-sm leading-tight group-hover:text-primary transition-colors">
+          <h3 className="font-display font-bold text-foreground text-sm leading-tight">
             Login
           </h3>
           <p className="text-[10px] text-muted-foreground font-medium truncate">Faculty or CR</p>
         </div>
-        <div className="absolute top-0 right-0 w-16 h-16 bg-primary/5 rounded-bl-full translate-x-8 -translate-y-8 group-hover:scale-150 transition-transform duration-500 ease-out" />
       </button>
     );
   };
 
   return (
-    <div className="flex flex-col min-h-screen pb-32 bg-background relative overflow-hidden">
-      {/* Background Ambient Glow */}
-      <div className="fixed top-0 left-1/2 -translate-x-1/2 w-full h-[50vh] bg-primary/5 blur-[120px] rounded-full pointer-events-none" />
-
-      {/* Header */}
-      <div className="px-6 pt-2 pb-6 flex items-center justify-between z-10 sticky top-0 bg-background/60 backdrop-blur-2xl border-b border-border/5">
-        <div className="max-w-4xl mx-auto w-full flex items-center justify-between">
+    <div className="flex flex-col min-h-screen w-full items-center bg-[var(--bg)] text-[var(--fg)] relative">
+      <main id="top" className="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 pt-6 pb-16">
+        {/* Header */}
+        <div className="pb-6 border-b border-[var(--border)] flex items-center justify-between">
           <div>
-            <h1 className="text-[32px] font-black tracking-tight leading-none text-foreground flex items-center gap-2">
-              Explore <Compass className="w-6 h-6 text-primary" />
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--sub)] px-3 py-1 text-xs font-semibold text-[var(--fg)] shadow-xs mb-2">
+              <Compass className="h-3.5 w-3.5" />
+              <span>Campus navigation</span>
+            </div>
+            <h1 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight text-[var(--fg)]">
+              Explore DIUSync
             </h1>
-            <p className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground mt-1">Discover Everything</p>
+            <p className="text-xs sm:text-sm text-[var(--muted)] mt-1">Discover campus utilities, academic tools, and faculty directories.</p>
           </div>
         </div>
-      </div>
 
-      <div className="px-5 flex flex-col gap-4 mt-6 z-10 max-w-4xl mx-auto w-full">
-        
-        {/* Premium Bento Grid - Top Section */}
-        <div className="grid grid-cols-2 gap-3">
-          
-          {/* Notes (Spans 1 col, 1 row) */}
-          <Link
-            href="/notes"
-            className="group relative overflow-hidden rounded-[24px] bg-card border border-border/40 p-5 shadow-sm active:scale-95 transition-all duration-300"
-          >
-            <div className="absolute -right-10 -top-10 w-32 h-32 bg-purple-500/20 blur-2xl group-hover:bg-purple-500/30 transition-all duration-500" />
-            <div className="w-12 h-12 rounded-[16px] bg-purple-500/10 border border-purple-500/20 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
-              <FileText className="text-purple-500 h-6 w-6" />
-            </div>
-            <h3 className="font-black text-foreground text-lg leading-none">Notes</h3>
-            <p className="text-[11px] font-medium text-muted-foreground mt-1">Your thoughts</p>
-          </Link>
+        <div className="flex flex-col gap-4 mt-6">
+          {/* Bento Grid - Top Section */}
+          <div className="grid grid-cols-2 gap-3">
+            {/* Notes */}
+            <Link
+              href="/notes"
+              className="group relative overflow-hidden rounded-[18px] bg-[var(--card)] border border-[var(--border)] p-5 shadow-xs active:scale-95 transition-all duration-200 hover:border-[var(--fg)]/30"
+            >
+              <div className="w-12 h-12 rounded-[12px] bg-[var(--sub)] border border-[var(--border)] flex items-center justify-center mb-4 group-hover:scale-105 transition-transform duration-200 text-[var(--fg)]">
+                <FileText className="h-6 w-6" />
+              </div>
+              <h3 className="font-display font-bold text-[var(--fg)] text-lg leading-none">Notes</h3>
+              <p className="text-xs font-medium text-[var(--muted)] mt-1.5">Your thoughts</p>
+            </Link>
 
-          {/* Faculty Options (Spans 1 col, 1 row) */}
-          <div className="flex flex-col gap-3 h-full">
-            {/* Dynamic Login / Profile / Dashboard Button */}
-            {renderLoginButton()}
+            {/* Faculty Options */}
+            <div className="flex flex-col gap-3 h-full">
+              {renderLoginButton()}
 
-            {/* Directories */}
-            <div className="flex gap-3 flex-1">
-              <Link
-                href="/cr-info"
-                className="flex-1 group relative overflow-hidden rounded-[20px] bg-card border border-border/40 p-3 shadow-sm active:scale-95 transition-all duration-300 flex flex-col justify-center items-center gap-2"
-              >
-                <div className="absolute -right-6 -top-6 w-16 h-16 bg-emerald-500/20 blur-xl group-hover:bg-emerald-500/30 transition-all duration-500" />
-                <div className="w-8 h-8 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex shrink-0 items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                  <Users className="text-emerald-500 h-4 w-4" />
-                </div>
-                <div className="text-center min-w-0">
-                  <h3 className="font-black text-foreground text-[12px] leading-tight truncate">CR Info</h3>
-                  <p className="text-[9px] font-medium text-muted-foreground mt-0.5 truncate">Directory</p>
-                </div>
-              </Link>
+              {/* Directories */}
+              <div className="flex gap-3 flex-1">
+                <Link
+                  href="/cr-info"
+                  className="flex-1 group relative overflow-hidden rounded-[18px] bg-[var(--card)] border border-[var(--border)] p-3 shadow-xs active:scale-95 transition-all duration-200 flex flex-col justify-center items-center gap-2 hover:border-[var(--fg)]/30"
+                >
+                  <div className="w-8 h-8 rounded-[8px] bg-[var(--sub)] border border-[var(--border)] flex shrink-0 items-center justify-center group-hover:scale-105 transition-transform duration-200 text-[var(--fg)]">
+                    <Users className="h-4 w-4" />
+                  </div>
+                  <div className="text-center min-w-0">
+                    <h3 className="font-display font-bold text-[var(--fg)] text-xs leading-tight truncate">CR Info</h3>
+                    <p className="text-[10px] font-medium text-[var(--muted)] mt-0.5 truncate">Directory</p>
+                  </div>
+                </Link>
 
               <Link
                 href="/faculty"
-                className="flex-1 group relative overflow-hidden rounded-[20px] bg-card border border-border/40 p-3 shadow-sm active:scale-95 transition-all duration-300 flex flex-col justify-center items-center gap-2"
+                className="flex-1 group relative overflow-hidden rounded-[18px] bg-card border border-border p-3 shadow-xs active:scale-95 transition-all duration-200 flex flex-col justify-center items-center gap-2 hover:border-foreground/30"
               >
-                <div className="absolute -right-6 -top-6 w-16 h-16 bg-blue-500/20 blur-xl group-hover:bg-blue-500/30 transition-all duration-500" />
-                <div className="w-8 h-8 rounded-xl bg-blue-500/10 border border-blue-500/20 flex shrink-0 items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                  <Contact className="text-blue-500 h-4 w-4" />
+                <div className="w-8 h-8 rounded-[8px] bg-secondary border border-border flex shrink-0 items-center justify-center group-hover:scale-105 transition-transform duration-200 text-foreground">
+                  <Contact className="h-4 w-4" />
                 </div>
                 <div className="text-center min-w-0">
-                  <h3 className="font-black text-foreground text-[12px] leading-tight truncate">Faculty</h3>
+                  <h3 className="font-display font-bold text-foreground text-[12px] leading-tight truncate">Faculty</h3>
                   <p className="text-[9px] font-medium text-muted-foreground mt-0.5 truncate">Directory</p>
                 </div>
               </Link>
@@ -233,77 +235,76 @@ export default function MenuPage() {
           {/* Row 1: Attendance Tracker (1 col) */}
           <Link
             href="/attendance"
-            className="col-span-1 group relative overflow-hidden rounded-[24px] bg-gradient-to-br from-primary/10 to-primary/5 border border-primary/20 p-4 sm:p-5 flex items-center justify-between active:scale-[0.98] transition-all duration-300"
+            className="col-span-1 group relative overflow-hidden rounded-[18px] bg-card border border-border p-4 sm:p-5 flex items-center justify-between active:scale-[0.98] transition-all duration-200 hover:border-foreground/30 shadow-xs"
           >
-            <div className="absolute right-0 top-0 w-1/2 h-full bg-gradient-to-l from-primary/10 to-transparent blur-xl" />
             <div className="flex items-center gap-3 sm:gap-4 relative z-10 min-w-0">
-              <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-[14px] sm:rounded-[16px] bg-primary/20 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform duration-300 shadow-[0_0_15px_rgba(var(--primary),0.3)]">
-                <CheckCircle2 className="text-primary h-5 w-5 sm:h-6 sm:w-6" />
+              <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-[12px] bg-secondary border border-border flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-200 text-foreground">
+                <CheckCircle2 className="h-5 w-5 sm:h-6 sm:w-6" />
               </div>
               <div className="min-w-0">
-                <h3 className="font-black text-foreground text-sm sm:text-base leading-tight truncate">Attendance</h3>
+                <h3 className="font-display font-bold text-foreground text-sm sm:text-base leading-tight truncate">Attendance</h3>
                 <p className="text-[10px] sm:text-[11px] font-medium text-muted-foreground mt-0.5 truncate">Track performance</p>
               </div>
             </div>
-            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-background/50 flex items-center justify-center backdrop-blur-sm relative z-10 shrink-0 ml-1">
-              <ChevronRight className="text-primary h-3.5 w-3.5 sm:h-4 sm:w-4 group-hover:translate-x-1 transition-transform" />
+            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-[8px] bg-secondary border border-border flex items-center justify-center text-foreground relative z-10 shrink-0 ml-1">
+              <ChevronRight className="h-3.5 w-3.5 sm:h-4 sm:w-4 group-hover:translate-x-0.5 transition-transform" />
             </div>
           </Link>
 
           {/* Row 1: Registered Courses (1 col) */}
           <Link
             href="/registered-courses"
-            className="col-span-1 group relative overflow-hidden rounded-[24px] bg-card border border-border/40 p-4 sm:p-5 flex items-center justify-between active:scale-[0.98] transition-all duration-300"
+            className="col-span-1 group relative overflow-hidden rounded-[18px] bg-card border border-border p-4 sm:p-5 flex items-center justify-between active:scale-[0.98] transition-all duration-200 hover:border-foreground/30 shadow-xs"
           >
             <div className="flex items-center gap-3 sm:gap-4 min-w-0">
-              <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-[14px] sm:rounded-[16px] bg-blue-500/10 border border-blue-500/20 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform duration-300">
-                <ListTodo className="text-blue-500 h-5 w-5 sm:h-6 sm:w-6" />
+              <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-[12px] bg-secondary border border-border flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-200 text-foreground">
+                <ListTodo className="h-5 w-5 sm:h-6 sm:w-6" />
               </div>
               <div className="min-w-0">
-                <h3 className="font-black text-foreground text-sm sm:text-base leading-tight truncate">My Courses</h3>
+                <h3 className="font-display font-bold text-foreground text-sm sm:text-base leading-tight truncate">My Courses</h3>
                 <p className="text-[10px] sm:text-[11px] font-medium text-muted-foreground mt-0.5 truncate">Manage schedule</p>
               </div>
             </div>
-            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-secondary flex items-center justify-center group-hover:bg-blue-500/10 transition-colors shrink-0 ml-1">
-              <ChevronRight className="text-muted-foreground group-hover:text-blue-500 h-3.5 w-3.5 sm:h-4 sm:w-4 transition-colors" />
+            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-[8px] bg-secondary border border-border flex items-center justify-center text-foreground shrink-0 ml-1">
+              <ChevronRight className="h-3.5 w-3.5 sm:h-4 sm:w-4 group-hover:translate-x-0.5 transition-transform" />
             </div>
           </Link>
           
           {/* Row 2: Transport Schedule (1 col) */}
           <Link
             href="/transport"
-            className="col-span-1 group relative overflow-hidden rounded-[24px] bg-card border border-border/40 p-4 sm:p-5 flex items-center justify-between active:scale-[0.98] transition-all duration-300"
+            className="col-span-1 group relative overflow-hidden rounded-[18px] bg-card border border-border p-4 sm:p-5 flex items-center justify-between active:scale-[0.98] transition-all duration-200 hover:border-foreground/30 shadow-xs"
           >
             <div className="flex items-center gap-3 sm:gap-4 min-w-0">
-              <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-[14px] sm:rounded-[16px] bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform duration-300">
-                <Map className="text-emerald-500 h-5 w-5 sm:h-6 sm:w-6" />
+              <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-[12px] bg-secondary border border-border flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-200 text-foreground">
+                <Map className="h-5 w-5 sm:h-6 sm:w-6" />
               </div>
               <div className="min-w-0">
-                <h3 className="font-black text-foreground text-sm sm:text-base leading-tight truncate">Transport</h3>
+                <h3 className="font-display font-bold text-foreground text-sm sm:text-base leading-tight truncate">Transport</h3>
                 <p className="text-[10px] sm:text-[11px] font-medium text-muted-foreground mt-0.5 truncate">Bus schedule</p>
               </div>
             </div>
-            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-secondary flex items-center justify-center group-hover:bg-emerald-500/10 transition-colors shrink-0 ml-1">
-              <ChevronRight className="text-muted-foreground group-hover:text-emerald-500 h-3.5 w-3.5 sm:h-4 sm:w-4 transition-colors" />
+            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-[8px] bg-secondary border border-border flex items-center justify-center text-foreground shrink-0 ml-1">
+              <ChevronRight className="h-3.5 w-3.5 sm:h-4 sm:w-4 group-hover:translate-x-0.5 transition-transform" />
             </div>
           </Link>
 
           {/* Row 2: Support & Feedback (1 col) */}
           <Link
             href="/feedback"
-            className="col-span-1 group relative overflow-hidden rounded-[24px] bg-gradient-to-br from-amber-500/10 via-amber-500/5 to-transparent border border-amber-500/25 p-4 sm:p-5 flex items-center justify-between active:scale-[0.98] transition-all duration-300"
+            className="col-span-1 group relative overflow-hidden rounded-[18px] bg-card border border-border p-4 sm:p-5 flex items-center justify-between active:scale-[0.98] transition-all duration-200 hover:border-foreground/30 shadow-xs"
           >
             <div className="flex items-center gap-3 sm:gap-4 min-w-0">
-              <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-[14px] sm:rounded-[16px] bg-amber-500/10 border border-amber-500/20 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform duration-300 shadow-[0_0_15px_rgba(245,158,11,0.2)]">
-                <Heart className="text-amber-500 h-5 w-5 sm:h-6 sm:w-6 fill-amber-500/20" />
+              <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-[12px] bg-secondary border border-border flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-200 text-foreground">
+                <Heart className="h-5 w-5 sm:h-6 sm:w-6" />
               </div>
               <div className="min-w-0">
-                <h3 className="font-black text-foreground text-sm sm:text-base leading-tight truncate">Feedback</h3>
+                <h3 className="font-display font-bold text-foreground text-sm sm:text-base leading-tight truncate">Feedback</h3>
                 <p className="text-[10px] sm:text-[11px] font-medium text-muted-foreground mt-0.5 truncate">Help desk</p>
               </div>
             </div>
-            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-secondary flex items-center justify-center group-hover:bg-amber-500/10 transition-colors shrink-0 ml-1">
-              <ChevronRight className="text-muted-foreground group-hover:text-amber-500 h-3.5 w-3.5 sm:h-4 sm:w-4 transition-colors" />
+            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-[8px] bg-secondary border border-border flex items-center justify-center text-foreground shrink-0 ml-1">
+              <ChevronRight className="h-3.5 w-3.5 sm:h-4 sm:w-4 group-hover:translate-x-0.5 transition-transform" />
             </div>
           </Link>
         </div>
@@ -318,20 +319,20 @@ export default function MenuPage() {
               transition={{ delay: sIdx * 0.1 }}
             >
               <div className="flex items-center gap-3 mb-4 px-1">
-                <div className="h-px flex-1 bg-border/40" />
-                <h2 className="text-[10px] font-black uppercase tracking-widest text-muted-foreground text-center">
+                <div className="h-px flex-1 bg-border" />
+                <h2 className="font-mono text-[10px] font-bold uppercase tracking-widest text-muted-foreground text-center">
                   {section.title}
                 </h2>
-                <div className="h-px flex-1 bg-border/40" />
+                <div className="h-px flex-1 bg-border" />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 {(!section.links || section.links.length === 0) ? (
-                  <div className="col-span-2 p-6 bg-card border border-border/40 rounded-[24px] text-center">
+                  <div className="col-span-2 p-6 bg-card border border-border rounded-[18px] text-center">
                     <p className="text-sm text-muted-foreground font-medium italic">Coming Soon</p>
                   </div>
                 ) : (
-                  section.links.map((link, idx) => {
+                  section.links.map((link) => {
                     const IconComponent = IconMap[link.iconName] || LinkIcon;
                     const spanClass = link.size === "long" ? "col-span-2" : "col-span-1";
 
@@ -341,16 +342,16 @@ export default function MenuPage() {
                         href={link.url}
                         target={link.url.startsWith("http") ? "_blank" : undefined}
                         rel={link.url.startsWith("http") ? "noopener noreferrer" : undefined}
-                        className={`${spanClass} group bg-card border border-border/40 rounded-[24px] p-4 flex flex-col justify-between active:scale-[0.98] transition-all hover:border-primary/30 min-h-[110px]`}
+                        className={`${spanClass} group bg-card border border-border rounded-[18px] p-4 flex flex-col justify-between active:scale-[0.98] transition-all hover:border-foreground/30 min-h-[110px] shadow-xs`}
                       >
                         <div className="flex justify-between items-start mb-2">
-                          <div className={`p-2 rounded-xl ${link.colorCode} group-hover:scale-110 transition-transform duration-300`}>
+                          <div className="p-2 rounded-[8px] bg-secondary border border-border text-foreground group-hover:scale-105 transition-transform duration-200">
                             <IconComponent className="h-5 w-5" />
                           </div>
-                          <ChevronRight className="h-4 w-4 text-muted-foreground/30 group-hover:text-muted-foreground transition-colors" />
+                          <ChevronRight className="h-4 w-4 text-muted-foreground group-hover:text-foreground transition-colors" />
                         </div>
                         <div>
-                          <h3 className="font-bold text-foreground text-[14px] leading-tight">{link.title}</h3>
+                          <h3 className="font-display font-bold text-foreground text-[14px] leading-tight">{link.title}</h3>
                           {link.description && (
                             <p className="text-muted-foreground text-[10px] font-medium mt-1 line-clamp-1">{link.description}</p>
                           )}
@@ -368,16 +369,22 @@ export default function MenuPage() {
         <div className="mt-4">
            <InstallPWAButton />
         </div>
-        
-      </div>
+        </div>
+      </main>
       {/* Modals outside conditional render tree */}
       <Drawer open={isOuterDrawerOpen} onOpenChange={setIsOuterDrawerOpen}>
-        <DrawerContent className="bg-[#1a1c23] border-none text-slate-100 p-6 max-w-sm mx-auto w-full outline-none">
-          <DrawerTitle className="text-xl font-bold mb-4 text-center">Login Options</DrawerTitle>
-          <div className="flex flex-col gap-3">
-            <Link href="/faculty/login" onClick={() => setIsOuterDrawerOpen(false)} className="bg-blue-600 hover:bg-blue-700 text-white p-4 rounded-xl flex items-center gap-3 transition-colors">
-              <UserCheck className="w-5 h-5" />
-              <span className="font-semibold">Login as Faculty</span>
+        <DrawerContent className="bg-card border-t border-border text-foreground p-6 sm:p-7 max-w-[420px] mx-auto w-full outline-none rounded-t-[24px] shadow-2xl">
+          <DrawerTitle className="font-display text-xl font-bold mb-1.5 text-center text-foreground">Login Options</DrawerTitle>
+          <p className="text-xs text-muted-foreground text-center mb-6">Select your role to access management tools</p>
+          <div className="flex flex-col gap-3.5">
+            <Link href="/faculty/login" onClick={() => setIsOuterDrawerOpen(false)} className="bg-secondary hover:border-muted border border-border p-4 rounded-[16px] flex items-center gap-4 transition-colors group">
+              <div className="h-10 w-10 rounded-[12px] bg-card border border-border flex items-center justify-center shrink-0">
+                <UserCheck className="w-5 h-5 text-foreground" />
+              </div>
+              <div className="text-left">
+                <span className="block text-sm font-bold text-foreground">Login as Faculty</span>
+                <span className="block text-xs text-muted-foreground mt-0.5">Manage schedules and counselling hours</span>
+              </div>
             </Link>
             
             <button 
@@ -385,13 +392,18 @@ export default function MenuPage() {
                 setIsOuterDrawerOpen(false);
                 setTimeout(() => setIsCRModalOpen(true), 150);
               }}
-              className="bg-indigo-600 hover:bg-indigo-700 text-white p-4 rounded-xl flex items-center gap-3 transition-colors text-left w-full"
+              className="bg-secondary hover:border-muted border border-border p-4 rounded-[16px] flex items-center gap-4 transition-colors text-left w-full group cursor-pointer"
             >
-              <ShieldCheck className="w-5 h-5" />
-              <span className="font-semibold">Login as CR</span>
+              <div className="h-10 w-10 rounded-[12px] bg-card border border-border flex items-center justify-center shrink-0">
+                <ShieldCheck className="w-5 h-5 text-foreground" />
+              </div>
+              <div className="text-left">
+                <span className="block text-sm font-bold text-foreground">Login as CR</span>
+                <span className="block text-xs text-muted-foreground mt-0.5">Post class announcements and notices</span>
+              </div>
             </button>
           </div>
-          <DrawerClose className="mt-4 p-3 w-full border border-slate-700 rounded-xl text-slate-300 font-medium hover:bg-slate-800 transition-colors">
+          <DrawerClose className="btn mt-5 w-full cursor-pointer">
             Cancel
           </DrawerClose>
         </DrawerContent>

@@ -1,0 +1,107 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Nutrition and Food Engineering",
+    "examTitle": "Final Examination Fall 2025",
+    "courseCode": "0231-111",
+    "courseTitle": "Communicative English",
+    "sectionsAndTeachers": "Section: 253 All, Course Teacher Initials: RIS, SML",
+    "time": "2 hours",
+    "marks": "40",
+    "answerAll": "Splitting any answer is strictly prohibited",
+    "instructions": "[CLO1, PLO10, C3], [CLO1, PLO10, C1], [CLO3, PLO12, C4]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1",
+          "subNum": "A",
+          "text": "Read the passage below and fill in the gaps with appropriate Sentence Connectors. You may use each connector only once. Proper nutrition is essential for maintaining a healthy lifestyle. (i) ______ many people know the importance of balanced meals, they still struggle to make healthy choices every day. (ii) ______ increasing access to fresh fruits and vegetables can encourage better eating habits. (iii) ______ it is difficult for some families to afford nutritious food, community programs can help support them. (iv) ______ schools should offer health education to teach students about smart food decisions. (v) ______ developing strong dietary habits requires cooperation from families, schools, and communities.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO1, PLO10, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1",
+          "subNum": "B",
+          "text": "Read the passage below and fill in the gaps with appropriate Prepositions (from, of, on, in, at). Use each prepositions appropriately: Nutrition experts working (i) ______ various universities have emphasized the role (ii) ______ balanced diets in maintaining good health. Many young adults suffer (iii) ______ low energy levels because they depend too much (iv) ______ fast food instead of home-cooked meals rich (v) ______ natural vitamins and minerals.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO1, PLO10, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "A",
+          "text": "Write an essay on 'The Effects of Exercise on Physical and Mental Well-being' by following the essay writing structure (Introduction, Body Paragraphs, Closing remark). Write your essay within 300 words.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CLO3, PLO12, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "B",
+          "text": "You are a recent graduate from Daffodil International University, having completed your degree in Nutrition and Food Engineering. During your studies, you gained six months of internship experience at Akij Food Company. Now, you are applying for the position of \"Food Quality Assurance Officer\" at a leading food manufacturing company, \"HealthyBites Pvt. Ltd.,\" which is known for producing organic and sustainable food products. Now, write an impressive Cover Letter to the Hiring Manager for the above-mentioned position. Address: Level- 3, FBL Office Complex, Chowdhury Avenue, Dhaka- 1000.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO3, PLO12, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "Q2",
+          "subNum": "C",
+          "text": "Suppose, you are the President of your university's Cultural Club, and your club is organizing an inter-university cultural competition next month. Write a formal email to invite the VC of a neighboring university to be the chief guest at the event. Include details about the event (e.g., date, time, venue, purpose) and explain why you think the VC would be an excellent choice for the role of Chief Guest.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO3, PLO12, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": "A",
+          "text": "What are the different types of communication? Explain with examples how non-verbal communication play a role in communication.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3, PLO12, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": "B",
+          "text": "Discuss the different levels of communication and their significance in academic and professional settings.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3, PLO12, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": "C",
+          "text": "What are the common barriers to communication, and how can they be overcome to ensure effective interaction in personal or professional settings?",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO3, PLO12, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Examination, Summer 2026",
+    "courseCode": "CSE 411",
+    "courseTitle": "Computer Graphics",
+    "sectionsAndTeachers": "Level: 3 Term: 1 Batch: 65",
+    "time": "02:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "An architectural company is preparing technical drawings and a 3D promotional animation for a newly designed office skyscraper. Engineers need accurate drawings for construction, while the marketing team requires realistic images of the completed building. The animation shows the building being constructed floor by floor, from the foundation to the finished structure. To create smooth motion, the animator sketches the key stages, determines the animation duration, and generates the intermediate frames. In the final scene, the building is viewed from different angles, where only the visible surfaces are displayed despite overlapping objects.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Which projection method should be used for the engineering drawing? Justify your answer.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "While standing directly in front of the building, a visitor notices that the road appears to converge into a single point. Identify the type of projection with proper reasoning.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Identify the steps involved in designing the animation sequence in the given scenario. Briefly explain the purpose of each step.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "Which Visible Surface Identification technique is most suitable for ensuring that only the surfaces nearest to the viewer are displayed when different parts of the building overlap? Briefly justify your answer.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Consider the following Figure-A and apply the appropriate 3D transformation algorithms to solve the following:\ni) Identify the coordinates of each point.\nii) Rotate the cube 45° about the Z-axis.\niii) Shear the object along the Z-axis, where the shear value is 3.\nFor questions (ii) and (iii), consider the points lying on the XZ-plane.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CO2",
+          "hasFigure": true,
+          "figureDescription": "A 3D cube labeled with vertices A, B, C, D, E, F on a grid with axes X, Y, Z."
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "A GIS application stores maps using world coordinates but displays them on a monitor using device coordinates. The application uses Window having, Xwmin=50, Xwmax=150, Ywmin=20, Ywmax=120 and Viewport having, Xvmin=0, Xvmax=500, Yvmin=100, Yvmax=400 dimensions. A location is stored at (80, 70) in the window. Analyze the window-to-viewport mapping process and determine the corresponding viewport coordinates of the given location.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "In Figure-B below, V1V2V3V4 is the rectangular clipping window. Two subject polygons are given with respect to this window:\n• Polygon-1: P1P2P3P4P5 (a convex pentagon)\n• Polygon-2: Q1Q2Q3Q4Q5Q6Q7 (a concave, \"crown-shaped\" heptagon)\nClip Polygon-1 (P1P2P3P4P5) against the window and clip Polygon-2 (Q1Q2Q3Q4Q5Q6Q7) against the same window. For each polygon, choose the appropriate polygon-clipping algorithm. Construct the clipped polygon(s), and show all intermediate steps.",
+          "displayMath": null,
+          "marks": "5+5",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "Figure-B showing a rectangular clipping window V1V2V3V4 and two polygons, one convex pentagon and one concave heptagon, intersecting the window."
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Consider the following 9×9 grayscale image block, where each value represents an 8-bit pixel intensity.\n$$ \\begin{bmatrix} 193 & 241 & 169 & 193 & 147 & 193 & 48 & 193 & 73 \\\\ 25 & 96 & 241 & 147 & 193 & 169 & 218 & 241 & 241 \\\\ 218 & 73 & 241 & 169 & 193 & 241 & 218 & 121 & 121 \\\\ 241 & 218 & 96 & 121 & 147 & 193 & 121 & 218 & 73 \\\\ 241 & 147 & 218 & 218 & 169 & 73 & 73 & 193 & 218 \\\\ 96 & 96 & 241 & 147 & 121 & 25 & 48 & 241 & 121 \\\\ 121 & 218 & 147 & 147 & 169 & 241 & 218 & 96 & 241 \\\\ 241 & 193 & 48 & 169 & 96 & 241 & 193 & 169 & 218 \\\\ 218 & 241 & 193 & 169 & 218 & 218 & 169 & 241 & 241 \\end{bmatrix} $$\ni) Determine the frequency of each distinct pixel intensity to construct the Huffman tree and assign a binary Huffman code to each pixel intensity.\nii) Calculate the encoded length and average code length (in bits), and analyze the compression efficiency.",
+          "displayMath": "\\begin{bmatrix} 193 & 241 & 169 & 193 & 147 & 193 & 48 & 193 & 73 \\\\ 25 & 96 & 241 & 147 & 193 & 169 & 218 & 241 & 241 \\\\ 218 & 73 & 241 & 169 & 193 & 241 & 218 & 121 & 121 \\\\ 241 & 218 & 96 & 121 & 147 & 193 & 121 & 218 & 73 \\\\ 241 & 147 & 218 & 218 & 169 & 73 & 73 & 193 & 218 \\\\ 96 & 96 & 241 & 147 & 121 & 25 & 48 & 241 & 121 \\\\ 121 & 218 & 147 & 147 & 169 & 241 & 218 & 96 & 241 \\\\ 241 & 193 & 48 & 169 & 96 & 241 & 193 & 169 & 218 \\\\ 218 & 241 & 193 & 169 & 218 & 218 & 169 & 241 & 241 \\end{bmatrix}",
+          "marks": "5+2",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "If JPEG compression is applied to the given grayscale image, identify the major steps involved in the compression process and briefly explain how each step contributes to reducing the image data.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

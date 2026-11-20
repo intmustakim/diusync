@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Midterm Examination Fall 2026",
+    "courseCode": "0512-1305",
+    "courseTitle": "Animal and Human Physiology",
+    "sectionsAndTeachers": "Level and Term: L-1, T-3; Section: 261-A; Course Teacher Initials: HKC",
+    "time": "1 Hour 30 Minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define physiology. How do you classify physiology on the basis of organisms and scopes?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO2, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Illustrate the structural concept map of human physiology.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "How would you explain osmoregulation in marine environment.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO2, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Simplify osmoregulation with a very brief illustration.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Construct an illustration on respiratory system and main functions.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO1, PLO2, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Briefly relate the nervous regulation and respiratory system.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CLO1, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "What is pulmonary circulation? Briefly discuss the process with figures.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO2, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Explain and relate the chemical regulation and respiratory system.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Recommend the fate of blood cells with proper justifications.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO2, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Discuss and clarify the generation and conduction of cardiac impulse.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

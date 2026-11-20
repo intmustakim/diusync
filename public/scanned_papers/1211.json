@@ -1,0 +1,62 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Agriculture Sciences",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Mid-term Examination, Summer 2026",
+    "courseCode": "0223-111",
+    "courseTitle": "Art of Living",
+    "sectionsAndTeachers": "Section: Summer 2026, Level-Term: L2-T1, Teacher's Initial: MA",
+    "time": "1 Hour 30 Minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": "Split answering is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "You have completed one year (25%) of your university journey. During this period, you have experienced academic and personal growth, faced challenges, made mistakes, developed new habits and skills, and gained valuable life lessons.\n\nReflect on your first year at university and write an essay discussing:\n- Your most important achievements and personal growth.\n- Challenges, failures, or mistakes you experienced and the lessons you learned from it.\n- Any new habits, skills, attitudes, or positive change you have developed.\n- Important realizations or insights that have influenced your thinking and behavior.\n- Your goals (personal, academic, and professional) for the remaining years at university and the measurable action you will take to achieve them.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "PLO1, CLO1, 3, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Nondita Rani was interested in public speaking but avoided presentations because she felt shy and feared making mistakes in front of others. As a result, she missed several opportunities to participate in competitions and leadership activities in her first year. After attending Art of Living classes and live discussion, she realized that growth often begins outside one's comfort zone. She gradually started volunteering for small presentations and became more confident.\n\nWhat lesson can be learned from Nondita's experience? Identify one fear or limiting belief that may hinder your personal growth and explain how you would overcome it.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO1, CLO2, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Tania spent most of her time comparing her appearance, participation, grades and achievements with others. This made her anxious, dissatisfied and jealous. Eventually, she decided to focus on her own progress and personal goals rather than competing with everyone around her.\n\nBased on this scenario, which attitude do you think is better for a happy, peaceful and successful life? Explain with reasons and examples from your own experience.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO5, CLO2, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "A student failed an important exam and felt discouraged. Initially, he saw the failure as proof that he was not capable. Later, he reflected on his preparation methods, identified his mistakes, and developed a better study plan. His performance improved significantly in the following semester.\n\nWhat lessons can be learned from this experience? Which response is more likely to help personal growth and success? Explain using an example from your own life.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO5, CLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

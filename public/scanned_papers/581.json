@@ -1,0 +1,132 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Final Examination Summer 2025",
+    "courseCode": "0512-1209",
+    "courseTitle": "Computer fundamentals and computation Biology",
+    "sectionsAndTeachers": "Section: 251 A, B | Course Teacher Initials: MZA | Level and Term: L-1, T-2",
+    "time": "2 hours",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": "Splitting any answer is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "List the three main objectives of bioinformatics.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2, PLO2, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Explain the functions of biological databases.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO2, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Why the AI algorithms are often referred to as black boxes.? Justify.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3, PLO3, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Analyze the importance of bioinformatics in drug and vaccine discovery.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO5, PLO3, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Explain deep learning and machine learning.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3, PLO3, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Discuss the benefits of cloud computing in bioinformatics.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO3, PLO3, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "Summarize the advantages of multiple sequence alignment (MSA).",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO5, PLO3, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Compare firewalls and antivirus software",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO2, PLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Describe the functions of a digital signature in cybersecurity",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO3, PLO3, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Compare and contrast multiple sequence alignment (MSA) with pairwise alignment.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO5, PLO3, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Differentiate between global and local alignment with examples",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO5, PLO3, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

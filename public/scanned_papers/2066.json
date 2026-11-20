@@ -1,0 +1,182 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Agricultural Sciences",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Midterm Examination-Fall 2026",
+    "courseCode": "0232 111",
+    "courseTitle": "Bangla Language and Literature",
+    "sectionsAndTeachers": "Level and Term: L1-T1, Section: A, B, C, D, Course Teacher Initials: HMH",
+    "time": "1 hour 30 Mins",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": "Splitting any answer is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "চর্যাপদের ৫ জন কবির নাম লিখ।",
+          "displayMath": null,
+          "marks": "0.5",
+          "clo": "CLO1, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "কে, কবে চর্যাপদ আবিষ্কার করেন।",
+          "displayMath": null,
+          "marks": "0.5",
+          "clo": "CLO1, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "চর্যাপদের ৩৩ নং পদ কে রচনা করেছেন।",
+          "displayMath": null,
+          "marks": "0.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "শ্রীকৃষ্ণকীর্তন কাব্য কত খণ্ড? যেকোনো ৩ টি খণ্ডের নাম লিখ।",
+          "displayMath": null,
+          "marks": "0.5",
+          "clo": "CLO1, PLO2, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "e",
+          "text": "শ্রীকৃষ্ণকীর্তন কাব্য কে রচনা করেন?",
+          "displayMath": null,
+          "marks": "0.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "f",
+          "text": "মনসামঙ্গল কাব্য ধারার শ্রেষ্ঠ কবি কে?",
+          "displayMath": null,
+          "marks": "0.5",
+          "clo": "CLO1, PLO2, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "g",
+          "text": "মঙ্গলকাব্য কাকে বলে? এর প্রধান ৩ টি শাখার নাম লিখ।",
+          "displayMath": null,
+          "marks": "0.5",
+          "clo": "CLO1, PLO2, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "h",
+          "text": "মধ্যযুগের প্রথম মুসলিম কবি কে?",
+          "displayMath": null,
+          "marks": "0.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "i",
+          "text": "\"নগর পুড়িলে দেবালয় কি এড়ায়?\" -কে বলেছেন?",
+          "displayMath": null,
+          "marks": "0.5",
+          "clo": "CLO1, PLO2, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "j",
+          "text": "রোমান্টিক প্রণয়োপাখ্যান কী? দুটি উপাখ্যানের নাম লিখ।",
+          "displayMath": null,
+          "marks": "0.5",
+          "clo": "CLO1, PLO2, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "উদাহরণসহ বাংলা সাহিত্যের মধ্যযুগের তিনটি সাহিত্যধারা আলোচনা কর।",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO4, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "উপন্যাস বলতে কী বোঝো? উদাহরণসহ আলোচনা কর।",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO3, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "কবিতার সংজ্ঞায়ন কর। উদাহরণসহ প্রকারভেদ আলোচনা কর।",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO3, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "উদাহরণসহ ছোটগল্পের সংজ্ঞায়ন কর।",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO3, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "d",
+          "text": "উদাহরণসহ নাটকের সংজ্ঞা ও গঠন আলোচনা কর।",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO3, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "রবীন্দ্রনাথ ঠাকুরের 'বলাকা' কাব্যগ্রন্থ অবলম্বনে গতিতত্ব আলোচনা কর।",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO2, PLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

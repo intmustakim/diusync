@@ -1,0 +1,142 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Final Examination Fall 2025",
+    "courseCode": "0512-1103",
+    "courseTitle": "Introduction to Animal Sciences",
+    "sectionsAndTeachers": "Section: 253 (A+B), Course Teacher Initials: DSR + DMI",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": "Splitting any answer is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Explain the terms animal ecology and ecosystem. Elaborate the components of animal ecosystem.",
+          "displayMath": null,
+          "marks": "3.0",
+          "clo": "CLO1, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Discuss the relationship of ecology with biological, environmental and physical sciences.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO1, PLO1, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "List the branches of animal ecology.",
+          "displayMath": null,
+          "marks": "1.0",
+          "clo": "CLO1, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "State the technical and financial aspects of apiculture.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO1, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Discuss the commercial and financial aspects of poultry and dairy farming.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO1, PLO1, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Explain the technical and commercial aspects of sericulture.",
+          "displayMath": null,
+          "marks": "3.5",
+          "clo": "CLO1, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "State the technical aspects of poultry and dairy farming.",
+          "displayMath": null,
+          "marks": "3.5",
+          "clo": "CLO1, PLO1, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "Define terms the apiculture.",
+          "displayMath": null,
+          "marks": "1.0",
+          "clo": "CLO1, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "List five viral, five bacterial, five fungal diseases with mentioning causal agents.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO5, PLO2, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Write the causes, clinical symptoms and diagnosis of foot and mouth and anthrax disease.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO5, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "State the causes, clinical symptoms and treatment of fowl pox and new castle diseases.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO5, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Discuss the clinical symptoms, diagnosis methods, and treatment of mastitis and avian influenza diseases.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO5, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

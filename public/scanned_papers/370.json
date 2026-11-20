@@ -1,0 +1,102 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Examination, Spring 2023",
+    "courseCode": "CSE498",
+    "courseTitle": "Social and Professional Issues in Computing",
+    "sectionsAndTeachers": "Level: 4 Term: 2 Batch: 54",
+    "time": "2.0 Hrs.",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Why cryptocurrency is the crime in Bangladesh? Explain your opinion with the definition of Computer Crime.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "What steps can individuals and organizations take to prevent computer crime, and what are the legal and ethical implications of investigating and prosecuting computer crime?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "In an era of rapidly advancing technology and ever-increasing data privacy concerns, what are some of the most pressing ethical challenges facing computing professionals today?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "How can computing professionals ensure that their work is aligned with ethical principles and values, and what frameworks or guidelines are available to support ethical decision-making in the field?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "To get the copyright of Kazi Anwar Hossain's book 'Masud Rana', what necessary documents had to be submitted to the copyright office.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "What are the major differences between Copyright and Patent?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "What type of pre-caution should be considered for opening a web-based health service company?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Bangladesh is a good place to invest in software industry - What types of risk should be analyzed before investing in software company",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO5",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

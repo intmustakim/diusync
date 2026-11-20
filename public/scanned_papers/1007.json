@@ -1,0 +1,82 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science and Engineering",
+    "examTitle": "Final Examination, Fall-2025",
+    "courseCode": "MAT 102",
+    "courseTitle": "Mathematics II",
+    "sectionsAndTeachers": "Level: 01 Term: 02 Batch: 69",
+    "time": "Time: 2 Hours",
+    "marks": "Marks: 40",
+    "answerAll": "Answer All Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Given $R = \\begin{bmatrix} 3 & -2 & 4 & -1 & 8 \\\\ 2 & 1 & -3 & 2 & 0 \\\\ 5 & 0 & 7 & -5 & 9 \\\\ -4 & -2 & 6 & 4 & 0 \\end{bmatrix}$\nDemonstrate REF and interpret the rank of the matrix $R$.",
+          "displayMath": "R = \\begin{bmatrix} 3 & -2 & 4 & -1 & 8 \\\\ 2 & 1 & -3 & 2 & 0 \\\\ 5 & 0 & 7 & -5 & 9 \\\\ -4 & -2 & 6 & 4 & 0 \\end{bmatrix}",
+          "marks": "[3+1]",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Given $N = \\begin{bmatrix} 0.5 & 0 & -1 \\\\ -2 & 1 & 0 \\\\ 0 & 1 & 4 \\end{bmatrix}$\ni. Construct $N^{-1}$ (Using Adjoint Matrix).\nii. Organize the matrix $N^{-1}$ as the sum of symmetric and skew-symmetric matrix, also justify your answer.",
+          "displayMath": "N = \\begin{bmatrix} 0.5 & 0 & -1 \\\\ -2 & 1 & 0 \\\\ 0 & 1 & 4 \\end{bmatrix}",
+          "marks": "[4+4]",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "$2y - 2z - t + x = 0$\n$2x + 5y - 3z - t = 1$\n$8y + 3x - 4z - t = 2$\n$x + 5y + z + 2t = 3$\ni. Examine the solution type of the given system of linear equations.\nii. If there exist any solutions, then discover the solutions.",
+          "displayMath": "\\begin{aligned} 2y - 2z - t + x &= 0 \\\\ 2x + 5y - 3z - t &= 1 \\\\ 8y + 3x - 4z - t &= 2 \\\\ x + 5y + z + 2t &= 3 \\end{aligned}",
+          "marks": "[4+4]",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Given, $Q = \\begin{bmatrix} 1 & 2 & 2 \\\\ 1 & 2 & -1 \\\\ -1 & 1 & 4 \\end{bmatrix}$.\ni. List out the eigenvalues of $(Q^{-2})^T$.\nii. Inspect the spectrum of $Q^9$ and the trace of $(Q^T)^9$.",
+          "displayMath": "Q = \\begin{bmatrix} 1 & 2 & 2 \\\\ 1 & 2 & -1 \\\\ -1 & 1 & 4 \\end{bmatrix}",
+          "marks": "[5+3]",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Apply Row Echelon technique to test the linear dependency of the vectors $(1, 3, 5, 0)$, $(-2, 5, 0, 6)$, $(0, 1, 0, 2)$ and $(3, 0, 7, 9)$ in $\\mathbb{R}^4$.",
+          "displayMath": null,
+          "marks": "[5]",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "$A(a,b,c) = (2a-b+3c, a-b+c, -a-b-c)$\n$B(a,b,c,d) = (2a-b+3c-d, -a-b-c, a)$\n$C(a,b,c) = (2ac-b, ab+c, -a-bc)$\ni. Identify the Linear Transformation from the above Transformations.\nii. Construct $A \\circ B$ and $B \\circ A$.",
+          "displayMath": "\\begin{aligned} A(a,b,c) &= (2a-b+3c, a-b+c, -a-b-c) \\\\ B(a,b,c,d) &= (2a-b+3c-d, -a-b-c, a) \\\\ C(a,b,c) &= (2ac-b, ab+c, -a-bc) \\end{aligned}",
+          "marks": "[3+4]",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,207 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Information Technology and Management",
+    "examTitle": "Final Examination, SUM 25",
+    "courseCode": "ITM- 307",
+    "courseTitle": "Introduction to Finance",
+    "sectionsAndTeachers": "Level: 3 Term: 2 Instructor: NI",
+    "time": "2hr",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": "Instructions: You may answer the question (1,2 or 3) randomly, but the sections (a, b and c) should be answered sequentially. Be respectful to the Exam ethics. Use own Stationary."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Explain Non non-systematic risk and systematic risk",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Briefly explain the Steps in the capital budgeting process.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Test when the Economic Order Quantity (EOQ) model can work properly. Prove mathematically",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "Compare NPV and PI methods. Suggest the better System of evaluation. Prove mathematically",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-1 L-5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "e",
+          "text": "Define with Example (any two): Yield to Call, Book Value, Par Value.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Choose the best among the options based on Risk and Return calculation. [total- 10]",
+          "displayMath": "Table: Probability | Return Blockbuster Cinema hall | Return Netflix\n1 | 10% | - 5,485 | 6,418\n2 | 30% | - 1,564 | 45,895\n3 | 25% | 65,865 | 34,478\n4 | 15% | 44,185 | - 45,865\n5 | 20% | 15,416 | 56,543",
+          "marks": "10",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Table showing probability and returns for Blockbuster Cinema hall and Netflix"
+        },
+        {
+          "mainNum": "2",
+          "subNum": "i",
+          "text": "Find Expected return,",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO 2 L 5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "ii",
+          "text": "Standard Deviation and",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "iii",
+          "text": "CV of Blockbuster Cinema hall",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "ii",
+          "text": "if you want to give loan to any mutually exclusive project Recommand which one you will give",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Working capital - Inventory Management [total-5]. Matadoor Pen uses 540000 units of a product per year on a continuous basis. The product has a fixed processing fee BDT 1200 per order, a transport cost BDT 6000 per order, a per-unit labor cost of BDT 1 (transport to the warehouse) and the company bought a 5 lac BDT machine. It takes 7 days to receive a shipment after an order is placed, and the firm wishes to hold 10 days' usage in inventory as a safety stock.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Calculate the EOQ.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Determine the average level of inventory. (Note: Use a 320 -day year to calculate daily usage.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO 3, L-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "Determine the reorder point.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Solve Capital Budgeting Problems [Total - 15]. Amin Muhammad Group is in the process of choosing the better of two equal-risk, mutually exclusive capital expenditure projects—Alo and Ola. The relevant cash flows for each project are shown in the following table. The firm's cost of capital is 30%.",
+          "displayMath": "Table: Year | Alo | Ola\n0 | - $105000 | - $95000\n1 | $15754 | $42545\n2 | $36435 | $54143\n3 | $72422 | $28432\n4 | $31000 | $17143",
+          "marks": "15",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Table showing cash flows for projects Alo and Ola"
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Calculate each project's payback period (PBP) and recommend the best project with reason.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Calculate the net present value (NPV) for each project and recommend the best project with reason.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "c",
+          "text": "Calculate the internal rate of return (IRR) for each project and recommend the best project with reason.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO 3, L-5",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

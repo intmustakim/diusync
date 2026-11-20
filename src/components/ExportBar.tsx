@@ -4,7 +4,7 @@ import { toast } from "sonner";
 import { Download, FileImage, Printer, Share2, CalendarPlus } from "lucide-react";
 import type { ClassEntry } from "@/lib/types";
 import { renderRoutinePoster } from "@/lib/poster";
-import { renderExamRoutinePoster } from "@/lib/exam-poster";
+import { renderExamRoutinePoster } from "@/lib/exam-routine-poster";
 import { generateICS } from "@/lib/ics";
 import { getFriendlyErrorMessage } from "@/lib/friendly-errors";
 
@@ -202,7 +202,7 @@ export function ExportBar({
   };
 
   const buttonClass =
-    "flex-shrink-0 inline-flex items-center justify-center gap-2 rounded-xl border border-border/50 bg-secondary/20 px-4 py-2.5 text-[13px] font-semibold transition-colors hover:bg-secondary hover:border-border disabled:opacity-60 snap-start";
+    "flex-shrink-0 inline-flex items-center justify-center gap-2 rounded-[8px] border border-[var(--border)] bg-[var(--card)] px-3.5 py-2 text-xs font-bold text-[var(--fg)] transition-colors hover:bg-[var(--sub)] disabled:opacity-50 snap-start shadow-xs";
 
   return (
     <div className="flex overflow-x-auto sm:flex-wrap gap-2 sm:gap-3 print:hidden pb-2 sm:pb-0 snap-x [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">

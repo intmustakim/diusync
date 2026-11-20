@@ -1,0 +1,112 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Fall 2025",
+    "courseCode": "SE 222",
+    "courseTitle": "Computer Architecture",
+    "sectionsAndTeachers": "Batch & Sections: 43 (A to O); Course Teachers: SR, AS, FBR, HKN",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Analyze how set-associative mapping reduces the limitations found in direct-mapped cache and associative-mapped caches.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Consider a direct maped cache that has a physical address of 16 bits and among them 4 bits is or tag. Memory block size is of 32 bytes. Examine Main memry size, Cache size and no of blocks in memory.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Illustrate the step of Booth's algorithm for 2's complement multiplication for the following values: (Using 4 bits). Multiplicand: -4, Multiplier: -6",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Explain user-visible registers and flag register.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Articulate zero, one and two address machine instructions with example.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "d",
+          "text": "Transform the following IEEE-754 32 bit floating point binary numbers into decimal.",
+          "displayMath": "\\begin{array}{|c|c|c|} \\hline 0 & 01111100 & 11100000000000000000000 \\\\ \\hline \\end{array}",
+          "marks": "6",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Table representing IEEE-754 32-bit floating point format"
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Visualize a Five-stage pipelining process for 6 instructions and discuss about how it improves execution time over non-pipelined execution process.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Show the Effective Address (EA) calculation process of Indirect, Register Indirect and Displacement addressing technique with figure.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-4",
+          "hasFigure": true,
+          "figureDescription": "Requires figure for addressing techniques"
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "Investigate the factors that may limit the performance of pipelining process.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

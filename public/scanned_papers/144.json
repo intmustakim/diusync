@@ -1,0 +1,102 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Agriculture Science",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Final Examination-Summer 2026",
+    "courseCode": "0812-1203",
+    "courseTitle": "Horticulture -I (Fundamentals of Horticulture)",
+    "sectionsAndTeachers": "Level and Term: 1-1, Section: 262 All, Course Teacher Initials: DMM, MHH",
+    "time": "2 hours",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": "Splitting any answer is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define Unfruitfulness.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO3 C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Considering related to the internal factors, analyze the potential reasons for low fruit set.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO2, PLO1 C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Write a short note on fruit drop. State the potential causes of fruit drop in brief.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO4, PLO4 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "List the management plan to help the grower to control the fruit drop and to improve their overall yield.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO4, PLO3 C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Develop a short note on the purpose of pruning of fruit plants and briefly describe the different pruning types commonly used in fruit trees.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO3, PLO3 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Define the terms rejuvenation and why it is important in senile plants.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO4, PLO2 C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Recommend and discuss the three common techniques used for mango orchard rejuvenation, detailing the steps involved in each technique.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO2, PLO2 C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "Summarize shorty on Central leader of Training system, Espaliers, Parthenocarpy and Incompatibility.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO5, PLO4 C2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

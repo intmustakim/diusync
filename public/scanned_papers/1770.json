@@ -1,0 +1,102 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Information Technology & Management",
+    "examTitle": "Mid-Term Examination, Fall 2025",
+    "courseCode": "ITM 211",
+    "courseTitle": "HCI and User Experience",
+    "sectionsAndTeachers": "Sections & Teachers: A (AR)",
+    "time": "1:30 Hours",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Explain the concept of Human Computer Interaction (HCI) and User Experience (UX) with example.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Break down the concepts of prototyping in HCI. Provide a real-life example.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-1 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Compare and contrast between formal and informal usability studies.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-1 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Explain the different types of information input and output (I/O), including visual, auditory, haptic, and movement.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Analyze the Ponzo Illusion and the Müller-Lyer Illusion. Illustrate both illusions with diagrams.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-2 Level-4",
+          "hasFigure": true,
+          "figureDescription": "Diagrams of Ponzo Illusion and Müller-Lyer Illusion"
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Describe the 3 types of memory storage in human cognition: Sensory Memory, Short-Term Memory, and Long-Term Memory with example.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-2 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "You are using a smartphone and need to tap on a \"Camera\" app icon. Two interface designs are provided:\nDesign A - The icon is 8 cm away from your thumb's resting position and is 1.5 cm wide.\nDesign B - The icon is 4 cm away from your thumb's resting position and is 3 cm wide.\nUsing Fitts' Law, evaluate which design provides a better UX in terms of speed and accuracy. Justify your conclusion based on HCI principles and UX concepts.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Summarize the seven stages of Donald Norman's model of interaction in the context of using a university web portal to submit an online assignment.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

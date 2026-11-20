@@ -1,0 +1,107 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Mid Term Examination, Fall 2026",
+    "courseCode": "CSE228",
+    "courseTitle": "Theory of Computation",
+    "sectionsAndTeachers": "Batch: 68",
+    "time": "1:30 Hrs",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Consider the alphabet, $\\Sigma = \\{a, b, c\\}$.\ni) Explain the meaning of $\\Sigma^2$ by generating the corresponding strings.\nii) Describe the difference between an alphabet set and a language.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Interpret the string \"00111\" using the extended transition function for the following NFA.",
+          "displayMath": "\\begin{array}{|c|c|c|} \\hline \\text{States} & 0 & 1 \\\\ \\hline \\rightarrow A & \\{A, B\\} & \\{A\\} \\\\ \\hline B & \\{C\\} & \\{C\\} \\\\ \\hline C & \\{D\\} & \\emptyset \\\\ \\hline *D & \\{D\\} & \\{D\\} \\\\ \\hline \\end{array}",
+          "marks": "3",
+          "clo": "CO1",
+          "hasFigure": true,
+          "figureDescription": "Transition table (\\delta)"
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Apply the knowledge of NFA to to design NFA's for the following:\ni) To recognize the following set of strings: {0101, 101, 011} over the alphabet set {0,1}.\nii) L={W | W ends with ab or bab} over the alphabet $\\Sigma=\\{a,b\\}$.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Apply the knowledge of DFA to design DFA's for the following:\ni) L={W | W has an even number of a's or an odd number of b's} over the alphabet $\\Sigma=\\{a,b\\}$.\nii) The set of all strings that do not contain 00 over the binary alphabet $\\Sigma=\\{0,1\\}.\niii) To verify employee ID's ranging from FACULTY-001 to FACULTY-982 of Daffodil International University. The DFA should accept all valid employee ID's within this range and reject ID's below FACULTY-001 or above FACULTY-982. Construct only the DFA transition diagram.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "i) Apply the knowledge of conversion NFA to DFA, convert the NFA in the given 1(b), into DFA.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Construct the regular expressions for the following languages over {0, 1}:\ni) The set of all strings that contain that start with 0 and end with 01.\nii) The set of all strings that contain 1011 as a substring in the middle.\niii) The set of all strings where the number of 1's is divisible by three.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Convert the RE into NFA with $\\epsilon$ transition over the alphabet set {a,b}:\ni. $(a+b)^*bab^*$\nii. $((ba^*)^*+a)^*bb$",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "Convert the above DFA into equivalent RE.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "DFA state diagram with states s0, s1, s2, s3"
+        }
+      ]
+    }
+  ]
+}

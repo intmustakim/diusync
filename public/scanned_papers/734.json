@@ -1,0 +1,87 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Mid Term Examination, Spring 2026",
+    "courseCode": "0714-221",
+    "courseTitle": "Electronics II",
+    "sectionsAndTeachers": "Section: All, Level-Term: L2-T2, Teacher's Initial: SR",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": "Answer all the following questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1",
+          "subNum": null,
+          "text": "Determine the output voltage $v_o$ in the Op-Amp circuit of below Fig 1.",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "CO-1 (C3)",
+          "hasFigure": true,
+          "figureDescription": "Op-Amp circuit with multiple inputs and stages."
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": null,
+          "text": "A smoke detection system is required to activate an alarm when the smoke concentration in air exceeds a specified safe limit.\nGiven:\n- Smoke sensor: MQ-2\n- The sensor provides an analog output of $0-5\\text{ V}$ (Clean air $< 1\\text{ V}$, Heavy smoke $> 2.8\\text{ V}$)\n- In clean air, the output voltage is approximately $0.8\\text{ V}$\n- At the maximum safe smoke level, the sensor output is $2.8\\text{ V}$\n- The alarm should trigger when the sensor voltage exceeds $2.8\\text{ V}$\n- Op-amp used: LM741\n- The op-amp is powered with $\\pm 12\\text{ V}$\n- The sensor output is connected to the non-inverting (+) input\n- A resistor voltage divider (each resistor $\\ge 10\\text{ k}\\Omega$) from the $+12\\text{ V}$ supply is to be used to generate the reference voltage\nTasks:\n1. Draw the complete comparator circuit using LM741 for the smoke detection system.\n2. Determine the required reference voltage for triggering the alarm.\n3. Design the resistor voltage divider network (choose suitable resistor values $\\ge 10\\text{ k}\\Omega$).\n4. Determine the output voltage of the op-amp when:\n   - (a) Sensor output $= 2.0\\text{ V}$\n   - (b) Sensor output $= 3.2\\text{ V}$\n5. Indicate clearly whether the alarm is ON or OFF in each case.",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "CO-1 (C5)",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "Q3",
+          "subNum": "I",
+          "text": "A differential amplifier produces an output of $8\\text{ V}$ when a differential input of $20\\text{ mV}$ is applied. When the same voltage ($20\\text{ mV}$) is applied to both inputs simultaneously (common-mode input), the output is $4\\text{ mV}$.\n- Determine the differential gain $A_d$\n- Determine the common-mode gain $A_{cm}$\n- Calculate the CMRR in dB",
+          "displayMath": null,
+          "marks": "02",
+          "clo": "CO-1 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": "II",
+          "text": "Design a subtractor circuit using two Op-Amp. All resistances must be $\\ge 10\\text{ k}\\Omega$ in your design.",
+          "displayMath": null,
+          "marks": "03",
+          "clo": "CO-1 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4",
+          "subNum": null,
+          "text": "Design an Op-Amp Circuit such that $v_o = 10v_s + 2 \\int v_s dt$, Where $v_s$ and $v_o$ are the input voltage and output voltage respectively.",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "CO-1 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q5",
+          "subNum": null,
+          "text": "A comparator in the below Fig. 2 is designed using an LM741 op-amp with $\\pm 9\\text{ V}$ supply. The input is a sine wave: $V_{in} = 5\\sin(2\\pi * 10\\text{kHz} * t)\\text{ volt}$. The op-amp is configured as a comparator (open-loop) with no feedback resistor. The LM741 has a typical slew rate of $0.5\\text{ V}/\\mu\\text{s}$. Assume infinite gain of the op-amp.\n- Draw the expected input and output waveforms of the below comparator assuming the op-amp is ideal (infinite slew rate).\n- Now consider the real LM741 with slew rate $= 0.5\\text{ V}/\\mu\\text{s}$. Calculate the minimum transition time (rise/fall time) for the output swing. Sketch the actual (non-ideal) output waveform of the comparator circuit considering the finite slew rate. Clearly show how the output edges appear sloped instead of perfectly vertical.",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "CO-1 (C3)",
+          "hasFigure": true,
+          "figureDescription": "Fig. 2: OP-Amp Comparator circuit diagram."
+        }
+      ]
+    }
+  ]
+}

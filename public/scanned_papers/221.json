@@ -1,0 +1,72 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Business and Entrepreneurship",
+    "department": "Department of Accounting",
+    "examTitle": "Mid Examination – Spring 2026",
+    "courseCode": "0611-101",
+    "courseTitle": "ICT in Business Application",
+    "sectionsAndTeachers": "Course Instructor: SAF",
+    "time": "01:30 Hours",
+    "marks": "25",
+    "answerAll": "Answers the questions",
+    "instructions": "The figures in the right margin indicate full marks and corresponding Course Learning Outcomes (CLOs)."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Illustrate the components of ICT.",
+          "displayMath": null,
+          "marks": "3+4=7",
+          "clo": "CLO1, L2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Compare between Data and Information with suitable examples from business context.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Explain the three emerging technologies (Blockchain, IoT, Big Data, Cloud Computing, AI)",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Interpret the role of Operating Systems in a computer system and the types of Operating Systems with examples",
+          "displayMath": null,
+          "marks": "3+5=8",
+          "clo": "CLO1, L2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Analyze the functions of Accounting Information System (AIS) and Human Resource Information System (HRIS) and Inventory Management System (IMS) in business operations",
+          "displayMath": null,
+          "marks": "5+5=10",
+          "clo": "CLO2, L2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Mid-Term Examination, Fall-2025",
+    "courseCode": "0533-111",
+    "courseTitle": "Physics",
+    "sectionsAndTeachers": "Section: A,B,C,D,E,F,G,H | Level-Term: L1-T1 | Teacher's Initial: SAT, MMR",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": "Answer all of them.",
+    "instructions": "Note: There are three sets of questions in total. Answer all of them. Right hand margin indicates full marks."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Explain how Young's double slit experiment demonstrates the concept of wave-particle duality.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO-1 (C2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Distinguish between isothermal process and adiabatic process.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO-1 (C2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Derive the relation $C_p = C_v + R$ for an ideal gas, where $C_p$ and $C_v$ are the molar specific heats at constant pressure and constant volume, respectively, and $R$ is the universal gas constant.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-2 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Show that, in Young's double-slit experiment, the distance between two consecutive bright fringes is equal to the distance between two consecutive dark fringes.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-2 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "A Carnot engine has 60% efficiency when the source temperature is 50°C. Calculate the decrease in temperature of the heat sink to make its efficiency 75%.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-2 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "A plano-convex lens of radius of curvature $R = 1.0$ m is placed on a flat glass plate, and illuminated with monochromatic light of wavelength $\\lambda = 600$ nm. Find the radius of the 5th dark ring observed in reflected light. If the diameter of the 10th bright ring is measured as 5.22 mm, calculate the wavelength of the light used.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-2 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "A monoatomic ideal gas ($\\gamma = \\frac{5}{3}$) undergoes a reversible adiabatic expansion. Initially, the gas has a pressure $P_1 = 1.00$ atm and a volume $V_1 = 10.0$ L. It expands to a final volume $V_2 = 20.0$ L. Calculate the final pressure $P_2$ and the work done by the gas (in joules).",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-2 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "d",
+          "text": "In a Young's double-slit experiment, two slits are separated by a distance of 0.5 mm. The screen is placed 1.5 m away from the slits. If monochromatic light of wavelength 600 nm is used and the screen is 0.1 m tall. Calculate how many dark fringes will appear within this screen height?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-2 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

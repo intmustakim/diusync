@@ -1,0 +1,52 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": null,
+    "examTitle": "Quiz 2 (Section: 44G)",
+    "courseCode": "SE111",
+    "courseTitle": "Computer Fundamental",
+    "sectionsAndTeachers": "Date: 15-04-2025",
+    "time": "45 minutes",
+    "marks": "15",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "At Daffodil School, a unique tradition has been established: the annual tech workshop is planned only in common years. The IT department needs a program that checks whether a given year is a common year or not. Your task is to write an algorithm to help determine if a year is a common year, so the school can decide whether to organize the event.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Sunrise Public School is building a Smart Report Card System that can automatically assign grades to students based on their exam scores (out of 100). The goal is to reduce manual effort and ensure consistent grading. determine their grade using the following criteria:\n- Marks 90 or above → Grade A\n- Marks 75 to 89 → Grade B\n- Marks 50 to 74 → Grade C\n- Marks below 50 → Grade F\n\nDesign a flowchart that:\na. Accepts the student's marks as input\nb. Uses decision-making steps to compare the marks\nc. Outputs the correct grade based on the rules above",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "You've been hired as a network consultant for a company moving into two newly constructed office buildings. Each building has a different network setup, and your job is to analyze and identify the topologies used.\n\nBuilding A has a setup where each device is directly connected to every other device. The network remains functional even if one device fails, as there are multiple paths for communication.\n\nBuilding B uses a single backbone cable to which all devices are connected. Data travels along this cable, and if the main cable fails, the entire network goes down.\n\na. Which topology is used in Building A and Building B?\nb. Discuss the advantages and disadvantages of each topology.",
+          "displayMath": null,
+          "marks": "3+3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

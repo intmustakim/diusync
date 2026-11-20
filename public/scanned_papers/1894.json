@@ -1,0 +1,97 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science and Engineering",
+    "examTitle": "Midterm Examination, Fall 2026",
+    "courseCode": "CSE 315",
+    "courseTitle": "Software Engineering",
+    "sectionsAndTeachers": "Level: 3 Term: 1 Batch: 67",
+    "time": "1:30 Hrs.",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Analyze the development requirements of the Smart Research Grant and Ethics Approval System and recommend the most suitable Software Development Life Cycle (SDLC) model. Justify your selection with at least three reasons based on the scenario. Also, explain one limitation of your chosen model and how it could be addressed.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "From the given scenario, identify three functional and two non-functional requirements. Rewrite the statement \"The system should be efficient\" as a measurable non-functional requirement.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Construct a complete UML Use Case Diagram for the proposed system. Your diagram must include the relevant actors, use cases, system boundary, and appropriate include and extend relationships.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Illustrate the use case descriptions for the following system functionalities:\ni. Research Proposal Review: Reviewing submitted proposals, assigning reviewers, recording evaluation scores, and determining the final score.\nii. Funding Administration: Managing budget allocation, maintaining the reserve list, and verifying applicants' bank details before releasing funds.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Draw a GUI for the dashboard of the Smart Research Grant and Ethics Approval System. Including the proposal status, funding information, and critical issues notification.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Draw an activity diagram for the Place Food Order process based on the given scenario. Your diagram should include different nodes and activities.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Draw a sequence diagram for the Cancel Food Order process based on the given scenario. Your diagram should include appropriate objects, lifelines, activation bars, synchronous messages and return messages.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

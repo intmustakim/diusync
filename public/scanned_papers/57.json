@@ -1,0 +1,117 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Final Examination, Summer - 2026",
+    "courseCode": "0714-211",
+    "courseTitle": "Electronics I",
+    "sectionsAndTeachers": "Section: A, B, C, D, E, F, G | Teacher's Initial: SD, KNA, KAH, MH",
+    "time": "2.0 Hours",
+    "marks": "40",
+    "answerAll": "Answer any three (03) from questions Q3, Q4, Q5, Q6.",
+    "instructions": "[Q1 and Q2 are mandatory; The second right most column indicates the COs with respective Bloom's level.] [The right most column indicates the assigned marks.] [All the symbols carry their usual meaning.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Write the names of BJT modes of operation and mention the biasing conditions of the junctions for each of the operating modes.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "For a BJT, show that $\\beta = \\frac{\\alpha}{1-\\alpha}$.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Explain the operation of an n-channel MOSFET with necessary diagrams.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "For the circuit of Fig. Q2, (i) Calculate the value of $R_C$ if the collector voltage is 3.4V at dc operating point, (ii) Draw the small signal equivalent circuit, (iii) Derive the expressions and find values for $Z_i$, $Z_o$ and $A_v$.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CO2, C3",
+          "hasFigure": true,
+          "figureDescription": "Circuit diagram showing a BJT with $V_{CC}=12V$, $R_B=400k\\Omega$, $R_E=4k\\Omega$, $V_C=3.4V$, $\\beta=120$, $r_o=50k\\Omega$."
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Given that $V_B=4V$ for the following circuit of Fig. Q3, determine (i) $V_E$, (ii) $V_C$, (iii) $\\beta$.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CO2, C3",
+          "hasFigure": true,
+          "figureDescription": "Circuit diagram showing a BJT with $V_{CC}=30V$, $R_{F1}=330k\\Omega$, $R_{F2}=220k\\Omega$, $R_C=8.2k\\Omega$, $R_E=1.8k\\Omega$."
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Given the device characteristics in Fig. Q4(b), determine $R_1$, $R_2$, $R_C$ and $I_{Csat}$ for the circuit in Fig Q4(a). Assume $\\beta = 150$.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CO2, C3",
+          "hasFigure": true,
+          "figureDescription": "Circuit diagram (a) and load line characteristics (b) with $V_{CC}=24V$, $R_E=1.2k\\Omega$."
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "It is required to design the following circuit for biasing a MOS Amplifier. The design requirements are $V_{DD} = 5V$, $I_D = 0.32mA$, $V_S = 1.6V$, $V_D = 3.4V$ with a $1\\mu A$ current through $R_{G1}$ and $R_{G2}$. Assume $V_t = 1V$ and $k'_n \\frac{W}{L} = 1mA/V^2$. Determine the values of all the resistances in the circuit.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CO2, C3",
+          "hasFigure": true,
+          "figureDescription": "MOSFET biasing circuit diagram."
+        },
+        {
+          "mainNum": "6",
+          "subNum": "a",
+          "text": "Draw the small-signal ac equivalent circuit for the following Common-Source (CS) amplifier.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO2, C2",
+          "hasFigure": true,
+          "figureDescription": "Common-Source amplifier circuit diagram."
+        },
+        {
+          "mainNum": "6",
+          "subNum": "b",
+          "text": "The MOSFET in the following circuit of Fig. Q6(b) has $V_t = 1V$, $k'_n \\frac{W}{L} = 0.4mA/V^2$ and $\\lambda = 0$. Determine the drain voltage.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO2, C3",
+          "hasFigure": true,
+          "figureDescription": "MOSFET circuit with $V_{DD}=5V$, $R_D=1k\\Omega$."
+        }
+      ]
+    }
+  ]
+}

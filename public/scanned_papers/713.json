@@ -1,0 +1,107 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Spring 2024",
+    "courseCode": "SE 113",
+    "courseTitle": "Introduction to Software Engineering",
+    "sectionsAndTeachers": "Sections: A, B, C, D, E, F, G, H, I, J, and K; Course Teachers: DAKM, MKS, MSA, RHH, and MS",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Describe various methods of Black box testing, providing an example for each technique.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-1 C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Estimate the Cyclomatic complexity of the following flow chart. Verify your answer using Graph matrix theory.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-1 C2",
+          "hasFigure": true,
+          "figureDescription": "A flow chart with nodes 1 through 6 and edges labeled A through H."
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Demonstrate characteristics of a good software design with examples.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Illustrate the different phases or activities of Software project management.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Demonstrate the seven principles of risk management in software engineering briefly and provide real-life examples to illustrate each one.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Discuss various techniques of software cost estimation briefly.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO3 C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Consider a software project for a hospital management system. The software is designed to manage patient records, appointments, and billing. The major software functions identified are: Patient registration, Appointment scheduling, Billing and invoicing. Data provided: For patient registration: $S_{opt}: 2500, S_{m}: 3500, S_{pess}: 5500$. For appointment scheduling: $S_{opt}: 4200, S_{m}: 6300, S_{pess}: 8400$. For billing and invoicing: $S_{opt}: 1800, S_{m}: 2400, S_{pess}: 4800$. In this software project, the productivity rate is estimated at 4000 lines of code (LOC) per person-month, and the development cost is $6000 per person-month. Estimate the following: i. Person required per month. ii. Total cost of the software development. iii. Cost per LOC.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO3 C2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "Consider the following project schedule with activity labels, durations (in weeks), and their respective precedents: Activity A (7, -), B (5, -), C (3, A), D (6, A, B), E (4, B, C), F (9, A), G (4, E, F), H (3, D, G). Apply the critical path method to find the critical path and the activities involved. Estimate the earliest start time (ES), earliest finish time (EF), latest start time (LS), latest finish time (LF), and also identify the critical path.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "A network diagram showing dependencies between activities A through H."
+        }
+      ]
+    }
+  ]
+}

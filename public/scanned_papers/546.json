@@ -1,0 +1,107 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Mid Examination, Summer 2025",
+    "courseCode": "STA 101",
+    "courseTitle": "Statistics and Probability",
+    "sectionsAndTeachers": "Level: 3 Term: 1 Batch: 64",
+    "time": "01:30 Hrs",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions [Optional]",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Distinguish between interval and ratio level data with the common example of your daily life.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Determine what the key terms refer to the following study. Researcher wants to know the average amount of hours studied by students per week of DIU. He randomly selected 100 students of DIU and found the average amount of study hour of selected students. Hours spent by students are 10, 12, 14, 8 and so on. Find population, sample, statistic, variable, type of the data and data collection method (census/survey).",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "i) Determine the profit interval of the highest number of shops.\nii) Derive profit interval has the least number of shops.\niii) Attain the total number of shops are shown in the graph.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO2",
+          "hasFigure": true,
+          "figureDescription": "Histogram showing No. of shops on y-axis and Profit in TK on x-axis."
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "From the data of graph 2(a) draw an ogive curve and show the appropriate measures of central tendency that derived from the graph.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Consider the following data set representing the weekly income (in dollars) of a group of employees: 400, 450, 500, 550, 600, 650, 700, 750, 800, 1200. If a new employee with a weekly income of 5000 dollars joins the group, investigate how this change will affect the mean, median, and mode.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "The midterm score of students: 5, 7, 10, 15, 16, 17, 17, 19, 21, 21, 22, 23, 23, 23, 24, 24, 25. Construct Modified Box-plot and Select the outlier if have any.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Imagine two pizza restaurants. Restaurant A has a mean delivery time of 20 minutes with a variance of 25 minutes. Restaurant B has a mean delivery time of 40 minutes with a variance of 64 minutes. Analyze which restaurant in more consistency in respect of delivery time using relative measure of dispersion.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "For an age distribution second central moment is 43.21, third central moment is 47.18 and fourth central moment is 4478.94. Examine the shape characteristics of the distribution.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -170,7 +170,7 @@ export function ExamDeadlineModal({ isOpen, onClose, department, batch, section,
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center pointer-events-none">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 pointer-events-none">
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -179,26 +179,26 @@ export function ExamDeadlineModal({ isOpen, onClose, department, batch, section,
             className="absolute inset-0 bg-background/80 backdrop-blur-md pointer-events-auto"
           />
           <motion.div
-            initial={{ opacity: 0, y: "100%" }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: "100%" }}
-            transition={{ type: "spring", stiffness: 300, damping: 30 }}
-            className="relative z-10 w-full h-full sm:h-auto sm:max-h-[90vh] sm:max-w-2xl bg-background flex flex-col overflow-hidden sm:rounded-3xl sm:border sm:border-border/50 pointer-events-auto shadow-2xl"
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.95 }}
+            transition={{ type: "spring", stiffness: 300, damping: 28 }}
+            className="relative z-10 w-full max-h-[90vh] max-w-2xl bg-card flex flex-col overflow-hidden rounded-[20px] border border-border pointer-events-auto shadow-2xl"
           >
             {/* Header */}
-            <div className="flex items-center justify-between p-4 border-b border-border/50 bg-card/50 backdrop-blur-xl sticky top-0 z-20">
+            <div className="flex items-center justify-between p-4 border-b border-border bg-card sticky top-0 z-20">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center border border-primary/20">
-                  <Calendar className="w-5 h-5 text-primary" />
+                <div className="w-10 h-10 bg-secondary border border-border rounded-[8px] flex items-center justify-center text-foreground">
+                  <Calendar className="w-5 h-5" />
                 </div>
                 <div>
-                  <h2 className="text-lg font-bold text-foreground">{editTask ? "Edit Deadline" : "New Exam / Deadline"}</h2>
+                  <h2 className="text-lg font-display font-bold text-foreground">{editTask ? "Edit Deadline" : "New Exam / Deadline"}</h2>
                   <p className="text-[11px] text-muted-foreground mt-0.5">{editTask ? "Update existing task" : "Schedule exams, quizzes, or assignment deadlines"}</p>
                 </div>
               </div>
               <button 
                 onClick={onClose}
-                className="w-9 h-9 bg-secondary/50 hover:bg-secondary rounded-full flex items-center justify-center transition-colors border border-border/50"
+                className="w-8 h-8 bg-secondary hover:bg-secondary/80 rounded-[8px] flex items-center justify-center transition-colors border border-border cursor-pointer"
               >
                 <X className="w-4 h-4 text-muted-foreground hover:text-foreground" />
               </button>
@@ -391,17 +391,17 @@ export function ExamDeadlineModal({ isOpen, onClose, department, batch, section,
             </div>
 
             {/* Footer Buttons */}
-            <div className="p-4 border-t border-border/50 bg-card/80 backdrop-blur-xl flex items-center gap-3 sticky bottom-0 z-20">
+            <div className="p-4 border-t border-border bg-card flex items-center gap-3 sticky bottom-0 z-20">
               <button 
                 onClick={onClose}
-                className="flex-[0.8] py-3.5 px-6 rounded-full border border-border/50 font-bold text-sm text-foreground bg-secondary/50 hover:bg-secondary transition-colors"
+                className="flex-[0.8] py-2.5 px-4 rounded-[8px] border border-border font-medium text-sm text-foreground bg-secondary hover:bg-secondary/80 transition-colors cursor-pointer"
               >
                 Cancel
               </button>
               <button 
                 onClick={handleSave}
                 disabled={isSaving}
-                className="flex-1 py-3.5 px-6 rounded-full font-bold text-sm text-white bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-400 hover:to-blue-500 transition-all hover:scale-[1.02] active:scale-[0.98] shadow-lg shadow-blue-500/25 flex items-center justify-center gap-2 disabled:opacity-70 disabled:hover:scale-100"
+                className="flex-1 py-2.5 px-4 rounded-[8px] font-medium text-sm text-background bg-foreground hover:bg-foreground/90 transition-all shadow-xs flex items-center justify-center gap-2 disabled:opacity-70 cursor-pointer"
               >
                 {isSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : (editTask ? "Save Changes" : "Add Deadline")}
               </button>

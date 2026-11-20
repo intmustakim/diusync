@@ -1,0 +1,82 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Midterm Examination, Fall 2026",
+    "courseCode": "CSE413",
+    "courseTitle": "Computer Architecture and Organization",
+    "sectionsAndTeachers": "Level: 4 Term: 1 Batch: 65",
+    "time": "01:30 Hrs",
+    "marks": "25",
+    "answerAll": "Answer ALL the Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "A computer system is designed to provide high performance at minimum cost. After the initial implementation, it is found to be slower and more expensive than expected. Briefly explain that how an iterative design process can improve the system. Indicate when analysis and design would be performed.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "A computer designer considers the instruction set visible to programmers, while another examines how the CPU, memory and I/O units are connected and implemented. Differentiate between computer architecture and computer organization with one suitable example for each.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "A computer has byte-addressable memory (8 bits per location). The 36-bit hexadecimal value $3A5C7E912H$ is to be stored starting at address $FF29FFFH$. For storage, pad it with four leading zero bits to form complete bytes in binary. Show the contents in binary of the consecutive memory addresses in both Little-Endian and Big-Endian formats.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Apply the following instruction-operand techniques to evaluate the expression: $Z = (F \\times (A + B) / (C - D) + E)$ \ni) Zero-operand (stack-based) instruction sequence. \nii) Two-operand instruction sequence. \nAssume that all variables are initially in register memory and follow standard operator precedence.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "A computer system needs to encode the text \"CSe\" into binary format for data storage. As a computer architecture student, perform the following operations: \nDetermine the ASCII decimal value of each character in \"CSe\". Then convert each ASCII decimal value into its corresponding octal representation using the traditional repeated-division method. Then represent each octal in 8-bit binary format. Finally, write the complete binary representation of \"CSe\".",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Using the 12-bit 2's complement method, perform the subtraction $1467 - 2789$. Show step by step to get the final result. Since the result is negative, find its magnitude by taking the 2's complement again. Convert the magnitude into decimal. Justify your answer using normal decimal subtraction.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

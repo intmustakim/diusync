@@ -1,0 +1,92 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Agricultural Sciences",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Final Examination-Summer 2026",
+    "courseCode": "0232-111",
+    "courseTitle": "বাংলা ভাষা ও সাহিত্য",
+    "sectionsAndTeachers": "Level and Term: L1-T1, Section: A,B,C,D, Course Teacher Initials: HMH, MAU",
+    "time": "2 hours",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": "Splitting any answer is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": null,
+          "subNum": "a",
+          "text": "কাজী নজরুল ইসলামের কবিতায় দ্রোহ-প্রেমের স্বরূপ আলোচনা কর।",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": null,
+          "subNum": "b",
+          "text": "\"অনন্ত প্রেম\" কবিতা অবলম্বনে রবীন্দ্রনাথ ঠাকুরের প্রেম ভাবনা বর্ণনা কর।",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": null,
+          "subNum": "c",
+          "text": "জীবনানন্দ দাশের \"রূপসী বাংলা\" অবলম্বনে বাংলাদেশের রূপবৈচিত্র আলোচনা কর।",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": null,
+          "subNum": "a",
+          "text": "সফোক্লেসের \"রাজা ইডিপাস\" অবলম্বনে ইডিপাসের করুণ পরিণতির কারণ আলোচনা কর।",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO3, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": null,
+          "subNum": "b",
+          "text": "শেক্সপিয়রীয় ট্র্যাজেডি অনুযায়ী \"ওথেলো\"র সার্থকতা আলোচনা কর।",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO3, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": null,
+          "subNum": "a",
+          "text": "\"পুতুলনাচের ইতিকথা\" উপন্যাস অবলম্বনে মানব মনের স্বভাব উন্মোচন কর।",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO3, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": null,
+          "subNum": "a",
+          "text": "বাংলা একাডেমি প্রণীত প্রমিত বাংলা বানানের ১০ টি নিয়ম উদাহরণসহ লিখ।",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

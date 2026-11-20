@@ -1,0 +1,33 @@
+**Daffodil International University**  
+**Faculty of Science & Information Technology**  
+**Department of Computer Science & Engineering**  
+Midterm Examination, Fall 2026  
+Course Code: CSE121 Course Title: Electrical Circuits  
+Level: 1 Term: 3 Batch: 71  
+
+**Time: 1:30 Hrs** **Full Marks: 25**
+
+---
+
+Answer all the following *Three* questions  
+*[All portions of each question must be answered sequentially]*
+
+---
+
+1. a) Define an electrical circuit with a simple diagram. [5x1 = 5] [CO1]
+1. b) State DC and AC current and show them in the time domain. [CO1]
+1. c) Define a dependent current source with a symbol. [CO1]
+1. d) Define a loop and a mesh in an electrical circuit. [CO1]
+1. e) Write a short note on Thevenin's Theorem. [CO1]
+
+2. a) Solve for the total current of the following circuit, if a voltage source of $22.4\text{ V}$ is applied between the points a and b : [2x5 = 10] [CO2]
+[Figure: Resistor network connected between terminals a and b containing $10\,\Omega$, $1\,\Omega$, $1\,\Omega$, $6\,\Omega$, $3\,\Omega$, $12\,\Omega$, $4\,\Omega$, and $5\,\Omega$ resistors]
+
+2. b) Apply mesh analysis to determine the current $i_o$ and the voltage $v_{ab}$ in the following circuit : [CO2]
+[Figure: Circuit diagram for mesh analysis with two $80\text{ V}$ sources, three $20\,\Omega$ resistors, and three $30\,\Omega$ resistors, indicating mesh currents and output variables $i_o$ and $v_{ab}$]
+
+---
+
+Page 1 of 2
+
+Q3. a)

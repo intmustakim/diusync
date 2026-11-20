@@ -1,0 +1,77 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science and Engineering",
+    "examTitle": "Mid Semester Examination, Spring-2024",
+    "courseCode": "ACT322",
+    "courseTitle": "Financial and Managerial Accounting",
+    "sectionsAndTeachers": "Level: 3 Term: 1",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Why do investors and creditors need accounting information? Explain.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Explain prepaid insurance and unearned revenue with example.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "The following transactions are extracted from the books of accounts of SMART Computer programming service for the month of May, 2023:\na) The owner started his business with Tk. 5,50,000 cash and Tk. 2,50,000 Equipment.\nb) Purchased Furniture for Tk. 50,000 cash and Tk. 30,000 on credit.\nc) Services provided for Tk. 85,000 to the customer on account.\nd) The owner withdrew Tk. 15,000 from the business for personal use.\ne) Advertising expenses incurred Tk. 65,000 of which Tk. 45,000 paid in cash.\nf) The payable of transaction (e) above is paid.\ng) Received cash Tk. 75,000 for service provided.\nh) Paid employees' salaries of Tk. 30,000 and Utilities of Tk. 10,000.\nInstructions: (a) Use the above transactions to prepare a tabular analysis using appropriate column headings. (b) Prepare Income statement.",
+          "displayMath": null,
+          "marks": "5+2=7",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Mr. Raihan started his Electric Workshop on 1st August, 2023. The following information is related to the operations of August, 2023:\nAugust 1: Mr. Raihan invested Tk. 150,000 cash in the business.\nAugust 3: Purchased equipment of Tk. 60,000 by paying 75% in cash.\nAugust 7: Performed repair services of Tk. 10,000 in cash.\nAugust 12: Paid for a 1-year insurance policy of Tk. 12000.\nAugust 15: Received of Tk. 9,000 in advance for providing service.\nAugust 20: Provided repair services and billed customers of Tk. 8,500.\nAugust 22: Received advertising bill of Tk. 5,000 to be paid next month.\nAugust 25: Paid Tk. 3,000 to the accounts payable due.\nAugust 27: Receive Tk. 6,000 for service provided in August 20.\nAugust 31: Paid salaries of Tk. 10,500 to the receptionist.\nInstructions: (a) Use the above transactions to prepare journal entries. (b) Prepare ledger accounts for: (i) Cash, (ii) Service Revenue, and (iii) Accounts Payable.",
+          "displayMath": null,
+          "marks": "5+3=8",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Watson Answering Service started operation at 1st January 2023. At the end of its first quarter of operations, it has the following unadjusted trial balance.\n[Table: Watson Answering Service, March 31, 2023, Trial Balance]\nOther data:\n1. Insurance expires at the rate of Tk. 200 per month.\n2. Tk. 300 of supplies is on hand at March 31.\n3. Monthly depreciation on the equipment is Tk. 1,000.\n4. Interest rate is 14% on Notes Payable.\n5. Utility bills accrued of Tk. 1,000.\n6. Invoices representing Tk. 1,700 of services performed during the month have not been recorded as of March 31.\nInstructions: Examine the above data to prepare adjusting entries.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "Trial Balance table for Watson Answering Service"
+        }
+      ]
+    }
+  ]
+}

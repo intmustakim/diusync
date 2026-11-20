@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Textile Engineering",
+    "examTitle": "Final Examination; Spring-2026",
+    "courseCode": "0723-223",
+    "courseTitle": "Textile Testing & Quality Control - I",
+    "sectionsAndTeachers": "Level & Term: L2T3, Section: F1, F2, F3, Teachers: Dr. Md. Toufique Ahmed, Assoc. Prof. (DTA) and Subrata Majudmer, Lecturer (SM2)",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer all the questions:",
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Describe fiber fineness with its importance on yarn quality. Discuss the various systems of fiber fineness measurements.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO1, PO1, C/L-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Explain the Air Flow principle used in measuring fiber fineness.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO1, PO1, C/L-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2 (Or)",
+          "subNum": null,
+          "text": "Define UR%. Find out the resulted count when one end of the 20s; two ends of 30s; three ends of 40s are twisted together?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Derive the relation: $M = \\frac{N-D}{200} + 0.7$ and explain its significance, where the variables bear the traditional values.",
+          "displayMath": "$M = \\frac{N-D}{200} + 0.7$",
+          "marks": "5",
+          "clo": "CO2, PO2, C/L-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3 (Or)",
+          "subNum": null,
+          "text": "Draw a comb sorter diagram to explain - how will you find out the following: (a) Maximum Length, (b) Mean Length, (c) Short Fiber%, (d) 50%, 25% and 2.5% Span length.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Comb sorter diagram"
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Define yarn twist with it types. A yarn has 20 TPI over 100 m length. Calculate the total number of twists.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2, PO2, C/L-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "Establish the relationship between twist angle and TPI, and explain its effect on yarn strength.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2, PO2, C/L-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "6",
+          "subNum": null,
+          "text": "Prove that $d = \\frac{1}{28\\sqrt{Ne}}$ inch where the variables bear the traditional values.",
+          "displayMath": "$d = \\frac{1}{28\\sqrt{Ne}}$",
+          "marks": "5",
+          "clo": "CO2, PO2, C/L-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "7",
+          "subNum": null,
+          "text": "Write short notes on Direct & Indirect system of yarn numbering.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO1, PO1, C/L-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "8",
+          "subNum": null,
+          "text": "Answer the following: (a) Calculate the denier of a bundle having 1000 m of filament yarn weighing 0.01kg. (b) A lea of cotton yarn weighs 60 grams, calculate its English count.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO1, PO1, C/L-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

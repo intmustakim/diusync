@@ -1,0 +1,32 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Quiz-04-TOC",
+    "courseCode": "TOC",
+    "courseTitle": "Theory of Computation",
+    "sectionsAndTeachers": "Section: 66-I",
+    "time": "N/A",
+    "marks": "N/A",
+    "answerAll": "N/A",
+    "instructions": "Convert this grammar into Chomsky Normal Form (CNF). Your answer must clearly show the following steps: 1. Remove all ε-productions, 2. Remove all unit productions, 3. Remove all useless / non-generating symbols, 4. Convert the simplified grammar to proper CNF rules, 5. Write the final CNF grammar clearly."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Convert this grammar into Chomsky Normal Form (CNF). The grammar is given by:\n$S \\rightarrow AB | BC | aA$\n$A \\rightarrow BA | a | \\epsilon$\n$B \\rightarrow bB | C$\n$C \\rightarrow AB | b$\nYour answer must clearly show the following steps:\n1. Remove all $\\epsilon$-productions\n2. Remove all unit productions\n3. Remove all useless / non-generating symbols\n4. Convert the simplified grammar to proper CNF rules\n5. Write the final CNF grammar clearly.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "The original grammar provided in the quiz paper."
+        }
+      ]
+    }
+  ]
+}

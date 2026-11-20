@@ -1,0 +1,167 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Final Examination, Summer-2026",
+    "courseCode": "0714-311",
+    "courseTitle": "Communication Engineering",
+    "sectionsAndTeachers": "Section: A, B, C, D, E | Level-Term: L3-T1 | Teacher's Initial: FHT, AB",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer all Questions",
+    "instructions": "[The second right most column indicates the course outcomes with respective Bloom's level and right most column indicates the allocated marks]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Explain in detail the rectifier detection method used for AM demodulation.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-2 C(2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Sketch FM and PM wave for the modulating signal $m(t)$ shown in following Fig.1. The constant $k_f$ and $k_p$ are $2\\pi \\times 10^5$ and $10\\pi$ respectively, and the carrier frequency is 100 MHz.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-2 C(4)",
+          "hasFigure": true,
+          "figureDescription": "Modulating signal m(t) graph with peak values at +5 and -5, and time axis showing 4 x 10^-4 s."
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "State sampling theorem. Explain aliasing effect with figures.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-2 C(2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "An analog message signal $m(t)$ is bounded between $-12\\text{ V}$ and $+12\\text{ V}$. A 3-bit PCM system is used to transmit the signal. The sampler produces the following voltage samples at discrete time intervals: $10.2, 8.4, 4.7, 1.2, -1.6, -5.1, -8.4, -10.1\\text{ V}$",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-4 C(4)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b(i)",
+          "text": "Calculate the quantization step size ($\\Delta$).",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b(ii)",
+          "text": "Determine the quantized voltage values $m_q(nT_s)$ and their corresponding binary codes using a Mid-Rise quantizer, and show the graphical representation.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b(iii)",
+          "text": "Calculate the quantization noise for the first and last sampled data point in the mid-rise scheme.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "For the binary data sequence 1100101, sketch the ASK, FSK, and BPSK carrier waveforms corresponding to each bit. Label the amplitude, frequency, and phase changes where applicable.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-2 C(3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Determine (i) the peak frequency deviation, (ii) minimum bandwidth and (iii) baud for a binary FSK signal with a mark frequency of $50\\text{ kHz}$, a space frequency of $46\\text{ kHz}$ and an input bit rate of $2\\text{ kbps}$.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-2 C(3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "List the advantages and limitations of direct generation method of FM signal?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO-2 C(1)",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Illustrates the FDM multiplexing and demultiplexing processes with diagram. Explain why guard bands are required between adjacent channels.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-2 C(2)",
+          "hasFigure": true,
+          "figureDescription": "Diagram of FDM multiplexing and demultiplexing."
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "An FDM system combines six channels, each having a bandwidth of $80\\text{ kHz}$. If a guard band of $8\\text{ kHz}$ is required between adjacent channels. Determine the total bandwidth required for the transmission link and clearly label the bandwidth of each channel, guard bands, and the total transmission bandwidth on the diagram.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-2 C(3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "A digital communication system receives the binary sequence 10101100. Sketch the corresponding waveforms using Unipolar NRZ, Unipolar RZ, Polar NRZ, and Polar RZ line coding techniques.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Differentiate between (i) serial and parallel data transmission (ii) synchronous and asynchronous data transmission",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

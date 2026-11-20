@@ -1,0 +1,132 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Information Technology and Management",
+    "examTitle": "Midterm Examination, Fall 2024",
+    "courseCode": "ITM- 102",
+    "courseTitle": "Principles of Management",
+    "sectionsAndTeachers": "Level: 1 Term: 1 Section: A Instructor/Teachers: NI",
+    "time": "1:30 Hrs",
+    "marks": "25",
+    "answerAll": "Answer all the Questions.",
+    "instructions": "a) Answer all the Questions. [at right side the allocated marks and corresponding course outcomes are indicated] b) You may answer the question (1,2 or 3) randomly but the sections (a, b and c) should be answered sequentially."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Draw the Vertical Layers of the Manager Chart/graph. (Hints: show Decision layers and examples)",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-3 Level-5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "List down some Manager responsibilities in Different levels (minimum 2 each)",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-3 Level-5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Find 4 Contrasting differences between Administrators and managers.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO-3 Level-5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "4",
+          "text": "'Line managers need the most conceptual skills among all types of managers' to evaluate whether the statement is true or false. (write a short Justification)",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CO-3 Level-5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Define Leadership with reference of a prominent person",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CO-2 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Define the main 3 leadership styles. (Discover 1 example and 1 advantage and 1 disadvantage for each chosen topic).",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO-2 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Select the best leadership style for classroom management among - Transformational style, Transactional style, Coaching style, Visionary style, Servant style, Bureaucratic leadership style (write a short Justification)",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CO-2 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Explain Maslow's Hierarchy of Needs theory",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-1 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "List down the 'theory X' Characteristics",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO-1 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "Plot: In Gazzi company, there are lack of hygiene and motivation. Requirement: Apply Herzberg's two-factor theory to solve the issue.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CO-1 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "d",
+          "text": "Explain any 2 Elements of PEST Analysis",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO-1 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

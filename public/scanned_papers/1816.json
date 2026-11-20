@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Midterm Examination Fall 2026",
+    "courseCode": "0512-1307",
+    "courseTitle": "Enzymology",
+    "sectionsAndTeachers": "Level: L1, T3 | Section: 261 (A) | Course Teacher Initials: DNH",
+    "time": "1 Hour 30 Minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define enzymology. Write the key features of enzymes.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Briefly discuss the oxidoreductases and transferases enzymes with suitable examples",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "State the approaches of enzyme nomenclature. Explain Enzyme Commission (EC) number of hexokinase (EC 2.7.1.1).",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Write the biological significance of enzyme specificity.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Explain the induced-fit model of enzyme specificity with a suitable diagram, and discuss its limitations.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2, PLO1, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Describe the different types of enzyme assays and explain their underlying principles.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2, PLO2, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Write the factors affect the enzymatic reaction. How the temperature affects the enzymatic reaction?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "\"At a certain point of enzymatic reaction, increment of substrate concentration do not increase the reaction rate\". Explain the statement.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Derive the Michaelis-Menten equation and explain the significance of $V_{max}$ and $K_m$ in enzyme kinetics.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO2, PLO1, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Identify the limitations of Lineweaver-Burk equation.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CLO3, PLO3, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

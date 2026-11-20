@@ -1,24 +1,24 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { db } from "@/lib/firebase";
-import { ref, onValue, push, set, remove } from "firebase/database";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { ref, onValue, push, set, remove, update } from "firebase/database";
 import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogFooter,
-} from "@/components/ui/dialog";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Badge } from "@/components/ui/badge";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Heart, Search, Trash2, Edit2, Plus, Phone, Calendar as CalendarIcon, Droplet } from "lucide-react";
+  Heart,
+  Search,
+  Trash2,
+  Edit2,
+  Plus,
+  Phone,
+  Calendar as CalendarIcon,
+  Droplet,
+  CheckCircle2,
+  AlertTriangle,
+  X,
+  UserCheck,
+} from "lucide-react";
 import { toast } from "sonner";
+import "./admin-dashboard.css";
 
 interface Donor {
   id: string;
@@ -31,13 +31,14 @@ interface Donor {
   timestamp: string;
 }
 
-const BLOOD_GROUPS = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
+const BLOOD_GROUPS = ["ALL", "A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
 
 export function BloodDonorsPanel() {
   const [donors, setDonors] = useState<Donor[]>([]);
   const [loading, setLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState("");
-  
+  const [selectedGroup, setSelectedGroup] = useState("ALL");
+
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isEditMode, setIsEditMode] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -46,7 +47,7 @@ export function BloodDonorsPanel() {
   // Form State
   const [formData, setFormData] = useState({
     name: "",
-    bloodGroup: "",
+    bloodGroup: "A+",
     phone: "",
     department: "",
     batch: "",
@@ -55,315 +56,420 @@ export function BloodDonorsPanel() {
 
   useEffect(() => {
     const donorsRef = ref(db, "blood_donors");
-    const unsubscribe = onValue(donorsRef, (snapshot) => {
-      if (snapshot.exists()) {
-        const data = snapshot.val();
-        const donorsList = Object.keys(data).map((key) => ({
-          id: key,
-          ...data[key],
-        })) as Donor[];
-        
-        // Sort by most recently added
-        donorsList.sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime());
-        setDonors(donorsList);
-      } else {
-        setDonors([]);
+    const unsubscribe = onValue(
+      donorsRef,
+      (snapshot) => {
+        if (snapshot.exists()) {
+          const data = snapshot.val();
+          const donorsList = Object.keys(data).map((key) => ({
+            id: key,
+            ...data[key],
+          })) as Donor[];
+
+          donorsList.sort(
+            (a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime()
+          );
+          setDonors(donorsList);
+        } else {
+          setDonors([]);
+        }
+        setLoading(false);
+      },
+      (error) => {
+        console.error("Error fetching donors:", error);
+        toast.error("Failed to load blood donors");
+        setLoading(false);
       }
-      setLoading(false);
-    }, (error) => {
-      console.error("Error fetching donors:", error);
-      toast.error("Failed to load donors");
-      setLoading(false);
-    });
+    );
 
     return () => unsubscribe();
   }, []);
 
-  const filteredDonors = donors.filter(donor => {
-    const searchLower = searchQuery.toLowerCase();
-    return (
-      donor.name.toLowerCase().includes(searchLower) ||
-      donor.bloodGroup.toLowerCase().includes(searchLower) ||
-      donor.phone.includes(searchLower) ||
-      donor.department.toLowerCase().includes(searchLower)
-    );
-  });
+  const filteredDonors = useMemo(() => {
+    return donors.filter((donor) => {
+      const matchesGroup = selectedGroup === "ALL" || donor.bloodGroup === selectedGroup;
+      const q = searchQuery.trim().toLowerCase();
+      const matchesSearch =
+        !q ||
+        donor.name.toLowerCase().includes(q) ||
+        donor.bloodGroup.toLowerCase().includes(q) ||
+        donor.phone.includes(q) ||
+        (donor.department && donor.department.toLowerCase().includes(q)) ||
+        (donor.batch && donor.batch.toLowerCase().includes(q));
+      return matchesGroup && matchesSearch;
+    });
+  }, [donors, selectedGroup, searchQuery]);
 
   const resetForm = () => {
     setFormData({
       name: "",
-      bloodGroup: "",
+      bloodGroup: "A+",
       phone: "",
       department: "",
       batch: "",
       lastDonationDate: "",
     });
-    setIsEditMode(false);
     setEditingId(null);
+    setIsEditMode(false);
   };
 
-  const handleOpenAdd = () => {
+  const handleOpenAddModal = () => {
     resetForm();
     setIsModalOpen(true);
   };
 
-  const handleOpenEdit = (donor: Donor) => {
-    resetForm();
-    setIsEditMode(true);
-    setEditingId(donor.id);
+  const handleOpenEditModal = (donor: Donor) => {
     setFormData({
-      name: donor.name,
-      bloodGroup: donor.bloodGroup,
-      phone: donor.phone,
+      name: donor.name || "",
+      bloodGroup: donor.bloodGroup || "A+",
+      phone: donor.phone || "",
       department: donor.department || "",
       batch: donor.batch || "",
       lastDonationDate: donor.lastDonationDate || "",
     });
+    setEditingId(donor.id);
+    setIsEditMode(true);
     setIsModalOpen(true);
-  };
-
-  const handleDelete = async (id: string, name: string) => {
-    if (!window.confirm(`Are you sure you want to delete ${name} from the donors list?`)) {
-      return;
-    }
-    try {
-      await remove(ref(db, `blood_donors/${id}`));
-      toast.success("Donor deleted successfully");
-    } catch (error) {
-      console.error("Error deleting donor:", error);
-      toast.error("Failed to delete donor");
-    }
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.name || !formData.bloodGroup || !formData.phone) {
-      toast.error("Name, Blood Group, and Phone are required");
+    if (!formData.name.trim() || !formData.phone.trim() || !formData.bloodGroup) {
+      toast.error("Please fill in Name, Phone, and Blood Group.");
       return;
     }
 
     setSubmitting(true);
     try {
       if (isEditMode && editingId) {
-        // Update existing donor
-        const donorRef = ref(db, `blood_donors/${editingId}`);
-        await set(donorRef, {
+        await update(ref(db, `blood_donors/${editingId}`), {
           ...formData,
-          // Preserve existing timestamp if possible, or add an updated one.
-          // For simplicity, we just update the fields. The user might want an updatedAt field, but we'll keep the structure same.
-          timestamp: donors.find(d => d.id === editingId)?.timestamp || new Date().toISOString()
         });
-        toast.success("Donor updated successfully");
+        toast.success("Donor record updated successfully.");
       } else {
-        // Add new donor
-        const donorsRef = ref(db, "blood_donors");
-        await push(donorsRef, {
+        const newRef = push(ref(db, "blood_donors"));
+        await set(newRef, {
           ...formData,
           timestamp: new Date().toISOString(),
         });
-        toast.success("Donor added successfully");
+        toast.success("Donor registered successfully.");
       }
       setIsModalOpen(false);
+      resetForm();
     } catch (error) {
       console.error("Error saving donor:", error);
-      toast.error("Failed to save donor");
+      toast.error("Failed to save donor record.");
     } finally {
       setSubmitting(false);
     }
   };
 
+  const handleDelete = async (id: string, name: string) => {
+    if (!confirm(`Are you sure you want to remove ${name} from the donors directory?`)) {
+      return;
+    }
+
+    try {
+      await remove(ref(db, `blood_donors/${id}`));
+      toast.success("Donor removed from database.");
+    } catch (error) {
+      console.error("Error deleting donor:", error);
+      toast.error("Failed to remove donor.");
+    }
+  };
+
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h2 className="text-2xl font-bold tracking-tight">Blood Donors</h2>
-          <p className="text-muted-foreground">Manage the blood donation directory.</p>
+    <div className="diu-admin-wrap diu-donors-wrap">
+      {/* Lead Section */}
+      <div className="diu-rtn-lead">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h1 className="diu-lead-title font-sans">Blood Donors Directory</h1>
+            <p className="diu-lead-sub">
+              Manage voluntary student and staff blood donors. Update donation dates, blood groups, and emergency contact numbers.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onClick={handleOpenAddModal}
+            className="diu-bt p"
+          >
+            <Plus className="h-4 w-4" /> Register New Donor
+          </button>
         </div>
-        <Button onClick={handleOpenAdd} className="gap-2">
-          <Plus className="h-4 w-4" /> Add Donor
-        </Button>
       </div>
 
-      <Card>
-        <CardHeader className="pb-3">
-          <div className="flex items-center justify-between">
-            <div>
-              <CardTitle>Directory</CardTitle>
-              <CardDescription>All registered blood donors.</CardDescription>
+      {/* Summary Stat Grid */}
+      <div className="diu-rtn-stat-grid">
+        <div className="diu-rtn-stat-card">
+          <small>Total Donors</small>
+          <b>{donors.length}</b>
+          <span>Registered lifesavers</span>
+        </div>
+
+        <div className="diu-rtn-stat-card">
+          <small>O- & O+ Donors</small>
+          <div className="flex items-center gap-2 mt-1">
+            <b className="text-xl text-rose-500">
+              {donors.filter((d) => d.bloodGroup.startsWith("O")).length}
+            </b>
+            <span className="diu-doc-pl ok" style={{ height: "24px", fontSize: "11px" }}>
+              <Heart className="h-3 w-3" /> Universal
+            </span>
+          </div>
+          <span>High-demand groups</span>
+        </div>
+
+        <div className="diu-rtn-stat-card">
+          <small>Available Groups</small>
+          <b>8 Blood Types</b>
+          <span>A, B, AB, O (+/-)</span>
+        </div>
+
+        <div className="diu-rtn-stat-card">
+          <small>Contact Access</small>
+          <b>Direct Call</b>
+          <span>One-tap dialing</span>
+        </div>
+      </div>
+
+      {/* Filter and Search Bar */}
+      <div className="diu-card p-5 mt-6 space-y-4">
+        <div className="grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-3">
+          <div className="relative">
+            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[var(--mut)]" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search by donor name, phone number, department, or batch..."
+              className="w-full h-11 pl-10 pr-4 rounded-xl border border-[var(--bd)] bg-[var(--sub)] text-sm text-[var(--fg)] outline-none focus:border-[var(--fg)]"
+            />
+          </div>
+
+          <div className="flex items-center gap-2">
+            <span className="text-xs text-[var(--mut)] font-semibold">
+              {filteredDonors.length} matching {filteredDonors.length === 1 ? "donor" : "donors"}
+            </span>
+          </div>
+        </div>
+
+        {/* Blood Group Filter Chips */}
+        <div className="diu-rtn-dept-bar" style={{ marginTop: 0 }}>
+          {BLOOD_GROUPS.map((grp) => (
+            <button
+              key={grp}
+              type="button"
+              onClick={() => setSelectedGroup(grp)}
+              className={`diu-rtn-dept-chip ${selectedGroup === grp ? "active" : ""}`}
+            >
+              {grp}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Donors List */}
+      <div className="mt-6">
+        {loading ? (
+          <div className="py-12 text-center text-sm text-[var(--mut)]">
+            Loading donors directory...
+          </div>
+        ) : filteredDonors.length === 0 ? (
+          <div className="diu-card diu-doc-em p-10 text-center space-y-4">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--sub)] text-rose-500">
+              <Droplet className="h-7 w-7" />
             </div>
-            <div className="relative w-64">
-              <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
-              <Input
-                type="search"
-                placeholder="Search donors..."
-                className="pl-8"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-              />
+            <div className="max-w-md mx-auto">
+              <h3 className="text-base font-bold text-[var(--fg)]">No donors found</h3>
+              <p className="mt-1 text-xs text-[var(--mut)]">
+                {searchQuery || selectedGroup !== "ALL"
+                  ? "No registered donor matched your active filters."
+                  : "No blood donors have been registered yet."}
+              </p>
             </div>
           </div>
-        </CardHeader>
-        <CardContent>
-          {loading ? (
-            <div className="flex h-32 items-center justify-center">
-              <span className="text-sm text-muted-foreground">Loading donors...</span>
-            </div>
-          ) : filteredDonors.length === 0 ? (
-            <div className="flex h-32 flex-col items-center justify-center gap-2 rounded-lg border border-dashed">
-              <Heart className="h-8 w-8 text-muted-foreground/50" />
-              <span className="text-sm text-muted-foreground">No donors found</span>
-            </div>
-          ) : (
-            <div className="rounded-md border">
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Donor</TableHead>
-                    <TableHead>Blood Group</TableHead>
-                    <TableHead>Contact</TableHead>
-                    <TableHead>Info</TableHead>
-                    <TableHead className="text-right">Actions</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {filteredDonors.map((donor) => (
-                    <TableRow key={donor.id}>
-                      <TableCell className="font-medium">
-                        {donor.name}
-                      </TableCell>
-                      <TableCell>
-                        <Badge variant="destructive" className="bg-red-500/10 text-red-600 hover:bg-red-500/20 border-red-500/20">
-                          <Droplet className="mr-1 h-3 w-3" />
-                          {donor.bloodGroup}
-                        </Badge>
-                      </TableCell>
-                      <TableCell>
-                        <div className="flex items-center text-sm text-muted-foreground">
-                          <Phone className="mr-2 h-3 w-3" />
-                          {donor.phone}
-                        </div>
-                      </TableCell>
-                      <TableCell>
-                        <div className="text-sm">
-                          {donor.department && <span>{donor.department}</span>}
-                          {donor.batch && <span className="text-muted-foreground"> • Batch {donor.batch}</span>}
-                        </div>
-                        {donor.lastDonationDate && (
-                          <div className="flex items-center text-xs text-muted-foreground mt-1">
-                            <CalendarIcon className="mr-1 h-3 w-3" />
-                            Last: {new Date(donor.lastDonationDate).toLocaleDateString()}
-                          </div>
-                        )}
-                      </TableCell>
-                      <TableCell className="text-right">
-                        <div className="flex justify-end gap-2">
-                          <Button variant="outline" size="icon" onClick={() => handleOpenEdit(donor)}>
-                            <Edit2 className="h-4 w-4" />
-                          </Button>
-                          <Button variant="outline" size="icon" onClick={() => handleDelete(donor.id, donor.name)} className="text-destructive hover:text-destructive">
-                            <Trash2 className="h-4 w-4" />
-                          </Button>
-                        </div>
-                      </TableCell>
-                    </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
-            </div>
-          )}
-        </CardContent>
-      </Card>
+        ) : (
+          <div className="diu-ver-list">
+            {filteredDonors.map((donor) => (
+              <div key={donor.id} className="diu-ver-item">
+                <div className="diu-ver-top">
+                  <div className="min-w-0">
+                    <div className="diu-ver-title">
+                      <span
+                        className="px-2.5 py-0.5 rounded-lg text-xs font-black tracking-wider text-white"
+                        style={{ background: "#e11d48" }}
+                      >
+                        {donor.bloodGroup}
+                      </span>
+                      <span className="text-[var(--fg)]">{donor.name}</span>
+                    </div>
 
-      <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
-        <DialogContent className="sm:max-w-[425px]">
-          <DialogHeader>
-            <DialogTitle>{isEditMode ? "Edit Donor" : "Add New Donor"}</DialogTitle>
-          </DialogHeader>
-          <form onSubmit={handleSubmit} className="space-y-4 pt-4">
-            <div className="grid gap-2">
-              <Label htmlFor="name">Full Name *</Label>
-              <Input
-                id="name"
-                value={formData.name}
-                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                required
-              />
+                    <div className="diu-ver-meta">
+                      {donor.department ? `Dept: ${donor.department}` : ""}
+                      {donor.batch ? ` · Batch: ${donor.batch}` : ""}
+                      {donor.lastDonationDate ? ` · Last Donated: ${donor.lastDonationDate}` : ""}
+                    </div>
+
+                    <div className="diu-ver-tags">
+                      <a
+                        href={`tel:${donor.phone}`}
+                        className="diu-rtn-tag room font-mono font-bold"
+                      >
+                        <Phone className="h-3 w-3" />
+                        {donor.phone}
+                      </a>
+                    </div>
+                  </div>
+
+                  {/* Actions */}
+                  <div className="diu-ver-actions">
+                    <button
+                      type="button"
+                      onClick={() => handleOpenEditModal(donor)}
+                      className="diu-bt sm"
+                    >
+                      <Edit2 className="h-3.5 w-3.5" /> Edit
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => handleDelete(donor.id, donor.name)}
+                      className="diu-bt cf sm"
+                    >
+                      <Trash2 className="h-3.5 w-3.5" /> Remove
+                    </button>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {/* Add / Edit Donor Modal */}
+      {isModalOpen && (
+        <div
+          className="diu-modal-scrim"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setIsModalOpen(false);
+          }}
+        >
+          <div className="diu-modal-box max-w-md animate-in fade-in zoom-in-95 duration-150">
+            <div className="diu-modal-header">
+              <div className="flex items-center gap-2">
+                <Droplet className="h-5 w-5 text-rose-500" />
+                <h3 className="text-base font-bold text-[var(--fg)]">
+                  {isEditMode ? "Edit Donor Details" : "Register New Donor"}
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsModalOpen(false)}
+                className="diu-bt sm"
+                style={{ width: "32px", height: "32px", padding: 0 }}
+              >
+                <X className="h-4 w-4" />
+              </button>
             </div>
-            
-            <div className="grid grid-cols-2 gap-4">
-              <div className="grid gap-2">
-                <Label htmlFor="bloodGroup">Blood Group *</Label>
-                <Select
-                  value={formData.bloodGroup}
-                  onValueChange={(value) => setFormData({ ...formData, bloodGroup: value })}
-                  required
+
+            <form onSubmit={handleSubmit}>
+              <div className="diu-modal-body space-y-3.5">
+                <div className="space-y-1">
+                  <label className="text-xs font-semibold text-[var(--fg)]">Full Name *</label>
+                  <input
+                    type="text"
+                    required
+                    value={formData.name}
+                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                    placeholder="e.g. John Doe"
+                    className="w-full h-10 rounded-xl border border-[var(--bd)] bg-[var(--sub)] px-3 text-xs text-[var(--fg)] outline-none focus:border-[var(--fg)]"
+                  />
+                </div>
+
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="space-y-1">
+                    <label className="text-xs font-semibold text-[var(--fg)]">Blood Group *</label>
+                    <select
+                      value={formData.bloodGroup}
+                      onChange={(e) => setFormData({ ...formData, bloodGroup: e.target.value })}
+                      className="w-full h-10 rounded-xl border border-[var(--bd)] bg-[var(--sub)] px-2.5 text-xs text-[var(--fg)] font-bold outline-none focus:border-[var(--fg)]"
+                    >
+                      {BLOOD_GROUPS.filter((g) => g !== "ALL").map((g) => (
+                        <option key={g} value={g}>{g}</option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div className="space-y-1">
+                    <label className="text-xs font-semibold text-[var(--fg)]">Phone Number *</label>
+                    <input
+                      type="tel"
+                      required
+                      value={formData.phone}
+                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                      placeholder="017XXXXXXXX"
+                      className="w-full h-10 rounded-xl border border-[var(--bd)] bg-[var(--sub)] px-3 text-xs font-mono text-[var(--fg)] outline-none focus:border-[var(--fg)]"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="space-y-1">
+                    <label className="text-xs font-semibold text-[var(--fg)]">Department</label>
+                    <input
+                      type="text"
+                      value={formData.department}
+                      onChange={(e) => setFormData({ ...formData, department: e.target.value })}
+                      placeholder="SWE, CSE..."
+                      className="w-full h-10 rounded-xl border border-[var(--bd)] bg-[var(--sub)] px-3 text-xs text-[var(--fg)] outline-none focus:border-[var(--fg)]"
+                    />
+                  </div>
+
+                  <div className="space-y-1">
+                    <label className="text-xs font-semibold text-[var(--fg)]">Batch</label>
+                    <input
+                      type="text"
+                      value={formData.batch}
+                      onChange={(e) => setFormData({ ...formData, batch: e.target.value })}
+                      placeholder="e.g. 64"
+                      className="w-full h-10 rounded-xl border border-[var(--bd)] bg-[var(--sub)] px-3 text-xs text-[var(--fg)] outline-none focus:border-[var(--fg)]"
+                    />
+                  </div>
+                </div>
+
+                <div className="space-y-1">
+                  <label className="text-xs font-semibold text-[var(--fg)]">Last Donated Date</label>
+                  <input
+                    type="date"
+                    value={formData.lastDonationDate}
+                    onChange={(e) => setFormData({ ...formData, lastDonationDate: e.target.value })}
+                    className="w-full h-10 rounded-xl border border-[var(--bd)] bg-[var(--sub)] px-3 text-xs text-[var(--fg)] outline-none focus:border-[var(--fg)]"
+                  />
+                </div>
+              </div>
+
+              <div className="diu-modal-footer">
+                <button
+                  type="button"
+                  onClick={() => setIsModalOpen(false)}
+                  className="diu-bt sm"
                 >
-                  <SelectTrigger id="bloodGroup">
-                    <SelectValue placeholder="Select" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {BLOOD_GROUPS.map((group) => (
-                      <SelectItem key={group} value={group}>
-                        {group}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  className="diu-bt p sm"
+                >
+                  {submitting ? "Saving..." : isEditMode ? "Save Changes" : "Register Donor"}
+                </button>
               </div>
-              <div className="grid gap-2">
-                <Label htmlFor="phone">Phone Number *</Label>
-                <Input
-                  id="phone"
-                  value={formData.phone}
-                  onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                  placeholder="01..."
-                  required
-                />
-              </div>
-            </div>
-
-            <div className="grid grid-cols-2 gap-4">
-              <div className="grid gap-2">
-                <Label htmlFor="department">Department</Label>
-                <Input
-                  id="department"
-                  value={formData.department}
-                  onChange={(e) => setFormData({ ...formData, department: e.target.value })}
-                  placeholder="e.g. CSE"
-                />
-              </div>
-              <div className="grid gap-2">
-                <Label htmlFor="batch">Batch</Label>
-                <Input
-                  id="batch"
-                  value={formData.batch}
-                  onChange={(e) => setFormData({ ...formData, batch: e.target.value })}
-                  placeholder="e.g. 64"
-                />
-              </div>
-            </div>
-
-            <div className="grid gap-2">
-              <Label htmlFor="lastDonation">Last Donation Date</Label>
-              <Input
-                id="lastDonation"
-                type="date"
-                value={formData.lastDonationDate}
-                onChange={(e) => setFormData({ ...formData, lastDonationDate: e.target.value })}
-              />
-            </div>
-
-            <DialogFooter>
-              <Button type="button" variant="outline" onClick={() => setIsModalOpen(false)}>
-                Cancel
-              </Button>
-              <Button type="submit" disabled={submitting}>
-                {submitting ? "Saving..." : isEditMode ? "Save Changes" : "Add Donor"}
-              </Button>
-            </DialogFooter>
-          </form>
-        </DialogContent>
-      </Dialog>
+            </form>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

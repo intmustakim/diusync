@@ -1,0 +1,132 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Final Examination Spring 2025",
+    "courseCode": "GEB 0512-1103",
+    "courseTitle": "Introductory Animal Sciences",
+    "sectionsAndTeachers": "Level and Term: L-1, T-1; Section: 251 A, B; Course Teacher Initials: KMH & DJA",
+    "time": "02 Hours",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": "Splitting any answer is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Evaluate the key features of economic and biotechnological significance of Mammalia.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO1, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Analyze the economic and biotechnological significance of Arthropoda.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO1, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Explain the diverse economic and biotechnological significance of Aves (Gallus domesticus).",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Discuss the types of animals being used for practical and research purposes mentioning their ethical considerations.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO1, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Demonstrate the implications/purposes of using laboratory animals.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO4, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Explain animal ecology and demonstrate its branches.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Elaborate the roles of animals in ecosystems and discuss the relationship of ecology with other disciplines/ecosystems.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO5, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Briefly discuss on apiculture and sericulture farming mentioning their technical and commercial aspects.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO1, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Explain the technical and financial aspects of dairy and poultry farming.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO1, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Elucidate the major viral and bacterial diseases of dairy animals mentioning their causal agents, clinical symptoms, treatment and control measures.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO4, PLO2, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Discuss the common viral and fungal diseases of poultry highlighting their causal agents, clinical symptoms, treatment and control measures.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO4, PLO2, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

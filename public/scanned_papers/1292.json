@@ -1,0 +1,82 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science and Information Technology",
+    "department": "Department of Computer Science and Engineering",
+    "examTitle": "Midterm Examination, Spring 2020",
+    "courseCode": "STA 133",
+    "courseTitle": "Statistics and Probability",
+    "sectionsAndTeachers": "Section: All, Course Teacher: All",
+    "time": "01.30 hours",
+    "marks": "25",
+    "answerAll": "Answer the following questions:",
+    "instructions": "The figures in the right margin indicate the full marks."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Here is a frequency distribution for size of the family.\n\n| Family size | No. of workers |\n| :--- | :--- |\n| Large | 16 |\n| Medium | 24 |\n| Small | 10 |\n\ni. What type of variable family size is?\nii. What are the appropriate graphical presentation and draw one of them?\niii. What is the appropriate measure of central tendency for the above data and why?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "A frequency distribution table for family size."
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Mark operates Technology Titans, a Web site service that employs 20 people. If the ages of the employees are as follows:\n55, 18, 59, 29, 46, 35, 41, 30, 79, 20, 37, 77, 49, 33, 40, 20, 35, 44, 38 and 28.\nFind $D_1$. Also draw a box-plot and identify outlier if any.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Which measures of central tendency are appropriate for which levels of measurements of the data? Suppose 50 workers were drawn from a business enterprise by a researcher from which employed 500 workers. The researcher collected such data like workers age, wage, level of education, family size and their religion. Identify the level of measurement of each of variable.",
+          "displayMath": null,
+          "marks": "2+3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Stock 1's closing price over the last month has a mean of 31.2 and a standard deviation of 1.9. Stock 2's closing price over the last month has a mean of 59.2 and a standard deviation of 3.3.\nWhich has the higher coefficient of variation?\n(i) Stock 1.\n(ii) Stock 2.\n(iii) The coefficients of variation are the same.\n(iv) The answer cannot be determined from the data provided.\nJustify your answer.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Write down the uses of line diagram, Box plot, Bar diagram and Histogram.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "You are given the following data pertaining to kilowatt hours of electricity consumed by 100 persons in Dhaka:\n\n| Consumption (in k-watt hours) | 0-10 | 10-20 | 20-30 | 30-40 | 40-50 |\n| :--- | :--- | :--- | :--- | :--- | :--- |\n| No. of users | 6 | 25 | 36 | 20 | 13 |\n\nFind $3^{rd}$ quartile, mode, and standard deviation. Interpret these values.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "A frequency distribution table for electricity consumption."
+        }
+      ]
+    }
+  ]
+}

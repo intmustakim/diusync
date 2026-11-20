@@ -1,0 +1,52 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": null,
+    "examTitle": "Class Test",
+    "courseCode": "0223-111",
+    "courseTitle": "Art of Living",
+    "sectionsAndTeachers": "Semester: Summer 2025, Section: B",
+    "time": "10 Minutes",
+    "marks": "5 Marks",
+    "answerAll": null,
+    "instructions": "You and your team are enjoying your vacation on a modern ship, like the Titanic. Unfortunately, the ship is severely damaged and can no longer continue its journey. About 2 kilometers away, there is a remote island, and you have no option but to reach it to survive. Before reaching the island, you need to remember that regular rescue may take several days or even months, and available resources are extremely limited. You are given a list of survival items. You may choose only FIVE items from the list to help your team survive until rescue arrives."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "List of items",
+          "subNum": null,
+          "text": "1. Satellite Phone (Low battery)\n2. First aid kit\n3. Multi tool knife\n4. Water purification tablets\n5. Fishing Net\n6. Emergency food ration (3 days)\n7. Trap\n8. Flare gun (3 flare)\n9. Fire starter\n10. Compass\n11. Rope (40 meters)\n12. Solar power flashlight\n13. Small raft (5 person)",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Selection",
+          "subNum": null,
+          "text": "Select only five items from the list. Your choice:\n1.\n2.\n3.\n4.\n5.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Justification",
+          "subNum": null,
+          "text": "Justify your choices based on survival priorities. There is no single correct answer—your reasoning matters most.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

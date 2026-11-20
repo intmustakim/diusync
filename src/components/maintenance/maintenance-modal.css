@@ -1,0 +1,330 @@
+/* 1:1 DIU Sync Maintenance Modal CSS based on Reference */
+:root {
+  --m-bg: #f2f1ec;
+  --m-card: #ffffff;
+  --m-fg: #0e0e0c;
+  --m-mut: #5e5d57;
+  --m-sub: #f0efe9;
+  --m-bd: #e3e1da;
+  --m-ma: #b45309;
+  --m-fa: #ff8a4c;
+  --m-scrim: rgba(14, 14, 12, 0.45);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not(.light) {
+    --m-bg: #0b0b0a;
+    --m-card: #161614;
+    --m-fg: #f4f3ee;
+    --m-mut: #a8a7a0;
+    --m-sub: #232321;
+    --m-bd: #2d2d2a;
+    --m-ma: #fbbf24;
+    --m-fa: #ff8a4c;
+    --m-scrim: rgba(0, 0, 0, 0.66);
+  }
+}
+
+:root[data-theme="dark"],
+.dark {
+  --m-bg: #0b0b0a;
+  --m-card: #161614;
+  --m-fg: #f4f3ee;
+  --m-mut: #a8a7a0;
+  --m-sub: #232321;
+  --m-bd: #2d2d2a;
+  --m-ma: #fbbf24;
+  --m-fa: #ff8a4c;
+  --m-scrim: rgba(0, 0, 0, 0.66);
+}
+
+.diu-maint-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 99998;
+  background: var(--m-scrim);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease-out;
+}
+.diu-maint-scrim.on {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.diu-maint-modal {
+  --acc: var(--m-ma);
+  position: fixed;
+  z-index: 99999;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-height: 94vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--m-card);
+  color: var(--m-fg);
+  border: 1px solid var(--m-bd);
+  border-bottom: 0;
+  border-radius: 30px 30px 0 0;
+  padding: 26px 24px calc(28px + env(safe-area-inset-bottom, 0px));
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.4);
+  transform: translateY(100%);
+  visibility: hidden;
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0.3s;
+}
+.diu-maint-modal.on {
+  transform: none;
+  visibility: visible;
+}
+.diu-maint-modal.fs {
+  --acc: var(--m-fa);
+}
+
+@media (min-width: 600px) {
+  .diu-maint-modal {
+    left: 50%;
+    right: auto;
+    bottom: auto;
+    top: 50%;
+    width: 540px;
+    border-bottom: 1px solid var(--m-bd);
+    border-radius: 30px;
+    padding: 34px 38px 36px;
+    transform: translate(-50%, -46%) scale(0.98);
+    opacity: 0;
+    transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.2s, visibility 0.3s;
+  }
+  .diu-maint-modal.on {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+}
+
+.diu-maint-mut {
+  color: var(--m-mut);
+}
+
+.diu-maint-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.diu-maint-logo {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--m-sub);
+  border: 1px solid var(--m-bd);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  user-select: none;
+  flex-shrink: 0;
+  padding: 5px;
+}
+
+.diu-maint-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.diu-maint-logo-fallback {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  font: 800 21px var(--font-display, "Bricolage Grotesque", Georgia, serif);
+  background: var(--m-fg);
+  color: var(--m-card);
+}
+
+.diu-maint-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--m-sub);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--m-fg);
+  user-select: none;
+}
+.diu-maint-chip i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--acc);
+  animation: diu-maint-pulse 1.6s ease-in-out infinite;
+}
+@keyframes diu-maint-pulse {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.diu-maint-h2 {
+  font: 800 clamp(38px, 11vw, 54px) / 0.98 var(--font-display, "Bricolage Grotesque", sans-serif);
+  letter-spacing: -0.058em;
+  margin-top: 34px;
+  color: var(--m-fg);
+}
+.diu-maint-h2 em {
+  font-style: normal;
+  color: var(--acc);
+}
+.diu-maint-h2.bn {
+  font-family: "Noto Sans Bengali", sans-serif;
+  font-size: clamp(30px, 9vw, 40px);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.diu-maint-sub {
+  margin-top: 16px;
+  font-size: 16px;
+  line-height: 1.55;
+  max-width: 44ch;
+  color: var(--m-mut);
+}
+.diu-maint-sub.bn {
+  font-family: "Noto Sans Bengali", sans-serif;
+  font-size: 15px;
+  line-height: 1.85;
+}
+
+.diu-maint-cdh {
+  margin-top: 34px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--m-mut);
+}
+
+.diu-maint-cd {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 14px;
+}
+
+.diu-maint-u {
+  padding-left: 14px;
+  border-left: 2px solid var(--m-bd);
+}
+.diu-maint-u:first-child {
+  padding-left: 0;
+  border-left: none;
+}
+.diu-maint-u:last-child {
+  border-color: var(--acc);
+}
+
+.diu-maint-u b {
+  display: block;
+  font: 800 clamp(34px, 11vw, 58px) / 1 "Geist Mono", monospace;
+  letter-spacing: -0.06em;
+  overflow: hidden;
+  color: var(--m-fg);
+}
+.diu-maint-u:last-child b {
+  color: var(--acc);
+}
+.diu-maint-u b.tk {
+  animation: diu-maint-tick 0.28s ease-out;
+}
+@keyframes diu-maint-tick {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+
+.diu-maint-u span {
+  display: block;
+  margin-top: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--m-mut);
+}
+
+.diu-maint-lk {
+  display: flex;
+  gap: 8px;
+  margin-top: 34px;
+  padding-top: 22px;
+  border-top: 1px solid var(--m-bd);
+}
+.diu-maint-lk a {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 50px;
+  border-radius: 14px;
+  background: var(--m-sub);
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--m-fg);
+  text-decoration: none;
+  transition: background 0.15s, transform 0.15s;
+}
+.diu-maint-lk a:hover {
+  background: var(--m-bd);
+  transform: translateY(-1px);
+}
+.diu-maint-i {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+
+.diu-maint-bk {
+  margin-top: 34px;
+}
+.diu-maint-bk button {
+  width: 100%;
+  height: 56px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--m-fg);
+  color: var(--m-card);
+  font-weight: 800;
+  font-size: 16px;
+  cursor: pointer;
+  transition: opacity 0.15s, transform 0.15s;
+}
+.diu-maint-bk button:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .diu-maint-modal,
+  .diu-maint-scrim,
+  .diu-maint-chip i,
+  .diu-maint-u b.tk {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+

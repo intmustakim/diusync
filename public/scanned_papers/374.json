@@ -1,0 +1,152 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Final Examination Fall 2025",
+    "courseCode": "0512-1203",
+    "courseTitle": "Basic Microbiology",
+    "sectionsAndTeachers": "Section: 252 (A+B), Course Teacher Initials: SBN & DNH",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": "Splitting any answer is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define microbial ecology. Briefly describe the biotic and abiotic factors of an ecosystem.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO1, PLO2, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Classify bacteria based on their morphological shapes. Briefly describe the classification of rod-shaped bacteria with example.",
+          "displayMath": null,
+          "marks": "3.5",
+          "clo": "CLO2, PLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Explain synergism and commensalism with relevant examples.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO1, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Define binary fission. Discuss the environmental factors that influence and enhance the rate of binary fission.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Briefly discuss the sequential steps involved in the process of binary fission.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO3, PLO1, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "State the essential nutritional and physical requirements necessary for bacterial growth.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO3, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Define complex media, selective media and differential media, and provide one example for each.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3, PLO2, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "What is lyophilization? State its advantages and disadvantages.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO3, PLO2, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "What is the generation time of a bacterium? State the mathematical growth equation used to describe a bacterial population.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO5, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Briefly explain the distinct phases of bacterial growth in a batch culture system.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO5, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "c",
+          "text": "Explain the significance of the bacterial growth curve.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO5, PLO2, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "State the common physical methods used for sterilization. Why moist heat sterilization is more efficient over dry heat sterilization?",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO4, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "What does IMViC stand for? Briefly describe the four biochemical tests included in the IMViC scheme for bacterial identification.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO4, PLO2, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

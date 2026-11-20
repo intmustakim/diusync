@@ -1,0 +1,137 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computing and Information System",
+    "examTitle": "Final Examination, Summer-2026",
+    "courseCode": "CIS131",
+    "courseTitle": "Computer Architecture and Organization",
+    "sectionsAndTeachers": "Level: 1 Term: 2",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "ArcticSense Ltd. builds a low-cost weather-logging device that stores each temperature reading in a 32 bit floating-point register, where the exponent is represented in excess-64 (biased) form. During a cold-snap test, the sensor records $-(472.25)_{10}^{\\circ}C$. Determine the 32-bit representation of this value using an explicit mantissa representation.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "While reviewing ArcticSense's ALU design, a new hardware engineer asks why the team chose 2's complement instead of sign-magnitude for representing signed integers. Justify why computers use 2's complement in representing signed integers.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "A startup is choosing a processor design philosophy for its new smartphone chip. One engineer argues for a RISC-based design, while another insists CISC would need fewer instructions per program. Explain the differences between RISC and CISC architectures to help resolve the debate.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "A compiler engineer is generating code for a stack-based virtual machine that only supports a Stack ISA (no registers). Show how the expression $A = (B * D) - (C + D * F)$ would be evaluated on this machine using a Stack ISA.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "A video streaming server spends part of its time on video encoding and the rest on network I/O and other tasks. To cut costs, the operations team upgrades to a new GPU-based encoder that makes the encoding process 4 times faster, while everything else remains unchanged. If encoding accounts for 15% of the total execution time, find the overall system speedup achieved by upgrading to the GPU encoder, and express this speedup as a percentage speed increase.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "TechCorp's R&D team is benchmarking two candidate server processors, P1 and P2, before choosing one for their next data-centre rollout. Program A is profiled on P1 (5.6 GHz): it has 9000 instructions, of which 25% are branch, 40% are load/store, and 35% are ALU instructions. Program D is profiled on P2 (6.2 GHz): it has 10,500 instructions, of which 20% are branch, 50% are ALU, and the rest are load/store instructions. On both processors, branch instructions have an average CPI of 3 and ALU instructions have an average CPI of 2, but load/store CPI differs 2 on P1 and 3 on P2. \nI. Find the clock cycle time (CCT) for each processor. \nII. Calculate the average CPI for both. \nIII. Calculate the execution time for both. \nIV. Determine which processor is faster and by what speedup factor.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "A computer-architecture student is testing a simple CPU simulator and needs to verify it step by step before submitting a lab report. For the instruction LOAD R2, (300) \"LOAD the value in R2 into memory address 300\" assume the Program Counter (PC) currently holds address 150 and register R2 contains the value 42. Provide a full instruction cycle trace, showing the Phase, Action, and Register State at each step of the cycle (Fetch, Decode, Evaluate Address, Fetch Operand, Execute, Store).",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "A gaming-laptop manufacturer's marketing team wants to understand why their new model \"feels faster\" despite using the same CPU clock speed as last year's model, and the answer lies in the redesigned memory hierarchy. What is Memory hierarchy, and how does it improve system performance?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "A performance engineer is profiling a web server's cache subsystem. Over a monitoring window, the CPU generates 2,000 memory references: all 2,000 go to the L1 Cache; the L1 cache misses 100 times (1,900 hits at L1); those 100 misses are forwarded to the L2 Cache; out of those 100 accesses, the L2 cache misses 25 times; the remaining 25 misses are resolved by Main Memory. \nI. Find the Local Hit Rate and Local Miss Rate for L1 and L2. \nII. Find the Global Hit Rate and Global Miss Rate for L1 and L2.",
+          "displayMath": null,
+          "marks": "2+2",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "I",
+          "text": "What are the three fundamental problems that arise when directly accessing physical memory, and how can these issues be resolved?",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "II",
+          "text": "Determine the number of bits in the Virtual Address and how many bits are used for the Virtual Page Number, Physical Page Number, and the Page Offset.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Mid-Term Examination, Fall - 2025",
+    "courseCode": "0541-111",
+    "courseTitle": "Differential and Integral Calculus",
+    "sectionsAndTeachers": "Section: A, B, C, D, E, F, G, H; Level-Term: L1-T1; Teacher's Initial: SDN, HRP, TRS",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": "[Answer all the following questions sequentially]",
+    "instructions": "Exam Date: October 08, 2025"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1.",
+          "subNum": "a",
+          "text": "Explain Limit of a function.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO-1 (C2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1.",
+          "subNum": "b",
+          "text": "Identify the value of $k$ for which the function is continuous at $x = 1$. Also, express the function $f(x)$ approximately in a graph.",
+          "displayMath": "f(x) = \\begin{cases} 7x - 2, & x \\le 1 \\\\ kx^2 & x > 1 \\end{cases}",
+          "marks": "4",
+          "clo": "CO-1 (C2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2.",
+          "subNum": "a",
+          "text": "Calculate $\\frac{dy}{dx}$ for the following functions:",
+          "displayMath": "(i) \\ y = \\sqrt{1 + x^4} \\ln(\\cos^2 x) + x^{\\tan^{-1} x} \\quad \\quad (ii) \\ y = \\frac{x^3 + 2x^2 - 1}{x + 5}",
+          "marks": "4",
+          "clo": "CO-2 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2.",
+          "subNum": "b",
+          "text": "The parametric equations of a prolate cycloid are $x = 2 - \\pi \\cos t, y = 2t - \\pi \\sin t, \\quad -\\pi \\le t \\le \\pi$. Calculate the value of $\\frac{dy}{dx}$ at $t = \\frac{\\pi}{2}$.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO-2 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2.",
+          "subNum": "c",
+          "text": "For $y = e^{m \\cos^{-1} x}$, show that $(1 - x^2)y_{n+2} - (2n + 1)xy_{n+1} - (n^2 + m^2)y_n = 0$ using the Leibnitz theorem.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-2 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3.",
+          "subNum": "a",
+          "text": "The output voltage of a temperature sensor is given by $V(T) = 0.001T^2 + 0.5T + 1$. Using the mean value theorem, compute the temperature $T$ at which the average rate of change of the sensor voltage occurs over the interval $[20, 80] ^\\circ C$.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-3 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3.",
+          "subNum": "b",
+          "text": "An electrical voltage $E$ is given by $E = (5 \\sin 2\\pi t + 15 \\cos 2\\pi t)$ volts, where $t$ is the time in seconds. Compute the time at which the maximum voltage occurs and the value of the maximum voltage.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-3 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

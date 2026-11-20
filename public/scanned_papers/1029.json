@@ -1,0 +1,97 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science and Engineering",
+    "examTitle": "Class Test 1, Spring-2026",
+    "courseCode": "ENG 102",
+    "courseTitle": "Writing and Comprehension",
+    "sectionsAndTeachers": "Batch: 70_M",
+    "time": "35 Minutes",
+    "marks": "15",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Task 1",
+          "subNum": "1",
+          "text": "Medieval European universities prioritised empirical experimentation over textual authority as their primary method of instruction.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Task 1",
+          "subNum": "2",
+          "text": "Institutions of higher learning in the Islamic world contributed to European intellectual development through the transmission of classical knowledge.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Task 1",
+          "subNum": "3",
+          "text": "The research university model initially emerged as a response to industrial demands in the United States.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Task 1",
+          "subNum": "4",
+          "text": "The expansion of higher education during the twentieth century was accompanied by increased government involvement.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "Task 2",
+          "subNum": "5",
+          "text": "Higher education developed gradually in response to changing social needs. Early European universities focused on inherited knowledge and relied on 5. __________ rather than experimentation.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Task 2",
+          "subNum": "6",
+          "text": "Meanwhile, Islamic institutions played a significant role in preserving and transmitting knowledge through extensive 6. __________ movements.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Task 2",
+          "subNum": "7",
+          "text": "In the nineteenth century, universities were transformed into centres for producing new knowledge, a shift strongly influenced by 7. __________ educational philosophy.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

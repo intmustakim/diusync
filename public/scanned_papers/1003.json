@@ -1,0 +1,154 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Examination, Fall 2025",
+    "courseCode": "CSE413",
+    "courseTitle": "Mobile Application Design",
+    "sectionsAndTeachers": "Level: 4 Term: 2 Batch: 62",
+    "time": "02:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "text": "A startup in Hawkins wants to create a \"Monster Info App\" that provides real-time information about creatures appearing in the Upside Down. The app fetches data like creature name, type, last spotted location, and threat level from a central server. The developers want the app to dynamically retrieve data, display it in lists or cards, and ensure the system is secure, reliable, and reusable. Explain the role of an API in this scenario, describe at least three key features that make an API suitable for this app, briefly explain how an API works to provide the requested data, and discuss the role of JSON in fetching and displaying the creature information.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Explain the role of an API in the given application scenario.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Describe any three features of an API that make it suitable for this mobile application.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Explain how an API retrieves data from a server and provides it to a mobile application.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "Explain the role of JSON in transferring and displaying the creature information in the app.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "text": "In Stranger Things, the Hawkins AV Club is building a Voice-Activated Field Log App to help the team record spoken notes during investigations of Upside-Down activity. The app must convert speech into text using Flutter and the speech_to_text package.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Implement a Flutter code snippet that shows how to start or stop speech recognition, display the recognized text, and toggle the microphone icon based on listening state.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Demonstrate how to handle at least two design challenges when integrating emerging technologies (AR/VR, advanced sensors, etc.) into mobile apps, providing a practical example for each.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "text": "Joyce Byers is using her Christmas-light communication wall to receive messages from Will in the Upside Down. She wants a digital replica of this wall built in Flutter. Each time a message comes through, one specific light on the screen should fade in or fade out smoothly, recreating the supernatural blinking effect seen in the series.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Analyze the design requirements for a Flutter animation that fades a green rectangular light in and out when a button is pressed, justify the use of AnimatedOpacity, and implement the solution.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Analyze and justify best practices to keep Flutter animations performant and accessible, especially for frequently blinking effects.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "In Hawkins, Eleven from Stranger Things is tracking the number of Eggo waffles she eats each day. They notice a pattern:\n- On day 1, she eats 1 waffle.\n- On day 2, she eats 2 waffles.\n- From day 3 onward, the number of waffles eaten equals the number eaten the previous day plus twice the number eaten two days ago.\nAnalyze this pattern and implement a function $eggoWaffles(int n)$ that returns the number of waffles eaten on the nth day. Write unit tests to verify correctness for days 1 through 6.",
+          "displayMath": "eggoWaffles(int n)",
+          "marks": "5",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "A client wants a cross-platform mobile app with a highly consistent UI across all devices, support for custom UI components, and a fast development cycle with features like hot reload. Analyze the requirements and propose a suitable cross-platform framework and implement a code snippet using it to display centered text saying \"Stranger Things\" in bold with a specific font size.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

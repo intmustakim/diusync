@@ -1,0 +1,82 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science and Engineering",
+    "examTitle": "Midterm Examination, Fall 2023",
+    "courseCode": "CSE 115",
+    "courseTitle": "Introduction to Biology and Chemistry for Computation",
+    "sectionsAndTeachers": "Level: 1 Term: 1 Batch: All",
+    "time": "01:30 Hrs",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions [Optional]",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Explain the benefits of computational chemistry in the field of scientific research and drug discovery. Provide at least three key advantages, each briefly described.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "You are a lead scientist at a cutting-edge biotechnology research lab. Your team is currently working on a groundbreaking project that involves sequencing the DNA of a rare and elusive species of deep-sea microorganisms. These microorganisms have unique genetic adaptations that allow them to thrive in extreme underwater conditions, making them of great interest to scientists studying extremophiles. Being an extraordinary researcher, you decided to apply a classic sequencing technique that was developed in 1977 for identifying the gene sequence. Identify the process and describe it step by step with appropriate figure",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CO1",
+          "hasFigure": true,
+          "figureDescription": "The question asks for a description of the process with an appropriate figure."
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "You are a research scientist at a leading pharmaceutical company tasked with designing a new drug molecule to combat a rapidly spreading infectious disease. The success of your project relies on understanding the molecular interactions between the drug candidate and the target protein responsible for the disease. Primarily you will have to find out the molecular orbital energy where bond-breaking and bond forming energies play a crucial part. However, you must choose between two different computational approaches: molecular mechanics and quantum mechanics.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Explain the equation for finding out the total potential energy of the molecule.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Distinguish between molecular mechanics and quantum mechanics and choose one of these for your research.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "You are a production manager at a large chemical manufacturing facility. The plant produces various chemical products through a complex and interconnected series of reactors, distillation columns, and storage tanks. Considering you have optimum facilities you have established a top-down system where the system will react to sudden changes in the process of the plant and regardless of that change the system will be running smoothly. Implement DCS for the above mentioned situation using supporting diagrams.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO4",
+          "hasFigure": true,
+          "figureDescription": "The question asks for implementation of DCS using supporting diagrams."
+        }
+      ]
+    }
+  ]
+}

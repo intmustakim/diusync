@@ -1,0 +1,77 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Textile Engineering",
+    "examTitle": "Midterm Examination; Spring-2026",
+    "courseCode": "0223-221",
+    "courseTitle": "Art of Living and Engineering Ethics",
+    "sectionsAndTeachers": "Level & Term: L2T3, Section: F1, F2, F3, Course Teacher: Maksuda Akter Rubi, Assistant Professor, Mr. Taofir Ibne Tas Shuvo, Lecturer",
+    "time": "1.5 hours",
+    "marks": "25",
+    "answerAll": "Answer all the questions sequentially:",
+    "instructions": "Form Number: OBE/TE/Spring-2026"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Rifat is a university student who prefers traditional methods and avoids new ideas due to fear of criticism. During a group project, he hesitates to accept creative solutions and sticks to old approaches. Based on the given situation, define \"out-of-the-box thinking.\" List the benefits of out-of-the-box thinking.",
+          "displayMath": null,
+          "marks": "2+3=5",
+          "clo": "CLO-1, PO-2, C/L-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Samiha studies by rereading notes but forgets during exams. She feels she is not smart enough and loses motivation. Her teacher suggests active recall, spaced repetition, and developing a growth mindset. From the scenario above, define the concept of \"learning to learn.\" List the benefits of effective learning strategies and a growth mindset.",
+          "displayMath": null,
+          "marks": "2+3=5",
+          "clo": "CLO-1, PO-2, C/L-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Rafi is a university student who wants to choose a career path in creative design, but his parents strongly encourage him to pursue a more traditional and stable profession. Recently, misunderstandings and communication gaps have created tension in the family. Rafi feels his parents do not understand his dreams, while his parents believe they are acting in his best interest because of their own life experiences and sacrifices. Despite these conflicts, both Rafi and his parents care deeply about maintaining a strong relationship. Using the concepts of family influence and effective communication, demonstrate how Rafi and his parents can apply communication strategies to resolve their conflict and maintain a strong relationship. Illustrate practical steps they can implement to balance independence and family values.",
+          "displayMath": null,
+          "marks": "2+3=5",
+          "clo": "CLO-3, PO-1, C/L-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Nabila has recently joined an internship program at a well-known company. During her first week, she often arrives a few minutes late to meetings, checks her phone while others are speaking, and sends emails without proofreading. In virtual meetings, she sometimes forgets to mute her microphone, causing distractions. Her supervisor notices that although Nabila is talented, her lack of etiquette and professionalism is affecting her relationships with colleagues and her overall image in the workplace. Apply the principles of etiquette and professionalism to suggest how Nabila can improve her behavior in both physical and virtual workplaces. Show how adopting proper etiquette can positively influence her career development.",
+          "displayMath": null,
+          "marks": "2+3=5",
+          "clo": "CLO-3, PO-1, C/L-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "Arif is a college student who often compares himself to his classmates and feels he is not good enough. After receiving a low grade on an exam, he starts thinking that he will never succeed in his studies. Because of his low self-esteem, Arif avoids participating in class discussions and hesitates to share his opinions with friends. He also finds it difficult to set boundaries and often agrees to do things he doesn't want to do, just to gain others' approval. Over time, this negative self-talk begins to affect his academic performance and relationships. Drawing on the situation described above, explain the concept of self-esteem and discuss how low self-esteem and negative self-talk can affect a person's academic life and relationships. Summarize practical strategies Arif can use to build healthy self-esteem and improve his confidence.",
+          "displayMath": null,
+          "marks": "1+2+2=5",
+          "clo": "CLO-2, PO-4, C/L-2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

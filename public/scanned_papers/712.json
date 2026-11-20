@@ -1,0 +1,147 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Information Technology & Management",
+    "examTitle": "Mid-Term Examination, Summer 2025",
+    "courseCode": "ITM 217",
+    "courseTitle": "Data Structure and Algorithm",
+    "sectionsAndTeachers": "Sections & Teachers: FM (A)",
+    "time": "1:30 Hrs",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "A software engineer is reviewing memory logs from an embedded system. She notices that the array element AUTO[1972] is stored at memory address 1128. From the documentation, she also learns that the array starts at index 1960, and each element occupies 4 words in memory.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define static array and dynamic array.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-1 Level-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Based on this information, calculate the starting memory address of the AUTO array.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-1 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Analyze how increasing the word size (e.g., from 4 to 8) impacts memory efficiency and data handling in an array-based system.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-1 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "The ITM Department's enrollment tracker handles student entries through a smart sequence where each record quietly points to the next. If a student drops out, the system seamlessly bridges the gap without reordering the rest.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Identify the best data structure for this enrollment tracker and justify your choice based on how it handles additions and removals.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-2 Level-5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Construct an algorithm to traverse this enrollment tracker and print the registration IDs of all students whose registration ID is greater than 1000.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "A university helpdesk system uses a queue to manage student complaints. Illustrate how a queue operates in FIFO manner with a diagram.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-2 Level-4",
+          "hasFigure": true,
+          "figureDescription": "Diagram of a queue"
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Compare implementation of queue using array vs linked list in terms of flexibility and memory usage.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-2 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "Why is circular queue preferred in some cases? Justify with an example.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-2 Level-5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Explain the difference between best case, average case, and worst-case time complexities. Support your answer with an example from binary search.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Differentiate between selection and iteration control structures in terms of behavior and use cases in algorithm design.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

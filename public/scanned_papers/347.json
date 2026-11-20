@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Midterm Examination Fall 2025",
+    "courseCode": "0512-1103",
+    "courseTitle": "Introduction to Animal Sciences",
+    "sectionsAndTeachers": "Level and Term: L-1, T-1, Section: 253 (A+B), Course Teacher Initials: DMI & DSR",
+    "time": "1 Hour 30 Minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": "Splitting any answer is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "State the terms animal and animal sciences.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Discuss briefly the scope of animal sciences.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO1, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Categorize the animal kingdom based on phylum.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO1, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Explain the key characteristics of any three animal phylum and illustrate each with suitable examples.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Enlist and explain the main components of the blood and the circulatory system.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Discuss the process of the human blood circulatory system with diagram.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO1, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Discuss the general habits and habitat of Macrobrachium rosenbergii.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO4, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Illustrate and explain the external morphology of Labeo rohita with diagram.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO4, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Discuss the use of two animals commonly employed in laboratory research and practical experiments.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO5, PLO1, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Write the function of skeletal system. Enumerate the craniofacial bones of the human skeleton",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

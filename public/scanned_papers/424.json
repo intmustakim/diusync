@@ -1,0 +1,142 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science and Information Technology (FSIT)",
+    "department": "Department of ITM",
+    "examTitle": "Lab Final Examination, Semester: Summer 2025",
+    "courseCode": "SE 224",
+    "courseTitle": "Database Systems Lab",
+    "sectionsAndTeachers": "Course Teacher: NJ (A)",
+    "time": "1:30 Hours",
+    "marks": "100",
+    "answerAll": null,
+    "instructions": "Consider the following schema: Library Booking System"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Retrieve all members from Dhaka.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "List all bookings sorted by BookingDate in descending order.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Find all members whose names start with the letter 'A'.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Display all bookings along with the corresponding member names.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "Find the total booking hours for all bookings.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "6",
+          "subNum": null,
+          "text": "Count the number of bookings per member.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "7",
+          "subNum": null,
+          "text": "Find members who have more than 1 booking.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "8",
+          "subNum": null,
+          "text": "List members who have bookings longer than 3 hours.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "9",
+          "subNum": null,
+          "text": "Find total booking hours per city.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "10",
+          "subNum": null,
+          "text": "Update the status of bookings with DurationHours less than 2 to 'Reviewed'.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "11",
+          "subNum": null,
+          "text": "Delete all bookings that are cancelled.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "12",
+          "subNum": null,
+          "text": "Find members who have never had a confirmed booking.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

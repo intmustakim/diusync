@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Final Examination Summer 2026",
+    "courseCode": "0512-2203",
+    "courseTitle": "Plant Physiology",
+    "sectionsAndTeachers": "Level: L2, T2, Section: 251 (A+B), Course Teacher Initials: AR",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer the Following Questions:",
+    "instructions": "The figures in the right margin indicate the full marks and corresponding course outcomes."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "What is respiration? Calculate how many ATP molecules are produced from one glucose molecule through aerobic respiration when the glycerol-3-phosphate shuttle is used.",
+          "displayMath": null,
+          "marks": "3.0",
+          "clo": "CLO2, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Explain the structure and function of the ETC and analyze how reduced coenzymes such as NADH and FADH$_2$ contribute to ATP production.",
+          "displayMath": null,
+          "marks": "5.0",
+          "clo": "CLO2, PLO1, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "What is plant growth? Explain how plant growth can be measured using changes in different parameters.",
+          "displayMath": null,
+          "marks": "3.0",
+          "clo": "CLO5, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "A crop initially has a dry weight of 150 g and leaf area of 2.0 m$^2$; after 12 days, its dry weight becomes 240 g and leaf area becomes 4.0 m$^2$ in a field area of 15 m$^2$. Calculate the RGR, CGR, and NAR using the given growth data. Mention the significance of each result.",
+          "displayMath": null,
+          "marks": "5.0",
+          "clo": "CLO5, PLO1, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "What are phytohormones? Classify the major plant hormones according to their chemical nature and mention their major sites of synthesis and functions.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO7, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "What is growth retardant? Explain the interactions of hormones in plant growth and development.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO7, PLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "What is photoperiod? Discuss how photoperiod regulate flowering through the actions of different genes.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO8, PLO1, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Explain why vernalization is important and analyze how cold treatment suppresses the FLC gene to promote flowering.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO8, PLO2, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Describe the major structural features of a seed with a suitable illustration. State why a seed is important.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO7, PLO2, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "What is seed viability? Explain how suitable artificial treatments can break dormancy and induce germination in a dormant seed.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO7, PLO2, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

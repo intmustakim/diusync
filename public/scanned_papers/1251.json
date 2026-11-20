@@ -1,0 +1,117 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Midterm Examination, Summer 2026",
+    "courseCode": "CSE121",
+    "courseTitle": "Electrical Circuits",
+    "sectionsAndTeachers": "Level: 1 Term: 3 Batch: 70",
+    "time": "1:30 Hrs",
+    "marks": "25",
+    "answerAll": "Answer all the following Three questions",
+    "instructions": "[All portions of each question must be answered sequentially]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "List the active and passive elements of electrical circuits.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Draw the short circuit and open circuit diagrams and indicate the values of V, I, and R.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Draw the symbols of dependent voltage and current sources used in DC circuits.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "State the conditions for series and parallel circuits.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "e",
+          "text": "Write a short note on Norton's Theorem.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Solve for the equivalent resistance and the total current, $I$ in the following circuit :",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": true,
+          "figureDescription": "Circuit diagram containing an 80V source, resistors of 12Ω, 20Ω, 5Ω, 15Ω, 15Ω, 15Ω, 5Ω, 24Ω, and 8Ω."
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Apply nodal analysis to determine the node voltages in the following circuit :",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": true,
+          "figureDescription": "Circuit diagram with a 10Ω resistor, 5Ω resistor, 2Ω resistor, 6A current source, 4Ω resistor, and 3A current source."
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Analyze the following circuit using the superposition theorem by determining the contribution of each independent source separately and hence finding the output voltage, $v_o$ :",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "Circuit diagram with a 2Ω resistor, 3Ω resistor, 5Ω resistor, 5A current source, and 12V voltage source."
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Analyze the circuit using Thevenin's theorem by obtaining the Thevenin equivalent circuit and hence determining the value of the current, $I$ in the following circuit :",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "Circuit diagram with a 12V source, 6Ω resistor, 6Ω resistor, 2A current source, 4Ω resistor, and 1Ω resistor."
+        }
+      ]
+    }
+  ]
+}

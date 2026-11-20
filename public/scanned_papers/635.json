@@ -1,0 +1,102 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Summer 2026",
+    "courseCode": "SE 121",
+    "courseTitle": "Structured Programming",
+    "sectionsAndTeachers": "Sections & Teachers: A, B, C (MIR), D, E (MR), F, G, H (MNA), I (KRY)",
+    "time": "1 Hour 30 Mins",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "text": "A treasure hunter discovers an old notebook containing the following steps:\n1. Start\n2. Input the number of gold coins.\n3. If coins are greater than 100, print \"Rich\".\n4. Otherwise, print \"Explorer\".\n5. Stop.\nAnswer the following:",
+          "subQuestions": [
+            {
+              "subNum": "a",
+              "text": "Articulate whether the above sequence is an Algorithm or a Flowchart. Justify your answer with appropriate reasons.",
+              "marks": "2",
+              "clo": "CLO-1"
+            },
+            {
+              "subNum": "b",
+              "text": "Compare flowcharts and programming code, and describe why flowcharts are generally easier to understand.",
+              "marks": "2",
+              "clo": "CLO-1"
+            },
+            {
+              "subNum": "c",
+              "text": "Infer the flowchart symbol that should be used for the decision-making step in this problem.",
+              "marks": "1",
+              "clo": "CLO-1"
+            }
+          ],
+          "marks": "5",
+          "clo": "CLO-1",
+          "hasFigure": false
+        },
+        {
+          "mainNum": "2",
+          "text": "In a role-playing game, a character's overall power is determined by three attributes: Attack, Defense, and Speed. The game calculates the character's power using the following formula:",
+          "displayMath": "Power = (Attack \\times 2) + (Defense \\times 1.5) + (Speed \\times 1.2)",
+          "subQuestions": [
+            {
+              "subNum": null,
+              "text": "Based on the calculated power value, the character is assigned one of the following ranks:\n- Power \\ge 400 \\rightarrow Legendary\n- Power \\ge 300 \\rightarrow Epic\n- Power \\ge 200 \\rightarrow Rare\n- Otherwise \\rightarrow Common"
+            },
+            {
+              "subNum": "a",
+              "text": "Construct a flowchart that illustrates the process of calculating the character's power and determining the corresponding rank.",
+              "marks": "5",
+              "clo": "CLO-2"
+            }
+          ],
+          "marks": "5",
+          "clo": "CLO-2",
+          "hasFigure": false
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Classify the character into the appropriate rank category by writing a C program.",
+          "marks": "5",
+          "clo": "CLO-2",
+          "hasFigure": false
+        },
+        {
+          "mainNum": "3",
+          "subQuestions": [
+            {
+              "subNum": "a",
+              "text": "A restaurant offers the following menu items:\n1. Burger - ৳200\n2. Pizza - ৳450\n3. Fried Chicken - ৳250\n4. Grilled Chicken - ৳270\nThe customer enters a menu item number and the quantity ordered. The restaurant calculates the total bill based on the selected item and quantity.\nConstruct a restaurant bill calculator by writing a C program using a switch-case statement. If an invalid menu item number is entered, display \"Invalid Menu Choice\".",
+              "marks": "5",
+              "clo": "CLO-3"
+            },
+            {
+              "subNum": "b",
+              "text": "Code a C program for a college grading system where the system will provide the average grade based on the subject scores. The system has the following rules-\na. Ask the user for n, where n is the number of subjects, n has to be greater than 2.\nb. If an input score is less than 0 or greater than 100, the system will print \"Invalid Score, Enter Again\".\nc. The system will take all the scores and give a grade on the average score following this grading system: 80-100 marks = A+, 70-79 marks = A, 60-69 marks = B, 50-59 marks = C, 40-49 marks = D, and 0-39 marks = F.",
+              "marks": "5",
+              "clo": "CLO-3"
+            }
+          ],
+          "marks": "10",
+          "clo": "CLO-3",
+          "hasFigure": false
+        }
+      ]
+    }
+  ]
+}

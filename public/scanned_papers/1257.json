@@ -1,0 +1,92 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Mid-Term Examination, Fall 2025",
+    "courseCode": "MAT101",
+    "courseTitle": "Mathematics I",
+    "sectionsAndTeachers": "Level: 1 Term: 1 Batch: 70",
+    "time": "01:30 Hrs",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define function with example. If $f(x) = \\sqrt{2x+1}$ then Demonstrate the inverse of $f(x)$.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Demonstrate the Differentiability of the following function at the point $x = \\frac{\\pi}{2}$",
+          "displayMath": "f(x) = \\begin{cases} 2 + \\sin x; x < 0 \\\\ 1 + \\cos x; 0 \\le x < \\frac{\\pi}{2} \\\\ 1 + \\left( \\frac{\\pi}{2} - x \\right); x \\ge \\frac{\\pi}{2} \\end{cases}",
+          "marks": "4",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Find the solution of the inequality $\\frac{x^2 + 8x + 15}{x^3 - 14x^2 + 40x} \\ge 0$ using sign table.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "State the Remainder Theorem. Apply the Remainder Theorem to solve the following polynomial equation $x^6 - 14x^4 + 11x^3 + 12x^2 = 0$",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "If $y = \\sin \\left( e^{\\ln(\\sin^{-1} x)} \\right)$ and $z = (\\sin x)^{x^2}$ then examine the rate of change of $z$ with respect to $y$ or $\\frac{dz}{dy}$.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "If $y = a^x + \\log x + \\ln x + \\log_a x + \\csc^{-1} x + e^{3x}$ then inspect the rate of change of $y$ with respect to $x$, or $\\frac{dy}{dx}$.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "c",
+          "text": "A stone is rolling down an inclined plane, and its path is given by $y = \\sec^{-1} \\left( \\frac{1+t^2}{1-t^2} \\right) + \\tan^{-1} \\left( \\frac{\\cos t}{1 + \\sin t} \\right)$. Then, inspect the slope of the path at $t = 0.5$.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

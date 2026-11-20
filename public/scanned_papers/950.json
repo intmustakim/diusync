@@ -1,0 +1,107 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computing and Information System",
+    "examTitle": "Final Examination, Fall-2025",
+    "courseCode": "CIS211",
+    "courseTitle": "COMPUTER NETWORKS",
+    "sectionsAndTeachers": "Level: 2 Term: 2",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Explain Loss, Delay, and Throughput of any computer network",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Suppose we have an IP address 192.168.16.0/24. Now create 4 subnets using following host requirements: 1st subnet= 130, 2nd subnet = 80, 3rd subnet = 60, 4th subnet = 30",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "A hospital's new system handles two critical data flows: Flow A, which requires the real-time, low-delay transmission of live patient vital signs; and Flow B, which involves the complete, error-free transfer of sensitive Electronic Health Records (EHRs), where reliability is mandatory. Determine the best suitable transport layer protocols for Flow A and Flow B and Show the header architecture of both protocols.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Differentiate between Go-back-n and selective repeat ARQ protocols in terms of working procedure and efficiency.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Create the routing table of A using Link State routing protocol.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO4",
+          "hasFigure": true,
+          "figureDescription": "A network graph showing nodes H, F, B, E, G, A, and C with weighted edges."
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Suppose the following data is transmitted through the transport layer using 8-bit segmentation. Now Apply the UDP Checksum Error Detection on the data, [153, 226, 36, 132]",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Differentiate between Ad-Hoc and Infrastructure communication mode of Wireless Communication System.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "What could be the possible application of IEEE 802.11? Apply your understanding of wireless communication to briefly explain the architecture of IEEE 802.11, including key components.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO5",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Examination, Summer 2025",
+    "courseCode": "CSE311",
+    "courseTitle": "Database Management System",
+    "sectionsAndTeachers": "Level: 3 Term: 2 Batch: 65",
+    "time": "02:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "A retail company maintains the following table to track customer orders. Over time, they noticed data redundancy and inconsistencies, especially when updating customer or product information.\n\n| C_ID | C_Name | phone | OrderID | OrderDate | ProductID | ProductName |\n| :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n| C001 | Alice Ahmed | 11111 | O1001 | 2025-07-01 | P101, P102 | Mouse, Keyboard |\n| C003 | Nadia Hasan | 33333 | O1003 | 2025-07-03 | P103 | HDMI Cable |\n\nApply the principles of database normalization to systematically transform the table step by step into Third Normal Form (3NF). Clearly demonstrate each step (1NF, 2NF, 3NF) by identifying anomalies.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO1",
+          "hasFigure": true,
+          "figureDescription": "Table showing customer order data with redundancy."
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Explain the concepts of Distributed Systems and Data Warehousing. How do they work together to manage and analyze large-scale data? Provide an example.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "• doctors(doctor_id, name, department)\n• treatments(treatment_id, treatment_name, doctor_id)\n• patient_visits(visit_id, treatment_id, patient_name, status, visit_date)\n\nBased on the given Schemas, construct the SQL queries to answer the following questions:[2*5]\n\ni) List all treatments along with the name of the doctor who provides each treatment.\nii) Show each patient's name and the treatment they received.\niii) Display each doctor's name and the number of unique patients they have treated. Order the results by the number of patients in descending order.\niv) List doctors who have treated more than 5 patients, showing their name, department, and the total number of patient visits.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "v) List all patient visits where the treatment name contains \"therapy\", the visit status is \"completed\", and the doctor's department is \"Cardiology\". Show the patient name, treatment name, doctor name, visit date, and status.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Based on the provided Q2(a) schemas, answer the following questions: [6+4]\n\ni) Construct a stored procedure named addPatientVisitWithTransaction that accepts treatment_id, patient_name, status, and visit_date as parameters. The procedure Validate that status is either 'Completed' or 'Cancelled'. Insert the visit record into patient_visits. Use a transaction to ensure the insert is committed only if validation passes; otherwise rollback with an error.\nii) Construct a BEFORE INSERT trigger named preventDuplicatePatientVisit on the patient_visits table. The trigger should prevent the insertion of a new record if a patient already has an existing visit for the same treatment on the same visit date. If such a duplicate is detected, the trigger must raise an error with the message: \"Duplicate patient visit not allowed for same treatment and visit date\".",
+          "displayMath": null,
+          "marks": "10",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "A multinational e-commerce company stores customer profiles, transaction history, and product inventory in a single centralized database. Recently, they faced:\n• Customers from Asia experience high latency when accessing their data.\n• Support staff in one region were found accessing payment details of customers from other regions.\n• Sensitive payment details were at risk of being exposed during internal data exchange.\n\nAnalyze the database challenges faced by the multinational e-commerce company, including high latency, unauthorized access, and data exposure. Based on your analysis, suggest suitable data distribution techniques, access control mechanisms, and encryption methods to address these issues.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Illustrate how the following two relational tables can be represented in any two different NoSQL formats. Then, explain which model—NoSQL or Relational—would be more suitable for this system.\nRelational Tables:\n• doctors (doctor_id, name, department)\n• treatments (treatment_id, treatment_name, doctor_id, cost)\n\n[Table data provided in image]",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Tables for doctors and treatments."
+        }
+      ]
+    }
+  ]
+}

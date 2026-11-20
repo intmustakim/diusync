@@ -1,0 +1,137 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science and Engineering",
+    "examTitle": "Final Examination, Summer - 2026",
+    "courseCode": "CSE215",
+    "courseTitle": "Electronic Devices and Circuits",
+    "sectionsAndTeachers": "Level: 2 Term: 2 Batch: 68",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Draw the block diagram of multistage amplifier.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Define feedback and state its significance in electronic amplifiers.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Define faithful amplification and state the conditions required to achieve it.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "State the role of Emitter bypass capacitor ($C_E$) and Coupling capacitor ($C_C$).",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "e",
+          "text": "List the Ideal characteristics of OP-Amp.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Describe the working principle of E-MOSFET with necessary diagram.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": true,
+          "figureDescription": "Diagram of E-MOSFET"
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Discuss tank circuit with necessary circuit diagram.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": true,
+          "figureDescription": "Tank circuit diagram"
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "A 1 pF capacitor is available. Calculate the inductor values in a Hartley oscillator so that $f = 1$ MHz and $m_v = 0.2$.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "In a transistor circuit shown in Fig. 01, determine the operating point. Assume silicon transistor is used.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "Transistor circuit diagram with $V_{CC} = 10$ V, $R_C = 1$ k$\\Omega$, $R_E = 2$ k$\\Omega$, $R_1 = 30$ k$\\Omega$, $R_2 = 5$ k$\\Omega$"
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "An amplifier has an open-loop gain $A_v = 100,000$. Negative feedback of 10 db is applied. Solve for: (i) voltage gain with feedback (ii) value of feedback fraction $m_v$.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "d",
+          "text": "Determine the value of $I_C$ for voltage divider method if $V_{CC} = 9$ V, $R_E = 1$ k$\\Omega$, $R_1 = 39$ k$\\Omega$, $R_2 = 10$ k$\\Omega$, $R_C = 2.7$ k$\\Omega$, $V_{BE} = 0.15$ V and $\\beta = 90$.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

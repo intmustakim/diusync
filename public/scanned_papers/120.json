@@ -1,0 +1,87 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Summer 2026",
+    "courseCode": "SE 121",
+    "courseTitle": "Structured Programming",
+    "sectionsAndTeachers": "Sections & Teachers: A, B, C (MIR), D, E (MR), F, G, H (MNA), I (KRY)",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Examine the following programs and modify them to correct the errors.\n(i) #include <stdio.h>\nint main() {\nchar name = \"Alice\";\nprintf(\"Enter your name: \");\nscanf(\"%s\", &name);\nprintf(\"The first letter of your name is: %s\\n\", name[1]);\nreturn 0; }\n(ii) #include <stdio.h>\n#include <string.h>\nint main() {\nchar str1[20], str2[20];\nstrcpy(str2);\nfor(int i = 0; str1[i] = '\\0'; i++)\nprintf(\"%s\", str1[i]);\nprintf(\"\\nLength = %d\",\nstrlen(str2, str1));\nreturn 0; }",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "Level-",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Daffodil International University is developing a new Student Registration Portal to simplify the course registration process. To ensure that only registered DIU students can create an account, the portal accepts registrations only from official university email addresses. During registration, the system verifies whether the entered email address ends with @diu.edu.bd. If it does, the registration proceeds; otherwise, the email is rejected.\nBuild a C program based on the scenario above that takes an email address as input and checks whether it is a valid DIU email.",
+          "displayMath": "Sample Input: Enter your DIU email: mr@diu.edu.bd | Sample Output: Valid DIU Email",
+          "marks": "7",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Determine the output of the following C program and trace your answer.\n(i) #include <stdio.h>\nint calculate(int arr[], int i) {\nif(arr[i] % 2 == 0 && arr[i] > 5)\nreturn arr[i] * 2;\nelse return arr[i] - 1; }\nint main() {\nint data[] = {4, 8, 5, 10};\nint output = 0;\nfor(int i = 0; i < 4; i++) {\noutput = calculate(data, i); }\nprintf(\"Result: %d\", output);\nreturn 0; }\n(ii) #include <stdio.h>\nint count(char str[]) {\nint c = 0;\nfor(int i = 0; str[i] != '\\0'; i++) {\nif(str[i] == 'a' || str[i] == 'e' || str[i] == 'i' || str[i] == 'o' || str[i] == 'u')\nc += 2;\nelse c++; } return c; }\nint main() {\nchar word[] = \"hacked\";\nprintf(\"Output: %d\", count(word));\nreturn 0; }",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "Level-",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "A friendly rivalry breaks out between CR7 and LM10. To settle it, they decide on a challenge. First, the user enters the size of an array, followed by the array elements. CR7 earns a point for every prime number in the array, while LM10 earns a point for every non-prime number. At the end of the challenge, the winner is determined as follows: if the number of prime elements is greater than the number of non-prime elements, print \"CR7 Wins\"; if the number of non-prime elements is greater, print \"LM10 Wins\"; otherwise, print \"It's a Draw\".\nConstruct a C program for the given scenario.",
+          "displayMath": "Sample Input: Enter the size: 6, Numbers: 2 4 7 9 10 11 | Sample Output: Prime count: 3, Non-Prime count: 3, It's a Draw",
+          "marks": "7",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "A group of volunteers has only one power bank with a limited battery capacity. The organizer wants to know how many mobile phones can be fully charged before the power bank runs out. Each phone requires the same amount of charge.\nIdentify the maximum number of mobile phones that can be fully charged before the power bank runs out by writing a C program that uses a user-defined function.",
+          "displayMath": "Sample Input: Enter capacity and charge: 25000 4200 | Sample Output: Phones Fully Charged = 5",
+          "marks": "4",
+          "clo": "Level-",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "An e-commerce platform maintains information about its products using a database. Since the number of products available may vary over time, the system first asks the administrator to enter the number of products to be stored. For each product, the system records the Product ID, Product Name, and Price. To help customers find products within their budget, the platform allows users to specify a minimum and maximum price. The system then displays the Product Name and Price of all products whose prices fall within the given price range (inclusive).\nClassify the products based on the specified price range by writing a C program using a structure.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

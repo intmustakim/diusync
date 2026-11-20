@@ -1,0 +1,102 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Information Technology & Management",
+    "examTitle": "Final Examination, Spring 2025",
+    "courseCode": "ITM203",
+    "courseTitle": "Social Media Marketing",
+    "sectionsAndTeachers": "Sections & Teachers: All",
+    "time": "1:30 Hrs",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Explain what Social Media marketing is?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO-Level 2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Can You Recognize the Impact of Advertising on Instagram?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-Level 2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "If the digital marketer wants to run a professional Facebook ad, what are the steps to follow? Write the complete process in order, giving what information each step will provide.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO-Level 3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Explore the Most Effective Content Types for Selling Electronics Online?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO-Level 3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Describe about the types of content? Explain with some example.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-Level 2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Outline how WhatsApp Broadcast works and operates.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO-Level 2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "Differentiate between Whatsapp and Whatsapp business?",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-Level 2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Explain how Instagram algorithm work and its impact engagement?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-Level 2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

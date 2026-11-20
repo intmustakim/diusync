@@ -1,0 +1,107 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science and Engineering",
+    "examTitle": "Midterm Examination, Spring 2022",
+    "courseCode": "CSE325/321",
+    "courseTitle": "System Analysis and Design",
+    "sectionsAndTeachers": "Time: 1:30 hours, Marks: 25",
+    "time": "1:30 hours",
+    "marks": "25",
+    "answerAll": "Answer all the following questions",
+    "instructions": "The figure in square brace at the right side of a question indicates the marks allocated to the questions."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "If an information system were to be design for an “Intelligent Tour Recommendation System”, what would be the operational, strategic, tactical, and statutory information?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Mr. Samir is a system analyst and he is working in Vision Tech Ltd. As a system analyst Mr. Samir should have an “Breath of Knowledge”. Why?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Dhanmondi Community College(DCC) is a two-year school in Dhaka. Twice a year, the records office of the Community send mails for donations to the alumni. The College staff uses a word processing merge file to create personalized letters, but the data on past contributions and other alumni information is stored manually. The registrar, Mr. Sadik, recently submitted a systems request asking the college’s IT department to develop a computerized alumni information system. The school does not have a formal systems review committee, and each department head has an individual budget for routine information services. Mr. Razon, a systems analyst, was assigned to perform a preliminary investigation. After reading his report, Mir. Zafar asked him to proceed with the systems analysis phase, saying that a formal presentation was unnecessary. Mr. Razon has scheduled an interview tomorrow with him, and he asked you to help him prepare for the meeting.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Prepare a list of the question that Mr. Razon ask. Include open-ended, closed-ended and range of response questions. Conduct student-to-student interviews, with half the students assuming System Analyst role and the other half playing the registrar.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "FE is a renowned financial organization in Bangladesh. Sansa is working in the human resources department at this company. She is constantly being asked by employees how much is taken out of their paychecks for insurance, taxes, medical, mandatory retirement, and voluntary retirement. It takes up to a few hours every day, says Sansa. She would like a Web system that would allow employees to use a secure logon to view the information. She wants the system to interface with health and dental insurance companies to obtain the amount remaining in the employee’s account for the year. She would also like to obtain retirement amounts saved along with investment results. Sansa has a high regard for privacy and wants the system to have employees register and give permission to obtain financial amounts from the dental insurance and retirement companies. Construct a DFD-0 Diagram for the above and Construct Level-1 DFD from your DFD 0.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "C&M is a fashion wares business company in Bangladesh. They have 40 showrooms in Dhaka city and every showroom has several sales persons. They purchase finished dresses of men and women of all ages from different suppliers and sale those items to the registered or nonregistered customers. All Purchases are controlled from the head office and distributes items to all showrooms based on their previous sales records. They have discount policy for the registered customers. They have three types of customer: Platinum, Golden and General. If a Platinum customer purchase items by less than 1000 taka then they will get 5% discount and purchase items by more than or equal 1000 taka they will get 7 % discount. If a Golden customer purchase items by less than 1000 taka they will get 4 % discount and purchase items by more than or equal 1000 taka they will get 6 % discount. General customers will always get 2 % discount whatever they purchase. Draw the decision tree and decision table for the above discount policy.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "Data Soft administrator calls a system analyst to improve the system administration of sponsored research projects. The main problems are delay in obtaining latest financial position to project coordinators, reconciliation of advance given to coordinators, prompt demands not sent to sponsors to collect promised grants and lack of information to answer the following questions: Which areas of research get maximum grants? Which agency aids which types of projects? What trends can be seen in the nature of grants?",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "Now, classify the above problems into missing functions, unsatisfactory performance, and excessive cost of operation. How would you set goals and sub-goals to meet the deficiencies?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

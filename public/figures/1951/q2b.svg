@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 200" width="750" height="200">
+  <defs>
+    <style>
+      .label-text { font-family: 'Times New Roman', serif; font-size: 22px; }
+      .math-italic { font-family: 'Times New Roman', serif; font-style: italic; font-size: 22px; }
+      .subscript { font-size: 15px; }
+      .graph-title { font-family: 'Times New Roman', serif; font-size: 22px; }
+    </style>
+  </defs>
+
+  <!-- Left Text context partial if needed, but staying focused on main content -->
+  
+  <!-- ================= GRAPH H ================= -->
+  <!-- Horizontal path: u1 - u2 - u3 - u4 - u5 -->
+  <g id="graph-H">
+    <!-- Path Line -->
+    <line x1="120" y1="80" x2="480" y2="80" stroke="#000000" stroke-width="2" />
+
+    <!-- Vertices -->
+    <circle cx="120" cy="80" r="5" fill="#000000" />
+    <circle cx="210" cy="80" r="5" fill="#000000" />
+    <circle cx="300" cy="80" r="5" fill="#000000" />
+    <circle cx="390" cy="80" r="5" fill="#000000" />
+    <circle cx="480" cy="80" r="5" fill="#000000" />
+
+    <!-- Vertex Labels -->
+    <text x="120" y="60" text-anchor="middle" class="math-italic">u<tspan baseline-shift="sub" class="subscript">1</tspan></text>
+    <text x="210" y="60" text-anchor="middle" class="math-italic">u<tspan baseline-shift="sub" class="subscript">2</tspan></text>
+    <text x="300" y="60" text-anchor="middle" class="math-italic">u<tspan baseline-shift="sub" class="subscript">3</tspan></text>
+    <text x="390" y="60" text-anchor="middle" class="math-italic">u<tspan baseline-shift="sub" class="subscript">4</tspan></text>
+    <text x="480" y="60" text-anchor="middle" class="math-italic">u<tspan baseline-shift="sub" class="subscript">5</tspan></text>
+
+    <!-- Caption -->
+    <text x="300" y="160" text-anchor="middle" class="graph-title">Graph: H</text>
+  </g>
+
+  <!-- ================= GRAPH I ================= -->
+  <!-- Vertices: v3, v4, v5 and top-right extending line -->
+  <g id="graph-I">
+    <!-- Edges -->
+    <!-- v4 to top-right edge (extending towards v1/v2 if graph continued) -->
+    <line x1="580" y1="145" x2="710" y2="0" stroke="#000000" stroke-width="2" />
+    <!-- v3 to v5 edge -->
+    <line x1="580" y1="90" x2="710" y2="145" stroke="#000000" stroke-width="2" />
+    <!-- v4 to v5 edge -->
+    <line x1="580" y1="145" x2="710" y2="145" stroke="#000000" stroke-width="2" />
+
+    <!-- Vertices -->
+    <circle cx="580" cy="90" r="5" fill="#000000" />
+    <circle cx="580" cy="145" r="5" fill="#000000" />
+    <circle cx="710" cy="145" r="5" fill="#000000" />
+
+    <!-- Vertex Labels -->
+    <text x="580" y="72" text-anchor="middle" class="math-italic">v<tspan baseline-shift="sub" class="subscript">3</tspan></text>
+    <text x="580" y="127" text-anchor="middle" class="math-italic">v<tspan baseline-shift="sub" class="subscript">4</tspan></text>
+    <text x="710" y="127" text-anchor="middle" class="math-italic">v<tspan baseline-shift="sub" class="subscript">5</tspan></text>
+
+    <!-- Caption -->
+    <text x="580" y="190" text-anchor="start" class="graph-title">Graph: I</text>
+  </g>
+
+  <!-- Bottom dividing line -->
+  <line x1="0" y1="198" x2="750" y2="198" stroke="#000000" stroke-width="1.5" />
+</svg>

@@ -1,0 +1,67 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Fall 2023",
+    "courseCode": "SE 123",
+    "courseTitle": "Discrete Mathematics",
+    "sectionsAndTeachers": "Sections & Teachers: All (NF,RM)",
+    "time": "2:00 Hrs.",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "In a game, a player rolls three distinct six-sided dice: a red die, a blue die, and a green die. Each die is fair and has faces numbered from 1 to 6. The player wins if the following conditions are met:\n1. The number on the red die is even.\n2. The number on the blue die is either 2 or 5.\n3. The sum of the numbers on the red and green dice is greater than the number on the blue die.\nIdentify the problem and calculate the probability of the player winning the game.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "A directed graph is illustrated in Figure 1. Examine the figure and utilize the concept of relational algebra to find out the set of relations exists in the directed graph. After that, find out the inverse of the relation and redraw the directed graph for inverted relation.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "A directed graph with 7 nodes labeled 1 through 7. Edges: 5->1, 5->6, 1->2, 1->4, 2->3, 4->3, 4->7, 6->4."
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "A graph has been illustrated in Figure 2. Analyze the graph, redraw the figure on your answer script, and mark the edges with proper sequential notation. Evaluate the graph in terms of (i) number of vertices, (ii) number of edges, (iii) degree sequence, (iv) parallel edges, and (v) total degree. vi) Loops of the degrees vii) Construct a graph with 5 vertices of degrees 1, 1, 2, 2, 4.",
+          "displayMath": null,
+          "marks": "13",
+          "clo": "CLO-4 Level-4",
+          "hasFigure": true,
+          "figureDescription": "Figure 2: Graph 1. A directed graph with vertices v1, v2, v3, v4, v6, v7. There is a loop at v7. Multiple edges exist between some nodes like v4 and v3."
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Determine the isomorphic and non-isomorphic graphs from the set of graphs illustrated below. Justify your answer with valid logic of graph theory.",
+          "displayMath": null,
+          "marks": "07",
+          "clo": "CLO-4 Level-5",
+          "hasFigure": true,
+          "figureDescription": "Five graphs labeled G1, G2, G3, G4, and G5, each containing 6 vertices and various edge connections to be compared for isomorphism."
+        }
+      ]
+    }
+  ]
+}

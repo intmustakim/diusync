@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Agricultural Sciences",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Final Examination - Summer 2026",
+    "courseCode": "0811-1101",
+    "courseTitle": "Principles of Agronomy",
+    "sectionsAndTeachers": "Level and Term: L1 T1, Section: All, Course Teacher Initials: DRA, SB, SA",
+    "time": "2 hours",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": "Splitting any answer is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define soil fertility and explain three physical factors affecting it.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO1, PLO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Discuss the importance of water management in crop production with examples from rice and wheat.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO1, PLO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Differentiate between direct seeding and transplanting methods with suitable crop examples.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO2, PLO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Explain the advantages and disadvantages of broadcasting as a sowing method.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO2, PLO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Describe the importance of optimum plant population in crop yield.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO2, PLO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Explain how plant spacing and seed rate influence crop yield.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO2, PLO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Describe the importance of tillage in crop production.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO3, PLO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Explain the role of zero tillage in sustainable agriculture.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO3, PLO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Classify fertilizers with examples of nitrogenous and phosphatic fertilizers.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO4, PLO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Explain the principles of Integrated Nutrient Management (INM) and its advantages in the Bangladesh context.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO4, PLO2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

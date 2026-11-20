@@ -1,0 +1,72 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science and Engineering",
+    "examTitle": "Final Examination, Spring-2025",
+    "courseCode": "ENG 102",
+    "courseTitle": "Writing and Comprehension",
+    "sectionsAndTeachers": "Level: 1 Term: 2 Batch: 67",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Reading",
+          "displayMath": null,
+          "marks": "1x 20 = 20 Marks",
+          "clo": "CO 1",
+          "hasFigure": true,
+          "figureDescription": "Reading Passage 1: URBAN TREES"
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "(Questions 1-4)\nDo the following statements agree with the information given in Reading Passage 1?\nFor the questions 1 - 4 on your answer sheet, write\nTRUE. if the statement agrees with the information\nFALSE. if the statement contradicts the information\nNOT GIVEN. if there is no information on this\n1. Privatization has made it easier for local governments to manage street trees.\n2. Street trees can help to make people feel that they are in a unique location.\n3. The pits in which street trees are planted are sometimes too small.\n4. Street trees need more water in warmer climates.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 3,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "(Questions 5-10)\nComplete the notes below. Choose ONE WORD ONLY from the passage for each answer. Write your answers in boxes 5-10 on your answer sheet.\nStreet trees enhance urban areas by offering various ecological, financial, and societal (5) ------------. Over time, the (6) ------------ sector has increasingly taken responsibility for street trees due to the privatization of communal spaces. Materials like asphalt and concrete contribute to the urban heat island phenomenon by absorbing and retaining solar (7) ------------. By improving drainage and filtering pollutants, street trees significantly enhance (8) ------------ quality and mitigate flooding. These trees provide shade, reducing the reliance on artificial (9) ------------ systems during warmer months. Acting as a protective (10) ------------ between pedestrians and moving vehicles, street trees reduce noise and offer a sense of safety.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Reading Passage 2: Read the following passage and answer the following questions\nTECHNOLOGY IN EDUCATION: PROS AND CONS\nA. Technology has transformed the way we live, work, communicate and play. It is also transforming the way we educate our children. In the past, schools were designed to teach children the skills they would need for a future that would be very similar to the present. However, now that technology is changing so rapidly, it is hard to predict what those skills will be. What we do know is that our students will need to be able to think creatively to find solutions to problems we can't even imagine yet. In order to prepare them for this uncertain future, our schools are increasingly turning to technology in the classroom. But is this a good thing?\nB. The benefits of using technology in the classroom are many. For example, technology allows students to personalise their learning. They can work at their own pace, go back to lessons they missed or didn't understand the first time, and get extra practice if they need it. Technology also gives students access to a wide range of information and resources. They can use the Internet to research topics, watch videos, and read books and articles. This can help them to learn more about a subject and develop their understanding of it. Another benefit of technology is that it can help students to develop important skills. For example, using computers and other digital devices can help students to improve their typing and computer skills. These are skills that will be useful to them in their future studies and careers.\nC. There are also some potential drawbacks to using technology in the classroom. One concern is that students may become too reliant on technology. If they are used to having everything they need at their fingertips, they may not be able to think for themselves or solve problems independently. Another concern is that students may be distracted by technology. If they are allowed to use their devices in class, they may be tempted to check social media or play games instead of paying attention to the lesson. There is also the risk that students may be exposed",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Reading Passage 2: TECHNOLOGY IN EDUCATION: PROS AND CONS"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health & Life Sciences",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Final Examination, Semester: Summer 2025",
+    "courseCode": "03141101",
+    "courseTitle": "Rural Sociology",
+    "sectionsAndTeachers": "Level & Term: L1T2, Section: A & B, Course Teacher: FHS (A) & RAM (B)",
+    "time": "2 Hr",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": "Split answering is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Analyze the primary impacts of rural-urban migration in Bangladesh with suitable examples. Mention how technological advancements bring positive social changes in the villages of Bangladesh.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "PLO3, CLO5, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Highlight the key features of the Comilla Model and identify the factors that are crucial for rural development in Bangladesh as per your understanding.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "PLO3, CLO4, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Discuss the functions of local government in rural Bangladesh. Recommend some way-outs for mitigating the governance challenges.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "PLO3, CLO3, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Explain the factors behind the agricultural sector's growth. How can green agriculture promote good agricultural practices (GAP) in Bangladesh?",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "PLO4, CLO4, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "Examine the role of e-agriculture, often known as ICT-driven agriculture in the development of rural society. If were the Minister of Agriculture, what would you do to tackle the challenges of digital divide in Bangladesh.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "PLO2, CLO5, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

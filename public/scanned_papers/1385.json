@@ -1,0 +1,157 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computing and Information System",
+    "examTitle": "Final Examination, Spring-2026",
+    "courseCode": "CIS232 / CIS323",
+    "courseTitle": "Operating Systems",
+    "sectionsAndTeachers": "Section: 20_A, 20_B, R_A; Level: 2 Term: 2",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions Sequentially",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "What is starvation problem in priority scheduling algorithm? How to solve it?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "What do you mean by PCB? Describe the details of it.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Describe the services provided by the operating system",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Paging and Swapping are two memory management strategies. How paging and swapping play an important role in OS?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "What do you mean by segmentation? Sketching (draw) the logical view of segmentation to manage memory.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Displaying the way of handling page fault in Operating system with a short description.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Process table: \n| Process | P1 | P2 | P3 | P4 | P5 | P6 | P7 | P8 | P9 |\n|---|---|---|---|---|---|---|---|---|---|\n| Arrival time | 1 | 1 | 2 | 4 | 6 | 6 | 7 | 8 | 8 |\n| Burst time | 3 | 4 | 1 | 4 | 5 | 3 | 1 | 2 | 3 |",
+          "displayMath": null,
+          "marks": "5+5",
+          "clo": "CLO3",
+          "hasFigure": true,
+          "figureDescription": "Table containing process arrival and burst times"
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Find out the average waiting time and turnaround time where time quantum = 2",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Find out the average waiting time and turnaround time using shortest job first (Preemptive) algorithm.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "A system has 4-page frames available in main memory for storing process pages. Using an appropriate page replacement algorithm to assess the number of page faults and page hit, considering following page reference string to enhance real-world operating system: 1, 2, 1, 8, 0, 7, 6, 3, 1, 5, 8, 0, 4, 9, 0, 20, 1, 7, 0, 5, 4, 8, 9, 4, 6, 7, 10, 2, 0",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "The processes P1 to P8 given in the table (in order) need to be placed in memory. Five memory blocks of variable sizes are available. \nBlock sizes: M1=100K, M2=40K, M3=250K, M4=70K, M5=300K\nProcess table: \n| Process | P1 | P2 | P3 | P4 | P5 | P6 | P7 | P8 |\n|---|---|---|---|---|---|---|---|---|\n| Size | 70 | 245 | 15 | 280 | 260 | 90 | 150 | 190 |\n| Turn | 2 | 3 | 1 | 1 | 4 | 2 | 3 | 2 |",
+          "displayMath": null,
+          "marks": "2+3",
+          "clo": "CLO3",
+          "hasFigure": true,
+          "figureDescription": "Table containing process sizes and turn information"
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b.I",
+          "text": "In your opinion, which algorithm is best for allocating these processes into memory in terms of size and why? Explain your answer.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b.II",
+          "text": "Allocate the processes to these memories by using the mentioned (in above question) memory allocation algorithm and perform the memory allocation with necessary diagram.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

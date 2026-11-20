@@ -1,0 +1,114 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Examination, Spring 2026",
+    "courseCode": "CSE414",
+    "courseTitle": "Research Innovation & Technical Writings",
+    "sectionsAndTeachers": "Level:4 Term:1 Batch: 64",
+    "time": "02:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "text": "Table 1: Performance comparison of different deep learning models\n\n| Model | Accuracy | Precision | Recall | Params (M) | Model Size |\n| :--- | :--- | :--- | :--- | :--- | :--- |\n| VGG16 | 80% | 77% | 78% | 25 M | 32 MB |\n| ResNet50 | 85% | 84% | 83% | 19 M | 75 MB |\n| YOLOv5 | 83% | 82% | 81% | 12 M | 45 MB |\n| DenseNet169 | 97% | 94% | 95% | 45 M | 50 MB |\n| LW-CNN | 96% | 94% | 93% | 5 M | 3.2 MB |",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO2",
+          "hasFigure": true,
+          "figureDescription": "Table 1: Performance comparison of different deep learning models"
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Based on the results presented in Table 1, (i) analyze the comparative performance of the given models and (ii) determine the most suitable final proposed model in terms of performance with proper justification.",
+          "displayMath": null,
+          "marks": "2.5+2.5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Analyze the given models for real-world deployment, and identify the most suitable model based on computational efficiency, with proper justification.",
+          "displayMath": null,
+          "marks": "2.5+2.5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "text": "A healthcare organization wants to develop a deep learning-based system to detect pneumonia from chest X-ray images. The dataset is collected from different hospitals, so the images vary in quality, brightness, and resolution. The data are also imbalanced, with fewer pneumonia cases than normal cases. To improve model performance, engineers must preprocess the images, perform data augmentation, and train different deep learning models such as VGG16, ResNet50, DenseNet169, and a lightweight CNN. The models are compared using precision, recall, F1-score, and accuracy. Since the system will be used in real hospitals, the final model must not only be accurate but also efficient enough for deployment on devices with limited memory and processing power. Therefore, the engineers must balance predictive performance, computational efficiency, and practical usability.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Based on the above scenario, analyze the given problem and determine the following -\n(i) the relevant Complex Engineering Problem (CEP),\n(ii) the relevant Knowledge Profile (KP), and\n(ii) the Engineering Activities (EA) attributes applicable to it.\n\nJustify each answer with reference to the CEP, KP, and EA involved.\n[Please check Table 2 at the end of the question]",
+          "displayMath": null,
+          "marks": "5+5+5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Based on the above scenario, outline the major elements that should be included in the result analysis section of the research report for proper evaluation, validation, and presentation of the proposed model's performance, with justification for each element.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "A student is preparing a research paper for publication as part of an academic project. During the writing process, the student copies some text from published articles without proper citation, paraphrases several ideas without acknowledging the original authors, and uses an AI writing tool to generate portions of the literature review and discussion. The student submits the paper without verifying the accuracy of all AI-generated content and without disclosing the use of AI assistance. After review, the supervisor identifies similarities to existing publications and questionable claims in the manuscript. These issues raise serious concerns about plagiarism, authorship responsibility, originality, and the ethical use of AI in research writing.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Analyze the ethical issues presented in the scenario with reference to plagiarism, originality, and the responsible use of AI in research writing, and apply ethical principles to propose appropriate practices to ensure academic integrity.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Table 2",
+          "text": "CEP, KP, and EA attributes\n\n| CEP | KP | EA |\n| :--- | :--- | :--- |\n| EP1: Depth of Knowledge | K1: Natural science | EA1: Range of resources |\n| EP2: Range of Conflicting Requirements | K2: Mathematics | EA2: Level of interactions |\n| EP3: Depth of Analysis | K3: Engineering fundamentals | EA3: Innovation |\n| EP4: Familiarity of Issues | K4: Specialist knowledge | EA4: Consequences for society and environments |\n| EP5: Extent of Applicable Codes | K5: Engineering design | EA5: Familiarity |\n| EP6: Extent of Stakeholder Involvement | K6: Engineering practice | |\n| EP7: Interdependence | K7: Comprehension | |\n| | K8: Research literature | |",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Table 2: CEP, KP, and EA attributes"
+        }
+      ]
+    }
+  ]
+}

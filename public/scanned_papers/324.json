@@ -1,0 +1,62 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Quiz 2, Summer 2025",
+    "courseCode": "SE 411",
+    "courseTitle": "Software Project Management & Documentation",
+    "sectionsAndTeachers": "Sections 36A, Teacher: MKS",
+    "time": "35 Minutes",
+    "marks": "15",
+    "answerAll": null,
+    "instructions": "Project Case: Read, invent and incorporate information where necessary. You have recently been recruited as the Project Manager to develop an ERP used by a big Multinational Company for storing all of their information of business clients, employee, sales etc. To complete the project your team of 8 members of different skills would get 3 months."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Some project development activities are given below for the case above. Complete the chart with 2 more activities with time, predecessors.",
+          "displayMath": "Activities | Duration (in Day) | Predecessors\n--- | --- | ---\nA. Primary Plan | 5 | None\nB. Defining Requirement | 6 | None\nC. Resource Procurement | 8 | None\nD. Design | 10 | A,B\nE. Train Resources | 6 | C\nF. Development | 25 | D,E\nG. Testing | 12 | F\nH. | -- | F\nI. | -- | --",
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Using your answer of question 1, draw an AOA (Network Diagram) for your list of 9 activities. Find the critical path.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Figure out a solution using any quality improvement tool if your primary releases are less standard to clients.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "d",
+          "text": "Distinguish between i. EV vs PV and ii. CV vs SV in costing.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

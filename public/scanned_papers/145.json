@@ -1,0 +1,142 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Summer 2026",
+    "courseCode": "MAT101",
+    "courseTitle": "Mathematics I",
+    "sectionsAndTeachers": "Batch: 47; Section: A-H; Teachers Initial: MMH, SST, AMS",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Geometrical concept of Critical Point.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Geometrical concept of Integration.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Compute the maximum/minimum value of the following function",
+          "displayMath": "f(x) = \\frac{\\log x}{x}",
+          "marks": "3",
+          "clo": "CLO-1, L-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "A garden is to be laid out in a rectangular area and protected by a chicken wire fence. Compute is the largest possible area of the garden if only 100 running feet of chicken wire is available for the fence.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-1, L-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Compute the critical points of the following function. Identify the intervals on which y is increasing and decreasing, concave up and concave down. Also find the inflection points, if any, of the above function.",
+          "displayMath": "y = 3x^4 + 4x^3 - 12x^2 - 2",
+          "marks": "4",
+          "clo": "CLO-1, L-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Calculate the followings:",
+          "displayMath": "\\int \\sin^4 x \\, dx",
+          "marks": "3",
+          "clo": "CLO-2, L-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": null,
+          "displayMath": "\\int_{1}^{e} \\frac{(x+1)(\\ln x + x)^3}{x} \\, dx",
+          "marks": "3",
+          "clo": "CLO-2, L-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": null,
+          "displayMath": "\\int_{0}^{1-x} \\int_{0}^{2-x} xy \\, dx \\, dy",
+          "marks": "3",
+          "clo": "CLO-2, L-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "d",
+          "text": null,
+          "displayMath": "\\int_{0}^{\\pi} x \\sin^6 x \\cos^4 x \\, dx",
+          "marks": "3",
+          "clo": "CLO-2, L-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "e",
+          "text": null,
+          "displayMath": "\\int \\frac{\\tan x}{\\sec x + \\tan x} \\, dx",
+          "marks": "3",
+          "clo": "CLO-2, L-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Identify the area of the circle $x^2 + y^2 = 25$.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3, L-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Identify the area enclosed between the circle $x^2 + y^2 = 8x$ and the curve $y = 2\\sqrt{x}$.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3, L-4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

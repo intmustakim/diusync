@@ -1,0 +1,97 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Examination, Spring 2026",
+    "courseCode": "CSE112",
+    "courseTitle": "Computer Fundamentals",
+    "sectionsAndTeachers": "Level: 1 Term: 1 Batch: 71",
+    "time": "02:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "A bank wants to create a system to decide whether a customer can get a loan.\nFirst, the system checks the customer's monthly salary. If the salary is 30,000 taka or more, then it checks the credit score.\n- If the credit score is 700 or above, the loan is approved.\n- If the credit score is below 700, the loan is conditionally approved (with extra requirements).\nIf the salary is less than 30,000 taka, the loan is rejected immediately (no need to check credit score).\nFinally, the system shows the decision to the customer.\nI. Write an algorithm for the above problem.\nII. Draw a flowchart for the above problem.",
+          "displayMath": null,
+          "marks": "5+5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "A company's network is being observed by two hackers:\nHacker A quietly monitors the network traffic, scans for open ports, and collects information about devices and services but does not change anything.\nHacker B intercepts messages, modifies transaction data, and sends fake instructions to the network devices, affecting their normal operation.\nClassify the attacks of Hacker A and Hacker B as passive or active, and compare active and passive attacks by providing at least three differences between them.",
+          "displayMath": null,
+          "marks": "1+3",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "A student in Dhaka uses a mobile banking app (such as bKash) to send money and pay bills. One day, he connects to a free public Wi-Fi network at a cafe. An attacker on the same network secretly captures his login credentials and later uses them to access his account and view his personal and financial information.\nThe attacker then changes transaction details and transfers money to another account. After some time, the mobile banking service becomes unavailable for several hours due to a system attack, and the student is unable to access his account.\nI. Identify which parts represent Confidentiality, Integrity, and Availability.\nII. Provide justification for each part of the CIA triad.",
+          "displayMath": null,
+          "marks": "3+3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Scenario-A: A small company has a team of designers working on projects that require equal access to shared files in a circular workflow.\nScenario-B: A bank has multiple branch offices. Each branch needs to be directly connected to every other branch so that the network remains operational even if one or more connections fail.\nChoose the most suitable network topology for each scenario and justify your choice.",
+          "displayMath": null,
+          "marks": "2+2",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "A startup wants to develop and launch a web application quickly without managing any hardware, such as servers or storage.\nRecommend the most suitable cloud service model for this startup and justify your choice with at least three reasons. Also, mention three key characteristics or benefits of this cloud model.",
+          "displayMath": null,
+          "marks": "3+3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Explain the working process of a robot and provide four real-life applications of robots.",
+          "displayMath": null,
+          "marks": "3+2",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "A company keeps records of its employees, customers, products, and sales. At first, all the information was stored in separate files. Managing these files became difficult, as it was hard to find, update, and organize data quickly. To solve this problem, the company now uses a database to store and manage all its information efficiently.\nDescribe why you need to use a database in this scenario.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

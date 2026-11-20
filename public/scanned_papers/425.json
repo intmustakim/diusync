@@ -1,0 +1,137 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Examination, Fall 2025",
+    "courseCode": "CSE421",
+    "courseTitle": "Computer Graphics",
+    "sectionsAndTeachers": "Level: 4 Term: 3 Batch: 61",
+    "time": "02:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "What kind of projection is shown in figure A? Describe each of with examples.",
+          "displayMath": null,
+          "marks": "4+4",
+          "clo": "CO1",
+          "hasFigure": true,
+          "figureDescription": "Figure A shows a perspective projection of a building and railway tracks."
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "A small e-learning company wants to create a 20-second animated clip explaining how a plant grows. The designer has completed the rough sketches but is unsure how to proceed with converting them into smooth animation. Explain which steps of the animation sequence design process the designer should follow next and how those steps will help transform the sketches into a smooth final animation.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "A triangle in 3D space has four vertices at $A(2, 3, 0)$, $B(4, 3, 0)$, $C(3, 5, 0)$ and $D(3, 4, 5)$.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CO2",
+          "hasFigure": true,
+          "figureDescription": "A diagram of a 3D pyramid-like shape."
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Apply a scaling transformation with factors $S_x = 2$, $S_y = 1.5$, $S_z = 1$ about the origin. Calculate the new coordinates of all vertices.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Then rotate the scaled triangle by $90^\\circ$ about the Z-axis. Show the transformation matrix and compute final vertex positions.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Finally, translate the result by vector $T(3, -2, 4)$. Write the composite transformation matrix and verify your final coordinates.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "In the figure B below, ABCD represents the clipping window, and abcdefghijkl is the subject polygon.",
+          "displayMath": null,
+          "marks": "14",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "Figure B shows a rectangular clipping window ABCD and a complex polygon abcdefghijkl intersecting it."
+        },
+        {
+          "mainNum": "3",
+          "subNum": "i",
+          "text": "Apply the Sutherland-Hodgman polygon clipping algorithm to create the clipped polygon.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "ii",
+          "text": "Apply the Weiler-Atherton polygon clipping algorithm to create the clipped polygon.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "iii",
+          "text": "Analyze both algorithms and suggest which algorithm is appropriate for this clipping scenario and justify your answer with proper reasoning.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Consider a rectangular window with its lower left-hand corner at $L(25, 45)$ and upper right-hand corner at $R(75, 90)$. Identify $X_{min}$, $Y_{min}$, $X_{max}$, $Y_{max}$ and draw the following line segments:\ni) Line segment $AB$, where $A(30, 40)$ and $B(60, 95)$\nii) Line segment $CD$, where $C(50, 30)$ and $D(50, 80)$\niii) Line segment $EF$, where $E(78, 50)$ and $F(55, 100)$\niv) Line segment $GH$, where $G(20, 35)$ and $H(20, 65)$\nv) Line segment $IJ$, where $I(17, 70)$ and $J(37, 85)$\nNow, identify line categories of the lines and apply line clipping algorithms find out clipped points.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

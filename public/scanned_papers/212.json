@@ -1,0 +1,172 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": "Department of Accounting",
+    "examTitle": "Examination: Midterm Term",
+    "courseCode": "0542-102",
+    "courseTitle": "Business Statistics",
+    "sectionsAndTeachers": "Semester: Summer 2026, Section: All, Teachers' Initial: RNK",
+    "time": "1 Hour 30 minutes",
+    "marks": "25",
+    "answerAll": "Answer all the following questions",
+    "instructions": "[NB: Answer all the following questions]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "01.",
+          "subNum": "a",
+          "text": "Explain the concept of Statistics and classify its types.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-1, L-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "01.",
+          "subNum": "b",
+          "text": "Explain the following terms with appropriate example: (i) Parameter, (ii) Statistic.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CLO-1, L-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "01.",
+          "subNum": "c",
+          "text": "Compare the different types of variables with examples.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-1, L-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "02.",
+          "subNum": null,
+          "text": "The Quick Change Oil Company has a number of outlets in the metropolitan Seattle area. The daily number of oil changes at the Oak Street outlet in the past 20 days are: 45, 70, 70, 55, 75, 73, 70, 63, 68, 60, 74, 83, 80, 58, 68, 85, 90, 64, 75, 82.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO-1, L-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "02.",
+          "subNum": "a",
+          "text": "Utilize Sturges' formula to choose the appropriate number of class intervals and the corresponding class width.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-3, L-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "02.",
+          "subNum": "b",
+          "text": "Construct a frequency distribution table for this data set and draw histogram.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-3, L-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "03.",
+          "subNum": null,
+          "text": "A small company has 12 employees. Their commuting times from home to work are 23, 36, 12, 23, 47, 32, 8, 12, 26, 31, 18, and 28 respectively.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "03.",
+          "subNum": "a",
+          "text": "Solve for the mean and median.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-3, L-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "03.",
+          "subNum": "b",
+          "text": "Make use of the given data to compute the standard deviation, and coefficient of variation.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-3, L-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "04.",
+          "subNum": null,
+          "text": "The following data give money (in dollars) spent on textbook by 12 students: 30, 24, 25, 33, 40, 53, 42, 38, 45, 49, 57, 33",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "04.",
+          "subNum": "a",
+          "text": "Construct a stem-and-leaf display.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-4, L-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "04.",
+          "subNum": "b",
+          "text": "Utilize the given data to find the three quartiles measures and IQR.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-3, L-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5.",
+          "subNum": null,
+          "text": "The following sample observations were randomly selected.\nx: 4 5 3 6 10\ny: 4 6 5 7 7",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5.",
+          "subNum": "a",
+          "text": "Analyze the data and fit the regression equation.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-4, L-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5.",
+          "subNum": "b",
+          "text": "Utilize the regression equation to find the value of y when x=7.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CLO-3, L-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

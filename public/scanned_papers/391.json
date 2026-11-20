@@ -1,0 +1,207 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science and Engineering",
+    "examTitle": "Class Test 1, Spring-2025",
+    "courseCode": "ENG 101",
+    "courseTitle": "Basic Functional English & English Spoken",
+    "sectionsAndTeachers": "Batch: 70_A",
+    "time": "30 Minutes",
+    "marks": "15",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Questions: Multiple Choice",
+          "displayMath": null,
+          "marks": "05x01= 05",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "1",
+          "text": "The young man needs a new phone because ____. A. someone stole his last one B. his parents took his last one C. his phone is an older model",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "2",
+          "text": "How many phones does the young man already have? A. four B. three C. two",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "3",
+          "text": "According to the conversation, what are the young man's parents like? A. kind B. generous C. friendly",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "4",
+          "text": "What do his parents want their son to do to get a phone A. find a job and work to earn money B. ask his brother if he can use an old phone C. take out money from his bank account",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "5",
+          "text": "What is the BEST word to describe the young man's personality? A. self-centered B. talkative C. mean",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Question: Match the items on the right to the items on the left.",
+          "displayMath": null,
+          "marks": "05x01= 05",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "1",
+          "text": "Please don't walk away when I am talking. We need to discuss the problem about your phone",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "2",
+          "text": "Why do you always feel so entitled? Do you think it is my responsibility to pay for everything you want?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "3",
+          "text": "Jessica is so caring. She helps anyone who is in need.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "4",
+          "text": "James needs to be more self-reliant and not depend on help from mom and dad.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "5",
+          "text": "Be sure to clean the table. I don't want to see even a speck of dust on it",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Questions Short-Answer and Completion Questions. Complete the sentences below using NO MORE THAN THREE WORDS from the passage.",
+          "displayMath": null,
+          "marks": "05x01= 05",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "1",
+          "text": "The young man already possesses two phones.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "2",
+          "text": "The woman dismisses the scratch on the phone as simply a speck of dust.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "3",
+          "text": "To pay for a new phone, the parents want the young man to work on neighbour's farm.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "4",
+          "text": "The young man says the woman is no-help after she gives him advice.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "5",
+          "text": "The young man complains that his current iPhone is only three months old.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

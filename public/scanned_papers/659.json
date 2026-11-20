@@ -1,0 +1,92 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Spring 2026",
+    "courseCode": "MAT101",
+    "courseTitle": "Mathematics I",
+    "sectionsAndTeachers": "46(A-Q) & HSA, DK, AHB, RAR, MSIM",
+    "time": "1 Hour 30 Mins",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Discuss the following terms with suitable example:\n(i) Injective Function\n(ii) Parametric Equation.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Compute the domain and range of the following function:",
+          "displayMath": "f(x) = \\frac{1 + x}{5 - x}",
+          "marks": "3",
+          "clo": "CLO1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Given the piece-wise function $h(x)$:\nEstimate the continuity and differentiability of $h(x)$ at $x = 0$ and $x = \\frac{\\pi}{2}$.",
+          "displayMath": "h(x) = \\begin{cases} 2 + (x - \\frac{\\pi}{2})^2, & \\text{when } x > \\frac{\\pi}{2} \\\\ 1, & \\text{when } x < 0 \\\\ 1 + \\sin x, & \\text{when } 0 \\le x \\le \\frac{\\pi}{2} \\end{cases}",
+          "marks": "5",
+          "clo": "CLO1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Derive the value of $\\frac{dy}{dx}$ for $y = (\\cos x)^{\\ln x} \\tan(5^x)$.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "An autonomous planetary rover is navigating a crater on Mars. Its movement is tracked by a satellite, which records the rover's position based on a navigation parameter $\\varphi$ (representing the signal phase shift in radians).\nThe distance, $S$, in meters, that the rover has traveled along its path is given by the function:\n\nThe time, $t$, in seconds, taken to reach that point in its journey is given by the function: $t = \\varphi + \\sqrt{1 - \\varphi^2}$\nDetermine the instantaneous velocity of the rover, in meters per second.",
+          "displayMath": "S = \\varphi e^{\\cos^{-1} \\varphi}",
+          "marks": "4",
+          "clo": "CLO2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Calculate the $n^{th}$ derivative of $y = 2 \\cos(2x + 4)$.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "If $u(x, y) = e^x(x \\cos y - y \\sin y)$, then, derive the value of $\\frac{\\partial^2 u}{\\partial y^2} + \\frac{\\partial^2 u}{\\partial x^2}$.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

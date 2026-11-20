@@ -1,0 +1,87 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Midterm Examination, Fall 2025",
+    "courseCode": "CSE221",
+    "courseTitle": "Object Oriented Programming",
+    "sectionsAndTeachers": "Level: 2 Term: 2",
+    "time": "01:30 Hrs",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Explain the concepts of classes and objects in Java (or OOP) with suitable real-life examples, illustrating how they represent real-world entities and their characteristics.",
+          "displayMath": null,
+          "marks": "03",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Predict the output of the following program below.\n\nclass A {\n  A() {\n    System.out.println(\"A's Constructor\");\n  }\n  void show() {\n    System.out.println(\"Show from A\");\n  }\n}\nclass B extends A {\n  B() {\n    System.out.println(\"B's Constructor\");\n  }\n  void show() {\n    System.out.println(\"Show from B\");\n  }\n}\npublic class Test {\n  public static void main(String[] args) {\n    A obj = new B();\n    obj.show();\n  }\n}",
+          "displayMath": null,
+          "marks": "02",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "A financial organization is developing a Banking Transaction System using Object-Oriented Programming concepts to efficiently manage customer accounts. Each Account includes attributes such as accountNo, holderName, and balance, along with methods to deposit and withdraw money. To handle specialized account operations, the organization introduces a single subclass, SavingsAccount, which extends Account by adding an additional attribute interestRate and a method calculateInterest() that computes and adds interest to the account balance. Now draw a UML Class Diagram to represent the attributes, methods, and single inheritance relationship between the Account and SavingsAccount classes",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "In a Ride Fare Estimation System, the company needs to calculate ride fares under different conditions such as fixed fare and discounted fare for special customers. Analyze the scenario and identify a suitable Object-Oriented Programming concept that can make the fare calculation more flexible and reusable. Then, write a short Java code snippet to demonstrate your identified concept.",
+          "displayMath": null,
+          "marks": "03",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "A software company is developing a Smart Transportation Management System using Object-Oriented Programming concepts to efficiently manage information about different types of vehicles such as Car and ElectricCar. Each Vehicle possesses attributes like vehicleNo, brand, and mileage. The Car class inherits from Vehicle and introduces an additional attribute fuelType along with a method displayDetails() that presents the car's information. Furthermore, the ElectricCar class extends the Car class by adding a new attribute batteryCapacity and overrides the displayDetails() method to incorporate battery-related details\n\n• Demonstrate the inheritance in the above scenario.\n• Use method overriding to redefine the displayDetails() method.\n• In your main() method, create an object of ElectricCar and display its details.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Explain conceptually how inheritance in this scenario allows method access and reuse.",
+          "displayMath": null,
+          "marks": "02",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

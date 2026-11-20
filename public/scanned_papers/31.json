@@ -1,0 +1,52 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science and Information Technology",
+    "department": "B.Sc. in Software Engineering",
+    "examTitle": "Class Test - 3, Summer 2026",
+    "courseCode": "SE 121",
+    "courseTitle": "Structured Programming",
+    "sectionsAndTeachers": "Section: E & Teacher: MR",
+    "time": "30 Mins",
+    "marks": "15",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Construct a C program that accepts N integers from the user and stores them in an array. Calculate the sum of all even elements and the sum of all odd elements separately. Print the sum of the even elements and the sum of the odd elements separately.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Construct a C program that accepts a string containing spaces from the user and determines its length without using any built-in string function. Display the total number of characters in the string, including spaces.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Construct a C program that accepts a string containing words separated by single spaces from the user. Determine and display the total number of words in the string.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

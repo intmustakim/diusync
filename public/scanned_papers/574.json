@@ -1,0 +1,132 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Midterm Examination Summer 2025",
+    "courseCode": "0512-1201",
+    "courseTitle": "Principle of Genetics",
+    "sectionsAndTeachers": "Level: L-1, T-2, Section: 251 A, B",
+    "time": "1 Hour 30 minutes",
+    "marks": "Not specified",
+    "answerAll": "Splitting any answer is strictly prohibited",
+    "instructions": "The figures in the right margin indicate the full marks and corresponding course outcomes."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "State the reasons why Gregor Mendel is referred to as the Father of Genetics.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2, PLO2, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "List the key reasons why pea plants were selected by Mendel for his genetic experiments.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Explain the principles of the Law of Segregation and Law of Dominance with appropriate genetic context.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Provide two examples of genetically modified organisms (GMOs) and explain their significance.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO6, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "In a flowering plant species:\nRed petals (R) are dominant over white petals (r)\nBroad leaves (B) are dominant over narrow leaves (b)\nTwo plants heterozygous for both traits (RrBb) are crossed.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Construct the Punnett square for this dihybrid cross and determine the phenotypic ratio of the offspring.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO3, PLO7, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Analyze the Punnett square to determine what fraction of offspring will exhibit red petals and be homozygous recessive for leaf shape. Demonstrate your reasoning process.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3, PLO7, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Interpret the concept of the Central Dogma of Molecular Biology in your own words.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Examine the chromosomal locations 4p2 and 12q3 of insulin subunits to deduce relevant information about gene locus.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO1, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "How is a pre mRNA converted into functional mRNA?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO4, PLO2, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Draw a Gene structure diagram and explain the role of promoter.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Fall 2025",
+    "courseCode": "SE332/SWE322",
+    "courseTitle": "Information System Security/Software Security",
+    "sectionsAndTeachers": "Sections & Teachers: (MBH-A, B), (AE-C), (TM-D, E), (AE-F, G, H), (DDK-I)",
+    "time": "2 Hour",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Input value: Li - 1: [Table provided in image] Ri - 1: [Table provided in image] Appendix A: (Only index is given, not value) Appendix B: (Only index is given, not value) NB: Appendix A for Expansion Permutation and Appendix B for 32 bit Permutation of the output of S-Box. -Answer all the questions with proper justification.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Input tables for Li-1, Ri-1, Appendix A, and Appendix B"
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Summarize the issues associated with stream cipher used in Classical cryptographic algorithms and also demonstrate the process of Single Round of DES proposed by NIST.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3 Level-5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "You are given the initial value of 32 bit of Ri-1, Use Appendix A to get the index number of 32 bit value of Ri-1 to determine the value of 48 bit of Expansion permutation.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-3 Level-5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Consider the result of 1(b) as an input for your S-box to verify that the output of your S-box is 32-bit when the input is 48 bit. Note: Use Appendix C for the calculation.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3 Level-5",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "Determine the value of Li and Ri. To select the process, the diagram that you presented in the answer of 1(a), will help you. NOTE: While using the generated output of S-box to get the value of (Li OR Ri- which one needed), apply Appendix B to get the permutation of that 32 bit.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CLO-3 Level-5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Evaluate the AES encryption process when you have 128 bit of plain text, 192 bit of key size and round key size 4 in words.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-3 Level-5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Determine the key value of the 3rd round key from the given value of the 2nd round key using AES key expansion process. Note: Use Appendix D for the calculation.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3 Level-5",
+          "hasFigure": true,
+          "figureDescription": "Table containing hex values 8C, C9, 6D, DF, F4, B9, 0C, A7, 63, 2D, 52, 1D, 15, AA, 3F, F2"
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "RSA: RSA (Rivest-Shamir-Adleman) is one of the most widely used public key cryptographic algorithms. It relies on the mathematical properties of large prime numbers and modular arithmetic. RSA is commonly used for secure data transmission, digital signatures, and key exchange in various cryptographic protocols. Digital signature: is a cryptographic technique used to verify the authenticity and integrity of digital messages or documents. It involves the use of a mathematical algorithm to generate a unique code, or signature, based on the content of the message and the sender's private key. This signature can then be verified by anyone with access to the sender's public key, ensuring that the message has not been altered and confirming the identity of the sender. Digital signatures are widely used in secure communications, online transactions, and legal documents to provide assurance and security in the digital world. -Answer all the questions with proper justification.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Using the prime numbers p=17 and q=11, and a public key of 19, identify the private key to verify the suitability of your private key and public keys when your message is 2.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-4 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Illustrate the working procedure of DSA based digital signature to validate how this process ensures verification and integrity of a message and the owner of the message. Also explain the functional operations of this process.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-4 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 3,
+      "questions": [
+        {
+          "mainNum": "Appendix C",
+          "subNum": null,
+          "text": "S-box tables S1 through S8.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "S-box lookup tables"
+        },
+        {
+          "mainNum": "Appendix D",
+          "subNum": null,
+          "text": "AES S-box table.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "AES S-box lookup table"
+        }
+      ]
+    }
+  ]
+}

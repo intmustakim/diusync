@@ -1,0 +1,67 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final term Examination, Fall 2025",
+    "courseCode": "ENG 101",
+    "courseTitle": "Basic Functional English and English Spoken",
+    "sectionsAndTeachers": "Level: 1 Term: 1 Batch: 70",
+    "time": "02:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Identify the misspelled words and Subject-Verb Agreement errors in the passage below and record only the correct versions on your answer sheet.\n\nEarlier this quarter, the research commitee initiated an extended analisis to examine a newly designed technolojy intended to improve long-term environmental sustanability across multiple sectors. Many researchers praised the promising results from the pilot phase, yet the absence of consistent documantation created challenges in maintaining accuracy throughout the evaluation process. Despite the team's dedication, several inconsistencies in the collected data raised doubts about the reliability of the initial findings.\n\nThe board of evaluators, along with several advisors, were analyzing the revised proposal during the final briefing. Neither the coordinator nor the assistants were prepared to address the unexpected concerns raised by the review committee. A number of critical complications has influenced the pacing of the project more than expected. Every member of the technical team have expressed the need for further clarification before approval. Moreover, the collected samples, as well as the accompanying reports, is being reviewed once again to ensure precision.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Produce English translations of the following sentences.\n1. প্রতিদিনের নিয়মিত চর্চা ভাষা দক্ষতা উন্নত করতে সাহায্য করে।\n2. আমাদের শহরে পরিবেশ রক্ষার জন্য বিভিন্ন কর্মসূচি আয়োজিত করা হয়।\n3. তুমি কি জানো আলোচনায় অংশ নেওয়া আত্মবিশ্বাস বাড়ায়?\n4. সে তার ভুল থেকে শিক্ষা নিয়েছে এবং এখন আরও সতর্কভাবে কাজ করে।\n5. ভবিষ্যতে বড় লক্ষ্য অর্জন করতে হলে এখন থেকেই প্রস্তুতি নিতে হবে।\n6. বৃষ্টির কারণে অনুষ্ঠানটি স্থগিত করা হয়েছে, তবুও সবাই ইতিবাচক ছিল।\n7. নতুন প্রযুক্তি শিখলে চাকরির সুযোগ আরও বৃদ্ধি পায়।\n8. শিক্ষক বলেছিলেন যে নিয়মিত পড়াশোনা করলে পরীক্ষার ফল ভালো হবে।\n9. তুমি কি কখনো ভেবেছো তোমার সিদ্ধান্ত অন্যদের ওপর কীভাবে প্রভাব ফেলে?\n10. বড় কোনো কাজ শুরু করার আগে একটি পরিষ্কার পরিকল্পনা থাকা জরুরি।\n11. কিছু অভ্যাস ধীরে ধীরে বদলাতে হয়, কারণ তাড়াহুড়ো করলে ফল খারাপ হতে পারে।\n12. পরিবেশ দূষণ কমাতে আমাদের সচেতনতা এবং সহযোগিতা দুটোই গুরুত্বপূর্ণ।\n13. একটি শক্তিশালী দল গঠন করতে হলে বিশ্বাস ও সম্মান অপরিহার্য।\n14. সময়কে সঠিকভাবে ব্যবহার করলে যেকোনো কঠিন কাজ সহজ হয়ে যায়।\n15. জীবনে সঠিক সিদ্ধান্ত নিতে অভিজ্ঞতার ভূমিকা অনেক বেশি।",
+          "displayMath": null,
+          "marks": "15",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Apply the right forms of verbs.\nLast winter, my friends and I (a) ______ (plan) a trip to a remote hill station we had always dreamed of visiting. The place (b) ______ (surround) by tall pine trees and quiet streams that made the air feel refreshing. By the time we reached the resort, the temperature (c) ______ (drop) significantly, and snowflakes began to fall slowly. Early the next morning, we (d) ______ (wake) up before sunrise because we (e) ______ (want) to see the famous viewpoint.\nAs we (f) ______ (walk) up the narrow trail, we realized that the path (g) ______ (become) slippery due to the fresh snow. I (h) ______ (try) to hold on to a branch for balance, but I (i) ______ (slip) slightly and laughed it off. While we (j) ______ (wait) at the top for the sun to rise, the entire valley slowly lit up with golden light.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Develop a well-structured paragraph on the topic \".The Challenges and Prospects of Higher Education.\" Word Count: Minimum 150",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

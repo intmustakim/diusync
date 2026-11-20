@@ -1,0 +1,127 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Fall 2025",
+    "courseCode": "SE544",
+    "courseTitle": "Introduction to Machine Learning",
+    "sectionsAndTeachers": "Sections & Teachers: 40(B,D,G,F)(JJS), 40(E,H)(FA), 40(A,C)(NS), 40I(DB)",
+    "time": "1 Hour 30 Mins",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "A data scientist at TechSecure Inc. trains a model for predicting spam emails for his company. The model gives 98% accuracy on training data but only 60% accuracy on test data. Later, a simpler model gives low accuracy on both training and test data. Based on the scenario, identify which model is overfitting and which is underfitting. Briefly explain your answer.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Explain the bias-variance tradeoff observed in this scenario. Suggest two techniques the data scientist can use to achieve a better balance between bias and variance.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "A food delivery startup \"QuickBite\" wants to understand the relationship between delivery distance (in km) and delivery time (in minutes) to optimize their service. The operations manager collected data from 7 recent deliveries:\n\n| Delivery | Distance (X Km) | Time (Y Minutes) |\n|---|---|---|\n| 1 | 2 | 12 |\n| 2 | 3 | 15 |\n| 3 | 5 | 16 |\n| 4 | 6 | 18 |\n| 5 | 4 | 15 |\n| 6 | 7 | 22 |\n| 7 | 6 | 20 |\n\ni) Examine the data and construct a simple linear regression model by calculating Slope and Intercept. Using the model, predict the delivery time for a new order that needs to be delivered 9 km away. Also, calculate coefficient of determination to evaluate how well distance explains delivery time variance.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "ii",
+          "text": "Additionally, calculate the performance metrics: Mean Squared Error (MSE), Mean Absolute Error (MAE), and Root Mean Squared Error (RMSE).",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "An e-commerce platform \"ShopSmart\" wants to predict product ratings based on two features: Price ($) and Number of Reviews. They have historical data from 8 products:\n\n| Product | Price ($) | Reviews (#) | Rating (out of 5.0) |\n|---|---|---|---|\n| P1 | 20 | 60 | 3.5 |\n| P2 | 35 | 110 | 4.2 |\n| P3 | 45 | 130 | 4.7 |\n| P4 | 18 | 72 | 4.1 |\n| P5 | 50 | 130 | 3.5 |\n| P6 | 28 | 90 | 4.8 |\n| P7 | 48 | 143 | 4.3 |\n| P8 | 36 | 106 | 3.9 |\n\nNew Product: Price = 30, Reviews = 95\n\ni) Calculate the Euclidean distance from the new product to all 06 existing products. Using K=3, identify the 3 nearest neighbors and predict the rating using simple averaging (unweighted method).",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "ii",
+          "text": "Now predict the rating using weighted averaging where weight = 1/distance. Compare both predictions and explain which method gives more reliable results in this scenario.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "A fintech company \"SecurePay\" developed a machine learning model to detect fraudulent transactions in real-time. The model classifies transactions into two categories: Legitimate and Fraud.\nThe model was tested on 900 transactions with the following actual distribution:\n=> Legitimate transactions: 870, => Fraud transactions: 30\nModel Performance Results:\n=> Out of 870 Legitimate transactions 845 correctly classified as Legitimate, and the rest are misclassified as Fraud\n=> Out of 30 Fraud transactions 16 correctly classified as Fraud, and the rest are misclassified as Legitimate\nConstruct a 2x2 confusion matrix based on the given results. Then calculate the Precision and Recall for the Fraud class only. Show all calculations clearly.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "In this fraud detection system, which type of error is more critical: classifying Fraud as Legitimate (False Negative) or classifying Legitimate as Fraud (False Positive)? Validate your answer by discussing the real-world consequences for the company and customers.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "DataDrive AI has three client projects:\nProject A: Group millions of social media users for advertising (no predefined labels)\nProject B: Train delivery drones to learn optimal flight paths through trial and feedback\nProject C: Diagnose pneumonia from 100,000 labeled X-ray images\nInterpret each project with the appropriate ML type (Supervised, Unsupervised, or Reinforcement Learning) and justify each choice.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-4 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Which project would require the most computational resources during training? Why?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-4 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

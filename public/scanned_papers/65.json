@@ -1,0 +1,152 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Agriculture Sciences",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Final Examination, Semester: Summer 2026",
+    "courseCode": "0813-2103",
+    "courseTitle": "Soil Science-I (Introductory Soil Science)",
+    "sectionsAndTeachers": "Section: 252 (A,B,C), Course Teacher: IHJ & DMI",
+    "time": "2 Hrs",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": "Split answering is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Enlist different soil forming processes.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "PLO1 CLO1 C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Compare the laterization and podzolization soil forming processes.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "PLO1 CLO1 C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Design a typical soil profile diagram and lebel all master horizons with their key characteristics.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO4 CLO1 C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Classify essential plant nutrient with their specific functions.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO1 CLO5 C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "\"A fertile soil may not be productive, but a productive soil is always fertile\"- explain.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "PLO2 CLO5 C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Define soil pH. Classify soils based on pH values.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "PLO4 CLO3 C1 & C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Analyze the effect of soil pH on nutrient availability in soil.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO5 CLO3 C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Identify major deficiency symptoms of K, Ca, Zn, and B.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "PLO2 CLO5 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Enlist the available forms of essential plant nutrients and identify the criteria for the essentiality of plant nutrients.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "PLO2 CLO5 C1 & C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "c",
+          "text": "Differentiate between soil fertility and soil productivity.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "PLO4 CLO5 C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Design a physiological classification chart of bacteria based on their mode of nutrition with suitable examples.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "PLO4 CLO4 C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Utilize the applications of microbiology in sustainable agriculture.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "PLO6 CLO4 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "c",
+          "text": "Evaluate the beneficial and harmful effects of fungi in agriculture with examples.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO7 CLO4 C5",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

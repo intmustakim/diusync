@@ -1,0 +1,42 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Quiz-1, Fall 2026",
+    "courseCode": "SE 113",
+    "courseTitle": "Introduction to Software Engineering",
+    "sectionsAndTeachers": "Batch: 47 (A/ B) Instructor: IM",
+    "time": "30 Minutes",
+    "marks": "15",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1",
+          "subNum": null,
+          "text": "Draw and explain the Spiral Model. Using a health-related mobile application (e.g., appointment booking, symptom checker, or patient monitoring app) as an example, explain how each phase of the Spiral Model is applied during software development.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": null,
+          "text": "Design a prototype for a health-related mobile application. Create at least five (5) sketches of the application interface. Each sketch should represent a different screen of the app",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

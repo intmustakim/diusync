@@ -1,0 +1,257 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Department of Computing and Information Systems",
+    "department": "Department of Computing and Information Systems",
+    "examTitle": "Lab Final: Summer-2026",
+    "courseCode": "BI334L",
+    "courseTitle": "Data Analysis and Business Modeling Lab",
+    "sectionsAndTeachers": "Program: B.Sc. in CIS",
+    "time": "Not specified",
+    "marks": "40",
+    "answerAll": "Individual",
+    "instructions": "Submission Format: Sharing Jupyter Notebook in Kaggle (Handle: MAK) and pdf file on AI Professor"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Exam Scenario",
+          "subNum": null,
+          "text": "You are given the Maternal Health Risk Factors Dataset [1] collected from pregnant patients at General Hospital, Kurigram, Bangladesh. Build a reproducible data-analysis workflow that explores maternal health indicators and develops a model for predicting the binary Risk Level (Low/High).",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Dataset Variables",
+          "subNum": null,
+          "text": "Age, Systolic BP, Diastolic BP, Blood Sugar (BS), Body Temperature, BMI, Previous Complications, Pre-existing Diabetes, Gestational Diabetes, Mental Health, Heart Rate, and Risk Level.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Instructions",
+          "subNum": null,
+          "text": "Use the provided maternal-health dataset only; do not substitute another dataset. Write all code in Python. The notebook must run from top to bottom without errors. For every analysis, show the relevant output and provide a brief interpretation in your own words. Use a fixed random_state where applicable so results are reproducible. Do not copy numerical findings from the accompanying dataset article; compute results from the supplied data. Clearly justify preprocessing and modeling choices. Avoid unnecessary preprocessing.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Task 1",
+          "subNum": null,
+          "text": "Data Understanding and Quality Assessment",
+          "displayMath": null,
+          "marks": "6",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Load the dataset and report its shape, column names, data types, and target variable.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Check missing values and duplicate rows. Report what you find and explain any action taken.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Produce appropriate descriptive statistics and state two initial observations.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "Task 2",
+          "subNum": null,
+          "text": "Exploratory Data Analysis",
+          "displayMath": null,
+          "marks": "8",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Visualize the distribution of Risk Level and comment on class balance.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Create suitable plots to examine BMI and Blood Sugar across Risk Level. Interpret the patterns.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Create a scatter plot for Age versus BMI, distinguishing observations by Risk Level. Interpret it.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Create a correlation heatmap for appropriate numeric variables and identify two notable relationships.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Task 3",
+          "subNum": null,
+          "text": "Statistical Analysis",
+          "displayMath": null,
+          "marks": "8",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Construct a contingency table for Pre-existing Diabetes versus Risk Level and perform a Chi-Square test of independence. State H0/H1 and interpret the p-value at α = 0.05.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Compare BMI between patients with and without Pre-existing Diabetes using an appropriate two-sample test. State H0/H1, report the test statistic and p-value, and interpret the result.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Task 4",
+          "subNum": null,
+          "text": "Preprocessing and Predictive Modeling",
+          "displayMath": null,
+          "marks": "12",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Prepare X and y. Apply only necessary encoding/scaling and justify the steps. Use a stratified train/test split.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Train any three suitable classifiers. At least one must be a linear model and at least one a tree-based model.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Evaluate all models using Accuracy, Precision, Recall, F1-score, and a Confusion Matrix. Present a comparison table.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Select the best model and justify your choice, giving particular attention to correctly identifying high-risk cases.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Task 5",
+          "subNum": null,
+          "text": "Interpretation and Viva Readiness",
+          "displayMath": null,
+          "marks": "6",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Identify the three most influential or informative risk factors using an appropriate evidence-based method (e.g., coefficients, feature importance, or permutation importance).",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Write a concise conclusion covering the main findings, one limitation, and one practical implication for maternal-health risk assessment.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

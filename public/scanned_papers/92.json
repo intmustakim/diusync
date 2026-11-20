@@ -1,0 +1,87 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Summer 2026",
+    "courseCode": "GE 235",
+    "courseTitle": "Principles of Accounting, Business and Economics",
+    "sectionsAndTeachers": "Sections & Teachers: 44 A, B (MMM), 44 C, D, E, F (MTH), 44 G, H, I, J (NN)",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Mr. Alam started his consulting firm on June 1, 2026. During the first month of operation, the following transactions occurred:\n1. Investment by the owner: cash Tk. 1,80,000 and equipment Tk. 40,000 in the business.\n2. Purchased equipment for Tk. 30,000, paying Tk. 18,000 cash and the remainder on account.\n3. Service performed for cash Tk. 32,000 & billed to the customer for Tk. 20,000.\n4. Received Tk. 15,000 for the amount due in transaction (3).\n5. Monthly expenses on account: Salaries and wages Tk. 25,000, utilities Tk. 9,000 and advertising Tk. 4,000.\n6. Withdrew cash Tk. 10,000 by the owner.\n7. Paid Tk. 6,000 on account in transaction (2).\nInstructions: Summarize the above transactions by preparing a tabular summary.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO-1, Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Dhaka Digital Solutions was started by Ms. Bristi on October 1, 2025. The following events and transactions occurred during the month:\nOct 1: Bristi invested Tk. 1,50,000 cash and Tk. 30,000 furniture in the business.\nOct 3: Purchased Equipment for cash Tk. 18,000 & Tk. 12,000 on account.\nOct 6: Incurred advertising expenses of Tk. 3,200 on account.\nOct 10: Hired an assistant at a salary of Tk. 20,000 per month.\nOct 14: Paid Tk. 7,200 for a one-year insurance policy.\nOct 18: Withdrew Tk. 3,000 cash for personal use.\nOct 28: Performed services for cash Tk. 38,000 and billed to the customer for Tk. 14,000 on account.\nOct 30: Paid Tk. 2,000 on account for advertising expense incurred on Oct 6.\nInstructions:\ni) Generalize the above transactions by journalizing them.\nii) Elaborate ledger entries for: (A) Cash (B) Service Revenue",
+          "displayMath": null,
+          "marks": "4+4",
+          "clo": "CLO-1, Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "The following is the trial balance of TechHive Solutions as of December 31, 2025:\n[Table: S/N 1-14, Particulars, Debit (Tk.), Credit (Tk.)]\nThe following adjustments are pertaining to TechHive Solutions:\n(a) Supplies of Tk. 1,500 remained unused on December 31, 2025.\n(b) Insurance premium of Tk. 700 expired during the period.\n(c) Depreciation expense on furniture is Tk. 2,800 per year.\n(d) Interest on the mortgage payable is 9% per annum.\n(e) Unearned revenue of Tk. 9,600 remains unearned as of December 31, 2025.\nInstructions:\na) Generate a worksheet on December 31, 2025.\nb) Prepare closing journal for the entries.",
+          "displayMath": null,
+          "marks": "8+4",
+          "clo": "CLO-2, Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Differentiate among the sole proprietorship, partnership, and company forms of business organization.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-3, Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Interpret the concept of opportunity cost with suitable example.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-4, Level-5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "DIU Company produces only Electric Bicycles and Refrigerators. Given that -\nTotal available labor hours = 120,000 hours\nProducing 1 Electric Bicycle requires 60 labor hours\nProducing 1 Refrigerator requires 240 labor hours\nRequired:\ni) Determine the Production Possibility Frontier (PPF) and the slope of the PPF.\nii) If refrigerator production increases by 15 units, determine the reduction in electric bicycle production.\niii) Assess the production combination of 1,200 Electric Bicycles and 150 Refrigerators and justify whether it represents an efficient, inefficient, or unattainable allocation of resources.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO-4, Level-5",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

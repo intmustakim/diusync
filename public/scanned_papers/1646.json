@@ -1,0 +1,42 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": null,
+    "examTitle": null,
+    "courseCode": null,
+    "courseTitle": "English I",
+    "sectionsAndTeachers": null,
+    "time": null,
+    "marks": null,
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Use only Present Simple, Present Continuous, Past Simple, or Past Continuous. (0.5 × 20 = 10)\n\nArman usually (1) __________ (prefer) exploring unfamiliar places on foot because he (2) __________ (believe) that walking allows him to notice details that tourists often overlook. During a recent visit to an ancient town, he (3) __________ (wander) through a narrow street when he (4) __________ (hear) the sound of traditional music coming from a nearby courtyard. As he (5) __________ (approach) the entrance, several musicians (6) __________ (perform) an unfamiliar melody. An elderly man (7) __________ (invite) Arman inside and (8) __________ (explain) that the musicians were rehearsing for a local cultural festival. While Arman (9) __________ (observe) the performance, he (10) __________ (notice) several unusual instruments that he had never seen before.\n\nThe musicians (11) __________ (continue) their rehearsal while the elderly man (12) __________ (describe) the history of the instruments. Arman (13) __________ (ask) several questions because he (14) __________ (find) the tradition particularly fascinating. Although he normally (15) __________ (avoid) taking photographs during private events, he (16) __________ (request) permission to photograph the instruments. The following day, Arman (17) __________ (return) to the courtyard, but the musicians (18) __________ (prepare) to leave. The elderly man (19) __________ (recognise) him immediately and (20) __________ (present) him with a small booklet about the town's musical heritage.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Write a paragraph based on ANY ONE of the following topics. Finish within one page. (5 Marks)\n1. A time when you helped someone in an unexpected situation.\n2. A time when you learned something the hard way.\n3. A frightening/horror experience that happened with you/someone you know.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

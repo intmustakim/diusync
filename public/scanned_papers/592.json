@@ -1,0 +1,127 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Midterm Examination, Summer 2025",
+    "courseCode": "CSE321",
+    "courseTitle": "Computer Networks",
+    "sectionsAndTeachers": "Level: 3 Term: 1 Batch: 65",
+    "time": "01:30 Hrs",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially. Short and precise answers are appreciated.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "You are tasked with setting up networks for some medium-sized offices. Which of the device (router, switch, and hub) is superior over other devices based on the functionalities? Draw conclusion based on your logic.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Additionally, consider the use of routing protocols; which routing protocol is adaptive, meaning it dynamically updates its routing table as the network topology changes? Briefly explain the advantages and disadvantages of using such a protocol.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "You are analyzing the performance of a university website hosted on a single server. Two tests are conducted and it is observed that Test B performs faster than Test A.\n• Test A: Each resource (HTML, CSS, images) is fetched by opening a new TCP connection.\n• Test B: A single TCP connection is used to fetch all resources sequentially.\nIdentify which test (A or B) represents Persistent HTTP and which one represents Non-Persistent HTTP.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "How Persistent HTTP works, and in what ways does it improve performance in web communications?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "From your perspective, what are the possible reasons for HTTP being more widely adopted than FTP for file transfers on the web?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Suppose you are given the Network Address 10.0.0.0/21. Find out the following:\ni. Default subnet mask\nii. Custom subnet mask\niii. Number of usable subnets\niv. Number of usable host addresses",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Find out the 1001st useable subnet range with proper calculation",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "As a network engineer, you are assigned to create 3 labs for 3 separate departments (CSE, CIS and MCT) situated in 3 different buildings. Each department has separate routers (R1, R2 and R3) and connected through serial cables. CSE, CIS and MCT requires 10000, 100 and 1000 host based labs. Support the given network address is 10.0.0.0/8. Find out the address range of each sub-network with demonstrating the proper procedure. Besides, design these labs in such a way that each host has its own separate IP address and address wastage remains minimal.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "Network topology diagram showing R1 (MCT), R2 (CSE), and R3 (CIS) with sub-networks and host requirements."
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Fill up the following table with the IP addresses found from 4 (a).",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "Table with columns: Network, Address/Mask, Router, Port, Address."
+        },
+        {
+          "mainNum": "4",
+          "subNum": "c",
+          "text": "Summarize these 5 Sub-networks and create a single network (Supernet) with proper calculation.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

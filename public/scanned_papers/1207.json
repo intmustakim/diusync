@@ -1,0 +1,97 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Examination, Summer 2025",
+    "courseCode": "CSE331",
+    "courseTitle": "Compiler Design",
+    "sectionsAndTeachers": "Level: 3 Term: 3 Batch: 62",
+    "time": "02:00 Hrs.",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Consider the following grammar to produce LR(0) parser and Canonical Table.",
+          "displayMath": "E \\rightarrow E+E \\mid E*E \\mid (E) \\mid id",
+          "marks": "8",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "int main() { \n int a = 10, b=2; \n int c = a + b; \n int f = a + b; \n int i = f; \n while (i < 20) { \n int temp2 = a * b; \n i++; \n } \n if (c < 0) { i = e + f; } \n return temp2+i ; \n } \n Relate the optimization techniques that can be applied to the above code. Rewrite the code after applying optimization techniques.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Suppose you are part of a compiler design team assigned to develop a predictive parser for a basic arithmetic expression grammar. The grammar is defined as: \n $E \\rightarrow E+T \\mid E-T \\mid T$ \n $T \\rightarrow T*F \\mid T/F \\mid F$ \n $F \\rightarrow (E) \\mid id$ \n Apply analytical skills to: \n i. Eliminate left recursion from the given grammar and write the equivalent grammar suitable for predictive parsing. \n ii. Develop the predictive parsing table for the modified grammar \n iii. When can a grammar be called an LL(1) grammar?",
+          "displayMath": null,
+          "marks": "2+6+2",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Consider the following expression and answer the questions. \n $speed + distance * (rate + fee) - (limit * speed) + gain / (extra + fee) + distance * limit$ \n i. Represent the expression using Three Address Code (TAC). \n ii. Represent the expression using Quadruples. \n iii. Implement a Triples data structure to represent the expression.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Using 3(a) equation answer the following questions. \n i. Construct the Syntax Tree for the expression. \n ii. Construct a Directed Acyclic Graph (DAG) for the expression.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "The table provided contains 30 lines of code. \n i. Which lines in the code qualify as leaders by leader selection rule 2? \n ii. Is / Are there any instruction(s) designated as leaders more than twice? \n iii. Conclude the total number of basic blocks identified from the code.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "A table containing 30 lines of three-address code instructions."
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Draw the flow graph for the above mentioned instructions.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

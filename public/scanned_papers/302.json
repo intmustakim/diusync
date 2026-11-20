@@ -1,0 +1,62 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computing and Information System",
+    "examTitle": "Final Examination, Spring-2026",
+    "courseCode": "BNS 101",
+    "courseTitle": "Bangladesh Studies",
+    "sectionsAndTeachers": "Level: 3 Term: 1",
+    "time": "2.00. Hours",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions [Optional]",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Illustrate how the various forms of disparity contributed to the outbreak of the Bangladesh Liberation War.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Critically identify the role of remittance in driving economic growth and resilience in Bangladesh by highlighting its benefits and potential risks.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Analyze the causes and consequences of rapid urbanization process in Bangladesh.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Evaluate the contribution of the RMG industry in reshaping the socio-economic status of women in Bangladesh, considering both its empowering effects and persistent inequalities.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO5",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -63,13 +63,17 @@ export function RoutineView({
 
   return (
     <section>
-      <div className={`mb-5 inline-flex ${minimalMode ? 'border-b border-border space-x-4' : 'rounded-xl border border-border bg-card p-1'}`}>
+      <div className="mb-5 inline-flex p-1 bg-[var(--sub)] border border-[var(--border)] rounded-[8px] gap-1">
         {(["today", "weekly"] as const).map((option) => (
           <button
             key={option}
             onClick={() => setMode(option)}
             aria-pressed={mode === option}
-            className={`${minimalMode ? 'pb-2 border-b-2 text-sm font-semibold capitalize transition-colors ' + (mode === option ? 'border-primary text-foreground' : 'border-transparent text-muted-foreground hover:text-foreground') : 'rounded-lg px-5 py-2 text-sm font-semibold capitalize transition-colors ' + (mode === option ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground')}`}
+            className={`rounded-[6px] px-4 py-1.5 text-xs font-bold capitalize transition-colors ${
+              mode === option
+                ? "bg-[var(--card)] text-[var(--fg)] shadow-xs"
+                : "text-[var(--muted)] hover:text-[var(--fg)]"
+            }`}
           >
             {option}
           </button>
@@ -77,30 +81,30 @@ export function RoutineView({
       </div>
 
       {classes.length === 0 ? (
-        <p className="rounded-xl border border-dashed border-border p-10 text-center text-sm text-muted-foreground">
+        <p className="rounded-[18px] border border-dashed border-[var(--border)] p-10 text-center text-xs sm:text-sm text-[var(--muted)]">
           {emptyMessage}
         </p>
       ) : visible.length === 0 ? (
-        <p className="rounded-xl border border-dashed border-border p-10 text-center text-sm text-muted-foreground">
+        <p className="rounded-[18px] border border-dashed border-[var(--border)] p-10 text-center text-xs sm:text-sm text-[var(--muted)]">
           {freeTodayMessage}
         </p>
       ) : (
         <>
           {/* Desktop table */}
-          <div className={`hidden overflow-hidden md:block ${minimalMode ? 'border-y border-border' : 'rounded-2xl border border-border bg-card shadow-[var(--shadow-soft)]'}`}>
+          <div className="hidden overflow-hidden md:block rounded-[18px] border border-[var(--border)] bg-[var(--card)] shadow-xs">
             <table className="w-full border-collapse text-left">
               <thead>
-                <tr className={minimalMode ? 'border-b border-border bg-muted/30 text-muted-foreground' : 'bg-navy text-navy-foreground'}>
-                  <th className="px-5 py-4 text-xs font-semibold tracking-widest uppercase">
+                <tr className="border-b border-[var(--border)] bg-[var(--sub)] text-[var(--muted)]">
+                  <th className="px-5 py-3.5 text-[11px] font-extrabold tracking-wider uppercase">
                     Day
                   </th>
-                  <th className="px-5 py-4 text-xs font-semibold tracking-widest uppercase">
+                  <th className="px-5 py-3.5 text-[11px] font-extrabold tracking-wider uppercase">
                     Time
                   </th>
-                  <th className="px-5 py-4 text-xs font-semibold tracking-widest uppercase">
+                  <th className="px-5 py-3.5 text-[11px] font-extrabold tracking-wider uppercase">
                     Course
                   </th>
-                  <th className="px-5 py-4 text-xs font-semibold tracking-widest uppercase">
+                  <th className="px-5 py-3.5 text-[11px] font-extrabold tracking-wider uppercase">
                     Room No.
                   </th>
                 </tr>
@@ -112,42 +116,41 @@ export function RoutineView({
                     return (
                     <tr
                       key={`${entry.id}-${index}`}
-                      className={`border-b border-border align-top ${
-                        String(entry.day) === today ? (minimalMode ? "bg-muted/10 font-bold" : "bg-accent/40") : ""
+                      className={`border-b border-[var(--border)] align-top transition-colors hover:bg-[var(--sub)]/40 ${
+                        String(entry.day) === today ? "bg-[var(--sub)]/60 font-semibold" : ""
                       } ${isWarning ? "bg-red-500/10" : ""}`}
                     >
                       <td className="px-5 py-4">
                         {index === 0 ? (
-                          <span className="inline-flex items-center gap-2 text-sm font-semibold">
-                            <CalendarDays className="h-4 w-4 text-primary" />
+                          <span className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[var(--fg)]">
+                            <CalendarDays className="h-4 w-4 text-[var(--fg)]" />
                             {group.day}
                           </span>
                         ) : null}
                         {entry.date ? (
-                          <span className="mt-1 block text-xs text-muted-foreground">
+                          <span className="mt-1 block text-xs text-[var(--muted)]">
                             {entry.date}
                           </span>
                         ) : null}
                       </td>
                       <td className="px-5 py-4">
-                        <span className="inline-flex items-center gap-2 text-sm">
-                          <Clock className="h-4 w-4 text-primary" />
+                        <span className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[var(--fg)]">
+                          <Clock className="h-4 w-4 text-[var(--muted)]" />
                           {formatTime(entry.startTime)} – {formatTime(entry.endTime)}
                         </span>
                       </td>
                       <td className="px-5 py-4">
-                        <span className={`block text-sm font-semibold ${isWarning ? "text-red-600 dark:text-red-400" : ""}`}>
+                        <span className={`block text-xs sm:text-sm font-bold text-[var(--fg)] ${isWarning ? "text-red-600 dark:text-red-400" : ""}`}>
                           {entry.courseCode ?? "—"}
                           {entry.labSection ? ` (${entry.section}${entry.labSection})` : ""}
                           {isWarning ? " ⚠️" : ""}
                         </span>
-                        <span className="block text-sm text-muted-foreground">
+                        <span className="block text-xs sm:text-sm text-[var(--muted)]">
                           {entry.courseName ?? ""}
                         </span>
-                        <span className="mt-1 block text-xs text-muted-foreground">
+                        <span className="mt-1 block text-xs text-[var(--muted)]">
                           Section: {entry.batch}-{entry.section}
                           {(() => {
-                            // V2 parser: teacher=null (from DB), facultyCode/teacherInitials = raw Excel Teacher cell
                             const fac = (entry as any).facultyCode ?? entry.teacherInitials ?? entry.teacher;
                             return fac ? ` · Faculty: ${fac}` : '';
                           })()}
@@ -159,8 +162,8 @@ export function RoutineView({
                         )}
                       </td>
                       <td className="px-5 py-4">
-                        <span className={`inline-flex items-center gap-2 px-3 py-1.5 text-sm font-semibold rounded-lg ${isWarning ? "bg-red-500/20 text-red-600" : "bg-secondary"}`}>
-                          <School className="h-4 w-4 text-primary" />
+                        <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-bold rounded-[6px] border border-[var(--border)] ${isWarning ? "bg-red-500/20 text-red-600" : "bg-[var(--sub)] text-[var(--fg)]"}`}>
+                          <School className="h-3.5 w-3.5 text-[var(--muted)]" />
                           {(() => {
                             const r = entry.rawRoom || entry.room;
                             if (!r || r === "—") return "—";
@@ -181,8 +184,8 @@ export function RoutineView({
           <div className="space-y-6 md:hidden">
             {grouped.map((group) => (
               <div key={group.day}>
-                <h3 className="mb-3 flex items-center gap-2 text-xs font-bold tracking-[0.18em] text-muted-foreground uppercase">
-                  <CalendarDays className="h-4 w-4 text-primary" />
+                <h3 className="mb-3 flex items-center gap-2 text-xs font-extrabold tracking-[0.18em] text-[var(--muted)] uppercase">
+                  <CalendarDays className="h-4 w-4 text-[var(--fg)]" />
                   {group.day}
                 </h3>
                 <div className="space-y-3">
@@ -192,29 +195,29 @@ export function RoutineView({
                       initial={{ opacity: 0, y: 8 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.25, delay: index * 0.03 }}
-                      className={minimalMode ? 'border-b border-border py-4' : 'rounded-2xl border border-border bg-card p-4 shadow-[var(--shadow-soft)]'}
+                      className="rounded-[18px] border border-[var(--border)] bg-[var(--card)] p-4 shadow-xs"
                     >
-                      <p className="flex items-center gap-2 text-sm font-semibold text-primary">
-                        <Clock className="h-4 w-4" />
+                      <p className="flex items-center gap-2 text-xs font-bold text-[var(--fg)]">
+                        <Clock className="h-4 w-4 text-[var(--muted)]" />
                         {formatTime(entry.startTime)} – {formatTime(entry.endTime)}
                       </p>
                       {entry.date ? (
-                        <p className="mt-1 text-xs text-muted-foreground">{entry.date}</p>
+                        <p className="mt-1 text-xs text-[var(--muted)]">{entry.date}</p>
                       ) : null}
-                      <p className="mt-2 flex items-center gap-2 text-base font-semibold">
-                        <BookOpen className="h-4 w-4 text-muted-foreground" />
+                      <p className="mt-2 flex items-center gap-2 text-sm font-bold text-[var(--fg)]">
+                        <BookOpen className="h-4 w-4 text-[var(--muted)]" />
                         {entry.courseCode ?? "—"}
                         {entry.labSection ? ` (${entry.section}${entry.labSection})` : ""}
                       </p>
-                      <p className="text-sm text-muted-foreground">
+                      <p className="text-xs text-[var(--muted)]">
                         {entry.courseName ?? ""}
                       </p>
                       <div className="mt-3 flex flex-wrap gap-2 text-xs">
                         {(() => {
                           const fac = (entry as any).facultyCode ?? entry.teacherInitials ?? entry.teacher;
                           return fac ? (
-                            <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 font-medium rounded-md bg-secondary`}>
-                              <Presentation className="h-3.5 w-3.5" />
+                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 font-semibold rounded-[6px] border border-[var(--border)] bg-[var(--sub)] text-[var(--fg)]">
+                              <Presentation className="h-3.5 w-3.5 text-[var(--muted)]" />
                               {fac}
                             </span>
                           ) : null;
@@ -224,8 +227,8 @@ export function RoutineView({
                           if (!r || r === "—") return null;
                           const display = /^\d+$/.test(r) ? `Room ${r}` : r;
                           return (
-                            <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 font-medium rounded-md bg-secondary`}>
-                              <School className="h-3.5 w-3.5" />
+                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 font-semibold rounded-[6px] border border-[var(--border)] bg-[var(--sub)] text-[var(--fg)]">
+                              <School className="h-3.5 w-3.5 text-[var(--muted)]" />
                               {display}
                             </span>
                           );

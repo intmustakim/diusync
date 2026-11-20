@@ -1,0 +1,82 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Midterm Examination Fall 2025",
+    "courseCode": "AOL0223-1309",
+    "courseTitle": "Art of Living",
+    "sectionsAndTeachers": "Section: 251 (A+B), Level and Term: L-1,T-3, Course Teacher Initial: FAA",
+    "time": "1 hour 30 minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": "Splitting any answer is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Explain a situation where you feel stuck and overwhelmed, how can the concept of \"coming out of the box\" push you to find alternative solutions? How does stepping outside your usual approach lead to new insights and opportunities?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO1, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Interpret what role does failure play in building self-esteem? How can take ownership of your mistakes and learning from them help you build greater self-confidence?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO1, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "You are invited to a close friend's birthday dinner at a restaurant. During the meal, a few guests speak loudly, make fun of the restaurant staff, and ignore basic table manners. Apply appropriate social etiquette to show how you would respond politely and respectfully in this situation. How would you act to set a positive example for others?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO2, PLO9, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "At weddings and buffet-style restaurants, many people take excessive amounts of food on their plates but leave most of it uneaten. This waste occurs even as others around them may be struggling with hunger. The practice has become common, but it raises questions about the values we hold regarding resources and others' well-being. Why is it important to consider the well-being of others when we have plenty? Analyze several ways this consideration can help build a more balanced and compassionate society.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO3, PLO11, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Evaluate the role your parents' judgments and guidance played in your personal growth. To what extent do you believe their approach was effective, and what reasons support your evaluation?",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO4, PLO6, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Judge which parenting style and values would be most effective in raising a well-balanced child. Justify your choices based on your understanding of positive upbringing and personal experience.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO4, PLO6, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

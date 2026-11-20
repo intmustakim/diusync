@@ -1,0 +1,182 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science and Engineering",
+    "examTitle": "Final Examination, Summer-2025",
+    "courseCode": "MAT 102",
+    "courseTitle": "Mathematics II",
+    "sectionsAndTeachers": "Level: 01 Term: 02 Batch: 68",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer All Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Given $R = \\begin{pmatrix} 2 & 4 & -6 & 8 & 0 \\\\ -1 & -2 & 3 & 0 & 1 \\\\ 3 & 6 & -9 & 10 & -2 \\end{pmatrix}$.",
+          "displayMath": "R = \\begin{pmatrix} 2 & 4 & -6 & 8 & 0 \\\\ -1 & -2 & 3 & 0 & 1 \\\\ 3 & 6 & -9 & 10 & -2 \\end{pmatrix}",
+          "marks": "2+2+1",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "i",
+          "text": "Identify REF, RREF and rank of the matrix R.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Given $M = \\begin{pmatrix} 3 & 4 & -1 \\\\ 1 & 0 & 3 \\\\ 2 & 5 & -4 \\end{pmatrix}$.",
+          "displayMath": "M = \\begin{pmatrix} 3 & 4 & -1 \\\\ 1 & 0 & 3 \\\\ 2 & 5 & -4 \\end{pmatrix}",
+          "marks": "5+2",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "i",
+          "text": "Construct $M^{-1}$ (Using Adjoint Matrix).",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "ii",
+          "text": "Identify whether the matrix M is orthogonal or not.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Figure shows the flow of traffic (in vehicles per hour) through a network of streets.",
+          "displayMath": null,
+          "marks": "2+5+1",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "A network diagram with nodes A, B, C, D and edges labeled x1, x2, x3, x4, x5, with inflow/outflow values 200, 500, 200, 500."
+        },
+        {
+          "mainNum": "2",
+          "subNum": "i",
+          "text": "Discover a system of linear equations that represents this network.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "ii",
+          "text": "Examine the general solution of the SLE that describe the flow.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "iii",
+          "text": "Simplify the traffic flow when $x_4 = 100$ and $x_5 = 500$.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Given, $P = \\begin{pmatrix} 1 & -3 & 3 \\\\ 3 & -5 & 3 \\\\ 6 & -6 & 4 \\end{pmatrix}$.",
+          "displayMath": "P = \\begin{pmatrix} 1 & -3 & 3 \\\\ 3 & -5 & 3 \\\\ 6 & -6 & 4 \\end{pmatrix}",
+          "marks": "6+2",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "i",
+          "text": "List out the eigenvalues of $(P^{-1})^T$.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "ii",
+          "text": "Inspect the spectrum of $P^5$ and the trace of $P^{-3}$.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Determine whether or not the vector $(2, -5, 9)$ is a linear combination of the $(1, -3, 2)$, $(2, -4, -2)$ and $(1, -5, 7)$ in $\\mathbb{R}^3$.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "$A(x, y, z) = (x + 2y - 9z, 3x - y + 7z, -5x + y - 2z)$;\n$B(x, y, z, t) = (x - y - 2z + 8t, 2x + y - 7t, y - 3t)$;\n$C(x, y, z) = (x - y - z, xy, yz - x)$; $D(x, y, z) = (2x - y, -x + 3z, y - z)$",
+          "displayMath": null,
+          "marks": "4+3",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "i",
+          "text": "Explain which are Linear Transformation.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "ii",
+          "text": "Evaluate $D \\circ A \\circ B$ and $A \\circ D$.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

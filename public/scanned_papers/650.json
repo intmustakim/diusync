@@ -1,0 +1,82 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Fall 2024",
+    "courseCode": "SE 213",
+    "courseTitle": "Digital Electronics & Logic design",
+    "sectionsAndTeachers": "Batch: 42 Batches (All); SP, NIR, MBM, SA, SI",
+    "time": "1:30 Hrs",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "i) Subtract the binary numbers using 2's complement method. $100101 - 110011$ \nii) Add the binary addition of the following number: $(111011)_2 + (10111)_2$",
+          "displayMath": null,
+          "marks": "2+2",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Convert the following numbers: \ni) $(9AF.31A)_{16} = (?)_{8}$ \nii) $(179.1101)_{10} = (?)_{2}$",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Discuss the truth table and logic circuit of the following expression: $F = A'B [ C (AB + BC) + ABC ]$",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "How can you demonstrate that a NAND gate can be used to implement all other basic logic gates, justifying its classification as a universal gate?",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "$F (A, B, C, D) = \\sum (0, 4, 8, 9, 10, 12, 13, 14)$ \nApply k-map simplification technique to simplify the above expressions. Construct the logic diagrams of the simplified output.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Express a full-adder using by sum of products.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

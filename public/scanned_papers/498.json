@@ -1,0 +1,182 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Final Examination, Fall - 2025",
+    "courseCode": "0713-227",
+    "courseTitle": "Transmission and Distribution of Electrical Power",
+    "sectionsAndTeachers": "Section: A, B, C | Level-Term: L2-T2 | Teacher's Initial: RS",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer all questions.",
+    "instructions": "CO's in the right side indicate one of the course learning outcomes."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1",
+          "subNum": "a",
+          "text": "Compare smart grid with traditional grid in perspective of generation, transmission and distribution.",
+          "displayMath": null,
+          "marks": "03",
+          "clo": "CO1, C-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1",
+          "subNum": "b",
+          "text": "Discuss the major applications of High Voltage Direct Current (HVDC) transmission systems in modern power systems.",
+          "displayMath": null,
+          "marks": "03",
+          "clo": "CO1, C-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1",
+          "subNum": "c",
+          "text": "Categorize connection schemes of distribution system.",
+          "displayMath": null,
+          "marks": "04",
+          "clo": "CO1, C-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "a",
+          "text": "Draw a comparison between overhead transmission line and underground cable in perspective of installment cost and power loss.",
+          "displayMath": null,
+          "marks": "04",
+          "clo": "CO2, C-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "b",
+          "text": "A single core cable for use on 11 kV, 50 Hz, system has conductor diameter 0.906cm and internal diameter of sheath is 2.18 cm. the permittivity of the dielectric used in the cable is 3.5.",
+          "displayMath": null,
+          "marks": "06",
+          "clo": "CO2, C-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "b.I",
+          "text": "Find the maximum electrostatic stress in the cable and",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "b.II",
+          "text": "Find an expression for the most economical conductor size of a single core cable.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "b.III",
+          "text": "Determine most economic conductor size that results in smallest value of maximum stress.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": "a",
+          "text": "What are the disadvantages of low power factor for a supply system? List the equipment that are used for power factor improvement.",
+          "displayMath": null,
+          "marks": "04",
+          "clo": "CO3, C-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": "b",
+          "text": "A 3-phase, 50 Hz, 3 kV motor develops 600 H.P, the power factor being 0.75 lagging and the efficiency 93%. A bank of capacitors is need to connect in delta across the supply terminals to raised power factor to 0.95 lagging.",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "CO3, C-5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": "b.I",
+          "text": "Choose the appropriate KVAR rating for the capacitor bank.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": "b.II",
+          "text": "If each of the capacitance units is built of five similar 600-V capacitors, find the capacitance of each capacitor.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4",
+          "subNum": "a",
+          "text": "Show that the generalized circuit constants for all three transmission line model satisfy the condition that $AD-BC = 1$. Where A, B, C, and D have their usual meaning.",
+          "displayMath": "AD-BC = 1",
+          "marks": "05",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4",
+          "subNum": "b",
+          "text": "A transmission line has a span of 275 m between level supports. Height of the supports is 15 m. The conductor has an effective diameter of 1.96 cm and weighs 0.865 kg/m. If the conductor has ice coating of radial thickness 1.27 cm and is subjected to a wind pressure of 3.9 gm/cm² of projected area. Weight of 1 c.c. of ice is 0.91 gm.",
+          "displayMath": null,
+          "marks": "06",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4",
+          "subNum": "b.I",
+          "text": "If ground clearance of 10 m is to be maintained, calculate working tension T on the conductor.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4",
+          "subNum": "b.II",
+          "text": "Given a safety factor of 2. Determine the ultimate strength of the conductor.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

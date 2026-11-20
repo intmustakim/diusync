@@ -1,0 +1,82 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health & Life Sciences",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Midterm Examination, Semester: Summar 2025",
+    "courseCode": "0232-111",
+    "courseTitle": "Bangla Language & Literature",
+    "sectionsAndTeachers": "Section: A,B,C | Course Teacher: HMH | Level & Term: L1 ,T1",
+    "time": "1 Hr 30 minutes",
+    "marks": "25",
+    "answerAll": "(সকল প্রশ্নের উত্তর দাও। ডান পাশের সংখ্যা প্রশ্নের পূর্ণমান জ্ঞাপক)",
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1.",
+          "subNum": null,
+          "text": "সন্ধি কী? উদাহরণসহ বাংলা ভাষায় সন্ধির প্রকারভেদ আলোচনা কর।",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO1,CLO1,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2.",
+          "subNum": null,
+          "text": "বাংলা ভাষার ধ্বনি, বর্ণ ও অক্ষরের তুলনামূলক আলোচনা কর।",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO1,CLO1,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3.",
+          "subNum": null,
+          "text": "বাংলা সাহিত্যের ইতিহাসের প্রেক্ষিতে বাংলা ভাষা ও সাহিত্যের যুগবিভাগ এবং বিবর্তন আলোচনা কর।",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO1,CLO3,C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4.",
+          "subNum": null,
+          "text": "\"আট কুঠুরি নয় দরজা আঁটা\nমধ্যে মধ্যে ঝরকা কাটা\nতার উপরে সদর কোঠা\nআয়না মহল তায়\"\nএই গানে প্রতিফলিত লালনের দেহতত্ত্ববাদ সম্পর্কে আলোচনা কর।",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO3,CLO3,C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q5.",
+          "subNum": "ক",
+          "text": "প্রমিত বাংলা বানানের ৫ টি নিয়ম উদাহরণসহ লেখ।",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO2.CLO3,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q5.",
+          "subNum": "খ",
+          "text": "ভুল বানান শুদ্ধ করে অনুচ্ছেদটি লেখ-\nদুর্ভিক্ষ হল কোন এলাকার ব্যাপক খাদ্য ঘাটতি। সাধারণত ফসলহানি, যুদ্ধ, সরকারের নীতিগত ব্যর্থতা ইত্যাদি কারণে দুর্ভিক্ষ সংঘটিত হয়। এছাড়া প্রাকৃতিক দুর্যোগ, গবাদিপশুর মড়ক, পোকার আক্রমণ প্রভৃতি কারণেও দুর্ভিক্ষ সংঘটিত হয়।",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

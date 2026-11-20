@@ -1,0 +1,92 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Midterm Examination, Fall 2025",
+    "courseCode": "CSE 315",
+    "courseTitle": "Software Engineering",
+    "sectionsAndTeachers": "Level: 3 Term: 2",
+    "time": "1:5 Hrs.",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Identify a suitable traditional software process model for developing this system. Explain your choice with appropriate reasoning.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Based on the above public transport system, list and differentiate its functional and non-functional requirements.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Design a graphical user interface (GUI) layout for the centralized dashboard used by transit authorities. Your design should include:\n• Sections such as map view, performance analytics, and alerts\n• Labels or icons that show real-time information clearly",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Draw a use case diagram for the AI-Based Personal Fitness Assistant, including at least three actors and five use cases. Use at least one «include» and «extend» relationship.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Write detailed use case descriptions for the following two use cases from the AI-Based Personal Fitness Assistant system:\n• Set Fitness Goal\n• View Weekly Report",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Draw an Activity Diagram to illustrate the process of tracking workouts.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Develop a Sequence Diagram showing how a user receives AI suggestions from the system.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

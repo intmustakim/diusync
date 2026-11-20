@@ -1,0 +1,62 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Spring 2026",
+    "courseCode": "SE323",
+    "courseTitle": "Software Architecture & Design",
+    "sectionsAndTeachers": "Sections & Teachers: FRR(A-D), SIM(E-H), AE(I-K), ST(L), RBG(M), FF(N)",
+    "time": "1 Hour 30 Mins",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Differentiate between architectural sinkhole and layer bridging. Classify appropriate strategies to minimize sinkholes in a layered architecture.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Visualize and explain the Broker Architecture of SEWS, illustrating all major connected services and their communication flow.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Identify the component-and-connector view of SEWS and explain how this structure supports system performance.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Validate why the Scenario (+1) View is important in the 4+1 View Model, and explain how it is redundant with other views.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

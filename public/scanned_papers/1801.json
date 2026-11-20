@@ -1,0 +1,42 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": null,
+    "examTitle": "Class Test 01",
+    "courseCode": "CSE112",
+    "courseTitle": "Computer Fundamentals",
+    "sectionsAndTeachers": "Section: 73_E, Teacher Initial: ACC",
+    "time": "25 Mins",
+    "marks": "10",
+    "answerAll": null,
+    "instructions": "ID: 263-15-"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1",
+          "subNum": null,
+          "text": "Rahim is working on a computer to calculate the total number of books in two boxes. He enters 14 as the number of books in the first box and 36 as the number of books in the second box. The computer needs to calculate the total using the operation $Z = X + Y$. Explain how the computer system processes these values and produces the final result by using its main components.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": null,
+          "text": "A city wants to save electricity by using automatic street lights. The street lights have a light sensor that can detect whether it is day or night. During the day, when there is enough sunlight, the street lights automatically turn OFF. At night, when it becomes dark, the street lights automatically turn ON. How does the automatic street light system work? Short explanation with a diagram.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "The question asks for a diagram, though none is provided in the source text."
+        }
+      ]
+    }
+  ]
+}

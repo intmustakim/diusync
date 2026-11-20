@@ -1,0 +1,117 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Examination, Summer 2026",
+    "courseCode": "CSE317",
+    "courseTitle": "Microprocessor and Micro-controller",
+    "sectionsAndTeachers": "Level: 3 Term: 1 Batch: 66",
+    "time": "02:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "A micro controller is used in a smart energy meter to process sensor data and control peripheral devices. Explain how the CPU architecture enables efficient execution of instructions and data processing in this application and which architecture suits the best.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "i. Show the Pin modes of STM32 Micro-controller. ii. Illustrate the architecture of the STM32L4 ARM Cortex-M4 processor and Describe the functions of its major components.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Compare UART and I2C communication protocols used in STM32 micro-controllers with respect to: \n• Number of communication lines \n• Communication type \n• Overall performance \n• Speed \n• Typical applications",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Explain the function of each of the following components in the STM32 interrupt system: \ni. Nested Vector Interrupt Controller (NVIC) \nii. Interrupt Service Routine (ISR) \niii. Interrupt Vector Table \nIllustrate how these components work together when a push button generates an interrupt",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "MOV AX, 7FFFH \nADD AX, 0001H \nMOV BL, F0H \nAND BL, 0FH \nINC AL \nMOV CL, 80H \nSUB AX, 8000H \nXOR BL, BL \nIdentify the status of the flags after each instruction that modifies them",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "i. Two strings of equal length (10 characters each) are stored at memory. Write an assembly language program to compare the two strings character by character. Count the number of matching character",
+          "displayMath": null,
+          "marks": "3+3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "ii",
+          "subNum": null,
+          "text": "A string of 20 characters is stored at a register. Write an 8086 assembly program to replace every occurrence of 'A' with '@' and every occurrence of 'E' with '#'. Store the modified string",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "C",
+          "subNum": null,
+          "text": "MOV AX, 1111H \nMOV BX, 2222H \nMOV CX, 3333H \nMOV DX, 4444H \nPUSH AX \nPUSH BX \nPUSH CX \nPOP SI \nADD SI, DX \nPOP DI \nPUSH SI \nPOP BX \nPOP AX \nSUB BX, AX \ni. Find the Final values of AX, BX, CX, DX, and SP. \nii. Draw the stack after every PUSH and POP instruction",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "You're implementing a basic encryption system where each byte is rotated 3 bits to the right to obfuscate it. Task: Given $AL = 11011010b$. Analyze the following tasks: \na. Write the instruction(s) to rotate the byte right by 3 bits.. Determine the resulting binary value of AL after the rotation. \nb. Using the rotated value obtained in part (a), extract the resulting lower nibble as the final value in AL. \nc. Write the instruction(s) that make all bits of AL identical to the original Most Significant Bit (MSB). \nd. Determine whether Bit 6 and Bit 0 are both active (1) at the same time \ne. Explain how the original byte can be recovered. \nAll these task should be done using appropriate logic, shift, rotation and necessary sequences of assembly codes.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

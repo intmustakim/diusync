@@ -1,0 +1,112 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Fall 2025",
+    "courseCode": "PHY 101",
+    "courseTitle": "Physics-I",
+    "sectionsAndTeachers": "Sections & Teachers: A-D(SH), E-H, M (MI), I-L(RH)",
+    "time": "2 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Describe the following terms:",
+          "displayMath": null,
+          "marks": "5+5",
+          "clo": "CO-1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "a. Coherent light source and types of light interference",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "b. LASER",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Using the example of light from a point source (like a bulb), elaborate the concept of a wavefront using Huygen’s principle. Explain how it is formed and represent it with a suitable labeled diagram.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-2, C2",
+          "hasFigure": true,
+          "figureDescription": "Requires a labeled diagram of a wavefront."
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "When sunlight passes through two tiny holes or gaps, we see light and dark lines on the wall. Estimate the intensity of the bright and dark fringes formed, and compute how changing the distance between the slits affects the spacing between the fringes in Young’s double-slit experiment.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Interpret the principles of the photoelectric effect, using relevant equations and diagrams to explain its role in demonstrating the particle nature of light such as in solar panels.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-2, C2",
+          "hasFigure": true,
+          "figureDescription": "Requires diagrams for photoelectric effect."
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "The distance between the centers of two consecutive bright fringes in Young’s experiment is $0.75 \\text{ mm}$. The distance of the screen from the slit is $68 \\text{ cm}$. The frequency of the light is $1.2 \\times 10^{10} \\text{ Hz}$. Compute\ni. The separation between the slit.\nii. The width of dark fringes.\niii. The distance of $5^{\\text{th}}$ bright and dark fringes respectively from the central bright fringe.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-3, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "A light beam of $3.2 \\times 10^{-7} \\text{ m}$ wavelength is incident on a metallic plate of Nickel. The value of stopping potential found $3.6 \\text{ V}$. Estimate\ni. The maximum velocity of photo electron.\nii. The energy of incident light in $\\text{keV}$.\niii. The value of work function and threshold frequency.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-3, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "A monochromatic light beam in air is incident on a glass surface with refractive index $1.5$. The light is adjusted to strike the surface at Brewster’s angle. This reflected beam then passes through a polarizer and a $20\\text{cm}$ sample to be filled with $10\\%$ sugar solution which turned through $25^{\\circ}$ and incident on analyzer. Calculate\ni. The Brewster angle.\nii. The intensity after the second polarizer.\niii. The analyzer angle relative to the first polarizer that would give zero transmission.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-3, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

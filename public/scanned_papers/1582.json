@@ -1,0 +1,102 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Not specified",
+    "examTitle": "Final Examination, spring 2023",
+    "courseCode": "MAT101",
+    "courseTitle": "Mathematics-I",
+    "sectionsAndTeachers": "Level: L1 Term: T1 Batch: 64",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Evaluate :",
+          "displayMath": "\\int e^{4x} \\sin 5x \\, dx",
+          "marks": "5",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Evaluate :",
+          "displayMath": "\\int_{0}^{\\sqrt{7}} \\frac{dx}{(7+x^2)^{\\frac{3}{2}}}",
+          "marks": "5",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Solve the integral",
+          "displayMath": "\\int \\frac{2x^3+x^2-x-3}{x(x-1)(2x+3)} \\, dx",
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Resolve the function into Partial fraction :",
+          "displayMath": "\\frac{(3x^2-x+1)}{(x+1)(x^2-x+3)}",
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "If $\\phi(x, y, z) = 3x^5y - 15y^3z^7$, Determine $\\nabla \\phi$ and $\\text{div grad } \\phi (\\nabla \\cdot \\nabla \\phi)$ at the point $(1, -2, -1)$.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "If $A=xz^3i - 2x^2yzj + 2yz^4k$, then Determine $\\nabla \\times (\\nabla \\times A)$ or ( Curl curl A)",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Determine the value of $\\frac{dy}{dx}$ if",
+          "displayMath": "y = \\frac{1+\\tan x}{1+\\cos x} + a^x \\cos^{-1} x",
+          "marks": "5",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Determine $\\frac{dy}{dx}$ if $(\\tan x)^y = (\\cos y)^x$",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

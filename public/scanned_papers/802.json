@@ -1,0 +1,272 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Midterm Examination Spring 2026",
+    "courseCode": "0231-111",
+    "courseTitle": "Communicative English",
+    "sectionsAndTeachers": "Level: L-1,T-1, Section: 261A, Course Teacher Initials: SML",
+    "time": "1 Hour 30 Minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Fill in the blanks using the correct form of the verb",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO1, PLO10, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "A",
+          "text": "We __________ (not/attend) the conference last week due to the heavy rain.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "B",
+          "text": "__________ (you/read) the book that was assigned for today's seminar?",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "C",
+          "text": "Water __________ (freeze) at 0 degrees Celsius.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "D",
+          "text": "Currently, the university administration __________ (renovate) the old dormitory building.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "E",
+          "text": "I think the team __________ (win) the debate competition next Saturday.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Complete the following sentences based on conditionals",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO1, PLO10, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "A",
+          "text": "____________________, he will be rewarded with prize.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "B",
+          "text": "If you press the red button, ____________________",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "C",
+          "text": "If I lived closer to campus, ____________________",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "D",
+          "text": "____________________, we could have gone to the concert.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "E",
+          "text": "If I had seen you at the party, ____________________",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Rewrite the following sentences using necessary capitalizations and punctuation marks",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO1, PLO10, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "A",
+          "text": "did the professor say the exam will be on monday",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "B",
+          "text": "my roommate who is a biology major spends all her time in the lab",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "C",
+          "text": "the candidate promised to lower tuition increase scholarships and improve campus safety",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "D",
+          "text": "he has only one goal to graduate with honors",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "E",
+          "text": "to be honest i dont think we can meet the deadline",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Fill in each blank with the most appropriate preposition",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO1, PLO10, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "A",
+          "text": "The committee is composed __________ five faculty members and two student representatives.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "B",
+          "text": "She is fully capable __________ completing the assignment by herself.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "C",
+          "text": "I prefer attending lectures in person __________ watching them online",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "D",
+          "text": "The results of the experiment depend heavily __________ the temperature settings.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "E",
+          "text": "He was accused __________ plagiarism by the review board.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "Write a paragraph with a strong topic sentence and meaningful concluding sentence on \"My experience in a lab-class\".",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO3, PLO12, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

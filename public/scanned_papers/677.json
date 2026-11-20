@@ -1,0 +1,72 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health & Life Sciences",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Midterm Examination, Semester: Summar 2025",
+    "courseCode": "0811 1101",
+    "courseTitle": "Principles of Agronomy",
+    "sectionsAndTeachers": "Level & Term: L1 T1, Section: All, Course Teacher: DMH, SB",
+    "time": "1 Hr 30 minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": "Split answering is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "How agriculture contribute in food and nutrition? Explain its scope of agronomy.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO1,CLO2,CLO5,C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Describe the criteria on which agro-ecological zones (AEZ) of Bangladesh are classified. List down 8 AEZ.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO1,CLO3,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Classify agronomic crops and give examples of each group.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO1,CLO4, C1,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "What are the main agricultural research institutes in Bangladesh? Briefly describe the contribution of BRRI and BARI.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO3,CLO4,C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "Identify and explain any four factors that affect crop production.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO2,CLO4,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Civil Engineering",
+    "examTitle": "Final Examination, Summer - 2026",
+    "courseCode": "CE 333",
+    "courseTitle": "Foundation Engineering",
+    "sectionsAndTeachers": "Section: A & B, Level-Term: 3-2, Teacher's Initial: MLE",
+    "time": "2.0 Hours",
+    "marks": "40",
+    "answerAll": "Answer all",
+    "instructions": "Note: There are four questions in total; answer all. Right hand margin indicates full marks."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "An eccentrically loaded continuous foundation is shown in Figure 1.a. If the load eccentricity is $0.2\\text{ m}$, determine the net allowable load per unit length of the foundation with a safety factor of $3.0$. Use Meyerhof's effective area method.",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "CO3, C3",
+          "hasFigure": true,
+          "figureDescription": "Figure 1.a"
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Proportion the trapezoidal combined foundation as shown in Figure 1.b. Assume that the soil supporting the footing has a net allowable pressure of $120\\text{ kN/m}^2$.",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "CO3, C3",
+          "hasFigure": true,
+          "figureDescription": "Figure 1.b"
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "It is proposed to construct an 8-story building on the soil profile shown in Figure 2.a. The building requires a basement and will be supported on a $15\\text{ m} \\times 20\\text{ m}$ mat foundation carrying a total load of $48,000\\text{ kN}$. The mat is to be designed as a partially compensated foundation. Determine the required foundation depth to satisfy the basement requirement while achieving a factor of safety of $3.0$ against bearing capacity failure.",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "CO3, C3",
+          "hasFigure": true,
+          "figureDescription": "Figure 2.a"
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Using the information from Question 2.a, estimate the primary consolidation settlement at the center of the same mat foundation. Is the computed settlement within the safe limit?",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "CO3, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Determine the group allowable load ($Q_{ga}$) with a safety factor of $2.5$ for the concrete driven circular piles as shown in Figure 3.a. The diameter of each pile is $D = 0.35\\text{ m}$ and center-to-center ($d$) is $1.0\\text{ m}$.",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "CO3, C3",
+          "hasFigure": true,
+          "figureDescription": "Figure 3.a"
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Determine the maximum load that can be allowed on the $450\\text{ mm}$ diameter concrete driven pile shown in Figure 3.b, with a factor of safety of $3$. Use the $\\alpha$ method for determining the skin friction.",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "CO3, C3",
+          "hasFigure": true,
+          "figureDescription": "Figure 3.b"
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "An embankment has to be constructed on an existing clay layer using uniform sand to a height of $6\\text{ m}$ with a side slope of $1\\text{V}:1.5\\text{H}$ as shown in the Figure 4.a. A firm base underlies the embankment at a depth of $3\\text{ m}$ below the ground surface. Analyze the stability of the side slope against failure. Use the attached graph and a scale of $1\\text{ grid equal to } 0.2\\text{ m}$ for drawing the slope.",
+          "displayMath": null,
+          "marks": "07",
+          "clo": "CO5, C4",
+          "hasFigure": true,
+          "figureDescription": "Figure 4.a"
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Describe slurry construction method of bored pile.",
+          "displayMath": null,
+          "marks": "03",
+          "clo": "CO4, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

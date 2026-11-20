@@ -98,9 +98,18 @@ export function cleanNoticeHtml(rawHtml: string): string {
 
   let cleaned = rawHtml;
 
-  // 1. Strip script and iframe tags for security
+  // 1. Strip script, iframe, object, embed, and meta tags for security
   cleaned = cleaned.replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, "");
   cleaned = cleaned.replace(/<iframe\b[^<]*(?:(?!<\/iframe>)<[^<]*)*<\/iframe>/gi, "");
+  cleaned = cleaned.replace(/<object\b[^<]*(?:(?!<\/object>)<[^<]*)*<\/object>/gi, "");
+  cleaned = cleaned.replace(/<embed\b[^>]*>/gi, "");
+  cleaned = cleaned.replace(/<meta\b[^>]*>/gi, "");
+
+  // 1b. Strip inline DOM event handlers (e.g., onload, onerror, onclick, onmouseover)
+  cleaned = cleaned.replace(/\s+on[a-z]+\s*=\s*(['"][^'"]*['"]|[^\s>]+)/gi, "");
+
+  // 1c. Strip dangerous javascript: and data: URLs from href and src attributes
+  cleaned = cleaned.replace(/(href|src)\s*=\s*["']\s*(javascript|data):[^"']*["']/gi, '$1="#"');
 
   // 2. Strip inline color declarations (e.g., color: #000, color: rgb(0,0,0), color: black)
   cleaned = cleaned.replace(/color\s*:\s*[^;"]+;?/gi, "");

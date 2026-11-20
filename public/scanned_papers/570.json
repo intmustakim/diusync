@@ -1,0 +1,117 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Midterm Examination, Summer 2026",
+    "courseCode": "ACT_327",
+    "courseTitle": "Financial and Managerial Accounting",
+    "sectionsAndTeachers": "Level: 3 Term: 2 Batch: 66",
+    "time": "1 Hour and 30 minutes",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "A bank is deciding whether to approve a business loan application. Explain how accounting information helps the bank and identify the type of user.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "A company records inventory at purchase cost despite an increase in its selling price. Classify the accounting principle being followed and the principle being ignored. Briefly explain.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Mr. Fahim Ahmed started a consulting firm named Apex Consulting Services on April 1, 2026. During the first month of the operation of his business, the following transactions occurred:\nApril 1 – He invested Tk. 220,000 cash and furniture worth Tk. 80,000 into the business.\nApril 5 – Performed services; received Tk. 65,000 cash and billed customers Tk. 20,000.\nApril 10 – Purchased office supplies for Tk. 40,000, paying 75% in cash and the balance on credit.\nApril 12 – Paid Tk. 9,000 for Electricity and Tk. 15,000 for office rent in cash.\nApril 15 – Paid Tk. 6,000 for the purchase made on account on April 10\nApril 21 – Borrowed Tk. 35,000 from a bank on a note payable.\nApril 26 – Collected Tk. 12,000 cash from a client whose account was billed on April 5\nApril 30 – Owner withdrew Tk. 8,000 cash for personal use.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Identify the effects of the transactions on the accounting equation in tabular form",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Summarize the given data in an Income Statement for the mouth ended April 2026.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Metro Courier Services Ltd. began business operations on March 1, 2026. During the month, the following transactions occurred:\nMarch 1 – The owner invested Tk. 600,000 cash and delivery vehicles worth Tk. 250,000 into the business.\nMarch 5 – Purchased Tk. 18,000 of office supplies for cash.\nMarch 10 – Provided delivery services for Tk. 240,000, receiving Tk. 180,000 cash and the balance on account.\nMarch 13 – Paid Tk. 24,000 for a 12-month insurance policy.\nMarch 15 – Purchased additional office equipment worth Tk. 40,000, paying Tk. 28,000 cash and the balance on account.\nMarch 18 – Hired a manager at a salary of Tk. 18,000 per month effective from April 1.\nMarch 21 – Received an advertising bill from Metro Media Ltd. amounting to Tk. 4,500. Payment will be made later.\nMarch 25 – Paid employees' salaries of Tk. 32,000 in cash.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Summarize the above transactions by journalizing them.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Construct the ledger account for Accounts Payable",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Mr. Rahul started his Consulting Firm, Rahul Consulting Firm, on May 1, 2025. The trial balance at 31 July 2025 is as follows:\nRahul Consulting Firm\nTrial Balance\n31 July 2025\n\n| Account Title | Debit (Tk) | Credit (Tk) |\n| :--- | :--- | :--- |\n| Cash | 1,50,000 | |\n| Accounts Receivable | 35,000 | |\n| Supplies | 14,000 | |\n| Prepaid Insurance | 24,000 | |\n| Furniture | 60,000 | |\n| Accounts Payable | | 45,000 |\n| Unearned Service Revenue | | 35,000 |\n| Owner's Capital | | 1,10,000 |\n| Service Revenue | | 60,000 |\n| Salaries expense | 20,000 | |\n| Notes payable | | 68,000 |\n| Rent Expense | 15,000 | |\n| Total | 3,18,000 | 3,18,000 |\n\nOther data:\n1. A physical count showed that Tk. 8,000 of supplies remained on hand.\n2. The Insurance policy is for 12 months.\n3. Tk. 12,000 of unearned service revenue remained unearned as of July 31\n4. Annual depreciation on office furniture is Tk. 12000, with no salvage value.\n5. The company performed services worth Tk. 5000 for a client that have not yet been recorded\n6. The interest rate on the note payable is 12%. The note was issued on June 1, 2025.\n\nRequirements:\nAnalyze the accounting data and prepare the necessary adjusting entries for the quarter.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

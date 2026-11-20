@@ -1,0 +1,167 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science and Engineering",
+    "examTitle": "Final Examination, Summer-2026",
+    "courseCode": "PHY102",
+    "courseTitle": "Physics II",
+    "sectionsAndTeachers": "Level: 1 Term: 3 Batch: 70",
+    "time": "2 Hour",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "List down the observations of Rutherford's Gold Foil Experiment.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Using a suitable diagram, describe how a chain reaction occurs in a radioactive material.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Write down difference between inertial and non-inertial frame of reference.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "Review the fundamental concept of the Compton Effect with a suitable diagram.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "e",
+          "text": "Describe why an electron cannot stay inside the nucleus",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "A satellite's hydrogen sensor detects an electron in the third Bohr orbit of a hydrogen atom. As the calibration engineer, derive the expression for the radius of the orbit and determine its numerical value.",
+          "displayMath": null,
+          "marks": "3+1",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "As a medical imaging technician, you need to estimate the usable lifetime of a radioactive tracer before performing a diagnostic scan. Starting from the radioactive decay law, interpret the expression for the half-life of the radioactive tracer.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "A particle accelerator researcher observes that particles lose mass during high-energy collisions while releasing energy. Demonstrate Einstein's mass-energy equivalence equation.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "d",
+          "text": "A company is testing a photoelectric sensor for an automatic door system. Explain the photoelectric effect, explain its significance and experimental observations and sketch the graph of stopping potential versus frequency.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Apply: (i) the mass defect, (ii) the binding energy, and (iii) the binding energy per nucleon of a calcium (Ca) nucleus. Express the mass defect in amu and the binding energy in MeV, eV, and joules. Mass of a proton = 1.00728 amu, mass of a neutron = 1.00876 amu, and 1 amu = 931 MeV",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "The decay constants of four radioactive elements A, B, C, and D, are 0.125 d⁻¹, 0.200 d⁻¹, 0.300 d⁻¹, and 0.400 d⁻¹, respectively. (i) Calculate the mean life of element D. (ii) Utilize will the time required for 77% decay be the same for all four elements? Justify your answer with appropriate mathematical analysis. (iii) Arrange the four elements in ascending order of their mean lives.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "A spacecraft has a proper length of 2.5 km and a rest mass of 8.0 × 10⁴ kg. It moves with a velocity of 1.8 × 10⁸ m s⁻¹ relative to an observer on Earth. (i) Estimate the Lorentz factor (γ) of the spacecraft. (ii) Determine the contracted length of the spacecraft as measured by the Earth observer. (iii) Calculate the relativistic mass of the spacecraft. (iv) If the velocity of the spacecraft is increased to 2.4 × 10⁸ m s⁻¹, determine its new relativistic mass.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "d",
+          "text": "Due to collision of X-ray photon of initial frequency 5.0×10¹⁹ Hz collides with a stationary electron in a target material. After the collision, the photon is scattered through an angle of 60°. Measure the frequency of the scattered photon.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "e",
+          "text": "The radius of a hydrogen atom is found to be 8.48 × 10⁻⁸ m. Using Bohr's model, demonstrate:(i) the principal quantum number, (ii) the energy of the electron in that orbit. Here, a₀= 0.53Å and E₁= - 13.6 eV.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

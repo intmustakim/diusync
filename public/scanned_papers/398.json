@@ -1,0 +1,147 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Midterm Examination, Spring 2026",
+    "courseCode": "CSE311",
+    "courseTitle": "Database Management System",
+    "sectionsAndTeachers": "Level: 3 Term: 1 Batch: 66",
+    "time": "01:30 Hrs",
+    "marks": "25",
+    "answerAll": "Answer ALL Question",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "In an online ticket booking system, two users attempt to reserve the last available seat at the same time and both receive successful booking confirmations. Later, after a sudden power failure, the system restarts and some of the confirmed bookings are no longer found in the database.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Describe the disadvantages of the conventional flat file system?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Analyze the given scenario and explain which ACID properties are violated, providing clear justification for each.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "A national Environmental Protection Authority operates an integrated information system to monitor and manage environmental pollution across the country. The authority oversees multiple Regions and each Region contains several Monitoring Zones. Within each Monitoring Zone, multiple Sensor Stations are installed to collect environmental data such as air quality, water quality, noise levels, and temperature at regular time intervals. Each Sensor Station is equipped with multiple Sensors, where each Sensor measures a specific environmental parameter. Sensor readings are time-stamped and must be stored historically for trend analysis. Environmental Inspection Teams are assigned to Monitoring Zones and may conduct field inspections that result in inspection reports. Industries located within Monitoring Zones are required to comply with environmental regulations, and violations may be recorded against an industry based on sensor data or inspection findings. Regulatory actions such as warnings, fines, or shutdown orders may be issued, and the system must maintain a complete history of violations, inspections, and enforcement actions for legal and policy analysis.\n\nDraw a complete ER diagram for the system. Include:\n• entities, attributes (mark key attributes),\n• relationship types,\n• cardinality and participation constraints,\n• any weak entity (if applicable).",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO1",
+          "hasFigure": true,
+          "figureDescription": "ER diagram description for environmental monitoring system"
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Convert the above ER diagram into a relational database schema. Be certain to indicate primary keys and Foreign keys.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "ER diagram provided for conversion"
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Construct SQL queries for the following questions using the given Schema.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO2",
+          "hasFigure": true,
+          "figureDescription": "Relational schema diagram for Match_schedule, Teams, Tournaments, and Players"
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Show the Tournament_id and Tournament_name of those tournaments that have prize money of more than 20 million USD.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Show the details of players from Brazil or Argentina.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "Show details of those players who are getting paid more than 10 million dollars and less than 20 million dollars",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "d",
+          "text": "Show the average salary of the players from every country.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "e",
+          "text": "Using a sub-query, show the details of the highest-paid player in Real Madrid.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "f",
+          "text": "Using a sub-query, find the name of the team that got the highest number of wins in the \"UEFA Champions League.\"",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

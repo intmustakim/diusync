@@ -1,0 +1,107 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computing and Information System",
+    "examTitle": "Final Examination, Summer-2026",
+    "courseCode": "CIS122",
+    "courseTitle": "Data Structure",
+    "sectionsAndTeachers": "Level: 1 Term: 2",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Suppose an array M contains 15 elements. Draw a flowchart to insert the value 200 at the 8th position of array M (using an appropriate array structure).",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "A web browser maintains the history of visited pages using a stack. A user visits the following pages in order: Home $\\rightarrow$ Profile $\\rightarrow$ Courses $\\rightarrow$ Results $\\rightarrow$ Payment. The user then presses the Back button three times. I. Show the stack after each Back operation. II. Which page will be displayed after the third Back operation?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "A simple queue has a size/capacity of 5 (index starts from 0) and currently contains two elements: 30 and 40, where F = 1 and R = 2. After inserting 50, 60, and 70, what will be the new values of F and R? Next, delete two elements from the queue and then insert 80 and 90. Show the sequence of steps with necessary diagrams, including the values of F and R at each stage. [F = Front, R = Rear]",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "Consider the following unsorted array: A = [17, 42, 9, 31, 65, 23, 50, 11]. Apply the linear search technique, what would be the result if the search value were 80?",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "e",
+          "text": "Develop pseudocode to calculate the summation of all float values stored in the given linked list (refer to Figure 01). Here, ZZ = your assigned float value, which will be within the range of 60.2 to 98.7.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Figure 01: One way single linked list"
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Suppose you randomly select 7 distinct positive integers between 50 and 240 (inclusive). The first, second, fourth, fifth, and seventh numbers are 110, 60, 90, 156, and 85, respectively. Note that there are only three numbers greater than 100. Based on this information, draw the Binary Search Tree (BST) and explain how binary search is applicable to find the fourth number?",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Calculate the minimum travel distance from Kuthibari to Ahsan Manzil in the following diagram (refer to Figure 02). Also, identify the corresponding shortest path.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "Figure 02: Different historical places with their corresponding traveling distance."
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "If Breadth-First Search (BFS) starts from vertex 4 in the following graph (refer to Figure 03), what will be the sequence of vertices visited?",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Figure 03: Undirected graph"
+        }
+      ]
+    }
+  ]
+}

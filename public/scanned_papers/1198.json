@@ -1,0 +1,97 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Information Technology & Management",
+    "examTitle": "Final Examination, Fall-2025",
+    "courseCode": "ITM 102",
+    "courseTitle": "Principles of Management",
+    "sectionsAndTeachers": "Level: 1 Term: 1 Section: A Instructor: DAR",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer all the questions",
+    "instructions": "A) Answer all the Questions. [at right side the allocated marks and corresponding course outcomes are indicated] B) During the exam you are not allowed to leave the exam hall to have water or restroom, but if you finish early, you may leave the hall submitting the script. C) Do not keep your mobile phone or digital watch in your bag during the exam and keep all your belongings in a secure place. D) Be respectful to the Exam ethics. Use own Stationary."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Burger King, a global fast-food brand operating in Bangladesh, plans to open new outlets in cities like Rajshahi, Cumilla, and Sylhet. At the same time, the company must maintain the same high-quality food and service standards currently seen in its Dhaka and Chattogram stores. a) Identify key organizational plans that will support this expansion and explain how different levels of management can contribute to growth without reducing service quality.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CLO-3 L-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a, b",
+          "text": "YELLOW, a leading clothing brand in Bangladesh, plans to expand its operations by opening new outlets in Khulna and Cumilla. However, the company is encountering internal challenges during the goal-setting process for these new outlets. a) Identify and explain three major internal barriers that YELLOW may face while setting goals for its expansion. b) For each barrier, recommend realistic managerial solutions that could help the company overcome these challenges.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO-3 L-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "A mid-sized Bangladeshi apparel company is struggling to effectively manage its workforce. The management realizes that proper Human Resource Management (HRM) practices are crucial to improve employee performance, satisfaction, and retention. a) Explain the four basic functions of HRM and discuss how each function contributes to achieving organizational goals.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3 L-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Aarang plans to fill several managerial and supervisory positions. The HR department is considering using internal sources of recruitment to promote existing employees rather than hiring externally. a) Identify and explain the main internal sources of recruitment that the company can use.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3 L-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "List five common biases and mistakes that can occur during decision-making and explain each one with an example.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2 L-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "6",
+          "subNum": null,
+          "text": "How program decision is differ from non-programmed decision, provide two examples for both.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3 L-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "7",
+          "subNum": null,
+          "text": "Interpret the theoretical foundation of the Big Five Personality Traits and explain the significance of each dimension.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3 L-2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

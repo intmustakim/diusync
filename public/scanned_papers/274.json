@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Nutrition and Food Engineering",
+    "examTitle": "Midterm Examination Summer 2026",
+    "courseCode": "0531-1103",
+    "courseTitle": "Physical, Inorganic and Analytical Chemistry",
+    "sectionsAndTeachers": "Level and Term: L-1, T-1 Section: 262 All Course Teacher Initials: DNU, DAMR, DFR, SKP",
+    "time": "1 hour 30 minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": "Maintaining the order of the questions is highly encouraged"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Write down the symbol of all alkali and alkaline-earth metals.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1,PLO1,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Explain how i) ionization energy ii) electronegativity and iii) atomic radius changes across Group-3 in periodic table?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1,PLO1,C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Write down the electronic configuration of the following elements: (i) Cu (ii) Fe",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1,PLO1,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "What are isotopes, isobars, and isotones? Give an example for each of them.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1,PLO1,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "What are the characteristics of Ionic Bond?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1,PLO1,C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Find out the types and chemical bond from following compound (a) $NH_4^+$ (b) $CO$ (c) $H_2O..H_2O$ (d) $O_3$ (e) $NH_3$ (f) $MgCl_2$",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3,PLO2,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "How many molecules are present in 25g of $H_2SO_4$.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2,PLO1,C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "A 200mL solution has 30g substance dissolved in it, and its molarity is 0.5. What is the molecular mass of the solute in the solution?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2,PLO1,C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Determine the Oxidation State of the central atom of the following compounds: i) P in $NaPO_3$ (ii) B in $NaBH_4$ (iii) Cr in $K_2Cr_2O_7$ (iv) P in $H_3PO_4$",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2,PLO1,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Find out the percentage composition of Na, H, C, O from $NaHCO_3$.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2,PLO1,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

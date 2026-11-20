@@ -1,0 +1,132 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Term Final Examination, Spring - 2025",
+    "courseCode": "0714-311",
+    "courseTitle": "Communication Engineering",
+    "sectionsAndTeachers": "Section: A,B,C,D | Level-Term: L2-T2 | Teacher's Initial: FHT",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer all Questions",
+    "instructions": "CO's represents one of the learning outcomes of the course. Figures on the right hand side indicate marks allocated for that question."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Sketch DSB signal $\\phi_{AM}(t)$ for modulation indices of $\\mu = 0.5$ and $1$, when $m(t)=B \\cos \\omega_m t$. This case is referred to as tone modulation because the modulating signal is a pure sinusoid (or tone).",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Explain the details of rectifier detection of AM demodulation.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Sketch FM and PM wave for the modulating signal $m(t)$ shown in following Fig.1. The constant $k_f$ and $k_p$ are $2\\pi \\times 10^5$ and $10\\pi$ respectively, and the carrier frequency is $100$ MHz.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2, C3",
+          "hasFigure": true,
+          "figureDescription": "A triangular wave $m(t)$ oscillating between $4$ and $-4$ with a period segment of $4 \\times 10^{-4}$."
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "An FM signal has a frequency deviation of $5$ kHz and a modulating frequency of $1$ kHz. Calculate the modulation index and comment on whether the modulation is narrowband or wideband.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO2, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Define pulse amplitude modulation (PAM). Illustrate with an example how an analog signal is converted into a digital signal using PCM.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Classify the sampling technique.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Determine the peak frequency deviation of a BFSK signal with a mark frequency of $51$ kHz and space frequency of $55$ kHz, input bit rate of $2$ kbps.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Determine the baud necessary to pass a $10$ kbps binary signal using amplitude shift keying.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "c",
+          "text": "Given the data signal $010011101101$ and a sinusoidal carrier, sketch the corresponding ASK, FSK, and BPSK signals.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Explain the mechanism behind Frequency Division Multiplexing (FDM) that allows multiple signals to share a communication channel and be individually recovered.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Describe the process of asynchronous TDM and how it differs from synchronous TDM.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

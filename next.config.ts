@@ -18,12 +18,47 @@ const withPWA = require("@ducanh2912/next-pwa").default({
     disableDevLogs: true,
     runtimeCaching: [
       {
+        urlPattern: /\/_next\/static\/.*/i,
+        handler: 'CacheFirst',
+        options: {
+          cacheName: 'next-static-resources',
+          expiration: {
+            maxEntries: 120,
+            maxAgeSeconds: 30 * 24 * 60 * 60,
+          },
+        },
+      },
+      {
+        urlPattern: /^https:\/\/fonts\.(?:googleapis|gstatic)\.com\/.*/i,
+        handler: 'CacheFirst',
+        options: {
+          cacheName: 'google-fonts-cache',
+          expiration: {
+            maxEntries: 30,
+            maxAgeSeconds: 365 * 24 * 60 * 60,
+          },
+        },
+      },
+      {
+        urlPattern: /\.(?:png|jpg|jpeg|svg|gif|webp|ico|woff2?)$/i,
+        handler: 'StaleWhileRevalidate',
+        options: {
+          cacheName: 'static-media-cache',
+          expiration: {
+            maxEntries: 100,
+            maxAgeSeconds: 14 * 24 * 60 * 60,
+          },
+        },
+      },
+      {
         urlPattern: /^https?.*/,
         handler: 'NetworkFirst',
         options: {
           cacheName: 'offlineCache',
+          networkTimeoutSeconds: 3,
           expiration: {
             maxEntries: 200,
+            maxAgeSeconds: 7 * 24 * 60 * 60,
           },
         },
       },
@@ -32,6 +67,8 @@ const withPWA = require("@ducanh2912/next-pwa").default({
 });
 
 const nextConfig: NextConfig = {
+  productionBrowserSourceMaps: false,
+  poweredByHeader: false,
   typescript: {
     ignoreBuildErrors: false,
   },
@@ -51,11 +88,45 @@ const nextConfig: NextConfig = {
       }
     ],
   },
+  serverExternalPackages: ['@napi-rs/canvas', 'sharp', 'pdfjs-dist'],
+  experimental: {
+    proxyClientMaxBodySize: '100mb',
+    serverActions: {
+      bodySizeLimit: '100mb',
+    },
+  },
   turbopack: {},
+  async redirects() {
+    return [
+      {
+        source: '/questionbank',
+        destination: '/handnotes',
+        permanent: false,
+      },
+      {
+        source: '/questions',
+        destination: '/handnotes',
+        permanent: false,
+      },
+    ];
+  },
   async headers() {
     return [
       {
         source: '/api/questionbank/file/:path*',
+        headers: [
+          {
+            key: 'X-Frame-Options',
+            value: 'SAMEORIGIN',
+          },
+          {
+            key: 'Content-Security-Policy',
+            value: "frame-ancestors 'self'",
+          },
+        ],
+      },
+      {
+        source: '/api/notes/stream/:path*',
         headers: [
           {
             key: 'X-Frame-Options',
@@ -83,8 +154,20 @@ const nextConfig: NextConfig = {
             value: 'strict-origin-when-cross-origin',
           },
           {
+            key: 'X-XSS-Protection',
+            value: '1; mode=block',
+          },
+          {
+            key: 'Permissions-Policy',
+            value: 'camera=(), microphone=(), geolocation=(), browsing-topics=(), payment=()',
+          },
+          {
             key: 'Strict-Transport-Security',
             value: 'max-age=63072000; includeSubDomains; preload',
+          },
+          {
+            key: 'Content-Security-Policy',
+            value: "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://apis.google.com https://*.google.com https://*.firebaseapp.com https://*.firebaseio.com https://*.firebasedatabase.app https://*.googleapis.com https://www.gstatic.com https://cdn.lordicon.com https://www.googletagmanager.com https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net https://*.adtrafficquality.google; worker-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https: http:; media-src 'self' blob: data:; connect-src 'self' https://apis.google.com https://accounts.google.com https://*.google.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebasedatabase.app wss://*.firebasedatabase.app https://*.googleapis.com https://www.gstatic.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://fcmregistrations.googleapis.com https://firebaseinstallations.googleapis.com https://firebase.googleapis.com https://fcm.googleapis.com https://api.imgbb.com https://webbackend.daffodilvarsity.edu.bd https://faculty.daffodilvarsity.edu.bd https://*.diusync.com https://*.google-analytics.com https://www.googletagmanager.com https://pagead2.googlesyndication.com https://googleads.g.doubleclick.net https://*.adtrafficquality.google; frame-src 'self' https://accounts.google.com https://apis.google.com https://*.google.com https://*.firebaseapp.com https://*.firebaseio.com https://*.firebasedatabase.app https://drive.google.com https://docs.google.com https://www.gstatic.com https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://*.adtrafficquality.google; frame-ancestors 'self'; object-src 'none'; base-uri 'self'; form-action 'self';",
           },
         ],
       },

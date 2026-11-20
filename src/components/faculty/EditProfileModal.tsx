@@ -3,8 +3,9 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Teacher } from "@/lib/types";
 import { db } from "@/lib/firebase";
 import { ref, update } from "firebase/database";
-import { X, Upload, Loader2, Save, Image as ImageIcon } from "lucide-react";
+import { X, Upload, Loader2, Save, Image as ImageIcon, Crop as CropIcon } from "lucide-react";
 import { uploadImageSafe } from "@/lib/image-upload";
+import { ImageCropperModal } from "@/components/ui/ImageCropperModal";
 
 interface EditProfileModalProps {
   isOpen: boolean;
@@ -19,13 +20,36 @@ export default function EditProfileModal({ isOpen, onClose, faculty }: EditProfi
   const [imageUrl, setImageUrl] = useState(faculty.imageUrl || "");
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+  const [cropperOpen, setCropperOpen] = useState(false);
+  const [pendingCropFile, setPendingCropFile] = useState<File | null>(null);
+  const [cropSrc, setCropSrc] = useState<string | null>(null);
+
+  const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
+    if (!file.type.startsWith("image/")) {
+      alert("Please select a valid image file.");
+      return;
+    }
+
+    setPendingCropFile(file);
+    setCropSrc(null);
+    setCropperOpen(true);
+    e.target.value = "";
+  };
+
+  const handleCropExisting = () => {
+    if (!imageUrl) return;
+    setPendingCropFile(null);
+    setCropSrc(imageUrl);
+    setCropperOpen(true);
+  };
+
+  const handleCropComplete = async (croppedFile: File) => {
+    setIsUploading(true);
     try {
-      setIsUploading(true);
-      const res = await uploadImageSafe(file);
+      const res = await uploadImageSafe(croppedFile);
       if (res.success && res.url) {
         setImageUrl(res.url);
       } else {
@@ -36,6 +60,8 @@ export default function EditProfileModal({ isOpen, onClose, faculty }: EditProfi
       alert("Error uploading image.");
     } finally {
       setIsUploading(false);
+      setPendingCropFile(null);
+      setCropSrc(null);
     }
   };
 
@@ -139,19 +165,39 @@ export default function EditProfileModal({ isOpen, onClose, faculty }: EditProfi
                         type="file" 
                         accept="image/*"
                         ref={fileInputRef}
-                        onChange={handleImageUpload}
+                        onChange={handleFileSelect}
                         className="hidden"
                       />
-                      <button
-                        onClick={() => fileInputRef.current?.click()}
-                        disabled={isUploading}
-                        className="flex items-center gap-2 bg-secondary text-secondary-foreground px-4 py-2 rounded-xl font-bold hover:bg-secondary/80 transition-colors disabled:opacity-50"
-                      >
-                        <Upload className="w-4 h-4" />
-                        {imageUrl ? "Change Image" : "Upload Image"}
-                      </button>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => fileInputRef.current?.click()}
+                          disabled={isUploading}
+                          className="flex items-center gap-2 bg-secondary text-secondary-foreground px-4 py-2 rounded-xl text-xs font-bold hover:bg-secondary/80 transition-colors disabled:opacity-50"
+                        >
+                          {isUploading ? (
+                            <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                          ) : (
+                            <Upload className="w-3.5 h-3.5" />
+                          )}
+                          {imageUrl ? "Change Image" : "Upload Image"}
+                        </button>
+
+                        {imageUrl && (
+                          <button
+                            type="button"
+                            onClick={handleCropExisting}
+                            disabled={isUploading}
+                            className="flex items-center gap-1.5 bg-card border border-border text-foreground px-3 py-2 rounded-xl text-xs font-bold hover:bg-muted transition-colors disabled:opacity-50"
+                            title="Crop and adjust photo in 1:1 ratio"
+                          >
+                            <CropIcon className="w-3.5 h-3.5 text-emerald-400" />
+                            Crop 1:1
+                          </button>
+                        )}
+                      </div>
                       <p className="text-xs text-muted-foreground mt-2">
-                        Upload a square image (JPG, PNG). Max size 5MB. Hosted securely on ImgBB.
+                        1:1 Square crop with zoom and rotate controls. Hosted on ImgBB.
                       </p>
                     </div>
                   </div>
@@ -170,6 +216,20 @@ export default function EditProfileModal({ isOpen, onClose, faculty }: EditProfi
               </div>
             </motion.div>
           </div>
+
+          <ImageCropperModal
+            isOpen={cropperOpen}
+            onClose={() => {
+              setCropperOpen(false);
+              setPendingCropFile(null);
+              setCropSrc(null);
+            }}
+            imageFile={pendingCropFile}
+            imageSrc={cropSrc}
+            onCropComplete={handleCropComplete}
+            circularMaskDefault={false}
+            title="Crop Faculty Portrait (1:1 Ratio)"
+          />
         </>
       )}
     </AnimatePresence>

@@ -1,0 +1,92 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Summer-2026",
+    "courseCode": "SE 411",
+    "courseTitle": "Software Project Management & Documentation",
+    "sectionsAndTeachers": "Batch 44 (A, B, C, D, E, F, G, H, I) Teachers: MKS, HM, FF & KNA",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Defend your reasons following a SWOT analysis whether the project in Case Study should be taken or not as potential for development.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO-4 Level 5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "To make the given (case study) project successful, prescribe potential stakeholders' management strategies according to their power and interest.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-4 Level 5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Explain a brief plan for motivating your team so that your project become successful?",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO-3 Level 6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Outline a communication management plan taking all information given in the case study.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CLO-3 Level 6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "The project requires cloud infrastructure for data storage and AI processing. Three procurement options are available as follows: prescribe the best option.",
+          "displayMath": "Option | Initial Cost | Monthly Cost | Maintenance | Salvage Value\nBuy Dedicated Servers | $110,000 | $3,000 | Included | $45,000\nLease Cloud Platform | $0 | $16,000 | Included | None\nHybrid Solution | $50,000 | $10,000 | $1,000/month | $15,000",
+          "marks": "5",
+          "clo": "CLO-3 Level 6",
+          "hasFigure": true,
+          "figureDescription": "Table showing procurement options for cloud infrastructure"
+        },
+        {
+          "mainNum": "2",
+          "subNum": "d. i.",
+          "text": "Specify 5 negative and 1 positive risks which are associated to this given project. Risks must be specified with relevant reasons.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO-3 Level 6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "d. ii.",
+          "text": "Prescribe responses for all risks with realistic facts as you are the project manager.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO-3 Level 6",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

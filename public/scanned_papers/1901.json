@@ -1,0 +1,112 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Agriculture Sciences",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Mid-term Examination, Fall 2026",
+    "courseCode": "0811-1101",
+    "courseTitle": "Agronomy-I (Principles of Agronomy)",
+    "sectionsAndTeachers": "Level and Term: 1-1, Section: 263 (A, B, C, D), Teacher Initial: MTA",
+    "time": "1 hour and 30 minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": "Split answering is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define Agronomy and Agriculture.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO2 C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Explain the Principles of Agronomy.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO2 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "What is Crop?",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CLO1, PLO2 C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Classify crops based on the agronomic uses, season and life cycle with examples.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO1, PLO2 C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Write the names and numbers of five Agro-Ecological Zones (AEZs) of Bangladesh, with their locations and the crops suitable for each.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO1, PLO2 C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Answer the following short notes: a. Shelling, Ginning b. Green Revolution c. Cropping Pattern",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO2, PLO2 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Define crop growth.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CLO2, PLO2 C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Name the major physiological growth stages of a crop plant.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2, PLO2 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "c",
+          "text": "What are the key factors that influence crop production?",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CLO2, PLO2 C2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "CT-1",
+    "courseCode": "CSE 431",
+    "courseTitle": "Machine Learning (Sec-C)",
+    "sectionsAndTeachers": null,
+    "time": "40Mins",
+    "marks": "15",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "A university wants to predict whether a student will pass (1) or fail (0) a final examination based on two factors: Study Hours per Week and Attendance Percentage. The following training data are collected: \n\n| Student | Study Hours ($X_1$) | Attendance % ($X_2$) | Pass ($Y$) |\n| :--- | :--- | :--- | :--- |\n| S1 | 2 | 55 | 0 |\n| S2 | 3 | 60 | 0 |\n| S3 | 4 | 65 | 0 |\n| S4 | 5 | 70 | 1 |\n| S5 | 6 | 75 | 1 |\n| S6 | 7 | 80 | 1 |\n| S7 | 8 | 85 | 1 |\n| S8 | 9 | 90 | 1 |\n\nCalculate the value of $z$ and the probability of passing for a student who studies 4 hours/week and has 65% attendance. Using a classification threshold of 0.5, determine whether the student is predicted to Pass or Fail. Calculate the probability of passing for a student who studies 7 hours/week and has 80% attendance.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Table containing student data with Study Hours, Attendance %, and Pass status."
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Define Outcome-Based Education (OBE).",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Differentiate between Program Educational Objectives (PEOs), Program Outcomes (POs), and Course Outcomes (COs).",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "A student obtains 6 marks out of 12 marks in assessment items mapped to CO1. Calculate the CO1 attainment percentage. Determine whether CO1 is attained if the attainment threshold is 50%.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "What is a Complex Engineering Problem (CEP)?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "6",
+          "subNum": null,
+          "text": "List the six cognitive levels of Bloom's Taxonomy in order from lower-order",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

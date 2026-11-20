@@ -1,0 +1,97 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Summer-2026",
+    "courseCode": "DS421",
+    "courseTitle": "Machine Learning Driven Data Analysis I",
+    "sectionsAndTeachers": "Sections & Teachers: A, B, C [FA]",
+    "time": "1:30 Hours",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "A football analytics company wants to build a machine learning model to estimate Cristiano Ronaldo's match rating from the number of shots on target he makes during a match. The model follows a simple linear regression equation, $\\hat{y} = mx$, where $m$ is the model parameter. The model is trained using Stochastic Gradient Descent (SGD) with a learning rate of $\\alpha = 0.05$, and the initial value of the weight is $m = 1.2$. The training data collected from different matches of Ronaldo is given below:",
+          "displayMath": "\\begin{array}{|c|c|} \\hline \\text{Shots on Target (x)} & \\text{Ronaldo's Match Rating (y)} \\\\ \\hline 2 & 5.8 \\\\ \\hline 3 & 6.9 \\\\ \\hline 5 & 8.1 \\\\ \\hline 6 & 9.0 \\\\ \\hline \\end{array}",
+          "marks": "5+5=10",
+          "clo": "CO-1 Level-5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Using this dataset, estimate the predicted match rating $\\hat{y}$ and determine the squared error for each training sample sequentially. Then update the weight ($m$) using SGD after each sample and determine the final updated value of ($m$) after completing one full epoch over the dataset.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Explain how SGD helps train this Ronaldo rating prediction model. Discuss the importance of the learning rate and compare SGD with Batch Gradient Descent in terms of training speed, update behavior, and performance. Finally, mention one advantage and one limitation of SGD for football analytics applications.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "A football analytics team is studying the performance of FIFA World Cup winning teams and wants to reduce the number of performance variables before building a machine learning model for team performance analysis. Because some features are strongly correlated, the analyst uses Principal Component Analysis (PCA) to transform the data into a lower-dimensional space while preserving the maximum possible information. The analyst selects the following two features for three World Cup-winning teams:\n• $x_1$: Average number of goals scored per match\n• $x_2$: Average number of shots on target per match\nThe dataset is given below:",
+          "displayMath": "\\begin{array}{|c|c|c|} \\hline \\text{Team} & \\text{Goals per Match (x}_1) & \\text{Shots on Target per Match (x}_2) \\\\ \\hline \\text{T1} & 2 & 3 \\\\ \\hline \\text{T2} & 4 & 7 \\\\ \\hline \\text{T3} & 7 & 12 \\\\ \\hline \\end{array}",
+          "marks": "10",
+          "clo": "CO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Apply Principal Component Analysis (PCA) to the given FIFA World Cup winner dataset and determine the transformed dataset in reduced-dimensional form. Show all necessary mathematical steps and obtain the final principal component representation of the World Cup teams' performance data. Also briefly explain how PCA reduces dimensionality while preserving the most significant variance in football performance analysis.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "A sports analytics company develops an Artificial Neural Network (ANN) model to predict whether a football player should be selected for a FIFA World Cup starting lineup based on performance statistics. After using the system for some time, analysts notice that players from less globally recognized football teams are less likely to be recommended by the model than players from top-ranked football nations, even when both groups show similar match performance data.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-3 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Analyze the fairness, ethical, and societal issues that may arise from this ANN model. Identify possible sources of bias in the system and suggest two measures that can be implemented to improve fairness and ensure more reliable model outcomes.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

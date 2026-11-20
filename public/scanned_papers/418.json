@@ -1,0 +1,77 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science and Information Technology",
+    "department": "Department of Computing and Information System",
+    "examTitle": "Midterm Examination, Fall 2025",
+    "courseCode": "FIN-232",
+    "courseTitle": "Financial Management System",
+    "sectionsAndTeachers": "Section: 20_A / 20_B, Teacher's Initial: JM",
+    "time": "1:30 Hours",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "BrightStar Ltd. requires Tk 12 lakhs to meet its short-term working capital needs. It is considering the following financing options:\n\nA. The company can purchase raw materials costing Tk 12 lakhs on trade credit terms 3/10, Net 40.\nB. The company can issue commercial paper with a face value of Tk 1,000, selling it at Tk 950 for 120 days.\nC. The company can borrow Tk 12 lakhs from Sunrise Bank for 120 days at an annual interest rate of 11%, on a collected basis. The bank requires a 5% compensating balance.\n\nCalculate the effective cost of each alternative. Also, find the financing option should BrightStar Ltd. choose? Explain why.",
+          "displayMath": null,
+          "marks": "1+1+2+1=5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Rumana wants to save for her daughter's college tuition in 15 years, which will cost $50,000. She plans to deposit $2,500 at the beginning of each year into a savings account earning 7% p.a. compounded annually. Will she reach her goal?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "The Sunshine Company wants to purchase new equipment worth $75,000 in 6 years. They decide to make equal annual payments into a fund earning 10% p.a. compounded annually. Find the annual payment.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Taslima wants to save TK 1,000,000 over 20 years for retirement. She deposits equal amounts at the end of each year into a fund earning 5% p.a. compounded annually. How much must she deposit annually?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "Case: The Goal Dilemma\nRahim Ltd. is a growing manufacturing company. The management is debating whether the company should focus on increasing short-term profits or maximizing the long-term value of shareholders.\nQuestions:\na) Explain the difference between profit maximization and wealth maximization.\nb) Which goal should Rahim Ltd. pursue and why?\nc) How could the financial manager align the company's operations with this goal?",
+          "displayMath": null,
+          "marks": "2.5+2.5=5",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Final Examination Summer 2026",
+    "courseCode": "0512-1101",
+    "courseTitle": "Introduction to Genetic Engineering and Biotechnology",
+    "sectionsAndTeachers": "Level and Term: L1, T1; Section: 262 A; Course Teacher Initials: DNH",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Briefly describe the major biotechnological methods used in crop production with suitable examples.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO1, PLO2, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Evaluate the potential scopes and concerns of biotechnology in modern agriculture.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO2, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "How can plant genes be genetically modified? Discuss the major tools used in plant gene modification.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO1, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "What is plant tissue culture? Briefly describe the steps of plant tissue culture with its major applications.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO2, PLO1, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "State the approaches of genetic manipulation of animals. Write a short note on Dolly.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Explain the concept of blood substitutes and outline their major types.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO2, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "Discuss the major advantages of animal biotechnology.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "What is enzymology? Briefly discuss the nature of enzymes.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Describe the technology used for enzyme production, including the major steps involved.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "c",
+          "text": "Discuss the major industrial applications of enzymes with suitable examples.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "What is a biosensor? Explain its working principle and major applications.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Define biosafety? State the different biosafety levels and their major characteristics.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "c",
+          "text": "How do bioremediation and phytoremediation help in environmental pollution control?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

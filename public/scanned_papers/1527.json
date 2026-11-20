@@ -1,0 +1,112 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science and Engineering",
+    "examTitle": "Midterm Examination, Semester: Spring - 2022",
+    "courseCode": "CSE 131 (DAY)",
+    "courseTitle": "Discrete Mathematics",
+    "sectionsAndTeachers": "Section: All, Course Teachers: All",
+    "time": "1.5 hours",
+    "marks": "25",
+    "answerAll": "[Answer all of the following questions. You must answer parts of a question sequentially.]",
+    "instructions": "[The figure in a square brace at the right side of a question indicates the marks allocated to the questions. The symbols and notations used to carry their usual meanings.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "He who doesn't work hard is lazy. Some lazy people are rich. Therefore, someone who works hard is not rich. Verify whether the argument is valid or not?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Assume $g: R \\to R$ is defined by $g(x) = 1 - x^2$. Determine whether $g$ is a bijection (explain your reasoning). Here $R$ represents the set of all real numbers.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "By using the rules of logical equivalences show that the compound propositions $(p \\land (\\neg(\\neg p \\lor q))) \\lor (p \\land q)$ and $p$ are logically equivalent.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Negate \"Some integer $x$ is positive and all integers $y$ are negative.\" And represent both the sentences using predicates and quantifiers.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Let $A$, $B$ and $C$ the set of factors of 30, 40 and 100 respectably and the union set consists of all these factors. Draw a Venn diagram and answer the following questions:\ni) $|A \\cap B \\cap C| = ?$\nii) $P((A \\cup C) - B) = ?$\niii) $(A - C) \\times (C - A) = ?$",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Use a membership table to show that $A \\oplus B = (A - B) \\cup (B - A)$",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Determine whether this argument is valid:\nLynn works part-time or full-time. If Lynn does not play on the team, then she does not work part-time. If Lynn plays on the team, she is busy. Lynn does not work full-time. Therefore, Lynn is busy.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Find the DNF of compound proposition $p \\leftrightarrow (q \\land \\neg r)$",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "Using Mathematical Induction prove for any natural number $n$ that:",
+          "displayMath": "2^2 + 5^2 + 8^2 + \\dots + (3n - 1)^2 = \\frac{1}{2}n(6n^2 + 3n - 1)",
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

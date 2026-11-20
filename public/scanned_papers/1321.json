@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Final Examination Spring 2026",
+    "courseCode": "0512-2107",
+    "courseTitle": "Metabolism",
+    "sectionsAndTeachers": "Section: 251 (A+B), Course Teacher Initials: DMI & DEH",
+    "time": "02 Hours",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Briefly describe the significance of protein metabolism. Discuss the outline of amino acid oxidative deamination process.",
+          "displayMath": null,
+          "marks": "5.0",
+          "clo": "CLO2, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Explain the metabolism of amino acids with special reference to the urea cycle",
+          "displayMath": null,
+          "marks": "3.0",
+          "clo": "CLO2, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Discuss the fatty acid biosynthesis pathways with a diagram.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO2, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Explain the triglyceride biosynthesis pathways with diagram. Briefly describe the application of triglyceride biosynthesis pathway.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO2, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "What are the differences between glucogenic amino acids and ketogenic amino acids? Explain the key regulation mechanisms of amino acid metabolism",
+          "displayMath": null,
+          "marks": "5.0",
+          "clo": "CLO2, PLO2, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Explain the key process and mechanisms of amino acid biosynthesis",
+          "displayMath": null,
+          "marks": "3.0",
+          "clo": "CLO2, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Discuss the synthesis of purine and pyrimidine nucleotides with diagram.",
+          "displayMath": null,
+          "marks": "5.0",
+          "clo": "CLO4, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Explain the main metabolic functions of nucleotides.",
+          "displayMath": null,
+          "marks": "3.0",
+          "clo": "CLO4, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "What is meant by mineral metabolism? Explain the metabolism, absorption, transport, and biological roles of Ca.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO2, PLO2, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Describe the metabolic reactions that are regulated by the minerals Mn and Mg.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO2, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

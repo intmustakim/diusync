@@ -1,0 +1,82 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Midterm Examination, Summer 2026",
+    "courseCode": "CSE226",
+    "courseTitle": "Numerical Methods",
+    "sectionsAndTeachers": "Level: 2 Term: 3, Batch: 67",
+    "time": "1:30 hrs.",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Identify the number of significant digits of $1.0 \\times 10^{-6}$, $0.000550$, $010.002$ and $20.0000$ along with the necessary conditions of being significant digits.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Solve $S = \\sqrt{11} + \\sqrt{7} + \\sqrt{5} + \\sqrt{3}$ to 6 significant digits along with the $E_A$, $E_R$, and $E_P$.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Apply false position method to find a real root of $e^x - 4x^2 = 0$ that lies on $(0,1)$ correct to 4 decimal places.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Apply fixed point iteration method to find a real root of $\\cos x - 3x + 3 = 0$ belonging in $(1,2)$ correct to 5 significant digits.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "The population of a town in the last six censuses was recorded as follows:\n\n| Year (x) | 1911 | 1921 | 1931 | 1941 | 1951 | 1961 |\n| :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n| Population in thousands (y) | 12 | 15 | 20 | 27 | 39 | 52 |\n\nDetermine the population for the year 1946.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "A polynomial passes through the following set of points:\n\n| x | 0 | 1 | 2 | 5 |\n| :--- | :--- | :--- | :--- | :--- |\n| f(x) | 2 | 3 | 12 | 147 |\n\nDetermine the polynomial using Lagrange's formula.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -45,6 +45,12 @@ export async function generateMetadata({
         siteName: 'DIU Sync',
         images: [
           {
+            url: 'https://diusync.com/opengraph-image',
+            width: 1200,
+            height: 630,
+            alt: `${courseTitle} ${examType} - DIU Question Bank`,
+          },
+          {
             url: 'https://diusync.com/logo.png',
             width: 1200,
             height: 630,
@@ -57,7 +63,7 @@ export async function generateMetadata({
         card: 'summary_large_image',
         title,
         description,
-        images: ['https://diusync.com/logo.png'],
+        images: ['https://diusync.com/opengraph-image'],
       },
     };
   } catch {

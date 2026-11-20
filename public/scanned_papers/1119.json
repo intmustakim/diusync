@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Midterm Examination Fall 2025",
+    "courseCode": "0611-1209",
+    "courseTitle": "Computer Fundamentals and Computational Biology",
+    "sectionsAndTeachers": "Level and Term: L-1, T-2; Section: 252 (A+B); Course Teacher Initials: DNH",
+    "time": "1 Hour 30 Minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": "Splitting any answer is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Explain the following terms: operating system, programming language and multimedia.",
+          "displayMath": null,
+          "marks": "1.5",
+          "clo": "CLO1, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Write short notes on: types of printers, functions of an operating system, and features of fifth generation computers.",
+          "displayMath": null,
+          "marks": "3.5",
+          "clo": "CLO1, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Describe the role of the CPU and the Motherboard in a computer system.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Discuss on Local Area Network (LAN).",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO2, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Define application software and describe its major categories with examples.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "State the process of choosing the right software for a specific task.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO2, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "List the key components of the MS Word interface.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO1, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Explain how to insert tables, images, and hyperlinks in a Word Document.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO2, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Write the key differences between a computer's RAM and HDD/SSD.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO2, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Describe how hardware and software work together.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

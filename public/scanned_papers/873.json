@@ -1,0 +1,52 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Mid Term Examination, Spring – 2026",
+    "courseCode": "0542 221",
+    "courseTitle": "Probability and Statistics",
+    "sectionsAndTeachers": "Section: A,B,C,D,E | Level-Term: L2-T2 | Teacher's Initial: JA",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": "Answer all of the following questions sequentially.",
+    "instructions": "[The figures in the right-hand margin indicate marks allocated for that question.] [COs represent learning outcomes of the course.] [All the symbols carry their usual meaning.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1.",
+          "subNum": null,
+          "text": "Explain Statistics and provide suitable example where statistical analysis is useful in EEE. Compare between qualitative and quantitative variable with example. Identify each of the following variables “type” and “level of measurements”,\ni) Component ID\nii) Electrical insulation\niii) Current flow\niv) Motor efficiency level",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-1 C(2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2.",
+          "subNum": null,
+          "text": "Two electric motors are tested for their torque output (in Nm) over six trials. The recorded results are:\nMotor X: 40, 55, 65, 50, 70, 85\nMotor Y: 60, 72, 68, 75, 80, 90\ni) Compute the average time for each motor?\nii) Identify which motor has more consistent power output by applying the most appropriate statistical method.",
+          "displayMath": "Table: \n| Motor X | 40 | 55 | 65 | 50 | 70 | 85 |\n| Motor Y | 60 | 72 | 68 | 75 | 80 | 90 |",
+          "marks": "7",
+          "clo": "CO-3 C(3)",
+          "hasFigure": true,
+          "figureDescription": "Table showing torque output for Motor X and Motor Y over six trials."
+        },
+        {
+          "mainNum": "Q3.",
+          "subNum": null,
+          "text": "In an Electrical Power Lab, current values (in amperes, A) were recorded for 12 circuits:\n12, 9, 15, 8, 17, 28, 14, 11, 10, 13, 26, 16\ni) Identify $D_4, P_{70}$ and interpret the results.\nii) Construct Box-whisker plot from the above data.\niii) Discover the shape characteristics of the distribution and select the outliers if have any.\niv) Choose the best measure of central tendency in this case.",
+          "displayMath": null,
+          "marks": "13",
+          "clo": "CO-3 C(3)",
+          "hasFigure": true,
+          "figureDescription": "Table showing current values for 12 circuits."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 480" width="100%" height="100%">
+  <defs>
+    <style>
+      .title-text { font-family: "Times New Roman", Times, serif; font-weight: bold; font-size: 13px; text-anchor: middle; fill: #000; }
+      .axis-label { font-family: "Times New Roman", Times, serif; font-weight: bold; font-size: 10px; fill: #000; }
+      .tick-text { font-family: "Times New Roman", Times, serif; font-weight: bold; font-size: 9px; fill: #000; }
+      .grid-major { stroke: #000000; stroke-width: 1.2; }
+      .grid-medium { stroke: #000000; stroke-width: 0.7; }
+      .grid-subdiv { stroke: #555555; stroke-width: 0.4; stroke-dasharray: 1, 1; }
+      .grid-dot { stroke: #777777; stroke-width: 0.4; stroke-dasharray: 0.5, 1.5; }
+      .data-point { fill: #000000; }
+      .chart-border { stroke: #000000; stroke-width: 2.0; fill: none; }
+    </style>
+  </defs>
+
+  <g transform="translate(40, 20)">
+    <!-- Title -->
+    <text x="310" y="20" class="title-text">Vehicle Speed vs. Stopping Distance</text>
+
+    <!-- Plot Area: Width = 500 (50 units per speed unit, 10 units per minor grid 0.2) 
+                    Height = 350 (7 units per distance unit, 70 units per 10 distance units)
+         Origin (0,0) at graph (0,0) = (110, 380)
+         Top-Right (10,50) = (610, 30)
+    -->
+
+    <!-- Y-axis Label (Rotated) -->
+    <text x="-205" y="62" class="axis-label" transform="rotate(-90)">Stopping Distance (arbitrary units)</text>
+
+    <!-- X-axis Label -->
+    <text x="310" y="415" class="axis-label" text-anchor="middle">Vehicle Speed (arbitrary units)</text>
+
+    <!-- Grid Lines Generation -->
+    <g transform="translate(110, 30)">
+      
+      <!-- SUBDIVISION GRID (Horizontal lines for distance 0 to 50, every 1 unit = 7px) -->
+      <!-- 50 units * 5 subdivisions = 250 fine grid lines -->
+      <!-- We render minor ticks / dashed grid lines -->
+      
+      <!-- Vertical fine dashed lines (Speed: 0 to 10 in steps of 0.2 -> 50 divisions, each 10px) -->
+      <!-- Subdivisions: 5 sub-divisions per 0.2 = every 0.04 = 2px -->
+      
+      <!-- Render background grid lines for high visual fidelity -->
+      <!-- Horizontal fine lines (every 1 unit = 7px) -->
+      <path d="
+        M 0,7 L 500,7 M 0,14 L 500,14 M 0,21 L 500,21 M 0,28 L 500,28 
+        M 0,42 L 500,42 M 0,49 L 500,49 M 0,56 L 500,56 M 0,63 L 500,63 
+        M 0,77 L 500,77 M 0,84 L 500,84 M 0,91 L 500,91 M 0,98 L 500,98 
+        M 0,112 L 500,112 M 0,119 L 500,119 M 0,126 L 500,126 M 0,133 L 500,133 
+        M 0,147 L 500,147 M 0,154 L 500,154 M 0,161 L 500,161 M 0,168 L 500,168 
+        M 0,182 L 500,182 M 0,189 L 500,189 M 0,196 L 500,196 M 0,203 L 500,203 
+        M 0,217 L 500,217 M 0,224 L 500,224 M 0,231 L 500,231 M 0,238 L 500,238 
+        M 0,252 L 500,252 M 0,259 L 500,259 M 0,266 L 500,266 M 0,273 L 500,273 
+        M 0,287 L 500,287 M 0,294 L 500,294 M 0,301 L 500,301 M 0,308 L 500,308 
+        M 0,322 L 500,322 M 0,329 L 500,329 M 0,336 L 500,336 M 0,343 L 500,343 
+      " class="grid-subdiv" />
+
+      <!-- Horizontal medium lines (every 5 units = 35px) -->
+      <path d="
+        M 0,35 L 500,35 M 0,105 L 500,105 M 0,175 L 500,175 
+        M 0,245 L 500,245 M 0,315 L 500,315 
+      " class="grid-medium" />
+
+      <!-- Horizontal major lines (every 10 units = 70px) -->
+      <path d="
+        M 0,0 L 500,0 M 0,70 L 500,70 M 0,140 L 500,140 
+        M 0,210 L 500,210 M 0,280 L 500,280 M 0,350 L 500,350
+      " class="grid-major" />
+
+      <!-- Vertical fine lines (every 0.2 units = 10px) -->
+      <path d="
+        M 10,0 V 350 M 20,0 V 350 M 30,0 V 350 M 40,0 V 350 
+        M 60,0 V 350 M 70,0 V 350 M 80,0 V 350 M 90,0 V 350 
+        M 110,0 V 350 M 120,0 V 350 M 130,0 V 350 M 140,0 V 350 
+        M 160,0 V 350 M 170,0 V 350 M 180,0 V 350 M 190,0 V 350 
+        M 210,0 V 350 M 220,0 V 350 M 230,0 V 350 M 240,0 V 350 
+        M 260,0 V 350 M 270,0 V 350 M 280,0 V 350 M 290,0 V 350 
+        M 310,0 V 350 M 320,0 V 350 M 330,0 V 350 M 340,0 V 350 
+        M 360,0 V 350 M 370,0 V 350 M 380,0 V 350 M 390,0 V 350 
+        M 410,0 V 350 M 420,0 V 350 M 430,0 V 350 M 440,0 V 350 
+        M 460,0 V 350 M 470,0 V 350 M 480,0 V 350 M 490,0 V 350 
+      " class="grid-subdiv" />
+
+      <!-- Vertical major/medium lines (every 1.0 unit = 50px, and 0.5 unit = 25px) -->
+      <path d="
+        M 25,0 V 350 M 75,0 V 350 M 125,0 V 350 M 175,0 V 350 M 225,0 V 350 
+        M 275,0 V 350 M 325,0 V 350 M 375,0 V 350 M 425,0 V 350 M 475,0 V 350
+      " class="grid-medium" />
+
+      <path d="
+        M 0,0 V 350 M 50,0 V 350 M 100,0 V 350 M 150,0 V 350 M 200,0 V 350 
+        M 250,0 V 350 M 300,0 V 350 M 350,0 V 350 M 400,0 V 350 M 450,0 V 350 M 500,0 V 350
+      " class="grid-major" />
+
+      <!-- Dense micro-grid ticks simulation (matching graph paper appearance) -->
+      <path d="
+        M 2,0 V 350 M 4,0 V 350 M 6,0 V 350 M 8,0 V 350
+        M 12,0 V 350 M 14,0 V 350 M 16,0 V 350 M 18,0 V 350
+        M 22,0 V 350 M 24,0 V 350 M 26,0 V 350 M 28,0 V 350
+        M 32,0 V 350 M 34,0 V 350 M 36,0 V 350 M 38,0 V 350
+        M 42,0 V 350 M 44,0 V 350 M 46,0 V 350 M 48,0 V 350
+        M 52,0 V 350 M 54,0 V 350 M 56,0 V 350 M 58,0 V 350
+        M 62,0 V 350 M 64,0 V 350 M 66,0 V 350 M 68,0 V 350
+        M 72,0 V 350 M 74,0 V 350 M 76,0 V 350 M 78,0 V 350
+        M 82,0 V 350 M 84,0 V 350 M 86,0 V 350 M 88,0 V 350
+        M 92,0 V 350 M 94,0 V 350 M 96,0 V 350 M 98,0 V 350
+        M 102,0 V 350 M 104,0 V 350 M 106,0 V 350 M 108,0 V 350
+        M 142,0 V 350 M 144,0 V 350 M 146,0 V 350 M 148,0 V 350
+        M 192,0 V 350 M 194,0 V 350 M 196,0 V 350 M 198,0 V 350
+        M 242,0 V 350 M 244,0 V 350 M 246,0 V 350 M 248,0 V 350
+        M 292,0 V 350 M 294,0 V 350 M 296,0 V 350 M 298,0 V 350
+        M 342,0 V 350 M 344,0 V 350 M 346,0 V 350 M 348,0 V 350
+        M 392,0 V 350 M 394,0 V 350 M 396,0 V 350 M 398,0 V 350
+        M 442,0 V 350 M 444,0 V 350 M 446,0 V 350 M 448,0 V 350
+        M 492,0 V 350 M 494,0 V 350 M 496,0 V 350 M 498,0 V 350
+      " class="grid-dot" />
+
+      <!-- Outer Border of Grid -->
+      <rect x="0" y="0" width="500" height="350" class="chart-border" />
+
+      <!-- DATA POINTS -->
+      <!-- Point 1: Speed = 2.0, Distance = 14.0 -->
+      <!-- x = 2.0 * 50 = 100, y = 350 - (14.0 * 7) = 350 - 98 = 252 -->
+      <circle cx="100" cy="252" r="4.5" class="data-point" />
+
+      <!-- Point 2: Speed = 4.0, Distance = 22.0 -->
+      <!-- x = 4.0 * 50 = 200, y = 350 - (22.0 * 7) = 350 - 154 = 196 -->
+      <circle cx="200" cy="196" r="4.5" class="data-point" />
+
+      <!-- Point 3: Speed = 6.0, Distance = 31.0 -->
+      <!-- x = 6.0 * 50 = 300, y = 350 - (31.0 * 7) = 350 - 217 = 133 -->
+      <circle cx="300" cy="133" r="4.5" class="data-point" />
+
+      <!-- Point 4: Speed = 9.0, Distance = 45.0 -->
+      <!-- x = 9.0 * 50 = 450, y = 350 - (45.0 * 7) = 350 - 315 = 35 -->
+      <circle cx="450" cy="35" r="4.5" class="data-point" />
+
+    </g>
+
+    <!-- Y-AXIS TICKS AND LABELS -->
+    <g class="tick-text" text-anchor="end">
+      <text x="103" y="33">50</text>
+      <text x="103" y="68">45</text>
+      <text x="103" y="103">40</text>
+      <text x="103" y="138">35</text>
+      <text x="103" y="173">30</text>
+      <text x="103" y="208">25</text>
+      <text x="103" y="243">20</text>
+      <text x="103" y="278">15</text>
+      <text x="103" y="313">10</text>
+      <text x="103" y="348">5</text>
+      <text x="103" y="383">0</text>
+    </g>
+
+    <!-- X-AXIS TICKS AND LABELS -->
+    <g class="tick-text" text-anchor="middle">
+      <text x="110" y="393">0</text>
+      <text x="160" y="393">1</text>
+      <text x="210" y="393">2</text>
+      <text x="260" y="393">3</text>
+      <text x="310" y="393">4</text>
+      <text x="360" y="393">5</text>
+      <text x="410" y="393">6</text>
+      <text x="460" y="393">7</text>
+      <text x="510" y="393">8</text>
+      <text x="560" y="393">9</text>
+      <text x="610" y="393">10</text>
+    </g>
+
+  </g>
+</svg>

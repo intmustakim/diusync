@@ -1,0 +1,92 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Mid term Examination (Summer- 2026)",
+    "courseCode": "0541-121",
+    "courseTitle": "Ordinary and Partial Differential Equation",
+    "sectionsAndTeachers": "Section: A, B, Level-Term: L1-T2, Teacher's Initial: IJM",
+    "time": "1.30 Hours",
+    "marks": "25",
+    "answerAll": "Answer all the following questions",
+    "instructions": "CO's represent one of the learning outcomes of the course. Figures on the right hand side indicate marks allocated for the questions."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Discuss the conditions based on which an ordinary differential equation can be called linear or nonlinear along with some examples.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO-1 (C2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "By eliminating constants a and b, Demonstrate an ordinary differential equation of which $xy = ae^x + be^{-x} + x^2$ is a solution and identify your obtain differential equation is either linear or nonlinear and if nonlinear, then why?",
+          "displayMath": "xy = ae^x + be^{-x} + x^2",
+          "marks": "3",
+          "clo": "CO-1 (C2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "i",
+          "text": "Solve the solution of the following differential equations: $(e^y + 1)\\cos x dx + e^y \\sin x dy = 0$",
+          "displayMath": "(e^y + 1)\\cos x dx + e^y \\sin x dy = 0",
+          "marks": "3",
+          "clo": "CO2 (C2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "ii",
+          "text": "Solve the solution of the following differential equations: $(2xy + x^2) \\frac{dy}{dx} = 3y^2 + 2xy$",
+          "displayMath": "(2xy + x^2) \\frac{dy}{dx} = 3y^2 + 2xy",
+          "marks": "3",
+          "clo": "CO2 (C2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "iii",
+          "text": "Solve the solution of the following differential equations: $t \\frac{d\\theta}{dt} + \\theta = \\theta^2 \\log(t)$",
+          "displayMath": "t \\frac{d\\theta}{dt} + \\theta = \\theta^2 \\log(t)",
+          "marks": "4",
+          "clo": "CO2 (C2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "An RL circuit has emf of 5 volts, a resistance of 50 ohms, and inductance of 1 henry, no initial current. Determine the current in the circuit at any time t.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-3 (C2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "The variation of resistance R ohms, of an aluminum conductor with temperature $\\theta ^\\circ C$ is given by $\\frac{dR}{dt} = \\alpha R$, where $\\alpha$ is the temperature coefficient of resistance of aluminum .If $R=R_0$ When $\\theta = 0^\\circ C$. (i) Solve the equation for R, (ii) $\\alpha = 38 \\times 10^{-4} /^\\circ c$. Determine the resistance of an aluminum conductor at $50^\\circ c$, When its resistance at $0^\\circ c$ is 24.0 ohm.",
+          "displayMath": "\\frac{dR}{dt} = \\alpha R",
+          "marks": "6",
+          "clo": "CO-3 (C2)",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

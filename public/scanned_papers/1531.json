@@ -1,0 +1,77 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Fall 2024",
+    "courseCode": "SE 121",
+    "courseTitle": "Structured Programming",
+    "sectionsAndTeachers": "Sections & Teachers: (A, I) NAN, (B, C) NT, (D, E, F) MR, (G, H) SCS, (J, K) NAL, (L) AP",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "A person who loves to play matrix-based games has designed a new puzzle. In this game, a matrix represents the scores of players in different levels. The player wants to analyze the central elements of the game by focusing on the middle row and the middle column of the matrix. The challenge is to calculate the total score from these two central parts of the matrix, ensuring that the middle element, which is common to both the middle row and column, is not counted twice.\nTo achieve this:\n- Input the size of the matrix (N x N), where N is an odd number.\n- Input the elements of the matrix.\n- Calculate the sum of the elements in the middle row and the middle column and print the result.\nFor Example:\nFor the above matrix, Summation of the row's elements: 8 + 9 + 2 = 19 and summation of the column's elements: 4 + 9 + 5 = 18. So the output will be:\nSummation of the row's elements: 19\nSummation of the column's elements: 18\nConstruct a C program based on the above scenario.",
+          "displayMath": "\\begin{pmatrix} 5 & 4 & 7 \\\\ 8 & 9 & 2 \\\\ 2 & 5 & 6 \\end{pmatrix}",
+          "marks": "10",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Solve the problem of concatenating two strings and finding the length of the resulting string using C programming language.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "A software developer is working on a number analysis tool and wants to add a feature that calculates the sum of the digits of a given number. The developer decides to implement this feature using a user-defined function. Analyze the above scenario and write a C program to solve the problem.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-4 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Detect the area of a square and its perimeter using a user-defined function using C programming language.\nFormula:\nArea of a square = side $\\times$ side\nPerimeter of a square = 4 $\\times$ side",
+          "displayMath": null,
+          "marks": "7",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Suppose you are making a program to create a simple calculator using user-defined functions for each arithmetic operation: addition, subtraction, multiplication, and division. For the division operation, use typecasting to ensure the result is displayed as a float.\nTransform the above scenario into a C program.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

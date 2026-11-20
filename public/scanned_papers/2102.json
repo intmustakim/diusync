@@ -1,0 +1,77 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Information Technology & Management",
+    "examTitle": "Mid Term Examination, Fall 2026",
+    "courseCode": "ITM 217",
+    "courseTitle": "Data Structure and Algorithms",
+    "sectionsAndTeachers": "Section: A; Teacher: FR",
+    "time": "1:30 Hrs",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Describe the different types of operations performed on Array Data structure.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Discuss the following terms with appropriate examples. Explain how each metric is used to evaluate the performance and efficiency of algorithms:\nI. Time Complexity\nII. Space Complexity",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "A stack of files in an office tray follows the stack (LIFO) principle and can hold a maximum of N = 8 files. Initially, the stack contains the following file numbers (from bottom to top):\nStack: 105, 112, 118, 124, 131, —, —, —\nApply the following operations on the stack:\n1. PUSH(140)\n2. PUSH(147)\n3. PUSH(153)\n4. PUSH(160)\n5. POP(ITEM)\n6. POP(ITEM)\n7. PUSH(166)\n8. POP(ITEM)\nInstructions:\n- After each operation, clearly show the updated state of the stack.\n- For every POP operation additionally mention the removed book number.\n- Clearly indicate the step where stack overflow or stack underflow occurs.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "You are given a singly linked list that represents the scores of different students in a quiz, arranged in the following order:\n[Diagram showing nodes with addresses 1000, 2400, 1800, 3200, 2000, 2800 containing values 62, 70, 55, 88, 47, 93 respectively]\nDemonstrate how to perform the following deletion operations on the linked list:\n1. Deletion at the Beginning: Delete the first node (the node containing the score 62) from the list.\n2. Deletion in the Middle: Delete the node containing the score 88 from the list.\n3. Deletion at the End: Delete the last node (the node containing the score 93) from the list.\nEach operation is applied to the list as it stands after the previous operation.\nInstructions:\n- For each deletion operation, clearly draw the linked list structure before and after the deletion.\n- Write pseudocode that shows how the node to be deleted is located (for example, using a temporary pointer and a previous pointer), how the pointers are updated to bypass the deleted node, and how the deleted node is released from memory.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Singly linked list diagram with nodes and memory addresses."
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Consider the following arithmetic expression P written in postfix notation:\n$P: 40, 8, 2, +, /, 6, 3, 2, -, *, +$\nCalculate the value of the arithmetic expression P.\n(Use a stack to store operands and perform the evaluation step by step.)",
+          "displayMath": "P: 40, 8, 2, +, /, 6, 3, 2, -, *, +",
+          "marks": "5",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

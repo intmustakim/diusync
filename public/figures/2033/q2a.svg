@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 480" width="100%" height="100%">
+  <style>
+    .text-title { font-family: "Times New Roman", Times, serif; font-size: 18px; fill: #000; }
+    .text-label { font-family: "Times New Roman", Times, serif; font-size: 20px; font-style: italic; fill: #000; }
+    .text-val { font-family: "Times New Roman", Times, serif; font-size: 19px; fill: #000; }
+    .wire { stroke: #000; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .box-line { stroke: #000; stroke-width: 1.5; fill: none; }
+  </style>
+
+  <!-- Table borders / Questions list -->
+  <g id="questions-table">
+    <!-- Outer rectangle -->
+    <rect x="10" y="10" width="730" height="460" class="box-line" />
+    <!-- Horizontal dividing lines -->
+    <line x1="10" y1="50" x2="740" y2="50" class="box-line" />
+    <line x1="10" y1="90" x2="740" y2="90" class="box-line" />
+    <line x1="10" y1="130" x2="740" y2="130" class="box-line" />
+    <line x1="10" y1="170" x2="740" y2="170" class="box-line" />
+
+    <!-- Text items -->
+    <text x="25" y="36" class="text-title">State DC and AC current and show them in the time domain.</text>
+    <text x="25" y="76" class="text-title">Define a dependent current source with a symbol.</text>
+    <text x="25" y="116" class="text-title">Define a loop and a mesh in an electrical circuit.</text>
+    <text x="25" y="156" class="text-title">Write a short note on Thevenin’s Theorem.</text>
+    
+    <!-- Question text for circuit diagram -->
+    <text x="25" y="196" class="text-title">Solve for the total current of the following circuit, if a voltage source of 22.4 V is</text>
+    <text x="25" y="220" class="text-title">applied between the points a and b :</text>
+  </g>
+
+  <!-- Circuit Diagram -->
+  <g id="circuit" transform="translate(40, 20)">
+    
+    <!-- Resistor Helper Macro / Path Components -->
+    <!-- Horizontal Resistor: 10 Ω (between terminal a and node c) -->
+    <!-- Point a terminal -->
+    <text x="80" y="325" class="text-label" text-anchor="end">a</text>
+    <circle cx="95" cy="320" r="4" stroke="#000" stroke-width="2" fill="none" />
+    <line x1="99" y1="320" x2="135" y2="320" class="wire" />
+    <!-- 10 Ohm Resistor (Horizontal) -->
+    <path d="M 135,320 L 140,310 L 150,330 L 160,310 L 170,330 L 180,310 L 190,330 L 200,310 L 205,320" class="wire" />
+    <text x="170" y="295" class="text-val" text-anchor="middle">10 Ω</text>
+    <line x1="205" y1="320" x2="255" y2="320" class="wire" />
+
+    <!-- Node c -->
+    <text x="245" y="305" class="text-label">c</text>
+    
+    <!-- Horizontal Resistor 1 Ω (between c and d) -->
+    <line x1="255" y1="320" x2="305" y2="320" class="wire" />
+    <path d="M 305,320 L 310,310 L 320,330 L 330,310 L 340,330 L 350,310 L 360,330 L 370,310 L 375,320" class="wire" />
+    <text x="340" y="295" class="text-val" text-anchor="middle">1 Ω</text>
+    <line x1="375" y1="320" x2="425" y2="320" class="wire" />
+
+    <!-- Node d -->
+    <text x="415" y="305" class="text-label">d</text>
+
+    <!-- Horizontal Resistor 1 Ω (after d to right side) -->
+    <line x1="425" y1="320" x2="475" y2="320" class="wire" />
+    <path d="M 475,320 L 480,310 L 490,330 L 500,310 L 510,330 L 520,310 L 530,330 L 540,310 L 545,320" class="wire" />
+    <text x="510" y="295" class="text-val" text-anchor="middle">1 Ω</text>
+    <line x1="545" y1="320" x2="595" y2="320" class="wire" />
+
+    <!-- Diagonal Resistor 6 Ω (between c and d bottom wire) -->
+    <!-- From node c (255, 320) angled down to (375, 430) -->
+    <line x1="255" y1="320" x2="280" y2="345" class="wire" />
+    <!-- Resistor zig-zag along diagonal -->
+    <path d="M 280,345 L 293,346 L 290,364 L 307,358 L 304,376 L 321,370 L 318,388 L 335,382 L 332,400 L 345,401" class="wire" />
+    <line x1="345" y1="401" x2="425" y2="430" class="wire" />
+    <text x="325" y="350" class="text-val" text-anchor="end">6 Ω</text>
+
+    <!-- Wire straight connection from node d to bottom wire -->
+    <line x1="425" y1="320" x2="425" y2="430" class="wire" />
+
+    <!-- Vertical wire at node c down to bottom wire -->
+    <line x1="255" y1="320" x2="255" y2="430" class="wire" />
+
+    <!-- Vertical wire at right end (595, 320) down to bottom wire (595, 430) -->
+    <line x1="595" y1="320" x2="595" y2="430" class="wire" />
+
+    <!-- Bottom Horizontal Wire (from c bottom to right end bottom) -->
+    <line x1="255" y1="430" x2="595" y2="430" class="wire" />
+
+  </g>
+</svg>

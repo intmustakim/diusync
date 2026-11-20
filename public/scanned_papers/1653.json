@@ -1,0 +1,112 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": null,
+    "examTitle": "Class Test No.: 01, Semester: Fall 2026",
+    "courseCode": "MAT101",
+    "courseTitle": "Mathematics I",
+    "sectionsAndTeachers": "Section: 73-H",
+    "time": "20 minutes",
+    "marks": "15",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "i",
+          "text": "If $f(x) = \\ln x + 2; x \\ge 0$ then find the inverse of $f(x)$.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "ii",
+          "text": "If $R = \\{(1,1), (2,4), (-2,4)\\}$, $S = \\{(-3,7), (-3,8), (5,9), (7,11)\\}$. Which relation is a function and why?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Examine the Differentiability of the following function at the point $x = 1$",
+          "displayMath": "f(x) = \\begin{cases} \\ln x; & 0 < x \\le 1 \\\\ 0; & 1 < x \\le 3 \\\\ 1 - 3x^2; & x > 3 \\end{cases}",
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Select the correct answer for each of the following questions.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "1",
+          "text": "What does OBE stand for?\na) Objective-Based Education\nb) Outcome-Based Examination\nc) Outcome-Based Education\nd) Organization-Based Education",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "2",
+          "text": "Which PO is associated with CO2 in MAT101?\na) PO1\nb) PO2\nc) PO3\nd) PO4",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "3",
+          "text": "How many POs are specified for MAT101?\na) 1\nb) 2\nc) 3\nd) 4",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "4",
+          "text": "How many POs must you attain to be a CSE Engineer?\na) 10\nb) 12\nc) 8\nd) 9",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "5",
+          "text": "How many credits should be completed to be a CSE engineer?\na) 150\nb) 160\nc) 154\nd) 155",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

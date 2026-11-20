@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Midterm Examination Fall 2025",
+    "courseCode": "0512-1301",
+    "courseTitle": "Basic Biochemistry",
+    "sectionsAndTeachers": "Section: 251(A+B), Course Teacher Initials: MZA and DMI",
+    "time": "1 hour 30 minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": "Splitting any answer is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define and classify lipids with examples.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2, PLO2, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Enumerate the biological functions of lipids in living organisms.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Draw ring structure of glucose and linear structure of fructose",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3, PLO7, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Define reducing and non-reducing sugars, citing suitable examples.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO3, PLO7, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Present a schematic classification chart of carbohydrates with examples.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Discuss the biological importance and physiological functions of carbohydrates.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Explain the concept of buffer and illustrate its mechanism of action in maintaining pH stability.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO1, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "What is dissociation constant? Write the full Henderson-Hasselbalch equation for \"Basic\" buffer system.",
+          "displayMath": "pH = pK_a + \\log \\frac{[Base]}{[Acid]}",
+          "marks": "2",
+          "clo": "CLO3, PLO7, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Discuss 3 chemical properties of water.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO1, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Calculate the pH values of 0.3 M and 0.8 M HCl solutions.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO3, PLO7, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

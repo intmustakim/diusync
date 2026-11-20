@@ -1,0 +1,72 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": null,
+    "examTitle": "Class Test (3) Examination: Summer-2026",
+    "courseCode": "CIS 331 (Batch: 18_A)",
+    "courseTitle": "Introduction to Blockchain and Cryptocurrencies",
+    "sectionsAndTeachers": null,
+    "time": "30 Minutes",
+    "marks": "15",
+    "answerAll": null,
+    "instructions": "Read the following scenario and answer the question accordingly:"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "A consortium of regulated banks operates a shared blockchain for interbank settlement. The developers propose a protocol upgrade that introduces a new transaction format that old nodes cannot validate. Most banks install the upgraded software, but two banks continue using the old rules. The consortium also requires fast block confirmation, low energy consumption, predictable finality, and validators whose real-world identities are known. Based on this scenario, answer the following:",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Identify the type of fork that may occur after this protocol upgrade and justify your answer.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Explain the possible consequences if both groups continue producing blocks. In your answer, discuss the shared pre-fork history and the creation of two ledgers or assets.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Recommend the most suitable consensus mechanism for this banking consortium and explain how it satisfies the stated requirements.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Compare Proof of Work (PoW) and Proof of Stake (PoS).",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

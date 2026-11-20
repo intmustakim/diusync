@@ -1,0 +1,72 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Spring 2026",
+    "courseCode": "ENG-101",
+    "courseTitle": "English-I",
+    "sectionsAndTeachers": "Sections & Teachers: A-G, JC, JR.",
+    "time": "Not specified",
+    "marks": "Not specified",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Complete the flowchart below with information from the passage. Don't write MORE THAN ONE WORD for each answer.",
+          "displayMath": null,
+          "marks": "6x0.5=3",
+          "clo": "CLO-3 Level-C4",
+          "hasFigure": true,
+          "figureDescription": "Flowchart titled 'Nancy Athfield's career' with 6 blanks labeled i through vi."
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Classify the following statements as True/False/Not Given based on your reading of the passage. 1. Nancy Athfield uncovered ancient human remains in Cambodia. 2. The recovered human remains were exceptionally well preserved. 3. Athfield has taken an extended leave from her professional post to undertake research activities in Cambodia. 4. The Cambodian government commissioned Athfield to perform radiocarbon dating on the remains from the Cardamom Mountains.",
+          "displayMath": null,
+          "marks": "4x1=4",
+          "clo": "CLO-3 Level-C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Match the subjects of the following sentences with their correct form of verbs in the brackets. Trees contribute a lot to maintain ecological balance. A month-long tree fair a) __________ (begin) in Kurigram Stadium recently. It b) __________ (organize) by the local administration and the department of Social Forestation. The fair c) __________ (inaugurate) yesterday by the DC of Kurigram. It was also addressed by other speakers who d) __________ (emphasize) the need for planting more trees. The chief guest in his speech e) __________ (put) importance on planting trees so that we f) __________ (save) our environment from other effects of climate change and natural disasters. A huge procession g) __________ (parade) down the streets of the town after the inaugural. Various government and non-government organizations h) __________ (set) up stalls displaying saplings of different varieties. Cultural functions i) __________ (arrange) every night j) __________ (inspire) people to plant trees.",
+          "displayMath": null,
+          "marks": "0.5x10=5",
+          "clo": "CLO-1 Level-C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Identify an appropriate article (a/an/the/put cross for no article) to fill in the gaps: Kamal is a) __________ HSC examinee this year. He is not b) __________ attentive to his lessons. He is very weak in c) __________ English. Moreover, he is d) __________ lazy. So his preparation in English is not good. e) __________ month ago before his examination he managed f) __________ short suggestion and learnt it. On g) __________ day of his examination, he started for the examination hall h) __________ bit earlier. He entered i) __________ examination hall with j) __________ trembling heart.",
+          "displayMath": null,
+          "marks": "0.5x10=5",
+          "clo": "CLO-1 Level-C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Compose a paragraph based on any one of the following options. 1. The day you learned something the hard way. 2. Your BLC account.",
+          "displayMath": null,
+          "marks": "1x8=8",
+          "clo": "CLO-4 Level-C3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

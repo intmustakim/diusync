@@ -100,11 +100,17 @@ export async function fetchSweExamDirectory(): Promise<SweExamDirectory> {
   return directoryFetchPromise;
 }
 
-export function useSweExamDirectory() {
-  const [directory, setDirectory] = useState<SweExamDirectory>(cachedDirectory || {});
-  const [loading, setLoading] = useState<boolean>(!cachedDirectory);
+export function useSweExamDirectory(options: { enabled?: boolean } = {}) {
+  const enabled = options.enabled ?? true;
+  const [directory, setDirectory] = useState<SweExamDirectory>(() => (enabled && cachedDirectory ? cachedDirectory : {}));
+  const [loading, setLoading] = useState<boolean>(() => (enabled ? !cachedDirectory : false));
 
   useEffect(() => {
+    if (!enabled) {
+      setDirectory({});
+      setLoading(false);
+      return;
+    }
     let mounted = true;
     fetchSweExamDirectory().then((dir) => {
       if (mounted) {
@@ -115,7 +121,7 @@ export function useSweExamDirectory() {
     return () => {
       mounted = false;
     };
-  }, []);
+  }, [enabled]);
 
   return { directory, loading };
 }

@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Nutrition and Food Engineering",
+    "examTitle": "Midterm Examination Summer 2025",
+    "courseCode": "0511-1207",
+    "courseTitle": "Human Physiology",
+    "sectionsAndTeachers": "Level and Term: L-2, T-1; Section: 243 All; Course Teacher Initials: TT, NS, MAA",
+    "time": "1 hour 30 Minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": "Splitting any answer is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Outline the composition of Saliva.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1,PLO2,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Describe the role of Saliva in maintaining oral hygiene.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1,PLO2,C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Define digestion and absorption.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1,PLO2,C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Imagine you ate some nuts as your afternoon snack. After the digestion process, nutrients are released from the food. To benefit from these nutrients, they must be absorbed into the body. Identify one key nutrient found in nuts and explain how it is absorbed into the body.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1,PLO2,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Describe briefly about the channels that carry blood throughout the body.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1,PLO2,C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Explain the pathway of blood flow through the heart.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1,PLO2,C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "List some common gastrointestinal disease that may affect the stomach.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1,PLO2,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Illustrate different sections of the stomach and mention their specific functions.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1,PLO2,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "The liver is an essential organ of the human body that performs various functions. Explain this statement.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1,PLO2,C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Gases are exchanged between the lungs and body tissues through the respiratory system. Explain the process of gas exchange.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1,PLO2,C4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

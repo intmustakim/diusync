@@ -1,0 +1,107 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science and Engineering",
+    "examTitle": "Mid-term Examination, Fall-2025",
+    "courseCode": "ENG 102",
+    "courseTitle": "Writing and Comprehension",
+    "sectionsAndTeachers": "Level: 1 Term: 2 Batch: 69",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Reading",
+          "displayMath": null,
+          "marks": "15",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 3,
+      "questions": [
+        {
+          "mainNum": "A",
+          "subNum": "1",
+          "text": "The counter-excavation method completely replaced the qanat method in the 6th century BCE.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "A",
+          "subNum": "2",
+          "text": "Only experienced builders were employed to construct a tunnel using the counter-excavation method.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "A",
+          "subNum": "3",
+          "text": "The information about a problem that occurred during the construction of the Saldae aqueduct system was found in an ancient book.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "A",
+          "subNum": "4",
+          "text": "The mistake made by the builders of the Saldae aqueduct system was that the two parts of the tunnel failed to meet",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "B",
+          "subNum": "5",
+          "text": "What type of mineral were the Dolaucothi mines in Wales built to extract?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "B",
+          "subNum": "6",
+          "text": "In addition to the patron, whose name might be carved onto a tunnel?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "B",
+          "subNum": "7",
+          "text": "What part of Seleuceia Pieria was the Cevlik tunnel built to protect?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

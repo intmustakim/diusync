@@ -1,14 +1,17 @@
+"use client";
+
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
-import { Plus, Save, Trash2 } from "lucide-react";
+import { Plus, Save, Trash2, CheckCircle2, Type, Sparkles } from "lucide-react";
 import { dbWrite, useSiteConfig } from "@/lib/db";
 import type { SiteConfig } from "@/lib/types";
-import { AdminButton, Card, Field, Panel, ImageField } from "./ui";
+import "./admin-dashboard.css";
 
 export function ContentPanel() {
   const { config } = useSiteConfig();
   const [draft, setDraft] = useState<SiteConfig>(config);
   const [dirty, setDirty] = useState(false);
+  const [saving, setSaving] = useState(false);
 
   useEffect(() => {
     if (!dirty) setDraft(config);
@@ -20,162 +23,323 @@ export function ContentPanel() {
   };
 
   const save = async () => {
+    setSaving(true);
     try {
       await dbWrite.setSiteConfig(draft as unknown as Record<string, unknown>);
       setDirty(false);
-      toast.success("Website text updated.");
+      toast.success("Website content saved successfully.");
     } catch {
       toast.error("Could not save the changes.");
+    } finally {
+      setSaving(false);
     }
   };
 
   return (
-    <Panel
-      title="Content"
-      description="Every word on the public website is editable here."
-      actions={
-        <AdminButton onClick={() => void save()} disabled={!dirty}>
-          <Save className="h-4 w-4" /> Save changes
-        </AdminButton>
-      }
-    >
-      <Card className="grid gap-4 sm:grid-cols-2">
-        <h2 className="sm:col-span-2 text-sm font-semibold">Branding</h2>
-        <Field label="Site name" value={draft.branding.siteName} onChange={(v) => edit({ branding: { ...draft.branding, siteName: v } })} />
-        <Field label="University" value={draft.branding.university} onChange={(v) => edit({ branding: { ...draft.branding, university: v } })} />
-        <Field label="Department" value={draft.branding.department} onChange={(v) => edit({ branding: { ...draft.branding, department: v } })} />
-        <Field label="Motto" value={draft.branding.motto} onChange={(v) => edit({ branding: { ...draft.branding, motto: v } })} />
-        <ImageField label="Logo URL" value={draft.branding.logoUrl} onChange={(v) => edit({ branding: { ...draft.branding, logoUrl: v } })} />
-        <ImageField label="Poster Logo URL" value={draft.branding.posterLogoUrl ?? ""} onChange={(v) => edit({ branding: { ...draft.branding, posterLogoUrl: v } })} />
-        <ImageField label="Favicon URL" value={draft.branding.faviconUrl} onChange={(v) => edit({ branding: { ...draft.branding, faviconUrl: v } })} />
-        <div className="sm:col-span-2">
-          <Field label="Custom Credit Text (Routine Bottom)" value={draft.branding.creditText ?? ""} onChange={(v) => edit({ branding: { ...draft.branding, creditText: v } })} />
-        </div>
-      </Card>
+    <div className="diu-admin-wrap diu-content-wrap">
+      {/* Lead Section */}
+      <div className="diu-rtn-lead">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h1 className="diu-lead-title font-sans">Website Content</h1>
+            <p className="diu-lead-sub">
+              Manage website headings, hero text, branding assets, announcement banners, and promotional feature cards.
+            </p>
+          </div>
 
-      <Card className="grid gap-4 sm:grid-cols-2">
-        <h2 className="sm:col-span-2 text-sm font-semibold">Homepage</h2>
-        <Field label="Eyebrow" value={draft.homepage.eyebrow} onChange={(v) => edit({ homepage: { ...draft.homepage, eyebrow: v } })} />
-        <Field label="Heading" value={draft.homepage.heading} onChange={(v) => edit({ homepage: { ...draft.homepage, heading: v } })} />
-        <Field label="Highlighted words" value={draft.homepage.highlight} onChange={(v) => edit({ homepage: { ...draft.homepage, highlight: v } })} />
-        <Field label="Button text" value={draft.homepage.ctaText} onChange={(v) => edit({ homepage: { ...draft.homepage, ctaText: v } })} />
-        <div className="sm:col-span-2">
-          <Field multiline label="Subtitle" value={draft.homepage.subtitle} onChange={(v) => edit({ homepage: { ...draft.homepage, subtitle: v } })} />
+          <button
+            type="button"
+            onClick={save}
+            disabled={!dirty || saving}
+            className="diu-bt p"
+          >
+            <Save className="h-4 w-4" /> {saving ? "Saving..." : "Save Changes"}
+          </button>
         </div>
-        <Field label="Announcement bar" value={draft.announcement} onChange={(v) => edit({ announcement: v })} />
-        <Field label="Search placeholder" value={draft.search.placeholder} onChange={(v) => edit({ search: { ...draft.search, placeholder: v } })} />
-        <div className="sm:col-span-2">
-          <Field
-            label="Search examples (comma separated)"
-            value={draft.search.examples.join(", ")}
-            onChange={(v) =>
+      </div>
+
+      {/* Summary Stat Grid */}
+      <div className="diu-rtn-stat-grid">
+        <div className="diu-rtn-stat-card">
+          <small>Platform Branding</small>
+          <b>{draft?.branding?.siteName || "DIU Sync"}</b>
+          <span>{draft?.branding?.university || "Daffodil Int. University"}</span>
+        </div>
+
+        <div className="diu-rtn-stat-card">
+          <small>Feature Cards</small>
+          <div className="flex items-center gap-2 mt-1">
+            <b className="text-xl">{draft?.features?.length || 0}</b>
+            <span className="diu-doc-pl ok" style={{ height: "24px", fontSize: "11px" }}>
+              <CheckCircle2 className="h-3 w-3" /> Live
+            </span>
+          </div>
+          <span>Homepage highlights</span>
+        </div>
+
+        <div className="diu-rtn-stat-card">
+          <small>Announcement Banner</small>
+          <b>{draft?.announcement ? "Active" : "Off"}</b>
+          <span>{draft?.announcement ? "Broadcasting" : "No active banner"}</span>
+        </div>
+
+        <div className="diu-rtn-stat-card">
+          <small>Search Suggestions</small>
+          <b>{draft?.search?.examples?.length || 0} presets</b>
+          <span>Autocomplete chips</span>
+        </div>
+      </div>
+
+      {/* Branding Card */}
+      <div className="diu-card p-6 mt-6 space-y-4">
+        <h2 className="text-base font-bold text-[var(--fg)] tracking-tight">
+          Platform Identity & Brand Assets
+        </h2>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="space-y-1.5">
+            <label className="text-xs font-semibold text-[var(--fg)]">Site Name</label>
+            <input
+              type="text"
+              value={draft?.branding?.siteName || ""}
+              onChange={(e) => edit({ branding: { ...draft.branding, siteName: e.target.value } })}
+              className="w-full h-10 rounded-xl border border-[var(--bd)] bg-[var(--sub)] px-3 text-xs text-[var(--fg)] outline-none focus:border-[var(--fg)]"
+            />
+          </div>
+
+          <div className="space-y-1.5">
+            <label className="text-xs font-semibold text-[var(--fg)]">University / Institution</label>
+            <input
+              type="text"
+              value={draft?.branding?.university || ""}
+              onChange={(e) => edit({ branding: { ...draft.branding, university: e.target.value } })}
+              className="w-full h-10 rounded-xl border border-[var(--bd)] bg-[var(--sub)] px-3 text-xs text-[var(--fg)] outline-none focus:border-[var(--fg)]"
+            />
+          </div>
+
+          <div className="space-y-1.5">
+            <label className="text-xs font-semibold text-[var(--fg)]">Default Department</label>
+            <input
+              type="text"
+              value={draft?.branding?.department || ""}
+              onChange={(e) => edit({ branding: { ...draft.branding, department: e.target.value } })}
+              className="w-full h-10 rounded-xl border border-[var(--bd)] bg-[var(--sub)] px-3 text-xs text-[var(--fg)] outline-none focus:border-[var(--fg)]"
+            />
+          </div>
+
+          <div className="space-y-1.5">
+            <label className="text-xs font-semibold text-[var(--fg)]">Motto / Tagline</label>
+            <input
+              type="text"
+              value={draft?.branding?.motto || ""}
+              onChange={(e) => edit({ branding: { ...draft.branding, motto: e.target.value } })}
+              className="w-full h-10 rounded-xl border border-[var(--bd)] bg-[var(--sub)] px-3 text-xs text-[var(--fg)] outline-none focus:border-[var(--fg)]"
+            />
+          </div>
+
+          <div className="space-y-1.5">
+            <label className="text-xs font-semibold text-[var(--fg)]">Header Logo URL</label>
+            <input
+              type="text"
+              value={draft?.branding?.logoUrl || ""}
+              onChange={(e) => edit({ branding: { ...draft.branding, logoUrl: e.target.value } })}
+              className="w-full h-10 rounded-xl border border-[var(--bd)] bg-[var(--sub)] px-3 text-xs font-mono text-[var(--fg)] outline-none focus:border-[var(--fg)]"
+            />
+          </div>
+
+          <div className="space-y-1.5">
+            <label className="text-xs font-semibold text-[var(--fg)]">Poster Crest / Clean Logo URL</label>
+            <input
+              type="text"
+              value={draft?.branding?.posterLogoUrl || ""}
+              onChange={(e) => edit({ branding: { ...draft.branding, posterLogoUrl: e.target.value } })}
+              className="w-full h-10 rounded-xl border border-[var(--bd)] bg-[var(--sub)] px-3 text-xs font-mono text-[var(--fg)] outline-none focus:border-[var(--fg)]"
+            />
+          </div>
+
+          <div className="space-y-1.5 sm:col-span-2">
+            <label className="text-xs font-semibold text-[var(--fg)]">
+              Custom Routine Bottom Credit Line
+            </label>
+            <input
+              type="text"
+              value={draft?.branding?.creditText || ""}
+              onChange={(e) => edit({ branding: { ...draft.branding, creditText: e.target.value } })}
+              className="w-full h-10 rounded-xl border border-[var(--bd)] bg-[var(--sub)] px-3 text-xs text-[var(--fg)] outline-none focus:border-[var(--fg)]"
+            />
+          </div>
+        </div>
+      </div>
+
+      {/* Homepage Copy Card */}
+      <div className="diu-card p-6 mt-6 space-y-4">
+        <h2 className="text-base font-bold text-[var(--fg)] tracking-tight">
+          Homepage Hero & Search Section
+        </h2>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="space-y-1.5">
+            <label className="text-xs font-semibold text-[var(--fg)]">Hero Eyebrow Badge</label>
+            <input
+              type="text"
+              value={draft?.homepage?.eyebrow || ""}
+              onChange={(e) => edit({ homepage: { ...draft.homepage, eyebrow: e.target.value } })}
+              className="w-full h-10 rounded-xl border border-[var(--bd)] bg-[var(--sub)] px-3 text-xs text-[var(--fg)] outline-none focus:border-[var(--fg)]"
+            />
+          </div>
+
+          <div className="space-y-1.5">
+            <label className="text-xs font-semibold text-[var(--fg)]">Hero Heading</label>
+            <input
+              type="text"
+              value={draft?.homepage?.heading || ""}
+              onChange={(e) => edit({ homepage: { ...draft.homepage, heading: e.target.value } })}
+              className="w-full h-10 rounded-xl border border-[var(--bd)] bg-[var(--sub)] px-3 text-xs text-[var(--fg)] outline-none focus:border-[var(--fg)]"
+            />
+          </div>
+
+          <div className="space-y-1.5">
+            <label className="text-xs font-semibold text-[var(--fg)]">Highlighted Emphasis Words</label>
+            <input
+              type="text"
+              value={draft?.homepage?.highlight || ""}
+              onChange={(e) => edit({ homepage: { ...draft.homepage, highlight: e.target.value } })}
+              className="w-full h-10 rounded-xl border border-[var(--bd)] bg-[var(--sub)] px-3 text-xs text-[var(--fg)] outline-none focus:border-[var(--fg)]"
+            />
+          </div>
+
+          <div className="space-y-1.5">
+            <label className="text-xs font-semibold text-[var(--fg)]">CTA Button Label</label>
+            <input
+              type="text"
+              value={draft?.homepage?.ctaText || ""}
+              onChange={(e) => edit({ homepage: { ...draft.homepage, ctaText: e.target.value } })}
+              className="w-full h-10 rounded-xl border border-[var(--bd)] bg-[var(--sub)] px-3 text-xs text-[var(--fg)] outline-none focus:border-[var(--fg)]"
+            />
+          </div>
+
+          <div className="space-y-1.5 sm:col-span-2">
+            <label className="text-xs font-semibold text-[var(--fg)]">Hero Subtitle</label>
+            <textarea
+              value={draft?.homepage?.subtitle || ""}
+              onChange={(e) => edit({ homepage: { ...draft.homepage, subtitle: e.target.value } })}
+              rows={2}
+              className="w-full rounded-xl border border-[var(--bd)] bg-[var(--sub)] p-3 text-xs text-[var(--fg)] outline-none focus:border-[var(--fg)]"
+            />
+          </div>
+
+          <div className="space-y-1.5 sm:col-span-2">
+            <label className="text-xs font-semibold text-[var(--fg)]">Top Announcement Ticker (Optional)</label>
+            <input
+              type="text"
+              value={draft?.announcement || ""}
+              onChange={(e) => edit({ announcement: e.target.value })}
+              placeholder="Leave blank to disable announcement ticker"
+              className="w-full h-10 rounded-xl border border-[var(--bd)] bg-[var(--sub)] px-3 text-xs text-[var(--fg)] outline-none focus:border-[var(--fg)]"
+            />
+          </div>
+
+          <div className="space-y-1.5">
+            <label className="text-xs font-semibold text-[var(--fg)]">Search Placeholder</label>
+            <input
+              type="text"
+              value={draft?.search?.placeholder || ""}
+              onChange={(e) => edit({ search: { ...draft.search, placeholder: e.target.value } })}
+              className="w-full h-10 rounded-xl border border-[var(--bd)] bg-[var(--sub)] px-3 text-xs text-[var(--fg)] outline-none focus:border-[var(--fg)]"
+            />
+          </div>
+
+          <div className="space-y-1.5">
+            <label className="text-xs font-semibold text-[var(--fg)]">Search Suggestions (Comma separated)</label>
+            <input
+              type="text"
+              value={(draft?.search?.examples || []).join(", ")}
+              onChange={(e) =>
+                edit({
+                  search: {
+                    ...draft.search,
+                    examples: e.target.value.split(",").map((s) => s.trim()).filter(Boolean),
+                  },
+                })
+              }
+              className="w-full h-10 rounded-xl border border-[var(--bd)] bg-[var(--sub)] px-3 text-xs text-[var(--fg)] outline-none focus:border-[var(--fg)]"
+            />
+          </div>
+        </div>
+      </div>
+
+      {/* Feature Cards Card */}
+      <div className="diu-card p-6 mt-6 space-y-4">
+        <div className="flex items-center justify-between">
+          <div>
+            <h2 className="text-base font-bold text-[var(--fg)] tracking-tight">
+              Homepage Feature Cards ({draft?.features?.length || 0})
+            </h2>
+            <p className="text-xs text-[var(--mut)] mt-0.5">
+              Key value propositions showcased on the landing page.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onClick={() =>
               edit({
-                search: {
-                  ...draft.search,
-                  examples: v.split(",").map((item) => item.trim()).filter(Boolean),
-                },
+                features: [...(draft?.features || []), { title: "", description: "" }],
               })
             }
-          />
-        </div>
-      </Card>
-
-      <Card>
-        <div className="flex items-center justify-between">
-          <h2 className="text-sm font-semibold">Feature cards</h2>
-          <AdminButton
-            variant="ghost"
-            onClick={() =>
-              edit({ features: [...draft.features, { title: "", description: "" }] })
-            }
+            className="diu-bt sm"
           >
-            <Plus className="h-4 w-4" /> Add card
-          </AdminButton>
+            <Plus className="h-3.5 w-3.5" /> Add Feature Card
+          </button>
         </div>
-        <div className="mt-4 space-y-4">
-          {draft.features.map((feature, index) => (
-            <div key={index} className="grid gap-3 sm:grid-cols-[1fr_2fr_auto]">
-              <Field
-                label="Title"
+
+        <div className="space-y-3 pt-2">
+          {(draft?.features || []).map((feature, index) => (
+            <div
+              key={index}
+              className="grid grid-cols-1 sm:grid-cols-[200px_1fr_auto] gap-3 items-center p-3 rounded-xl border border-[var(--bd)] bg-[var(--card-sub)]"
+            >
+              <input
+                type="text"
                 value={feature.title}
-                onChange={(v) => {
-                  const features = [...draft.features];
-                  features[index] = { ...feature, title: v };
-                  edit({ features });
+                onChange={(e) => {
+                  const next = [...draft.features];
+                  next[index] = { ...next[index], title: e.target.value };
+                  edit({ features: next });
                 }}
+                placeholder="Card Title"
+                className="h-10 rounded-lg border border-[var(--bd)] bg-[var(--sub)] px-3 text-xs font-bold text-[var(--fg)] outline-none focus:border-[var(--fg)]"
               />
-              <Field
-                label="Description"
+
+              <input
+                type="text"
                 value={feature.description}
-                onChange={(v) => {
-                  const features = [...draft.features];
-                  features[index] = { ...feature, description: v };
-                  edit({ features });
+                onChange={(e) => {
+                  const next = [...draft.features];
+                  next[index] = { ...next[index], description: e.target.value };
+                  edit({ features: next });
                 }}
+                placeholder="Card Description"
+                className="h-10 rounded-lg border border-[var(--bd)] bg-[var(--sub)] px-3 text-xs text-[var(--fg)] outline-none focus:border-[var(--fg)]"
               />
-              <div className="flex items-end">
-                <AdminButton
-                  variant="danger"
-                  onClick={() =>
-                    edit({ features: draft.features.filter((_, i) => i !== index) })
-                  }
-                >
-                  <Trash2 className="h-4 w-4" />
-                </AdminButton>
-              </div>
+
+              <button
+                type="button"
+                onClick={() => {
+                  const next = [...draft.features];
+                  next.splice(index, 1);
+                  edit({ features: next });
+                }}
+                className="diu-bt cf sm"
+                style={{ width: "36px", height: "36px", padding: 0 }}
+                title="Remove Card"
+              >
+                <Trash2 className="h-3.5 w-3.5" />
+              </button>
             </div>
           ))}
         </div>
-      </Card>
-
-      <Card className="grid gap-4 sm:grid-cols-2">
-        <h2 className="sm:col-span-2 text-sm font-semibold">Routine page</h2>
-        <Field label="Title" value={draft.routine.title} onChange={(v) => edit({ routine: { ...draft.routine, title: v } })} />
-        <Field label="Subtitle" value={draft.routine.subtitle} onChange={(v) => edit({ routine: { ...draft.routine, subtitle: v } })} />
-        <Field multiline label="Notice" value={draft.routine.notice} onChange={(v) => edit({ routine: { ...draft.routine, notice: v } })} />
-        <Field multiline label="Footer notice" value={draft.routine.footerNotice} onChange={(v) => edit({ routine: { ...draft.routine, footerNotice: v } })} />
-      </Card>
-
-      <Card className="grid gap-4 sm:grid-cols-2">
-        <h2 className="sm:col-span-2 text-sm font-semibold">Messages</h2>
-        {(Object.keys(draft.messages) as (keyof SiteConfig["messages"])[]).map((key) => (
-          <Field
-            key={key}
-            label={key}
-            value={draft.messages[key]}
-            onChange={(v) => edit({ messages: { ...draft.messages, [key]: v } })}
-          />
-        ))}
-      </Card>
-
-      <Card className="grid gap-4 sm:grid-cols-2">
-        <h2 className="sm:col-span-2 text-sm font-semibold">About &amp; contact</h2>
-        <Field label="About title" value={draft.about.title} onChange={(v) => edit({ about: { ...draft.about, title: v } })} />
-        <Field label="Contact title" value={draft.contact.title} onChange={(v) => edit({ contact: { ...draft.contact, title: v } })} />
-        <div className="sm:col-span-2">
-          <Field multiline label="About description" value={draft.about.description} onChange={(v) => edit({ about: { ...draft.about, description: v } })} />
-        </div>
-        <Field label="Email" value={draft.contact.email} onChange={(v) => edit({ contact: { ...draft.contact, email: v } })} />
-        <Field label="Phone" value={draft.contact.phone} onChange={(v) => edit({ contact: { ...draft.contact, phone: v } })} />
-      </Card>
-
-      <Card className="grid gap-4 sm:grid-cols-2">
-        <div className="sm:col-span-2 flex items-center justify-between">
-          <h2 className="text-sm font-semibold">Footer</h2>
-          <a
-            href="/main/system/footer"
-            className="text-xs font-semibold text-primary hover:underline inline-flex items-center gap-1"
-          >
-            Open Advanced Footer Manager & Sections →
-          </a>
-        </div>
-        <Field label="Heading" value={draft.footer.heading} onChange={(v) => edit({ footer: { ...draft.footer, heading: v } })} />
-        <Field label="Copyright" value={draft.footer.copyright} onChange={(v) => edit({ footer: { ...draft.footer, copyright: v } })} />
-        <Field label="Developed By" value={draft.footer.developedBy || ""} onChange={(v) => edit({ footer: { ...draft.footer, developedBy: v } })} />
-        <div className="sm:col-span-2">
-          <Field multiline label="Description" value={draft.footer.description} onChange={(v) => edit({ footer: { ...draft.footer, description: v } })} />
-        </div>
-      </Card>
-    </Panel>
+      </div>
+    </div>
   );
 }

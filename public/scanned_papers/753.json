@@ -1,0 +1,177 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Final Examination, Spring – 2025",
+    "courseCode": "0713-121",
+    "courseTitle": "Electrical Circuits II",
+    "sectionsAndTeachers": "Section: A, B, C, D, E, F | Level-Term: L1-T2 | Teacher's Initial: MSA, SZE",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Question No. 1 and 2 are COMPULSORY. Answer any 3 (THREE) from the rest of the Questions",
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "State Thevenin's Theorem. Derive the condition for maximum power transfer in Thevenin's equivalent circuit.",
+          "displayMath": null,
+          "marks": "04+04",
+          "clo": "CO-2, C(3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Find Norton's impedance and current of the circuit in Figure 1(b)",
+          "displayMath": null,
+          "marks": "08",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Circuit diagram with a current source 3∠60° A, resistors 60 Ω, 40 Ω, 80 Ω, and impedance -j30 Ω."
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Identify the type of filter the circuit in Figure 2(a) works as. What will be the corner frequency if R1= 200 Ω, R2= 70 Ω and L= 0.1 H.",
+          "displayMath": null,
+          "marks": "04+04",
+          "clo": "CO-3, C(6)",
+          "hasFigure": true,
+          "figureDescription": "RL circuit with Vin, R1, L, and R2 in parallel with Vo."
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "The Quality factor of a band-pass filter circuit is 20. If the resonant frequency of the circuit is 3 kHz, then design the circuit with appropriate values of R and C. Note that inductance, L = 0.1 H",
+          "displayMath": null,
+          "marks": "08",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Show that the summation of balanced three-phase voltages is zero.",
+          "displayMath": "$V_a + V_b + V_c = 0$",
+          "marks": "02+06",
+          "clo": "CO-2, C(3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Calculate $v_o$ of the circuit in Figure 3(b).",
+          "displayMath": null,
+          "marks": "08",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Circuit with 12 cos 3t V source, 6 Ω resistor, 1/2 F capacitor, 2 H inductor, 4 sin 2t A current source, and 2vo dependent source."
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Sketch the ideal and actual frequency response of a band-stop filter circuit with proper labeling.",
+          "displayMath": null,
+          "marks": "02+06",
+          "clo": "CO-2, C(3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Calculate the line currents and total complex power of the load of the 3-phase unbalanced circuit given in Figure 4(b). The circuit is operating in abc sequence $V_{an} = 220∠0° V$.",
+          "displayMath": null,
+          "marks": "08",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Three-phase circuit with impedances 12 Ω, -j15 Ω, and j8 Ω."
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "State Kirchhoff's Current Law with an example.",
+          "displayMath": null,
+          "marks": "02+02",
+          "clo": "CO-2, C(3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Derive the relation between line current and phase current in a delta-connected system.",
+          "displayMath": null,
+          "marks": "04+08",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "c",
+          "text": "Compute $V_o$ of the circuit in Figure 5(c) using Nodal Analysis.",
+          "displayMath": null,
+          "marks": "08",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Circuit with 12/0° V source, j2 Ω, 4 Ω, 2 Ω, -j4 Ω, and 0.2Vo dependent source."
+        },
+        {
+          "mainNum": "6",
+          "subNum": "a",
+          "text": "In a balanced Δ-Y circuit, $V_{ab} = 150∠30°$ and the per-phase impedance, $Z_Y = (3 - j6) Ω$. Find the line voltages, line currents, total power, and power factor of the system if the circuit operates in negative sequence.",
+          "displayMath": null,
+          "marks": "04+04",
+          "clo": "CO-2, C(3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "6",
+          "subNum": "b",
+          "text": "A three-phase Δ-connected motor takes 10KVA power with 0.75 power factor (lagging). The motor is connected to a Y load of 10Ω resistance and 18Ω capacitive reactance connected in series in each phase. Calculate the total Volt-Amperes, power factor, and line current of the circuit.",
+          "displayMath": null,
+          "marks": "08",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "7",
+          "subNum": "a",
+          "text": "Show that in a three-phase system, $Z_Δ = 3Z_Y$.",
+          "displayMath": null,
+          "marks": "02+06",
+          "clo": "CO-2, C(3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "7",
+          "subNum": "b",
+          "text": "Use Mesh Analysis to find the current $I_o$ flowing in the circuit in Figure 7(b).",
+          "displayMath": null,
+          "marks": "08",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Circuit with 2/0° A source, 1 Ω, j2 Ω, 2 Ω, -j4 Ω, 1 Ω, 10/90° V source, and 4/0° A source."
+        }
+      ]
+    }
+  ]
+}

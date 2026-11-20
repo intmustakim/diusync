@@ -1,0 +1,97 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Spring 2026",
+    "courseCode": "SE214",
+    "courseTitle": "Algorithm Design & Analysis",
+    "sectionsAndTeachers": "ID & Section:",
+    "time": "35 Minutes",
+    "marks": "15",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "A data-analytics company is developing a system that compresses user-activity logs before storing them in the cloud to reduce storage costs. One part of the log contains the following event codes, each represented by a single character: Event with their frequency is : A-45, B-9, C-6, D-13, E-12-, F- 5.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "bullet-1",
+          "text": "Construct the \\textbf{Huffman Tree} for the given frequencies.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "bullet-2",
+          "text": "Determine the \\textbf{Huffman Code} for each event (A, B, C, D, E).",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "bullet-3",
+          "text": "Calculate the \\textbf{total number of bits required} to encode the logs using your Huffman codes.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "bullet-4",
+          "text": "Compare it with a \\textbf{fixed-length encoding} and compute how many bits are saved.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Given Capacity of the sack: 10 kg, Calculate the maximum profit with a greedy approach.",
+          "displayMath": "Table: | Object | 1 | 2 | 3 | 4 | 5 | 6 | \\n | Profit | 5 | 10 | 15 | 7 | 8 | 9 | \\n | Weight | 1 | 3 | 5 | 4 | 1 | 3 |",
+          "marks": "4",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Table containing object data"
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Total Amount =36, available denominator {1,5,10,20}, Find the minimum number of coins with greedy solution.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

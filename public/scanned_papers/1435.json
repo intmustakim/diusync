@@ -1,0 +1,157 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science and Engineering",
+    "examTitle": "Final Semester Examination, Summer-2025",
+    "courseCode": "CSE411",
+    "courseTitle": "Artificial Intelligence",
+    "sectionsAndTeachers": "Level : 4 Term : 1 Batch: 63",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "A small weather station uses a logical agent to decide whether to turn on the air conditioner. Consider the following scenario as a KB. Now, Construct the following scenario into propositional logic, then use a full truth table to show whether the conclusion follows from the KB satisfiable or unsatisfiable- i) Today it is cloudy. ii) Today humidity is low. iii) If it is cloudy or humid, then the weather is uncomfortable. iv) If the weather is uncomfortable, then the air conditioner is on.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Assume that, $KB = (p \\to q) \\land r, r \\leftrightarrow s, p \\lor s$ and $\\alpha = (q \\land \\neg r) \\to s$. Find whether $KB \\vDash \\alpha$.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Imagine two of your friends, Amin(alpha) and Samin(beta) are playing a tic-tac-toe game. You want Samin to win the game. Figure 1 is the tree of their game. Now, Develop solution on your known memory efficient gaming algorithm to find the result state.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "Game tree diagram showing max and min nodes with leaf values."
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Consider the Question 2a and now you want Amin to win the game. Will the game tree and final state be same now? Illustrate your answer for the alternate gaming algorithm mentioned in question 2a. Compare the performance measures of the two algorithms.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Explain the elements of search problem representing a game.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Scenario 1: A new grammar is proposed with the following rules: $S \\to aSBC | aBC$, $CB \\to BC$, $aB \\to ab$, $bB \\to bb$, $bC \\to bc$, $cC \\to cc$. Scenario 2: After that another Context Free Grammar is proposed $S \\to AB$, $A \\to aA | \\epsilon$, $B \\to bB | \\epsilon$.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Classify this grammar within the Chomsky hierarchy (Type-0 to Type-3) and justify your answer.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "From Scenario 2: Convert the grammar to CNF, now Discuss that the derived language remains unchanged",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "In a manufacturing company, four distinct machines denoted as $M_1, M_2, M_3$, and $M_4$ are responsible for producing widgets. $M_1$ produces 10% of the total widgets, $M_2$ produces 20%, $M_3$ produces 30%, and $M_4$ produces 40%. The defective rates for the respective machines are 4%, 6%, 2% and 5%. If a randomly selected widget is found not to be defective, Identify the probability that it was produced by $M_3$.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Explain the different reasons for uncertainty encountered in Artificial Intelligence systems and discuss how these uncertainties affect AI decision-making processes.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "Read the scenario carefully and answer the associate question: Daffodil International University (DIU) has implemented a Smart Authentication System to control access and track attendance across multiple zones, such as classrooms, labs, and the library. The system uses a combination of biometric scans, RFID cards, and face recognition technology. The goal is to automate attendance logging and ensure only authorized individuals can access restricted areas. The system uses a perceptron-based decision model to compute a confidence score based on three key inputs: $x_1$: Biometric match score (0 to 1), $x_2$: RFID card validity (1,0), $x_3$: Face recognition score (0 to 1). Each input has an associated weight: $(W_1, W_2, W_3) = (0.5, 0.3, 0.2)$. The system grants access and logs attendance if the weighted sum of the scores is greater than or equal to a threshold $(\\theta) = 0.7$. Otherwise, the system denies access and marks the attempt for manual review.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "A student attempts to enter the Laboratory with the following inputs: Biometric match = 0.8, RFID validity = 1, Face recognition score = 0.6. Now, Examine the weighted sum and determine if the student is granted access to the laboratory. Show all steps clearly.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Analyze how the system demonstrates the concepts of perception and computation in the decision-making process for accessing different zones at DIU. Also, mention one advantage and one challenge of using this automated system in the library and classrooms at DIU.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

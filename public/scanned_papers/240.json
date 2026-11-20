@@ -1,0 +1,62 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Final Examination, Fall - 2025",
+    "courseCode": "0222- 111",
+    "courseTitle": "Emergence of Bangladesh",
+    "sectionsAndTeachers": "Section: A, B, C, D | Level-Term: L1-T2 | Teacher's Initial: NHA",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer all of the following questions.",
+    "instructions": "Figures of the right side indicate marks allocated for the question."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Analyze the Fakir- Sannyasi Movement and the Faraizi Movement as the first war of resistance against British colonial power in then Bengal.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO-1 C(4)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "On the perspective of the idea of the emerging nationalism - Relate some salient pertinencies between the Partition of Bengal (1905) and the Partition of Bengal (1947).",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO-1 C(4)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Construct formation of the Bengali Nationalism after the creation of Pakistan through the linguistic oppression of Bengali people by West Pakistan which results in the Language Movement of 1952.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO-2 C(2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Examine a comparative analysis of the Liberation War of Bangladesh (1971) and the Mass Upsurge of (2024) on the ground of the political hegemony of incumbent government.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO-3 C(4)",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

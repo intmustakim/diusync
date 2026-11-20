@@ -1,0 +1,117 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Final Term Examination, Spring 2026",
+    "courseCode": "0713-213",
+    "courseTitle": "Energy Conversion I",
+    "sectionsAndTeachers": "Section: A, B, C, D | Level-Term: 1.2 - T1 | Teacher's Initial: DRA, PA",
+    "time": "2.0 Hours",
+    "marks": "40",
+    "answerAll": "Attempt to Answer all of the 4 Questions",
+    "instructions": "The second right most column indicates the course outcomes with respective Bloom's level and right most column indicates the allocated marks"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Explain in your own words any two of the following: Auto-Transformer, Single-Phase Induction Motor, Induction Generator, Parallel Operation of Transformers.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "A 4-pole, 50-Hz, 3-$\\phi$ induction motor develops a maximum torque of $60.8 \\text{ Nm}$ at $1375 \\text{ rpm}$. The resistance of the star-connected rotor is $0.15 \\text{ } \\Omega/\\text{phase}$. Calculate the value of the resistance that must be inserted in series with each rotor phase to produce a starting torque equal to $3/4^{th}$ of the maximum torque.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Show that a transformer achieves maximum efficiency when copper losses are equal to iron losses.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-2 C(2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "A $5.6 \\text{ kVA}$, $50 \\text{ Hz}$, $250/400 \\text{ V}$ single-phase transformer undergoes open-circuit and short-circuit tests with the following test data: Open-circuit test: Voltage = $250 \\text{ V}$, Current = $.5 \\text{ A}$, Power = $80 \\text{ W}$ - on LV side. Short-circuit test: Voltage = $20 \\text{ V}$, Current = $20 \\text{ A}$, Power = $50 \\text{ W}$ - HV shorted. Calculate (i) equivalent circuit parameters w. r. to LV side, (ii) efficiency and (iii) the terminal Voltage on the HV, side when it supplies $1/4^{th}$ of full load with a $0.8$ power factor lagging, the supply voltage being $250 \\text{ V}$.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO-2 C(4)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Prove that maximum starting torque is achieved when rotor resistance is equal to rotor reactance.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-2 C(2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "3-phase induction motor having a 6-pole, star-connected stator winding runs on $250 \\text{ V}$, $50 \\text{ Hz}$ supply. The rotor resistance and standstill reactance are $0.12 \\text{ } \\Omega$ and $0.85 \\text{ } \\Omega$ per phase. The ratio of stator to rotor turns is $1.8$. Full load slip is $4\\%$. Calculate the developed torque at full load, maximum torque and speed at maximum torque.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO-2 C(4)",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "A $230 \\text{ V}$, $3-\\phi$, $4-\\text{pole}$, $50 \\text{ Hz}$, Y-connected induction motor is rated $3.8 \\text{ kW}$. The equivalent circuit parameters are: $R_1 = 0 \\text{ } \\Omega$, $X_1 = 0.8 \\text{ } \\Omega$; $R_2' = 0.45 \\text{ } \\Omega$, $X_2' = 1.2 \\text{ } \\Omega$, $X_m = 30 \\text{ } \\Omega$. The stator core loss is $60 \\text{ W}$ and rotational loss is $140 \\text{ W}$. For a slip of $0.04$, compute: (i) input current, $I_1$ (ii) air-gap power, $P_g$ (iii) mechanical power, $P_m$ (iv) gross torque, $T_g$ (v) output power, $P_{out}$ and (vi) efficiency, $\\eta$.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CO-3 C(5)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "A $120 \\text{ V}$, $60 \\text{ Hz}$, $3-\\text{phase}$, Y-Connected, $6-\\text{pole}$ induction motor has an equivalent T-circuit consisting of stator impedance of $0.07 + j 0.3 \\text{ } \\Omega$ and an equivalent rotor impedance at standstill of $(0.08 + j 0.3) \\text{ } \\Omega$. Magnetizing branch has $X_m = 6.33 \\text{ } \\Omega$, $R_0 = 45.45 \\text{ } \\Omega$. Determine (a) rotor current, $I_2'$ (b) stator current, $I_1$ (c) primary p.f. (d) gross power output, $P_g$ (e) gross torque, $T_g$ (f) input power, $P_1$ and (g) gross efficiency by using approximate equivalent circuit. Assume a slip of $2\\%$.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CO-3 C(5)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "c",
+          "text": "A $10-\\text{kVA}$ distribution transformer has a full-load efficiency at unity p.f. of $98\\%$, the copper and iron losses then being equal. Calculate its all-day efficiency if it is loaded throughout the $24$ hours as follows: One-fourth load for $10$ hours; Quarter load for $3$ hours; Half load for $6$ hours; and Full load for $5$ hours. Assume load p.f. of unity.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CO-3 C(5)",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

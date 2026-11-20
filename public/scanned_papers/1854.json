@@ -1,0 +1,117 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Fall 2026",
+    "courseCode": "SE 223",
+    "courseTitle": "Database Systems",
+    "sectionsAndTeachers": "46- SS(A),KRA(B,F,G),TRT(C,D,E),AR(H,I),NJN(J,K,O),IBN(L,M,N),RRB(N)",
+    "time": "1:30 Hrs",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "CarePulse is a digital healthcare platform that connects patients with doctors for online consultations and medicine deliveries. Patients register with a unique Patient_ID and provide their Name, Email, Phone_No, Date of Birth and Age. Doctors registered on the platform have a unique Doctor_ID, Doctor_Name (First Name, Last Name), Specialization, Contact_No, and Consultation_Fee. When a patient books an appointment, the system generates an Appointment_ID and records the Appointment_Date, Time_Slot, Consultation_Status, and Fee_Paid. Prescriptions issued by doctors' store a unique Prescription_ID, Doctor_ID, Patient_ID, Prescription_Date, and Instructions, which list multiple prescribed medicines. Each medicine has a unique Medicine_ID, Medicine_Name, Manufacturer, and Unit_Price. During a high-traffic morning, the database server suddenly crashes, and the team discovers that several newly created prescription and appointment records were lost because an unauthorized staff member accidentally deleted table rows while attempting manual database cleanup.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO-1, Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "CarePulse is planning to improve its database system after a sudden server crash. Explain the major database components required for the effective operation of the CarePulse database system.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Will the server crash impact the logical level of the database, or will deleting the rows impact the physical level? Analyze it in terms of data independence.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Identify the key, composite, multivalued, and derived attributes for each entity in the CarePulse system if exists, providing suitable examples from the given scenario.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Consider the Following Ticket booking system. i) Figure out the output for the following algebra expressions: A. $\\pi_{Customer\\_ID, Ticket\\_ID, Total\\_Cost} (Customer \\bowtie Ticket)$ B. $\\pi_{Customer\\_ID, Name, Ticket\\_ID, Status} (Customer \\bowtie Ticket)$",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2, Level-4",
+          "hasFigure": true,
+          "figureDescription": "Tables for Customer and Ticket"
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "ii) Figure out the relational algebra expressions for each of the following cases: A. Find the tickets with prices over 1000 and which booking process is completed. B. Find the Customer Name and their ticket details. C. Find the Customers details who are from Dhaka and Khulna.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Illustrate an Entity-Relationship (ER) diagram for the CarePulse healthcare platform showing all entities, their attributes, primary keys, and relationships with appropriate cardinalities.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Complete the following SQL operations. You must write and execute each SQL statement (consider the CarePulse System): i. Create Patient table with appropriate primary Key, data type and no attribute should contain any NULL value ii. Insert two relavant record in Patient table iv. Add Patient_NID column in appropriate table where it should contain unique value for each individual record.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-3, Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Show the Candidate Key, Unique Key and alternate key from patient and Doctor Table of CarePulse System",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

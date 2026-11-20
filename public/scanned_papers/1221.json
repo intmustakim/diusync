@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Midterm Examination Fall 2025",
+    "courseCode": "0512-1307",
+    "courseTitle": "Enzymology",
+    "sectionsAndTeachers": "Level and Term: L1, T3; Section: 251 (A+B); Course Teacher Initials: DMI & DNH",
+    "time": "1 Hour 30 Minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": "Splitting any answer is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Explain the terms enzyme and enzymology.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "State the fundamental properties of enzymes.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO2, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Write the approaches of enzyme nomenclature.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CLO1, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Describe four enzyme classes with suitable examples.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO1, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Define enzyme specificity.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CLO2, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Explain the Lock and Key and Induced Fit Models of enzyme specificity.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO2, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "State the Lineweaver-Burk equation.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CLO2, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Discuss the factors affecting the rate of enzymatic reactions.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO2, PLO1, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Explain the Michaelis-Menten Model in enzyme kinetics.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Write the biological significance of enzyme kinetics.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO3, PLO3, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": "Department of Software Engineering",
+    "examTitle": "Quiz 02",
+    "courseCode": "SE 213",
+    "courseTitle": "Digital Electronics and Logic Design",
+    "sectionsAndTeachers": null,
+    "time": "30 min",
+    "marks": "15",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1",
+          "subNum": null,
+          "text": "Given the following given Boolean function:",
+          "displayMath": "AB + A'C + BC + AB'C",
+          "marks": "05",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1",
+          "subNum": "a",
+          "text": "Draw the logic diagram",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1",
+          "subNum": "b",
+          "text": "Simplify the function to a minimum number of literals using Boolean theorems.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": null,
+          "text": "Given the following Boolean function:",
+          "displayMath": "F = A'B'C'D' + A'B'C'D + A'B'CD' + A'BC'D + A'BCD + AB'C'D' + AB'C'D + AB'CD' + ABC'D",
+          "marks": "06",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "a",
+          "text": "Using K-Map find the simplified function",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "b",
+          "text": "Varify your answer using the truth table",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": null,
+          "text": "Show the implementation of a 6-bit parallel Adder",
+          "displayMath": null,
+          "marks": "04",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

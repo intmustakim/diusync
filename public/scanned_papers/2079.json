@@ -1,0 +1,127 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science and Engineering",
+    "examTitle": "Midterm Examination, Fall-2026",
+    "courseCode": "CSE442",
+    "courseTitle": "Software Quality Assurance",
+    "sectionsAndTeachers": "Level: 4 Term: 2 Batch: 65",
+    "time": "1 Hour and 30 Minutes",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "A hospital pharmacy system calculates a medicine dose as 5 mg for every kg of body weight. A developer mistakenly wrote 50 mg per kg inside the calculation used for child patients. During testing, the team used only adult patient records, and every dose was calculated correctly. After release, a child patient's prescription showed a dose ten times higher than the safe limit. A nurse noticed the wrong value on the screen and corrected it before the medicine was given. Apply the Fault, Error, and Failure model to identify and demonstrate the fault, error, and failure present in this scenario.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Explain two reasons why assuring the quality of software is harder than assuring the quality of a physical product such as a car.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "An online food-delivery company follows the V-Model to build its new mobile app. Three checks are planned:\ni. A developer checks the calculateDeliveryFee() method alone, using different distances and order amounts.\nii. The team checks that the Order module and the Payment module pass data to each other correctly.\niii. The restaurant owners and the company's operations team check whether the finished app meets the requirements they originally gave.\nApply the V-Model framework to identify and use the correct testing level and development phase for each check.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Compare test criterion with test requirement with an example.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "The QA team of an online learning platform reports three observations after a long testing cycle:\ni. The team ran 800 test cases for the quiz module and all of them passed, so the team lead declared that the module is completely free of defects.\nii. About 80% of the defects found so far were in the grade calculation and certificate generation modules, which together make up a small part of the code.\niii. The same regression suite has been run unchanged for the last six releases. It has stopped finding new defects, yet users keep reporting new bugs.\nApply core testing principles to identify and show which principle each observation represents.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Compare functional testing with non-functional testing, and illustrate each with one practical example.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Apply Boundary Value Analysis (BVA) rule to valid block A2 and A4. And determine all the boundary values.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Solve for the total number of test cases required for All Combinations Coverage (ACoC) and Each Choice Coverage (ECC), demonstrating the formula for each.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "c",
+          "text": "The CI/CD pipeline limit is 40 minutes (each test takes 4 minutes). Demonstrate whether ACoC and Base Choice Coverage (BCC) fit within the 40-minute pipeline window by showing your calculations.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "d",
+          "text": "Construct the complete Base Choice Coverage (BCC) test suite in (A, B, C, D) format. Then, demonstrate whether this BCC suite guarantees detecting a defect caused by (A3, B1).",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

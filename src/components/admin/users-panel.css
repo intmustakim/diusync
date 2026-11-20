@@ -1,0 +1,1073 @@
+/* ==========================================================================
+   DIU Sync – Users & Administrators 1:1 Pixel-Perfect Scoped Styles
+   Reference: C:\Users\nursa\Downloads\diu-sync-admin-users.html
+   ========================================================================== */
+
+.diu-users-wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 8px 0 64px;
+  color: var(--fg);
+  font-family: var(--font-sans), Geist, system-ui, sans-serif;
+}
+
+.diu-users-wrap h1 {
+  font-family: var(--font-display, "Bricolage Grotesque", Geist, sans-serif) !important;
+  font-weight: 800 !important;
+  font-size: clamp(34px, 6vw, 54px) !important;
+  line-height: 1 !important;
+  letter-spacing: -0.055em !important;
+  color: var(--fg) !important;
+  margin: 0 !important;
+}
+
+.diu-users-wrap .diu-usr-lead {
+  color: var(--mut) !important;
+  margin-top: 10px !important;
+  font-size: 15.5px !important;
+  line-height: 1.5 !important;
+}
+
+/* User Groups Horizontal Tabs */
+.diu-users-wrap .diu-usr-utabs {
+  display: flex !important;
+  gap: 8px !important;
+  overflow-x: auto !important;
+  margin: 26px -20px 0 !important;
+  padding: 2px 20px !important;
+  scrollbar-width: none !important;
+}
+.diu-users-wrap .diu-usr-utabs::-webkit-scrollbar {
+  display: none !important;
+}
+.diu-users-wrap .diu-usr-utabs button {
+  flex: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 9px !important;
+  height: 46px !important;
+  padding: 0 20px !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: var(--sub) !important;
+  font-family: var(--font-sans), Geist, system-ui, sans-serif !important;
+  font-size: 14.5px !important;
+  font-weight: 700 !important;
+  color: var(--fg) !important;
+  cursor: pointer !important;
+  transition: background 0.12s !important;
+}
+.diu-users-wrap .diu-usr-utabs button:hover {
+  background: var(--bd) !important;
+}
+.diu-users-wrap .diu-usr-utabs button[aria-pressed="true"] {
+  background: var(--fg) !important;
+  color: var(--card) !important;
+}
+.diu-users-wrap .diu-usr-utabs em {
+  font-style: normal !important;
+  font-size: 13px !important;
+  opacity: 0.65 !important;
+}
+
+/* 2-Column Responsive Layout */
+.diu-users-wrap .diu-usr-lay {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 14px !important;
+  margin-top: 22px !important;
+  align-items: start !important;
+}
+
+/* Left Aside: Access Control Card */
+.diu-users-wrap .diu-usr-side {
+  display: block !important;
+  background: var(--card) !important;
+  border: 1px solid var(--bd) !important;
+  border-radius: 26px !important;
+  padding: 24px !important;
+  box-sizing: border-box !important;
+}
+
+.diu-users-wrap .diu-usr-side .diu-usr-ach {
+  display: flex !important;
+  align-items: center !important;
+  gap: 14px !important;
+}
+
+.diu-users-wrap .diu-usr-side .diu-usr-ach .diu-usr-ic {
+  width: 46px !important;
+  height: 46px !important;
+  border-radius: 14px !important;
+  background: color-mix(in srgb, #d1242f 14%, transparent) !important;
+  color: #d1242f !important;
+  display: grid !important;
+  place-items: center !important;
+  flex: none !important;
+}
+@media (prefers-color-scheme: dark) {
+  .diu-users-wrap .diu-usr-side .diu-usr-ach .diu-usr-ic {
+    color: #ff737d !important;
+  }
+}
+.dark .diu-users-wrap .diu-usr-side .diu-usr-ach .diu-usr-ic,
+[data-theme="dark"] .diu-users-wrap .diu-usr-side .diu-usr-ach .diu-usr-ic {
+  color: #ff737d !important;
+}
+
+.diu-users-wrap .diu-usr-side .diu-usr-ach h2 {
+  font-family: var(--font-display, "Bricolage Grotesque", Geist, sans-serif) !important;
+  font-weight: 800 !important;
+  font-size: 20px !important;
+  line-height: 1.1 !important;
+  letter-spacing: -0.04em !important;
+  color: var(--fg) !important;
+  margin: 0 !important;
+}
+
+.diu-users-wrap .diu-usr-side .diu-usr-ach small {
+  display: block !important;
+  color: var(--mut) !important;
+  font-size: 13.5px !important;
+  margin-top: 4px !important;
+}
+
+/* Stat Grid Inside Aside */
+.diu-users-wrap .diu-usr-stl {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 8px !important;
+  margin-top: 18px !important;
+}
+
+.diu-users-wrap .diu-usr-stl button {
+  text-align: left !important;
+  padding: 14px 16px !important;
+  border: 2px solid transparent !important;
+  border-radius: 16px !important;
+  background: var(--sub) !important;
+  cursor: pointer !important;
+  transition: border-color 0.12s !important;
+  color: var(--fg) !important;
+  box-sizing: border-box !important;
+}
+
+.diu-users-wrap .diu-usr-stl button:hover {
+  border-color: var(--bd) !important;
+}
+
+.diu-users-wrap .diu-usr-stl button[aria-pressed="true"] {
+  border-color: var(--fg) !important;
+}
+
+.diu-users-wrap .diu-usr-stl small {
+  display: block !important;
+  color: var(--mut) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+}
+
+.diu-users-wrap .diu-usr-stl b {
+  display: block !important;
+  margin-top: 6px !important;
+  font-family: var(--font-display, "Bricolage Grotesque", Geist, sans-serif) !important;
+  font-weight: 800 !important;
+  font-size: 30px !important;
+  line-height: 1 !important;
+  letter-spacing: -0.05em !important;
+  color: var(--fg) !important;
+}
+
+/* Aside Action Buttons */
+.diu-users-wrap .diu-usr-acts {
+  display: grid !important;
+  gap: 8px !important;
+  margin-top: 16px !important;
+  padding-top: 16px !important;
+  border-top: 1px solid var(--bd) !important;
+}
+
+/* Shared Buttons */
+.diu-users-wrap .diu-usr-bt,
+.diu-usr-modal .diu-usr-bt {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  height: 48px !important;
+  padding: 0 18px !important;
+  border: 0 !important;
+  border-radius: 13px !important;
+  background: var(--sub) !important;
+  font-family: var(--font-sans), Geist, system-ui, sans-serif !important;
+  font-size: 14.5px !important;
+  font-weight: 700 !important;
+  color: var(--fg) !important;
+  cursor: pointer !important;
+  transition: background 0.12s, opacity 0.12s !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+}
+
+.diu-users-wrap .diu-usr-bt:hover,
+.diu-usr-modal .diu-usr-bt:hover {
+  background: var(--bd) !important;
+}
+
+.diu-users-wrap .diu-usr-bt.diu-usr-p,
+.diu-usr-modal .diu-usr-bt.diu-usr-p {
+  background: var(--fg) !important;
+  color: var(--card) !important;
+}
+
+.diu-users-wrap .diu-usr-bt.diu-usr-p:hover,
+.diu-usr-modal .diu-usr-bt.diu-usr-p:hover {
+  opacity: 0.88 !important;
+}
+
+.diu-users-wrap .diu-usr-bt[disabled],
+.diu-usr-modal .diu-usr-bt[disabled] {
+  opacity: 0.4 !important;
+  cursor: not-allowed !important;
+}
+
+/* Right Column: Search Form */
+.diu-users-wrap .diu-usr-main {
+  min-width: 0 !important;
+}
+
+.diu-users-wrap .diu-usr-sf {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  height: 48px !important;
+  padding: 0 16px !important;
+  border-radius: 14px !important;
+  background: var(--sub) !important;
+  background-color: var(--sub) !important;
+  border: 2px solid transparent !important;
+  cursor: text !important;
+  max-width: 520px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  transition: border-color 0.12s !important;
+}
+
+.diu-users-wrap .diu-usr-sf:focus-within {
+  border-color: var(--fg) !important;
+}
+
+.diu-users-wrap .diu-usr-sf svg {
+  color: var(--mut) !important;
+  width: 18px !important;
+  height: 18px !important;
+  flex: none !important;
+}
+
+.diu-users-wrap .diu-usr-sf input,
+.diu-users-wrap .diu-usr-sf input[type="search"],
+.diu-users-wrap .diu-usr-sf input[type="text"] {
+  flex: 1 !important;
+  min-width: 0 !important;
+  border: 0 !important;
+  border-width: 0 !important;
+  border-style: none !important;
+  outline: none !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  color: var(--fg) !important;
+  font: inherit !important;
+  font-size: 14.5px !important;
+  font-weight: 500 !important;
+  box-shadow: none !important;
+  -webkit-box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  height: 100% !important;
+  line-height: inherit !important;
+  border-radius: 0 !important;
+  -webkit-appearance: none !important;
+  appearance: none !important;
+}
+
+.diu-users-wrap .diu-usr-sf input:focus,
+.diu-users-wrap .diu-usr-sf input[type="search"]:focus {
+  outline: none !important;
+  box-shadow: none !important;
+  -webkit-box-shadow: none !important;
+  border: 0 !important;
+}
+
+.diu-users-wrap .diu-usr-sf input::placeholder {
+  color: var(--mut) !important;
+  font-weight: 500 !important;
+  opacity: 1 !important;
+}
+
+.diu-users-wrap .diu-usr-sf input::-webkit-search-decoration,
+.diu-users-wrap .diu-usr-sf input::-webkit-search-cancel-button,
+.diu-users-wrap .diu-usr-sf input::-webkit-search-results-button,
+.diu-users-wrap .diu-usr-sf input::-webkit-search-results-decoration {
+  display: none !important;
+  -webkit-appearance: none !important;
+}
+
+/* Count Indicator */
+.diu-users-wrap .diu-usr-cnt {
+  margin: 12px 2px 0 !important;
+  color: var(--mut) !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+}
+
+/* Table Header (Desktop) */
+.diu-users-wrap .diu-usr-uh {
+  display: none;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.2fr) 150px 96px;
+  gap: 14px;
+  padding: 18px 18px 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mut);
+}
+
+/* User Row Article */
+.diu-users-wrap .diu-usr-ur {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 14px !important;
+  padding: 18px !important;
+  margin-top: 10px !important;
+  border: 1px solid var(--bd) !important;
+  border-radius: 22px !important;
+  background: var(--card) !important;
+  transition: border-color 0.12s !important;
+  box-sizing: border-box !important;
+}
+
+.diu-users-wrap .diu-usr-ur:hover {
+  border-color: color-mix(in srgb, var(--fg) 30%, var(--bd)) !important;
+}
+
+/* User Identity Cell */
+.diu-users-wrap .diu-usr-id {
+  display: flex !important;
+  align-items: center !important;
+  gap: 14px !important;
+  min-width: 0 !important;
+}
+
+.diu-users-wrap .diu-usr-av {
+  width: 48px !important;
+  height: 48px !important;
+  border-radius: 50% !important;
+  display: grid !important;
+  place-items: center !important;
+  color: #fff !important;
+  font-size: 14px !important;
+  font-weight: 800 !important;
+  flex: none !important;
+}
+
+.diu-users-wrap .diu-usr-id b {
+  display: block !important;
+  font-size: 16px !important;
+  color: var(--fg) !important;
+  overflow-wrap: anywhere !important;
+}
+
+.diu-users-wrap .diu-usr-id small {
+  display: block !important;
+  margin-top: 3px !important;
+  color: var(--mut) !important;
+  font-size: 13px !important;
+  overflow-wrap: break-word !important;
+  word-break: break-word !important;
+}
+
+.diu-users-wrap .diu-usr-uid {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  margin-top: 8px !important;
+  max-width: 100% !important;
+  height: 28px !important;
+  padding: 0 9px !important;
+  border: 0 !important;
+  border-radius: 8px !important;
+  background: var(--sub) !important;
+  color: var(--mut) !important;
+  font-family: var(--font-mono, monospace) !important;
+  font-weight: 600 !important;
+  font-size: 12px !important;
+  cursor: pointer !important;
+  transition: color 0.12s !important;
+}
+
+.diu-users-wrap .diu-usr-uid:hover {
+  color: var(--fg) !important;
+}
+
+.diu-users-wrap .diu-usr-uid span {
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+/* Role & Permissions Cell */
+.diu-users-wrap .diu-usr-rl {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+.diu-users-wrap .diu-usr-bd {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 7px !important;
+  height: 30px !important;
+  padding: 0 12px !important;
+  border-radius: 999px !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+}
+
+.diu-users-wrap .diu-usr-bd.diu-usr-sup {
+  background: color-mix(in srgb, #d1242f 14%, transparent) !important;
+  color: #d1242f !important;
+}
+
+.diu-users-wrap .diu-usr-bd.diu-usr-mgr {
+  background: color-mix(in srgb, #2563eb 15%, transparent) !important;
+  color: #2563eb !important;
+}
+
+.diu-users-wrap .diu-usr-bd.diu-usr-fac {
+  background: color-mix(in srgb, #7c3aed 15%, transparent) !important;
+  color: #7c3aed !important;
+}
+
+.diu-users-wrap .diu-usr-bd.diu-usr-cr {
+  background: color-mix(in srgb, #16a34a 15%, transparent) !important;
+  color: #16a34a !important;
+}
+
+.diu-users-wrap .diu-usr-bd.diu-usr-stu {
+  background: color-mix(in srgb, #d97706 16%, transparent) !important;
+  color: #d97706 !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  .diu-users-wrap .diu-usr-bd.diu-usr-sup { color: #ff737d !important; }
+  .diu-users-wrap .diu-usr-bd.diu-usr-mgr { color: #60a5fa !important; }
+  .diu-users-wrap .diu-usr-bd.diu-usr-fac { color: #a78bfa !important; }
+  .diu-users-wrap .diu-usr-bd.diu-usr-cr { color: #4ade80 !important; }
+  .diu-users-wrap .diu-usr-bd.diu-usr-stu { color: #fbbf24 !important; }
+}
+
+.dark .diu-users-wrap .diu-usr-bd.diu-usr-sup,
+[data-theme="dark"] .diu-users-wrap .diu-usr-bd.diu-usr-sup { color: #ff737d !important; }
+.dark .diu-users-wrap .diu-usr-bd.diu-usr-mgr,
+[data-theme="dark"] .diu-users-wrap .diu-usr-bd.diu-usr-mgr { color: #60a5fa !important; }
+.dark .diu-users-wrap .diu-usr-bd.diu-usr-fac,
+[data-theme="dark"] .diu-users-wrap .diu-usr-bd.diu-usr-fac { color: #a78bfa !important; }
+.dark .diu-users-wrap .diu-usr-bd.diu-usr-cr,
+[data-theme="dark"] .diu-users-wrap .diu-usr-bd.diu-usr-cr { color: #4ade80 !important; }
+.dark .diu-users-wrap .diu-usr-bd.diu-usr-stu,
+[data-theme="dark"] .diu-users-wrap .diu-usr-bd.diu-usr-stu { color: #fbbf24 !important; }
+
+.diu-users-wrap .diu-usr-pm {
+  margin-top: 8px !important;
+  font-size: 13.5px !important;
+  color: var(--mut) !important;
+}
+
+.diu-users-wrap .diu-usr-pm.diu-usr-fc {
+  color: var(--fg) !important;
+}
+
+.diu-users-wrap .diu-usr-pm summary {
+  cursor: pointer !important;
+  font-weight: 600 !important;
+  width: max-content !important;
+  color: var(--fg) !important;
+}
+
+.diu-users-wrap .diu-usr-pm .diu-usr-pl {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 6px !important;
+  margin-top: 10px !important;
+}
+
+.diu-users-wrap .diu-usr-pm .diu-usr-pl span {
+  padding: 5px 10px !important;
+  border-radius: 8px !important;
+  background: var(--sub) !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  color: var(--fg) !important;
+}
+
+/* Department Scope Cell */
+.diu-users-wrap .diu-usr-dp {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  font-size: 14.5px !important;
+  font-weight: 700 !important;
+  color: var(--fg) !important;
+}
+
+.diu-users-wrap .diu-usr-dp i {
+  width: 9px !important;
+  height: 9px !important;
+  border-radius: 50% !important;
+  background: var(--dc, #64748b) !important;
+  display: inline-block !important;
+}
+
+/* Row Action Buttons */
+.diu-users-wrap .diu-usr-ru {
+  display: flex !important;
+  gap: 8px !important;
+}
+
+.diu-users-wrap .diu-usr-rb {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  height: 40px !important;
+  padding: 0 14px !important;
+  border: 0 !important;
+  border-radius: 12px !important;
+  background: var(--sub) !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  color: var(--fg) !important;
+  cursor: pointer !important;
+  transition: background 0.12s, color 0.12s !important;
+}
+
+.diu-users-wrap .diu-usr-rb:hover {
+  background: var(--bd) !important;
+}
+
+.diu-users-wrap .diu-usr-rb.rd {
+  color: #d1242f !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  .diu-users-wrap .diu-usr-rb.rd {
+    color: #ff737d !important;
+  }
+}
+.dark .diu-users-wrap .diu-usr-rb.rd,
+[data-theme="dark"] .diu-users-wrap .diu-usr-rb.rd {
+  color: #ff737d !important;
+}
+
+.diu-users-wrap .diu-usr-rb.rd:hover {
+  background: color-mix(in srgb, #d1242f 14%, transparent) !important;
+}
+
+.diu-users-wrap .diu-usr-rb.rd.cf {
+  background: #d1242f !important;
+  color: #fff !important;
+}
+
+/* Empty State */
+.diu-users-wrap .diu-usr-em {
+  text-align: center !important;
+  color: var(--mut) !important;
+  padding: 48px 12px !important;
+}
+
+.diu-users-wrap .diu-usr-em b {
+  display: block !important;
+  font-family: var(--font-display, "Bricolage Grotesque", Geist, sans-serif) !important;
+  font-weight: 800 !important;
+  font-size: 20px !important;
+  letter-spacing: -0.03em !important;
+  color: var(--fg) !important;
+  margin-bottom: 4px !important;
+}
+
+.diu-users-wrap .diu-usr-lbl {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mut);
+  margin-bottom: 6px;
+}
+
+/* ==========================================================================
+   1:1 Modal Dialog Styles
+   ========================================================================== */
+
+.diu-usr-scrim {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 80 !important;
+  background: rgba(14, 14, 12, 0.45) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: opacity 0.2s !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  .diu-usr-scrim {
+    background: rgba(0, 0, 0, 0.6) !important;
+  }
+}
+.dark .diu-usr-scrim,
+[data-theme="dark"] .diu-usr-scrim {
+  background: rgba(0, 0, 0, 0.6) !important;
+}
+
+.diu-usr-scrim.on {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+
+.diu-usr-modal {
+  position: fixed !important;
+  z-index: 81 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  max-height: 94vh !important;
+  overflow-y: auto !important;
+  background: var(--card) !important;
+  border: 1px solid var(--bd) !important;
+  border-radius: 26px 26px 0 0 !important;
+  padding: 24px 22px calc(24px + env(safe-area-inset-bottom, 0px)) !important;
+  transform: translateY(100%) !important;
+  visibility: hidden !important;
+  transition: transform 0.25s, visibility 0.25s !important;
+  box-shadow: 0 -20px 40px rgba(0, 0, 0, 0.3) !important;
+  color: var(--fg) !important;
+  box-sizing: border-box !important;
+}
+
+.diu-usr-modal.on {
+  transform: none !important;
+  visibility: visible !important;
+}
+
+.diu-usr-modal h2 {
+  font-family: var(--font-display, "Bricolage Grotesque", Geist, sans-serif) !important;
+  font-weight: 800 !important;
+  font-size: 24px !important;
+  line-height: 1.1 !important;
+  letter-spacing: -0.045em !important;
+  color: var(--fg) !important;
+  margin: 0 !important;
+}
+
+.diu-usr-modal p {
+  color: var(--mut) !important;
+  font-size: 14px !important;
+  margin-top: 6px !important;
+  line-height: 1.4 !important;
+}
+
+.diu-usr-modal .diu-usr-g2 {
+  display: grid !important;
+  gap: 0 14px !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+
+.diu-usr-modal .diu-usr-fgx {
+  margin-top: 16px !important;
+}
+
+.diu-usr-modal .diu-usr-fgx label.diu-usr-t {
+  display: block !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  margin-bottom: 7px !important;
+  color: var(--fg) !important;
+}
+
+.diu-usr-modal .diu-usr-in {
+  width: 100% !important;
+  height: 48px !important;
+  padding: 0 16px !important;
+  border-radius: 14px !important;
+  background: var(--sub) !important;
+  border: 1px solid var(--bd) !important;
+  color: var(--fg) !important;
+  font: inherit !important;
+  font-size: 15px !important;
+  font-weight: 500 !important;
+  outline: none !important;
+  box-sizing: border-box !important;
+  transition: border-color 0.12s !important;
+}
+
+.diu-usr-modal .diu-usr-in:focus {
+  border-color: var(--fg) !important;
+}
+
+.diu-usr-modal .diu-usr-in::placeholder {
+  color: var(--mut) !important;
+}
+
+.diu-usr-modal .diu-usr-swp {
+  position: relative !important;
+}
+
+.diu-usr-modal .diu-usr-sl {
+  width: 100% !important;
+  height: 48px !important;
+  padding: 0 38px 0 16px !important;
+  border-radius: 14px !important;
+  background: var(--sub) !important;
+  border: 1px solid var(--bd) !important;
+  color: var(--fg) !important;
+  font: inherit !important;
+  font-size: 15px !important;
+  font-weight: 500 !important;
+  outline: none !important;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  cursor: pointer !important;
+  box-sizing: border-box !important;
+  transition: border-color 0.12s !important;
+}
+
+.diu-usr-modal .diu-usr-sl:focus {
+  border-color: var(--fg) !important;
+}
+
+.diu-usr-modal .diu-usr-swp svg {
+  position: absolute !important;
+  right: 14px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  pointer-events: none !important;
+  color: var(--mut) !important;
+}
+
+.diu-usr-modal .diu-usr-er {
+  color: #d1242f !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  margin-top: 6px !important;
+}
+
+/* Page Permissions Box */
+.diu-usr-modal .diu-usr-pg {
+  display: block !important;
+  margin-top: 16px !important;
+  border: 1px solid var(--bd) !important;
+  border-radius: 16px !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+
+.diu-usr-modal .diu-usr-pgh {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 10px !important;
+  padding: 12px 14px !important;
+  background: var(--sub) !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  color: var(--fg) !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.diu-usr-modal .diu-usr-pgh button {
+  border: 0 !important;
+  background: none !important;
+  font-family: inherit !important;
+  font-weight: 700 !important;
+  font-size: 13px !important;
+  text-decoration: underline !important;
+  cursor: pointer !important;
+  color: var(--mut) !important;
+  transition: color 0.12s !important;
+}
+
+.diu-usr-modal .diu-usr-pgh button:hover {
+  color: var(--fg) !important;
+}
+
+.diu-usr-modal .diu-usr-pgl {
+  display: block !important;
+  max-height: 240px !important;
+  overflow-y: auto !important;
+  padding: 6px 8px !important;
+  scrollbar-width: thin !important;
+}
+
+.diu-usr-modal .diu-usr-gl2 {
+  padding: 10px 8px 4px !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
+  color: var(--mut) !important;
+}
+
+.diu-usr-modal .diu-usr-pgl label {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  padding: 9px 8px !important;
+  border-radius: 10px !important;
+  font-size: 14.5px !important;
+  font-weight: 600 !important;
+  color: var(--fg) !important;
+  cursor: pointer !important;
+  transition: background 0.1s !important;
+}
+
+.diu-usr-modal .diu-usr-pgl label:hover {
+  background: var(--sub) !important;
+}
+
+.diu-usr-modal .diu-usr-pg.off .diu-usr-pgl {
+  opacity: 0.45 !important;
+  pointer-events: none !important;
+}
+
+/* Custom Checkbox */
+.diu-usr-modal .diu-usr-cb {
+  width: 20px !important;
+  height: 20px !important;
+  border-radius: 6px !important;
+  border: 2px solid var(--mut) !important;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  display: grid !important;
+  place-items: center !important;
+  cursor: pointer !important;
+  flex: none !important;
+  background: none !important;
+  position: relative !important;
+}
+
+.diu-usr-modal .diu-usr-cb:checked {
+  background: var(--fg) !important;
+  border-color: var(--fg) !important;
+}
+
+.diu-usr-modal .diu-usr-cb:checked::after {
+  content: "" !important;
+  width: 5px !important;
+  height: 9px !important;
+  border: solid var(--card) !important;
+  border-width: 0 2px 2px 0 !important;
+  transform: rotate(45deg) translate(-1px, -1px) !important;
+}
+
+.diu-usr-modal .diu-usr-cb:focus-visible {
+  outline: 2px solid var(--fg) !important;
+  outline-offset: 2px !important;
+}
+
+.diu-usr-modal .diu-usr-mf {
+  display: flex !important;
+  gap: 8px !important;
+  margin-top: 22px !important;
+}
+
+.diu-usr-modal .diu-usr-mf .diu-usr-bt {
+  flex: 1 !important;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (1:1 with reference)
+   ========================================================================== */
+
+@media (min-width: 700px) {
+  .diu-users-wrap .diu-usr-utabs {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding: 2px 0 !important;
+  }
+  .diu-usr-modal {
+    left: 50% !important;
+    right: auto !important;
+    bottom: auto !important;
+    top: 50% !important;
+    width: 560px !important;
+    border-radius: 26px !important;
+    padding: 30px 32px !important;
+    transform: translate(-50%, -46%) !important;
+    opacity: 0 !important;
+    transition: transform 0.25s, opacity 0.2s, visibility 0.25s !important;
+  }
+  .diu-usr-modal.on {
+    transform: translate(-50%, -50%) !important;
+    opacity: 1 !important;
+  }
+  .diu-usr-modal .diu-usr-g2 {
+    grid-template-columns: 1fr 1fr !important;
+  }
+  .diu-usr-modal .diu-usr-g2 .diu-usr-full {
+    grid-column: 1 / -1 !important;
+  }
+}
+
+@media (min-width: 700px) and (max-width: 1579px) {
+  .diu-users-wrap .diu-usr-ur {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) !important;
+    align-items: start !important;
+    gap: 16px 20px !important;
+  }
+  .diu-users-wrap .diu-usr-ru {
+    justify-content: flex-end !important;
+    align-self: center !important;
+    border: 0 !important;
+    padding: 0 !important;
+  }
+  .diu-users-wrap .diu-usr-ru .diu-usr-rb {
+    flex: none !important;
+  }
+}
+
+@media (min-width: 1580px) {
+  .diu-users-wrap .diu-usr-uh {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) 150px 100px !important;
+  }
+  .diu-users-wrap .diu-usr-ur {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) 150px 100px !important;
+    align-items: center !important;
+  }
+  .diu-users-wrap .diu-usr-lbl.diu-usr-m {
+    display: none !important;
+  }
+  .diu-users-wrap .diu-usr-ru {
+    justify-content: flex-end !important;
+  }
+}
+
+@media (max-width: 699px) {
+  .diu-users-wrap .diu-usr-ru {
+    border-top: 1px solid var(--bd) !important;
+    padding-top: 14px !important;
+  }
+  .diu-users-wrap .diu-usr-ru .diu-usr-rb {
+    flex: 1 !important;
+  }
+}
+
+@media (min-width: 1100px) {
+  .diu-users-wrap .diu-usr-lay {
+    grid-template-columns: 330px minmax(0, 1fr) !important;
+  }
+  .diu-users-wrap .diu-usr-side {
+    position: sticky !important;
+    top: 86px !important;
+  }
+}
+
+@media (max-width: 1099px) {
+  .diu-users-wrap .diu-usr-stl {
+    grid-template-columns: repeat(4, 1fr) !important;
+  }
+}
+
+@media (max-width: 620px) {
+  .diu-users-wrap .diu-usr-stl {
+    grid-template-columns: 1fr 1fr !important;
+  }
+}
+
+/* ==========================================================================
+   Roles & Scope Toggle Cards & Ban/Unban Styles
+   ========================================================================== */
+
+.diu-usr-roles-scope {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+  margin-top: 14px !important;
+}
+
+.diu-usr-toggle-card {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 14px !important;
+  padding: 12px 14px !important;
+  border-radius: 16px !important;
+  border: 1px solid var(--bd) !important;
+  background: var(--sub) !important;
+  box-sizing: border-box !important;
+}
+
+.diu-usr-toggle-info {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 3px !important;
+  min-width: 0 !important;
+  text-align: left !important;
+}
+
+.diu-usr-toggle-title {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  color: var(--fg) !important;
+}
+
+.diu-usr-toggle-desc {
+  font-size: 12px !important;
+  line-height: 1.4 !important;
+  color: var(--mut) !important;
+  margin: 0 !important;
+}
+
+.diu-users-wrap .diu-usr-rb.bn {
+  color: #ef4444 !important;
+  border-color: rgba(239, 68, 68, 0.25) !important;
+}
+
+.diu-users-wrap .diu-usr-rb.bn:hover {
+  background: rgba(239, 68, 68, 0.12) !important;
+  border-color: rgba(239, 68, 68, 0.4) !important;
+}
+
+.diu-users-wrap .diu-usr-rb.bn.cf {
+  background: #ef4444 !important;
+  color: #ffffff !important;
+  border-color: #ef4444 !important;
+}
+
+.diu-users-wrap .diu-usr-rb.gn {
+  color: #16a34a !important;
+  border-color: rgba(22, 163, 74, 0.25) !important;
+}
+
+.diu-users-wrap .diu-usr-rb.gn:hover {
+  background: rgba(22, 163, 74, 0.12) !important;
+  border-color: rgba(22, 163, 74, 0.4) !important;
+}
+
+.diu-usr-bd.diu-usr-banned {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  background: rgba(239, 68, 68, 0.14) !important;
+  color: #ef4444 !important;
+  border: 1px solid rgba(239, 68, 68, 0.3) !important;
+  font-weight: 700 !important;
+}

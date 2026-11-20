@@ -1,0 +1,92 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Final Examination Fall 2025",
+    "courseCode": "AOL0223-1309",
+    "courseTitle": "Art of Living",
+    "sectionsAndTeachers": "Level and Term: L-1, T-3; Section: 251 (A+B); Course Teacher Initial: FAA",
+    "time": "2 hours",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": "Splitting any answer is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Illustrate a mind map on Healthy Lifestyle. Describe how you currently manage your health in areas such as daily habits, nutrition, exercise, sleep, and mental well-being. For any areas that you do not manage well, explain strategies or actions you could take to improve them.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO1, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Explain how you can use the concept of Ikigai to handle the pressure of choosing a career influenced by your family, society, or peers. Describe how this concept can guide you in selecting a path that aligns with your passion, strengths, and purpose.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO1, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Discuss a social contribution you made. How did this activity help promote sustainability or well-being in your community, and which SDGs does it relate to?",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO2, PLO9, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "With the rise of AI-based tools, many students use AI-generated reports for assignments and online quizzes. From an ethical standpoint, analyze whether relying on AI for academic work is morally justifiable. List your reasoning in clear points.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO3, PLO11, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "You and your team are presenting a group project in front of the class and your course teacher. You're responsible for introducing the topic and ending the presentation with a summary. The projector suddenly malfunctions, and all eyes are on you. You feel a bit flustered, but you know you need to keep your composure and maintain the audience's attention.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "What does \"first impression\" mean to you in this scenario? Assess how different factors (such as appearance, confidence, and communication) contribute to creating a strong and positive impression in front of your classmates and teacher. Justify your evaluation with examples.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO4, PLO6, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Evaluate the importance of adjusting your tone and delivery when speaking to a classroom audience. Compare this with casual conversations and assess how the differences impact the audience understands and engagement during a presentation.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO4, PLO6, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

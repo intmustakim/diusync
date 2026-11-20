@@ -1,0 +1,42 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Object Oriented Programming",
+    "courseCode": "SE216",
+    "courseTitle": "Object Oriented Programming",
+    "sectionsAndTeachers": "Shared by Jobayer Ahmed Usamah - SWE (251)",
+    "time": "40 Mins",
+    "marks": "15",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "A university is developing a Research Grant Management System to manage research funding for faculty members. Each faculty member is assigned a research grant, and the system must protect all information from unauthorized access. To achieve this, implement the program using the principle of encapsulation.\n\nThe ResearchGrant class should contain the following private data members:\n\n• facultyId (String)\n• facultyName (String)\n• department (String)\n• availableGrant (double)\n\nThe system must satisfy the following requirements:\n\n1. The data members must not be directly accessible from the class.\n2. Provide appropriate getter and setter methods to retrieve and update the faculty information (facultyId, facultyName, and department).\n3. The availableGrant must not be modified using a setter method. Instead, it should only be updated through the following methods:\n   - addGrant(double amount) - increases the available grant amount.\n   - useGrant(double amount) - decreases the available grant amount only if the requested amount does not exceed the available grant balance. Otherwise, display an appropriate message indicating insufficient grant funds.\n4. Implement a method displayDetails() to display all faculty and grant information.\n\nTask:\nAnalyze the above scenario and implement the ResearchGrant class in Java using appropriate access modifiers to achieve data encapsulation. Then, create another class containing the main() method, instantiate at least one ResearchGrant object, and demonstrate how the object is accessed and modified only through the provided methods, without directly accessing its data members.\n\nNote: Write the complete Java program, including all required methods and the main() method.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "A university is developing an Academic Project Management System to manage faculty supervisors and student research projects. Every person in the system shares common information such as name and age, so the system should include an abstract class named Person that contains the attributes name (String) and age (int), along with an abstract method displayInfo(). The system has two specialized classes, Supervisor and Student, both of which inherit from the Person class. A Supervisor has an additional attribute researchArea (String) and maintains a list of supervised students using an array of Student objects (Student[]). The class also provides the methods assignStudent(Student s) to assign a student under supervision and getStudentCount() to return the total number of supervised students. A Student has the additional attributes studentId (String) and projectTitle (String). Based on the above requirements, draw a UML class diagram that clearly illustrates the classes, attributes, constructors, methods, access modifiers, inheritance relationship, and the association between the Supervisor and Student classes.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Information Technology & Management",
+    "examTitle": "Final Examination, Summer-2025",
+    "courseCode": "GE 314",
+    "courseTitle": "Bangladesh Studies",
+    "sectionsAndTeachers": "Sections: A, Teacher: SHS",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Analyze the challenges and effects of Bangladesh's mixed economic model, driven by capitalist market forces, on its risk of remaining dependent on a brown economy despite the push toward a green economy.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CLO-3 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "In order to combat environmental degradation, Identify how can the principles of environmental ethics redefine global accountability by balancing carbon equity, acknowledging historical responsibilities, and bridging the gap between luxury emissions and subsistence needs.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CLO-4 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Recommend what strategies should Bangladesh's ICT industry and app development sector use to address problems such as talent deficiencies, infrastructural constraints, and global rivalry in order to establish itself as a premier center for creative solutions catering to both local and worldwide markets.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CLO-3 Level-5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Urbanization as a 'social trend in which people adopt the life styles, residential patterns and cultural values of those who live in or near cities.' Explain the role of push & pull factors for urbanization process with the implementation of development trend & the challenges of Urban society.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CLO-4 Level-5",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

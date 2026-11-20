@@ -1,0 +1,87 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computing and Information System",
+    "examTitle": "Final Examination, Spring-2026",
+    "courseCode": "ENG101",
+    "courseTitle": "English Language I",
+    "sectionsAndTeachers": "Level: 1 Term: 1",
+    "time": "1.40 Hours",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions [Optional]",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Identify the misspelled words in the passage below and underline the correct spelling on your paper.\n\nEnginering students learn many important ideas in different fields. In mechanical studies, lubricaton helps machines run smoothly. They also learn about torqe to understand how force works in rotation. Sometimes, students find these topics difficult at first. But with practice, they become easier to understand. Teachers often use simple examples to explain complex ideas. Group study also helps students learn faster.\n\nIn electrical subjects, frequncy is used to study signals. Devices like a multimetar help measure electrical values. In computer science, abtrction helps simplify complex systems. Programmers also use encapsulaton to organize code. In civil engineering, concret is used in building structures. Workers must ensure proper compaction of soil before construction. In research writing, a clear conclution is very important. Students should avoid plagirism in their work.\n\nThey should also review their notes regularly. Asking questions in class can improve understanding. Practice and revision are key to success. Checking spelling helps make writting clear and professional.",
+          "displayMath": null,
+          "marks": "10x0.5 =5 Marks",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Read each informal sentence carefully. Apply your understanding of formal language, tone, and structure to transform the sentences into appropriate formal versions.\n\nI. Sorry, I can't come to the meeting tomorrow, I'm a bit busy.\nII. If you've got any questions about this, just call me.\nIII. We didn't get your payment yet, please check it.\nIV. We're going to raise our prices next month, just letting you know.\nV. The system isn't working right now, we're trying to fix it.\nVI. Send me the documents quickly? I need them today.\nVII. We'll help you if you need it, so don't worry.\nVIII. He didn't finish the work properly, so we have a problem.\nIX. We can't send the files until you sign the agreement.\nX. If you don't pay soon, we'll have to do something about it.",
+          "displayMath": null,
+          "marks": "10x0.5 =5 Marks",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Complete the following sentences with \"appropriate verbs\" so that it agrees with the subject.\n\nI. The quality of this product (is/are) ____ very good.\nII. Ten years vi) ____ (is/are) a long time to stay away from home.\nIII. Not only the teacher but also the students (is/are) ____ ready for the program.\nIV. After the devastating floods, a group of students from our university i) ____ (has/have) come forward to assist the affected communities.\nV. Each of the boys (has/have) ____ completed the task.",
+          "displayMath": null,
+          "marks": "5 Marks",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "Choose the right forms of verbs and fill the gaps.\n\nLast weekend, we visited a small village near the coast. After (i) ____ (drive) for three hours, we finally reached the place just before sunset. The air (ii) ____ (feel) fresh, and the sound of the waves made everything calm.\n\nThe village (iii) ____ (be) known for its fishing culture, and many people (iv) ____ (depend) on the sea for their livelihood. Every morning, fishermen (v) ____ (go) out in their boats before sunrise. One of the main attractions, the old lighthouse, (vi) ____ (stand) on a hill overlooking the sea. It (vii) ____ (guide) ships safely for many years. The structure (viii) ____ (build) over a century ago and still remains strong.\n\nNearby, a local market (ix) ____ (sell) fresh fish and handmade goods. Tourists often (x) ____ (enjoy) walking around and talking to the friendly villagers.",
+          "displayMath": null,
+          "marks": "10x0.5 =5 Marks",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Prepare a well-structured paragraph on any of the following topics.\nI. Heem Uthshob 2025\nII. \"Offline classes are better than online classes.\" — Do you agree or disagree? Provide an explanation to justify your answer.",
+          "displayMath": null,
+          "marks": "10 Marks",
+          "clo": "CO-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Listening Test\nListen to the audio and demonstrate it to answer questions 1 to 15 (Selecting and interpreting ideas; will be taken separately)",
+          "displayMath": null,
+          "marks": "10 Marks",
+          "clo": "CO-03",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

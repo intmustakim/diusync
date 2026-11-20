@@ -1,0 +1,137 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Examination, Summer 2026",
+    "courseCode": "CSE121",
+    "courseTitle": "Electrical Circuits",
+    "sectionsAndTeachers": "Level: 1 Term: 3 Batch: 70",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer all the following Three questions",
+    "instructions": "[All portions of each question must be answered sequentially]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1",
+          "subNum": "a",
+          "text": "Draw the commonly used waveforms in the Electrical and Electronic Lab.",
+          "displayMath": null,
+          "marks": "5x1=5",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1",
+          "subNum": "b",
+          "text": "Define periodic waveforms in AC circuits.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1",
+          "subNum": "c",
+          "text": "Write a short note on the RMS value of AC current.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1",
+          "subNum": "d",
+          "text": "Write a short note on the effects of zero (DC) and infinity frequencies on a pure inductive circuit.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1",
+          "subNum": "e",
+          "text": "Define Phasor in an RLC circuit.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "a",
+          "text": "Show that for maximum power transfer, the load resistance must be equal to the Thevenin resistance ($R_L = R_{TH}$) as seen from the load.",
+          "displayMath": null,
+          "marks": "2x5=10",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "b",
+          "text": "Show that the real power in an AC network is, $P = VI \\cos \\theta$.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": "a",
+          "text": "The current through a $100 \\text{ mH}$ coil is, $i = 10 \\sin(300t - 30^\\circ)$; Solve for (i) the sinusoidal expression of voltage across the inductor. (ii) Sketch the waveforms of $v(t)$ and $i(t)$.",
+          "displayMath": null,
+          "marks": "2x5=10",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": "b",
+          "text": "The voltage across a $10 \\text{ } \\mu\\text{F}$ capacitor is, $v = 200 \\sin(400t - 60^\\circ)$; Using Complex algebra solve for (i) the sinusoidal expression of current through the capacitor. (ii) Sketch the waveforms of $v(t)$ and $i(t)$ and also draw the phasor diagram.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4",
+          "subNum": "a",
+          "text": "Analyze the following circuit using the Maximum Power Transfer Theorem to determine the value of $R_L$ for maximum power transfer and the corresponding maximum power delivered to the load.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "Circuit diagram containing a 12V source, 6 ohm, 3 ohm, 2 ohm resistors, a 12 ohm resistor, a 2A current source, and a load resistor RL."
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "Q4",
+          "subNum": "b",
+          "text": "Analyze the following $RLC$ circuit to determine the values of (i) Total Impedance, $Z_T$ (ii) Total Current, $I$ (iii) $V_R$, $V_L$ and $V_C$ (iv) Total Power factor, $\\cos \\theta$ also indicate whether it is leading or lagging (v) Total Average Power delivered by the source to the circuit (vi) Draw the impedance diagram (vii) Draw the Phasor diagram.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "RLC circuit with E = 20V < 0 degrees, R = 10 ohm, XL = 37.70 ohm, XC = 26.53 ohm in series."
+        }
+      ]
+    }
+  ]
+}

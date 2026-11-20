@@ -1,0 +1,72 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Information Technology & Management",
+    "examTitle": "Mid Term Examination, Fall 2025",
+    "courseCode": "ITM 217",
+    "courseTitle": "Data Structure and Algorithms",
+    "sectionsAndTeachers": "Section: A; Teacher: FR",
+    "time": "1:30 Hrs",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Explain the concept of Time Complexity and Space Complexity in data structures with suitable examples.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Differentiate between an Array and a Linked List by comparing their key properties.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Consider the linear arrays $AAA(5:50)$ and $BBB(-5:10)$, where $Base(AAA) = 300$ and each memory cell holds 4 words for AAA. Calculate the following:\ni. The total number of elements in arrays AAA and BBB.\nii. The memory addresses of $AAA[15]$ and $AAA[35]$.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "A software company organizes its project members into three teams: Development, UI/UX, and Quality Assurance (QA). To manage records efficiently, the company uses a linked list for each team, where each node stores a Member ID and a pointer to the next node. The team members are as follows:\n- Development team: M01, M04, M07, M10\n- UI/UX team: M02, M05, M09\n- QA team: M03, M06, M08, M11\nIllustrate how the company can represent the three teams using linked lists in memory, showing the nodes and pointers clearly.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Consider the following arithmetic expression P, written in postfix notation:\n$P: 12,7,3,-,/,2,1,5,+,*,+$\nCalculate the value of the arithmetic expression P\n(Use a stack to store operands and perform the evaluation step by step.)",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

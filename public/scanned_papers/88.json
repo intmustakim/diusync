@@ -1,0 +1,172 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Nutrition and Food Engineering",
+    "examTitle": "Final Examination Summer 2026",
+    "courseCode": "0531-1103",
+    "courseTitle": "Physical, Inorganic and Analytical Chemistry",
+    "sectionsAndTeachers": "Level and Term: L-1, T-1; Section: 262 All; Course Teacher Initials: DNU, DAMR, DFR, SKP",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": "Maintaining the order of the questions is highly encouraged"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Draw the conjugate acid base pair between $\\text{HNO}_3$ and $\\text{H}_2\\text{O}$.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO3,PLO1,C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Illustrate the mechanism of acid buffer and basic buffer solution.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3,PLO1,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Calculate the pOH of a $0.03\\text{ M Ca(OH)}_2$ solution.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3,PLO1,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "What are the characteristics of chemical equilibrium.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO3,PLO1,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "What will be the effect of applying temperature and pressure on the following reactions:\n(i) $\\text{SO}_2 + \\text{O}_2 \\rightleftharpoons \\text{SO}_3$\n(ii) $\\text{N}_2 + \\text{H}_2 \\rightleftharpoons \\text{NH}_3$\n(iii) $\\text{PCl}_5 \\rightleftharpoons \\text{PCl}_3 + \\text{Cl}_2$",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3,PLO1,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "The value of $\\text{K}_p$ at $25^\\circ\\text{C}$ for the reaction $2\\text{NO (g)} + \\text{Cl}_2 \\text{(g)} \\rightleftharpoons 2\\text{NOCl (g)}$ is $1.9 \\times 10^3 \\text{ atm}^{-1}$. Calculate the value of $\\text{K}_c$ at the same temperature.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3,PLO1,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "What is the hydrogen ion concentration of a solution of pH 13.5?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO3,PLO1,C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Calculate the pH of a buffer solution containing $0.20\\text{ M CH}_3\\text{COONa}$ and $0.15\\text{ M CH}_3\\text{COOH}$. $\\text{K}_a$ for acetic acid is $1.8 \\times 10^{-5}$.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3,PLO1,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "Derive the relationship $\\text{K}_p = \\text{K}_c(\\text{RT})^{\\Delta n}$ for a reversible gaseous reaction.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3,PLO1,C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "The rate constant of a first-order reaction is $1.25 \\times 10^{-3}\\text{s}^{-1}$. Calculate the half-life of the reaction.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO4,PLO1,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Derive the equation: $\\text{k} = \\frac{2.303}{\\text{t}} \\log \\frac{\\text{a}}{\\text{a-x}}$ for the first order reaction.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO4,PLO1,C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "c",
+          "text": "The half-life of a substance in a first order reaction is 15 minutes. Calculate the rate constant.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO4,PLO1,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Write about dispersed phase and dispersion medium used in the preparation of emulsion and foam with example.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO4,PLO1,C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Compare the Lyophilic and Lyophobic sols.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO4,PLO1,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "c",
+          "text": "Explain the process of dialysis used for the purification of colloidal sols.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO4,PLO1,C1",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

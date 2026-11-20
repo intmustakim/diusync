@@ -1,0 +1,97 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Information Technology & Management",
+    "examTitle": "Final Examination, Summer 2025",
+    "courseCode": "ITM 221",
+    "courseTitle": "Database Managemnt Systems",
+    "sectionsAndTeachers": "Sections & Teachers: NJ(A)",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Consider the following Schema and Solve with SQL for the following questions:\nProject (P_ID, Project_Name, Manager, Budget)\nEmployee (E_ID, Employee_Name, Address, Department_No)\nDepartment (Departnemt_No, Department_Name, Location)\nEmp_Timehour (P_ID, E_ID, Hour_Rate)\n\n1. Find the names of employees who worked on the project with the highest budget.\n2. List all projects managed by the same manager who manages the project named 'AI System'.\n3. Find the total hours worked (sum of Hour_Rate) by employees on each project.\n4. Find the average budget of all projects.\n5. Find all projects with a budget between 50,000 and 100,000.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Imagine you want to withdraw money from an ATM. You provide all the required details, and the system asks for the withdrawal amount. You input the amount and confirm the process. However, during this process, an error occurs, and the transaction does not complete.\nConsider the above situation. Explain the states of the transaction by drawing a state diagram. Also, explain how the system maintains consistency in this case.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-5 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Apply the concepts of insert, update, and delete anomalies to justify the need for normalization with relevant examples.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO-4 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "List the normalization rules sequentially",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-4 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "Normalize the table from 1NF up to 3NF; examining every step of the process with proper explanation.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO-4 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Outline ERD from the result of Normalization that you solve in Q.3.c.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-2 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "Show the results of inner join, full outer join for the schema Book and Custmer_Purchase.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-4 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

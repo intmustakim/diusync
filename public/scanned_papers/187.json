@@ -1,0 +1,62 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": "Department of Agricultural Science",
+    "examTitle": "First Class test Exam",
+    "courseCode": "0851-1103",
+    "courseTitle": "Farm Power (Theory)",
+    "sectionsAndTeachers": "Section-B & C",
+    "time": null,
+    "marks": "15",
+    "answerAll": "Answer all Questions",
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Define an engine. Classify the internal combustion engine. Narrate the uses of engines in crop production.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Describe briefly the working principles of power tiller engine with convenient diagram.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Diagram of power tiller engine working principles"
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "What are the objectives of Engine cooling system? Describe in block diagram how optimum operating temperature is maintained in a tractor engine.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Block diagram of engine cooling system"
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Determine IHP, BHP and FHP of a tractor having 4-stroke 4-cylinder engine with 80% mechanical efficiency. It has a bore of 120 mm and stroke-bore ratio of 1.2. The engine develops 7.2 kg/cm$^2$ at 720 rpm.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

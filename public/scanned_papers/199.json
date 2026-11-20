@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Midterm Examination Summer 2026",
+    "courseCode": "0512-2207",
+    "courseTitle": "Immunology",
+    "sectionsAndTeachers": "Level: L-2, T-2, Section: 251 (A+B), Course Teacher Initials: DMI & DN",
+    "time": "1 Hour 30 minutes",
+    "marks": "20",
+    "answerAll": "Answer the following questions",
+    "instructions": "The figures in the right margin indicate the full marks and corresponding course outcomes."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define the immune system and mention its primary function.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO2, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Distinguish between innate and adaptive immunity.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO2, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Describe the role of cytokines and chemokines as soluble mediators of the immune system.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO1, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "What is inflammation? Name the major mediators of inflammation.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2, PLO1, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "What is antigen? Classify antigen.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Illustrate the difference in how the immune system defends against extracellular pathogens versus intracellular pathogens",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Describe the process of phagocytosis, from chemotaxis to exocytosis",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "How do Natural Killer (NK) cells recognize and decide to kill a target cell?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "What is Lymphocyte? How B lymphocytes fight against germs in human body.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2, PLO2, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "What are mast cells? Briefly discuss their role in immunity?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

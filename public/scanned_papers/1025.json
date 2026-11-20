@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Fall-2025",
+    "courseCode": "MAT 102",
+    "courseTitle": "Mathematics II",
+    "sectionsAndTeachers": "Sections & Teachers: (A-K) ZT, NRA, DK, MMH",
+    "time": "2:00 Hours",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Explain geometrically that the complex number is two dimensional.",
+          "displayMath": null,
+          "marks": "4 x 2 = 8",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Describe the nature of the arguments of all purely imaginary numbers.",
+          "displayMath": null,
+          "marks": "4 x 2 = 8",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Extend the idea of harmonic function with an example.",
+          "displayMath": null,
+          "marks": "4 x 2 = 8",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "Describe the Fourier series for even and odd function.",
+          "displayMath": null,
+          "marks": "4 x 2 = 8",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Identify all the sixth roots of the following complex number $z$ and locate them in the complex plane, where $z$ is:",
+          "displayMath": "z = \\frac{1}{2i^3}(1 - i)^2",
+          "marks": "5",
+          "clo": "CLO-2 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Examine whether the following function $f(z)$ is analytic or not; if it is analytic, then identify $f'(z)$",
+          "displayMath": "f(z) = ze^{-z} + 1 ; \\ z = x + iy",
+          "marks": "5",
+          "clo": "CLO-2 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Construct the complex function $f(z) = u + iv$, where $u$ is given below",
+          "displayMath": "u(x, y) = \\frac{1}{2}\\ln(x^2 + y^2) + \\frac{1}{10}\\ln e^{py}",
+          "marks": "8",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Compute the polar form and exponential form of the following complex number, where $z$ is:",
+          "displayMath": "z = -1 - \\sqrt{3}i",
+          "marks": "4",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "A web server shows two different types of load behavior within each daily cycle. The server-load signal function $f(x)$ over one period $[-\\pi, \\pi]$ is defined as:",
+          "displayMath": "F(x) = \\begin{cases} \\pi, & -\\pi \\leq x < 0 \\\\ x^3, & 0 \\leq x \\leq \\pi \\end{cases}",
+          "marks": "6",
+          "clo": "CLO-4 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Identify the Fourier cosine transform of the following function:",
+          "displayMath": "F(x) = \\sin(mx), \\ 0 < x < \\pi",
+          "marks": "4",
+          "clo": "CLO-4 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

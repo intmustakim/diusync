@@ -1,0 +1,102 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Spring 2024",
+    "courseCode": "SE222",
+    "courseTitle": "Computer Architecture",
+    "sectionsAndTeachers": "Sections & Teachers: FBR, KBB, NJM, SS, SUP",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Interpret the performance parameters of memory and show the measurement of memory performance.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2 Level 2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Explain the structure of a cache memory system with a proper diagram.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Requires a diagram of a cache memory system."
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Demonstrate the advantages and disadvantages of direct mapping and associative mapping with diagrams.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3 Level 3",
+          "hasFigure": true,
+          "figureDescription": "Requires diagrams for direct and associative mapping."
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Illustrate Set Associative mapping from main memory to cache with diagram.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Requires a diagram for Set Associative mapping."
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Apply the Booth's algorithm for 2's complement multiplication for the following values: Multiplier: -5, Multiplicand: -7",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "d",
+          "text": "Illustrate the block diagram of hardware for addition and subtraction.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Requires a block diagram of hardware for addition and subtraction."
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Integrate with two address representation verifying the following expressions: $X = (A + B \\times C) / (D - E \\times F)$",
+          "displayMath": "X = \\frac{A + B \\times C}{D - E \\times F}",
+          "marks": "5",
+          "clo": "CLO-4 Level 3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Construct the following floating point binary numbers into decimal. Assume 14 bits for the mantissa and 8 bits for the exponent, both in two's complement. $0.01101100101000000011$",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

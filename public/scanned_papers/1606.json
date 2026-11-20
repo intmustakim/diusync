@@ -1,0 +1,72 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Information Technology and Management",
+    "examTitle": "Final Examination, Spring-2026",
+    "courseCode": "GE 314",
+    "courseTitle": "Bangladesh Studies",
+    "sectionsAndTeachers": "Section: A, Teacher: DEH",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Examine the 1971 liberation war of Bangladesh in light with Lord Acton's theory of power.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO-3 L-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Interpret the key challenges in ICT sector of Bangladesh and propose some strategies to overcome these challenges.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO-4 L-5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Predict the future of Bangladesh economy in the light of recent challenges that Bangladesh's economy is facing.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO-3 L-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Explore the key causes for environmental degradation and recommend some ways out for sustainable environment in Bangladesh.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO-5 L-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "What types of challenges is Bangladesh facing in achieving Zero Hunger and Zero Emission as part of the UN Sustainable Development Goals (SDGs)? Explain.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO-4 L-5",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

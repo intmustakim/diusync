@@ -1,0 +1,62 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Textile Engineering",
+    "examTitle": "Midterm Examination; Spring-2026",
+    "courseCode": "0722-221",
+    "courseTitle": "Materials and Manufacturing Engineering",
+    "sectionsAndTeachers": "Level & Term: L3T1, Section: F1, F2, F3, Name & Designation of the Course Teacher: Dr. Md. Abdul Gafur (MAG) and Professor",
+    "time": "1.5 hours.",
+    "marks": "25",
+    "answerAll": "Answer all the questions:",
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Analyze by finding i) ferrite and cementite, ii) ferrite and pearlite and iii) eutectoid ferrite, and also providing the microstructure for a 0.30%C steel temperature, just below eutectoid temperature.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO3, PO1, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Examine the microstructure by estimating %C and tensile strength for steel (hypo-eutectoid steel) having 70%ferrite-pearlite microstructure in annealed condition at room temperature. The steel must be in annealed condition-why?",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO3, PO1, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Distinguish between Annealing and Normalizing.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO3, PO1, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Analyze the microstructure that will be developed if cooling rate is slower than 140°C/S and faster than 35°C/S by defining critical cooling rate (CCR).",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO3, PO1, C4",
+          "hasFigure": true,
+          "figureDescription": "Continuous Cooling Transformation (CCT) diagram showing temperature vs time with cooling curves and phase regions."
+        }
+      ]
+    }
+  ]
+}

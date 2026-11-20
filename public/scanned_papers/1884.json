@@ -1,0 +1,92 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Midterm Examination, Fall 2026",
+    "courseCode": "MAT101",
+    "courseTitle": "Mathematics I",
+    "sectionsAndTeachers": "Level: L1 Term: T1 Batch: 73",
+    "time": "01:30 Hrs",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Demonstrate the Continuity and Differentiability of the following function at the point $x=1$",
+          "displayMath": "f(x) = \\begin{cases} x^2 \\sin \\left( \\frac{1}{x} \\right) ; & x < 0 \\\\ x^3 + x ; & 0 \\le x \\le 1 \\\\ 3x^2 - 4x + 3 ; & x > 1 \\end{cases}",
+          "marks": "4",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "If $a+b\\sqrt{6} = \\frac{75\\sqrt{3}+48\\sqrt{2}}{\\sqrt{432}+\\sqrt{162}}$ then demonstrate the value of $(a,b)$.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Interpret the solution of the inequality $\\frac{x-5}{x^3+24x^2+144x} \\le 0$ using sign table.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "To determine the exact time complexity of the algorithm, the engineer derives the following characteristic polynomial equation:\n$$4x^4 - 4x^3 - 61x^2 + 91x + 60 = 0$$\nWhere the largest real root $x$, represents the growth factor of the algorithm's execution time. Apply the Factor Theorem for Solving this equation to find the growth factor.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Inspect the rate of change of $y$ with respect to $x$, or $\\frac{dy}{dx}$ of the function\n$$y = \\sin 4x + \\log_a x + \\sec x + 10^x + \\sec^{-1} x + \\log x .$$",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "A motorcycle moves along a hill road. If the equation of the path is\n$$y = \\tan^{-1}\\left(\\frac{4\\sqrt{x}}{1-4x}\\right) + (x^x)^x$$ then, inspect the slope of the path at $x=0.2$",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "c",
+          "text": "If $y = \\ln\\left(2\theta + \\sqrt{\\theta^2 - 2}\\right)$ and $z = \\ln\\left( \\theta e^{\\theta} \\left( \\frac{1+\\theta}{1-\\theta} \\right)^2 \\right)$ then, Inspect the rate of change of $z$ with respect to $y$, or $\\frac{dz}{dy}$.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

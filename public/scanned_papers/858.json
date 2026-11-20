@@ -1,0 +1,87 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Spring 2026",
+    "courseCode": "SE 311",
+    "courseTitle": "Design Pattern",
+    "sectionsAndTeachers": "Sections & Teachers: A-D(MHN), E-H(MRN), I(ZH), J(AZ)",
+    "time": "1:30 Hrs.",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Construct a Java class StudentData with a method saveStudentData(String name, String id, String dept) that declares throws IOException and manually validates the input parameters. The method should check whether any of the provided fields are empty, and if so, it must explicitly throw an IOException. In main method of the code, call the saveStudentData method and handle the exception.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-1 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "You are designing a small e-commerce checkout system for an online shop. The current Xshop class handles customer validation, price calculation, discount rules, shipping charges, and receipt generation all inside a single method. The code works, but it is poorly structured:\npublic class Xshop {\npublic static void main(String[] args) {\nXshop s = new Xshop();\nSystem.out.println(s.go(\"Ayesha\", \"Laptop Bag\", 2, 1200.0, true));}\npublic String go(String n, String p, int q, double u, boolean vip) {\nif (n == null || n.isBlank() || q <= 0 || u <= 0) return \"Checkout failed.\";\ndouble sub = q * u;\ndouble disc = vip ? sub * 0.10 : 0.0;\ndouble ship = (sub - disc) >= 2000 ? 0.0 : 80.0;\ndouble total = sub - disc + ship;\nreturn \"Receipt: \" + n + \" bought \" + p + \" x\" + q\n+ \" | Sub=\" + sub\n+ \" | Disc=\" + disc\n+ \" | Ship=\"+ ship\n+ \" | Total=\" + total; }}\nIdentify all the code smells present in the system and refactor it to remove the smells while keeping the functionality unchanged.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Demonstrate key differences between Method Overriding and Method Overloading.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "You have to develop a Ride Sharing app named Chalao. Where the users can choose multiple ride options such as:\n• CNG\n• BIKE\n• CAR\nEach ride option can use the startRide(String startLocation, String destination) method. The main application should only request a RideService and must not directly create the specific ride objects.\nRequired Components:\n• Rides (interface)\n• Cng, Bike, Car (concrete classes)\n• RideServices (responsible for object creation)\n• Chalao (main class)\nConstruct a proper Java code demonstrating this implementation so that the main class can request a ride service based on the user choice.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "You have to develop a University Examination Management System. The system should maintain a central configuration that stores important global settings such as: Exam Schedule and Grading Policy. Every module (ExamOffice, TeacherPanel, StudentPortal) should access the same configuration object. ExamOffice should showConfig(), TeacherPanel should showGradingPolicy(), StudentPortal should viewInfo().\nRequired Components:\n• ExamConfig (central configuration class)\n• ExamOffice, TeacherPanel, StudentPortal (object sharing classes)\n• UniversitySystem (main class)\nBuild a Java code with necessary design implementation, which will ensure that only one instance of the configuration class will be created and all the other classes of the system can access that same instance.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "You have to develop a software-based Hospital Management System where different types of reports can be generated, such as: BloodReport, XrayReport and Prescription. These different types of reports should not be created from scratch every time a new patient needs a report. Instead, the system should generate reports by copying a BaseReport template that contains common attributes such as PatientName, ReportType, and ReportDetails. The BaseReport template should provide the operations setPatientName(), updateDetails(), and showReport() by implementing an interface named MedicalReport.\nProgram a Java code to build a system where each report type can clone the BaseReport template, so that new patient reports can be produced without needing to create a new report object every time.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

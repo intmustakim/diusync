@@ -1,0 +1,102 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Fall 2025",
+    "courseCode": "SE 213",
+    "courseTitle": "Digital Electronics & Logic Design",
+    "sectionsAndTeachers": "Batch:44; Sections: A, B, C, D, E, F, G, H, I, J, K, L; Teachers: SP, HI, NIR, MTE, MTM",
+    "time": "2:00 Hrs.",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Apply k-map simplification technique to simplify the expressions and construct the logic diagrams of the simplified output following below:",
+          "displayMath": "F(A, B, C, D) = \\sum(0, 1, 5, 7, 9, 10, 11, 12, 13, 14, 15)",
+          "marks": "5",
+          "clo": "CLO-2 L3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Change the following function into its POS form: $F = XZ' + Y' Z'$ and draw the corresponding logic circuit representation.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2 L3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Construct and configure an Octal to Binary Encoder circuit for appropriate binary input. Draw the Circuit diagram, truth table and derive the output expressions.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3 L3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Demonstrate the following Boolean function using an 8:1 multiplexer.",
+          "displayMath": "F(A, B, C, D) = \\sum(0, 2, 5, 7, 9, 10, 11, 15)",
+          "marks": "5",
+          "clo": "CLO-3 L3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Derive the following function applying the concept of decoder:",
+          "displayMath": "F(w,x,y,z) = w'x'y'z + w'x'yz + w'xyz + wx'yz' + wxy'z' + wxyz'",
+          "marks": "5",
+          "clo": "CLO-3 L3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "i) Show the difference between sequential circuit and combinational circuit.\nii) Construct S-R Latch along with circuit diagram and truth table.",
+          "displayMath": null,
+          "marks": "2+3",
+          "clo": "CLO-4 L3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Explain the T-Flip-Flop, and demonstrate operation along with truth table, characteristic table and an excitation table.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-4 L3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "Illustrate the working principle of Serial Input Serial Output (SISO) shift register along with block diagram.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO-4 L3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

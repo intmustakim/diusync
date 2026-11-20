@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Nutrition and Food Engineering",
+    "examTitle": "Midterm Examination Summer 2026",
+    "courseCode": "0711-1101",
+    "courseTitle": "Introduction to Food Science and Technology",
+    "sectionsAndTeachers": "Level: L-1, T-1, Section: 262 All, Course Teacher Initials: DBH, DSA, MFP, DAI, DSAM, RFI, GMS",
+    "time": "1 Hour 30 Minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": "Maintaining the order of the questions is highly appreciated"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define Food Science and Food Engineering.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Explain the concept of food security and describe the key measures to improve it.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Prepare a one-day balanced meal plan using foods from all three functional groups. Name the foods and state their function.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO1, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Describe the different classes of food based on perishability with examples.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO1, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "As a nutritionist, you need to plan a one-day high-energy diet for an athlete. Using carbohydrate classifications, choose the right foods.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO1, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Apply your knowledge of lipid chemistry to classify fatty acids.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO1, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Analyze the defects that can occurs due to 1-2% of excess moisture.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "What are minerals? List important minerals along with their functions and food sources.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "What is food spoilage? Examine why food spoils and explain how different factors contribute to it.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2, PLO1, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Analyze the underlying principles of food preservation and categorize the major industrial preservation techniques according to their mechanism of action.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2, PLO1, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

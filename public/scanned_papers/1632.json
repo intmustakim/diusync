@@ -1,0 +1,97 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Summer 2026",
+    "courseCode": "EMP 101",
+    "courseTitle": "Employability Skills 360",
+    "sectionsAndTeachers": "Sections & Teachers: 40-A-B-C-D-E-F-G-H AAA, MAR, NA, SK, TRK, MSR",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Discover the common job search mistakes done by the job seekers generally.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Mr. X is a software engineering graduate. He found that couple of years passed away he is not getting any job although he applied for various jobs consistently and attended few interviews. Provide the best practice suggestions for Mr. X so that he can get a job in an alternative way successfully.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "A final year student of Software Engineering department of Daffodil International University is applying for his/her entry level position in a desired field. Prepare the portfolio contents and possible outcomes for him.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "A final-year student is preparing for an upcoming job interview. Apply your knowledge of interview expectations to recommend the non-technical qualities and competencies the student should demonstrate to improve their chances of being selected.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "A team leader assigns tasks unevenly, causing dissatisfaction among team members. During a meeting, one member openly challenges the leader's decision. Apply the appropriate conflict management technique by identifying its causes and appropriate strategies for resolving it while maintaining a professional working environment.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO-4 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Apply your understanding of the cutting-edge technology market to prepare a career development plan for a final-year Software Engineering student aiming to work in an emerging technology field within one year of graduation.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO-4 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "You attend a job fair feeling unprepared to interact with recruiters. Evaluate different professional engagement strategies (such as elevator pitch, project presentation methods, recruiter interaction techniques, and follow-up approaches) and justify which combination would be most effective in maximizing career opportunities.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO-5 Level-5",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

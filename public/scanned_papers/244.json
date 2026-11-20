@@ -1,0 +1,147 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Nutrition and Food Engineering",
+    "examTitle": "Midterm Examination Spring 2026",
+    "courseCode": "0721-3111",
+    "courseTitle": "Food Preservation and Storage Engineering",
+    "sectionsAndTeachers": "Level: L-3, T-2; Section: 241 All; Course Teacher Initials: MMM/MNR/MSI",
+    "time": "1 hour 30 minutes",
+    "marks": "25",
+    "answerAll": "Maintaining the order of the questions is highly appreciated",
+    "instructions": "Maintaining the order of the questions is highly appreciated"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "What do mean by food preservation?",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CLO1, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Explain the concept of a moisture sorption isotherm and describe its significance in food preservation.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Convert the following moisture content, i) 78% wet basis to dry basis & ii) 30% dry basis to wet basis.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Construct a drying curve and assess how each drying stage affects the efficiency of a drying process.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO1, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Apple juice is being concentrated in a natural-circulation single-effect evaporator. At steady-state conditions, dilute juice is the feed introduced at a rate of 0.67 kg/s. The concentration of the dilute juice is 11% total solids. The juice is concentrated to 75% total solids. Calculate the rate of production of juice concentrate and how much water should evaporate?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO1, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Construct a freezing diagram for water and a food material.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO1, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "A spherical food product is being frozen in an air-blast freezer. The initial product temperature is $15^{\\circ}C$ and the cold air $-35^{\\circ}C$. The product has $5$ cm diameter with density of $1000 kg/m^3$ the initial freezing temperature is $-2.15^{\\circ}C$ the thermal conductivity of the frozen product is $1.2 W/mK$ and the latent heat of fusion is $250 kJ/kg$. If the convective heat transfer coefficient is $45 W/m^2K$, estimate the freezing time.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO1, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Define water activity with an equation.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CLO1, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Onions with 85% moisture content on wet basis is dried to a final moisture content of 10%. If we dry 200kg of onions, what is the final weight of the product and how much water is removed?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO1, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "c",
+          "text": "List the advantages of supercritical fluid (SCF) extraction.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Draw a typical figure of single screw extruder.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Analyze the effect of extrusion on the physicochemical properties of food products.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2, PLO1, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": null,
+    "examTitle": "Lab Midterm Examination",
+    "courseCode": "0531-1104",
+    "courseTitle": "Physical, Inorganic and Analytical Chemistry practical",
+    "sectionsAndTeachers": null,
+    "time": "1 hour and 10 minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Discuss the principle of flame test to identify metal cations in a given salt.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Write down the necessary steps for the identification of silver ion ($Ag^+$) in a given salt.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Perform a comprehensive flame test and confirmatory reactions experiment to identify cations in the given inorganic salts.",
+          "displayMath": null,
+          "marks": "15.0",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Viva",
+          "displayMath": null,
+          "marks": "5.0",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

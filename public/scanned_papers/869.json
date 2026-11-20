@@ -1,0 +1,82 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Spring 2026",
+    "courseCode": "SE 123",
+    "courseTitle": "Discrete Mathematics",
+    "sectionsAndTeachers": "44(A-D), 44(E-F), 44(G-I), 44(J) (DSM, AR, FC & MKS)",
+    "time": "1 Hour 30 Mins",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Read the following scenario carefully and interpret the logical relationships embedded in the policy:\nEither Alex will attend the meeting or Lisa will work from home. If Lisa works from home, she will complete the report. If Alex attends the meeting, then the manager will be present. The manager will not be present. Therefore, Lisa will complete the report.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Interpret the scenario and identify four fundamental propositions. Clearly define each and assign appropriate propositional variables.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-01 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Clarify the De Morgan's Laws are logically equivalent or not.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-01 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Express the truth value of the statement if the domain consists of all integers.",
+          "displayMath": "\\forall n(n + 1 > n)",
+          "marks": "2",
+          "clo": "CLO-01 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "In a box there are two types of Ping-Pong balls. 10 of them are orange and 15 are white. Now apply the concept of probability and find the following outcomes. Suppose in each case the Ping-Pong balls are not replaced after picking, then after two trial\n\na) What is the probability that all are orange balls?\nb) What is the probability when none are orange balls?\nc) What is the probability when Just one orange ball?",
+          "displayMath": null,
+          "marks": "2.5+2.5+2.5",
+          "clo": "CLO-02 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "A college has a group of 30 students who have registered for three elective subjects: Artificial Intelligence (AI), Blockchain Technology, and Cloud Computing. Among these students 15 students are enrolled in Artificial Intelligence, 12 students are enrolled in Blockchain Technology, 10 students are enrolled in Cloud Computing. Additionally, 5 students are enrolled in both Artificial Intelligence and Blockchain Technology, 4 students are enrolled in both Artificial Intelligence and Cloud Computing, and 3 students are enrolled in both Blockchain Technology and Cloud Computing. Notably, 2 students are enrolled in all three subjects. Now apply the concepts of set theory and answer the following questions:\n\na) What is the number of students who are enrolled in exactly one course?\nb) How many students are enrolled in at least two courses?\nc) What is the number of students who are enrolled in none of the three courses?",
+          "displayMath": null,
+          "marks": "2.5+2.5+2.5",
+          "clo": "CLO-02 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

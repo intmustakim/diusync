@@ -1,0 +1,61 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Quiz: 1",
+    "semester": "Summer 2026",
+    "section": "H",
+    "courseCode": "SE-131",
+    "courseTitle": "Data Structure",
+    "time": "30 Minutes",
+    "marks": "15"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Suppose you are given an array containing the names of students: (Rafi, Sumi, Nabil, Tania, Rony, Mehedi, Farah, Shuvo). Write the basic part of the C code to delete the name \"Mehedi\" from the array.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Suppose you have a sorted array with 19 elements: (a, c, d, f, g, i, j, l, m, n, o, p, q, r, s, t, u, v, x). Apply Binary Search to find the element \"p\" by showing each step of middle index calculation and mention the time complexity of Binary Search.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Write two differences between linear and non-linear data structures with examples.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "A dataset is stored as $A = \\{5, 10, 15, 20, 25, 30\\}$. A student wants to insert a value 18 after the third element and then delete the fifth element. Show the step-by-step array operations.",
+          "displayMath": "A[6] = A[i-1]\nA[7] = A[3]\nA[4] = A[i+1];",
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

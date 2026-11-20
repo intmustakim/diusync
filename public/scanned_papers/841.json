@@ -1,0 +1,61 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Spring 2025",
+    "courseCode": "ENG 101",
+    "courseTitle": "English-1",
+    "sectionsAndTeachers": "Sections & Teachers: A-L; MA, JC, SIS",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": []
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Select the most suitable headings for the given paragraphs from the list of nine headings below. Write the appropriate number I-IX with paragraph list A-E in your script. There are more headings than the number of paragraphs, so you will not use them all. List of headings: I. Limitations in Human Understanding, II. Great Astronomers, III. What should humans do if they got the signal from an alien civilization, IV. Project for searching for the aliens' signals, V. How telescope contributes for finding the signals of alien civilization, VI. Chances of Aliens wreaking havoc on our earth, VII. How finding alien civilization can help humans, VIII. Ground rules of SETI scientists, IX. Signs of Alien existence found so far. 1. Paragraph A, 2. Paragraph B, 3. Paragraph C, 4. Paragraph D, 5. Paragraph E",
+          "displayMath": null,
+          "marks": "5x1=5",
+          "clo": "CLO-3 Level-C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Identify the correct answer to the following questions: i. What might happen If we ever get to contact another civilization dwelling in our galaxy? A. We will learn to restore the ecological balance of the earth. B. We could learn to handle issues that are harming our planet. C. They will teach us the ultimate key to their long-term survival. D. We will learn technological advances from the experience of the older generation. ii. One of the assumptions that are maintained at SETI is: A. Aliens might have features that resemble us. B. They aren't enthusiastic enough to explore the outer world. C. All of the attempts Extraterrestrials have made to contact us has failed. D. It's unlikely that their habitat and ours have anything in common. iii. There's a possibility that our next door Alien friends might be: A. 1000 to 3000MHz away from us. B. 100 Billion light hours away from us. C. A 1000 Light years away from us. D. 100000 stars away from us. iv. The US Congress backed NASA's projects which A. Involves both specified and unspecified search. B. Focus on targeted search for only the entities intelligent enough to contact us. C. Conducts thorough searches for signals in the nearest 1000 planets. D. Conducts only undirected search that uses NASA's smaller antenna. v. The decision on whether to reply to the Extraterrestrials or not will be taken by: A. The nation that faces culture shock the most after an Alien encounter. B. The Global community. C. The decision has not been made yet. D. NASA.",
+          "displayMath": null,
+          "marks": "5x1=5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 3,
+      "questions": [
+        {
+          "mainNum": "c",
+          "subNum": null,
+          "text": "Trace the answer to the following questions. Choose NO MORE THAN THREE WORDS from the passage for each answer. i. Identify the geographical feature that separates the Galapagos and the Pacific Ocean. ii. Trace the problem that occurred following the success of an initiative taken",
+          "displayMath": null,
+          "marks": "5x1=5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

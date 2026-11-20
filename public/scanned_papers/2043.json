@@ -1,0 +1,72 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "B. Sc. in Information and Communication Engineering",
+    "department": null,
+    "examTitle": "Mid Term Examination, Fall 2026",
+    "courseCode": "MAT 1031",
+    "courseTitle": "Calculus and Ordinary Differential Equation",
+    "sectionsAndTeachers": "Section: A, Teacher's Initial: MN",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": "Answer all of the following questions.",
+    "instructions": "Right hand margin indicates full marks."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Define odd and even function. Identify whether the following functions are odd or even: $(CLO1, C3)$ \n(i) $\\sin^3(x) \\cdot \\cos^3(x)$ \n(ii) $\\ln(x + \\sqrt{x^2 + 1})$",
+          "displayMath": null,
+          "marks": "[1+1.5+2.5]",
+          "clo": "CLO1, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Sketch the graph of the following functions: $(CLO1, C3)$ \n(i) $y = |x - 3| + 2$ \n(ii) $y = \\sqrt{x + 3}$ \n(iii) $y = (x + 2)^2$",
+          "displayMath": null,
+          "marks": "[02+02+02]",
+          "clo": "CLO1, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Check the continuity of the function $f(x)$ at $x = 0$ and $x = \\frac{\\pi}{2}$: $(CLO1, C3)$",
+          "displayMath": "f(x) = \\begin{cases} 1, & -\\infty < x < 0 \\\\ 1 + \\sin x, & 0 \\le x \\le \\frac{\\pi}{2} \\\\ 2 + (x - \\frac{\\pi}{2})^2, & \\frac{\\pi}{2} < x < \\infty \\end{cases}",
+          "marks": "[04]",
+          "clo": "CLO1, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Demonstrate the following problems (any two): $(CLO2, C2)$ \n(i) If $y = \\ln(x + \\sqrt{x^2 + a^2})$, then show that $y' = \\frac{1}{\\sqrt{x^2 + a^2}}$ \n(ii) If $y = \\ln(\\sec x + \\tan x)$, then show that $y' = \\sec x$ \n(iii) If $y = x^n$, then find $y_n$ ($n$-th derivative of $y$)",
+          "displayMath": null,
+          "marks": "[02+02]",
+          "clo": "CLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "Demonstrate the following problems: $(CLO2, C2)$ \n(i) If $f(x) = \\frac{x^3}{3} + ax^2 - 3a^2x$, then find the maximum and minimum values of $f(x)$. \n(ii) If $u = \\sin^{-1} \\left( \\frac{x+y}{\\sqrt{x}+\\sqrt{y}} \\right)$, then show that $x \\frac{\\partial u}{\\partial x} + y \\frac{\\partial u}{\\partial y} = \\frac{1}{2} \\tan u$ by applying Euler's Theorem on Homogeneous Function.",
+          "displayMath": null,
+          "marks": "[03+03]",
+          "clo": "CLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Midterm Examination Summer 2026",
+    "courseCode": "0512-1207",
+    "courseTitle": "Microbial Genetics",
+    "sectionsAndTeachers": "Level and Term: L-1, T-2; Section: 261A; Course Teacher Initials: DMI",
+    "time": "1 Hour 30 Minutes",
+    "marks": "25",
+    "answerAll": "Answer the following questions:",
+    "instructions": "The figures in the right margin indicate the full marks and corresponding course outcomes."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Explain the scope of microbial genetics and its applications in biotechnology.",
+          "displayMath": null,
+          "marks": "2.0",
+          "clo": "CLO1, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Discuss the process involved in the bacterial DNA replication with a diagram.",
+          "displayMath": null,
+          "marks": "3.0",
+          "clo": "CLO1, PLO1, C6",
+          "hasFigure": true,
+          "figureDescription": "Diagram of bacterial DNA replication"
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Define the plasmid. Draw and explain the structure of a plasmid.",
+          "displayMath": null,
+          "marks": "3.0",
+          "clo": "CLO2, PLO2, C1",
+          "hasFigure": true,
+          "figureDescription": "Structure of a plasmid"
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Briefly describe the importance and applications of plasmids in biotechnology",
+          "displayMath": null,
+          "marks": "2.0",
+          "clo": "CLO2, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Explain the mechanisms and causes underlying antibiotic resistance in bacteria.",
+          "displayMath": null,
+          "marks": "3.0",
+          "clo": "CLO2, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Briefly discuss the types of plasmids based on function.",
+          "displayMath": null,
+          "marks": "2.0",
+          "clo": "CLO2, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Differentiate between conjugation and transformation as mechanisms of horizontal gene transfer in bacteria.",
+          "displayMath": null,
+          "marks": "2.0",
+          "clo": "CLO3, PLO7, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Elaborate the process of conjugation as a mode of genetic transfer in bacteria with a diagram.",
+          "displayMath": null,
+          "marks": "3.0",
+          "clo": "CLO3, PLO7, C6",
+          "hasFigure": true,
+          "figureDescription": "Diagram of conjugation process"
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Write the types of transformation of foreign genetic material.",
+          "displayMath": null,
+          "marks": "1.0",
+          "clo": "CLO4, PLO3, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Describe the steps of artificial transformation process with diagram.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO4, PLO3, C6",
+          "hasFigure": true,
+          "figureDescription": "Diagram of artificial transformation process"
+        }
+      ]
+    }
+  ]
+}

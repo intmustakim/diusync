@@ -1,0 +1,102 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Information Technology & Management",
+    "examTitle": "Final Examination, Fall 2024",
+    "courseCode": "ITM 111",
+    "courseTitle": "Computer Fundamentals",
+    "sectionsAndTeachers": "Sections & Teachers: MA",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks . All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "What's the purpose of writing comments, main function and header files in a C program? Mention 2 different techniques for writing comments in C.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3 Level-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Perform the following conversions: $(137246)_8 = (?)_{10} = (?)_{2} = (?)_{16}$",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Explain how the P2P network works. Differentiate between P2P network and client server network.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-4 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Suppose you are told to build a fault tolerant network system. You are given two options- mesh topology and ring topology. Which topology will you choose? Justify your answer.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-4 Level-5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Define a utility program with an example. Differentiate between GUI and CLI based operating systems.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-5 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "What is an operating system? Define the following terms: Kernel program, transient program, throughput, turnaround time.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-5 Level-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Describe 3 main security principles with real life examples. How can you ensure availability for your computer network system?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-4 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Define encryption in your own words. Differentiate between symmetric key and asymmetric key encryption.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-4 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

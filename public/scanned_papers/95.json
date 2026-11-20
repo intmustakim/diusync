@@ -1,0 +1,117 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Midterm Examination, Summer – 2026",
+    "courseCode": "0541-213",
+    "courseTitle": "Numerical Methods",
+    "sectionsAndTeachers": "Section: A, B, C, D, E | Level-Term: L3-T1 | Teacher's Initial: AKB, SP",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": "Answer any Five of the Six Questions given below.",
+    "instructions": "[The second rightmost column indicates the COs (course learning outcomes of the course) with respective Bloom's level, and the rightmost column indicates the assigned marks.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1",
+          "subNum": null,
+          "text": "The current passing through an electric device is given by the equation: $I(t) = t$, where $t$ is the time in seconds and $I$ is the current in amperes. The voltage across the device is given by: $V(t) = t^2 - 9t + 26 + \\frac{96}{t}$. Hence, the power dissipated in the device is: $P(t) = V(t)I(t)$. Using the \"False Position Method\", determine the value of time $t$ at which the power dissipated is $120\\text{ W}$. Take the initial guesses as $a = 2.5\\text{s}$ and $b = 3.75\\text{s}$. Stop the iterations when the absolute difference between two successive approximations of $t$ is less than $0.01\\text{s}$.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": null,
+          "text": "A cylindrical conductor is designed such that its resistance depends on its length. The volume of the conductor is fixed at $500\\text{ cubic centimeters}$, and the radius of its cross-section is equal to the square of its length. Using an iterative method, determine the length of the conductor. Start with an initial guess of $L_0 = 4\\text{ cm}$ and perform iterations using the \"Newton-Raphson Formula\". Stop when the error in the solution, measured by the value of the difference between the calculated and desired volume, is less than $0.5$.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": null,
+          "text": "The mesh equations of an electric circuit are given below:",
+          "displayMath": "\\begin{cases} 2I_1 + 8I_2 + 2I_3 = 0 \\\\ 4I_1 + 2I_2 = 4 \\\\ 2I_3 + 4I_4 = 0 \\\\ 2I_2 + 8I_3 + 2I_4 = 0 \\end{cases}",
+          "marks": "5",
+          "clo": "CO-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3 (cont.)",
+          "subNum": null,
+          "text": "Using the initial approximation: $I_1^{(0)} = 0, I_2^{(0)} = 0, I_3^{(0)} = 0, I_4^{(0)} = 0$, perform three (3) iterations of the \"Gauss-Seidal Method\" to solve for the mesh currents $I_1, I_2, I_3, I_4$. During the calculations, retain values up to four decimal places at each step and round off accordingly.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4",
+          "subNum": null,
+          "text": "For the circuit shown in Fig. 1, write the nodal equations for the node voltages $V_1, V_2$, and $V_3$. Then solve the resulting simultaneous linear equations using the \"Gauss-Jordan Method\".",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-1",
+          "hasFigure": true,
+          "figureDescription": "Circuit diagram with nodes v1, v2, v3, resistors, and current/voltage sources."
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "Q5",
+          "subNum": null,
+          "text": "The capacitance values (in $\\mu\\text{F}$) of capacitors, measured in a quality-control test, are given in Table 1.",
+          "displayMath": "\\begin{array}{|l|l|l|l|l|} \\hline \\text{Capacitance (}\\mu\\text{F)} & 35-45 & 45-55 & 55-65 & 65-75 & 75-85 \\\\ \\hline \\text{Number of Capacitors} & 20 & 40 & 60 & 60 & 20 \\\\ \\hline \\end{array}",
+          "marks": "5",
+          "clo": "CO-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q5 (cont.)",
+          "subNum": null,
+          "text": "Estimate the number of capacitors whose capacitance lies between $42-55\\text{ }\\mu\\text{F}$.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q6",
+          "subNum": null,
+          "text": "An AI company provides an NLP-based text summarization service. The service uses GPU processing time to generate summaries from large text documents. The relationship between GPU processing time and the number of summaries generated is given in Table 2.",
+          "displayMath": "\\begin{array}{|l|l|l|l|l|} \\hline \\text{GPU Processing Time (minutes)} & 40 & 60 & 90 & 120 \\\\ \\hline \\text{No. of Summaries Generated} & 18 & 27 & 43 & 55 \\\\ \\hline \\end{array}",
+          "marks": "5",
+          "clo": "CO-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q6 (cont.)",
+          "subNum": null,
+          "text": "The cost of GPU processing is Tk.12 per minute, and the company charges Tk.30 for each generated summary. Using \"Lagrange's Interpolation Formula\", estimate the number of summaries generated when $100\\text{ minutes}$ of GPU processing time is used. Hence, determine the profit or loss incurred by the company for using $100\\text{ minutes}$ of GPU processing time.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

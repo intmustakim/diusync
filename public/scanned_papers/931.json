@@ -1,0 +1,112 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": null,
+    "examTitle": "Quiz-2, Data Structure",
+    "courseCode": null,
+    "courseTitle": null,
+    "sectionsAndTeachers": "Section-B, Fall - 2025",
+    "time": "20 Mins",
+    "marks": null,
+    "answerAll": null,
+    "instructions": "Date: 1-12-2025"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "You are given a sequence of characters representing department codes: S, E, C, U, R, E. Construct a Doubly Linked list using the memory cells 120, 220, 320, 420, 520. After construction:",
+          "displayMath": null,
+          "marks": "8",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Insert the character T after the node containing C.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Delete all occurrences of the character E from the list.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Add P as the new first element and draw the final circular linked list.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Differentiate between a Circular Doubly Linked List with sentinel value and a Circular Linked List with Flag. Provide two differences and include a 3-node example diagram",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "3-node example diagram"
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "A printer job scheduler maintains its waiting print jobs in a queue with maximum size 6. Perform the following operations and draw the queue after each step:",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "I",
+          "text": "Insert job IDs: 11, 22, 33, 44",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "II",
+          "text": "Delete 5 jobs",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "III",
+          "text": "Insert new job IDs: 11, 22, 33, 44, 55, 66, 77, 88, 99",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

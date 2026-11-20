@@ -1,0 +1,67 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Fall 2026",
+    "courseCode": "SE216",
+    "courseTitle": "Object Oriented Programming",
+    "sectionsAndTeachers": "Sections & Teachers: RJM(A,B,C), KUS(D,E,H), MRS(F,G), TM(I,J), MHM(K)",
+    "time": "1 Hour 30 Mins",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Convert the below class diagram to the appropriate Java code by using the concept of Encapsulation.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": true,
+          "figureDescription": "Class diagram for Laptop and LaptopTest classes"
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Compute the output of the following code:",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Code snippet for class Robot"
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Review the given code below and write the Gamer, ProGamer, and GameLegend classes (Design Classes) to produce the expected output. Here, you have to deal with Inheritance, Upcasting, Downcasting, Dynamic Method Dispatch, Constructor Overloading, Method Overloading, and Method Overriding. // Rewrite your design classes here:",
+          "displayMath": null,
+          "marks": "12",
+          "clo": "CLO-2 Level-2",
+          "hasFigure": true,
+          "figureDescription": "Driver code for GameArena"
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Observe the above code and answer the following questions. i) Will the code compile successfully? Justify your answer. ii) Write the minimum change required to fix the compilation error, if any.",
+          "displayMath": null,
+          "marks": "2+1",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Code snippet for package family and package adventure"
+        }
+      ]
+    }
+  ]
+}

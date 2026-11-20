@@ -1,0 +1,72 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Mid Examination, Summer 2025",
+    "courseCode": "CSE226",
+    "courseTitle": "Numerical Methods",
+    "sectionsAndTeachers": "Level: 2, Term: 3, Batch: 65",
+    "time": "01:30 Hrs",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Demonstrate the conditions of significant digits with example.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Explain $E_R$ and $E_P$ after finding the sum of the following expression, if all the number are correct up to 4 Significant digits.",
+          "displayMath": "\\sqrt{82} - \\sqrt{91} + \\sqrt{101}",
+          "marks": "3",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Apply error analysis to find out the best method between (i) False Position and (ii) Newton-Raphson, after finding the real root up to 4 significant digits are correct of the following equation, which belong to the interval [0.5, 1.5]. [N.B: Exact values of the root is 1.22263998];",
+          "displayMath": "x^3 + 2e^{-2x} \\sin(x^2) - 2 = 0",
+          "marks": "10",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "The historical population data for 5 specific years in Bangladesh are given. Determine the population in 1987 in Bangladesh.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "Table containing Year (1980, 1990, 2000, 2010, 2020) and Population in Crore (8.393, 10.715, 12.919, 14.839, 16.742)"
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Profit data for an industry have been given in relation to the number of units of its products. For the products of $x$ unit, Determine the profit function.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "Table containing Units (1, 2, 3, 5) and Profit in Tk in Lakh (3, 5, 15, 83)"
+        }
+      ]
+    }
+  ]
+}

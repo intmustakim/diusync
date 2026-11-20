@@ -1,0 +1,145 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Fall 2025",
+    "courseCode": "SE 113",
+    "courseTitle": "Introduction to Software Engineering",
+    "sectionsAndTeachers": "Sections & Teachers: (A-D) RM, (E) TM, (F, G)MKS,(H-J) DSM, (K)SSI, (L,M)IAT, (N-P)NJN, (Q)DMA",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "text": "A software team is developing an online food delivery application. One module calculates the delivery fee based on distance, time, and discount codes. Another module retrieves real-time distance data from an external map API. During development, the team notices that the delivery fee calculations are producing unexpected results, and sometimes the system fails when the map API responds slowly.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Based on the scenario, Classify whether Unit Testing or Integration Testing is the most suitable testing approach to apply first. Clarify your choice with proper reasons.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Observe two risks from the above scenario and discuss suitable risk responses for them.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "text": "BD transportation authority operates an online smart ticketing system where passengers can create accounts, log in, purchase bus/train tickets, recharge travel cards, and view trip history. Conductors can check passenger bookings, validate QR codes, and report route issues in real time. The transport admin manages route schedules, fare updates, driver profiles, and system-wide operations to ensure smooth and efficient public transportation services.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Derive the functional requirements and actors from the scenario and draw a Use Case Diagram using appropriate include and extend relationships.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Adjacency Matrix",
+          "displayMath": "\\begin{pmatrix} & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 \\\\ 1 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 0 \\\\ 2 & 0 & 0 & 1 & 1 & 0 & 0 & 0 & 0 \\\\ 3 & 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 \\\\ 4 & 0 & 0 & 0 & 0 & 0 & 1 & 1 & 0 \\\\ 5 & 0 & 1 & 0 & 0 & 0 & 0 & 0 & 1 \\\\ 6 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 \\\\ 7 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 1 \\\\ 8 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\end{pmatrix}",
+          "marks": "7",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Adjacency Matrix table"
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Draw the control-flow-graph from the adjacency-matrix",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Compute the cyclomatic complexity of the drawn CFG",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "A university is planning to build an AI-based facial recognition attendance system. As the project manager, describe the key actions you would take in each phase of the Project Management Life Cycle to address challenges such as limited budget and a tight schedule.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "A project team is estimating effort using the Intermediate COCOMO model. They estimated the size of the project to be 90 KLOC. Assume the project has a few cost drivers and their estimated EAF value is 2.002.",
+          "displayMath": "\\begin{array}{|c|c|c|c|c|} \\hline \\text{Mode} & a_i & b_i & c_i / c_b & d_i / d_b \\\\ \\hline \\text{Organic} & 2.4 & 1.05 & 2.5 & 0.38 \\\\ \\hline \\text{Semi-Detached} & 3.0 & 1.12 & 2.5 & 0.35 \\\\ \\hline \\text{Embedded} & 3.6 & 1.2 & 2.5 & 0.32 \\\\ \\hline \\end{array}",
+          "marks": "5 [2+2+1]",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Table of Module Coefficients"
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Compute the following using the Semi-Detached Mode of Intermediate COCOMO model: 1) Total effort required, 2) Development time, 3) The number of people required.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "Visualize the network diagram from the above table. Observe all the possible paths and their duration to compute the critical path of the project.",
+          "displayMath": "\\begin{array}{|c|c|c|} \\hline \\text{Activity} & \\text{Immediate Predecessor} & \\text{Estimated Duration} \\\\ \\hline A & \\text{None} & 5 \\\\ \\hline B & A, C & 4 \\\\ \\hline C & \\text{None} & 6 \\\\ \\hline D & C & 5 \\\\ \\hline E & B & 9 \\\\ \\hline F & D & 7 \\\\ \\hline G & E & 5 \\\\ \\hline I & F, G & 6 \\\\ \\hline H & I & 5 \\\\ \\hline \\end{array}",
+          "marks": "5",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Table of activities and durations"
+        }
+      ]
+    }
+  ]
+}

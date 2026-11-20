@@ -1,0 +1,52 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": null,
+    "examTitle": "Quiz - 1",
+    "courseCode": "CSE413",
+    "courseTitle": "Computer Architecture and Organization",
+    "sectionsAndTeachers": "Section: 65_I",
+    "time": "30 Minutes",
+    "marks": "15",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "State the Course Outcomes (COs) of Computer Architecture and Organization course and provide the mapping of the COs with the corresponding Program Outcomes (POs).",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Draw a diagram of Babbage's Difference Engine and describe the major limitations of mechanical computers.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Diagram of Babbage's Difference Engine"
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Discuss the major technological advancements introduced in second-generation computers compared with first-generation computers.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

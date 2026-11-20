@@ -24,20 +24,29 @@ export function useFacultyImage(
     const imageRef = ref(db, `faculty/${facultyId}/image`);
     
     // Set up a real-time listener for the image
-    const unsubscribe = onValue(imageRef, (snapshot) => {
-      if (snapshot.exists()) {
-        const url = snapshot.val();
-        if (isMounted) {
-          setImageUrl(url);
-          setLoading(false);
+    const unsubscribe = onValue(
+      imageRef,
+      (snapshot) => {
+        if (snapshot.exists()) {
+          const url = snapshot.val();
+          if (isMounted) {
+            setImageUrl(url);
+            setLoading(false);
+          }
+        } else {
+          if (isMounted) {
+            setImageUrl(null);
+            setLoading(false);
+          }
         }
-      } else {
+      },
+      (err) => {
+        console.warn("Faculty image listener error:", err);
         if (isMounted) {
-          setImageUrl(null);
           setLoading(false);
         }
       }
-    });
+    );
 
     return () => {
       isMounted = false;

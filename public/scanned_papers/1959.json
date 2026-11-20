@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Agriculture Sciences",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Mid-Term Examination; Summer 2026",
+    "courseCode": "0819 2203",
+    "courseTitle": "Fundamentals of Entomology",
+    "sectionsAndTeachers": "Level and Term: L-2, T-2; Section: 251 B; Course Teacher's Initials: DMR",
+    "time": "1 hr and 30 minutes",
+    "marks": "25",
+    "answerAll": "Answer the following questions",
+    "instructions": "Splitting any answer to same question is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "What is the integument? Draw and label a neat, representative diagram of the insect integument.",
+          "displayMath": null,
+          "marks": "0.5+2.0=2.5",
+          "clo": "CLO1, PLO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Briefly describe the histological structure of the insect integument.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO1, PLO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Briefly describe the different head orientations in insects.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO3, PLO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Describe the tegmina, hemelytron and haltere types of modified wings (focusing on texture and structure) found in insects, providing specific examples for each.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3, PLO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Classify the various modifications of insect mouthparts, providing a distinct example for each type.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO2, PLO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Write a comprehensive short note on piercing-sucking mouthparts.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO2, PLO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "What are the antennae of insects, and what is their function?",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CLO3, PLO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Provide a detailed list of the different types of antennae, including their structural modifications and examples.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO3, PLO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "List the different segments of a typical insect leg.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CLO4, PLO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Describe the cursorial, saltatorial, raptorial and fossorial types of legs found in insects, specifying their functions and providing examples.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO4, PLO4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

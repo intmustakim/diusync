@@ -1,0 +1,97 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Summer 2026",
+    "courseCode": "SE 222",
+    "courseTitle": "Computer Architecture",
+    "sectionsAndTeachers": "Batch & Sections: 45 (A to L); Course Teachers: MH, KBB, FC, RCDT",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Explain the structure and read operation of cache memory with proper diagram.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Distinguish with reasons between Direct Mapping and Associative Mapping cache strategies.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Perform Booth's algorithm for 2's complement multiplication. A digital signal processor needs to multiply two negative numbers: Multiplicand: -7 and Multiplier: -6 (Using 5-bit representation). Show all iterations step-by-step with proper bit manipulations and verify the final result.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Translate the following expression into both Zero-address and one-address machine code representations. For a compiler optimization task:",
+          "displayMath": "Z = \\{(A + B) / (C - D)\\} / \\{A + B \\times (B \\times C)\\}",
+          "marks": "8",
+          "clo": "CLO-3 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "A high-performance scientific calculator used in an engineering simulation system stores numerical values using a custom 24-bit floating-point representation. To reduce storage requirements, each floating-point number is divided into two fields: First 16 bits: Mantissa (represented using 2's complement notation) Last 8 bits: Exponent (represented using 2's complement notation). During a system verification process, two processing units generate the following binary floating-point representations for the same scientific calculation: Data A: 1661161116000000.11111010 Data B: 01101010101110000000.0111 As a computer system analyst, you are assigned to investigate how these two floating-point representations are interpreted by the processor and identify the reason for any difference in their stored values. Calculate the final decimal value represented by Floating-Point Data A and Floating-Point Data B using the floating-point formula",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CLO-3 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Illustrate a branch instruction pipeline with timing diagram and explain the impact on pipeline efficiency.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-4 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "An autonomous vehicle control processor uses a 5-stage instruction pipeline—consisting of Fetch Instruction (FI), Decode Instruction (DI), Fetch Operand (FO), Execute Instruction (ED), and Write Operand (WO)—to optimize execution speed during real-time navigation tasks. Consider a scenario where the processor executes a sequence of 20 instructions, where 5 th instruction is a branch instruction which indicates 17 th instruction. Draw the pipeline architecture for an instruction set for the above scenario.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-4 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

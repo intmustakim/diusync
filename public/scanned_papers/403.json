@@ -1,0 +1,147 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Summer 2025",
+    "courseCode": "SE123",
+    "courseTitle": "Discrete Mathematics",
+    "sectionsAndTeachers": "Sections: A to P; Teachers: NF, DSM, KR, NIR, MMN",
+    "time": "1 Hour 30 Mins",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Read the following scenario carefully and interpret the logical relationships embedded in the policy:\n\nThe company's management introduces a new policy for remote work. According to this policy, if an employee submits their daily reports on time, they are allowed to work from home. Additionally, if they attend the morning meeting, they receive a performance point. However, if they do neither, neither submit the report nor attend the meeting, their access to remote work is revoked. Furthermore, if an employee receives a performance point and is working from home, they become eligible for a bonus.",
+          "displayMath": null,
+          "marks": "3+3+4",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Interpret the scenario and identify four fundamental propositions. Clearly define each and assign appropriate propositional variables.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Using your interpretation of the story, write a compound logical statement that accurately represents the policy using the defined propositions.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Construct the full truth table for the compound logical statement, considering all four variables.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "A classroom has 15 boys and 10 girls. Three students are randomly selected to participate in a probability experiment. After selection, each of the three selected students tosses a fair coin once. Now apply the concept of probability and show the full solution to the following problems:",
+          "displayMath": null,
+          "marks": "7.5 (2.5+2.5+2.5)",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "What is the probability that exactly 2 boys and 1 girl are selected?",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Given that exactly 2 boys and 1 girl are selected, what is the probability that all three tosses result in heads?",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "What is the probability that the selected group contains at least one girl, and at least one tail is observed in the coin tosses?",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "A university has a batch of 25 students enrolled in three elective courses: Data Science, Cybersecurity, and Digital Marketing. Among these students, 15 are enrolled in Data Science, 12 are enrolled in Cybersecurity, and 10 are enrolled in Digital Marketing. Additionally, 5 students are enrolled in both Data Science and Cybersecurity, 4 students are enrolled in both Data Science and Digital Marketing, and 3 students are enrolled in both Cybersecurity and Digital Marketing. Notably, 2 students are enrolled in all three courses. Now apply the concepts of set theory and answer the following questions:",
+          "displayMath": null,
+          "marks": "7.5 (2.5+2.5+2.5)",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "What is the number of students who are enrolled in exactly one course?",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "How many students are enrolled in at least two courses?",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "What is the number of students who are enrolled in none of the three courses?",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

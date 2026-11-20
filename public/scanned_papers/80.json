@@ -1,0 +1,72 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Summer 2026",
+    "courseCode": "SE 212",
+    "courseTitle": "Software Requirement Specifications & Analysis",
+    "sectionsAndTeachers": "Sections & Teachers: A,B,C(JK), D(NML), E,F(KBB),G(MSS)",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Explain the system requirements of RescueNet described in the scenario by preparing a Software Requirement Specification (SRS) table.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CLO-2 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Prepare a detailed Use Case Description for the \"Send Emergency SOS Request\" functionality of RescueNet.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Apply a suitable Requirement Prioritization Technique to classify and prioritize the requirements of RescueNet. Explain the justification behind the prioritization using examples from the scenario.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Construct a Requirement Traceability Matrix (RTM) for RescueNet. The RTM should trace each requirement and corresponding test cases.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Analyze the given scenario, identify the Prototyping Model being used, and justify your answer. Also, explain the general steps involved in the Prototyping Model.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CLO-4 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

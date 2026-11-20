@@ -1,0 +1,92 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health & Life Sciences",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Mid-term Examination, Fall 2025",
+    "courseCode": "0814-1205",
+    "courseTitle": "Agricultural Chemistry -I (Fertilizers, Agro Chemicals & Environmental Chemistry)",
+    "sectionsAndTeachers": "Section: 251 All, Level-Term: L-1, T-3, Teacher's Initial: MSA",
+    "time": "1 Hour 30 Minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": "Split answering is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define colloids with examples. Briefly write about four main applications of colloids in everyday life or industry.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO1,CLO1,C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "List the name of 17 essential plant nutrients.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "PLO1,CLO2,C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "A mixed-crop farm is experiencing caterpillars on cabbage, aphids on tomato, rodents in storage, and general pests on leafy vegetables. Using pesticide classification by mode of action, describe contact, stomach, systemic, and fumigant pesticides and suggest an appropriate example for controlling the pests in this scenario.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO1,CLO3,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "You are managing a vegetable farm facing pest problems such as aphids, caterpillars, and whiteflies. Using the principles of Integrated Pest Management (IPM), describe a management plan that includes different types of biological control methods. Explain how biopesticides can be integrated into your plan and justify their use in relation to sustainability and environmental safety.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO3,CLO3,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Explain the process of biogas production from organic waste, including anaerobic digestion, how biogas is generated and collected, and the role of microorganisms. Also, compare natural gas and biogas.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO2,CLO6,C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Define bioenergy. Describe the main ways biomass is converted into energy, including direct combustion, thermochemical conversion, and biochemical conversion, and how each process produces energy.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO4,CLO6,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Imagine you are a social media influencer. In about 70 words, write a tweet or Facebook post to raise awareness among your followers about the dangers of hazardous waste. Make your message clear and convincing, showing you understand the risks and how to communicate them effectively.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "PLO2,CLO6,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

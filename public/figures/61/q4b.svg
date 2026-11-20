@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 320" width="100%" height="100%">
+  <style>
+    .text-main {
+      font-family: "Times New Roman", Times, serif;
+      font-size: 20px;
+      fill: #000000;
+    }
+    .text-bold {
+      font-weight: bold;
+    }
+    .handwriting {
+      font-family: "Comic Sans MS", "Caveat", "Chalkboard SE", cursive, sans-serif;
+      font-size: 22px;
+      font-weight: bold;
+      fill: #111;
+    }
+    .stroke-hand {
+      stroke: #000;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+    }
+  </style>
+
+  <g transform="translate(10, 10)">
+    <!-- First line: "rresponding waveforms using Unipolar NRZ, Unipolar RZ, Polar NRZ," -->
+    <text x="0" y="30" class="text-main">
+      rresponding waveforms using Unipolar NRZ, Unipolar RZ, Polar NRZ,
+    </text>
+
+    <!-- Hand-drawn annotations/underlines above line 1 -->
+    <!-- Underline under Unipolar NRZ -->
+    <path d="M 370,36 C 385,32 405,37 410,33" class="stroke-hand" />
+    <path d="M 390,39 C 400,38 415,35 425,37" class="stroke-hand" stroke-width="1.2" />
+
+    <!-- Underline under RZ -->
+    <path d="M 525,28 C 535,26 550,31 565,27" class="stroke-hand" />
+
+    <!-- Underline under Polar NRZ -->
+    <path d="M 610,25 C 625,23 645,28 660,24" class="stroke-hand" />
+    <path d="M 620,29 C 635,28 650,26 668,28" class="stroke-hand" stroke-width="1.2" />
+
+    <!-- Second line: "Z line coding techniques.]" -->
+    <text x="0" y="65" class="text-main">
+      Z line coding techniques.]
+    </text>
+
+    <!-- Bracket mark around techniques.] -->
+    <path d="M 230,80 C 240,78 250,75 255,70" class="stroke-hand" />
+    <path d="M -15,80 C -5,78 10,75 20,72" class="stroke-hand" />
+    <path d="M 230,70 L 252,72 L 255,55" class="stroke-hand" stroke-width="2" />
+
+    <!-- Question block -->
+    <g transform="translate(0, 115)">
+      <!-- "differentiate between" with bold "differentiate" -->
+      <text x="0" y="0" class="text-main">
+        <tspan class="text-bold">differentiate</tspan> between
+      </text>
+
+      <!-- (i) serial and parallel data transmission -->
+      <text x="0" y="35" class="text-main">
+        <tspan class="text-bold">(i)</tspan> serial and parallel data transmission
+      </text>
+
+      <!-- (ii) synchronous and asynchronous data transmission -->
+      <text x="0" y="70" class="text-main">
+        <tspan class="text-bold">(ii)</tspan> synchronous and asynchronous data transmission
+      </text>
+    </g>
+
+    <!-- Handwritten "NRZ" on the right side -->
+    <g transform="translate(560, 95)">
+      <text x="0" y="0" class="handwriting">NRZ</text>
+      <path d="M 3, -18 C 10,-22 25,-15 32,-20" class="stroke-hand" stroke-width="1.5" />
+    </g>
+  </g>
+</svg>

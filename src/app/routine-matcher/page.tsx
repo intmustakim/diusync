@@ -12,6 +12,7 @@ import { Users, X, Plus, CalendarClock } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useMinLoadingTime } from "@/hooks/use-min-loading-time";
 import { PageLoader } from "@/components/PageLoader";
+import { SearchableDropdown } from "@/components/ui/SearchableDropdown";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -229,26 +230,24 @@ function RoutineMatcherContent() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col">
-      <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-8 sm:py-12">
-        <div className="text-center mb-12 relative">
-          <div className="absolute inset-0 -z-10 flex items-center justify-center opacity-20 blur-3xl pointer-events-none">
-            <div className="h-32 w-64 rounded-full bg-primary/40 mix-blend-screen" />
-            <div className="h-32 w-64 rounded-full bg-blue-500/40 mix-blend-screen -ml-16" />
-          </div>
-          <h1 className="text-4xl font-extrabold tracking-tight sm:text-6xl bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/60 mb-4">
+    <div className="flex min-h-screen w-full flex-col items-center">
+      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8 sm:py-12">
+        <div className="text-center mb-8 sm:mb-10 flex flex-col items-center justify-center">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[var(--card)] border border-[var(--border)] text-[var(--muted)] mb-3 shadow-xs">
+            <Users className="h-3.5 w-3.5 text-[var(--fg)]" />
+            Schedule synchronization
+          </span>
+          <h1 className="font-['Bricolage_Grotesque',sans-serif] text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--fg)]">
             Routine Matcher
           </h1>
-          <p className="mt-4 text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto">
+          <p className="mt-2 text-sm text-[var(--muted)] max-w-xl mx-auto leading-relaxed">
             Find common free times across multiple sections or teachers for group study or meetings.
           </p>
         </div>
 
-        <div className="rounded-3xl border border-border/50 bg-card/40 backdrop-blur-xl p-6 sm:p-8 shadow-xl mb-12">
-          <h2 className="mb-5 text-xl font-extrabold flex items-center gap-2">
-            <div className="p-2 rounded-xl bg-primary/10">
-              <Users className="h-5 w-5 text-primary" />
-            </div>
+        <div className="rounded-[18px] border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6 shadow-xs mb-8">
+          <h2 className="mb-4 text-sm font-bold flex items-center gap-2 text-[var(--fg)]">
+            <Users className="h-4 w-4 text-[var(--muted)]" />
             Participants
           </h2>
           
@@ -257,58 +256,60 @@ function RoutineMatcherContent() {
               {participants.map(p => (
                 <motion.div
                   key={p}
-                  initial={{ opacity: 0, scale: 0.8 }}
+                  initial={{ opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.8 }}
+                  exit={{ opacity: 0, scale: 0.9 }}
                 >
-                  <Badge variant="secondary" className="px-3 py-1.5 text-sm font-medium flex items-center gap-1.5 bg-primary/10 text-primary border-primary/20 hover:bg-primary/20">
+                  <span className="px-3 py-1 text-xs font-semibold flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--fld)] text-[var(--fg)]">
                     {optionsMap.get(p)?.label || p}
                     <button
                       onClick={() => removeParticipant(p)}
-                      className="ml-1 rounded-full p-0.5 hover:bg-primary/20 transition-colors"
+                      className="ml-0.5 rounded-full p-0.5 hover:bg-[var(--card)] text-[var(--muted)] hover:text-[var(--fg)] transition-colors"
                     >
                       <X className="h-3.5 w-3.5" />
                     </button>
-                  </Badge>
+                  </span>
                 </motion.div>
               ))}
             </AnimatePresence>
             {participants.length === 0 && (
-              <span className="text-sm text-muted-foreground italic py-1">No participants added yet.</span>
+              <span className="text-xs text-[var(--muted)] py-1">No participants added yet. Search below to add sections or teachers.</span>
             )}
           </div>
 
-          <div className="flex flex-col sm:flex-row gap-4">
-            <div className="w-full sm:w-[250px] shrink-0">
-              <Select value={selectedDepartment} onValueChange={setSelectedDepartment}>
-                <SelectTrigger>
-                  <SelectValue placeholder="All Departments" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="all">All Departments</SelectItem>
-                  {allDepartments.map(dept => {
-                    const fullDept = departments.find(d => d.id.toLowerCase() === dept.toLowerCase());
-                    const name = fullDept ? formatDeptName(fullDept) : dept.toUpperCase();
-                    return (
-                      <SelectItem key={dept} value={dept}>{name}</SelectItem>
+          <div className="flex flex-col sm:flex-row gap-3">
+            <div className="w-full sm:w-[220px] shrink-0">
+              <SearchableDropdown
+                value={selectedDepartment}
+                onChange={setSelectedDepartment}
+                options={[
+                  { value: "all", label: "All Departments" },
+                  ...allDepartments.map((dept) => {
+                    const fullDept = departments.find(
+                      (d) => d.id.toLowerCase() === dept.toLowerCase()
                     );
-                  })}
-                </SelectContent>
-              </Select>
+                    const name = fullDept ? formatDeptName(fullDept) : dept.toUpperCase();
+                    return { value: dept, label: name };
+                  }),
+                ]}
+                placeholder="All Departments"
+                searchPlaceholder="Search departments..."
+                triggerClassName="h-11 rounded-[12px]"
+              />
             </div>
             
             <Popover open={openCombobox} onOpenChange={setOpenCombobox}>
               <PopoverTrigger asChild>
-                <Button variant="outline" className="w-full sm:flex-1 justify-start" disabled={loading}>
-                  <Plus className="mr-2 h-4 w-4" />
+                <Button variant="outline" className="w-full sm:flex-1 justify-start h-11 text-xs font-semibold rounded-[12px] border-[var(--fbd)] bg-[var(--fld)] text-[var(--fg)] hover:border-[var(--fg)]/40" disabled={loading}>
+                  <Plus className="mr-2 h-4 w-4 text-[var(--muted)]" />
                   Search Section or Teacher...
                 </Button>
               </PopoverTrigger>
-              <PopoverContent className="w-[calc(100vw-3rem)] sm:w-[400px] p-0 shadow-2xl rounded-2xl border-border/50 overflow-hidden" align="start">
+              <PopoverContent className="w-[calc(100vw-3rem)] sm:w-[400px] p-0 shadow-xl rounded-[14px] border-[var(--border)] bg-[var(--card)] overflow-hidden" align="start">
                 <Command>
-                  <CommandInput placeholder="Search..." />
+                  <CommandInput placeholder="Search section or teacher..." className="text-xs" />
                   <CommandList>
-                    <CommandEmpty>No results found.</CommandEmpty>
+                    <CommandEmpty className="p-4 text-xs text-[var(--muted)] text-center">No results found.</CommandEmpty>
                     {["Section", "Teacher"].map(type => {
                       const groupOptions = filteredOptions.filter(o => o.type === type);
                       if (groupOptions.length === 0) return null;
@@ -321,12 +322,13 @@ function RoutineMatcherContent() {
                               onSelect={() => {
                                 toggleParticipant(opt.value);
                               }}
+                              className="text-xs text-[var(--fg)] cursor-pointer"
                             >
                               <div className="flex items-center gap-2 flex-1">
                                 <span>{opt.label}</span>
                               </div>
                               {participants.includes(opt.value) && (
-                                <X className="h-4 w-4 opacity-50" />
+                                <X className="h-3.5 w-3.5 opacity-50" />
                               )}
                             </CommandItem>
                           ))}
@@ -342,44 +344,41 @@ function RoutineMatcherContent() {
 
         <div>
           {participants.length < 2 ? (
-            <div className="rounded-3xl border border-dashed border-border/60 bg-card/20 p-12 text-center backdrop-blur-sm">
-              <div className="mx-auto h-16 w-16 rounded-full bg-muted/50 flex items-center justify-center mb-5 shadow-inner">
-                <CalendarClock className="h-8 w-8 text-muted-foreground/60" />
+            <div className="rounded-[18px] border border-dashed border-[var(--border)] bg-[var(--card)] p-12 text-center shadow-xs">
+              <div className="mx-auto h-12 w-12 rounded-full bg-[var(--fld)] flex items-center justify-center mb-4">
+                <CalendarClock className="h-6 w-6 text-[var(--muted)]" />
               </div>
-              <h3 className="text-2xl font-bold tracking-tight">Select more participants</h3>
-              <p className="text-muted-foreground mt-3 text-sm max-w-md mx-auto">
+              <h3 className="font-['Bricolage_Grotesque',sans-serif] text-lg font-bold tracking-tight text-[var(--fg)]">Select more participants</h3>
+              <p className="text-[var(--muted)] mt-2 text-xs sm:text-sm max-w-sm mx-auto">
                 Add at least two sections or teachers to find their common free times.
               </p>
             </div>
           ) : freeTimes && Object.keys(freeTimes).length === 0 ? (
-            <div className="rounded-3xl border border-warning/30 bg-warning/5 p-12 text-center text-warning backdrop-blur-sm shadow-inner">
-              <h3 className="text-2xl font-bold">No Common Free Time</h3>
-              <p className="mt-3 text-sm opacity-80 max-w-md mx-auto">
+            <div className="rounded-[18px] border border-dashed border-[var(--border)] bg-[var(--card)] p-10 text-center shadow-xs">
+              <h3 className="font-['Bricolage_Grotesque',sans-serif] text-base font-bold text-[var(--fg)]">No Common Free Time</h3>
+              <p className="mt-2 text-xs text-[var(--muted)] max-w-sm mx-auto">
                 There are no 1.5-hour slots where all selected participants are free.
               </p>
             </div>
           ) : (
-            <div className="space-y-6">
+            <div className="space-y-4">
               {DAY_ORDER.map(day => {
                 const slots = freeTimes?.[day];
                 if (!slots || slots.length === 0) return null;
 
                 return (
-                  <div key={day} className="rounded-3xl border border-border/50 bg-card/30 backdrop-blur-md overflow-hidden shadow-lg hover:shadow-xl hover:border-primary/30 transition-all duration-300">
-                    <div className="bg-muted/30 px-6 py-4 border-b border-border/50 flex items-center gap-3">
-                      <div className="h-8 w-1 rounded-full bg-primary" />
-                      <h3 className="font-extrabold text-xl tracking-tight">{day}</h3>
+                  <div key={day} className="rounded-[18px] border border-[var(--border)] bg-[var(--card)] overflow-hidden shadow-xs">
+                    <div className="bg-[var(--fld)] px-5 py-3 border-b border-[var(--border)] flex items-center justify-between">
+                      <h3 className="font-['Bricolage_Grotesque',sans-serif] font-bold text-sm text-[var(--fg)]">{day}</h3>
+                      <span className="text-xs font-mono tabular-nums text-[var(--muted)]">{slots.length} {slots.length === 1 ? 'Slot' : 'Slots'} Free</span>
                     </div>
-                    <div className="p-5 flex flex-wrap gap-3">
+                    <div className="p-4 flex flex-wrap gap-2.5">
                       {slots.map(slot => (
                         <div 
                           key={slot.label} 
-                          className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-4 py-2 text-emerald-700 dark:text-emerald-400 font-medium text-sm flex items-center gap-2"
+                          className="rounded-[8px] border border-[var(--border)] bg-[var(--fld)] px-3 py-2 text-[var(--fg)] font-mono font-semibold text-xs flex items-center gap-2 tabular-nums"
                         >
-                          <span className="relative flex h-2 w-2">
-                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                            <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-                          </span>
+                          <span className="h-1.5 w-1.5 rounded-full bg-[var(--ok)] shrink-0" />
                           {slot.label}
                         </div>
                       ))}

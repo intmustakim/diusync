@@ -1,0 +1,142 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computing and Information System",
+    "examTitle": "Mid-Term Examination, Summer-2026",
+    "courseCode": "MAT 101",
+    "courseTitle": "Mathematics I",
+    "sectionsAndTeachers": "Level: 1 Term: 2",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a) i)",
+          "text": "Define function with example.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a) ii)",
+          "text": "Compute the domain and range of the function $f(x) = \\frac{4x+9}{3-5x}$.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b)",
+          "text": "Express the function $y = |x| + 3$ graphically.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a) i)",
+          "text": "Define rational number with example.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CO-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a) ii)",
+          "text": "Compute the value of $x$ for which $\\sqrt{1 + \\frac{x}{144}} = \\frac{13}{12}$.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b) i)",
+          "text": "Define complex number with example.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CO-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b) ii)",
+          "text": "Convert the complex number $\\frac{4+5i}{3-2i}$ into the form $a + ib$.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a)",
+          "text": "Compute the solution set for the inequality $|2x - 5| < 3$.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b)",
+          "text": "Calculate the values of $k$ for which the equation $x^2 - 4x - 1 - 2k(x - 5) = 0$ has two real equal roots.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a)",
+          "text": "Define the continuity of a function.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CO-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b)",
+          "text": "A function $f(x)$ is defined as follows: $f(x) = \\begin{cases} x^2 & ; x < 1 \\\\ 2.5 & ; x = 1 \\\\ x^2 + 1 & ; x > 1 \\end{cases}$. Determine whether the limit of $f(x)$ exists at the point $x = 1$.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "c)",
+          "text": "A function $f(x)$ is defined as follows: $f(x) = \\begin{cases} -x^2 & ; x \\leq 0 \\\\ 5x - 4 & ; 0 < x \\leq 1 \\\\ 4x^2 - 3x & ; 1 < x < 2 \\\\ 3x + 4 & ; x \\geq 2 \\end{cases}$. Determine whether $f(x)$ is continuous or not at $x = 1$.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science and Engineering",
+    "examTitle": "Midterm Examination, Fall-2025",
+    "courseCode": "CSE225",
+    "courseTitle": "Data Communication",
+    "sectionsAndTeachers": "Level: 2 Term: 2 Batch: 66",
+    "time": "1 Hour and 30 Minutes",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Daffodil International University is a technologically advanced institution with several well-equipped laboratories. In one such modern lab, named the Robotics Lab, multiple high-configuration computers are set up. Each computer is connected to a central networking device that manages the data flow between them. However, these computers are not allowed to communicate within themselves. Through this setup, every computer can share files with others and also access a common printer connected to the network. Analyze the scenario and justify your answers:\n1. What type of network topology is being used in the Robotics Lab?\n2. Why do you think this topology was chosen for this setup?\n3. What could be the possible disadvantages of using this topology in such a lab environment?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Assume ten devices are arranged in a mesh topology. How many cables are needed in total? How many ports are needed for each device? Analyze the impact if one connection gets disconnected.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Identify the following functions to the appropriate OSI model:\nA. It uses a mechanism to recognize duplicate frames.\nB. Ensures reliable transmission of data.\nC. Flow control at this layer is performed end to end rather than across a single link.\nD. Data translation, encode and conversion.\nE. It allows a user to log on to a remote host.\nF. It allows a process to add a checkpoint.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Compare and contrast Encapsulation and Decapsulation in terms of peer to peer model. Draw figure if appropriate",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Draw figure if appropriate"
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "What will be the attenuation if a signal travels through a transmission medium and its power is reduced to one-half.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "What is the transmission time of a packet sent by a station if the length of the packet is 1 million bytes and the bandwidth of the channel is 200 Kbps?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Implement the necessary calculations to find the capacity and signal level for a signal operating between 2 MHz and 4 MHz, given that SNR (in dB) is 50.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Explain different types of noises that might cause transmission impairment.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Analyze and Draw the Line Coding of the bits 100101010110:\nI. Differential Manchester\nII. NRZ (I)\nIII. MLT-3",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Draw the Line Coding"
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "What is the maximum data rate of a channel with a bandwidth of 200 KHz if we use four levels of digital signaling?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

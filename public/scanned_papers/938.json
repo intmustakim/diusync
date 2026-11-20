@@ -1,0 +1,92 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health & Life Sciences",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Mid-term Examination, Spring 2026",
+    "courseCode": "0814-1205",
+    "courseTitle": "Agricultural Chemistry -I (Fertilizers, Agro Chemicals & Environmental Chemistry)",
+    "sectionsAndTeachers": "Section: 252 All, Level-Term: L-1, T-3, Teacher's Initial: MSA",
+    "time": "1 Hour 30 Minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": "\"Split answering is strictly prohibited\""
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Write a brief note on nutrient uptake through the soil-root interface and movement through the root.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO1,CLO2,C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "List the name of available form of each macronutrient.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "PLO1,CLO2,C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Describe how ideas about plant nutrition developed over time. Start with the earliest beliefs about how plants get food. Then explain the experiment that tested whether plants grow only from water. Next, describe the findings that proved minerals from soil are important. Finally, explain how scientists learned that plant growth can be limited if any essential nutrient is missing.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO1,CLO4,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Imagine you are an agricultural advisor tasked with managing pests in a crop field in Bangladesh. Design a complete Integrated Pest Management (IPM) plan. Describe how you would monitor pests, identify the main problems, and decide on control measures. Include strategies such as cultural, mechanical, biological, and chemical methods, and explain the use of natural enemies and biopesticides. Discuss how your plan minimizes environmental impact and promotes sustainable crop production.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO3,CLO4,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Define pesticide formulations and classify them. Describe any one liquid formulation.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO2,CLO3,C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Pesticides are used to kill pests, and different pesticides act in different ways. One type works through the plant's xylem and phloem transport system. Can you describe how this type of pesticide functions inside the plant and explain why it is especially effective against certain pests?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO4,CLO3,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Write a short brief about synthetic organic pesticides.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "PLO2,CLO3,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

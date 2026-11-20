@@ -1,0 +1,72 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Information Technology & Management",
+    "examTitle": "Final Examination, Fall 2024",
+    "courseCode": "ENG 101",
+    "courseTitle": "Basic Functional English",
+    "sectionsAndTeachers": "Sections & Teachers: All",
+    "time": "1 hour 45 minutes",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Read the sentences and identify if these sentences are Simple, Complex, Compound or Complex-Compound according to their structure:\ni. The book fair at our school had long queues at the checkout counters.\nii. The book fair had great discounts, yet many books were still expensive.\niii. The children loved the storytelling session, yet some of them were distracted, as the fair was so lively.\niv. I wanted to buy a science fiction novel, but the fantasy section was more popular.\nv. Because there were so many new releases, I didn't know where to start browsing.\nvi. The author spoke about her latest book, which was well-received by the audience.\nvii. The author gave an inspiring speech, but I had to leave early because I had a prior commitment.\nviii. The fair felt too rushed, as there was so much to explore.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CO2-Level-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Complete the following text with the right forms of the verbs given in the box:\ni. Every student ______ (be) attending the seminar in order to gain knowledge on AI.\nii. It is high time you ______ (stop) your bad habit of talking in the class.\niii. The movie ______ (finish) before we ______ (reach) the theatre.\niv. You need not ______ (attend) the function if it is not necessary.\nv. The book ______ (torn) by Sara when she was going home.\nvi. If he apologises for his behaviour sincerely, I ______ (forgive) him immediately.\nvii. Sara ______ (be) looking forward to ______ (visit) him soon.\nviii. I wish I ______ (be) a bird so that I could visit any places I want.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CO2-Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "You are a student of the Department of Information Technology & Management. You want to apply for a Master's in the USA. Now, write a recommendation letter to your Department Head asking for a recommendation letter.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CO2-Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "You want to apply for a Programming competition. You need to submit a CV in order to enter as a participant. Now create a well-structured Curriculum Vitae (CV) for this competition.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO4-Level-6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "The Speaking Test has been conducted separately in the classroom",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO3-Level-5",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

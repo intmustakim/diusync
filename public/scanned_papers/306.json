@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Midterm Examination Spring 2026",
+    "courseCode": "0512-1207",
+    "courseTitle": "Microbial Genetics",
+    "sectionsAndTeachers": "Level: L-1, T-2, Section: 253 (A+B), Course Teacher Initials: DMI",
+    "time": "1 Hour 30 Minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Explain the structure of a bacterium with a labeled diagram.",
+          "displayMath": null,
+          "marks": "2.0",
+          "clo": "CLO1, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Discuss the initiation and elongation stages of bacterial DNA replication.",
+          "displayMath": null,
+          "marks": "3.0",
+          "clo": "CLO1, PLO1, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Draw and explain the structure of a virus.",
+          "displayMath": null,
+          "marks": "2.0",
+          "clo": "CLO1, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Discuss the mechanism of replication in viruses.",
+          "displayMath": null,
+          "marks": "3.0",
+          "clo": "CLO1, PLO1, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "State the term ColE1 plasmid. Explain the types of plasmids with examples.",
+          "displayMath": null,
+          "marks": "3.0",
+          "clo": "CLO2, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "How do bacteria develop resistance to antibiotics?",
+          "displayMath": null,
+          "marks": "2.0",
+          "clo": "CLO2, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Draw a diagram showing the structure of a plasmid.",
+          "displayMath": null,
+          "marks": "2.0",
+          "clo": "CLO2, PLO2, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Elaborate the process of bacterial conjugation with a diagram.",
+          "displayMath": null,
+          "marks": "3.0",
+          "clo": "CLO3, PLO7, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Describe the mechanism of bacterial transduction process.",
+          "displayMath": null,
+          "marks": "3.0",
+          "clo": "CLO5, PLO5, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Differentiate between transformation and transduction.",
+          "displayMath": null,
+          "marks": "2.0",
+          "clo": "CLO5, PLO5, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

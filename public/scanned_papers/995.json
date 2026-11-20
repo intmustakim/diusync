@@ -1,0 +1,77 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Fall 2025",
+    "courseCode": "GE-235",
+    "courseTitle": "Principles of Accounting, Business & Economics",
+    "sectionsAndTeachers": "Sections & Teachers: (42-A, B, C, D) – (AGN); (42-E, F, G, H) – (SAS); (42-I, J) – (ASM)",
+    "time": "1 Hour and 30 minutes",
+    "marks": "25",
+    "answerAll": "Answer all the questions",
+    "instructions": "Please Turn Over"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "A supplier wants to sell goods on credit to a company. Demonstrate how accounting information can help the supplier make that decision and what type of user he or she will be.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO 2, Level 3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "The owner of a business used company cash to pay his personal electricity bill, Use the Economic Entity Assumption to explain whether this payment should be recorded as a business expense.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO 2, Level 3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Mr. A started a new business named \"ABC Firm\" on June 1, 2023. During the first month of the operation of his business, the following events and transactions occurred:\nJune 1: The owner started the business with Tk. 250,000 cash and a laptop worth Tk. 30,000.\nJune 5: An equipment costing of Tk. 25,000 was purchased for office use. Tk. 10,000 was paid in cash, and the balance was on credit.\nJune 7: The business provided services worth Tk. 30,000. Cash of Tk. 18,000 was received immediately, and the remaining will be collected later from the customer.\nJune 9: Purchased papers for printing Tk. 6,000 on credit.\nJune 15: Collected cash from a client whose account had been billed on June 7.\nJune 23: Purchased furniture for Tk. 60,000, paying Tk. 20,000 cash and the rest on a bank loan.\nJune 28: The owner withdrew Tk. 8,000 cash from the business for personal use.\nJune 30: Paid Tk. 5,000 for office rent, Tk. 2,000 for electricity, and Tk. 1,000 for salary.\nInstruction:\ni) Explain the given data to prepare a tabular summary.\nii) Summarize the data in an Income Statement for the month ended June 2023.",
+          "displayMath": null,
+          "marks": "6+2=8",
+          "clo": "CLO 1, Level 2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Mr. Y is the owner of Y Agency, which started its operation on 1st July, 2023. The following information is related to the operations of July 2023:\nJuly 1: Mr. Y invested Tk. 300,000 in cash, and a Vehicle worth Tk. 50,000 to start the business.\nJuly 15: The business paid Tk. 2,000 for office insurance covering the next year.\nJuly 20: Received an electricity bill of Tk. 2,500 from the utility company.\nJuly 24: After negotiation with a client for Tk. 200,000, the Agency received 60,000 Tk. in advance, and the service will be performed within the next month.\nJuly 25: The business obtained a bank loan of Tk. 50,000 from XYZ Bank at 6% interest\nJuly 26: Purchased equipment for Tk. 60,000; 60% was paid in cash.\nJuly 30: The company earned revenues of Tk. 20,000, including Tk. 8,000 received in cash and the rest on credit.\nRequirements:\na. Summarize how these transactions would appear in a journal.\nb. Classify the journal entries by preparing the following ledger accounts:\ni) Cash (ii) Accounts payable",
+          "displayMath": null,
+          "marks": "5+2=7",
+          "clo": "CLO 1, Level 2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Mr. X began his own business on January 1, 2023. The quarterly trial balance for XYZ Ltd. on March 31 is as follows:\n[Table containing Trial Balance data]\nOther data:\n1. 40% of the office supplies have not been used yet.\n2. The Insurance policy is for 12 months.\n3. Tk. 8,000 of unearned service revenue has been completed during this period.\n4. Annual depreciation of office furniture is Tk. 12,000 with no salvage value.\n5. Salaries expense is accrued (will be paid in the next month), Tk. 5,200.\n6. The interest rate on the note payable is 10%. The note payable was issued on 1st February 2023.\nRequirements:\nBased on the above data, prepare the adjusting entries at the end of the first quarter.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO 2 Level 3",
+          "hasFigure": true,
+          "figureDescription": "Trial Balance table"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Summer 2025",
+    "courseCode": "STA 101",
+    "courseTitle": "Statistics I",
+    "sectionsAndTeachers": "Section & Teachers: TBN (42_A-42_D,42_J); AS (42_E-42_H); TK (42_I)",
+    "time": "1 Hour 30 Minutes",
+    "marks": "25",
+    "answerAll": "Answer All Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Identify the correct data type (quantitative or qualitative). Indicate whether quantitative data are continuous or discrete along with the correct level of measurements.\ni. The number of browser tabs you have open while working\nii. The operating system (OS) you use on your PC\niii. The daily temperature (°C) in your city\niv. The number of unread emails in your inbox\nv. The time (in minutes) it takes you to commute to campus",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Below are the number of minutes of 30 Software Engineering students reported spending on programming practice in a week:\n\n| 20 | 25 | 28 | 30 | 33 | 35 | 36 | 38 | 40 | 41 |\n|---|---|---|---|---|---|---|---|---|---|\n| 43 | 45 | 46 | 48 | 50 | 53 | 55 | 58 | 60 | 63 |\n| 65 | 66 | 68 | 70 | 73 | 75 | 76 | 78 | 78 | 79 |\n\na) Construct a frequency distribution table with cumulative and relative frequency.\nb) Calculate the mean and median number of programming minutes.",
+          "displayMath": null,
+          "marks": "3+2=5",
+          "clo": "CLO2, C3",
+          "hasFigure": true,
+          "figureDescription": "Table containing 30 data points of programming practice minutes."
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "The following data represents the number of books read by 15 students in a month:\n3, 5, 7, 4, 6, 8, 10, 12, 6, 5, 9, 4, 7, 11, 13\na) Calculate the five-number summary of the dataset. (Minimum, Q1, Median, Q3, Maximum). Draw a Box and Whisker Plot using the five-number summary.\nb) Calculate the following measures of dispersion: Variance, Standard Deviation, and Coefficient of Variation (C.V.) and comments on the findings.",
+          "displayMath": null,
+          "marks": "4+4=8",
+          "clo": "CLO2, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "The following data shows the number of hours studied (X) and the marks obtained (Y) by 10 students in a statistics quiz:\n\n| Hours Studied (X): | 2 | 4 | 3 | 5 | 4 | 6 | 5 | 7 | 3 | 6 |\n|---|---|---|---|---|---|---|---|---|---|---|\n| Marks Obtained (Y): | 50 | 55 | 52 | 60 | 58 | 62 | 61 | 65 | 54 | 63 |\n\na) Using the \"Marks Obtained\" data, calculate the Skewness and Kurtosis coefficients. Based on your results, interpret the distribution shape and comment on student performance variation. (N.B. $\\mu_2 = 22.8, \\mu_3 = -25.2, \\mu_4 = 910.8$)\nb) Draw a scatter diagram using above data and calculate the Pearson's correlation coefficient between hours studied and marks obtained. Interpret the strength and direction of the relationship in the context of academic performance.",
+          "displayMath": null,
+          "marks": "3+4=7",
+          "clo": "CLO3, C3",
+          "hasFigure": true,
+          "figureDescription": "Table containing 10 pairs of data for hours studied and marks obtained."
+        }
+      ]
+    }
+  ]
+}

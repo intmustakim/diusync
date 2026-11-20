@@ -1,0 +1,152 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computing and Information System",
+    "examTitle": "Final Examination, Summer-2026",
+    "courseCode": "ENG 102",
+    "courseTitle": "English Language II",
+    "sectionsAndTeachers": "Level: 1 Term: 2",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Reading",
+          "displayMath": null,
+          "marks": "1x 20= 20 Marks",
+          "clo": "CO's",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": null,
+          "subNum": null,
+          "text": "Reading Passage 1: Read the following passage and answer the following questions",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": null,
+          "subNum": null,
+          "text": "Questions 1-7\nMatch each statement with the correct expert, A, B or C.\nNB You may use any letter more than once.\n\nList of Experts\nA Martin Rees\nB Daniel Wolpert\nC Kathleen Richardson\n\n1. For our own safety, humans will need to restrict the abilities of robots.\n2. The risk of robots harming us is less serious than humans believe it to be.\n3. It will take many decades for robot intelligence to be as imaginative as human intelligence.\n4. We may have to start considering whether we are treating robots fairly.\n5. Robots are probably of more help to us on Earth than in space.\n6. The ideas in high-quality science fiction may prove to be just as accurate as those found in the work of mediocre scientists.\n7. There are those who look forward to robots developing greater intelligence.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 3,
+      "questions": [
+        {
+          "mainNum": null,
+          "subNum": null,
+          "text": "Questions 8-11\nChoose the correct letter, A, B, C or D.\n8. What point does Richardson make about fear of machines?\nA It has grown alongside the development of ever more advanced robots.\nB It is the result of our inclination to attribute human characteristics to non-human entities.\nC It has its origins in basic misunderstandings about how inanimate objects function.\nD It demonstrates a key difference between human intelligence and machine intelligence.\n\n9. What potential advance does Rees see as a cause for concern?\nA robots outnumbering people\nB robots having abilities which humans do not\nC artificial intelligence developing independent thought\nD artificial intelligence taking over every aspect of our lives\n\n10. What does Wolpert emphasise in his response to the question about science fiction?\nA how science fiction influences our attitudes to robots\nB how fundamental robots are to the science fiction genre\nC how the image of robots in science fiction has changed over time\nD how reactions to similar portrayals of robots in science fiction may vary\n\n11. What is Richardson doing in her comment about reality and fantasy?\nA warning people not to confuse one with the other\nB outlining ways in which one has impacted on the other\nC recommending a change of approach in how people view them\nD explaining why scientists have a different perspective on them from other people",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": null,
+          "subNum": null,
+          "text": "Reading Passage 2: Read the following passage and answer the following questions\nAdapting to the effects of climate change",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 4,
+      "questions": [
+        {
+          "mainNum": "c",
+          "subNum": null,
+          "text": "Questions 12-15\nReading Passage 2 has six paragraphs, A-F.\nWhich paragraph contains the following information?\n12. how a type of plant functions as a natural protection for coastlines\n13. a prediction about how long it could take to stop noticing the effects of climate change\n14. a reference to the fact that a solution is particularly cost-effective\n15. a mention of a technology used to locate areas most in need of intervention",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "d",
+          "subNum": null,
+          "text": "Questions 16-20\nComplete the sentences below.\nChoose ONE WORD ONLY from the passage for each answer.\n- The stormwater-management programme in Miami Beach has involved the installation of efficient 16__________.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 5,
+      "questions": [
+        {
+          "mainNum": null,
+          "subNum": null,
+          "text": "- The construction of 17__________ was the first stage of a project to ensure the success of mangroves in Indonesia.\n- As a response to rising floodwaters in the Mekong Delta, a not-for-profit organisation has been building houses that can 18__________.\n- Rising sea levels in Bangladesh have made it necessary to introduce various 19__________ that are suitable for areas of high salt content.\n- A project in LA has increased the number of 20__________ on the city's streets.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Grammar",
+          "displayMath": null,
+          "marks": "1x7 = 7 Marks",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": null,
+          "subNum": null,
+          "text": "Correct the following sentences.\nI. The woman was dressed with black.\nII. You can't avoid to make mistakes.\nIII. The man doesn't waters the flowers.\nIV. I'm at this school two years.\nV. The nature is beautiful in spring.\nVI. I'm so tired so that I can't go.\nVII. You were at the cinema yesterday?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Writing\nWrite an essay about the following topic.\nSome people believe that Artificial Intelligence will replace a large number of human jobs in the future. Others believe that AI will create more employment opportunities. Discuss both views and give your opinion.\nThe essay must not exceed 350 words.",
+          "displayMath": null,
+          "marks": "1x 13 = 13 Marks",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

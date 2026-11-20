@@ -1,0 +1,97 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Summer 2026",
+    "courseCode": "SE 213",
+    "courseTitle": "Digital Electronics & Logic design",
+    "sectionsAndTeachers": "Sections & Teachers: A-D(SP), E-H(NIR), I(DAT), J-L(SIK), M(KRY), N(MTE), O(KNA), P(FT)",
+    "time": "1 Hour 30 Mins",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Compute the following arithmetic operation: $(9AF.8A)_{16} + (476.466)_{8} = (?)_{10}$",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Show the binary arithmetic operation Division, where Dividend is 1001011 and Divisor is 101.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "A software engineer is debugging a low-level embedded system where memory addresses are represented using 8-bit binary numbers. During execution, the program calculates the offset between two memory locations stored in separate registers. The two registers $R_1$ and $R_2$ have the following values stored:\n$R_1 = (00110101)_2$\n$R_2 = (00001111)_2$\nTo determine the relative displacement, the processor performs subtraction using the 2's complement arithmetic method, rather than direct binary subtraction. The final value is stored in the Result Register (RR).\nCalculate the value that will be stored in the Result Register (RR) after execution of the following operation:\n$RR = R_1 - R_2$\nUse the 2's complement technique to perform the subtraction and express the final result in binary form.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "The Daffodil International University Library is a large single-floor facility. It uses a smart digital lighting system to control the lights automatically. You have been assigned to design a logic-based monitoring system to determine whether the Library Light (L) should be turned ON.\nInputs (Sensors):\n- D: Dark Level ($D = 1$ if it is dark outside, $D = 0$ if there is daylight)\n- C: Close Status ($C = 1$ if the library is supposed to be closed, $C = 0$ if it is open)\n- P: Presence Status ($P = 1$ if people are inside the library, $P = 0$ if the library is empty)\nOutput:\n- L: Library lights ($L = 1$ lights ON, $L = 0$ lights OFF)\nLight will follow this condition:\n1. If the library is open and it is dark outside, regardless of how many people are present.\n2. If the library is open, people are present and if it is daylight.\nBased on the above rules, derive the Boolean equation for the output L and construct the truth table for all possible input combinations (in the order CDP).",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Simplify the above expression. Construct the logic diagrams of the simplified output.\n$F = \\overline{(J + K)} + (K + L)$",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "$F (A, B, C, D) = \\sum (0, 2, 6, 7, 8, 10, 14, 15)$\nApply k-map simplification technique to derive the most simplified version of the above expressions.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "d",
+          "text": "Apply Parallel adder to compute $(P + Q)$ along with diagram: Where $P = 101101$ and $Q = 11011$",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

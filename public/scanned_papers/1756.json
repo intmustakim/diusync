@@ -1,0 +1,52 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": "Department of ITM",
+    "examTitle": "Quiz: 03",
+    "courseCode": "ITM 217",
+    "courseTitle": "Data Structure and Algorithm",
+    "sectionsAndTeachers": null,
+    "time": "40 min",
+    "marks": "15",
+    "answerAll": null,
+    "instructions": "The Department of ITM is developing a new software tool to visualize hierarchical data such as organizational charts, directory structures, and decision-making processes. To build this tool efficiently, the developers need to store and manipulate binary trees in memory. During the design phase, the team must decide how the binary tree structure will be represented inside the computer so that basic operations can be performed efficiently. They are considering two common approaches for storing binary trees in memory and want a detailed understanding of each method before finalizing the design."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "I",
+          "text": "Explain these two methods of representing a binary tree in memory with clear, detailed descriptions and suitable examples.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "II",
+          "text": "Find the Height and Depth of each node by considering the figure 1.1",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "A binary tree with root R, children A and B. A has children C and D. B has children E and F. F has child G."
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Consider the following queue of characters, where QUEUE is a circular array with 8 memory cells (indices 0-7) FRONT = 3, REAR = 5. QUEUE: __, B, __, E, F, G, __, __ (Here \"__\" represents an empty memory cell.) Describe the state of the circular queue after each of the following seven operations is performed. Show the queue clearly after every step with front and rear calculation. Operations to be performed: (a) Insert K into the queue. (b) Delete two letters from the queue. (c) Insert M, N into the queue. (f) Delete two letters. (g) Insert S into the queue.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

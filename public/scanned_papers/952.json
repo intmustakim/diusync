@@ -1,0 +1,87 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Spring 2025",
+    "courseCode": "SE214",
+    "courseTitle": "Algorithm Design and Analysis",
+    "sectionsAndTeachers": "Sections & Teachers: FE(A,B,C,N), MRN(D,M), IS(E,F), CP(G,H), NJN(I,J), MMSI(K,L)",
+    "time": "1 Hour 30 Mins",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Analyze the time complexity of given code by calculating the operations it will require.\n\\begin{verbatim}\n#include <stdio.h>\nint find_missing(int arr[], int n) {\n    int sum = n * (n + 1) / 2;\n    for (int i = 0; i < n - 1; i++)\n        sum -= arr[i];\n    return sum;\n}\n\nint main() {\n    int arr[] = {1, 2, 4, 5, 6};\n    printf(\"%d\\n\", find_missing(arr, 6));\n    return 0;\n}\n\\end{verbatim}",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-1 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Explain under what conditions would you prefer Binary Search over Linear Search algorithm.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "You work as a university librarian, and students frequently borrow and return books. As a librarian, you need to organize returned books, which are currently in random order as follows:\n[305, 120, 275, 110, 190, 260]\nTo sort them before shelving, you start with the second book, placing it in the correct position among the sorted ones. You repeat this for each book until all are in ascending order.\nExplain the step-by-step process of sorting the books and discuss the best-case and worst-case time complexity of the chosen algorithm.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "You need to organize a list of exam scores for analysis quickly. The scores are:\n[45, 78, 32, 10, 88, 39, 25, 55]\nUsing a divide-and-conquer approach, you select a reference point (pivot) and rearrange the scores so that smaller values come before it and larger values after it. You repeat this process for each section until the list is sorted.\nVisualize the step-by-step process of your chosen algorithm. Describe why you have selected this algorithm for this case.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "You are given the following unsorted array:\n[15, 5, 9, 11, 6, 8, 3, 2, 20]\nConvert the array into descending order using Merge Sort. Visualize the division and merging steps clearly.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "A courier company is tasked with carrying goods for a trip, but the weight limit is 50 kg for each trip. The company can take fractions of items, which means it can take parts of an item if the whole item doesn't fit. Each item has a specific weight and value.\nYou are given the following information about the items:\n| Item | Printer | Tablet | Laptop | Camera | Monitor |\n| :--- | :--- | :--- | :--- | :--- | :--- |\n| Weight (kg) | 15 | 10 | 20 | 18 | 25 |\n| Value ($) | 90 | 60 | 100 | 75 | 120 |\nUsing the Fractional Knapsack Algorithm, Identify the items and total value to be selected to maximize the total value while staying within the weight limit of the truck. Consider that you can take fractions of items if needed.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3 Level-4",
+          "hasFigure": true,
+          "figureDescription": "Table containing item weights and values, with handwritten calculations below."
+        }
+      ]
+    }
+  ]
+}

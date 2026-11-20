@@ -1,0 +1,72 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Nutrition and Food Engineering",
+    "examTitle": "Midterm Examination, Fall_2026",
+    "courseCode": "0222-111",
+    "courseTitle": "History of the Emergence of Bangladesh",
+    "sectionsAndTeachers": "Level and Term: L-1, T-1; Section: 262 All; Course Teacher Initials: SHS",
+    "time": "1 hour 30 minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": "Splitting any answer is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "History and civilization are the most essential concepts for understanding the development of human societies. Illustrate the concepts of history and civilization and their significance in understanding human social development.",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "CLO1, PLO12, C-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Extend how food subsistence evolved from the hunting and gathering society in the context of the foundation of civilization.",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "CLO1, PLO12, C-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "The Gupta Empire is often regarded as the 'Golden Age' of ancient history. Identify the significance of the Gupta period and the role of Buddhism in shaping the ancient civilization.",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "CLO1, PLO12, C-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "\"Can historical architecture contribute to the country's economic growth, or is it just a symbol of a glorious past\"? - Analyze through the lens of the Mughal Regime.",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "CLO2, PLO12, C-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "Do you agree or not that the partition of Bengal following the Lahore Resolution is a better alternative to British exploitative rule or else a destructive decision for the present Bangladesh? Explain from your understanding.",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "CLO2, PLO12, C-5",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

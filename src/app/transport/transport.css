@@ -1,0 +1,199 @@
+/* ============================================================== */
+/* DEDICATED SCOPED STYLES: Campus Transport – DIU Sync.html */
+/* Scoped under: .transport-page */
+/* ============================================================== */
+
+/* transport page */
+.transport-page .ph {
+padding:15px 0 0
+}
+
+.transport-page .ph h1 {
+font-family:"Bricolage Grotesque",Geist,sans-serif;font-weight:800;font-size:clamp(40px,8.5vw,76px);line-height:1;letter-spacing:-.045em;margin:0
+}
+
+.transport-page .ph p {
+color:var(--mut);margin-top:12px;max-width:52ch
+}
+
+.transport-page .pt {
+max-width:460px;margin:28px 0 16px
+}
+
+.transport-page .rl {
+display:grid;gap:10px;align-items:start;justify-items:stretch
+}
+
+.transport-page .rt {
+width:100%;border:1px solid var(--bd);border-radius:18px;background:var(--card);transition:border-color .2s,box-shadow .2s
+}
+
+.transport-page .rt:hover {
+border-color:var(--mut)
+}
+
+.transport-page .rt[open] {
+border-color:var(--fg);box-shadow:0 16px 32px -24px rgba(0,0,0,.45)
+}
+
+.transport-page .rt summary {
+list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:12px 16px 12px 12px;border-radius:18px
+}
+
+.transport-page .rt summary::-webkit-details-marker {
+display:none
+}
+
+.transport-page .rn {
+min-width:64px;align-self:stretch;min-height:64px;padding:0 8px;border-radius:14px;background:var(--pri);color:var(--onpri);display:grid;place-items:center;font-family:"Bricolage Grotesque",Geist,sans-serif;font-weight:800;font-size:22px;letter-spacing:-.03em;flex:none
+}
+
+.transport-page .rx {
+flex:1;min-width:0
+}
+.transport-page .rx small {
+display:block;color:var(--mut);font-size:12.5px;margin-bottom:3px
+}
+.transport-page .rx b {
+display:block;font-size:16px;font-weight:600;letter-spacing:-.015em;line-height:1.35
+}
+.transport-page .rx .ar {
+font-style:normal;color:var(--mut);font-weight:400;margin:0 2px
+}
+
+.transport-page .rt summary>svg {
+color:var(--mut);transition:transform .25s
+}
+
+.transport-page .rt[open] summary>svg {
+transform:rotate(180deg);color:var(--fg)
+}
+
+.transport-page .rp {
+display:grid;gap:20px;padding:18px 0 20px;border-top:1px solid var(--bd);margin:0 16px
+}
+
+.transport-page .rp h4 {
+font-size:12.5px;font-weight:600;color:var(--mut);margin-bottom:10px
+}
+
+.transport-page .stp {
+list-style:none;padding:0;position:relative
+}
+
+.transport-page .stp li {
+position:relative;padding:0 0 12px 22px;font-size:14px;line-height:1.4
+}
+
+.transport-page .stp li:before {
+content:"";position:absolute;left:3px;top:6px;width:9px;height:9px;border-radius:50%;border:2px solid var(--fg);background:var(--card)
+}
+
+.transport-page .stp li:after {
+content:"";position:absolute;left:7px;top:17px;bottom:-3px;width:1px;background:var(--bd)
+}
+
+.transport-page .stp li:last-child {
+padding-bottom:0
+}
+.transport-page .stp li:last-child:after {
+display:none
+}
+
+.transport-page .stp li:last-child:before {
+background:var(--fg)
+}
+
+.transport-page .tm {
+display:flex;flex-wrap:wrap;gap:6px
+}
+.transport-page .tm span {
+padding:4px 11px;border-radius:99px;background:var(--sub);border:1px solid var(--bd);font-size:13px;font-variant-numeric:tabular-nums
+}
+
+.transport-page .tg2 {
+display:grid;gap:14px
+}
+
+.transport-page .gd {
+padding-top:72px
+}
+
+.transport-page .gh {
+max-width:720px;margin-bottom:28px
+}
+
+.transport-page .gh .ey {
+display:inline-flex;align-items:center;gap:8px;color:var(--mut);font-size:14px;margin-bottom:12px
+}
+
+.transport-page .gh p {
+color:var(--mut);margin-top:12px;max-width:60ch
+}
+
+.transport-page .gcs {
+display:grid;gap:12px
+}
+
+.transport-page .gc {
+padding:22px;border:1px solid var(--bd);border-radius:18px;background:var(--card)
+}
+
+.transport-page .gc .ic {
+width:44px;height:44px;border-radius:12px;background:var(--sub);display:grid;place-items:center;margin-bottom:22px
+}
+
+.transport-page .gc h3 {
+font-size:18px;font-weight:600;letter-spacing:-.02em;margin-bottom:6px
+}
+.transport-page .gc p {
+color:var(--mut);font-size:14px
+}
+
+.transport-page .kg {
+margin-top:12px;padding:24px;border:1px solid var(--bd);border-radius:18px;background:var(--sub)
+}
+
+.transport-page .kg h3 {
+font-size:18px;font-weight:600;letter-spacing:-.02em;margin-bottom:18px
+}
+
+.transport-page .kg ul {
+list-style:none;padding:0;display:grid;gap:18px
+}
+
+.transport-page .kg li {
+display:grid;grid-template-columns:22px 1fr;gap:12px;font-size:14px;color:var(--mut)
+}
+
+.transport-page .kg li svg {
+width:18px;height:18px;margin-top:2px;color:var(--fg)
+}
+.transport-page .kg li b {
+display:block;color:var(--fg);font-weight:600;font-size:15px;margin-bottom:2px
+}
+
+@media(min-width:700px){.transport-page .rp {
+grid-template-columns:1.1fr 1fr
+}
+.transport-page .gcs {
+grid-template-columns:repeat(3,1fr)
+}
+.transport-page .kg {
+padding:32px
+}
+.transport-page .kg ul {
+grid-template-columns:1fr 1fr;gap:24px 40px
+}
+}
+@media(min-width:900px){.transport-page .rl {
+grid-template-columns:1fr 1fr
+}
+.transport-page .ph {
+padding-top:15px
+}
+}
+@media(prefers-reduced-motion:reduce){.transport-page * {
+transition:none!important;scroll-behavior:auto!important
+}
+}

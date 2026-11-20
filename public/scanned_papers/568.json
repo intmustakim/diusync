@@ -1,0 +1,167 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Examination, Spring-2026",
+    "courseCode": "PHY101",
+    "courseTitle": "Physics I",
+    "sectionsAndTeachers": "Level: 1 Term: 2 Batch: 70",
+    "time": "2 Hour",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "State the two conditions for total internal reflection and briefly explain why it occurs only from a denser to a rarer medium.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Draw the P-V diagram of the Carnot cycle and clearly identify each process involved in the cycle.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Write down difference between Fresnel and Fraunhofer diffraction.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "Identify the fundamental assumption of kinetic theory of gases.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "e",
+          "text": "Why is an air film used in Newton's rings experiment? Explain it.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "A fixed amount of ideal gas is enclosed in a well-insulated piston-cylinder system. The gas undergoes a rapid adiabatic compression from an initial state $(P_1, V_1, T_1)$ to a final state $(P_2, V_2, T_2)$. During this process, no heat is exchanged with the surroundings. (i) Using the adiabatic condition, show that pressure and volume follow the relation $PV^\\gamma = \\text{constant}$. ii) Hence, by combining this relation with the ideal gas equation, derive the temperature-volume relation $TV^{\\gamma-1} = \\text{constant}$.",
+          "displayMath": null,
+          "marks": "3+1",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "In a Young's Double Slit Experiment, monochromatic light passes through two closely spaced slits and forms an interference pattern on a distant screen. A student observes alternating bright and dark fringes due to the superposition of light waves from the two slits. i) By considering the waves arriving at a point on the screen, derive the relation between phase difference and path difference. ii) Hence, show that the conditions for constructive and destructive interference lead to equal fringe widths for both bright and dark fringes.",
+          "displayMath": null,
+          "marks": "3+1",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "State Brewster's law and derive its mathematical expression using the phenomenon of polarization. Also, explain the behavior of light associated with this phenomenon.",
+          "displayMath": null,
+          "marks": "3+1",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "d",
+          "text": "A person stands in front of a plane mirror and observes their image formed behind it, as shown in the diagram. State Fermat's principle and, using the fact that light takes the least time to travel, derive the law of reflection from the given diagram.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO2",
+          "hasFigure": true,
+          "figureDescription": "Diagram showing a person in front of a plane mirror with incident and reflected rays, angles of incidence i and reflection r, and a normal line."
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Newton's rings are formed by reflection in the air film between a plane surface and a spherical surface. If the diameters of the 3rd and 23rd bright rings are 0.181 cm and 0.501 cm respectively, what is the radius of curvature of the spherical surface? Convert the units into mm. The wavelength of light used is 5456 A.U.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Find the change in entropy in converting 5kg ice at 0°C to steam at 100°C. The specific latent heat of fusion of ice is $3.36 \\times 10^5 \\text{ Jkg}^{-1}$ and Latent heat of vaporization, $2.26 \\times 10^6 \\text{ Jkg}^{-1}$.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "Given that a kg-mole of hydrogen occupies a volume of $22.4 \\text{ m}^3$ at N.T.P. Calculate the root mean square velocity of the molecules at N.T.P.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "d",
+          "text": "A heat engine operates between two reservoirs where the sink temperature is 15°C and efficiency is 45%. Find the required source temperature for the efficiency to increase to 75%.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "e",
+          "text": "A light ray travels from glass (n = 1.5) into water (n = 1.33) and then into diamond (n = 2.42). The angle of incidence in glass is 45°. Calculate i) Angle of refraction in water ii) Angle of refraction in diamond (after second boundary) iii) Check whether total internal reflection is possible at any boundary",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "Diagram showing a light ray passing through three layers: Glass, Water, and Diamond, with refraction angles."
+        }
+      ]
+    }
+  ]
+}

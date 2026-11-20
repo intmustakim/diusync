@@ -1,0 +1,72 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Information Technology & Management",
+    "examTitle": "Mid-Term Examination, Fall 2024",
+    "courseCode": "ITM 111",
+    "courseTitle": "Computer Fundamentals",
+    "sectionsAndTeachers": "Sections & Teachers: MA",
+    "time": "1:30 Hrs",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks . All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Define data and information in your own words. \"information is independent of data\" is this statement true? Justify your answer.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-1 Level-5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Differentiate between input and output devices. Write a short note on a non-impact printer.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Explain how the data bus affects the speed of the CPU. State the role of the control bus.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2 Level-5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "What do you mean by the complexity of an algorithm? State the two main types of complexity that are generally considered.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3 Level-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "$10+20+30+40+\\dots\\dots\\dots\\dots\\dots\\dots+N$ consider the above series. Now sketch a flowchart to calculate the sum of the series.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

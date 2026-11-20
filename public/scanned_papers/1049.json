@@ -1,0 +1,67 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Summer 2026",
+    "courseCode": "SE 111",
+    "courseTitle": "Computer Fundamentals",
+    "sectionsAndTeachers": "Sections & Teachers: DMH (A,B,C), WNI (D,E), SI (F,G), MIS (H,I,J), SD (K,L,M), RRB (N)",
+    "time": "1 Hour 30 Mins",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "JEBON INC. is an analytics company who is processing millions of sales transactions every day to generate business insights. All raw transaction records from different branches are first kept in a large storage system that preserves data even when the computer is turned off. When analysts run a report, the required dataset and analysis software are loaded into a faster working area so that the processor can access them quickly during active processing. While generating reports, the system notices that some instructions like sorting and filtering operations are used repeatedly. So, the system keeps them in a very small storage area close to the processor to reduce repeated access time. During each calculation step like adding totals or comparing values, the processor temporarily holds a few numbers directly inside itself to perform operations instantly before moving to the next task. This temporary memory helps to transfer data, instructions from one component to another. Based on the scenario, explain the components briefly along with their functions in processing.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO-1 C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "i) Convert $F16A_{16}$ to its Base 6 equivalent Number.\nii) Convert $10111.110111001_2$ to its Base 10 equivalent Number.\niii) Convert $951_{11}$ to its Base 9 equivalent Number.",
+          "displayMath": null,
+          "marks": "9",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "DIU Data Science Lab uses an automated safety alert system to monitor its main entrance. The system is connected to two sensors. One checks whether the door is open and the other detects any movement near the entrance. The alarm system is designed with a strict rule. If either the door is open or any motion is detected, the system immediately considers the area unsafe and does not allow the \"safe status\" indicator to turn on. Only when the door remains fully closed and there is no movement at all does the system confirm that everything is secure and activates the safe indicator. In all other situations, the system stays in an alert state, treating any detected activity as a potential risk. Identify the logic gate used in the above scenario and illustrate the work using a diagram for each implementation.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-2 C4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Identify the final output for each logic gates from the given logic circuit diagram also simplify the output result and prove your simplification using truth table.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "A logic circuit diagram containing inputs X, Y, Z, various logic gates (NOT, AND, OR), and a final output."
+        }
+      ]
+    }
+  ]
+}

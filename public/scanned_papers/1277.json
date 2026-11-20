@@ -1,0 +1,97 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Examination, Fall 2025",
+    "courseCode": "CSE112",
+    "courseTitle": "Computer Fundamentals",
+    "sectionsAndTeachers": "Level: 1 Term: 1 Batch: 70",
+    "time": "02:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "A video game tracks a player's scores in three levels: Level 1, Level 2, and Level 3. The game calculates the average score and determines the player's status:\n• If the average is less than 10, the player gets Game Over\n• Otherwise, the player Levels Up\nThe game should display the average score and the player's status.\nI. Write an algorithm for the above problem.\nII. Draw a flowchart for the above problem.",
+          "displayMath": null,
+          "marks": "5+5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "A player's game account was infected by malware that locked all saved game progress and displayed a message demanding payment to unlock it. The malware entered the system when the player downloaded a fake game update.\nI. Identify the type of network attack and justify your answer.\nII. State whether it is an active or passive attack.\nIII. Explain how each of the CIA principles (Confidentiality, Integrity, Availability) was affected by this attack.",
+          "displayMath": null,
+          "marks": "2+1+3",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Imagine you are tasked with designing a wearable health monitoring system for patients with chronic conditions. Your goal is to automatically track vital signs such as heart rate, blood pressure, and oxygen levels, and alert doctors or caregivers if any reading goes outside the safe range. Identify the IoT components you would include in your design (e.g., sensors, controller, communication modules, power source). Explain how these components work together to continuously monitor the patient's health and send alerts when necessary.",
+          "displayMath": null,
+          "marks": "2+2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "A group of regional hospitals wants to share patient records, research data, and specialized medical applications securely among themselves. They must comply with strict healthcare regulations and want a cloud environment that allows collaboration, cost-sharing, and customized security controls.\nI. Identify which type of cloud computing model is most suitable for this scenario and justify why.\nII. List two key advantages and one limitation of using this cloud model in the given context.\nIII. Provide a real-world analogy to explain how this cloud works.",
+          "displayMath": null,
+          "marks": "1+3+1",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "A city government has set up a network to connect all its municipal offices, libraries, and public service centers across the city. Employees can access shared databases, city-wide applications, and internal communication tools. The network spans multiple buildings and neighborhoods, covering the entire metropolitan area. It is managed by the city's IT department but can also integrate services from telecom providers. The network speed is moderate, allowing efficient communication and data sharing across the city. Identify which type of network this is and justify your answer. Also, explain how it differs from other types of networks.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "The Department of Computer Science and Engineering launched Daffodil Connect, a social media platform for residents to share updates, report problems, and interact with the community. The system collected data from user posts, comments, reactions, uploaded images, short videos, and real-time feedback reports.\nEvery minute, thousands of new posts, messages, and reactions were generated. Users uploaded photos of events, short video clips of issues like waterlogging, and text-based complaints about city services. The platform also received live activity notifications, such as trending topics and rapidly increasing comment threads.\nHowever, some posts contained incomplete information, low-quality images, or repeated complaints, so the system needed to clean the data before analysis. After analyzing the data, the city identified the most discussed problems, discovered areas with frequent complaints, and improved response time by reorganizing service teams.\nIdentify the examples that represent the Volume, Velocity, and Variety of Big Data in the Daffodil Connect platform and justify them.",
+          "displayMath": null,
+          "marks": "3+2",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Explain the step-by-step client-server process that occurs when a user enters a URL in a web browser until the webpage is displayed.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

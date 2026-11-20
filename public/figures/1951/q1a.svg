@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 480" width="100%" height="100%">
+  <defs>
+    <!-- Standard Arrowhead -->
+    <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#000000"/>
+    </marker>
+    <style>
+      .table-line { stroke: #000000; stroke-width: 1.5; fill: none; }
+      .text-main { font-family: "Times New Roman", Times, serif; font-size: 22px; fill: #000000; }
+      .text-sub { font-family: "Times New Roman", Times, serif; font-size: 15px; fill: #000000; }
+      .text-italic { font-family: "Times New Roman", Times, serif; font-style: italic; font-size: 22px; fill: #000000; }
+      .node-circle { fill: #ffffff; stroke: #000000; stroke-width: 1.5; }
+      .graph-edge { stroke: #000000; stroke-width: 1.5; fill: none; }
+    </style>
+  </defs>
+
+  <!-- Table Outer Border & Grid Lines -->
+  <line x1="10" y1="10" x2="990" y2="10" class="table-line"/>
+  <line x1="10" y1="65" x2="990" y2="65" class="table-line"/>
+  <line x1="10" y1="470" x2="990" y2="470" class="table-line"/>
+  
+  <line x1="10" y1="10" x2="10" y2="470" class="table-line"/>
+  <line x1="865" y1="10" x2="865" y2="470" class="table-line"/>
+  <line x1="965" y1="10" x2="965" y2="470" class="table-line"/>
+
+  <!-- Header Text -->
+  <text x="430" y="45" class="text-main" font-weight="bold">Question</text>
+  <text x="880" y="45" class="text-main" font-weight="bold">Mark</text>
+  <text x="975" y="45" class="text-main" font-weight="bold">C</text>
+
+  <!-- Top Row Question Text -->
+  <text x="20" y="105" class="text-main">Demonstrate your knowledge to draw the graph: C<tspan font-size="65%" dy="5">5</tspan><tspan dy="-5">, K</tspan><tspan font-size="65%" dy="5">3,2</tspan><tspan dy="-5">, regular graph</tspan></text>
+  <text x="20" y="135" class="text-main">and multigraph.</text>
+  <text x="908" y="105" class="text-main">4</text>
+  <text x="945" y="105" class="text-main">'</text>
+  <text x="945" y="135" class="text-main">'</text>
+
+  <!-- Question (i) Text -->
+  <text x="45" y="185" class="text-main">i.</text>
+  <text x="110" y="185" class="text-main">Find the in-degree and out-degree of the</text>
+  <text x="110" y="215" class="text-main">given graph in fig 02</text>
+  <text x="883" y="185" class="text-main">2*2 =</text>
+  <text x="908" y="215" class="text-main">4</text>
+
+  <!-- Question (ii) Text -->
+  <text x="40" y="340" class="text-main">ii.</text>
+  <text x="110" y="340" class="text-main">Represent the directed graph in fig. 02 using adjacency list graph</text>
+  <text x="110" y="370" class="text-main">representation method.</text>
+
+  <!-- Question (iii) Text -->
+  <text x="35" y="420" class="text-main">iii.</text>
+  <text x="110" y="420" class="text-main">Prove hand shaking theory using an example by yourself of pseudo</text>
+  <text x="883" y="420" class="text-main">2*2 =</text>
+
+  <!-- GRAPH FIG 02 -->
+  <g transform="translate(620, 150)">
+    <!-- Node Positions: Regular Hexagon (r=80, center x=130, y=100)
+         1: (130, 20)
+         2: (199.3, 60)
+         3: (199.3, 140)
+         4: (130, 180)
+         5: (60.7, 140)
+         6: (60.7, 60)
+    -->
+
+    <!-- Edges with Arrows -->
+    <!-- Edge 6 -> 1 -->
+    <line x1="60.7" y1="60" x2="130" y2="20" class="graph-edge" marker-end="url(#arrow)"/>
+    
+    <!-- Edge 1 -> 2 (labeled 1) -->
+    <line x1="130" y1="20" x2="199.3" y2="60" class="graph-edge" marker-end="url(#arrow)"/>
+    <text x="162" y="32" class="text-italic" font-size="18">1</text>
+
+    <!-- Edge 1 -> 4 -->
+    <line x1="130" y1="20" x2="130" y2="180" class="graph-edge" marker-end="url(#arrow)"/>
+
+    <!-- Edge 2 -> 4 -->
+    <line x1="199.3" y1="60" x2="130" y2="180" class="graph-edge" marker-end="url(#arrow)"/>
+
+    <!-- Edge 3 -> 2 -->
+    <line x1="199.3" y1="140" x2="199.3" y2="60" class="graph-edge" marker-end="url(#arrow)"/>
+
+    <!-- Edge 3 -> 4 -->
+    <line x1="199.3" y1="140" x2="130" y2="180" class="graph-edge" marker-end="url(#arrow)"/>
+
+    <!-- Edge 5 -> 2 -->
+    <line x1="60.7" y1="140" x2="199.3" y2="60" class="graph-edge" marker-end="url(#arrow)"/>
+
+    <!-- Edge 5 -> 6 -->
+    <line x1="60.7" y1="140" x2="60.7" y2="60" class="graph-edge" marker-end="url(#arrow)"/>
+
+    <!-- Parallel Double Edges between 4 and 5 -->
+    <!-- Upper Edge: 4 -> 5 -->
+    <path d="M 130 173 L 60.7 133" class="graph-edge" marker-end="url(#arrow)"/>
+    <!-- Lower Edge: 5 -> 4 -->
+    <path d="M 60.7 147 L 130 187" class="graph-edge" marker-end="url(#arrow)"/>
+
+    <!-- Nodes (Circles with labels) -->
+    <g>
+      <circle cx="130" cy="20" r="18" class="node-circle"/>
+      <text x="130" y="26" class="text-main" text-anchor="middle">1</text>
+    </g>
+    <g>
+      <circle cx="199.3" cy="60" r="18" class="node-circle"/>
+      <text x="199.3" y="66" class="text-main" text-anchor="middle">2</text>
+    </g>
+    <g>
+      <circle cx="199.3" cy="140" r="18" class="node-circle"/>
+      <text x="199.3" y="146" class="text-main" text-anchor="middle">3</text>
+    </g>
+    <g>
+      <circle cx="130" cy="180" r="18" class="node-circle"/>
+      <text x="130" y="186" class="text-main" text-anchor="middle">4</text>
+    </g>
+    <g>
+      <circle cx="60.7" cy="140" r="18" class="node-circle"/>
+      <text x="60.7" y="146" class="text-main" text-anchor="middle">5</text>
+    </g>
+    <g>
+      <circle cx="60.7" cy="60" r="18" class="node-circle"/>
+      <text x="60.7" y="66" class="text-main" text-anchor="middle">6</text>
+    </g>
+
+    <!-- Figure Caption -->
+    <text x="130" y="235" class="text-main" text-anchor="middle">Fig 02</text>
+  </g>
+</svg>

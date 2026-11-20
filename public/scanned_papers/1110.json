@@ -1,0 +1,67 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Mid Term Examination, Spring 2023",
+    "courseCode": "CSE414",
+    "courseTitle": "Web Engineering",
+    "sectionsAndTeachers": "Level: 4 Term: 1 Batch: 56",
+    "time": "1 Hour and 30 Minutes",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions [Optional]",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Suppose, you are a Software Test Manager of a company, and you are assigned to test a software named \"Triangle Analyzer\" How will you test the functional requirements of that software? Explain your answer.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Nowadays, we are all evolving toward online shopping. Therefore, we need to do our payments by online transaction, where we have to put our account number, pin, or password. Thus, it's very important to handle the privacy of this type of private information. What types of attacks can be issued in this scenario, and how can we prevent them?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Suppose you are a brilliant student in your batch and you have a clear concept of javascript. One of your friends needs your help to complete his project. Follow the given design pattern and develop a BMI calculator that will take height and weight values from the user as input and display results as an alert message to the screen as the person is underweight, normal, or overweight.\n\n$BMI = KG / (H/100 * H/100)$\nUnderweight = Less than 18.6\nNormal Range = 18.6 - 24.6\nOverweight = Greater than 24.6",
+          "displayMath": "BMI = \\frac{KG}{(H/100 * H/100)}",
+          "marks": "8",
+          "clo": "CO-3",
+          "hasFigure": true,
+          "figureDescription": "A UI wireframe showing input fields for 'Height in cm' and 'Weight in kg', a 'Submit' button, and a 'Result' field."
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Solve the following structure by using proper html/css elements/tags you have learned. Are there any alternatives to your approach? Justify the reason behind the approach you have chosen.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "A table titled 'Class Routine' with columns for time slots (8.30-10.30, 10.30-12.30, 12.30-2.30, 2.30-4.30) and rows for days (Sunday, Monday, Tuesday, Wednesday) containing course codes and room numbers."
+        }
+      ]
+    }
+  ]
+}

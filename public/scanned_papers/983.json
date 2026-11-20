@@ -1,0 +1,62 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Examination, Fall 2022",
+    "courseCode": "CSE414",
+    "courseTitle": "Web Engineering",
+    "sectionsAndTeachers": "Section & Teachers: AB",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Utilize the PHP code that would be saved in the database to process the order form. The user can order two categories products at a time. You should display the ordered products list. Your code should also compute the total cost of the order and shipping cost added to the order. The user can search from the webpages to the order. If the order is done, also print a \"Thank you for your order!\" message at the bottom of your output. (Note: Don't forget to design a user-friendly form for this particular scenario)",
+          "displayMath": null,
+          "marks": "15",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Utilize the JavaScript code to add behavior to the following page that has a user interface for a basic vocabulary quiz. The quiz data comes from user. When the user clicks a button to guess the definition, display an alert message of either \"You are correct\" or \"You are incorrect\", and then once the alert box is closed, start a new quiz by fetching a new word and displaying it to the user. The relevant HTML design page is the following:\nUser Input : [________________]\nDisplay : [________________]\n[ Click ]",
+          "displayMath": null,
+          "marks": "15",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "A simple UI layout showing an input field, a display field, and a button labeled 'Click'."
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "What are the three components of MVC? How do MVC Frameworks work? Explain with an example.",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "What is Project Management process and what is the most crucial factor in Project Management?",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

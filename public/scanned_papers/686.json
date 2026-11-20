@@ -1,0 +1,95 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Examination, Summer 2025",
+    "courseCode": "CSE221",
+    "courseTitle": "Object Oriented Programming",
+    "sectionsAndTeachers": "Level: 2 Term: 2",
+    "time": "02:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "text": "\"Online Payment System\": An abstract class Payment defines a method processPayment() and stores amount. Two types of payments are supported:\n• CreditCardPayment: Requires cardNumber, cardHolderName.\n• MobilePayment: Requires mobileNumber, provider.\nEach payment type calculates charges differently. The system processes payments through a common interface but calculates and displays charge details based on payment type.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Design a UML class diagram for the system including:\n• Abstract class and its attributes/methods\n• Inheritance hierarchy\n• Method overriding and data members\n• Association (if any)",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Write Java code for:\n• Abstract class Payment with processPayment()\n• CreditCardPayment and MobilePayment overriding processPayment()\n• A main() method that demonstrates polymorphism using an array or list of Payment objects and processes each payment.",
+          "displayMath": null,
+          "marks": "12",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Justify why polymorphism is appropriate in this design. Explain how adding a new payment method in future would benefit from this design.",
+          "displayMath": null,
+          "marks": "03",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "text": "\"E-Learning Platform\": An e-learning platform offers courses, each having multiple modules. A Course has courseTitle and courseCode. Each Module has moduleTitle and duration. Each student can enroll in multiple courses, and for each course, students complete different modules.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Analyze the business case and design a UML class diagram showing:\n• Proper class identification\n• Attributes with types\n• Relationships (use association and multiplicity)\n• Clear modeling of Student-Course-Module structure",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Discuss two important UML modeling decisions you made in Q2(a). For example: Why you used aggregation vs. composition, how multiplicity was determined, or how the enrollment relationship was modeled.",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science and Information Technology (FSIT)",
+    "department": "Department of Computer Science and Engineering",
+    "examTitle": "Class test 1, Semester: Fall 2025",
+    "courseCode": "CSE227",
+    "courseTitle": "System Analysis and Design",
+    "sectionsAndTeachers": "Section: 66_C, Course Teachers: Dr. Md. Monzur Morshed( MMM)",
+    "time": "50 mins",
+    "marks": "15",
+    "answerAll": "Answer all the questions",
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "If an information system is to build for Online Ride Sharing. What would be the Strategic, Tactical, Operational and Statutory information?",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Mr. Ryan is a system analyst and he is working in Sara Tech Ltd. As a system analyst Mr. Samir should have a \"Breath of Knowledge\". Explain your answer.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Daffodil International University is considering to develop a new system that will speed up the DIU BUS Management System. Suppose you are a System Analyst, As a system analyst you are asked to develop a plan for fact-finding for DIU BUS Management System. Write down the possible requirements gathering techniques that you might use and why?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Prepared a survey question to find out the problems of the current system and shared it with the students of DIU. This survey question is an attempt to investigate the attitude of students towards the current system and their expectation of possible solution.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

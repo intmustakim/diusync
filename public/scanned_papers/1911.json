@@ -1,0 +1,52 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Department of Innovation & Entrepreneurship",
+    "department": "Department of Innovation & Entrepreneurship",
+    "examTitle": "Midterm Exam, Fall 2026",
+    "courseCode": "0413-112",
+    "courseTitle": "Preparing Business Plan & Venture Start-Up",
+    "sectionsAndTeachers": "Semester: Summer 2026, Section: 30-A, 31-A & 31-B, Teachers' Initial: UAP, KS",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "EcoWear produces environmentally friendly clothing for young consumers. The company has skilled designers and a strong brand image, but its production cost is high. There is increasing demand for sustainable clothing, but several established competitors are entering the market. Changes in technology, customer preferences, and environmental regulations may also affect the industry. Analyze the situation of EcoWear using PESTEL analysis and how these factors may influence the company's future competitive strategy.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CLO1, Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Evaluate a strategic business concept for a low-cost digital learning platform designed to provide affordable and accessible learning support to university students. Your answer should include:\n• The target customers and their major needs.\n• The proposed business idea and its value proposition.\n• One competitive strategy to differentiate the business from competitors.",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "CLO2, Level-5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "FreshBite is a new healthy meal-delivery business targeting university students. It faces strong competition from existing food-delivery companies, while customers have many choices and low switching costs. The business has a growing customer base but limited financial resources. Create a competitive analysis of FreshBite using Porter's Five Forces Model. Explain how each of the five competitive forces influences the business's competitive position and the overall attractiveness of the healthy meal-delivery market.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CLO3, Level-6",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

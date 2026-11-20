@@ -1,0 +1,72 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health & Life Sciences",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Final Examination, Fall 2025",
+    "courseCode": "0232-111",
+    "courseTitle": "Bangla Language & Literature",
+    "sectionsAndTeachers": "Section: A,B,C | Level-Term: L1,T1 | Teacher's Initial: HMH",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "সকল প্রশ্নের উত্তর দাও। ডান পাশের সংখ্যা পূর্ণমান জ্ঞাপক",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "১",
+          "subNum": null,
+          "text": "বানানগুলো শুদ্ধ করে অনুচ্ছেদটি লেখ\n\nবাণাণ ভুল নিয়ে ভয় করবার এক্কেবারেই কিছু নেই। মাষ্টারয়ের বেতের ভয়ে যারা সুবোধ বালকের মতো পরতে বসে, তারা ছাত্র ভালো হতে পারে, এদেশের শিক্ষা ব্যাবস্থার অগ্রগতির ইতিহাসে সে সব ছাত্রদের অবদান প্রায় শুণ্য। সে সব কথা নিয়ে আমরা অন্য কোনো এক সময় তর্ক করব। কিন্তু ভাষার অগ্রগতির ইতিহাসে এ কথা পাঁচ আনা সত্তি। পানিনি প্রনাম ব্যাত্তি। মারাত্মক ব্যকরণ লিখেছিলেন। যাতে কেউ ভ্যাসার ব্যাবহারের ভুল না করে তাঁর জন্যে পরবর্তী গুরুদেবেরা তাঁদের আশ্রমে বার বছর শুধু ব্যকরণ পড়াবার ব্যাবস্থা রেখেছিলেন।",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO1,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "২",
+          "subNum": null,
+          "text": "নয়নতারা গল্পের আমু চরিত্রের সাথে তেতাল্লিশের দুর্ভিক্ষ ও বিশ্বযুদ্ধের সংশ্লিষ্টতা আলোচনা কর।",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO2,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "৩",
+          "subNum": null,
+          "text": "প্রদোষে প্রাকৃতজন উপন্যাস শওকত আলীর ইতিহাস কেন্দ্রিক জীবনলেখ্যকে ধারণ করে নির্মিত - মন্তব্যটি যাচাই কর।",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO2,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "৪",
+          "subNum": null,
+          "text": "তোমার দেখা একটি পহেলা বৈশাখ উৎসব অথবা বইমেলাকে মুখ্য উপজীব্য করে পত্রিকায় প্রকাশ উপযোগী একটি সাধারণ প্রতিবেদন লেখ।",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO3,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "৫",
+          "subNum": null,
+          "text": "কবর নাটকের জাতীয় চেতনার মধ্যেই লুকায়িত আছে জুলাই আন্দোলনের বীজ উক্তিটির যথার্থতা ব্যাখ্যা কর।",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO2,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

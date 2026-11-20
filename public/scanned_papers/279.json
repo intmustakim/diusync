@@ -1,0 +1,117 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Summer 2026",
+    "courseCode": "SE 235",
+    "courseTitle": "Desktop and Web Programming",
+    "sectionsAndTeachers": "Sections & Teachers: 43 { A, B, O(PC), C, D, E(TT), F, G(KM), H(SAC), I(SSI), K, L(RUA), J, M, N(PS) }",
+    "time": "1 Hour 30 Mins",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Explain how an HTML page for FIFA World Cup 2026 Fan Registration Form can be structured using suitable HTML tags containing:\n- A heading displaying \"FIFA World Cup 2026 Fan Portal\"\n- A form containing:\n  - Fan Name (text input)\n  - Password (password input)\n  - Favorite Team (dropdown list, use four teams as select options)\n  - Upload Supporter Photo (file input)\n  - Submit button",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "CSS snippet provided:\nbody { background: #1a1a2e; color: #ffffff; }\nh1 { color: gold; text-align: center; }\n.form-section { padding: 20px; margin: 10px; border: 2px solid gold; }\ninput[type=\"text\"] { background: white; color: black; }\n#title { font-size: 2em; }\n.highlight { color: gold; }\na:hover { color: red; text-decoration: underline; }\ninput[type=\"submit\"] { background: green; color: white; padding: 8px 16px; }",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Identify the type of CSS selector used for each rule in the snippet (e.g., element, class, id, attribute, pseudo-class). Then describe the specificity score for .highlight and #title. Which one wins if both target the same element?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Draw the CSS Box Model diagram and label all four areas. explain what each property (padding, margin, border) does visually on the web page.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "HTML code provided:\n<html>\n<body>\n<form id=\"form\" action=\"https://swe43.com/test\" method=\"post\">\n<div>\n<div>Hello World</div>\nStudent ID:\n<input type=\"text\" name=\"student_id\">\nFavorite World Cup Team:\n<input type=\"text\" name=\"favourite-team\">\n<input type=\"submit\" value=\"Submit\">\n</div>\n</form>\n</body>\n</html>",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO-2 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Explain the concept of client server architecture.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Infer the necessary JavaScript from the given HTML document to replace:\n- \"Hello World\" with \"Hello Earth\",\n- Change the \"type\" attribute of the input element with the name \"favourite-team\". Turn it into a password.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Analyze what form data would be submitted to the server if the input element with the name attribute \"student_id\" is changed to \"sid\" in the given HTML code. Clearly explain the effect of this change on the submitted form data.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "d",
+          "text": "Write HTML code that reproduces the table exactly.\n[Table: Day | 9:00 PM | 11:00 PM | 12:00 PM]\n[Sunday | Web Tech | No Class]\n[Monday | No Class | OS Lab]\n[Spring 2025 - SWE DIU Schedule]",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Table showing schedule for Sunday and Monday with time slots."
+        }
+      ]
+    }
+  ]
+}

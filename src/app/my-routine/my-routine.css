@@ -1,0 +1,489 @@
+/* ============================================================== */
+/* DEDICATED SCOPED STYLES: My Routine – DIU Sync.html */
+/* Scoped under: .my-routine-page */
+/* ============================================================== */
+
+/* routine page */
+.my-routine-page .ph {
+padding:15px 0 0
+}
+
+.my-routine-page .top {
+display:flex;justify-content:space-between;align-items:flex-start;gap:16px
+}
+
+.my-routine-page .pill {
+display:inline-flex;align-items:center;height:28px;padding:0 12px;border:1px solid var(--bd);border-radius:99px;background:var(--card);font-size:12.5px;font-weight:500
+}
+
+.my-routine-page .ph h1 {
+font-family:"Bricolage Grotesque",Geist,sans-serif;font-weight:800;font-size:clamp(36px,8vw,64px);line-height:1;letter-spacing:-.045em;margin:14px 0 0
+}
+
+.my-routine-page .eff {
+color:var(--mut);font-size:14px;margin-top:8px
+}
+
+.my-routine-page .acts {
+display:flex;flex:none;border:1px solid var(--bd);border-radius:12px;overflow:hidden;background:var(--card)
+}
+
+.my-routine-page .acts .btn {
+width:auto;height:42px;padding:0 13px;border:0;border-radius:0;background:none;gap:8px;font-size:14px
+}
+
+.my-routine-page .acts .btn+.btn {
+border-left:1px solid var(--bd)
+}
+
+.my-routine-page .acts .btn:hover {
+background:var(--sub)
+}
+
+.my-routine-page .acts .lb {
+display:none
+}
+
+.my-routine-page .acts .sp svg {
+animation:spin .7s linear
+}
+
+@keyframes spin{to{transform:rotate(360deg)}}
+.my-routine-page .tabs {
+max-width:420px;margin:24px 0 0
+}
+
+.my-routine-page .tabs button {
+padding:0 14px;white-space:nowrap
+}
+
+.my-routine-page .bd2 {
+margin-top:28px;padding-top:28px;border-top:1px solid var(--bd)
+}
+
+.my-routine-page .dh {
+display:inline-flex;align-items:center;gap:14px;border:0;background:none;padding:0;text-align:left;color:var(--fg)
+}
+
+.my-routine-page .dn {
+font:800 clamp(60px,15vw,88px)/.9 "Bricolage Grotesque",Geist,sans-serif;letter-spacing:-.05em;font-variant-numeric:tabular-nums
+}
+
+.my-routine-page .dm {
+display:block;color:var(--mut);font-size:20px;font-weight:500;line-height:1.1
+}
+
+.my-routine-page .dw {
+display:flex;align-items:center;gap:6px;font-size:16px;font-weight:600;margin-top:4px
+}
+
+.my-routine-page .dw svg {
+width:18px;height:18px;color:var(--mut);transition:transform .2s
+}
+
+.my-routine-page .dh[aria-expanded=true] .dw svg {
+transform:rotate(180deg)
+}
+
+.my-routine-page .ds {
+display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:22px
+}
+
+.my-routine-page .ds[hidden] {
+display:none
+}
+
+.my-routine-page .dy {
+position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:76px;border:1px solid var(--bd);border-radius:14px;background:var(--card);color:var(--mut);transition:border-color .15s
+}
+
+.my-routine-page .dy:hover {
+border-color:var(--mut)
+}
+
+.my-routine-page .dy b {
+font:700 20px/1 "Bricolage Grotesque",Geist,sans-serif;letter-spacing:-.02em;color:var(--fg);font-variant-numeric:tabular-nums
+}
+
+.my-routine-page .dy span {
+font-size:12px;font-weight:500
+}
+
+.my-routine-page .dy[aria-pressed=true] {
+background:var(--pri);border-color:var(--pri);color:var(--onpri)
+}
+.my-routine-page .dy[aria-pressed=true] b {
+color:var(--onpri)
+}
+
+.my-routine-page .dy i {
+position:absolute;top:7px;right:7px;width:6px;height:6px;border-radius:50%;background:var(--ok)
+}
+
+.my-routine-page .tlv {
+display:grid;gap:10px;margin-top:20px
+}
+
+.my-routine-page .sm {
+display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:22px;color:var(--mut);font-size:14px
+}
+
+.my-routine-page .sm span {
+display:inline-flex;align-items:center;gap:8px
+}
+.my-routine-page .sm svg {
+width:16px;height:16px
+}
+.my-routine-page .sm b {
+color:var(--fg);font-weight:600
+}
+
+.my-routine-page .tk {
+position:relative;display:grid;grid-template-columns:1fr;border:1px solid var(--bd);border-radius:20px;background:var(--card);overflow:hidden;transition:border-color .2s,box-shadow .2s
+}
+
+.my-routine-page .tk:hover {
+border-color:var(--fg);box-shadow:0 18px 36px -26px rgba(0,0,0,.5)
+}
+
+.my-routine-page .tmc {
+position:relative;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;background:var(--sub);border-bottom:1px dashed var(--fbd)
+}
+
+.my-routine-page .tmc:before, .my-routine-page .tmc:after {
+content:"";position:absolute;bottom:-9px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:1px solid var(--bd);z-index:1
+}
+
+.my-routine-page .tmc:before {
+left:-9px
+}
+.my-routine-page .tmc:after {
+right:-9px
+}
+
+.my-routine-page .st {
+font:800 32px/1 "Bricolage Grotesque",Geist,sans-serif;letter-spacing:-.045em;font-variant-numeric:tabular-nums
+}
+.my-routine-page .st small {
+font:600 13px Geist,sans-serif;letter-spacing:0;color:var(--mut);margin-left:4px
+}
+
+.my-routine-page .en {
+display:block;margin-top:6px;font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums
+}
+
+.my-routine-page .du {
+display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 11px;border:1px solid var(--bd);border-radius:99px;background:var(--card);font-size:12.5px;font-weight:600;white-space:nowrap
+}
+.my-routine-page .du svg {
+width:14px;height:14px;color:var(--mut)
+}
+
+.my-routine-page .bdy {
+padding:18px
+}
+
+.my-routine-page .cd3 {
+display:inline-flex;align-items:center;height:26px;padding:0 10px;border:1px solid var(--bd);border-radius:8px;background:var(--sub);font-size:12.5px;font-weight:700;letter-spacing:.02em
+}
+
+.my-routine-page .bdy h3 {
+font:800 clamp(21px,4vw,27px)/1.12 "Bricolage Grotesque",Geist,sans-serif;letter-spacing:-.035em;margin:12px 0 18px
+}
+
+.my-routine-page .inf {
+display:grid;grid-template-columns:repeat(3,auto);gap:10px 26px;justify-content:start
+}
+
+.my-routine-page .inf small {
+display:block;font-size:12px;color:var(--mut);margin-bottom:3px
+}
+
+.my-routine-page .inf b {
+display:inline-flex;align-items:center;gap:7px;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums
+}
+.my-routine-page .inf b svg {
+width:16px;height:16px;color:var(--mut)
+}
+
+.my-routine-page .brk {
+display:flex;align-items:center;gap:12px;padding:2px 8px;color:var(--mut);font-size:12.5px
+}
+.my-routine-page .brk:before, .my-routine-page .brk:after {
+content:"";flex:1;height:1px;background:var(--bd)
+}
+
+.my-routine-page .off {
+margin-top:28px;padding:56px 20px;border:1px dashed var(--bd);border-radius:20px;background:var(--card);text-align:center;display:flex;flex-direction:column;align-items:center
+}
+
+.my-routine-page .off .ic {
+width:64px;height:64px;border-radius:18px;background:var(--sub);border:1px solid var(--bd);display:grid;place-items:center;margin-bottom:20px
+}
+.my-routine-page .off .ic svg {
+width:28px;height:28px
+}
+
+.my-routine-page .off h3 {
+font:800 28px/1 "Bricolage Grotesque",Geist,sans-serif;letter-spacing:-.04em
+}
+.my-routine-page .off p {
+color:var(--mut);margin-top:8px
+}
+
+.my-routine-page .wk {
+display:grid;gap:12px;margin-top:24px
+}
+
+.my-routine-page .wd {
+display:flex;flex-direction:column;gap:12px;padding:18px;border:1px solid var(--bd);border-radius:18px;background:var(--card);text-align:left;color:var(--fg);transition:border-color .2s
+}
+
+.my-routine-page .wd:hover {
+border-color:var(--fg)
+}
+.my-routine-page .wd.td {
+border-color:var(--fg)
+}
+
+.my-routine-page .wd .h {
+display:flex;justify-content:space-between;align-items:baseline
+}
+
+.my-routine-page .wd .h b {
+font:800 30px/1 "Bricolage Grotesque",Geist,sans-serif;letter-spacing:-.04em;font-variant-numeric:tabular-nums
+}
+.my-routine-page .wd .h b small {
+font:500 14px Geist,sans-serif;letter-spacing:0;color:var(--mut);margin-left:8px
+}
+
+.my-routine-page .wd .h span {
+font-size:12.5px;color:var(--mut)
+}
+
+.my-routine-page .wd ul {
+list-style:none;padding:0;display:grid;gap:10px
+}
+
+.my-routine-page .wd li {
+display:grid;gap:2px;padding-top:10px;border-top:1px solid var(--bd);font-size:14px
+}
+.my-routine-page .wd li small {
+color:var(--mut);font-size:12.5px;font-variant-numeric:tabular-nums
+}
+.my-routine-page .wd li b {
+font-weight:600
+}
+
+.my-routine-page .wd .no {
+display:flex;align-items:center;gap:8px;color:var(--mut);font-size:14px;padding-top:10px;border-top:1px solid var(--bd)
+}
+.my-routine-page .wd .no svg {
+width:16px;height:16px
+}
+
+@media(min-width:700px){.my-routine-page .ph {
+padding-top:15px
+}
+.my-routine-page .ds {
+gap:10px
+}
+.my-routine-page .acts .lb {
+display:inline
+}
+.my-routine-page .tk {
+grid-template-columns:176px 1fr
+}
+.my-routine-page .tmc {
+flex-direction:column;align-items:flex-start;justify-content:space-between;gap:18px;padding:20px;border-bottom:0;border-right:1px dashed var(--fbd)
+}
+.my-routine-page .tmc:before, .my-routine-page .tmc:after {
+left:auto;right:-9px;bottom:auto
+}
+.my-routine-page .tmc:before {
+top:-9px
+}
+.my-routine-page .tmc:after {
+bottom:-9px
+}
+.my-routine-page .bdy {
+padding:22px 26px
+}
+.my-routine-page .wk {
+grid-template-columns:1fr 1fr
+}
+}
+@media(min-width:900px){.my-routine-page .wk {
+grid-template-columns:repeat(3,1fr)
+}
+.my-routine-page .ph {
+padding-top:15px
+}
+}
+
+/* polish */
+.my-routine-page .dl2 {
+display:flex;flex-direction:column
+}
+
+.my-routine-page .side {
+display:contents
+}
+
+.my-routine-page .main {
+min-width:0
+}
+
+.my-routine-page .dh {
+align-self:flex-start
+}
+
+.my-routine-page .ds {
+position:sticky;top:calc(57px + env(safe-area-inset-top,0px));z-index:6;margin:14px -20px 0;padding:10px 20px;background:var(--bg)
+}
+
+.my-routine-page .dy {
+touch-action:manipulation
+}
+
+.my-routine-page .dy:focus-visible {
+outline-offset:-2px
+}
+
+.my-routine-page .dy .mt5 {
+display:none
+}
+
+.my-routine-page .tdb {
+align-self:flex-start;display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 13px;margin-top:14px;border:1px solid var(--bd);border-radius:99px;background:var(--card);font-size:13px;font-weight:500;transition:border-color .15s
+}
+
+.my-routine-page .tdb:hover {
+border-color:var(--fg)
+}
+.my-routine-page .tdb svg {
+width:15px;height:15px;color:var(--mut)
+}
+
+.my-routine-page .tdy {
+font-style:normal;display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 9px;border-radius:99px;background:var(--sub);border:1px solid var(--bd);font-size:11.5px;font-weight:600;margin-left:6px;letter-spacing:0
+}
+
+.my-routine-page .tdy:before {
+content:"";width:6px;height:6px;border-radius:50%;background:var(--ok)
+}
+
+.my-routine-page .off .btn {
+margin-top:22px
+}
+
+.my-routine-page .bd2 {
+touch-action:pan-y
+}
+
+.my-routine-page .acts .btn {
+height:44px
+}
+
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.my-routine-page .tk, .my-routine-page .brk, .my-routine-page .sm, .my-routine-page .off, .my-routine-page .wd {
+animation:up .35s cubic-bezier(.2,.7,.2,1) both
+}
+
+.my-routine-page .tk:nth-of-type(2) {
+animation-delay:.05s
+}
+.my-routine-page .tk:nth-of-type(3) {
+animation-delay:.1s
+}
+.my-routine-page .tk:nth-of-type(4) {
+animation-delay:.15s
+}
+
+@media(max-width:379px){.my-routine-page .ph h1 {
+font-size:34px
+}
+.my-routine-page .acts .btn {
+padding:0 11px
+}
+.my-routine-page .dy b {
+font-size:18px
+}
+.my-routine-page .inf {
+gap:10px 18px
+}
+.my-routine-page .bdy {
+padding:16px
+}
+.my-routine-page .tmc {
+padding:14px 16px
+}
+.my-routine-page .st {
+font-size:28px
+}
+}
+@media(min-width:900px){
+.my-routine-page .dl2 {
+display:grid;grid-template-columns:288px 1fr;gap:56px;align-items:start
+}
+
+.my-routine-page .side {
+display:block;position:sticky;top:88px
+}
+
+.my-routine-page .ds, .my-routine-page .ds[hidden] {
+display:flex;flex-direction:column;gap:6px;position:static;margin:24px 0 0;padding:0;background:none
+}
+
+.my-routine-page .dy {
+flex-direction:row;justify-content:flex-start;gap:14px;height:58px;padding:0 16px
+}
+
+.my-routine-page .dy b {
+font-size:22px;min-width:30px
+}
+
+.my-routine-page .dy span {
+font-size:14px;font-weight:600;color:inherit
+}
+
+.my-routine-page .dy .mt5 {
+display:block;margin-left:auto;font-size:12.5px;font-weight:500;opacity:.7
+}
+
+.my-routine-page .dy i {
+right:auto;left:8px;top:8px
+}
+
+.my-routine-page .dh {
+pointer-events:none
+}
+.my-routine-page .dh .dw svg {
+display:none
+}
+
+.my-routine-page .main .sm {
+margin-top:6px
+}
+
+.my-routine-page .main .tlv {
+margin-top:18px
+}
+
+.my-routine-page .dl2 .off {
+margin-top:0;padding:80px 24px
+}
+
+.my-routine-page .bd2 {
+margin-top:32px;padding-top:36px
+}
+
+}
+@media(prefers-reduced-motion:reduce){.my-routine-page .tk, .my-routine-page .brk, .my-routine-page .sm, .my-routine-page .off, .my-routine-page .wd {
+animation:none!important
+}
+}
+@media(prefers-reduced-motion:reduce){.my-routine-page * {
+transition:none!important;scroll-behavior:auto!important
+}
+}

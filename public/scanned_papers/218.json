@@ -1,0 +1,77 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Business & Entrepreneurship",
+    "department": "Department of Accounting",
+    "examTitle": "Examination: Final",
+    "courseCode": "0411-101",
+    "courseTitle": "Principles of Accounting",
+    "sectionsAndTeachers": "Semester: Spring 2026, Section: 5A, Teacher's Initial: MAH",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "What is trail Balance? Describe the limitations of a trial balance.",
+          "displayMath": null,
+          "marks": "2+3=5",
+          "clo": "CLO 1, Level 2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Describe the following short notes: i) Expense Recognition Principle ii) Perpetual System iii) Closing Entry",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO 1, Level 2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Firoz Inc. operates a retail operation that purchases and sells sports products. They made following transactions in the month of July, 2025. [Table of transactions provided: July 1: Purchased merchandise on account from Karim Wholesale Supply Tk. 8,500, FOB shipping point, terms 2/10, n/30. Appropriate party made payment of the freight cost of Tk.200. July 3: Sold merchandise on account to Miraz traders Tk. 6,500, FOB Destination, terms 1/10, n/30. The cost of the merchandise sold was Tk.4,300. July 4: Paid freight on August 3 sale Tk. 300. July 5: Received credit from Karim Wholesale Supply for merchandise returned Tk.500. July 6: Granted customers Tk. 600 credit for merchandise returned costing Tk.380. July 10: Paid Karim Wholesale in full. July 11: Received collections in full from Miraz traders. July 18: Sold merchandise for cash Tk.5,000. The merchandise sold had a cost of Tk.3,500.] Requirement: Using the above transaction information prepare journal entries under perpetual inventory system.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO 2, Level 3",
+          "hasFigure": true,
+          "figureDescription": "Transaction table for Firoz Inc."
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Warner opened his travel agency on January 1, 2026. During the first month of operations, the following transactions took place: [Table of transactions provided: Jan 1: Warner invested $10,000 cash and $ 4,000 of Furniture in the business. Jan 5: Recognized revenue of $7,500 of which $4,000 is collected in cash and the balance is due in February. Jan 10: Purchased equipment for $4,000, paying $1,000 in cash and signed a note payable for the remaining balance. Jan 25: Paid salaries $2,800, rent for August $900, and advertising expenses $400. Jan 29: Collected $1,000 of accounts receivable.] Requirement: Examine the above transactions in preparing a tabular summary.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO 3, Level 4",
+          "hasFigure": true,
+          "figureDescription": "Transaction table for Warner's travel agency"
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Kabir Company started operation at January 1, 2025. The trial balance of the company before adjustment is as under: [Table: Kabir Company Trial Balance March 31, 2025]. Other data: i. One third of Supplies is on hand at March 31, 2025. ii. The Insurance policy is for a year. iii. Tk. 2,500 of unearned service revenue has been earned during this period. iv. The Building has a 5-year life. It has been depreciated accordingly. v. The interest rate of Note payable is 8%. (The Note was taken on February 1, 2025.) vi. Salary was accrued of Tk. 3,000. Requirements: a) Examine the above information in preparing the adjusting entries. b) Use the above information in preparing the worksheet. c) Use the information of worksheet in preparing an Income Statement. d) Use the information of worksheet in preparing an Owner's Equity Statement. e) Use the information of worksheet in preparing a Classified Balance Sheet. f) Use the information of worksheet in preparing the closing entries.",
+          "displayMath": null,
+          "marks": "6+8+2+1+3+3=23",
+          "clo": "CLO 2, 3, 4",
+          "hasFigure": true,
+          "figureDescription": "Trial Balance table for Kabir Company"
+        }
+      ]
+    }
+  ]
+}

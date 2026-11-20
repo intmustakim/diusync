@@ -1,0 +1,132 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Nutrition and Food Engineering",
+    "examTitle": "Midterm Examination Fall 2025",
+    "courseCode": "0111-3105",
+    "courseTitle": "Nutrition Planning",
+    "sectionsAndTeachers": "Level: L-3, T-1 Section: 232 All, Course Teacher Initials: SIS, MMS, SH, M",
+    "time": "1 hour 30 minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": "Splitting any answer is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "List the common nutritional problems in Bangladesh and state their main causes.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1,PLO1,C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Discuss the reasons behind the establishment of economic planning for developing countries.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1,PLO1,C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Compare Comprehensive planning and Partial planning in an economy with suitable examples.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1,PLO1,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "State two ways in which the input-output model can be applied by policymakers in national planning.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1,PLO1,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Explain in brief how good nutrition drives productivity and fuels economic growth.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1,PLO1,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Define chronic and transitory food insecurity with suitable examples.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO3,PLO2,C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Justify the statement \"Disruption in one pillar can affect overall food security\" by analyzing the interrelationship among the four pillars.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO3,PLO2,C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Discuss the importance of setting assessment parameters in a community needs assessment.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2,PLO1,C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Categorize different health indicators that can be used to directly assess the nutritional status of a community.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2,PLO1,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Describe the long-term consequence of maternal and child malnutrition",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO3,PLO2,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Demonstrate the circumstances of food security and food insecurity using different levels of analysis.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO3,PLO2,C5",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

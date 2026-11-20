@@ -1,0 +1,92 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Fall- 2025",
+    "courseCode": "SE 312",
+    "courseTitle": "Software Quality Assurance & Testing",
+    "sectionsAndTeachers": "Sections & Teachers: (A-C, QFF) (D-MNA) (E-AUA) (F-H, SA) (I, J-AAS) (K, L-SIM) (M, N-NAN)",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Suppose you are testing a mobile banking app. On the login page, when you tap the Login button nothing happens and the page does not proceed. How would you Discover the cause of this issue and propose a solution?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Consider the following code segment for Statement Coverage:\nif (x > 5)\n{\n  if (Y < 5)\n  {\n    Print Y;\n  }\n  else\n  {\n    Print NY;\n  }\n}\nelse\n{\n  if (Y > 5)\n  {\n    Print X;\n  }\n}\n\na. Investigate the program to identify all executable statements.\nb. Determine the necessary Test Cases with values of X and Y to cover each statement.",
+          "displayMath": null,
+          "marks": "2+3",
+          "clo": "CLO-3 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "#include <stdio.h>\nint main()\n{\n  int n, i = 1, j, sum = 0;\n  1. printf(\"Enter a number: \");\n  2. scanf(\"%d\", &n);\n  3. while(i <= n)\n  4. {\n  5.   for(j = 1; j <= 3; j++)\n  6.   {\n  7.     if(j % 2 == 0)\n  8.       printf(\"%d is even\\n\", j);\n  9.     else\n  10.      printf(\"%d is odd\\n\", j);\n  11.  }\n  12.  sum += i;\n  13.  if(sum > 5)\n  14.    printf(\"Sum is now greater than 5\\n\");\n  15.  i++;\n  16. }\n  17. printf(\"Total Sum = %d\\n\", sum);\n  18. printf(\"Done!\");\n  19. }\n\n(a) Draw the CFG for the program.\n(b) Calculate the cyclomatic complexity of the program.\n(c) Determine any two independent paths.",
+          "displayMath": null,
+          "marks": "6+2+2",
+          "clo": "CLO-3 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Apply your understanding to explain the role of CMMI (Capability Maturity Model Integration) in software testing. How does CMMI improve the quality and effectiveness of the testing process? Provide examples of testing practices or activities influenced by different CMMI levels.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-4 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Your QA team is currently testing a newly developed Invoice Processing Module in a financial application, which consists of 4,000 lines of code (LOC). During the initial system testing phase, the QA team identified 180 defects in the module. Over a period of 32 business days, the development team managed to resolve 140 of these defects. However, during re-testing, 28 of the resolved defects were still found to be problematic and required further attention. Out of those 28, the testing team rejected 16 defects due to improper fixes, incomplete resolution, or fixes that introduced new issues. In the second phase, over the next 20 business days, the developers resolved 25 defects from the remaining pool of open defects. After re-testing in the third phase, 12 of these 25 defects were again found to be problematic and were rejected by the QA team for improper or ineffective fixes. Based on the above scenario, Now, Calculate and present the formulas for the following:\ni. Defect Density, ii. Defect Removal Rate, iii. Defect Rejection Rate, iii. Turn Around Time",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-4 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 3,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Given the program (0-based indexing):\ncount = 0; sum = 0; i = 0;\ndo {\n  if (a[i] > 0) {\n    if (a[i] % 2 == 0) count++;\n    else sum += a[i];\n  }\n  i++;\n} while (i < 4);\n// Output = (count, sum)\n\ni) Create three secondary mutants of the given program.\nii) Suppose the following mutants are already created:\n• M1: if (a[i] >= 0)\n• M2: i = i + 2\nYou are also given the following test data:\n• TD1: {2, -3, 5, 8}\n• TD2: {0, 4, -1, 6}\n• TD3: {1, 3, 2, -2}\nApply each test data to P, M1, and M2. Identify which mutants are killed.",
+          "displayMath": null,
+          "marks": "3+7",
+          "clo": "CLO-4 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

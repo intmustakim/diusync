@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Midterm Examination Spring 2026",
+    "courseCode": "0512-1103",
+    "courseTitle": "Introduction to Animal Sciences",
+    "sectionsAndTeachers": "Level and Term: L-1, T-1, Section: 261 A, Course Teacher Initial: KMH",
+    "time": "01 Hour 30 minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define animal science and discuss its applications.",
+          "displayMath": null,
+          "marks": "3.0",
+          "clo": "CLO1, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Explain the contributions of livestock to food products, environmental and economic issues.",
+          "displayMath": null,
+          "marks": "2.0",
+          "clo": "CLO2, PLO2, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Classify the major phyla of the Animal Kingdom and describe their key characteristics.",
+          "displayMath": null,
+          "marks": "3.0",
+          "clo": "CLO1, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "List and categorize the major livestock products available in the global market.",
+          "displayMath": null,
+          "marks": "2.0",
+          "clo": "CLO1, PLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Explain the anatomy of the human male reproductive system and state the functions of each organ.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO2, PLO2, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Elaborate the anatomy of the human female reproductive system and list the functions of its organs.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO3, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Illustrate and explain the anatomical representation of circulatory system of cattle with annotated diagram.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO1, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "List the major organs of the human digestive system and state their functions.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO4, PLO2, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Outline the anatomy of the human respiratory system and explain the mechanism of breathing.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO5, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Describe the functions of the human skeletal system. Classify bones with examples.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO1, PLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

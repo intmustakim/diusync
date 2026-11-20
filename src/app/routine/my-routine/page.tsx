@@ -81,20 +81,20 @@ export default function MyRoutinePage() {
   }
 
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="flex flex-col min-h-screen w-full items-center">
       {/* Profile Toggle (if both exist) */}
       {savedRoutine && savedTeacher && (
-        <div className="w-full bg-background/85 backdrop-blur-3xl p-3 border-b border-border/10 flex justify-center sticky top-0 z-50">
-          <div className="flex bg-card border border-border/40 shadow-sm rounded-2xl p-1.5 backdrop-blur-md w-full max-w-[300px]">
+        <div className="w-full bg-[var(--bg)]/90 p-3 border-b border-[var(--border)] flex justify-center sticky top-0 z-50">
+          <div className="flex bg-[var(--sub)] border border-[var(--border)] rounded-[8px] p-1 w-full max-w-[280px] gap-1">
             <button 
               onClick={() => setActiveProfile("student")} 
-              className={`flex-1 py-1.5 text-[13px] font-bold rounded-xl transition-all duration-300 ${activeProfile === "student" ? "bg-primary text-primary-foreground shadow-md" : "text-muted-foreground hover:text-foreground hover:bg-secondary/50"}`}
+              className={`flex-1 py-1.5 text-xs font-bold rounded-[6px] transition-colors ${activeProfile === "student" ? "bg-[var(--card)] text-[var(--fg)] shadow-xs" : "text-[var(--muted)] hover:text-[var(--fg)]"}`}
             >
               Student
             </button>
             <button 
               onClick={() => setActiveProfile("teacher")} 
-              className={`flex-1 py-1.5 text-[13px] font-bold rounded-xl transition-all duration-300 ${activeProfile === "teacher" ? "bg-primary text-primary-foreground shadow-md" : "text-muted-foreground hover:text-foreground hover:bg-secondary/50"}`}
+              className={`flex-1 py-1.5 text-xs font-bold rounded-[6px] transition-colors ${activeProfile === "teacher" ? "bg-[var(--card)] text-[var(--fg)] shadow-xs" : "text-[var(--muted)] hover:text-[var(--fg)]"}`}
             >
               Teacher
             </button>

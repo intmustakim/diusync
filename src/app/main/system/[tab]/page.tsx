@@ -11,6 +11,15 @@ export default function SystemTab({ params }: { params: Promise<{ tab: string }>
   const router = useRouter();
 
   useEffect(() => {
+    if (tab === "ps") {
+      router.replace("/main/system/security");
+    }
+    if (tab === "campaing") {
+      router.replace("/main/system/campaign");
+    }
+  }, [tab, router]);
+
+  useEffect(() => {
     if (!loading && !user) {
       router.replace("/main/system");
     }

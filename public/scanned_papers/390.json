@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Midterm Examination Fall 2025",
+    "courseCode": "0512-1305",
+    "courseTitle": "Animal and Human Physiology",
+    "sectionsAndTeachers": "Section- 251 (A+B), Course Teacher Initials: KMH & DSR, Level and Term: L-1, T3",
+    "time": "1 Hour 30 Minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": "Splitting any answer is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define physiology and write its importance. Discuss the branches of animal and human physiology.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO5, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Classify blood groups with examples. State the components and functions of lymphoid system.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO3, PLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Discuss blood coagulation mechanisms.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO1, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "State the composition of blood and enlist the main classes of plasma proteins with functions.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO1, PLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "What is blood circulation? Diagrammatically show the transport mechanism of blood.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3, PLO2, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Briefly discuss the structure and properties of cardiac muscle.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Define respiration. Diagrammatically show the various parts of respiratory systems.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO1, PLO2, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Illustrate oxygen transport cycle in the body.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO1, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "What is excretion? Discuss the functions of kidney.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO3, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Diagrammatically show the urine formation in mammals.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO2, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

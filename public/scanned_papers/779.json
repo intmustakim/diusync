@@ -1,0 +1,77 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Spring 2026",
+    "courseCode": "SE214",
+    "courseTitle": "Algorithm Design and Analysis",
+    "sectionsAndTeachers": "Sections & Teachers: SA(A,B,C), IS(D,H), FE(E,F,G), MMSI(I,J), SSI(K,L), AF(M,N), AG(O)",
+    "time": "1 Hour 30 Mins",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Analyze the time complexity of given code by calculating the operations it will require.\nfor (i = 1; i <= n; i = i * 5) {\nprintf (\"Hello, How is going your exam\");\n}",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-1 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Analyze the time complexity of Quick Sort Algorithm in Worst and Best Case Scenario.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "You are developing software for a library inventory system. The system receives the following book ID numbers according to your course code in random order: [532, 235, 217, 215, 214, 216]\nTo organize them, the system repeatedly performs these steps:\n- It scans the entire list to find the smallest ID\n- Moves that ID to the first unsorted position\n- Repeats this process for the remaining unsorted IDs until the list is fully arranged\nAfter arranging apply your best known search algorithm to find the Algorithm Theory course book ID.\nDemonstrate the overall step-by-step process.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO-2 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "An integer sequence [54, 95, 89, X, 27, 66, 38, 12] is provided, where the value of X is determined by the expression\nHere, P represents the last two digits of your student ID.\nDetermine a suitable divide-and-conquer based sorting strategy that rearranges the elements into ascending order, while ensuring that the algorithm does not use any additional memory.\nVisualize the steps of the sorting process to clearly demonstrate how the algorithm transforms the array into a sorted sequence.",
+          "displayMath": "X = -\\left(\\frac{2P+10}{2} + P\\right)",
+          "marks": "7",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "A teacher records the marks of nine students in the order they submitted their assignments:\n- Student A: 34\n- Student B: 12\n- Student C: 45\n- Student D: 20\n- Student E: 8\n- Student F: 30\n- Student G: 25\n- Student H: 40\n- Student I: 15\nThe teacher chooses a sorting strategy that recursively splits the list into two halves, continues dividing until each sublist contains a single value, and then combines the sublists by repeatedly comparing the elements of each sublist. The goal is to arrange the marks so that higher marks appear before lower marks.\nFrom the above scenario, construct the initial array in the given order. Based on your observation, identify the most suitable sorting algorithm for this problem, then break down and trace each recursive division step using a clear diagram, and illustrate how the sublists are combined.\nFinally, compare the worst-case efficiency of the chosen algorithm with other possible algorithms.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

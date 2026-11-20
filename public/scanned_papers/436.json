@@ -1,0 +1,127 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Examination, Summer 2025",
+    "courseCode": "CSE121",
+    "courseTitle": "Electrical Circuits",
+    "sectionsAndTeachers": "Level: 1 Term: 3 Batch: 67",
+    "time": "02:00 Hours",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define Peak Amplitude, waveform, Peak-to-peak value, and Frequency.",
+          "displayMath": null,
+          "marks": "5x2=10",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "What is the RMS value of a sinusoidal voltage, and why is it important?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Define power factor. What does a leading or lagging power factor indicate?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "Interpret the frequency response of R, L, C elements.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "e",
+          "text": "Draw a sinusoidal waveform of an AC source and indicate all the components.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Solve this circuit to find $V_0$ by applying the superposition theorem.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO2",
+          "hasFigure": true,
+          "figureDescription": "Circuit diagram containing a 12V source, 6 ohm resistor, 5 ohm resistor, 3 ohm resistor, 2A current source, 4 ohm resistor, 12 ohm resistor, and 19V source."
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Solve the following circuit to obtain the Thevenin equivalent circuit of the figure below. What is the difference between maximum power and the normal power delivered at the a-b node?",
+          "displayMath": null,
+          "marks": "6",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Circuit diagram containing a 36V source, 12k ohm resistor, 24k ohm resistor, 2k ohm resistor, 3mA current source, 10k ohm resistor, and 1k ohm resistor with output terminals a-b."
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "For the following pairs of voltages and currents, analyze whether the element involved is a capacitor, an inductor, or a resistor.\na) $V = 100 \\sin(\\omega t + 50^\\circ)$, $I = 40 \\sin(\\omega t + 50^\\circ)$\nb) $V = 500 \\sin(377t + 10^\\circ)$, $I = 400 \\sin(377t - 80^\\circ)$\nc) $V = 500 \\sin(\\omega t + 30^\\circ)$, $I = 300 \\sin(\\omega t + 120^\\circ)$",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Analyze the voltage-current relationship of an ideal capacitor and demonstrate, using appropriate mathematical reasoning, why the average power dissipated over a complete cycle is zero watts",
+          "displayMath": null,
+          "marks": "6",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "Analyze the circuit to-\ni. Find $Z_T$, $I$, $V_R$, and $V_C$ in phasor form.\nii. Calculate the total power factor, and indicate whether it is leading or lagging.\niii. Draw the phasor diagram of the voltages $E$, $V_R$, and $V_C$, and the current $I$.",
+          "displayMath": null,
+          "marks": "3x2=6",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Series RLC circuit with $E = 20 V \\angle 0^\\circ$, $R = 10 \\Omega$, $X_L = 37.70 \\Omega$, $X_C = 26.53 \\Omega$."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Fall-2025",
+    "courseCode": "BNS 101",
+    "courseTitle": "Bangladesh Studies",
+    "sectionsAndTeachers": "Level: 1, Term: 1; Sections and Teachers: A-D (DEH); E-H (DMR); I-L & Q (MAA); M-P (MSI)",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Examine the role of foreign countries in the liberation war of Bangladesh.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO-3 L-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Analyze the key weaknesses of Bangladesh's ICT industry and propose strategic measures to improve its overall competitiveness.",
+          "displayMath": null,
+          "marks": "4+4",
+          "clo": "CLO-4 L-5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Explore the nature of Bangladesh's economy and recommend the most appropriate economic model to support sustainable growth and development.",
+          "displayMath": null,
+          "marks": "4+4",
+          "clo": "CLO-3 L-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Explain the challenges that Bangladesh is facing in achieving Sustainable Development Goals (SDGs).",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO-4 L-5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "Demonstrate the international initiatives to ensure a sustainable environment in the world.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO-5 L-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

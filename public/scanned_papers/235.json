@@ -1,0 +1,117 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Midterm Examination, Summer 2026",
+    "courseCode": "CSE431",
+    "courseTitle": "Machine Learning",
+    "sectionsAndTeachers": "Level: 4 Term: 2 Batch: 64",
+    "time": "01:30 Hrs",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "A subscription-based online learning platform offers both Free and Premium membership plans. The company aims to develop a machine learning model to predict whether a newly registered user will purchase a Premium subscription within the next 30 days.\nThe dataset contains the following features:\n• Number of courses viewed\n• Number of completed lessons\n• Total learning hours\n• Average session duration\n• Number of promotional emails opened\n• Device type\n• Age\n• Previous subscription history\nDuring exploratory data analysis, the data science team discovers that Number of Courses Viewed, Number of Completed Lessons, and Total Learning Hours are highly correlated, indicating multicollinearity problem. They are also evaluating different predictive models and planning to incorporate additional user-behavior features in future versions of the system.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "The team observes strong correlations among some features. Explain how this situation affects model training and the interpretation of model coefficients.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "For predicting Yes/No subscription, explain the suitability of Logistic Regression compared to Linear Regression.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "To support Premium subscription prediction, an SVM model is trained on 100 user-behavior data samples. After training, only 4 samples have non-zero $\\alpha$ values. Analyze the role of these 4 samples in determining the SVM decision boundary and the effect of removing one of them from the training dataset.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "A student wants to predict house prices using House Size (sq. ft.) as the only feature. The dataset is given below:\n| House Size (100 sq.ft.) | Number of Rooms | Price ($1000) |\n|---|---|---|\n| 10 | 3 | 200 |\n| 12 | 3 | 220 |\n| 15 | 4 | 270 |\n\nThe student initially applied a Linear Regression model, but found that the predictions had high error (MSE).\nAssist the student in improving the model's accuracy. Apply a suitable error-minimization method using the House Size feature and show two complete parameter update step. Comment on whether the error is improving and how to further improve predictions.\nUse initial weight $w=0.5$ and bias $b=10$, Learning rate $\\alpha=0.01$, Loss function: MSE",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "A bank wants to develop a machine learning model to predict whether a loan application should be Approved or Rejected. The historical dataset is given below:\n| Employment Type | Marital Status | Annual Income (K USD) | Loan Status |\n|---|---|---|---|\n| Government | Married | 60 | Approved |\n| Private | Single | 35 | Rejected |\n| Business | Married | 75 | Approved |\n| Private | Married | 55 | Approved |\n| Business | Single | 30 | Rejected |\n| Government | Single | 80 | Approved |\n\nA new applicant has the following profile:\n| Business | Married | 50 | ? |",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Apply a suitable machine learning model to the given dataset and explain the rationale for selecting that model.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Using the model applied in part (a), determine the loan status of the new applicant.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "A Decision Tree model achieves 100% training accuracy but performs poorly on unseen data. Explain how the Ensemble Learning Technique can address this issue and why it generally provides better generalization than a Decision Tree.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

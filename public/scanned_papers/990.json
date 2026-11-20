@@ -1,0 +1,82 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science and Engineering",
+    "examTitle": "Final Examination, Fall'2023",
+    "courseCode": "CSE423",
+    "courseTitle": "Information Security",
+    "sectionsAndTeachers": "Level: 4, Term: 1, Batch: 56",
+    "time": "2 Hour",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Suhita is a cyber security enthusiast. Her interest is in learning new tools and techniques of system hacking. As a mean of assessing her efficiency she decided to hack one the leading online book store. Now construct the hacking steps she has to follow in order to hack the system mentioning methods/tools she can use in each step.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Explain your understanding on VAPT report and why do organizations need to develop it?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Imagine you are the IT security manager for a medium-sized company that handles sensitive customer information. Recently, there has been a surge in cyber security threats, and the company is concerned about the security of its network and data. Develop a comprehensive scenario-based plan outlining the key components and strategies you would implement to ensure the robust security of both the network infrastructure and the sensitive transmitted data, taking into account potential external attacks, network threats and the need for continuous monitoring and adaptation to emerging threats.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "A financial institution stores critical transactional data that must remain tamper-proof for regulatory compliance. Explain how would you utilize hash encryption to ensure the integrity of this sensitive data during transmission and delivery?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "A skilled hacker gains unauthorized access to the computer network of a prominent bank in Bangladesh. Using advanced techniques, the hacker breaches the bank's security systems and successfully extracts confidential customer data, including account details, credit card information, and transaction history. The perpetrator, aware of the sensitive nature of the stolen data, attempts to exploit it for personal gain, intending to sell the information on the dark web. The bank, upon discovering the breach, promptly reports the incident to the law enforcement agencies. Analyze what potential legal consequences could he/she face publish under Digital Security Act-2018?",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Illustrate how Trademarks can be used to safeguard intellectual properties?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

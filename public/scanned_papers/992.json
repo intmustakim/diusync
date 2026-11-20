@@ -1,0 +1,62 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Examination, Fall 2025",
+    "courseCode": "AOL101",
+    "courseTitle": "Art of Living",
+    "sectionsAndTeachers": "Level: 2 Term: 1 Batch: 67",
+    "time": "02:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "During a national health crisis, Rahim notices viral AI-generated medical posts on social media that look convincing but spread misleading information. Although platforms introduce fact-checking and detection tools, the misinformation still spreads widely. Using Rahim's observation, identify how AI contributes to the spread of misinformation on social media and plan your next actions regarding previous facebook post sharing activity.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "During a major cyberattack on national systems, Ruhan, a young cybersecurity expert in a private fintech firm, is called by the government for urgent support. Motivated by loyalty, he leaves his corporate comfort to join the emergency team and help secure critical infrastructure. Construct a planning model (like workflow diagram) in your career to be redirected to any profession like Ruhan to help our own country and mention the 5 points by which your colleagues can be motivated for patriotism.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "A group of university students is assigned a project where they must create an innovative solution to reduce plastic waste on campus. The team members come from different departments and have different ideas, which creates some disagreements. Now assume five 21st-century skills and briefly compare two students—one who possesses these skills and one who does not.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Rahim joins a government office that values professionalism and organized work, but despite his knowledge, he struggles with task management, misses deadlines, and loses track of expenses. This affects how his supervisors view his reliability. Using the concepts of Impression Management and Time & Financial Management, Analyze how adopting better planning and financial discipline can strengthen his professional image with five specific actions and their corresponding outcomes to support your explanation.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

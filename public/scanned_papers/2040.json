@@ -1,0 +1,72 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Mid-term Examination, Fall – 2026",
+    "courseCode": "0714-225",
+    "courseTitle": "Electromagnetic Fields and Waves",
+    "sectionsAndTeachers": "Section: A, B, C, D | Level-Term: L2-T3 | Teacher's Initial: MFI",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": "Answer all the following questions",
+    "instructions": "[Notes: CO's represent one of the learning outcomes of the course. Figures on the right hand side indicate marks allocated for the questions.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1",
+          "subNum": null,
+          "text": "If $\\mathbf{E} = \\rho\\cos\\phi\\mathbf{a}_{\\rho} + \\sin\\phi\\mathbf{a}_{\\phi}$, evaluate $\\oint \\mathbf{E} \\cdot d\\mathbf{l}$ around the path shown in Fig. 1 using Stokes's theorem.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-1, C4",
+          "hasFigure": true,
+          "figureDescription": "A circular sector path in the xy-plane defined by radial distances 2 and 5, and angular range 30 degrees to 60 degrees."
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": null,
+          "text": "Determine $\\mathbf{D}$ at $(4, 0, 3)$ if there is a point charge $-5\\pi$ mC at $(4, 0, 0)$ and a line charge $3\\pi$ mC/m along the y-axis.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-1, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": null,
+          "text": "A charge distribution with spherical symmetry has density $\\rho_v = \\frac{\\rho_0 r}{R}$ for $0 \\leq r \\leq R$ and zero otherwise. Determine $\\mathbf{E}$ everywhere.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-1, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4",
+          "subNum": null,
+          "text": "For an electric dipole centered at $\\mathbf{r}'$ with dipole moment $\\mathbf{p}$, show that the potential at $\\mathbf{r}$ is given by $V(\\mathbf{r}) = \\frac{\\mathbf{p} \\cdot (\\mathbf{r}-\\mathbf{r}')}{4\\pi\\epsilon_0|\\mathbf{r}-\\mathbf{r}'|^3}$.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-1, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q5",
+          "subNum": null,
+          "text": "The point charges -1 nC, 4 nC and 3 nC are located at $(0,0,0)$, $(0,0,1)$ and $(1,0,0)$ respectively. Find the energy in the system.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-1, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Mid-Term Examination, Spring - 2026",
+    "courseCode": "0713-213",
+    "courseTitle": "Energy Conversion I",
+    "sectionsAndTeachers": "Section: A/B/C/D | Level-Term: L2-T1 | Teacher's Initial: DRA / PA",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": "Attempt to Answer all 3 Questions",
+    "instructions": "The figures in the right margin indicate the full marks and corresponding course outcomes."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1",
+          "subNum": "a",
+          "text": "Draw the phasor diagram of a capacitively loaded transformer with winding resistance and leakage reactance",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-1 C(3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1",
+          "subNum": "b",
+          "text": "A 15 kVA, 2500/220 V, 50 Hz transformer has a high-voltage winding resistance of 0.15 $\\Omega$ and a leakage reactance of 0.25 $\\Omega$. The low-voltage winding has a resistance of 0.04 $\\Omega$ and a leakage reactance of 0.016 $\\Omega$. Find the equivalent winding resistance, reactance and impedance referred to the (i) high-voltage side and (ii) the low-voltage side and (iii) total Cu loss of the transformer.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-1 C(3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "a",
+          "text": "A transformer with magnetic leakage is equivalent to an ideal transformer with inductive coils connected in both primary and secondary side'- Justify this statement with necessary detailing.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-1 C(2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "b",
+          "text": "A 15 kVA, 450/150 V, 50 Hz transformer is connected to the high-voltage side while the low-voltage side remains open. The transformer draws 0.5 A of current and consumes a power of 25 W. Calculate (i) no-load pf angle and pf, (ii) the magnetizing current, (iii) core loss current.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-1 C(3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": "a",
+          "text": "The parameters of a 2200/230 V, 50-Hz transformer are given below: $R_1=0.18 \\ \\Omega; X_1=0.9 \\ \\Omega; R_2=0.45 \\ \\Omega; X_2=0.5 \\ \\Omega; R_c=235 \\ \\Omega; X_m=1250 \\ \\Omega$. The secondary load impedance $Z_L=0.55 + j \\ 0.35 \\ \\Omega$. Solve for $V_1$, using the exact equivalent circuit with normal voltage applied across the primary.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-2 C(4)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": "b",
+          "text": "A 30 kVA, 2200/240 V, 50 Hz transformer has $R_1=25 \\ \\Omega, L_1=0.32 \\ H, R_2=0.05 \\ \\Omega, X_2=1.27 \\ mH$, no-load current of 5 A leading the flux by $25^\\circ$ and delivers full-load secondary current of 125 A at 200 V with a power factor of 0.85 lagging. Calculate (i) the supply voltage (ii) the overall power factor and (iii) draw the associated vector diagram.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-2 C(4)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": "c",
+          "text": "Obtain the equivalent circuit of a 230/400-V, 50-Hz, single-phase transformer from the following test data: O.C test : 230 V, 0.8 A, 60 W - on L.V. side. S.C. test : 12 V, 10 A, 115 W - on H.V. side. Calculate the secondary terminal voltage when delivering 5 kW at pf 0.85 lagging, the primary voltage being 230V.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-2 C(4)",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

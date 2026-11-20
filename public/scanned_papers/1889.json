@@ -1,0 +1,87 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Midterm Examination, Fall - 2026",
+    "courseCode": "0714-133",
+    "courseTitle": "Continuous Signals & Linear Systems",
+    "sectionsAndTeachers": "Section: A, B; Level-Term: L1-T3; Teacher's Initial: SKS",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": "All questions are compulsory.",
+    "instructions": "The second rightmost column indicates the corresponding Course Outcomes (COs) along with their respective Bloom's Taxonomy levels, and the rightmost column indicates the allocated marks for each question."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Identify whether or not the following signal is periodic. If a signal is periodic, find its fundamental period:",
+          "displayMath": "x(t) = \\sin(3\\pi t/4) + \\cos(\\pi t/2)",
+          "marks": "5",
+          "clo": "CO-1 C (2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Identify the even and odd components of the following signal:",
+          "displayMath": "x(t) = 10\\sin t + 5\\cos t - 4\\cos t \\cdot \\sin t",
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Express the pulse (or rectangular) given in the following Fig.1 in terms of the unit step. Calculate its derivative and sketch it.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-1 C (2)",
+          "hasFigure": true,
+          "figureDescription": "A rectangular pulse starting at t=3 and ending at t=6 with an amplitude of 8."
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "A continuous-time signal x(t) is shown in the following Fig. 2. Sketch and label each of the following signals: (a) -x(t); (b) 2x(-t); (c) 2x(t+3); (d) 4x(t-2); (e) x(t) + 3",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-1 C (2)",
+          "hasFigure": true,
+          "figureDescription": "A signal x(t) defined from t=-2 to t=0 as a ramp from 0 to 1, and from t=0 to t=1 as a step at -1."
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Determine whether the following signals are time variant or time invariant signals.\n(a) y(t) = x^2(t)\n(b) y(t) = \\cos(t) x(t)\n(c) y(t) = x(t-2) 3x(t)",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-1 C (3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "The input x(t) and the impulse response h(t) of a continuous time LTI system are given by x(t) = u(t), h(t) = e^{-3t}u(t). Compute the output response y(t) = h(t) * x(t).",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-1 C (3)",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

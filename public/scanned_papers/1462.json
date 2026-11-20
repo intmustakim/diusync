@@ -1,0 +1,67 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Examination, Summer 2025",
+    "courseCode": "ENG101",
+    "courseTitle": "Basic Functional English and English Spoken",
+    "sectionsAndTeachers": "Level: 1 Term: 1 Batch: 69",
+    "time": "02:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Identify the misspelled words and Subject-Verb Agreement errors in the passage below and record only the correct versions on your answer sheet.\n\nIn recent years, the number of students involved in plagerism has increased significantly. Every month, the academic board, along with several faculty members, conduct investigations into submitted assignments. While each case differ slightly, the majority of offenses were due to improper citation practices. Sometimes, even when the students try to paraphrase, the structure and idea doesn't change much from the original source. As a result, the university decided to implement strict policies, although neither the faculty nor the administration were fully prepared for the consequences.\n\nIn a recent case, a graduate student submitted a manascript that lacked both cohesion and logical flow. His attempt at synthesys seemed forced, and there were several inconsistencies in argument. Despite these flaws, the reviewing committee struggled to find claraita in the main thesis and failed to interpreat the message. Although the student's ideas deserves attention, poor execution and technical errors diminished the quality of the work.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Translate the following lines from Bengali to English, ensuring correct tense, sentence structure, and vocabulary usage.\n1. বাংলাদেশ ক্রিকেট দল আন্তর্জাতিক অঙ্গনে বেশ পরিচিত এবং তাদের ম্যাচগুলোতে দর্শকদের ব্যাপক আগ্রহ দেখা যায়।\n2. অনেকে পড়াশোনার পাশাপাশি খণ্ডকালীন চাকরি করে, কিন্তু এতে সময়ের ভারসাম্য রাখতে কষ্ট হয়। টেলিযোগাযোগ শিল্পে কিছু প্রতিষ্ঠান আছে যারা শিক্ষার্থীদের পার্ট টাইম চাকরির সুযোগ দেয়।\n3. কেউ উচ্চশিক্ষা গ্রহণের পর সরকারি চাকরির জন্য প্রস্তুতি নেয়, আবার কেউ কর্পোরেট জগতে প্রবেশ করে।\n4. একজন শিক্ষার্থী যদি নাটক, বিতর্ক বা খেলাধুলায় নিয়মিত অংশগ্রহণ করে, তবে তার আত্মবিশ্বাস অনেক বেড়ে যায়।\n5. কৃত্রিম বুদ্ধিমত্তা দিন দিন উন্নত হচ্ছে এবং এর প্রভাব শিক্ষাক্ষেত্রেও স্পষ্টভাবে দেখা যাচ্ছে।\n6. নারী সুরক্ষা বিষয়ে সচেতনতা বাড়ানোর জন্য স্কুল ও কলেজে বিশেষ কর্মশালা আয়োজন করা হচ্ছে।\n7. আমি যতবার ভেঙে পড়েছি, সে ততবার আমাকে সামনে নিয়েছে। এমন বন্ধু পেয়ে আমি সত্যিই কৃতজ্ঞ।\n8. যখন আমার খুব খারাপ সময় যাচ্ছিল, তখন একজন বন্ধু আমার পাশে এসে দাঁড়িয়েছিলেন। আমার জীবনে তাঁর এই অবদান কখনও ভুলবার নয়।\n9. যদি একজন শিক্ষার্থী নিয়মিতভাবে পড়াশোনা করে, সহপাঠ কার্যক্রমে অংশ নেয় এবং শিক্ষকদের পরামর্শ অনুসরণ করে, তবে উন্নতি হওয়াটা খুবই স্বাভাবিক।\n10. অনেকেই ব্যর্থতা দেখে হতাশ হয়, কিন্তু আমি ব্যর্থতাকে শেখার সুযোগ মনে করি।\n11. উৎসবগুলো মানুষকে একত্রিত করে এবং সাংস্কৃতিক ঐক্যের প্রতীক হিসেবে কাজ করে।\n12. আমি চা খেতে খুব ভালোবাসি, কিন্তু আজ যখন ক্যান্টিনে গিয়েছিলাম, তখন কফি ছাড়া আর কোনো পানীয় পাওয়া যাচ্ছিল না।\n13. যেহেতু গবেষণা ধৈর্য ও মনোযোগের কাজ, তাই আমি প্রতিদিন কিছু সময় নিরিবিলি পরিবেশে কাজ করি।\n14. আপনার স্বপ্ন পূরণের জন্য কঠোর পরিশ্রম, অধ্যবসায় এবং আত্মবিশ্বাসের প্রয়োজন। এই কৌশলগুলো অনুসরণ করে আপনি আপনার স্বপ্নকে বাস্তবে রূপ দিতে পারেন।\n15. লিবারেলিজম ব্যক্তির অধিকার, যেমন বাক স্বাধীনতা এবং চিন্তার স্বাধীনতাকে সমর্থন করে।",
+          "displayMath": null,
+          "marks": "15",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Apply the correct forms of the verbs in the blanks according to the tense and context of each sentence.\nLast Monday, while Daniel (a) ______ (sort) through his junk mail folder, he stumbled upon an email with the subject line: \"Urgent: Confidential Documents Attached.\" Normally, he (b) ______ (delete) such messages without reading, but something about this one seemed oddly familiar. By the time he clicked it open, his antivirus software (c) ______ (flag) the attachment as suspicious. Cautiously, he opened the message body, which claimed that he (d) ______ (be) part of a classified research project five years ago - something he vaguely remembered but never officially joined.\n\nThe sender insisted that unless Daniel (e) ______ (respond) within 48 hours, sensitive data might be leaked. Confused and alarmed, he forwarded the message to his former supervisor, who (f) ______ (not hear) from him in months. \"I'm not sure whether this message (g) ______ (intend) for you or if it's just a phishing attempt,\" his supervisor replied. Still unsettled, Daniel decided he (h) ______ (consult) a cyber-security expert the next morning. By then, the email (i) ______ (disappear) from his inbox, leaving no trace - not even in the trash. Ever since that day, Daniel (j) ______ (wonder) whether it was a warning... or a trap he narrowly escaped.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Illustrate your ideas by writing well-structured paragraph on the topic \"The Importance of Financial Literacy among University Students\" with a minimum word count of 150 words.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Midterm Examination Fall 2026",
+    "courseCode": "0512-2101",
+    "courseTitle": "Molecular Biology",
+    "sectionsAndTeachers": "Section: 253 (A+B), Course Teacher Initials: DNH & SBN",
+    "time": "1 Hour 30 minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": "Level and Term: L2, T1"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Illustrate the structure of dsDNA. Which is more chemically stable, DNA or RNA, and why?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO2, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Shortly describe the cruciform structure of DNA?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO2, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Draw the nucleotide structure of the RNA sequence 5'-UCG-3', showing the sugar-phosphate backbone and the nitrogenous bases in the correct order.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO1, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Briefly describe the applications of hybridization kinetics.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2, PLO1, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "DNA Replication is a semi-conservative biological process', justify.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "State the types of DNA replication. Briefly describe the initiation step of DNA replication.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO2, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "How do telomeres protect essential genetic information during repeated cell divisions in eukaryotes?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Explain the replication mechanism of a negative-sense RNA viral genome.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Describe the catalytic mechanism of RNA polymerase during transcription.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO2, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Explain the mechanism of RNA splicing.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO2, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

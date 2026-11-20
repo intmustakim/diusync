@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 230" width="100%" height="200">
+  <defs>
+    <style>
+      .node-text { font-family: "Times New Roman", Times, serif; font-style: italic; font-size: 16px; fill: #000; text-anchor: middle; dominant-baseline: central; }
+      .weight-text { font-family: "Times New Roman", Times, serif; font-size: 14px; font-weight: bold; fill: #000; text-anchor: middle; dominant-baseline: central; }
+      .graph-stroke { stroke: #000000; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+      .node-circle { fill: #ffffff; stroke: #000000; stroke-width: 1.8; }
+    </style>
+  </defs>
+
+  <g transform="translate(20, 15)">
+    <!-- Edges -->
+    <!-- a - b -->
+    <line x1="25" y1="25" x2="150" y2="25" class="graph-stroke" />
+    <!-- a - d -->
+    <line x1="25" y1="25" x2="25" y2="125" class="graph-stroke" />
+    <!-- b - c -->
+    <line x1="150" y1="25" x2="275" y2="25" class="graph-stroke" />
+    <!-- b - d -->
+    <line x1="150" y1="25" x2="25" y2="125" class="graph-stroke" />
+    <!-- b - e -->
+    <line x1="150" y1="25" x2="275" y2="125" class="graph-stroke" />
+    <!-- c - e -->
+    <line x1="275" y1="25" x2="275" y2="125" class="graph-stroke" />
+    <!-- d - e -->
+    <line x1="25" y1="125" x2="275" y2="125" class="graph-stroke" />
+    <!-- d - f -->
+    <line x1="25" y1="125" x2="105" y2="185" class="graph-stroke" />
+    <!-- e - f -->
+    <line x1="275" y1="125" x2="105" y2="185" class="graph-stroke" />
+    <!-- e - g -->
+    <line x1="275" y1="125" x2="195" y2="185" class="graph-stroke" />
+    <!-- f - g (double/curved edge) -->
+    <path d="M 105,185 Q 150,172 195,185" class="graph-stroke" />
+    <path d="M 105,185 Q 150,198 195,185" class="graph-stroke" />
+
+    <!-- Edge Weights with white background masks -->
+    <!-- a-d: 5 -->
+    <ellipse cx="23" cy="75" rx="7" ry="8" fill="#fff" />
+    <text x="23" y="75" class="weight-text">5</text>
+
+    <!-- a-b: 7 -->
+    <ellipse cx="88" cy="23" rx="7" ry="8" fill="#fff" />
+    <text x="88" y="23" class="weight-text">7</text>
+
+    <!-- b-d: 9 -->
+    <ellipse cx="90" cy="85" rx="7" ry="8" fill="#fff" />
+    <text x="90" y="85" class="weight-text">9</text>
+
+    <!-- b-c: 8 -->
+    <ellipse cx="212" cy="23" rx="7" ry="8" fill="#fff" />
+    <text x="212" y="23" class="weight-text">8</text>
+
+    <!-- b-e: 7 -->
+    <ellipse cx="210" cy="82" rx="7" ry="8" fill="#fff" />
+    <text x="210" y="82" class="weight-text">7</text>
+
+    <!-- c-e: 5 -->
+    <ellipse cx="277" cy="75" rx="7" ry="8" fill="#fff" />
+    <text x="277" y="75" class="weight-text">5</text>
+
+    <!-- d-e: 15 -->
+    <ellipse cx="145" cy="125" rx="10" ry="8" fill="#fff" />
+    <text x="145" y="125" class="weight-text">15</text>
+
+    <!-- d-f: 6 -->
+    <ellipse cx="58" cy="160" rx="7" ry="8" fill="#fff" />
+    <text x="58" y="160" class="weight-text">6</text>
+
+    <!-- e-f: 8 -->
+    <ellipse cx="190" cy="155" rx="7" ry="8" fill="#fff" />
+    <text x="190" y="155" class="weight-text">8</text>
+
+    <!-- e-g: 9 -->
+    <ellipse cx="242" cy="162" rx="7" ry="8" fill="#fff" />
+    <text x="242" y="162" class="weight-text">9</text>
+
+    <!-- f-g bottom: 1 -->
+    <ellipse cx="150" cy="195" rx="7" ry="8" fill="#fff" />
+    <text x="150" y="195" class="weight-text">1</text>
+
+    <!-- Nodes -->
+    <!-- Node a -->
+    <g transform="translate(25, 25)">
+      <ellipse cx="0" cy="0" rx="15" ry="12" class="node-circle" />
+      <text x="0" y="0" class="node-text">a</text>
+    </g>
+    <!-- Node b -->
+    <g transform="translate(150, 25)">
+      <ellipse cx="0" cy="0" rx="15" ry="12" class="node-circle" />
+      <text x="0" y="0" class="node-text">b</text>
+    </g>
+    <!-- Node c -->
+    <g transform="translate(275, 25)">
+      <ellipse cx="0" cy="0" rx="15" ry="12" class="node-circle" />
+      <text x="0" y="0" class="node-text">c</text>
+    </g>
+    <!-- Node d -->
+    <g transform="translate(25, 125)">
+      <ellipse cx="0" cy="0" rx="15" ry="12" class="node-circle" />
+      <text x="0" y="0" class="node-text">d</text>
+    </g>
+    <!-- Node e -->
+    <g transform="translate(275, 125)">
+      <ellipse cx="0" cy="0" rx="15" ry="12" class="node-circle" />
+      <text x="0" y="0" class="node-text">e</text>
+    </g>
+    <!-- Node f -->
+    <g transform="translate(105, 185)">
+      <ellipse cx="0" cy="0" rx="15" ry="12" class="node-circle" />
+      <text x="0" y="0" class="node-text">f</text>
+    </g>
+    <!-- Node g -->
+    <g transform="translate(195, 185)">
+      <ellipse cx="0" cy="0" rx="15" ry="12" class="node-circle" />
+      <text x="0" y="0" class="node-text">g</text>
+    </g>
+  </g>
+</svg>

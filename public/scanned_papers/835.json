@@ -1,0 +1,87 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Mid Examination, Summer 2025",
+    "courseCode": "CSE 323",
+    "courseTitle": "Operating Systems",
+    "sectionsAndTeachers": "Level: 3 Term: 3 Batch: 62",
+    "time": "01:30 Hrs",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions [Optional]",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Differentiate between batch, real-time, and distributed operating systems based on interaction, resource management, and scheduling.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Plugging in a USB mouse immediately results in it being usable without restarting the system. (i) List the key components of an operating system that are involved when a USB mouse is connected to a running system. (ii) Explain the sequence of events that occur behind the scenes at the operating system level.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "A software company is developing a lightweight OS for IoT devices that have limited memory and computing power. The team must decide which architecture to use for designing the system. Recommend the most suitable os structure for the mentioned scenario and justify your choice in terms of modularity, performance, and reliability.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Write a C program in which a parent process creates a child process. The child process should execute a new program located at /usr/local/bin/log_cleaner. Make sure to execute necessary system calls for the parent and child process to finish appropriately.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "A small team is developing a multi-user chat application that runs on a shared server. Each user message is handled as a separate process. To ensure fairness, the development team decides to use the Round Robin CPU scheduling algorithm with a time quantum of 3 ms where the system receives the following processes:\n\n| Process | Arrival time | Burst Time |\n| :--- | :--- | :--- |\n| P1 | 0 | 10 |\n| P2 | 1 | 4 |\n| P3 | 2 | 6 |\n| P4 | 3 | 7 |\n\ni. Draw the Gantt chart using Round Robin (preemptive) scheduling. Calculate the waiting time and turnaround time for each process.\n\nii. Comment on how Round Robin scheduling ensures fairness in this chat server scenario. Identify one potential drawback in real-time responsiveness.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "Table containing process scheduling data for Round Robin algorithm."
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Consider the following set of processes scheduled using preemptive priority scheduling, where a lower priority number indicates a higher priority. Assume that context switch time is negligible and all times are in milliseconds.\n\n| Process | Arrival time | Burst Time | Priority |\n| :--- | :--- | :--- | :--- |\n| P1 | 0 | 7 | 2 |\n| P2 | 1 | 4 | 1 |\n| P3 | 2 | 6 | 4 |\n| P4 | 4 | 3 | 3 |\n\ni. Draw the Gantt chart showing the execution order of processes under preemptive priority scheduling. Calculate the waiting time and average waiting time.\n\nii. Explain how preemptive priority scheduling differs from the non-preemptive version, especially in terms of response time and fairness.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "Table containing process scheduling data for Preemptive Priority scheduling."
+        }
+      ]
+    }
+  ]
+}

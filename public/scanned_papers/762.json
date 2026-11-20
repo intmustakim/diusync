@@ -1,0 +1,156 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Department of Information Technology & Management",
+    "department": "Department of Information Technology & Management",
+    "examTitle": "Mid Examination, Fall 2024",
+    "courseCode": "ITM 221",
+    "courseTitle": "Database Management Systems",
+    "sectionsAndTeachers": "Sections & Teachers: All",
+    "time": "1.30 Hrs",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "text": "Scenario 1: Library Management System: A public library has several branches across different cities in Bangladesh. Each branch is identified by a unique branch number, along with its street, city, state, zip code, and phone number. The daily operations of the branch are managed by a librarian or a team of staff, each assigned a staff number, name, position, and salary. Each branch maintains a collection of books. Information stored for each book includes a catalog number, book number, title, genre, daily rental fee, cost, availability status, and the names of the authors and publisher. Multiple copies of the same book can be found at a branch, and individual copies are distinguished using the book number. Before borrowing a book, individuals must register as library members by providing their member number, first and last name, address, and the date they joined the library. Once registered, a member can borrow up to five books at a time. For each borrowed book, details such as rental number, member name and number, book number, title, rental fee, and the dates borrowed and returned are recorded. A unique rental number tracks all transactions across the library network.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Identify schema for the above mentioned scenario 1.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-1 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Analyze the three levels of abstraction for the library management system",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-1 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Examine the key responsibilities of a Database Administrator in ensuring data integrity and consistency when managing in the company's database?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-1 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Define relational database",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CLO-2 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "From this scenario 1, point out candidate key, primary key, alternate key, foreign key with explanation.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-2 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Consider the following Schema and Solve with Relational Algebra for the following questions. Branch(branch_number, street, city, state, zip_code, phone_number) Staff(staff_number, name, position, salary, branch_number) Video(catalog_number, video_number, title, category, daily_rental, cost, status, branch_number) Member(member_number, first_name, last_name, address, registration_date, branch_number)",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "c-a",
+          "text": "Find staff name whose salary greater than 50000",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c-b",
+          "text": "Retrieve the street and zip code for all branches that have a branch number greater than 'B050'",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c-c",
+          "text": "Find out the first names and last names of members who are registered at branches with a branch number 'B101' and 'B102'.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c-d",
+          "text": "Retrieve the title and category of all videos that have a daily rental fee greater than 30.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c-e",
+          "text": "Find all members who registered in the year 2023.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Solve SQL command to express each of the following queries: I. Write two constraints with example II. Create one tables using key constraints III. Define data type with example IV. Add a new column Emp_salary in the employee table using the alter command and Project_start_date in the Project table.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

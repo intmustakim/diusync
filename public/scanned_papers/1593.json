@@ -1,0 +1,142 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science and Information Technology",
+    "department": "Department of CSE",
+    "examTitle": "Final Examination, Semester: Summer 2022",
+    "courseCode": "CSE 411 (D4)",
+    "courseTitle": "Computer Architecture & Organization",
+    "sectionsAndTeachers": "Section: All",
+    "time": "02:00H",
+    "marks": "40",
+    "answerAll": "Answer all the Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Illustrate the Block Diagram and Basic Operation of computer system",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO2, L2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Express Instruction Set Design by showing example of the instruction formats of each design.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO2, L2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "How many types of Data Operands used in computer system? Establish one instruction from each data operands.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO2, L2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Prepare the Alternative Pipeline for a situation where instruction 5 is a conditional branch to instruction 12. Mention in which time unit the pipeline is full & & which instructions are need to be flashed from the pipeline.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO3, L3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Discover Resource Hazards and Data Hazards with explaining which create more complication.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO3, L3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Suppose you have 13 instructions to process with no-branch. Assume that the instruction in the pipeline is 5 miliseconds. Now compute the total time required for a pipeline with 5 stages to execute all the instructions and find out the speedup factor.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CO3, L3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Predict you have a Main Memory which is size of 512 words and a Cache Memory size of 64 words. Each line of cache memory can hold a block of 8 words at a time. Now sketch the Direct Mapping from Cache to Main Memory with example of Address Structure. Also mention two advantages and disadvantages of Direct Mapping.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CO3, L3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Demonstrate the logical and physical Cache addressing with figure.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO3, L3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "Show the Cache operation overview",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO3, L3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Identify demand paging. How Virtual memory ensure Memory Protection?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO4, L3&L4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Discover what Virtual memory actually is? Exhibit virtual memory mapping with proper diagram.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO4, L3&L4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "c",
+          "text": "Identify that Virtual memory support the Address Translation. Relate why it is required to translate address, with the support of proper diagram.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO4, L3&L4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

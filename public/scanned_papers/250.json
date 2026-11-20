@@ -1,0 +1,92 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Final Examination, Spring - 2026",
+    "courseCode": "0541-111",
+    "courseTitle": "Differential & Integral Calculus",
+    "sectionsAndTeachers": "Section: A,B,C; Level-Term: L1-T1; Teacher's Initial: TRS",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "[Answer all the following questions]",
+    "instructions": "[The second right most column indicates the course outcomes with respective Bloom's level and right most column indicates the allocated marks]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1.",
+          "subNum": "a",
+          "text": "Discuss the concept of partial differentiation with suitable example. If $u = x^2 + y^2 \\ln x + 2e^{-x}y$ then demonstrate $\\frac{\\partial^2 u}{\\partial x^2}$ and $\\frac{\\partial^2 u}{\\partial y^2}$.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-1 (C2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1.",
+          "subNum": "b",
+          "text": "Explain Euler's Theorem for homogeneous functions. Also, interpret how the theorem applies to the given function $u = \\cos^{-1}(\\frac{x+y}{\\sqrt{x}+\\sqrt{y}})$.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-1 (C2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2.",
+          "subNum": "a",
+          "text": "Apply appropriate integration technique to evaluate the following integrals:",
+          "displayMath": "i) \\int \\frac{dx}{(x+1)(x+2)} \\quad ii) \\int_1^2 \\int_x^{e^x} \\frac{x}{y} dy dx \\quad iii) \\int_0^\\pi \\ln \\cos x \\, dx",
+          "marks": "9",
+          "clo": "CO-2 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2.",
+          "subNum": "b",
+          "text": "Solve the following integrals:",
+          "displayMath": "i) \\int_0^1 \\frac{x^6}{\\sqrt{1-x^2}} dx \\quad ii) \\int_0^1 x^4 \\sqrt{x^2 - x^3} dx",
+          "marks": "8",
+          "clo": "CO-2 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3.",
+          "subNum": null,
+          "text": "The region is bounded by the curves $y = x^2 + 1$ and $y = 7 - x$. Apply the concept of double integration to determine the area of the region enclosed between the given curves.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-3 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4.",
+          "subNum": "a",
+          "text": "The electrostatic potential on all parts of a conducting circular disc of radius $r$ is given by the equation: $V = 2\\pi\\sigma \\int_0^9 \\frac{R}{\\sqrt{R^2+r^2}} dR$. Apply appropriate integration technique to evaluate the integral and determine the potential distribution.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-3 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4.",
+          "subNum": "b",
+          "text": "A series RC circuit is connected to DC voltage source. The current flowing through the circuit during the charging process is given by $i(t) = \\frac{V}{R} e^{-\\frac{t}{RC}}, t \\ge 0$, here $V$ is the applied voltage, $R$ is the resistance and $C$ is the capacitance of the circuit. Determine the total charge transferred in the circuit.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-3 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

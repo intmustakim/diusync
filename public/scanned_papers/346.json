@@ -1,0 +1,102 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Mid term Examination, Fall 2025",
+    "courseCode": "CSE228",
+    "courseTitle": "Theory of Computation",
+    "sectionsAndTeachers": "Level: L2 Term: T2 Batch: 66",
+    "time": "01.5 Hrs",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Summarize the difference between $\\Sigma^*$ and $\\Sigma^+$. Let the Alphabet $\\Sigma=\\{a, b, c\\}$, so compute $\\Sigma^2$",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Evaluate the string $1001101$ using the extended transition function for the following transition table.",
+          "displayMath": "\\begin{array}{c|c|c} & 0 & 1 \\\\ \\hline \\rightarrow q0 & \\{q0\\} & \\{q0, q1\\} \\\\ q1 & \\{q2\\} & \\emptyset \\\\ q2 & \\emptyset & \\{q3\\} \\\\ *q3 & \\emptyset & \\emptyset \\end{array}",
+          "marks": "3",
+          "clo": "CO1",
+          "hasFigure": true,
+          "figureDescription": "Transition table for NFA"
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Apply the knowledge of NFA to Design NFA's accepting the following words: Batch66, CSE228, Dept, CSE, TOC",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Apply the knowledge of DFA to Design DFA's for the following: i) Design a DFA that recognizes valid product identifiers formatted as PRD-2XX (where XX ranges from 01-99), ensuring automated validation and rejection of invalid codes within an inventory management system. ii) The set of strings containing 010 at the end in the string over alphabet {0,1} iii) Language L={W/ W has odd number of 1's and odd number of 0's} over alphabet {0,1}",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Apply the knowledge of conversion of NFA to DFA, convert the NFA given in Q1 b, to DFA",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Construct the Regular Expression for the languages i) Containing aba or bab anywhere in the string over the alphabet {a,b} ii) Containing d either two or three possible positions from the beginning over the alphabet {b,d} iii) Containing 101 or 010 at the end of the string over the alphabet {0,1}",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Convert the following Regular expression (RE) into NFA with $\\epsilon$ transition. i) $(a|b)^*(ab|a^*b)$ ii) $(ba^*)^*+bab$",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "Using the State elimination approach, Convert the given NFA into its corresponding Regular Expression.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO2",
+          "hasFigure": true,
+          "figureDescription": "NFA diagram with states 0, 1, 2, 3"
+        }
+      ]
+    }
+  ]
+}

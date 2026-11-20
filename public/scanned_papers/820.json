@@ -1,0 +1,77 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Spring 2026",
+    "courseCode": "SE216",
+    "courseTitle": "Object-Oriented Programming",
+    "sectionsAndTeachers": "Sections & Teachers: A-B (UKD), C-D (QFF), E-G (KM), H-J (SHN), K-L (RJM), M-N (TM), O (AZ)",
+    "time": "1 Hour 30 Mins",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Driver code:\npublic static void main(String[] args) {\nBrushstroke unknown = new Brushstroke();\nBrushstroke veil = new Brushstroke(\"Lumière Veil\", \"Concealing\");\nBrushstroke seal = new Brushstroke(\"Gommage Seal\");\nunknown.printStroke();\nveil.printStroke();\nseal.printStroke();\nunknown.updateInfo(\"Crimson Slash\");\nveil.updateInfo(5);\nseal.updateInfo(\"Monolith Bind\", \"Sealing\");\nunknown.printStroke();\nseal.printStroke();\n}\nExpected output:\nUnknown stroke is Mysterious.\nLumiere Veil stroke is Concealing.\nGommage Seal stroke is Erasing.\nLumiere Veil stroke consumes 5 pigments.\nCrimson Slash stroke is Mysterious.\nMonolith Bind stroke is Sealing.\nInfer the minimum required constructors, fields, and methods for the Brushstroke class from the driver code and expected output, then implement the class so that running the program produces the exact output shown.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CLO-1, Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Compute the output of the following code:\nclass Referee {\nvoid whistle(int foul) {\nSystem.out.println(\"Ref foul \" + foul);\n}\nvoid whistle(double t) {\nSystem.out.println(\"Ref added time: \" + t);\n}\n}\nclass VAR extends Referee {\n@Override\nvoid whistle(int foul) {\nSystem.out.println(\"VAR foul \" + (foul + 1));\n}\n}\nclass Linesman extends Referee {\n@Override\nvoid whistle(int offside) {\nSystem.out.println(\"Offside player: \" + offside);\n}\n}\npublic class Main {\npublic static void main(String[] args) {\nReferee r1 = new VAR();\nReferee r2 = new Linesman();\nr1.whistle(2);\nr2.whistle(3);\nr1.whistle(1.5);\n}\n}",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "A university uses a Campus Shuttle App. Each user has a Profile that can be updated anytime. A profile has a username, a phone number, a pickup point and a drop-off point.\n- Username = \"ABC\" and you can only access but cannot modify it.\n- Phone number, pickup and drop-off points can be accessed and updated later, but the drop-off point cannot be the same as the pickup point.\nTranslate the above scenario into a java class named Profile. Structure the class using the concept of Encapsulation and access modifiers. [Note: You have to write full Java code. No need to write main() method]",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2, Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "A drawing tool supports two drawable shapes: Ring and Rectangle.\nShape: Every shape has attributes: label (string) and border (double), and supports a method double inkNeeded() which estimates how much ink is needed to draw the border. The default amount of ink needed is border * 1.\nRing:\n- A ring has outerRadius (double) and innerRadius (double).\n- Its inkNeeded() returns: 2 * pi * (outerRadius + innerRadius) * borderWidth [assume pi = 3.1416].\n- Sometimes the tool draws multiple identical rings, so it supports double inkNeeded(int copies) which returns copies * inkNeeded().\nRectangle:\n- A rectangle has length (double) and width (double).\n- Its inkNeeded() returns perimeter * border, where perimeter is 2 * (length + width).\nTranslate the above scenario into Java superclass Shape and subclasses Ring and Rectangle using inheritance, and method overriding and method overloading. Use appropriate constructors, and also identify where method overloading and method overriding are used. [Note: You have to write full Java code. No need to write main() method]",
+          "displayMath": "$2 * \\pi * (outerRadius + innerRadius) * borderWidth$",
+          "marks": "8",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Differentiate between instance variables and static variables.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

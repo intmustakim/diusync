@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Agriculture Sciences",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Mid-term Examination, Fall 2026",
+    "courseCode": "0311-111",
+    "courseTitle": "Fundamentals of Agricultural Economics",
+    "sectionsAndTeachers": "Level-Term: L1-T2, Section: 262 (A, B, C, D), Teacher's Initial: MA",
+    "time": "1 hour and 30 minutes",
+    "marks": "25",
+    "answerAll": "Split answering is strictly prohibited",
+    "instructions": "The figures in the right margin indicate the full marks and corresponding course outcomes."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define modern definition of economics and explain in your own words.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO1, CLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "What is agricultural economics? List any four areas covered by agricultural economics.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "PLO1, CLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Rahim has one bigha of land, limited money, and family labour. He wants to grow crops on his farm targeting upcoming Ramadan. Mention and explain any five fundamental economic problems Rahim must consider like every economy does. Give one example from his farm for each problem.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO1, CLO2, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "What is utility in economics?",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "PLO2, CLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Read the following cases. Identify and define the type of utility in each case. i. Wheat flour is processed into a lovely birthday cake. ii. A farmer sells paddy to a buyer who wants to purchase it. iii. Vegetables are transported from Manikganj to a market in Dhaka. iv. Potatoes are stored in cold storage and sold during the off-season.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "PLO2, CLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "State the Law of Diminishing Marginal Utility.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "PLO5, CLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Complete the table by calculating Marginal Product (MP).",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "PLO5, CLO2, C4",
+          "hasFigure": true,
+          "figureDescription": "Table showing Fertilizer applied (units) from 0 to 8 and Total Product (TP) from 0 to 46."
+        },
+        {
+          "mainNum": "4",
+          "subNum": "c",
+          "text": "Graphically develop the relationship between TP and MP. Briefly explain the relationship between them.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO5, CLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "What does the theory of consumption explain how consumers make choices?",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "PLO3, CLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Suppose you have Tk. 1,500 to buy food for one week. You can choose from rice, fish, meat, eggs, milk, vegetables, cooking oil, spices, fruits, tea/coffee, sugar and honey. Prepare a simple budget table showing how much money you would spend on different food items. Follow 3 balanced and nutritious meals a day. Make sure your total spending does not exceed Tk.1,500. Assume you have no other expenses.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "PLO3, CLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

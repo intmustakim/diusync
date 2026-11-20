@@ -1,0 +1,177 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Examination, Fall 2025",
+    "courseCode": "PHY102",
+    "courseTitle": "Physics II",
+    "sectionsAndTeachers": "Level: 1 Term: 3 Batch: 68",
+    "time": "02:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "State Heisenberg's Uncertainty Principle.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "What is the equivalent energy of 1 atomic mass unit (amu)?",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Define beta-plus ($\\beta^+$) and beta-minus ($\\beta^-$) decay.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "Recall the Lorentz-Fitzgerald length contraction formula and explain it with the proper equation.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "e",
+          "text": "Distinguish between nuclear fission and nuclear fusion reactions.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "f",
+          "text": "List the applications and disadvantages of X-rays.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "A geologist observes that the number of radioactive atoms in a mineral sample decreases exponentially over time. Demonstrate the equation that describes the radioactive decay of these elements.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "To overcome the instability of the earlier atomic model, a new idea was proposed suggesting that electrons do not spiral into the nucleus but instead move in certain allowed circular orbits with fixed energy. Explain the main postulates of this atomic model and show how it resolved the shortcomings of the previous model.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "A particle moving at very high speed shows that its mass can convert into energy. Using Einstein's idea of relativity, derive the relation between mass and energy.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "d",
+          "text": "In the physics lab KT-816, sunlight falls on a clean metal surface, and electrons are observed to be ejected. Determine the relationship between the energy of the incident light and the kinetic energy of the emitted electrons with proper diagram.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Calculate the mass defect (in kg), binding energy, and binding energy per nucleon of the $^{32}_{16}\\text{S}$ (Sulfur-32) nucleus. [Atomic mass of hydrogen = 1.007825 amu; Mass of neutron = 1.008665 amu; Atomic mass of sulfur = 31.972071 amu]",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Three radioactive isotopes $X$, $Y$, and $Z$ have mean lives $\\tau_X = 5$ days, $\\tau_Y = 8$ days and $\\tau_Z = 12$ days respectively. Which isotope takes the longest time to lose 68% of its original activity?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "A research astronaut, aged 28, travels on a deep-space mission aboard a spacecraft moving at 0.96c relative to Earth. According to the astronaut's own clock, the mission lasts 20 years before returning. Back on Earth, the astronaut's twin brother stayed behind and monitored the mission. How old will each twin be when the astronaut returns?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "d",
+          "text": "A high-energy X-ray photon of wavelength 0.40 nm strikes a free electron at rest and is scattered through an angle of $150^\\circ$ relative to its initial direction. Using the Compton scattering relation, determine the wavelength, frequency, and velocity of the scattered photon.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "e",
+          "text": "A violet LED emits light of wavelength $\\lambda = 4200 \\text{ \\AA}$ (420 nm). The light is incident on a clean potassium surface whose work function is $\\phi_K = 2.00 \\text{ eV}$. Will photoelectrons be emitted from potassium? If yes, calculate the maximum kinetic energy of the emitted electrons. If no, explain why.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

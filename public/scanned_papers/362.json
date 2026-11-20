@@ -1,0 +1,142 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science and Engineering",
+    "examTitle": "Final term Examination, Spring-2024",
+    "courseCode": "CSE225",
+    "courseTitle": "Data Communication",
+    "sectionsAndTeachers": "Level: 2 Term: 2 Batch: 63",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Which of the modulation techniques vary its phase to determine 0 and 1? What are the possible advantages, limitations and applications of such modulation?",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Calculate the bit rate for the given baud rate and type of modulation.\na. 4000 baud, FSK\nb. 4000 baud, ASK\nc. 4000 baud, BPSK\nd. 4000 baud, 16-QAM",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Calculate the bandwidth for the following situations if we need to modulate a 10-KHz voice.\na. AM\nb. PM (set $\\beta = 5$)",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Suppose, you want to multiplex and send several light waves within the optical fiber simultaneously. Which type of multiplexing would you choose? Justify your logic with appropriate figure.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "Requires a diagram for multiplexing justification"
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Why do we need data rate management to achieve multiplexing? What kind of changes should be imposed in input data rates to achieve multiple slot multiplexing? Explain your understanding with appropriate figure.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Requires a diagram for data rate management"
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "We need to use synchronous TDM and combine 10 digital sources, each of 100 Kbps. Each output slot carries 1 bit from each digital source, but one extra bit is added to each frame for synchronization. Answer the following questions:\na. What is the size of an output frame in bits?\nb. What is the output frame rate?\nc. What is the duration of an output frame?\nd. What is the output data rate?",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Suppose, Mr. Rahim and Mr. Karim planned to communicate over a secured channel. Mr. Rahim wanted to send the following bits in binary 110, 1111, 10, 1000, 101. Calculate the checksum.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Mr. Jamal and Mr. Kamal planned to use CRC to secure their transmitted bits. Therefore, they both planned to use $1011_2$ as a private key. If Mr. Jamal wants to send the following bits $110101_2$, what would be their CRC?",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "Suppose you have the following message bits:\n1110010 1010101 1010001\nDiscover your transmitted bits if you use 1-D (even) parity.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Persistent vs Non-persistent; Which of the following CSMA strategy would you choose to reduce collision and why? Justify your logic with proper diagram?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO4",
+          "hasFigure": true,
+          "figureDescription": "Requires a diagram for CSMA strategy"
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Why Token passing algorithm is considered as Controlled Access Protocol? Explain your understanding with proper diagram.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Requires a diagram for Token passing"
+        },
+        {
+          "mainNum": "4",
+          "subNum": "c",
+          "text": "Suppose you have 4 stations (A, B, C, and D). A, C are sending 0, B is silent and D is sending 1. Demonstrate your calculation and discover the CDMA multiplexing values using Walsh table.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

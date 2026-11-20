@@ -1,0 +1,112 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Agriculture Sciences",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Mid term Examination-Summer 2026",
+    "courseCode": "0812-1203",
+    "courseTitle": "Fundamentals of Horticulture",
+    "sectionsAndTeachers": "Level and Term: 1-1, Section: 262(A,B,C,D), Course Teacher Initials: DMM, HH",
+    "time": "1 hour and 30 minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": "Splitting any answer is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define Horticulture.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO1 C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "List down and describe the branches of horticulture.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO1 C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Develop a presentation highlighting the various types of horticultural crops with examples.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO1, PLO2 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Classify Fruits with examples.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO2 C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Analyze dry fruits and categorize them into different groups based on their botanical characteristics.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO2 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Summarize the objectives involved in orchard floor management.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "PLO2,CLO3,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Outline the major soil management practices and their importance.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO2,CLO3,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Explain the factors to be considered in selecting a site for an orchard.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO2 C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Describe the different methods used for planting trees in an orchard. Apply your understanding by constructing a suitable model of an orchard planting method.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2, PLO2 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

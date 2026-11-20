@@ -1,0 +1,126 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Spring 2026",
+    "courseCode": "SE 223",
+    "courseTitle": "Database System",
+    "sectionsAndTeachers": "Sections & Teachers: NJ (A), SS (B), TRT (C, D, K), KRA (E, F), CP (G, H), AUA (I), AR (J)",
+    "time": "1:30 Hrs",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "text": "A Public Library Network operates multiple branches across India. Each branch includes details such as branch ID, location (comprising street, city, district, and postal code), and contact phone number. Branches are managed by librarians or assistants. The librarians or assistants handle daily operations at their assigned branch. Each, employee receives an employee ID, full name, role, and monthly salary. Every branch maintains a collection of books. Book details include ISBN, copy ID, title, genre, borrowing fee per day, purchase price, availability status, and the names of the primary authors and publisher. Typically, branches have multiple copies of popular books, distinguished by the copy ID. The status shows if a particular copy is available for borrowing. To borrow books, patrons must register as members at a local branch. Member information consists of member ID, first and last name, residential address, and registration date. Registered members can borrow up to five books simultaneously. Borrowing records include borrow ID, member's full name and ID, book copy ID, title, daily fee, borrow date, and return date. The borrower ID is unique across the entire network.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO-1, Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Figure out the relational database and design the necessary tables for the above Library Management System.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-1, Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Explain the concept of data abstraction in the context of this library system, including the three levels.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-1, Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Analyze the given scenario and determine the most appropriate application architecture (2-tier or 3-tier) for the system with a proper explanation.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-1, Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "Examine the functions of a Database Administrator (DBA) by breaking down at least four key responsibilities involved in maintaining a database system.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-1, Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Based on the library scenario described, Illustrate an Entity-Relationship Diagram (ERD). Clearly identify entities, their attributes, and the relationships between them (including cardinality and participation constraints).",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-1, Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "From this schema, identify and explain: Candidate keys, Alternate keys, and provide justifications for each selection. (Tables: Buyer and Purchase provided in image)",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-2, Level-4",
+          "hasFigure": true,
+          "figureDescription": "Tables: Buyer (Buyer_ID, Buyer_Name, Location, Email) and Purchase (Purchase_ID, Purchase_Date, Amount, B_ID)"
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Analyze the Buyer and Purchase tables from Question 2(b) and formulate appropriate relational algebra expressions to derive the required query results.\na. Retrieve the names of all buyers who have not made any purchases yet.\nb. Find the buyer's name who made a purchase on 2023-09-25.\nc. Display all information for buyers located in Delhi.\nd. List all Buyer_IDs that appear in the Purchase table.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-2, Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Using the table from Question 2 (b), Demonstrate the results of Inner Join and Full Outer Join between Buyer and Purchase table, and show the resulting tables with all relevant columns.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-3, Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Apply appropriate SQL queries to retrieve the required results using the Buyer and Purchase tables from Question 2(b).\nA. Write SQL commands to create both tables, incorporating appropriate constraints.\nB. Write SQL commands to insert the provided sample data into both tables.\nC. Use the ALTER TABLE command to add a new column named \"Phone_number\" (with data type VARCHAR(20)) to the Buyer table.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-3, Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

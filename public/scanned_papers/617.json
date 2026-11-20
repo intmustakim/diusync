@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Nutrition and Food Engineering",
+    "examTitle": "Midterm Examination Spring 2026",
+    "courseCode": "0111-3105",
+    "courseTitle": "Nutrition Planning",
+    "sectionsAndTeachers": "Level: L-3, T-1, Section: 241 All, Course Teacher Initials: TA, MAJ",
+    "time": "1 hour 30 minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": "Maintaining the order of the questions is highly appreciated"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Explain the rationales for development planning with examples.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Apply cost-benefit analysis to choose between a supplementation program and a food fortification initiative: the supplementation program costs $15,000 and is expected to prevent 300 cases of deficiency (valued at $50 per case), while fortification costs $40,000 but could prevent 1,200 cases (valued at $50 per case).",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO1, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Define the different methods of data collection.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Analyze the 4th step of community needs assessment process.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2, PLO1, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "If your target population is adolescent girls and you want to conduct a community needs assessment, identify the types of data you would need to collect for the assessment.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2, PLO1, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Explain the scientific issues with examples that may arise during data collection.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2, PLO1, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Analyze the different levels of food security.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3, PLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Define food security and nutrition security.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO3, PLO2, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Evaluate the underlying causes of food insecurity and examine the policies or programs designed to address these causes.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3, PLO2, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "'All hungry people are food insecure, but not all food insecure people are hungry' - Explain.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO3, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

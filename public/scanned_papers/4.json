@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Final Examination Summer 2026",
+    "courseCode": "0512-1207",
+    "courseTitle": "Microbial Genetics",
+    "sectionsAndTeachers": "Level and Term: L-1, T-2; Section: 261A; Course Teacher Initials: DMI",
+    "time": "02 Hours",
+    "marks": "40",
+    "answerAll": "Answer the following questions:",
+    "instructions": "The figures in the right margin indicate the full marks and corresponding course outcomes."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define transduction. Briefly describe the mechanism of bacteriophage-mediated transduction with a diagram.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO5, PLO5, C1",
+          "hasFigure": true,
+          "figureDescription": "Requires a diagram of bacteriophage-mediated transduction"
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Differentiate between generalized and specialized transduction. Give two applications of each.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO5, PLO5, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Define transposons. Briefly describe the cut-and-paste mechanism of transposons with a labeled diagram.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO6, PLO4, C1",
+          "hasFigure": true,
+          "figureDescription": "Requires a labeled diagram of the cut-and-paste mechanism"
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Briefly describe the characteristics of transposons and explain their applications in genetic studies.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO6, PLO4, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "What do you mean by molecular cloning? Explain the process of molecular cloning with a labeled diagram.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO7, PLO6, C2",
+          "hasFigure": true,
+          "figureDescription": "Requires a labeled diagram of the molecular cloning process"
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Define is cloning vector. Explain the key characteristics of cloning vectors and classify the major types with suitable examples.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO7, PLO6, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Explain the term bacteriophages. Briefly describe their major characteristics and significant roles in biotechnology.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO5, PLO5, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Briefly describe the major stages of the lytic cycle of bacteriophages with a diagram.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO5, PLO5, C6",
+          "hasFigure": true,
+          "figureDescription": "Requires a diagram of the lytic cycle"
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "What is meant by mating type in microorganisms? Explain the applications and significance of mating-type genetics in microorganisms.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO7, PLO6, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Discuss the major steps involved in the construction of a gene library with appropriate diagram.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO7, PLO6, C6",
+          "hasFigure": true,
+          "figureDescription": "Requires a diagram of gene library construction"
+        }
+      ]
+    }
+  ]
+}

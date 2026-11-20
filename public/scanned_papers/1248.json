@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Midterm Examination Fall 2025",
+    "courseCode": "0512-1207",
+    "courseTitle": "Microbial Genetics",
+    "sectionsAndTeachers": "Section: 252 (A+B), Course Teacher Initials: DMI & DSR",
+    "time": "1 Hour 30 Minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": "Splitting any answer is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Explain the concept of bacterial DNA replication and viral DNA replication.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Discuss the process of bacterial DNA replication using diagram.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO1, C6",
+          "hasFigure": true,
+          "figureDescription": "Diagram of bacterial DNA replication"
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Explain the terms bacterial gene transfer and bacterial transduction.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO4, PLO3, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Discuss the process of bacterial transduction with diagrams.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO5, PLO5, C6",
+          "hasFigure": true,
+          "figureDescription": "Diagrams of bacterial transduction"
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Elucidate the different types of plasmids.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2, PLO2, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Demonstrate and explain the structure of a plasmid with a well-labeled diagram.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2, PLO2, C2",
+          "hasFigure": true,
+          "figureDescription": "Well-labeled diagram of a plasmid"
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "State the terms antibiotic resistance and superbugs. Write the names of any two antibiotics.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO2, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Discuss the causes of antibiotic resistance mechanism.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO2, PLO1, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Explain the process of bacterial conjugation.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3, PLO7, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Distinguish between lytic and lysogenic cycles.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO6, PLO4, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

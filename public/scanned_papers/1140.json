@@ -1,0 +1,112 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health & Life Sciences",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Mid-term Examination, Fall 2025",
+    "courseCode": "0812-1203",
+    "courseTitle": "Horticulture-I (Fundamentals of Horticulture)",
+    "sectionsAndTeachers": "Section: 253 (A, B & C), (242 A, B) | Teacher's Initial: DMM, MHH",
+    "time": "1 Hr. 30 Minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": "*Split answering is strictly prohibited*"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define horticulture and briefly explain its significance in agricultural production.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO1 C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "List the major branches of horticulture and provide a brief description of each.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO1 C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Organize your idea and present shortly on training, heading back, thinning out, espaliers, modified central leader.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO3, PLO2 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Classify Fruits.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO4, PLO2 C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Categorize fleshy fruits. Demonstrate your understanding by citing specific fruit examples.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO4, PLO2 C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Define orchard. Build a note on the hexagonal methods of planting fruit tree plants.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2, PLO2 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Develop a short note on indehiscent fruits.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO4, PLO2 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Explain the importance of orchard floor management.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CLO3, PLO2 C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Demonstrate the key components of soil management practices. Explain any two of its components.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO3, PLO2 C2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

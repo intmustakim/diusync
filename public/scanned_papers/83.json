@@ -1,0 +1,82 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Final Examination, Summer-2026",
+    "courseCode": "0541-121",
+    "courseTitle": "Ordinary and Partial Differential Equation",
+    "sectionsAndTeachers": "Section: A, B | Level-Term: L1-T2 | Teacher's Initial: IJM",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer all the following questions sequentially",
+    "instructions": "[The second right-most column indicates the COs with the respective Bloom's level] [The right-most column indicates the assigned marks]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Describe i) Cauchy-Euler equation & ii) PDE; with examples",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-1 C(2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Convert the equation $z = axe^y + \\frac{1}{2}a^2e^{2y} + b$ into a partial differential equation by eliminating the constants a & b.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-1 C(2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Solve the Partial differential equations:",
+          "displayMath": "i) $(D^2 + 2DD' + D'^2)Z = e^{(2x+3y)} \\\\ ii) p + 3q = 5z + \\tan(y-3x) \\text{ where, } p = \\frac{dz}{dx}, q = \\frac{dz}{dy}",
+          "marks": "8",
+          "clo": "CO-2 C(3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Solve the following ordinary differential equations",
+          "displayMath": "i) $D^3y + y = (e^x + 1)^2$ \\\\ ii) $x^2 \\frac{d^2y}{dx^2} - 3x \\frac{dy}{dx} + 4y = 2x^2$ \\\\ iii) $\\frac{d^2y}{d\\theta^2} + y = 0, \\text{ with initial condition } y(\\frac{\\pi}{3}) = 0, y'(\\frac{\\pi}{3}) = 2$",
+          "marks": "12",
+          "clo": "CO-2 C(3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "A series L-R-C circuit is connected to a DC voltage source of $E(t)=150$ V. The circuit has inductance $L=0.5$ H, resistance $R=20\\Omega$, and capacitance $C=0.01$ F. Initially, the charge on the capacitor is $q(0)=1$C and the current is $i(0)=0$ A. i) Develop the governing differential equation for the charge $q(t)$ in the circuit. ii) Determine the current $i(t)$ in the circuit. iii) Calculate the steady-state charge on the capacitor after a sufficiently long time",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO-3 C(3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Let $u(x, t)$ represents temperature of a thin rod of length $\\pi$, which is placed on the interval $\\{x: 0 \\le x \\le \\pi\\}$, at position $x$ and time $t$. The PDE that governs the heat distribution is given by $\\frac{d^2u}{dx^2} = \\frac{1}{k} \\frac{du}{dt}$. Solve the system using the method of separation of variables.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CO-3 C(3)",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

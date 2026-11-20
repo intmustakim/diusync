@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Nutrition and Food Engineering",
+    "examTitle": "Midterm Examination-Fall 2025",
+    "courseCode": "0711-1101",
+    "courseTitle": "Introduction to Food Science and Technology",
+    "sectionsAndTeachers": "Level and Term: 1-1, Section: 253 All, Course Teacher Initials: DBH/DSA/MHR/DAI/DME",
+    "time": "1 hour and 30 minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": "Splitting any answer is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define food science and food processing.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Explain the role of food industry in terms of employment generation, value addition and innovation, food security.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "As a nutrition and food engineering student categorize the following food based on their origin: Margarine, Squid, Cheese and Oats.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO1, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Classify food based on pH level and explain with example.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO1, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Write the primary properties of Celluloses and Hemicelluloses.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO1, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "What are the indications of protein denaturation?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO1, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Classify fatty acid with examples.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Simplify the equation of water activity. Show the water activity levels for the growth of different microorganism.",
+          "displayMath": null,
+          "marks": "2+1",
+          "clo": "CLO1, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "What are the major causes of food spoilage?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2, PLO1, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Draw a table highlighting major food preservation technique.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2, PLO1, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

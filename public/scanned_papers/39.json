@@ -1,0 +1,102 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Final Examination, Spring - 2026",
+    "courseCode": "0714-221",
+    "courseTitle": "Electronics II",
+    "sectionsAndTeachers": "Section: A, B, C, D, E | Level-Term: 1.2-T2 | Teacher's Initial: SR, KAM",
+    "time": "2.00 Hours",
+    "marks": "40",
+    "answerAll": "Answer all the following questions.",
+    "instructions": "[Notes: Answer all the following questions. The right most column indicates COs and the allocated marks.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1",
+          "subNum": "i",
+          "text": "Design a first order active high pass filter with a high-frequency gain of 5 and a cutoff frequency of 5 kHz. Use a 0.2 µF capacitor in your design.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO-3 (C6)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1",
+          "subNum": "ii",
+          "text": "In a certain application, a simple RC lowpass filter needed to design to reduce high frequency noise. Design a first order lowpass active filter with a maximum gain of 10 and a cutoff frequency of 500 Hz.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO-3 (C6)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "i",
+          "text": "Obtain the transfer function of the active filter in below Fig. What kind of filter is it? Also find the cutoff frequency if the value of R=Rf= 10 kΩ and C=Cf= 10 µF.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO-1 (C4)",
+          "hasFigure": true,
+          "figureDescription": "Circuit diagram showing an Op-Amp with a resistor R and capacitor C in series at the inverting input, and a parallel RC network in the feedback path."
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "ii",
+          "text": "Design and Analyze a series R-L-C Circuit based passive filter and find the transfer function and from transfer function determine what kind of Filter is it? Also find the cutoff frequencies and Resonance Frequency of the designed filter circuit.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO-1 (C4)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": "i",
+          "text": "Design a Colpitt oscillator to produce a sine wave of frequency 88.6 MHz, use Capacitors of C tank circuit C1=50 pF and C2=100 pF. And find the feedback fraction mf. (Find the parameter values and Draw the Complete Designed Circuit). And discuss Barkhausen Criterion (Avmf=1) for Oscillator.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO-3 (C4)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": "ii",
+          "text": "Design an astable multivibrator using a 555 Timer IC to generate a square wave suitable for blinking an LED. Desired frequency, f=2 Hz, Duty cycle ≈ 60%, Supply voltage Vcc=9 V.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO-3 (C4)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4",
+          "subNum": "i",
+          "text": "Analyze that the Voltage gain with negative feedback of an amplifier is, $A_{vf} = \\frac{A_v}{1+A_v m_f}$ where the gain of the amplifier without feedback is $A_v$ and feedback fraction is $m_f$. And Discuss the advantages of Negative Voltage Feedback.",
+          "displayMath": "$A_{vf} = \\frac{A_v}{1+A_v m_f}$",
+          "marks": "10",
+          "clo": "CO-2 (C4)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4",
+          "subNum": "ii",
+          "text": "An amplifier has a voltage amplification $A_v$ and a fraction $m_f$ of its output is feedback in opposition to the input. If $m_f=0.1$ and $A_v=200$, calculate the percentage change in the gain of the system if $A_v$ falls 5 db due to ageing. $\\Delta V_{dB} = 20 \\log \\left( \\frac{A_v \\text{ New}}{A_v \\text{ old}} \\right)$",
+          "displayMath": "$\\Delta V_{dB} = 20 \\log \\left( \\frac{A_v \\text{ New}}{A_v \\text{ old}} \\right)$",
+          "marks": "10",
+          "clo": "CO-2 (C4)",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

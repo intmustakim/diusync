@@ -1,0 +1,82 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": "CSE",
+    "examTitle": "Class Test",
+    "courseCode": "CSE212",
+    "courseTitle": "Discrete Mathematics",
+    "sectionsAndTeachers": null,
+    "time": null,
+    "marks": null,
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Which Program Outcome is titled \"Modern Tool Usage\"?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Which domain of Bloom's Taxonomy relates to attitudes, values and ethics?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Which knowledge profile covers Engineering Design Knowledge?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "State the converse, contrapositive, and inverse of the following conditional statement in English. The program compiles successfully whenever the syntax is correct and all the required libraries are imported.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Verify the following logical equivalence using the truth table.",
+          "displayMath": "(p \\rightarrow q) \\rightarrow r \\equiv (\\neg p \\rightarrow r) \\wedge (q \\rightarrow r)",
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Suppose 30 students study Mathematics (M), 25 study Physics (P), 20 study Chemistry (C), 10 study both Mathematics and Physics, 8 study both Mathematics and Chemistry, 6 study both Physics and Chemistry, and 3 study all three subjects. Find the number of students studying exactly two subjects.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

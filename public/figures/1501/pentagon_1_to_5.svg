@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 340" width="100%" height="100%">
+  <g stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Pentagon Edges -->
+    <line x1="200" y1="70" x2="305" y2="146" />
+    <line x1="305" y1="146" x2="265" y2="269" />
+    <line x1="265" y1="269" x2="135" y2="269" />
+    <line x1="135" y1="269" x2="95" y2="146" />
+    <line x1="95" y1="146" x2="200" y2="70" />
+
+    <!-- Interior Diagonals -->
+    <line x1="200" y1="70" x2="265" y2="269" />
+    <line x1="305" y1="146" x2="135" y2="269" />
+  </g>
+
+  <!-- Vertices -->
+  <g fill="#000000">
+    <circle cx="200" cy="70" r="6" />
+    <circle cx="305" cy="146" r="6" />
+    <circle cx="265" cy="269" r="6" />
+    <circle cx="135" cy="269" r="6" />
+    <circle cx="95" cy="146" r="6" />
+  </g>
+
+  <!-- Labels -->
+  <g font-family="Times New Roman, Georgia, serif" font-style="italic" font-size="22" fill="#000000">
+    <text x="186" y="52">1</text>
+    <text x="318" y="132">2</text>
+    <text x="275" y="293">3</text>
+    <text x="114" y="293">4</text>
+    <text x="75" y="132">5</text>
+  </g>
+</svg>

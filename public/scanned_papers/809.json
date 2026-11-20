@@ -1,0 +1,137 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Examination, Spring 2026",
+    "courseCode": "CSE323",
+    "courseTitle": "Operating Systems",
+    "sectionsAndTeachers": "Level: 3 Term: 3 Batch: 65",
+    "time": "02:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "In a warehouse system similar to Daraz Bangladesh, a bounded buffer of size 5 is shared between a producer and a consumer. The system uses three shared variables: in, out, and count to manage insertion and removal operations.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Construct a buffer state table to illustrate the operations of the system. Initially, the buffer is empty. First, the producer inserts 3 items, Then, the consumer removes 2 items, Finally, the producer inserts 4 more items. Show the updates of in, out, and count after each operation.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Assuming the producer and consumer execute concurrently, demonstrate how a race condition may occur on the count variable. Illustrate your answer using a step-by-step interleaving table showing conflicting updates.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "A system consists of 4 processes (P0–P3) and 3 resource types R1, R2, R3 with Instances: R1(2), R2(3), R3(2). Allocation: R1→P1,P0; R2→P1,P2,P3; R3→P0. Requests: P1→R1; P0→R2,R3; P2→R3; P3→R2,R2 (2 request). Draw the Resource Allocation Graph (RAG). Determine whether a deadlock exists. If not, give a possible execution sequence.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "A computer system uses a paging mechanism with a TLB. The following parameters are given: TLB access time = 30 ns, Main memory access time = 120 ns, TLB hit ratio = 70%, Page fault rate = 20%, Page fault service time = 8000 ns",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Calculate the Effective Access Time (EAT)",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "If there was no page fault, then calculate the EAT with TLB and without TLB.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "Briefly explain why TLB is needed and which factor (TLB hit ratio or page fault rate) has a more significant impact on performance in this system. If the system designer can improve either TLB hit ratio to 90% or reduce page fault rate to 10%, which should be prioritized? Justify with calculation.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "For a system with 3 frames, simulate both FIFO and LRU page replacement algorithms. Compute total page faults for each and determine which algorithm performs better.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Using the same reference string and page set {1–5}, construct a modified reference string by changing at most two positions, such that: FIFO with 4 frames produces more page faults than FIFO with 3 frames (Belady's anomaly). Then: Verify your claim with simulation. Explain why Belady's anomaly occurs in your constructed case.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "A computer system uses a magnetic disk with a rotational speed of 6000 RPM and an average seek time of 6 milliseconds. The disk has a data transfer rate of 120 MB per second, and each track contains 250 sectors, with each sector having a size of 512 bytes. At a given moment, the disk head is positioned at track 35. A process requests to read a sector located on track 75. Determine the total time required to access and read this sector, taking into account the seek time, rotational latency, and data transfer time.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

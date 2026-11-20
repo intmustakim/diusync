@@ -1,0 +1,127 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Mid Term Examination, Spring-2026",
+    "courseCode": "STA 227",
+    "courseTitle": "Statistics and probability",
+    "sectionsAndTeachers": null,
+    "time": "1.5 Hour",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "what is Variable? Give some examples.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Write down types of variables. And describe the types of variables?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "what is the central tendency?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Write types of measurement of central tendency?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "What is the Arithmetic mean?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "write down the advantage and disadvantage of Arithmetic mean?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "The following data are direct solar intensity measurements (watts/m²) on different days at a location in southern Spain: 120, 145, 170, 185 and 195. Write down the sample standard deviation equation and calculate the sample mean and sample standard deviation.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Write down the Population standard deviation equation and calculate the population standard deviation.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "The following data set showed the category of performance-oriented mobility assessment (POMA) level of respondents; \n\n| POMA classification | Frequency |\n| :--- | :--- |\n| No Risk (16-20) | 25 |\n| Minimal Risk (21-25) | 35 |\n| Medium Risk (26-30) | 61 |\n| High Risk (31-35) | 120 |\n\nCalculate relative and Cumulative frequency of this group data.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Table showing POMA classification and frequency"
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Calculate relative and median of this group data.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

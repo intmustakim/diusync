@@ -1,0 +1,62 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": "Department of Software Engineering",
+    "examTitle": "Quiz-1, MSI",
+    "courseCode": "SE123",
+    "courseTitle": "Discrete Mathematics",
+    "sectionsAndTeachers": null,
+    "time": "30 minutes",
+    "marks": "15",
+    "answerAll": "Answer all the questions.",
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "A university has a scholarship policy based on two conditions: The university states:\n\n“If a student has a CGPA above 3.50 or does not have at least 85% attendance, then the student must have both a CGPA above 3.50 and at least 85% attendance to receive the scholarship.”",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define logic and proof. Express your opinion which type of statement of above policy.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Construct the university's policy into propositional logic and show the truth table.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Analysis the crucial role of discrete mathematics in our real life applications.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": "Department of Innovation & Entrepreneurship",
+    "examTitle": "Midterm Exam, Summer 2026",
+    "courseCode": "0414-202",
+    "courseTitle": "Marketing Management",
+    "sectionsAndTeachers": "Semester: Summer 2026, Section: 5A, Teachers' Initial: DMSS",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": "Answer all the questions",
+    "instructions": "(Figures in the margin indicate marks)"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "\"Consumers go through five stages in the process of adopting a new product\". How would you recall this statement by using the example of ACI fortified rice?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO1, L-I",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Compare and Contrast Marketing Concept and Societal Marketing Concept for business success and social impact. Use examples in the context of Bangladesh.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO 2, L-II",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Think of an imaginary company, name it and make use of Product Market expansion grid/strategy to expand their business.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO 3, L-III",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3 (Or)",
+          "subNum": null,
+          "text": "A company sells four products: Laptops (high market share, fast-growing market), Smartwatches (low market share, fast-growing market), Printers (high market share, slow-growing market), DVD Players (low market share, slow-growing market). Identify each product in the correct BCG Matrix category (Star, Question Mark, Cash Cow, or Dog) and develop one marketing strategy for each product.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Identify the impact of Demographic, Economic, and Technological environment on marketing strategies in a competitive market.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO 3, L-III",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "\"Types of consumer buying behavior depend on the degree of buyer involvement and the degree of differences among brands\". Analyze this statement with the appropriate model and examples.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO 4, L-IV",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Final Examination Semester: Spring 2026",
+    "courseCode": "0821-1101",
+    "courseTitle": "Principles of Weed Science",
+    "sectionsAndTeachers": "Level & Term: L-2, T-1 | Course Teacher: UHH",
+    "time": "1.5 Hr",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": "Split answering is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "What is the primary goal of Integrated Weed Management (IWM)? List three advantages of Integrated Weed Management (IWM) and explain how one of them benefits the environment.",
+          "displayMath": null,
+          "marks": "02+03=05",
+          "clo": "PLO2,CLO2,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Define weed with harmful effect and give relevant example. List the dimensions of seed dispersal.",
+          "displayMath": null,
+          "marks": "02+03=05",
+          "clo": "PLO1,CLO3,C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Describe different methods of seed dispersal. How special organs of seeds keep them afloat during seed dispersal through wind.",
+          "displayMath": null,
+          "marks": "02+03=05",
+          "clo": "PLO2,CLO5,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Provide an example of misutilization of Weeds. Explain Climatic Factors of Persistence of Weeds.",
+          "displayMath": null,
+          "marks": "02+03=05",
+          "clo": "PLO3,CLO4,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "Differentiate between Direct competition and indirect competition of crop weed competition. Describe ways of releasing allelochemicals with examples.",
+          "displayMath": null,
+          "marks": "02+03=05",
+          "clo": "PLO5,CLO5,C4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

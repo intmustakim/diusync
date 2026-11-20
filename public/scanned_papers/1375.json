@@ -1,0 +1,107 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Nutrition and Food Engineering",
+    "examTitle": "Midterm Examination Fall 2025",
+    "courseCode": "0231-111",
+    "courseTitle": "Communicative English",
+    "sectionsAndTeachers": "Level: L-1, T-1, Section: 253 All, Course Teacher Initials: RIS, SML",
+    "time": "1 hour and 20 minutes",
+    "marks": "20+5 (Listening)",
+    "answerAll": "Splitting any answer is strictly prohibited",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "A",
+          "text": "Complete the following sentences using 1st, 2nd, 3rd and Zero conditional sentence structures. Kindly write the full sentence in the answer script. i) If you heat ice, __________. ii) If I finish my report early, __________. iii) __________, I will attend the seminar. iv) If they had followed the safety guidelines, __________. v) She would buy organic food regularly __________.",
+          "displayMath": null,
+          "marks": "0.5 x 5 = 2.5",
+          "clo": "CLO1, PLO10, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "B",
+          "text": "Fill in the gaps with the correct prepositions [in, at, to, on, with, of]: During the workshop (i) __________ sustainable nutrition, experts discussed the importance (ii) __________ reducing food waste. Participants shared their experiences (iii) __________ promoting eco-friendly food systems. The event took place (iv) __________ the university auditorium and concluded (v) __________ a group photo session.",
+          "displayMath": null,
+          "marks": "0.5 x 5 = 2.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Reading Comprehension: The Importance of Food Safety and Nutrition for Health. Food safety and nutrition are closely linked to human health and development. While nutrition ensures that the body receives essential nutrients, food safety guarantees that the food consumed is free from harmful substances. Contaminated food can cause foodborne diseases, which affect millions of people globally every year. According to the World Health Organization, unsafe food containing harmful bacteria, viruses, or chemical residues contributes to more than 200 different diseases, ranging from mild diarrhea to severe conditions like cancer. Proper food handling, storage, and preparation are critical to maintaining both nutritional quality and safety. Cooking at the right temperature helps destroy harmful microorganisms while preserving nutrients. However, overcooking or improper storage can lead to nutrient loss, particularly of vitamins and minerals. Public awareness and education about food safety are essential for improving dietary habits and reducing health risks.",
+          "displayMath": null,
+          "marks": "15",
+          "clo": "CLO2, PLO10, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "A",
+          "text": "Briefly write the Main Idea of the text. Do not copy directly from the text [Write not more than 60 words]",
+          "displayMath": null,
+          "marks": "2.5 x 1 = 2.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "B",
+          "text": "Apply your comprehension skills to make judgments to the following statements: Write only True/ False/ Not given. True- If the statement is aligned with the information given. False- If the statement contradicts the given information. Not Given- If no such information is given in the text. i) Food safety has no relationship with human health. ii) Unsafe food can lead to serious diseases like cancer. iii) Industries are responsible for ensuring food safety. iv) Overcooking helps increase mineral absorption. v) The passage mentions the importance of food packaging design.",
+          "displayMath": null,
+          "marks": "0.5 x 5 = 2.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "C",
+          "text": "Answer to the following questions, explain if needed: i) What is food safety? ii) Why is nutrition important for the human body? Explain with an example. iii) What can happen if food is not handled or stored properly? iv) How can people maintain both food safety and nutrition? Illustrate with relevant examples. v) What is the overall goal of food safety and nutrition?",
+          "displayMath": null,
+          "marks": "1 x 5 = 5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "D",
+          "text": "Read the text again and complete the paragraph by using one word in each gap. [Fill in the Gap Activity] Food safety is crucial to prevent the spread of (a) __________ that can cause illnesses. Proper (b) __________ and storage help maintain the nutritional value of food. Overcooking can destroy important (c) __________ like vitamins and minerals. Governments enforce (d) __________ to ensure food products are safe for consumption. Public (e) __________ about hygiene and nutrition helps reduce health risks related to food.",
+          "displayMath": null,
+          "marks": "1 x 5 = 5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "A Listening Test will be conducted section wise. Students will be provided answer script and audio tape will be played. Students will listen to the audio carefully and write the correct answers. The test will be taken on the later date.",
+          "displayMath": null,
+          "marks": "0.5 x 10 = 5",
+          "clo": "CLO2, PLO10, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

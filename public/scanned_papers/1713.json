@@ -1,0 +1,92 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science and Engineering",
+    "examTitle": "Fall 2026",
+    "courseCode": "CSE315 (Day)",
+    "courseTitle": "AI",
+    "sectionsAndTeachers": "Sections: & ID:",
+    "time": "15 Min",
+    "marks": "15",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "A medical diagnosis AI system makes decisions with incomplete patient information. What type of challenges will the agent face? Explain.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "If two AI agents have the same goal but use different strategies, how can we evaluate which agent is better?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "A robot must work in a changing environment. Why is a model-based agent more effective than a simple reflex agent?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "A search algorithm finds a solution quickly but the solution is not the best one. How would you evaluate this algorithm?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "Why is choosing the correct goal and problem formulation important before applying a search algorithm?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "6",
+          "subNum": null,
+          "text": "An AI system can solve problems faster than humans but cannot understand emotions. Discuss whether speed alone is enough to define intelligence.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "7",
+          "subNum": null,
+          "text": "Apply BS and Apply IDS, Root node A",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Two graph diagrams showing nodes labeled with letters and numbers, representing search trees."
+        }
+      ]
+    }
+  ]
+}

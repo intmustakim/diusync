@@ -1,0 +1,77 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Information Technology & Management",
+    "examTitle": "Midterm Examination, Summer 2025",
+    "courseCode": "ITM201",
+    "courseTitle": "Managerial Accounting",
+    "sectionsAndTeachers": "Instructor: DAR",
+    "time": "Not specified",
+    "marks": "25",
+    "answerAll": "Answer all the Questions.",
+    "instructions": "A) Answer all the Questions. [at right side the allocated marks and corresponding course outcomes are indicated] B) During the exam you are not allowed to leave the exam hall to have water or restroom, but if you finish early, you may leave the hall submitting the script. C) Do not keep your mobile phone or digital watch in your bag during the exam and keep all your belongings in a secure place. D) Be respectful to the Exam ethics. Use own Stationary."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define managerial accounting and what is its purpose, and who are its primary users?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-1 L-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Company Y manufactures electronic gadgets. The following costs were incurred during the month of June: \n- Direct Materials: $40,000 \n- Direct Labour: $25,000 \n- Factory Rent: $10,000 \n- Sales Commission: $5,000 \n- Depreciation on Manufacturing Equipment: $4,000 \n- Office Salaries: $8,000 \n- Packaging for Final Products: $3,000 \n\na) Classify each of the above costs (product cost/period cost). \nb) Calculate the total product cost and total period cost.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Febrilife Company has the following cost and expense data for the year ending December 31, 2023. \n[Table provided with data: Raw materials 1/1/23: Tk 30,000; Raw materials 12/31/23: Tk 20,000; Depreciation on delivery equipment: Tk 5,000; Cost of raw materials purchases: Tk 205,000; Indirect materials: Tk 15,000; Work in process 1/1/23: Tk 80,000; Insurance, factory: Tk 14,000; Contractual labour for delivery: Tk 6,000; Utilities expense: Tk 45,000; Revenue from sales: Tk 20,00,000; Delivery expenses: Tk 100,000; Sales commissions: Tk 150,000] \n\nInstructions: \na) Determine the cost of goods sold for Febrilife Company for 2023. \nb) Construct an income statement for Febrilife for 2023.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CLO-1 L-4",
+          "hasFigure": true,
+          "figureDescription": "Table containing cost and expense data for Febrilife Company"
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2 (continued)",
+          "subNum": null,
+          "text": "[Table continued from page 1: Work in process 12/31/23: Tk 50,000; Finished goods 1/1/23: Tk 110,000; Finished goods 12/31/23: Tk 120,000; Direct labour: Tk 350,000; Production line maintenance salaries: Tk 35,000; Supplies expense for office: Tk 9,000; Factory machinery rent: Tk 30,000; Office utilities: Tk 45,000; Miscellaneous costs: Tk 24,000; Promotional expenses: Tk 30,000]",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Table continued from page 1"
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Aquafina a water bottle manufacturer has the following income statement for the month of January, 2025. \n[Table: Sales (Unit price Tk 30): Tk 150,000; Variable expenses: [blank]; Contribution margin: 120,000; Fixed expenses: 90,000; Net operating income: Tk 30,000] \n* The company determine the variable cost based on number of unit produced. \n\nInstructions: \na) Using the equation method, determine the overall break-even point for Patronus in sales volume. \nb) Determine the Margin of Safety in Tk and as a percentage of actual sales. \nc) The sales manager is convinced that a 10% reduction in the selling price will result in a 25% increase in the number of sold each month. Prepare two contribution format income statements, one under present operating conditions, and one as operations would appear after the proposed changes. Show both total and per unit data on your statements. \nd) Assume that through a more intense effort by the sales staff, PETRONU's sales increased by 5.8% the following year. By what percentage would you expect net operating income to increase? Use the degree of operating leverage to obtain your answer. \ne) Refer to the original data. The company's advertising agency thinks that a new package would help sales. The new package being proposed would increase packaging costs by $0.60 per unit. Assuming no other changes, how many units would have to be sold each month to earn a profit of $4,500?",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO-1 L-5",
+          "hasFigure": true,
+          "figureDescription": "Income statement table for Aquafina"
+        }
+      ]
+    }
+  ]
+}

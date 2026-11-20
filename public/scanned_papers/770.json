@@ -1,0 +1,87 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Spring 2026",
+    "courseCode": "SE-216",
+    "courseTitle": "Object Oriented Programming",
+    "sectionsAndTeachers": "Sections & Teachers: A-B (UKD), C-D (QFF), E-G (KM), H-J (SHN), K-L (RJM), M-N (TM), O (AZ)",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer-ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Illustrate the \"is a\" and \"has a\" relationships in OOP by constructing a short code example for each.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "You are managing the inventory for a warehouse that tracks boxes of fruit. You need to handle incoming shipments and damaged goods. Program a main() method that performs the following operations:\n1. Create an ArrayList called fruitStock and insert: Banana, Orange, Lychee, Mango, Apple.\n2. A new shipment arrives. From index 2 onwards, insert: Pear, Grape, Date.\n3. The warehouse manager realizes the Apple box is expired. Replace \"Apple\" with \"Rotten Apple\".\n4. The first three fruits from fruitStock list are loaded onto a delivery truck. Extract these three fruits, print them and then remove them from fruitStock.\n5. Check if the list contains \"Mango\". If it does, print its index; otherwise, print \"Out of Stock\".\n6. Display the first and last item in the fruitStock.\n7. Display the size of the fruitStock and then clear the fruitStock.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "A warehouse stores product names in a string array - products and their stock quantities in a parallel integer array - quantities. Build a Java program that attempts to look up a product at index and check its stock. Use nested try-catch blocks to handle the following cases:\n1. If the index is out of bounds, catch ArrayIndexOutOfBoundsException and display:\n   - \"Error: Product slot does not exist.\"\n   - If the index is valid, print \"Product found: <name>.\"\n2. Create a custom exception named OutOfStockException. Throw it if the quantity at that index is 0, displaying:\n   - \"Out of Stock: <name> is currently unavailable.\"\n   - If quantity is greater than 0, print: \"In stock. Units available: <quantity>.\"\n3. Always print \"=== Inventory check complete ===\" at the end.\nAll exceptions must be handled using a single pair of nested try-catch blocks - outer one for index out of bounds and inner one for product out of stock. Use the following hardcoded data -\nint index = 2;\nString[] products = {\"Keyboard\", \"Monitor\", \"Mouse\", \"Headset\"};\nint[] quantities = {15, 0, 8, -3};",
+          "displayMath": null,
+          "marks": "7",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "Program a Java package named \"test\" that contains a class Balance with a method show() to print a message.\nIn a separate package \"main\"; write another class Main that imports the \"test\" package, creates an object of Balance, and calls the show() method.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Draw a UML class diagram for a hospital management system that manages doctors and patients, based on the following requirements:\n- The system contains an abstract class Person with the attributes name (string) and age (integer), and an abstract method void displayInfo()\n- There are two subclasses: Doctor and Patient, both derived from Person.\n- The Doctor class contains:\n  - an additional attribute specialization (string) and\n  - maintains a list of assigned patients using an array Patient[].\n  - It also includes the methods void assignPatient(p: Patient) and int getPatientCount().\n- The Patient class contains the additional attributes patientId (string) and diagnosis (string).\nYour UML class diagram should clearly show classes, attributes, methods, constructors, access modifiers, inheritance and association relationship.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO-4 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Translate the following UML class diagram of a Bank Account System into Java code, implementing all classes, the interface, attributes, constructors, methods, and relationships shown.",
+          "displayMath": null,
+          "marks": "12",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "UML class diagram showing Customer, Transactionable (interface), Account (abstract), ServiceChargeable (interface), CurrentAccount, and SalaryAccount classes."
+        }
+      ]
+    }
+  ]
+}

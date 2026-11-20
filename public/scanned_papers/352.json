@@ -1,0 +1,72 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Midterm Examination, Spring 2026",
+    "courseCode": "0222- 111",
+    "courseTitle": "Emergence of Bangladesh",
+    "sectionsAndTeachers": "Section: A, B, C, D, E, F, G | Level-Term: L1-T2 | Teacher's Initial: NHA",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": "Answer all five questions.",
+    "instructions": "The figures in the right margin indicate the full marks and corresponding course outcomes."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1",
+          "subNum": null,
+          "text": "Narrate the theoretical interpretation of history as well as the significance of the periodization of history toward the development of historical incidents.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-1 C(4)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": null,
+          "text": "Explain the geographical location of Greater Bengal and the formation of this land from the ancient Janapada to present-day Bangladesh.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-1 C(2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": null,
+          "text": "On the basis of the arguments of linguists ( Dr. Md. Shahidullah and Suniti Kumar Chattergi- analyze the statement, \" Bengali literature started its journey during the period of Pala.\"",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-3 C(4)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4",
+          "subNum": null,
+          "text": "Construct the background of Islamization in Bengal as a popular religion.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-1 C(4)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q5",
+          "subNum": null,
+          "text": "Interpret 'Matsyanyayam' through a comparative analysis with a contemporary socio- political incident happened in Bangladesh.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-3 C(2)",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

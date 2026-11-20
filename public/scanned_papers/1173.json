@@ -1,0 +1,92 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Fall 2025",
+    "courseCode": "MAT101",
+    "courseTitle": "Mathematics I",
+    "sectionsAndTeachers": "Sections & Teachers: 45 (all) & AKA, DMMK, DK, HSA, NRA, AAR",
+    "time": "1 Hour 30 Mins",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Discuss the following terms with suitable example:\n(i) One-One Function.\n(ii) Surjective Function.",
+          "displayMath": null,
+          "marks": "02",
+          "clo": "CLO1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Compute the domain and range of the following function:",
+          "displayMath": "f(x) = 2 - \\ln(x)",
+          "marks": "03",
+          "clo": "CLO1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Given the piece-wise function $g(x)$:\nEstimate the continuity and differentiability of $g(x)$ at $x = 0$ and $x = 1$.",
+          "displayMath": "g(x) = \\begin{cases} 2 + x & \\text{when } x < 0 \\\\ x^2 + 2 & \\text{when } 0 \\le x \\le 1 \\\\ 2x + 1 & \\text{when } x > 1 \\end{cases}",
+          "marks": "05",
+          "clo": "CLO1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Derive the value of $\\frac{dy}{dx}$ for $y = \\tan \\{\\ln (\\sin (e^{x^2}))\\}$.",
+          "displayMath": null,
+          "marks": "04",
+          "clo": "CLO2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "An experimental drone taxi is designed to fly a specific curved path from DIU academic building-4 to a landing pad in academic building-1. The drone's progress is tracked by a central navigation beacon, which records its position using a sweep angle $\\theta$ (in radians). The distance, $S$, in kilometers, that the drone has traveled along its path is given by the function\nThe time, $t$, in minutes, taken to reach that point in its journey is given by the function\n$t = \\sin \\theta + 2$.\nDetermine the instantaneous velocity of the drone taxi, in kilometers per minute.",
+          "displayMath": "S = e^{\\ln(\\cos^{-1}(\\cos(10^\\theta)))}",
+          "marks": "04",
+          "clo": "CLO2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Calculate the $n^{th}$ derivative of $y = \\ln (a x + b)^k$.",
+          "displayMath": null,
+          "marks": "04",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "If $u(x, y) = \\ln (x^2 + y^2)$, then, derive the value of $\\frac{\\partial^2 u}{\\partial y^2} + \\frac{\\partial^2 u}{\\partial x^2}$.",
+          "displayMath": null,
+          "marks": "03",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

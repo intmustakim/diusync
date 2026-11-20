@@ -31,16 +31,19 @@ python process.py
 ```
 
 ### 3. Firebase Configuration
-Rename `.env.example` to `.env.local` and add your Firebase credentials:
+Copy `.env.example` to `.env.local` and add your Firebase credentials:
+```bash
+cp .env.example .env.local
 ```
-NEXT_PUBLIC_FIREBASE_API_KEY="AIzaSyDu7t3R60NaRu8rmTXvDV7uFAoMbvwDbr4"
-NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN="diusyncs.firebaseapp.com"
-NEXT_PUBLIC_FIREBASE_DATABASE_URL="https://diusyncs-default-rtdb.firebaseio.com"
-NEXT_PUBLIC_FIREBASE_PROJECT_ID="diusyncs"
-NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET="diusyncs.firebasestorage.app"
-NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID="46879778371"
-NEXT_PUBLIC_FIREBASE_APP_ID="1:46879778371:web:ecd8c518c1e905cffe96f6"
-NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID="G-2KMQT5J2TS"
+Configure your environment variables in `.env.local`:
+```env
+NEXT_PUBLIC_FIREBASE_API_KEY="your-api-key"
+NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN="your-app.firebaseapp.com"
+NEXT_PUBLIC_FIREBASE_DATABASE_URL="https://your-app-default-rtdb.firebaseio.com"
+NEXT_PUBLIC_FIREBASE_PROJECT_ID="your-project"
+NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET="your-app.firebasestorage.app"
+NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID="your-sender-id"
+NEXT_PUBLIC_FIREBASE_APP_ID="your-app-id"
 ```
 
 ## Security Rules (Firebase)

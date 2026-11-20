@@ -1,0 +1,132 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Examination, Summer 2026",
+    "courseCode": "CSE113",
+    "courseTitle": "Programming and Problem Solving",
+    "sectionsAndTeachers": "Level: 1 Term: 2 Batch: 71",
+    "time": "02:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Identify the errors in the following code? Explain the why they are erroneous.\n01 #include <stdio.h>\n02 #include <string.h>\n03 struct Student {\n04 char name[30];\n05 char branch[20];\n06 };\n07 void display(Struct Student s) {\n08 printf(\"Name: %s\\n\", s.name);\n09 printf(\"Branch: %s\\n\", s.branch);\n10 }\n11 void compareName(char a, char b[]) {\n12 if(strcmp(ab)==0)\n13 printf(\"Names are same\\n\");\n14 else\n15 printf(\"Names are different\\n\");\n16 }\n17 int main() {\n18 struct Student s;\n19 strcpy(s.name, \"Rahul\");\n20 strcpy(s.branch, \"CSE\");\n21 display('s');\n22 printf(\"Name length: %d\\n\", strLen(s.name));\n23 compareName(s.name, \"Rahul\");\n24 strcat(s.name, ' Kumar');\n25 printf(\"Updated Name: %s\\n\", s.name);\n26 return 0;\n27 }",
+          "displayMath": null,
+          "marks": "03",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Rewrite the code without any errors.",
+          "displayMath": null,
+          "marks": "03",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Generate the output of given codes as follows (write only the output segment in a box):\n#include <stdio.h>\nint add(int *x, int *y){\n*x = *x + *y;\nreturn *x;\n}\nvoid string(char a[]){\na[1] = 'l';\nprintf(\"%s\\n\", a);\n}\nint main(){\nint a = 4, b = 7;\nadd(&b, &a);\nprintf(\"The result is %d\\n\", b);\nchar s[10] = \"diucse\", t[10]=\"acmlab\";\nstring(s);\nstring(t);\nreturn 0;\n}",
+          "displayMath": null,
+          "marks": "03",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "#include <stdio.h>\nvoid pattern(int n, char c){\nif(n == 0)\nreturn;\nprintf(\"%c%d\\n\", c, n);\npattern(n - 1, c + 1);\nprintf(\"%c%d\\n\", c, n);\n}\nint main(){\npattern(3, 'A');\nreturn 0;\n}",
+          "displayMath": null,
+          "marks": "03",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "e",
+          "text": "#include <stdio.h>\nint sum(int a[], int n){\nif(n == 0)\nreturn 0;\nint result = a[n-1] + sum(a, n-1);\nprintf(\"%d + previous = %d\\n\", a[n-1], result);\nreturn result;\n}\nint main(){\nint arr[] = {2, 4, 6};\nprintf(\"Total = %d\\n\", sum(arr, 3));\nreturn 0;\n}",
+          "displayMath": null,
+          "marks": "03",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Write a C program that uses a recursive function to calculate the sum of all elements in a given integer array. The final total must be displayed inside the main function.\nInput:\n- The first line contains an integer n, the number of elements.\n- The second line contains n space-separated integers.\nOutput:\n- Print a single integer representing the total sum of the array elements.",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 3,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Write a C program to identify the boundary elements of matrix and compute the sum of those elements.\nInput:\n- The first line contains two integers r and c.\n- Next r lines each contain c integers.\nOutput:\n- Print the sum of the boundary elements.",
+          "displayMath": null,
+          "marks": "05",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "You are given a string consisting of lowercase English letters. Write a C program to identify and display the first non-repeating character in the string. If the string does not contain any non-repeating character, display \"No unique character\".\nInput:\n- A single string S consisting of lowercase English letters (a-z) only.\n- The string contains no spaces.\nOutput:\n- If the string contains a non-repeating character, print: First non-repeating character: <character>\n- Otherwise, print: No unique character",
+          "displayMath": null,
+          "marks": "05",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "d",
+          "text": "Implement a C program to determine whether a given string is a palindrome or not palindrome. [Note: A palindrome is a string that reads the same forward and backward. For example, level, and racecar are palindromes.]\nInput:\n- A single string S consisting of lowercase English letters (a-z) only.\n- The string contains no spaces.\nOutput:\n- If the string is a palindrome, then print \"Palindrome\" otherwise \"Not Palindrome\"",
+          "displayMath": null,
+          "marks": "05",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "e",
+          "text": "Write a C program to process a collection of employee records, calculate the average salary of all employees, identify and display the employees whose salaries are higher than the calculated average.\nInput:\n- First line contains integer n.\n- Next n lines contain: ID <> Name <> Salary\nOutput:\n- Print the average salary.\n- Print the names of employees earning above the average.",
+          "displayMath": null,
+          "marks": "05",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

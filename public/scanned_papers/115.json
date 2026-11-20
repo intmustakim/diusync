@@ -1,0 +1,92 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Summer- 2026",
+    "courseCode": "SE 312",
+    "courseTitle": "Software Quality Assurance & Testing",
+    "sectionsAndTeachers": "Sections & Teachers: (A-B, SA) (C-AUA) (D-E-QFF) (F, AJE) (G,FM) (H,I,J-SIM)",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "A university library allows students to borrow books under the following conditions:\n• A student can borrow a maximum of 5 books.\n• Books already issued cannot be borrowed again.\n• Students with overdue books cannot borrow new books.\n• Only active student accounts are allowed to borrow books.\n• Borrowing is valid for 14 days.\nIllustrate Five (5) test cases to verify the book borrowing system.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Code-1\n#include <stdio.h>\n\nint calculateTotal(int marks) {\n1. int i, total = 0;\n2. for(i = 1; i <= marks; i++)\n3. {\n4. total = total + i;\n5. }\n6. return total;\n7. }\n\nint main() {\n1. int marks, totalMarks;\n2. printf(\"Enter a positive number: \");\n3. scanf(\"%d\", &marks);\n4. if(marks <= 0)\n5. {\n6. printf(\"Invalid Input\\n\");",
+          "displayMath": null,
+          "marks": "4+4",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "b (continued)",
+          "text": "7. }\n8. else\n9. {\n10. totalMarks = calculateTotal(marks);\n11. if(totalMarks >= 100)\n12. printf(\"Excellent\\n\");\n13. else if(totalMarks >= 50)\n14. printf(\"Good\\n\");\n15. else\n16. printf(\"Needs Improvement\\n\");\n17. printf(\"Total = %d\\n\", totalMarks);\n18. }\n19. printf(\"Program Completed\\n\");\n20. return 0;\n21. }\n\nFrom Code-1,\na. Draw the Control Flow Graph (CFG) for the given program.\nb. Determine any two independent paths.\n\nCode-2\n#include <stdio.h>\nint main()\n{\n1. int score, choice;\n2. scanf(\"%d\", &score);\n3. scanf(\"%d\", &choice);\n4. while(score > 0)\n5. {\n6. if(score >= 80)\n7. printf(\"A\\n\");\n8. else if(score >= 50)\n9. printf(\"B\\n\");\n10. else\n11. printf(\"C\\n\");\n12. switch(choice)\n13. {\n14. case 1:\n15. printf(\"Red\\n\");\n16. break;\n17. case 2:\n18. printf(\"Blue\\n\");\n19. break;",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 3,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "20. case 3:\n21. printf(\"Green\\n\");\n22. break;\n23. case 4:\n24. printf(\"Yellow\\n\");\n25. break;\n26. case 5:\n27. printf(\"Black\\n\");\n28. break;\n29. default:\n30. printf(\"Invalid\\n\");\n31. }\n32. score -= 25;\n33. }\n34. return 0;\n35. }\n\nc. Calculate the Cyclomatic Complexity of the program from Code-2. Do not need to draw the CFG.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c (continued)",
+          "text": "While testing an Online Banking System, a tester discovers that users cannot transfer money when the transfer amount contains decimal values (e.g., 1000.50). The tester reports the defect, the developer fixes it, and the tester successfully verifies the fix.\nI. Draw a simple Bug Life Cycle diagram to illustrate the process followed in this scenario.\nII. Why was the bug Reopened after it had been marked as Resolved?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "#include <stdio.h>\nvoid process(int age, int marks, int attendance) {\nif (age >= 18 && attendance >= 75)\nprintf(\"Eligible\\n\");\nelse\nprintf(\"Not Eligible\\n\");\nif (marks >= 80 || attendance >= 90)\nprintf(\"Scholarship\\n\");\nelse\nprintf(\"No Scholarship\\n\");\nprintf(\"Completed\\n\");\n}\n\nDesign the minimum number of test cases required to achieve 100% Statement Coverage, Branch Coverage, Decision Coverage, and Condition Coverage. For each coverage technique:\n> Create the minimum set of test cases.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO-4 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

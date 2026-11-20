@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Spring 2026",
+    "courseCode": "MAT101",
+    "courseTitle": "Mathematics I",
+    "sectionsAndTeachers": "Sections & Teachers: 46(A-Q) & HSA, DK, AHB, RAR, MSIM",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Condition for a maximum point of a function.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CLO-1 L-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Conditions for critical point(s) and inflection point(s).",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CLO-1 L-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Compute the extremum value(s), by mentioning all the critical points of the polynomial function:",
+          "displayMath": "y = x^5 - 4x^4 + 4x^3",
+          "marks": "6+2=8",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Imagine you are writing a script to monitor a server's network usage. During an update, the download speed fluctuates according to the function $f(t) = 3 + 2t^2$ (in MB/s), where $t$ is the time in seconds. Interpret this rate function using a definite integral to find the exact total data (in Megabytes) downloaded during the first 15 seconds.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Evaluate the following Integrals by applying appropriate Integration techniques:",
+          "displayMath": "\\int \\frac{\\tan^{-1} x}{1+x^2} dx",
+          "marks": "3",
+          "clo": "CLO-2 L-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": null,
+          "displayMath": "\\int x^2 \\sin x dx",
+          "marks": "3",
+          "clo": "CLO-2 L-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": null,
+          "displayMath": "\\int_{0}^{\\pi} \\cos^4 x \\sin^8 x dx",
+          "marks": "4",
+          "clo": "CLO-2 L-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "d",
+          "text": null,
+          "displayMath": "\\int_{1}^{2} \\int_{x^2}^{2x} (4y - 2x) dy dx",
+          "marks": "5",
+          "clo": "CLO-2 L-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Assume you are programming a 2D space simulation. A planet is centered at the origin (0, 0), and a satellite's elliptical orbit is defined by the equation $\\frac{x^2}{9} + \\frac{y^2}{4} = 1$. To define the simulation's rendering bounds, the engine must calculate the enclosed space. Using integration, compute the exact area bounded by tis orbit.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO-3 L-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Calculate the area of the enclosed by the curve $y = x^2$ and the $x$-axis evaluating the limit from $x = -3$ to $x = 3$ with proper justification.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-3 L-4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Final Examination Spring 2026",
+    "courseCode": "0512-1305",
+    "courseTitle": "Animal and Human Physiology",
+    "sectionsAndTeachers": "Level and Term: L-1, T-3 | Section: 252 (A+B) | Course Teacher Initials: KMH & AR",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define the digestive system. Enumerate the major organs of the human digestive system and describe their respective functions.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO3, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Classify digestive enzymes with suitable examples. Discuss the biotechnological applications of digestive enzymes.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO1, PLO7, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Illustrate the processes of carbohydrate digestion and absorption in mammals.",
+          "displayMath": null,
+          "marks": "4.5",
+          "clo": "CLO1, PLO1, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Enlist the key enzymes involved in fat digestion. Explain the role of bile in fat digestion.",
+          "displayMath": null,
+          "marks": "3.5",
+          "clo": "CLO3, PLO2, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Categorize the physiology of the male and female reproductive systems. Illustrate, with a diagram, the hormonal control in males.",
+          "displayMath": null,
+          "marks": "4.5",
+          "clo": "CLO2, PLO1, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Explain the physiology of puberty in males and females. List the factors affecting the onset of puberty.",
+          "displayMath": null,
+          "marks": "3.5",
+          "clo": "CLO4, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Enlist the major endocrine and exocrine glands in humans, providing suitable examples.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO1, PLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Discuss the sex hormones in human males and females, and state their respective functions.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO1, PLO1, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Briefly discuss the central and peripheral nervous systems in humans.",
+          "displayMath": null,
+          "marks": "5.0",
+          "clo": "CLO5, PLO1, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Write a short note on \"neuron\".",
+          "displayMath": null,
+          "marks": "3.0",
+          "clo": "CLO1, PLO2, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

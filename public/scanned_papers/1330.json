@@ -1,0 +1,72 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": null,
+    "examTitle": "Quiz(Summer-2026)",
+    "courseCode": "MAT 101",
+    "courseTitle": "Mathematics I",
+    "sectionsAndTeachers": "Section: 24-A",
+    "time": "30 min",
+    "marks": "15 Marks",
+    "answerAll": "Answer all the following questions",
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "i",
+          "text": "Compute the derivative ($\\frac{dy}{dx}$) of the following function: $y = 2 \\cos x - 3e^{4x} + 5$",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "ii",
+          "text": "Compute the derivative ($\\frac{dy}{dx}$) of the following function: $y = x^{\\sin x}$",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "iii",
+          "text": "Compute the derivative ($\\frac{dy}{dx}$) of the following function: $y = \\frac{\\sec x}{1+x^2}$",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "iv",
+          "text": "Compute the derivative ($\\frac{dy}{dx}$) of the following function: $y = \\sqrt{\\ln \\ln(\\sin x^3)}$",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Find the maxima and minima of the function $y = 2x^3 - 21x^2 + 36x - 20$",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

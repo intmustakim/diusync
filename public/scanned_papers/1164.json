@@ -1,0 +1,77 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Summer 2026",
+    "courseCode": "SE323",
+    "courseTitle": "Software Architecture & Design",
+    "sectionsAndTeachers": "Sections & Teachers: AE (A-D, J), ST (E-F), HT (G-H), MSN (I)",
+    "time": "1 Hour 30 Mins",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "The healthcare authority wants to ensure loose coupling among participating organizations. Visualize an appropriate broker architecture for the SHCS system. To generate the diagram, clearly identify the following and also explain the communication flow that helps to obtain smooth service:\n• Clients\n• Client side proxy\n• Broker\n• Servers/Services\n• Server-side proxy",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Explain how the broker architecture supports scalability and independent service evolution. And also, to justify this, consider the \"AI Disease Prediction\" service. Here you can present a diagram to show the alignment of this service with the answer of 1(a).",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Illustrate the differences between \"client-server\" and \"shared DB\" structures. You have to consider the following criteria while providing examples to justify the differences of the mentioned structures:\nCase 1. A hospital request for ambulance service.\nCase 2. The laboratory module works to store test results or medical data, and the billing module works to prepare bills for the patients, where both of these modules can view or retrieve the records stored in patientRecords.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "The development team reports the following concerns regarding SHCS:\n• Doctors complain about slow response during peak hours.\n• Developers struggle to understand module dependencies.\n• System administrators need a deployment strategy for regional hospitals.\n• Stakeholders want to understand how emergency patient admission is processed.\nFor each concern, determine the most appropriate view of the 4+1 View Model and justify your selection.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "The SHCS system follows a four-layered architecture.\nCase 1: A patient requests laboratory test results to see the report.\nFor this case:\n1. Analyze the situation and discover how this situation supports or does not support architectural anti-patterns with proper justification. Here you may apply the 80%-20% rule for identification.\n2. Provide a solution that allows you to reduce the impacts raised by anti-patterns with the concept of layer bridging.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

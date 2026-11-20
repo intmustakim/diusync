@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Final Examination Fall 2025",
+    "courseCode": "0512-1305",
+    "courseTitle": "Animal and Human Physiology",
+    "sectionsAndTeachers": "Level and Term: L-1, T-3, Section: 251 (A+B), Course Teacher Initials: KMH + DSR",
+    "time": "02 Hours",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": "Splitting any answer is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Compare osmoregulation in aquatic and marine environments.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO1, PLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Define digestion. Illustrate the human digestive system with a labeled diagram.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO3, PLO2, C2",
+          "hasFigure": true,
+          "figureDescription": "labeled diagram of human digestive system"
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Briefly discuss the types and functions of carbohydrase, protease, lipase, and nuclease enzymes.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO5, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Explain the physiology of carbohydrate digestion and absorption.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO1, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Illustrate the journey of proteins from digestion to metabolism.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO2, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Briefly discuss the roles and functions of sex hormones in males and females.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO3, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Compare and contrast the major endocrine and exocrine glands in humans.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO1, PLO2, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "List the hormones secreted by the hypothalamus & the anterior and posterior pituitary glands, and mention their major functions.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO3, PLO2, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Mention the main components of nervous system. Draw and label a neuron.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO2, PLO2, C3",
+          "hasFigure": true,
+          "figureDescription": "labeled diagram of a neuron"
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Compare the nervous system and the endocrine system with respect to their modes of communication with target cells.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO2, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

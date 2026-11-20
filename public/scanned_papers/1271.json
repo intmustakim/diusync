@@ -1,0 +1,87 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Mid-Term Examination, Fall 2025",
+    "courseCode": "STA 101",
+    "courseTitle": "Statistics and Probability",
+    "sectionsAndTeachers": "Level: 3 Term: 1 Batch: 65",
+    "time": "01:30 Hrs",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "List all level of measurement with appropriate example.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "A data scientist wanted to study the income distribution among families in a metropolitan city. To collect the data, the researcher personally surveyed 200 households using a structured questionnaire, asking about their monthly income. Most families earned between $2,000 and $5,000 per month, but a few business tycoons reported incomes above $100,000 per month. Clarify is the data collected source primary or secondary? Explain which measure of central tendency is most appropriate in this case? Interpret if the researcher surveyed only the 200 households, would the calculated mean or median be a statistic or a parameter?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Customer satisfaction ratings collected from a survey on a 5-point Likert scale. Like 1 for Very Dissatisfied, 2 for Dissatisfied, 3 for Neutral, 4 for Satisfied and 5 for Very Satisfied. The observations are 3, 4, 4, 2, 5, 4, 3, 3, 5, 4, 2, 3, 4, 5, 5, 1, 3, 4, 2, 3, 5, 4, 3, 2, 5, 3, 4, 5, 1.\ni. Draw an appropriate graph from the above data.\nii. Calculate Median from the above data if possible, if not then why?",
+          "displayMath": null,
+          "marks": "3+2",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "A researcher wanted to study the monthly expenditure of students in a local school to understand their spending patterns. The researcher surveyed students and recorded the following amounts (in Taka):\n7,500, 5,000, 12,000, 8,500, 30,000, 5,500, 9,500, 6,500, 4,000, 11,000, 7,000, 12,500, 10,000, 4,500, 11,500, 40,000, 8,000, 9,000, 10,500, 6,000.\ni. Draw Boxplot from the above data and detect outliers if any.\nii. Explore how much the mean differ after trimming outliers.",
+          "displayMath": null,
+          "marks": "4+1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "A school researcher wanted to examine whether the number of hours students' study hours per day affects their test scores (out of 100). The researcher collected data from 8 students in a class.\n| Study Hours | 8 | 10 | 7 | 9 | 6 | 11 | 5 | 12 |\n| Test Score | 75 | 82 | 68 | 78 | 65 | 85 | 60 | 90 |\n\ni. Compare which variable is more consistent?\nii. Examine the shape of study hour by calculating skewness and kurtosis.\niii. Corelate the two variables and identify the direction and strength of the relationship",
+          "displayMath": null,
+          "marks": "4+3+3",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "Table containing study hours and test scores"
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "Formula",
+          "subNum": null,
+          "text": "Measures of Central Tendency\nMean\n$A.M = \\bar{x} = \\frac{x_1+x_2+\\dots+x_n}{n}$\n$W.M = \\bar{x} = \\frac{w_1x_1+w_2x_2+\\dots+w_nx_n}{w_1+w_2+\\dots+w_n}$\n$G.M = \\bar{x} = ((x_1.x_2.x_3 \\dots x_n))^{1/n}$\n$H.M = \\frac{n}{\\frac{1}{x_1}+\\frac{1}{x_2}+\\dots+\\frac{1}{x_n}}$\nMedian\nIf \"n\" is odd, $M_e = X_{(n+1)/2}$\nIf \"n\" is even, $M_e = \\frac{1}{2} (X_{n/2} + X_{n/2+1})$\n\nMeasure of Dispersion\n$Range = X_{max} - X_{min}$\n$Mean Deviation, M.D = \\frac{\\sum_{i=1}^{n} |x_i-\\bar{x}|}{n}$\n$Population variance \\sigma^2 = \\frac{\\sum_{i=1}^{N} (X_i-\\mu)^2}{N}$\n$Population standard deviation, \\sqrt{\\sigma^2}$\n$Sample variance s^2 = \\frac{\\sum_{i=1}^{n} (X_i-\\bar{X})^2}{n-1}$\n$Population standard deviation, \\sqrt{s^2}$\n$Coefficient of variation for population, C.V = \\frac{\\sigma}{\\mu} \\times 100$\n$Coefficient of variation for sample, C.V = \\frac{s}{\\bar{x}} \\times 100$\n\nMeasures of Location\nQuartile $Q_i = \\frac{i \\times n}{4}$\nDeciles $D_i = \\frac{i \\times n}{10}$\nPercentile $P_i = \\frac{i \\times n}{100}$\nInner fence: $Q_1 - 1.5 \\times IQR$ & $Q_3 + 1.5 \\times IQR$\nOuter fence: $Q_1 - 3 \\times IQR$ & $Q_3 + 3 \\times IQR$\n\nShape of the distribution\nCoefficient of Skewness, $Sk = \\frac{3 \\times (Mean-Median)}{Standard deviation}$\nKurtosis $\\beta_2 = \\frac{\\mu_4}{\\mu_2^2}$\n\nCorrelation Analysis\nCorrelation Coefficient:\n$r = \\frac{\\sum_{i=1}^{n} (X_i - \\bar{X})(Y_i - \\bar{Y})}{\\sqrt{\\sum_{i=1}^{n} (X_i - \\bar{X})^2 \\sum_{i=1}^{n} (Y_i - \\bar{Y})^2}}$\nor,\n$r = \\frac{N\\sum xy - (\\sum x)(\\sum y)}{\\sqrt{[N\\sum x^2 - (\\sum x)^2][N\\sum y^2 - (\\sum y)^2]}}$",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

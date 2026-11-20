@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Final Examination, Spring – 2025",
+    "courseCode": "0541-211",
+    "courseTitle": "Coordinate Geometry and vector analysis",
+    "sectionsAndTeachers": "Section: A, B, C, D, E; Level-Term: L1-T1; Teacher’s Initial: IJM",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "[Notes: Answer all the Questions]",
+    "instructions": "Exam Date: June 19, 2025"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1.",
+          "subNum": "a",
+          "text": "Define a vector field and explain its significance in electrical engineering, particularly in electromagnetic field analysis.",
+          "displayMath": null,
+          "marks": "02",
+          "clo": "CO3 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1.",
+          "subNum": "b",
+          "text": "Compute the value of the constants $\\alpha, \\beta$ and $\\gamma$ so that $V = (-4x - 3y + \\alpha z) \\mathbf{i} + (\\beta x + 3y + 5z) \\mathbf{j} + (4x + \\gamma y + 3z) \\mathbf{k}$ is irrotational.",
+          "displayMath": null,
+          "marks": "03",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2.",
+          "subNum": "a",
+          "text": "Develop a unit normal vector to the surface of $\\mathbf{A} = 2i - 6j - 3k$ and $\\mathbf{B} = 4i + 3j - k$",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "CO2 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2.",
+          "subNum": "b",
+          "text": "Construct the directional derivative of $\\phi = 4xz^2 - 3x^2y^2z$ at $(2, -1, 2)$ in the direction $2i - 3j + 6k$.",
+          "displayMath": null,
+          "marks": "03",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3.",
+          "subNum": "a",
+          "text": "If $\\mathbf{A} = 5t^2 \\mathbf{i} + t^2 \\mathbf{j} - t^3 \\mathbf{k}$ $\\mathbf{B} = \\sin t \\mathbf{i} - \\cos t \\mathbf{j}$ Differentiate (1) $d/dt(\\mathbf{A} \\cdot \\mathbf{B})$ (2) $d/dt(\\mathbf{A} \\times \\mathbf{B})$ (3) $d/dt(\\mathbf{A} \\cdot \\mathbf{A})$",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "CO-2 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3.",
+          "subNum": "b",
+          "text": "The acceleration $\\mathbf{a}$ of a particle at any time $t \\ge 0$ is given by $\\mathbf{a} = e^{-t} \\mathbf{i} - 6(1 + t) \\mathbf{j} + 3 \\sin t \\mathbf{k}$ if the velocity $\\mathbf{v}$ and displacement $\\mathbf{r}$ are zero at $t = 0$, Express $\\mathbf{v}$ and $\\mathbf{r}$ at any time $t$.",
+          "displayMath": null,
+          "marks": "05",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4.",
+          "subNum": "a",
+          "text": "Interpret 1. $\\int_0^{\\pi/2} (3 \\sin u \\mathbf{i} + 2 \\cos u \\mathbf{j}) du$ 2. $\\int \\{(3t^2 - t) \\mathbf{i} + (2 - 6t) \\mathbf{j} - \\frac{1}{e^t + e^{-t}} \\mathbf{k}\\} dt$",
+          "displayMath": null,
+          "marks": "04",
+          "clo": "CO-2 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4.",
+          "subNum": "b",
+          "text": "A Particle moves along a curve whose parametric equations are $x = \\ln t^2, y = 2 \\cos 3t, z = 2 \\sin 3t$, where $t$ is the time. (a) Determine its velocity and acceleration at any time $t$ (b) find the magnitude of velocity and acceleration at $t = 1$",
+          "displayMath": null,
+          "marks": "05",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q5.",
+          "subNum": "a",
+          "text": "Suppose $\\mathbf{A} = \\mathbf{i} - 2\\mathbf{j} - 3\\mathbf{k}, \\mathbf{B} = 2\\mathbf{i} + \\mathbf{j} - \\mathbf{k}, \\mathbf{C} = \\mathbf{i} + 3\\mathbf{j} - 2\\mathbf{k}$. Calculate the volume of the parallelepiped whose sides are denoted by the three vectors $\\mathbf{A}, \\mathbf{B}$ and $\\mathbf{C}$.",
+          "displayMath": null,
+          "marks": "04",
+          "clo": "CO-3 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q5.",
+          "subNum": "b",
+          "text": "Suppose $\\mathbf{F} = -3x^2 \\mathbf{i} + 5xy \\mathbf{j}$ and $C$ be the curve $y = 2x^2$ in the $xy$ plane Compute the line integral $\\int \\mathbf{F} \\cdot d\\mathbf{r}$ (along curve $C$) from $P_1(0,0)$ to $P_2(1,2)$.",
+          "displayMath": null,
+          "marks": "04",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

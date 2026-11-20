@@ -1,0 +1,172 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Statistics I",
+    "courseCode": "STA101",
+    "courseTitle": "Statistics I",
+    "sectionsAndTeachers": "Batch: 44 Section: F Course Instructor: Aman Ullah Aman",
+    "time": "Not specified",
+    "marks": "15",
+    "answerAll": "Not specified",
+    "instructions": "For each of the following variables, identify whether it is Qualitative or Quantitative. If quantitative, specify whether it is Discrete or Continuous. Also identify the Scale of Measurement (Nominal, Ordinal, Interval, or Ratio)."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1",
+          "subNum": null,
+          "text": "For each of the following variables, identify whether it is Qualitative or Quantitative. If quantitative, specify whether it is Discrete or Continuous. Also identify the Scale of Measurement (Nominal, Ordinal, Interval, or Ratio).",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1",
+          "subNum": "a",
+          "text": "Brand of graphics card installed in a computer.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1",
+          "subNum": "b",
+          "text": "Number of files stored in a folder.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1",
+          "subNum": "c",
+          "text": "Battery voltage of a laptop, measured in volts.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1",
+          "subNum": "d",
+          "text": "Encryption method used to secure a database.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1",
+          "subNum": "e",
+          "text": "Network signal strength, measured in decibels (dBm).",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": null,
+          "text": "For each scenario, identify the Population, the Sample, and whether the reported numerical value is a Parameter or Statistic.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "a",
+          "text": "A university calculates the average monthly internet usage of all 2,000 SWE students and obtains 45 GB.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "b",
+          "text": "A researcher selects 80 software developers from a population of 600 developers and finds that 35% use Linux as their primary operating system.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "c",
+          "text": "A company has 400 servers. An engineer inspects 50 randomly selected servers and finds that 8% have hardware faults.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": null,
+          "text": "A software company surveyed 30 randomly selected users about their preferred type of software license. Each user selected one category. The recorded responses were: Open Source, Commercial, Freeware, Open Source, Subscription, Commercial, Open Source, Freeware, Subscription, Commercial, Open Source, Subscription, Freeware, Commercial, Open Source, Commercial, Freeware, Open Source, Subscription, Commercial, Freeware, Open Source, Commercial, Subscription, Open Source, Commercial, Freeware, Subscription, Open Source, Commercial. Using the given data, answer the following questions.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": "a",
+          "text": "Construct a frequency distribution table showing the five categories and their frequencies.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": "b",
+          "text": "Extend the table to include the relative frequency and percentage frequency for each category.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": "c",
+          "text": "Draw a bar chart representing the frequency of each category.",
+          "displayMath": null,
+          "marks": "1.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": "d",
+          "text": "Draw a pie chart representing the percentage distribution of the five categories.",
+          "displayMath": null,
+          "marks": "1.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

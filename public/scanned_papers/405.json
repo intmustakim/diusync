@@ -1,0 +1,107 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Quiz 1",
+    "courseCode": "CSE-232",
+    "courseTitle": "Microprocessor and Micro-controller",
+    "sectionsAndTeachers": "Sec: A & J, Teacher: Aliza Ahmed Khan",
+    "time": "Not specified",
+    "marks": "10+5",
+    "answerAll": "Not specified",
+    "instructions": "Chapter 1 (Intel Microprocessor Evolution history), Chapter 2 (Internal Architecture of 8086 Microprocessor)"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Explain the role of the Bus Interface Unit (BIU) and Execution Unit (EU) in the internal architecture of the 8086 microprocessor.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "The value of Code Segment (CS) Register is $4042H$ and the value of different offsets is as follows: $IP: 0580H$, $DI: 4247H$. Calculate the effective address of the memory location pointed by the CS register.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "What is the function of the Instruction Queue in the 8086?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "What is Super Scaler Technology? Why Pentium is called superscaler?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Differentiate between 80486 and Pentium 4.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "During program execution, the Execution Unit (EU) is processing a MUL instruction, while the Bus Interface Unit (BIU) continues fetching new instructions from memory. Explain how both units work simultaneously in this situation. What would happen if the instruction queue becomes empty before the EU finishes its operation? How does this affect the overall performance of the 8086?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "The data segment (DS) is $0FFFH$, and the offset is $0020H$. 1. Calculate the physical address. 2. Does it exceed 1MB of addressable memory? Why or why not? 3. Explain how the BIU prevents addressing beyond 20-bit physical limits.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "What is CISC and RISC? Explain the features of 8088 and Pentium microprocessor.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,179 @@
+/* ============================================================== */
+/* DEDICATED SCOPED STYLES: DIU Sync – Privacy Policy.html */
+/* Scoped under: .privacy-page */
+/* ============================================================== */
+
+/* privacy page */
+.privacy-page .ph {
+padding:15px 0 0
+}
+
+.privacy-page .ph h1 {
+font-family:"Bricolage Grotesque",Geist,sans-serif;font-weight:800;font-size:clamp(40px,9vw,84px);line-height:1;letter-spacing:-.045em;margin:16px 0 0
+}
+
+.privacy-page .ph p {
+color:var(--mut);margin-top:18px;max-width:58ch;font-size:16.5px
+}
+
+.privacy-page .ph .mt {
+margin-top:18px;font-size:13.5px;color:var(--mut)
+}
+
+.privacy-page .ey {
+display:inline-flex;align-items:center;gap:8px;color:var(--mut);font-size:14px
+}
+
+.privacy-page .sec {
+padding-top:56px
+}
+
+.privacy-page .g3 {
+display:grid;gap:12px
+}
+
+.privacy-page .cd {
+padding:22px;border:1px solid var(--bd);border-radius:18px;background:var(--card)
+}
+
+.privacy-page .ic {
+width:44px;height:44px;border-radius:12px;background:var(--sub);display:grid;place-items:center;flex:none
+}
+
+.privacy-page .cd .ic {
+margin-bottom:20px
+}
+
+.privacy-page .cd h3 {
+font-size:17px;font-weight:600;letter-spacing:-.02em;margin-bottom:6px
+}
+.privacy-page .cd p {
+color:var(--mut);font-size:14px
+}
+
+.privacy-page .sh2 {
+display:flex;align-items:center;gap:12px;margin-bottom:18px;font-family:"Bricolage Grotesque",Geist,sans-serif;font-weight:800;letter-spacing:-.04em;line-height:1.05;font-size:clamp(26px,5vw,36px)
+}
+
+.privacy-page .sh2 .ic {
+width:40px;height:40px;border-radius:11px;border:1px solid var(--bd)
+}
+
+.privacy-page .dl {
+display:grid;gap:36px;margin-top:56px
+}
+
+.privacy-page .toc {
+display:none
+}
+
+.privacy-page .doc {
+max-width:720px
+}
+
+.privacy-page .sx {
+padding-bottom:44px;margin-bottom:44px;border-bottom:1px solid var(--bd);scroll-margin-top:80px
+}
+
+.privacy-page .sx:last-child {
+border-bottom:0;margin-bottom:0
+}
+
+.privacy-page .sx p {
+margin:0 0 14px;line-height:1.75;font-size:15.5px;color:color-mix(in srgb,var(--fg) 76%,var(--bg))
+}
+
+.privacy-page .sx b {
+color:var(--fg);font-weight:600
+}
+
+.privacy-page .sx h4 {
+font-size:15px;font-weight:600;margin:22px 0 10px
+}
+
+.privacy-page .bl {
+list-style:none;padding:0;display:grid;gap:10px;margin:0 0 14px
+}
+
+.privacy-page .bl li {
+position:relative;padding-left:18px;font-size:15px;line-height:1.7;color:color-mix(in srgb,var(--fg) 76%,var(--bg))
+}
+
+.privacy-page .bl li:before {
+content:"";position:absolute;left:3px;top:.8em;width:5px;height:5px;border-radius:50%;background:var(--mut)
+}
+
+.privacy-page code {
+font:12.5px ui-monospace,Menlo,Consolas,monospace;padding:2px 7px;border-radius:6px;background:var(--sub);border:1px solid var(--bd);color:var(--fg)
+}
+
+.privacy-page .co {
+display:flex;gap:12px;margin-top:20px;padding:14px 16px;border:1px solid var(--bd);border-radius:12px;background:var(--sub);font-size:14px;line-height:1.6;color:var(--mut)
+}
+
+.privacy-page .co svg {
+width:18px;height:18px;margin-top:2px;flex:none;color:var(--fg)
+}
+
+.privacy-page .mg {
+display:flex;flex-direction:column;gap:14px;margin-top:20px;padding:16px 18px;border:1px solid var(--bd);border-radius:14px;background:var(--card)
+}
+
+.privacy-page .mg b {
+display:block;font-size:14.5px
+}
+.privacy-page .mg span {
+font-size:13.5px;color:var(--mut)
+}
+
+.privacy-page .mg .btn {
+height:40px;align-self:flex-start;font-size:14px
+}
+
+.privacy-page .bt {
+display:flex;flex-wrap:wrap;gap:10px;margin-top:8px
+}
+.privacy-page .bt .btn {
+height:44px
+}
+
+.privacy-page .u {
+color:var(--fg);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--bd)
+}
+
+@media(min-width:700px){.privacy-page .g3 {
+grid-template-columns:repeat(3,1fr)
+}
+.privacy-page .mg {
+flex-direction:row;align-items:center;justify-content:space-between
+}
+.privacy-page .mg .btn {
+align-self:auto
+}
+}
+@media(min-width:900px){.privacy-page .dl {
+grid-template-columns:220px 1fr;gap:56px
+}
+.privacy-page .toc {
+display:block;position:sticky;top:88px;align-self:start
+}
+.privacy-page .toc h4 {
+font-size:13px;color:var(--mut);font-weight:500;margin-bottom:10px
+}
+.privacy-page .toc a {
+display:block;padding:7px 0 7px 14px;border-left:2px solid var(--bd);color:var(--mut);font-size:14px;transition:color .15s,border-color .15s
+}
+.privacy-page .toc a:hover {
+color:var(--fg)
+}
+.privacy-page .toc a.on {
+color:var(--fg);border-color:var(--fg);font-weight:500
+}
+.privacy-page .ph {
+padding-top:15px
+}
+}
+@media(prefers-reduced-motion:reduce){.privacy-page * {
+transition:none!important;scroll-behavior:auto!important
+}
+}

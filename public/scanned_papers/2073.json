@@ -1,0 +1,167 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Information & Communication Engineering (ICE)",
+    "examTitle": "Mid-Term Exam, Semester: Fall 2026",
+    "courseCode": "ICE 1143",
+    "courseTitle": "Structured Programming",
+    "sectionsAndTeachers": "Section: A, Course Teacher: Md. Taslim Arefin (TA)",
+    "time": "90 minutes",
+    "marks": "25",
+    "answerAll": "Answer any four of the following questions including question no 5.",
+    "instructions": "The figures in the right margin indicate the full marks and corresponding course outcomes."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "State different properties of an Algorithm.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Write a C program which will reverse a 4-digit integer.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Illustrate a flowchart to check whether a number is divisible by 5 and 3 or 6.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Write a C program to read roll no and marks of three subjects and calculate the total, average and division. [Hint: 1st Division=80+, 2nd Division=70+, 3rd Division=60+, Pass=50+, Fail= less than 50.]",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Suppose you have three angles of a triangle. First check whether they form a valid triangle. If valid, classify it as acute-angled, right-angled, or obtuse-angled. Write a C program to solve the given conditions.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Determine the output of the following program:\nvoid main (void)\n{\nint x=10, y=10, z;\nchar b='B';\nz = x!=4 || y == 2 && b=66;\nprintf(\"z=%d\\n\", z);\n}",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CLO2, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "A bank approves a loan only when the applicant satisfies all of the following conditions:\n• Age is between 21 and 65 inclusive.\n• Monthly salary is at least Tk 30,000.\n• Work experience is at least 2 years.\n• If the salary is at least Tk 100,000, experience of 1 year is sufficient, provided the age condition is satisfied.\nWrite a C program to determine whether any loan will be approved or not.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "Illustrate a flowchart to determine a given year is leap year or not.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Determine the result of the following expression:\nint main() {\nint a=101;\nprintf(\" The value is: %c\",a);}",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CLO2, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Determine the output of the following program:\nvoid main() {\nint a = 20, b = 30;\nif (a == b);\nprintf(\"%d %d\\n\", a, b);\nprintf(\"Have a nice day\");}",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "4",
+          "subNum": "c",
+          "text": "Write a C program to find the eligibility of Scholarship of a student of ICE department. [To avail a full scholarship your GPA must be 3.90 or above and family income is 30K or less. To avail a 75% scholarship your GPA must be 3.75 or above and family income is 50K or less. To get a 50% scholarship your GPA must be 3.50. Otherwise you are not eligible]",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Determine the output of the following program:\n#include <stdio.h>\nint main()\n{\nint a = 10, b = 0;\nif (a > 0 && b < 0)\na++;\nelse if (a < 0 && b < 0)\na--;\nelse if (a < 0 && b > 0)\nb++;\nelse\nb--;\nprintf(\"%d\\n\", a + b);\n}",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Your goal is to create a futuristic café using automatic menu selection for the Lunch items. Write a C Program using switch case statement to solve it.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "c",
+          "text": "Determine the output of the following program:\nvoid main ()\n{\nint check=2;\nswitch(check)\n{\ncase 1: printf(\"D.W.Steyn\");\ncase 2: printf(\" M.G.Johnson\");\ncase 3: printf(\" Mashrafee Mortaza\");\ndefault: printf(\" Tamim Iqbal\");\ngetch();\n}",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

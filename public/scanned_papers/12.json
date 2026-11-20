@@ -1,0 +1,107 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computing and Information System",
+    "examTitle": "Final Examination, Summer-2026",
+    "courseCode": "CIS 331",
+    "courseTitle": "Introduction to Blockchain and Cryptocurrencies",
+    "sectionsAndTeachers": "Level: 3 Term: 2",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Explain the architecture of a blockchain. In your answer, describe the role of transactions/data, timestamp, previous-block hash, current hash, and the way blocks are linked. Explain how this structure supports a distributed and immutable ledger.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "What is cryptocurrency? Explain how cryptography supports secure digital value exchange. In your answer, describe the roles of public and private keys and explain why a cryptographic hash is useful for data-integrity verification.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Compare Proof of Work (PoW) and Proof of Stake (PoS) in terms of participant selection, resource use, incentives and security, and major performance or decentralization trade-offs. Briefly relate your discussion to the evolution from PoW to PoS.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "A blockchain introduces protocol rules that are incompatible with the old software. Some participants upgrade while others continue with the old rules, and two persistent chains are created. Identify the type of fork and analyze the sequence from protocol upgrade to chain split. Explain how this situation differs from a soft fork and mention two consequences for users or validators.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "A scholarship smart contract should release funds only after a student's eligibility is approved. Apply the three stages of a smart contract known as contract generation, contract release, and contract execution - to show how the process would work.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Study the following Solidity code and answer accordingly. Identify the pragma statement, contract declaration, state variable, and function. Then explain what happens to the blockchain state when setCount() is successfully executed.\n\npragma solidity ^0.8.0;\ncontract Counter {\n    uint public count;\n    function setCount(uint newCount) public {\n        count = newCount;\n    }\n}",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "A network of hospitals, diagnostic laboratories, and patients wants a tamper-evident history of medical records and verifiable patient consent while keeping sensitive medical data protected. Design a high-level blockchain-based solution. Show the main participants, what should be kept on-chain versus off-chain, and how access/verification would work.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "As part of the above design, specify four regulatory, legal, or security requirements that should be addressed before deployment and explain how the proposed system can respond to them. [You may consider data privacy, cybersecurity, accountability, or the conflict between immutability and the right to correct/delete data.]",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

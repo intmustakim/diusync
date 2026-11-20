@@ -1,0 +1,102 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Final Examination, Summer-2026",
+    "courseCode": "0714-323",
+    "courseTitle": "Digital Electronics",
+    "sectionsAndTeachers": "Section: A, B, C, D, E | Level-Term: L3-T1 | Teacher's Initial: DAS, BS",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer all the questions.",
+    "instructions": "[The number on the rightmost side of the question indicates the marks]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1",
+          "subNum": "a",
+          "text": "Derive the truth table and, hence, draw the corresponding logic diagram for a BCD-to-decimal decoder.",
+          "displayMath": null,
+          "marks": "6+5",
+          "clo": "CO3 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1",
+          "subNum": "b",
+          "text": "Implement the Boolean function, $F(A, B, C, D) = \\Sigma(0, 1, 3, 5, 13)$ using a multiplexer. Use A, B, and D as the selection lines of the multiplexer.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "a",
+          "text": "Implement the following Boolean functions using PLA $F_1 = A'B'C' + A'BC + AB'C' + ABC$ and $F_2 = A'B'C + A'BC' + AB'C' + ABC$",
+          "displayMath": null,
+          "marks": "5+3",
+          "clo": "CO3 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "b",
+          "text": "JK flip flop is called the refinement of SR flip flop- Justify the statement with a suitable explanation.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "(C4)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": "i",
+          "text": "Consider a synchronous sequential circuit consisting of two JK flip-flops, A and B, with a single input x. The input equations of the flip-flops are given below: $J_A = x, K_A = B', J_B = x$ and $K_B = A$. Draw the complete logic diagram of the sequential circuit.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO3 (C4)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": "ii",
+          "text": "Derive the state equations, construct the state table and draw the corresponding state diagram of the circuit.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4",
+          "subNum": "a",
+          "text": "Design a synchronous counter using T flip-flops that follows the counting sequence: 0, 1, 3, 4, 5, 7 and repeat.",
+          "displayMath": null,
+          "marks": "7+4",
+          "clo": "CO3 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4",
+          "subNum": "b",
+          "text": "Draw and explain the operation of a 3-bit right-shift register using D flip-flops.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

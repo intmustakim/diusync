@@ -1,0 +1,92 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Agriculture Sciences",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Final Examination - Summer 2026",
+    "courseCode": "0223-111",
+    "courseTitle": "Art of Living",
+    "sectionsAndTeachers": "Level-Term: L2-T1, Section: 252 (A, B, C), Teacher's Initial: MA",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": "Split answering is strictly prohibited. You may use color pens (except red), pencils, and relevant diagrams or drawings to support your answers."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Identify any five (05) essential skills required for success in the 21st century. Briefly explain how each skill can help a university student achieve academic, personal, and professional development.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO3, CLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "\"You never get a second chance to make a first impression.\" In the context of impression management, explain five (5) impression management strategies you would use to create a strong first impression and maintain a professional image.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO4, CLO2, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "What is mind mapping? Mention two (2) common uses of mind mapping. Draw a mind map illustrating the major aspects of \"Career Development in the Agricultural Sector.\" Briefly explain the main branches in your mind map.",
+          "displayMath": null,
+          "marks": "2+8",
+          "clo": "PLO2, CLO2, C1, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Mr. Anwar Hossain, a second-year university student, has recently started a fresh food business called Campus Cravings. Along with attending classes, laboratory work, assignments, examinations, and fulfilling family and social responsibilities, he finds it difficult to manage his time effectively. Analyze Anwar's situation and recommend two (2) appropriate time management strategies. Explain how each strategy can help improve his productivity and maintain a healthy work-life balance.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO6, CLO3, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "Explain why financial management is important for university students. Evaluate essential four financial habits that can help achieve long-term financial stability and wealth creation.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO6, CLO4, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "6",
+          "subNum": null,
+          "text": "Artificial Intelligence (AI) is transforming the way people learn and work. Analyze the impact of AI on the education and agricultural sectors. Additionally, briefly discuss any four (4) ethical concerns that should be considered when using AI responsibly.",
+          "displayMath": null,
+          "marks": "3+2",
+          "clo": "PLO1, CLO3, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "7",
+          "subNum": null,
+          "text": "\"The internet gives power to everyone—use it to spread truth, not harm.\" Despite increased awareness, cyberbullying continues to affect individuals' mental health, academic performance, and social relationships. Define cyberbullying, critically examine different types of cyberbullying with appropriate examples, and justify two (2) strategies to protect yourself and others from cyberbullying in online environments.",
+          "displayMath": null,
+          "marks": "1+2+2",
+          "clo": "PLO5, CLO4, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

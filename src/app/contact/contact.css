@@ -1,0 +1,294 @@
+/* ============================================================== */
+/* DEDICATED SCOPED STYLES: DIU Sync – Contact.html */
+/* Scoped under: .contact-page */
+/* ============================================================== */
+
+/* contact page */
+.contact-page .ph {
+padding:15px 0 0
+}
+
+.contact-page .ph h1 {
+font-family:"Bricolage Grotesque",Geist,sans-serif;font-weight:800;font-size:clamp(36px,8vw,76px);line-height:1.02;letter-spacing:-.045em;margin:16px 0 0
+}
+
+.contact-page .ph h1 span {
+display:block
+}
+.contact-page .ph h1 span+span {
+color:var(--mut)
+}
+
+.contact-page .ey {
+display:inline-flex;align-items:center;gap:8px;color:var(--mut);font-size:14px
+}
+
+.contact-page .ct {
+display:grid;gap:28px;margin-top:40px
+}
+
+.contact-page .fmw {
+order:-1
+}
+
+.contact-page .sd h2 {
+font:800 clamp(28px,5vw,36px)/1.05 "Bricolage Grotesque",Geist,sans-serif;letter-spacing:-.04em;margin:10px 0 10px
+}
+
+.contact-page .sd>p {
+color:var(--mut);max-width:42ch;margin-bottom:20px
+}
+
+.contact-page .stk {
+display:grid;gap:10px
+}
+
+.contact-page .cc2 {
+display:grid;grid-template-columns:44px 1fr;gap:14px;padding:18px;border:1px solid var(--bd);border-radius:18px;background:var(--card);transition:border-color .2s
+}
+
+.contact-page a.cc2:hover {
+border-color:var(--fg)
+}
+
+.contact-page .ic {
+width:44px;height:44px;border-radius:12px;background:var(--sub);display:grid;place-items:center;flex:none
+}
+
+.contact-page .cc2 h3 {
+display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:16.5px;font-weight:600;letter-spacing:-.02em;line-height:1.3
+}
+
+.contact-page .cc2 p {
+color:var(--mut);font-size:14px;margin-top:2px
+}
+
+.contact-page .tg {
+display:inline-flex;align-items:center;height:22px;padding:0 9px;border:1px solid var(--bd);border-radius:99px;background:var(--sub);font-size:12px;font-weight:500;color:var(--mut)
+}
+
+.contact-page .lk {
+display:flex;align-items:center;gap:10px;margin-top:10px;font-weight:600;font-size:14.5px;word-break:break-all
+}
+
+.contact-page .lk svg {
+width:15px;height:15px;color:var(--mut);flex:none
+}
+
+.contact-page .lk a:hover {
+text-decoration:underline;text-underline-offset:3px
+}
+
+.contact-page .lk button {
+border:1px solid var(--bd);background:none;border-radius:8px;width:30px;height:30px;display:grid;place-items:center;color:var(--mut)
+}
+.contact-page .lk button:hover {
+color:var(--fg);border-color:var(--fg)
+}
+
+.contact-page .so {
+padding:18px;border:1px solid var(--bd);border-radius:18px;background:var(--card)
+}
+
+.contact-page .so h3 {
+display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--mut);margin-bottom:14px
+}
+.contact-page .so h3 svg {
+width:18px;height:18px
+}
+
+.contact-page .so div {
+display:flex;gap:8px;flex-wrap:wrap
+}
+
+.contact-page .sc {
+display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px;border:1px solid var(--bd);border-radius:10px;font-size:14px;font-weight:500;transition:border-color .15s
+}
+.contact-page .sc:hover {
+border-color:var(--fg)
+}
+.contact-page .sc svg {
+width:14px;height:14px;color:var(--mut)
+}
+
+.contact-page .nl {
+padding:20px;border:1px solid var(--bd);border-radius:18px;background:var(--card)
+}
+
+.contact-page .nl .h {
+display:flex;align-items:center;gap:12px;margin-bottom:12px
+}
+.contact-page .nl .ic {
+width:40px;height:40px;border-radius:11px
+}
+
+.contact-page .nl h3 {
+font-size:16.5px;font-weight:600;letter-spacing:-.02em
+}
+.contact-page .nl p {
+color:var(--mut);font-size:14px
+}
+
+.contact-page .act {
+display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:14px;font-weight:600
+}
+.contact-page .act svg {
+width:16px;height:16px;transition:transform .15s
+}
+.contact-page .act:hover svg {
+transform:translateX(3px)
+}
+
+.contact-page .fm {
+padding:22px;border:1px solid var(--bd);border-radius:20px;background:var(--card)
+}
+
+.contact-page .fm .hd3 {
+display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:flex-start
+}
+
+.contact-page .fm h2 {
+font:800 clamp(26px,4.5vw,32px)/1.05 "Bricolage Grotesque",Geist,sans-serif;letter-spacing:-.04em
+}
+
+.contact-page .live {
+display:inline-flex;align-items:center;gap:8px;height:28px;padding:0 12px;border:1px solid var(--bd);border-radius:99px;background:var(--sub);font-size:12.5px;font-weight:500
+}
+
+.contact-page .live i {
+width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 20%,transparent)
+}
+
+.contact-page .fm .sub2 {
+color:var(--mut);font-size:14.5px;margin:8px 0 24px
+}
+
+.contact-page .fg2 {
+display:grid;gap:16px
+}
+
+.contact-page .fd>span {
+display:block;font-size:13.5px;font-weight:500;margin-bottom:7px
+}
+
+.contact-page .fd>span em {
+font-style:normal;color:var(--mut);font-weight:400
+}
+
+.contact-page .fd .fl {
+height:48px
+}
+
+.contact-page .fd.bad .fl, .contact-page .fd.bad .dz {
+border-color:#ef4444
+}
+
+.contact-page .fd select {
+appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:24px
+}
+
+.contact-page .fd .sl {
+position:relative
+}
+.contact-page .fd .sl>svg {
+position:absolute;right:14px;top:15px;pointer-events:none;color:var(--mut)
+}
+
+.contact-page .fl.ta {
+height:auto;align-items:flex-start;padding:0
+}
+.contact-page .fl.ta textarea {
+flex:1;min-height:140px;border:0;outline:0;background:none;resize:vertical;padding:13px 14px;color:var(--fg);font:inherit;line-height:1.55
+}
+
+.contact-page .er {
+display:none;align-items:center;gap:6px;margin-top:6px;font-size:13px;color:color-mix(in srgb,#ef4444 78%,var(--fg) 22%)
+}
+.contact-page .er svg {
+width:14px;height:14px
+}
+.contact-page .fd.bad .er {
+display:flex
+}
+
+.contact-page .dz {
+display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:28px 16px;border:1.5px dashed var(--fbd);border-radius:14px;background:var(--fld);cursor:pointer;transition:border-color .15s
+}
+
+.contact-page .dz:hover, .contact-page .dz.dr {
+border-color:var(--fg)
+}
+
+.contact-page .dz .ic {
+width:44px;height:44px;border:1px solid var(--bd);background:var(--card);margin-bottom:8px
+}
+
+.contact-page .dz b {
+font-size:14.5px;font-weight:600
+}
+.contact-page .dz small {
+color:var(--mut);font-size:13px
+}
+
+.contact-page .fc {
+display:none;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--bd);border-radius:12px;background:var(--sub);font-size:14px
+}
+.contact-page .fc.on {
+display:flex
+}
+
+.contact-page .fc span {
+flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap
+}
+.contact-page .fc small {
+color:var(--mut)
+}
+
+.contact-page .fc button {
+border:0;background:none;color:var(--mut);width:28px;height:28px;display:grid;place-items:center;border-radius:8px
+}
+.contact-page .fc button:hover {
+color:var(--fg);background:var(--bg)
+}
+
+.contact-page .sb {
+margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;gap:14px
+}
+.contact-page .sb .btn {
+height:48px;padding:0 22px
+}
+
+.contact-page .ok {
+display:none;align-items:center;gap:8px;font-size:14px;color:var(--mut)
+}
+.contact-page .ok.on {
+display:inline-flex
+}
+.contact-page .ok svg {
+width:18px;height:18px;color:var(--ok)
+}
+
+@media(min-width:700px){.contact-page .fm {
+padding:32px
+}
+.contact-page .fg2.two {
+grid-template-columns:1fr 1fr
+}
+.contact-page .fg2 .full {
+grid-column:1/-1
+}
+}
+@media(min-width:900px){.contact-page .ct {
+grid-template-columns:420px 1fr;gap:32px;align-items:start
+}
+.contact-page .fmw {
+order:0
+}
+.contact-page .ph {
+padding-top:15px
+}
+}
+@media(prefers-reduced-motion:reduce){.contact-page * {
+transition:none!important;scroll-behavior:auto!important
+}
+}

@@ -1,0 +1,67 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "FSIT",
+    "department": "Department of CIS",
+    "examTitle": "Quiz 01; Semester: Fall 2026",
+    "courseCode": null,
+    "courseTitle": "Discrete Mathematics",
+    "sectionsAndTeachers": "Section: 24A",
+    "time": "25 Minutes",
+    "marks": "15",
+    "answerAll": null,
+    "instructions": "Date: 11/10/2026"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Draw the graph : $C_6$, $K_4$, pseudograph Graph",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Find out the in degree and out Degree of the graph fig. a.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "A directed graph labeled Fig. a. with 6 vertices labeled 0, 1, 2, 3, 4, 5. Vertex 0 has edges to 3 and 4. Vertex 4 has a self-loop and an edge to 0. Vertex 1 has edges to 3 and 5. Vertex 3 has edges to 1, 2, and 5. Vertex 2 has a self-loop and an edge to 3. Vertex 5 has edges to 1 and 3."
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Represent the directed graph from fig.a using proper graph representation technique.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Prove the hand shaking theorem using an example.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

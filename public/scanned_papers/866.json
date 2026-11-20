@@ -1,0 +1,112 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Textile Engineering",
+    "examTitle": "Semester Final Examination, Semester: Spring-2025",
+    "courseCode": "0723-215",
+    "courseTitle": "Fabric Manufacturing I",
+    "sectionsAndTeachers": "Course Teacher: FH, Level-2, Term-1 (E1 & E2)",
+    "time": "2 hours.",
+    "marks": "40",
+    "answerAll": "Answer all the Questions.",
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "01",
+          "subNum": null,
+          "text": "Show the units of a slasher sizing machine with suitable sketch and explain the units.",
+          "displayMath": null,
+          "marks": "06",
+          "clo": "CO-2, PO-1, C/L-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "02",
+          "subNum": null,
+          "text": "Explain the sizing weaving curve and summarize the controlling points of sizing machine?",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "CO-2, PO-1, C/L-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "03",
+          "subNum": null,
+          "text": "Compare weaving and knitting & show the advantages of knitting over weaving.",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "CO-2, PO-1, C/L-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "04",
+          "subNum": null,
+          "text": "Measure the required (a) the weight of size material (b) size take up % (c) Count of sized yarn for a weaving factory for an order weight of sized beam is 92.5 lbs. and the Beam have 1250 yards yarn whose yarn count before sizing was 50 Ne, if total number of ends in the beam is 3500.",
+          "displayMath": null,
+          "marks": "06",
+          "clo": "CO-3, PO-2, C/L-5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "05",
+          "subNum": null,
+          "text": "Explain the characteristic of single jersey fabric and show its end uses.",
+          "displayMath": null,
+          "marks": "04",
+          "clo": "CO-2, PO-1, C/L-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "06",
+          "subNum": null,
+          "text": "Illustrate the knitting action of the latch needle with suitable sketch.",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "CO-2, PO-1, C/L-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "07",
+          "subNum": "a",
+          "text": "Calculate the production per shift in kg of a plain single jersey knitting machine of 32-inch diameter, 28 gauge, having 90 feeders and 2.80 mm stitch length produced by 36/1's and the machine operates in 24 RPM (Assume another parameter if necessary).",
+          "displayMath": null,
+          "marks": "03+02",
+          "clo": "CO-3, PO-2, C/L-5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "07",
+          "subNum": "b",
+          "text": "Calculate total number of needles of the machine from the above data.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO-3, PO-2, C/L-5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "08",
+          "subNum": null,
+          "text": "Interpret \"24 Guage\" and explain the needle specifications: Vota78.60G.02.",
+          "displayMath": null,
+          "marks": "04",
+          "clo": "CO-2, PO-1, C/L-2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

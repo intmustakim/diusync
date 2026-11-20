@@ -1,0 +1,92 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Fall 2024",
+    "courseCode": "SE 532",
+    "courseTitle": "Introduction to Robotics",
+    "sectionsAndTeachers": "Sections & Teachers: 40 (All); Md Hafizul Imran(HI); Masrufa Tasnim (MT); Md. Sefatullah (MS)",
+    "time": "1 Hour 30 Mins",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Explain the following terms: i. Resolution, ii. Photoconductive Effect",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-1 Level- 2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Are \"Accuracy\" and \"Precision\" of a sensor indicating the same characteristics? Explain your answers using necessary logic and diagrams if needed.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-1 Level- 2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Bangladesh is rapidly adopting automation and robotics in various sectors, including manufacturing, healthcare, and agriculture. As more industries in Bangladesh begin to rely on robots, it is crucial to ensure that these machines operate safely and ethically. Now, Agricultural robots are used to plant and harvest crops in rural areas of Bangladesh. Describe how the Three Laws help balance efficiency with the safety of farmers working alongside these robots?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-1 Level- 2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Consider a smart home system designed to enhance safety through the following functionalities: The system is equipped to detect temperature and presence of sunlight and by detecting these it automatically controls the lights, fans and ac inside the house. Additionally, the system is capable of detecting fire within the kitchen, issuing an alert in the event of a fire accident.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Express which sensors will be suitable to design the smart home system described in the given scenario. Provide a detailed description of their operational processes and underlying principles.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "If you want to turn on a RED light or LED when there is fire, how may you design the circuit for this part? Only prepare the circuit for the fire detection and red led alert system. Program the necessary Arduino code to develop this system.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "To make a robot which is mobile or moving, it is necessary to install motors and wheels. To measure the distance covered by the robot over a specific duration, an Encoder Sensor can be used. Given the following parameters: \n• The encoder provides 32 counts per revolution. \n• The installed wheel has a radius of 10 cm. \n• The encoder records 40 counts in 5 minutes. \nCalculate the distance the robot has traveled in 15 minutes if it has a uniform velocity.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Business and Entrepreneurship",
+    "department": "Department of Accounting",
+    "examTitle": "Final Examination",
+    "courseCode": "0311-212",
+    "courseTitle": "Microeconomics",
+    "sectionsAndTeachers": "Program: BBA in Accounting, Teachers' Initial: DSMR",
+    "time": "120 minutes",
+    "marks": "40",
+    "answerAll": "Answer the following questions:",
+    "instructions": "Semester: Summer-2026"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "The following table shows the demand and supply schedule for a product in a competitive market:",
+          "displayMath": "\\begin{array}{|l|l|l|} \\hline \\text{Price (Tk. per unit)} & \\text{Quantity Demanded} & \\text{Quantity Supplied} \\\\ \\hline 50 & 500 & 200 \\\\ \\hline 60 & 400 & 300 \\\\ \\hline 70 & 300 & 300 \\\\ \\hline 80 & 200 & 400 \\\\ \\hline \\end{array}",
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Construct the demand and supply curves and identify the equilibrium price and equilibrium quantity.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CLO2, Level 3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Identify the market equilibrium and disequilibrium situations shown in the table. Explain what happens when there is excess demand or excess supply.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CLO2, Level 3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "\"The knowledge of economics helps in making better business decisions\"-Analyze the statement in the context of the relationship between Accounting and Economics.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO3, Level 4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Analyze the concepts of elasticity of demand and cross elasticity of demand, and discuss how these concepts can help businesses in pricing and other decision-making. Use suitable examples to distinguish between substitutes and complementary goods.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO3, Level 4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "The following question relates to a market situation involving buyers, sellers, and firms. Answer the following: Explain the major characteristics of a perfectly competitive market. Do you think any market in Bangladesh can be considered close to a perfectly competitive market? Give a suitable example and justify your answer based on the characteristics of perfect competition.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CLO 1, Level 2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

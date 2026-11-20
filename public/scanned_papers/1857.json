@@ -1,0 +1,81 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Fall 2026",
+    "courseCode": "ENG-101",
+    "courseTitle": "English-I",
+    "sectionsAndTeachers": "Sections & Teachers: A-H (MA, JC).",
+    "time": null,
+    "marks": null,
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": []
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Select the right information from the passage to complete the flowchart below. Don't write MORE THAN ONE WORD AND/OR A NUMBER for each answer.\n\nDeveloping the Tourism New Zealand Website\n1999: A new tourism campaign was launched.\n↓\nTourism businesses were listed online by completing a basic (i)________, allowing even small providers to reach international visitors.\n↓\nThe quality of tourism services was maintained through independent evaluations based on quality standards, including each venture's impact on the (ii)________.\n↓\nAn interactive trip showcased places used in (iii)________, while driving routes were organised according to the season, distance and travel time.\n↓\nUsing a Travel Planner, tourists could bookmark attractions, view their selections on a (iv)________, and access suggested routes.\n↓\nAs a result of the website and tourism campaign, tourism expenditure rose by an average of (v)________ annually between 1999 and 2004.\n↓\nHowever, People generally consider New Zealand as a safe country with a dependable (vi)________ system.",
+          "displayMath": null,
+          "marks": "6x0.5=3",
+          "clo": "CLO-3 Level-C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Identify whether the following statements are True/False/Not Given based on your reading of the passage.\ni. The government of New Zealand initiated a promotional campaign specially focusing on authentic Maori culture that will attract tourists.\nii. Famous All Blacks Basketball team captain Tana Umaga was interviewed as a way of communicating the New Zealand experience.\niii. The number of visits from Britain to New Zealand decreased at a faster annual rate than British visits abroad in general between 2002 and 2006.\niv. Many tourists feel it is unlikely that they will return to New Zealand after their visit, so they stay for a longer period of time.",
+          "displayMath": null,
+          "marks": "4x1=4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 3,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Write the correct form of verbs in the brackets to complete the following composition.\nLast year, a group of university students (i) (investigate) the causes of water pollution in a nearby river. Every week, the research team (ii) (collect) water samples from different locations. As a part of the ongoing process, now students (iii) (analyse) the latest samples in the university laboratory. Yesterday, while the researchers (iv) (examine) the results, one student suddenly (v) (detect) an unusually high concentration of chemicals. The supervisor usually (vi) (supervise) the laboratory work personally, but this week she (vii) (attend) an international conference. While the students (viii) (discuss) their findings yesterday afternoon, another team member (ix) (identify) a possible source of contamination at a glance. However, Various government and non-government organizations (x) (set) up stalls displaying saplings of different varieties. They also arrange Cultural functions every night to inspire people to plant trees.",
+          "displayMath": null,
+          "marks": "0.5x10=5",
+          "clo": "CLO-1 Level-C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Identify an appropriate article (a/an/the/put cross for no article) to fill in the gaps:\nNadia is i) ____ undergraduate student at ii) ____ renowned university. She has iii) ____ excellent command of English but sometimes makes mistakes while writing iv) ____ academic essays. Last week, she attended v) ____ seminar on climate change organised by vi) ____ environmental organisation. During vii) ____ seminar, she listened to viii) ____ interesting lecture delivered by ix) ____ expert from abroad. After the lecture, she asked x) ____ question about the impact of climate change on developing countries.",
+          "displayMath": null,
+          "marks": "0.5x10=5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Construct a paragraph based on any one of the following options.\n1. A Foggy Winter Morning\n2. The day everything went wrong.",
+          "displayMath": null,
+          "marks": "1x8=8",
+          "clo": "CLO-4 Level-C3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

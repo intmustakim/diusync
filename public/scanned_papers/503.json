@@ -1,0 +1,72 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Midterm Examination, Semester: Spring 2025",
+    "courseCode": "0811-1101",
+    "courseTitle": "Agronomy-I (Principles of Agronomy)",
+    "sectionsAndTeachers": "Level & Term: L-1, T-1; Section: All; Course Teacher: DMH, UHH",
+    "time": "1 Hr 30 minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": "Split answering is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Answer the following short note:\na. AEZ\nb. Transplanted crop\nc. Legimosae family\nd. Neolithic Revolution",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "PLO1, CLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Define agriculture and agronomy. Explain the achievements of green revolution.",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "PLO1, CLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Describe the branches of Agriculture with examples. List 05 agricultural research organizations of Bangladesh.",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "PLO2, CLO4, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Mention the constraints and opportunities for agriculture in Bangladesh. Outline the factors of crop production.",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "PLO3, CLO3, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "Differentiate between the following terms:\na. Restorative Crop and Exhaustive crop\nb. Contingent crop and Relay crop\nc. Native crop and exotic crop\nd. Irrigated crop and Rainfed crop\ne. Shallow rooted crop and Deep rooted crop",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "PLO1, CLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

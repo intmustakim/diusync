@@ -1,0 +1,52 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": "Department of CSE",
+    "examTitle": "Class Test: 1 (Fall: 26)",
+    "courseCode": "CSE315",
+    "courseTitle": "Software Engineering",
+    "sectionsAndTeachers": "Section: 67 D",
+    "time": "1 Hour",
+    "marks": "15",
+    "answerAll": "Answer the following questions:",
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "A software team is developing a library management system. Team members are interviewing librarians, creating design diagrams, writing code, and conducting unit tests. Classify these activities into communication, planning/design, implementation, and testing phases of software engineering practice.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "A startup plans to launch an online food delivery platform. The application will allow customers to browse restaurants, place orders, make payments, and track deliveries in real time. During weekends and holidays, thousands of users may access the system simultaneously. Identify at least four characteristics of Web Applications that the development team should consider while designing this system. Explain how each characteristic could affect the application's success and quality.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "A university develops an online course registration system. Students complain that the system crashes during peak registration periods and takes a long time to load pages. Which software quality attributes are not being satisfied? Explain how improving these attributes would benefit the users.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

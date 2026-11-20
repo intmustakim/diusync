@@ -1,16 +1,12 @@
 import { NextResponse } from 'next/server';
-import { adminMessaging } from '@/lib/firebase-admin';
+import { adminMessaging, adminDb } from '@/lib/firebase-admin';
 
 export async function POST(request: Request) {
-  console.log('[API/Subscribe] Endpoint hit');
   try {
     const body = await request.json();
-    console.log('[API/Subscribe] Request body:', body);
-    
     const { token, topics = ['all_users'] } = body;
 
     if (!token) {
-      console.log('[API/Subscribe] Missing token');
       return NextResponse.json({ error: 'Token is required' }, { status: 400 });
     }
 
@@ -19,9 +15,8 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Firebase Admin not initialized' }, { status: 500 });
     }
 
-    console.log(`[API/Subscribe] Subscribing token to topics: ${topics.join(', ')}`);
+    // 1. Subscribe token to topics via Firebase Admin
     const results = [];
-    
     for (const topic of topics) {
       try {
         const response = await adminMessaging.subscribeToTopic([token], topic);
@@ -37,8 +32,23 @@ export async function POST(request: Request) {
       }
     }
 
-    console.log('[API/Subscribe] Success');
-    return NextResponse.json({ success: true, message: 'Subscribed to topics', results });
+    // 2. Save active token in Firebase Realtime Database for instant direct multicast
+    if (adminDb) {
+      try {
+        const tokenKey = Buffer.from(token).toString('base64url').slice(-40);
+        await adminDb.ref(`fcm_tokens/${tokenKey}`).set({
+          token,
+          topics,
+          updatedAt: Date.now(),
+          userAgent: request.headers.get('user-agent') || 'Unknown',
+        });
+        console.log(`[API/Subscribe] Successfully stored token ${tokenKey} in database.`);
+      } catch (dbErr) {
+        console.warn('[API/Subscribe] Could not persist token to database:', dbErr);
+      }
+    }
+
+    return NextResponse.json({ success: true, message: 'Subscribed to topics and stored token', results });
   } catch (error: any) {
     console.error('[API/Subscribe] Unhandled error:', error);
     return NextResponse.json({ error: error.message || 'Internal Server Error' }, { status: 500 });

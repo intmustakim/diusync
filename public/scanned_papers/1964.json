@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Agricultural Sciences",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Midterm Examination-Fall 2026",
+    "courseCode": "0811-3201",
+    "courseTitle": "Agronomy III(Cropping System and Crop Farm Management)",
+    "sectionsAndTeachers": "Level: L2 S2, Section: All, Course Teacher Initials: UHH",
+    "time": "1 hour 30 Minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": "Splitting any answer is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define multiple cropping and crop diversification.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO1 C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "List any six types of multiple cropping.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO1 C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Explain how an intercrop can yield more than the corresponding sole crops (ecological basis of intercropping).",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO1 C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Describe how crop rotation, with a legume in the sequence, breaks pest and disease cycles and improves soil fertility.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO1 C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "A cropping pattern survey of a locality with a net cultivated area of 100 ha recorded the following crops in one year: T. Aman rice 70 ha, mustard 40 ha, wheat 20 ha, potato 10 ha and mungbean 20 ha.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO2, PLO3 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Calculate the gross cropped area and the cropping intensity of the locality.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2, PLO3 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Using the area under each crop as a proportion of the gross cropped area, calculate the Simpson diversification index and state whether crop diversification is low or high.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2, PLO3 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "A farmer in a medium-highland area of Bangladesh follows the Boro-Fallow-T. Aman pattern on 1 ha. The Kharif-1 season of about 100 days is left fallow, and yields are falling because of rice after rice. Applying the steps of planning a crop rotation (resource inventory, household requirement, candidate crops, crop calendar with turnaround time, application of rotation principles, economic test, and records), propose a diversified rotation for this farmer, write it in correct cropping-pattern notation, and include a pulse crop.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO2, PLO3 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "The Boro-Fallow-T. Aman pattern covers about 27 per cent of the net cropped area of Bangladesh. Analyze why this pattern dominates, using any three of the five groups of determinants (physical, biological, socio-economic, technological, institutional) with one Bangladeshi example under each.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2, PLO3 C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "The sole yields of wheat and lentil were 4.20 and 1.50 t/ha, and their intercrop yields were 2.60 and 0.55 t/ha. Calculate the partial LERs and the total LER, and analyze whether the intercrop should be recommended and which component is dominated.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO1 C4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Fall 2025",
+    "courseCode": "SE 113",
+    "courseTitle": "Introduction to Software Engineering",
+    "sectionsAndTeachers": "Sections & Teachers: (A-D) RM, (E) TM, (F, G)MKS,(H-J) DSM, (K)SSI, (L,M)IAT, (N-P)NJN, (Q)DMA",
+    "time": "1:30 Hrs",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Differentiate between Traditional and Agile software development approaches. Which approach is more suitable for projects with stable vs changing requirements?",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Rafi, a programmer, works for a software firm that develops educational apps. One day, Rafi copies a paid version of a popular learning software from the internet and installs it on the company's computers without a license to \"save costs.\" Later, he also uses his company's computer during office hours to hack into a competitor's server to check their product design. Do Rafi's activities violate any professional responsibilities of a software engineer? Explain your answer with proper reasoning.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "As a software engineer, our goal is to develop high-quality software. Explain the quality attributes that should be considered in the development process.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "For any software project, elaborate the advantages and disadvantages of using the waterfall model in software development.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "A software firm has been contracted to develop an AI-powered Disaster Response and Management System (DRMS) for a government agency. The system aims to collect real-time data from drones, IoT sensors, and social media to predict and manage natural disasters such as floods and cyclones. However, the project involves high technical and financial risks, as new technologies (like drone integration and AI-based forecasting) are still being tested. The requirements are not fully defined, and the client wants to see early prototypes before finalizing the system design. Frequent user feedback and risk analysis are expected throughout the development process to ensure that the system can adapt to real-world conditions. Based on this scenario, determine a suitable Software Development Life Cycle (SDLC) model that will be the best choice for this project with clear reasoning.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "According to the answer to Question 2a, Demonstrate each phase that specifically addresses the needs and challenges of the SDLC model.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

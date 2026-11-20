@@ -1,0 +1,72 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Business and Entrepreneurship",
+    "department": "Department of Business Administration",
+    "examTitle": "Midterm Examination, Fall 2026",
+    "courseCode": "0413-112",
+    "courseTitle": "Introduction to Business",
+    "sectionsAndTeachers": "Section: 72 (A, B, C, D, E, F, G, H) | Teacher's Name: Dr. Mominul/NAM/Farjana/Nowrin/Dr. Rabbani/Nafis",
+    "time": "1 hour 30 minutes",
+    "marks": "25",
+    "answerAll": "Answer all of the following questions",
+    "instructions": "[NB: All questions of this part carry equal marks. Answer all of the following questions; practical and appropriate examples will carry extra marks. Marks- 5x5= 25]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Illustrate the key objectives of businesses and key resources of businesses in performing different activities in business operations.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-1, L-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Compare and contrast a sole proprietorship, a partnership, and a corporation. Based on these differences. Illustrate which business structure would be most suitable for a tech startup planning to raise venture capital, and why.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-1, L-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "A mid-sized company in Bangladesh plans to launch a restaurant. Various external factors are affecting the market, including changes in customer preferences, economic conditions, and operational challenges. Apply PESTLE analysis to organize the restaurant's business environment.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2, L-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Analyze the various types of internal and external risks a growing business faces, and analyze the specific entrepreneurial qualities that are required to navigate these challenges to ensure long-term growth and sustainability. Illustrate your answer with examples of real-world or hypothetical entrepreneurs.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3, L-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "As the core people of any business, employees drive operations while customers provide revenue and sustenance. Examine the social responsibilities a business owes toward its employees, customers, and the environment, and explain how fulfilling these responsibilities contributes to long-term organizational success.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3, L-4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

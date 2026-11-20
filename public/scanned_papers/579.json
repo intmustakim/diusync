@@ -1,0 +1,242 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Class Test",
+    "courseCode": "MAT101",
+    "courseTitle": "Mathematics 1",
+    "sectionsAndTeachers": "Semester: Spring-2026",
+    "time": "45 minutes",
+    "marks": "15",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "All portions of each question must be answered sequentially."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1",
+          "subNum": null,
+          "text": "From the following diagrams, determine whether each represents a function from A to B. If it is a function, state whether it is one-one, onto, both, or neither. Justify your answer.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Five arrow diagrams labeled (a) through (e) showing mappings between sets A and B."
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": null,
+          "text": "Find the domain and range of:",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "i",
+          "text": "$f(x) = \\frac{1}{x - 3}$",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "ii",
+          "text": "$g(x) = \\sqrt{4 - x}$",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": null,
+          "text": "Sketch the graphs of:",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": "i",
+          "text": "$y = x^2 - 4x + 3$",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": "ii",
+          "text": "$y = \\begin{cases} -1, & x < 0, \\\\ 0, & x = 0, \\\\ 1, & x > 0 \\end{cases}$",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "Q1",
+          "subNum": null,
+          "text": "For each mapping from A to B, state whether it is a function. If yes, determine if one-one, onto, both, or neither.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Five arrow diagrams labeled (a) through (e) showing mappings between sets A and B."
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": null,
+          "text": "Find the domain and range of:",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "i",
+          "text": "$f(x) = \\frac{1}{x - 2}$",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "ii",
+          "text": "$g(x) = \\sqrt{5 - x}$",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": null,
+          "text": "Sketch:",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": "i",
+          "text": "$y = |x - 2|$",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": "ii",
+          "text": "$y = \\begin{cases} 0, & x \\le 1, \\\\ x - 1, & x > 1 \\end{cases}$",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 3,
+      "questions": [
+        {
+          "mainNum": "Q1",
+          "subNum": null,
+          "text": "For each arrow diagram, decide if it's a function from A to B. Classify if one-one, onto, etc.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Five arrow diagrams labeled (a) through (e) showing mappings between sets A and B."
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": null,
+          "text": "Domain and range:",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "i",
+          "text": "$g(x) = \\sqrt{x + 3}$",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "ii",
+          "text": "$h(x) = \\frac{3x - 1}{x + 2}$",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": null,
+          "text": "Sketch graphs:",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": "i",
+          "text": "$y = \\frac{1}{x}$",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": "ii",
+          "text": "$y = \\begin{cases} 1, & x \\le 0, \\\\ x, & x > 0 \\end{cases}$",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

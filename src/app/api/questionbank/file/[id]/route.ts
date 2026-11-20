@@ -1,11 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server';
+import fs from 'fs';
+import path from 'path';
 import { resolvePdfFile, processAndWatermarkPdf } from '@/lib/questionbank';
 import { sanitizeId, isAllowedProxyUrl, SECURITY_HEADERS } from '@/lib/security';
 import { checkRateLimit, getClientIp } from '@/lib/rate-limit';
 
 export const runtime = 'nodejs';
 
-// In-memory cache for processed, watermarked PDFs
+// In-memory cache for processed, watermarked PDFs (keyed by sanitized ID)
 const pdfBufferCache = new Map<string, { buffer: Uint8Array; timestamp: number }>();
 const CACHE_TTL = 15 * 60 * 1000; // 15 minutes
 
@@ -29,31 +31,59 @@ export async function GET(
       return NextResponse.json({ error: 'File ID is required' }, { status: 400 });
     }
 
-    // 2. Strict ID Sanitization (alphanumeric and hyphens only, min 4, max 64)
+    // 2. Strict ID Sanitization (alphanumeric and hyphens only, min 1, max 64)
     const cleanId = sanitizeId(id);
-    if (!cleanId || cleanId.length < 4 || cleanId.length > 64) {
+    if (!cleanId || cleanId.length < 1 || cleanId.length > 64) {
       return NextResponse.json({ error: 'Invalid file ID format' }, { status: 400 });
     }
 
     const responseHeaders: Record<string, string> = {
       'Content-Type': 'application/pdf',
       'Content-Disposition': `inline; filename="${cleanId}.pdf"`,
-      'Cache-Control': 'public, max-age=86400, s-maxage=86400',
+      'Cache-Control': 'no-cache, no-store, must-revalidate',
+      'Pragma': 'no-cache',
+      'Expires': '0',
       'Access-Control-Allow-Origin': '*',
       ...SECURITY_HEADERS,
     };
 
-    // 3. Check in-memory processed cache
-    const cached = pdfBufferCache.get(cleanId);
+    // 3. Check for 100% 1:1 Master Copy PDF only if explicitly requested (?master=1)
+    if (req.nextUrl.searchParams.get('master') === '1') {
+      const masterPdfPath = path.join(process.cwd(), 'public', 'scanned_papers', `${cleanId}.pdf`);
+      if (fs.existsSync(masterPdfPath)) {
+        const masterBuffer = fs.readFileSync(masterPdfPath);
+        return new Response(masterBuffer, {
+          status: 200,
+          headers: {
+            ...responseHeaders,
+            'Content-Length': String(masterBuffer.length),
+            'Accept-Ranges': 'bytes',
+          },
+        });
+      }
+    }
+
+    // 4. Check in-memory processed cache (allow ?fresh=1 to force re-processing)
+    const cacheKey = `${cleanId}_v15_studio_smooth_standard_archive`;
+    if (req.nextUrl.searchParams.get('fresh') === '1') {
+      pdfBufferCache.delete(cacheKey);
+    }
+    const cached = pdfBufferCache.get(cacheKey);
     if (cached && Date.now() - cached.timestamp < CACHE_TTL) {
       return new Response(Buffer.from(cached.buffer), {
         status: 200,
-        headers: responseHeaders,
+        headers: {
+          ...responseHeaders,
+          'Content-Length': String(cached.buffer.length),
+          'Accept-Ranges': 'bytes',
+        },
       });
     }
 
-    // 4. Resolve upstream URL from clean ID
-    const upstreamUrl = await resolvePdfFile(cleanId);
+    // 5. Resolve upstream URL from clean ID or query param
+    const fileParam = req.nextUrl.searchParams.get('file')?.trim();
+    const targetLookupId = fileParam || cleanId;
+    const upstreamUrl = await resolvePdfFile(targetLookupId);
     if (!upstreamUrl) {
       return NextResponse.json(
         { error: `PDF file not found for ID: ${cleanId}` },
@@ -86,18 +116,27 @@ export async function GET(
 
     const rawBuffer = Buffer.from(await upstreamRes.arrayBuffer());
 
-    // 7. Process: Strip all ourdiu watermarks & render DIUSync.com/QuestionBank watermark
-    const processedBytes = await processAndWatermarkPdf(rawBuffer);
+    // Seamlessly clear third-party watermark/credits and apply DIUSync watermark
+    let finalBuffer: Uint8Array = rawBuffer;
+    try {
+      finalBuffer = await processAndWatermarkPdf(rawBuffer);
+    } catch (processErr) {
+      console.error('Failed to process PDF watermark, serving raw buffer:', processErr);
+    }
 
-    // Save to cache
-    pdfBufferCache.set(cleanId, {
-      buffer: processedBytes,
+    // Cache the clean, processed high-resolution PDF buffer
+    pdfBufferCache.set(cacheKey, {
+      buffer: finalBuffer,
       timestamp: Date.now(),
     });
 
-    return new Response(Buffer.from(processedBytes), {
+    return new Response(Buffer.from(finalBuffer), {
       status: 200,
-      headers: responseHeaders,
+      headers: {
+        ...responseHeaders,
+        'Content-Length': String(finalBuffer.length),
+        'Accept-Ranges': 'bytes',
+      },
     });
   } catch (err: any) {
     console.error('Error serving question PDF:', err);

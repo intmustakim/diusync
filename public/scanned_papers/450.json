@@ -1,0 +1,112 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health & Life Sciences",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Final Examination, Summer 2025",
+    "courseCode": "0812-1203",
+    "courseTitle": "Horticulture-I (Fundamentals of Horticulture)",
+    "sectionsAndTeachers": "Section: A, B & C | Course Teacher Initials: DMM",
+    "time": "2 hours",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": "Split answering is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define Unfruitfulness.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO3 C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Discuss the major reasons for this low fruit set, considering related to the genetical factors.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO1, PLO3 C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Develop a short note on the purpose of training fruit plants and briefly describe the different training systems commonly used in fruit trees.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO3, PLO3 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "A fruit grower in your region is experiencing a significant decrease in their mango yield despite having a healthy-looking orchard. The primary concern is the high rate of fruit drop, especially during the early stages of fruit development.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO4, PLO4 C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "As a horticultural expert, show the potential causes of this fruit drop. Consider both physiological and environmental factors.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO4, PLO3 C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Demonstrate a comprehensive management plan to help the grower control the fruit drop and improve their overall yield.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Organize your idea and present shortly on heading back, Thinning out, Abscission process and Paclobutrazol.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO3, PLO4 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Explain rejuvenation and why it is important in old plants in an orchard.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO4, PLO5 C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Explain the concepts of polyembryony and incompatibility.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO5, PLO3 C4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

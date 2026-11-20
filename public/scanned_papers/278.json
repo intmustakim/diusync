@@ -1,0 +1,82 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Textile Engineering",
+    "examTitle": "Mid-term Examination, Semester: Summer-2026",
+    "courseCode": "0723-221",
+    "courseTitle": "Textile Physics",
+    "sectionsAndTeachers": "Level & Term: L3T1, Section: F1, F2, F3, Name & Designation of the Course Teacher: Arnob Chowdhury Mithun, Lecturer",
+    "time": "1.5 hours",
+    "marks": "25",
+    "answerAll": "Answer all the questions:",
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "01",
+          "subNum": null,
+          "text": "State the laws of friction. Briefly explain the factors that affect the frictional behavior of textile fibers.",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "CO-1, PO-1, C-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "02",
+          "subNum": null,
+          "text": "Define the following terms:\n(a) Flexural rigidity\n(b) Bending modulus\n(c) Specific torsional rigidity",
+          "displayMath": null,
+          "marks": "03",
+          "clo": "CO-1, PO-1, C-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "03",
+          "subNum": null,
+          "text": "Draw a typical load-elongation (stress-strain) curve of a textile fibre and indicate the yield point, breaking point, and the region representing work of rupture.",
+          "displayMath": null,
+          "marks": "03",
+          "clo": "CO-1, PO-1, C-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "04",
+          "subNum": null,
+          "text": "A fibre has a shape factor $\\eta = 0.8$, specific modulus $E = 6 \\text{ N/tex}$, and density $\\rho = 1.5 \\text{ g/cm}^3$. If the linear density increases from $1.0 \\text{ tex}$ to $2.0 \\text{ tex}$, calculate the new flexural rigidity and comment on the effect of yarn fineness on bending behaviour.",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "CO-2, PO-2, C-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "05",
+          "subNum": "a",
+          "text": "(a) Distinguish between volume swelling ($S_v$) and diameter swelling ($S_d$) and derive the relationship between them for a fibre that swells isotropically.",
+          "displayMath": null,
+          "marks": "05+03",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "06",
+          "subNum": null,
+          "text": "Based on the typical thermal-conductivity values of textile fibres, analyse and justify which fibre type (natural or synthetic) is more suitable for manufacturing winter garments. Support your answer by comparing at least two natural and two synthetic fibres.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO-3, PO-2, C-4",
+          "hasFigure": true,
+          "figureDescription": "Table containing thermal conductivity values for Cotton, Wool, Silk, PVC, Cellulose acetate, Nylon, Polyester, Polyethylene, and Polypropylene."
+        }
+      ]
+    }
+  ]
+}

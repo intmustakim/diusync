@@ -1,0 +1,56 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Department of Computer Science and Engineering",
+    "examTitle": "Quiz:01",
+    "courseCode": "CSE112",
+    "courseTitle": "Computer Fundamentals",
+    "sectionsAndTeachers": "Section: 70_M, Course Teacher: MHS, Semester: Fall-2025",
+    "time": "30 Minutes",
+    "marks": "15",
+    "answerAll": "Answer All the following questions",
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1",
+          "subNum": null,
+          "text": "You are working for an email service provider that wants to automatically detect and move spam emails into a separate folder. To achieve this, your team trains a computer model using thousands of past emails labeled as either \"spam\" or \"not spam\". Explain which type of machine learning is being applied in this case and describe why this method is suitable for the problem.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": null,
+          "text": "In a robotics lab, an engineer is developing a robot that must learn to navigate through a room full of obstacles. The robot receives a positive score whenever it successfully avoids an obstacle and a negative score when it collides. Over time, it learns the best way to move through the room. Identify the type of machine learning being used here. Discuss the role of the \"reward\" in this learning process and how it helps the robot improve its performance.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "Q3",
+          "subNum": null,
+          "text": "A financial institution develops an AI system to approve or reject loan applications. After deployment, the bank realizes that the system rejects a higher percentage of applications from a particular ethnic group compared to others, even when their financial conditions are similar. Discuss which ethical issue this situation represents. What could have caused this bias, and what steps should the organization take to ensure fairness in future AI systems?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

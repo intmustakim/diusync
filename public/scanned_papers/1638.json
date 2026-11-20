@@ -1,0 +1,102 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Midterm Examination, Fall 2026",
+    "courseCode": "CSE112",
+    "courseTitle": "Computer Fundamentals",
+    "sectionsAndTeachers": "Level: 1 Term: 1 Batch: 73",
+    "time": "01:30 Hrs",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Describe the roles and responsibilities of a QA Engineer, Data Administrator and Users in the software development process.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Indicate 4 differences between Primary Storage and Secondary Storage.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "During the 1st-Semester Final Examination, a student receives the following marks in four subjects:\n- English = $(81.67)_9$\n- IBCC = $(1001110)_2$\n- Mathematics = $(1001.2)_4$\n- Computer Fundamentals = $(322)_5$\nCalculate the student's total marks in all four subjects and express the final answer in base 6.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "Draw the circuit diagram of the following function using NOR gates only.\n$F(x,y,z) = xy + zy'$\nYou cannot simplify the function. Just implement whatever is given in the question.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "e",
+          "text": "Divide $(625431)_7$ by $(156)_7$, using the base-7 division method. Do not convert the numbers to decimal. Find the quotient and remainder.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Nowadays, AI tools are widely used for academic tasks, programming, content creation, and problem-solving. However, to get accurate and useful results, users need to write clear and effective prompts. At the same time, they must be aware of ethical issues such as bias, privacy violations, and the misuse of AI-generated content.",
+          "displayMath": null,
+          "marks": "2+2",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a.i",
+          "text": "Explain the importance of prompt engineering in obtaining effective results from AI tools.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a.ii",
+          "text": "How can users reduce ethical risks when using AI tools?",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science and Information Technology",
+    "department": "Department of Computer and Information System",
+    "examTitle": "Midterm Examination, Summer 2025",
+    "courseCode": "FIN-232",
+    "courseTitle": "Financial Management System",
+    "sectionsAndTeachers": "Section: 19-A, Teacher's Initial: JM",
+    "time": "1:30 Hours",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "What is the goal of a firm, managers and employees? For what three basic reasons is profit maximization inconsistent with the wealth maximization?",
+          "displayMath": null,
+          "marks": "2+3=5",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "What is finance? State the legal forms of business organization.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Your brother has got an offer from a real estate company for an apartment at Banani costing Tk 65 lakhs if the payment is made immediately. The company also offered for 17 years installments payment of Tk 5.65 lakhs each. If the bank interest rate is 10%, you are required to suggest to your brother which offer should be accepted and why?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "You are planning to take a loan of Tk 15 lakhs from BHBFC at 8.5% interest per annum. You will have to repay the loan over the next 12 years. How much should the pay equally in every installment if you are to pay monthly installment?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Your elder sister committed to present you with a car as a wedding gift after 5 years from now. The car will cost Tk 14 lakhs at that time. Your sister is planning to accumulate the fund by depositing an equal amount of money in a bank account bearing 13% interest. How much should your sister deposit in the bank account? Assume that a deposit should be made at the beginning of the period. The deposit should be made quarterly.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "There are some fund raising alternative sources for the Riziq Company. Calculate the costs.\na) Riziq Company needs Tk 10 lakhs to meet short term requirement of fund. It can buy raw-material costing Tk 10 lakhs on terms of 2/15, Net 45.\nb) The company sold commercial paper at Tk 930 for 180 days where face value is Tk 1000\nc) The company is planning to take Tk 10 lakhs for 180 days with 10% Interest rate form AB Bank with the collecting basis. 10% compensating balance.\nWhich alternative method should be accepted by the company? Why?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

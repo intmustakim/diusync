@@ -1,0 +1,197 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Final Examination, Spring – 2025",
+    "courseCode": "0531-111",
+    "courseTitle": "Chemistry",
+    "sectionsAndTeachers": "Section: A, B, C, D, E | Level-Term: L1-T1 | Teacher's Initial: AAA",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer All the Questions, you must maintain the order while answering",
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1",
+          "subNum": "a",
+          "text": "Define Exothermic & Endothermic reactions with example.",
+          "displayMath": null,
+          "marks": "2+2+4=8",
+          "clo": "CO-1 (C1)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1",
+          "subNum": "b",
+          "text": "Describe Chemical Equilibrium with graphical presentation. $2SO_2 + O_2 \\rightleftharpoons 2SO_3 + 45.2 Kcal$. Highlight the effect of changing temperature and pressure of the above reaction at equilibrium.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "a",
+          "text": "What is the difference between Molarity & Molality?",
+          "displayMath": null,
+          "marks": "2+4+2=8",
+          "clo": "CO-2 (C1)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "b",
+          "text": "Determine the pH and pOH for the following entities. 0.5% $Na_2CO_3$, 0.2% $CH_3COOH$.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "c",
+          "text": "What is the molarity of a solution prepared by dissolving 75.5 g of pure KOH in 660ml of solution?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": "a",
+          "text": "Differentiate between Homogeneous Mixture & Heterogeneous Mixture.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO-2 (C2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": "b",
+          "text": "Calculate the mole fraction of HCl in a solution of Hydrochloric acid in water containing 23.5% HCl by weight.",
+          "displayMath": null,
+          "marks": "3+3=6",
+          "clo": "CO-2 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": "c",
+          "text": "Calculate the molality of a solution prepared by dissolving 10g of Toluene ($C_6H_5CH_3$) in 250g of Benzene ($C_6H_6$).",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4",
+          "subNum": "a",
+          "text": "What are Acids and Bases according to Bronsted-Lowry theory? Write down its limitations.",
+          "displayMath": null,
+          "marks": "2+3+3=8",
+          "clo": "CO-2 (C1)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4",
+          "subNum": "b",
+          "text": "What is a buffer solution? Write down the process of calculating pH of a basic buffer with Henderson's Hasselbalch Equation.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4",
+          "subNum": "c",
+          "text": "What is the pH of a buffer 0.35 moles ethanoic acid and 0.400 moles acetate ion and the total volume is 3.5L when you add 0.125 moles HCl? [$Ka= 1.75x10^{-5}$]",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "Q5",
+          "subNum": "a",
+          "text": "What are alcohols? Catagorize about the classification of alcohols?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO-3 (C4)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q5",
+          "subNum": "b",
+          "text": "How would you prepare toluene and phenol? Illustrate the reactions.",
+          "displayMath": null,
+          "marks": "3+3=6",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q5",
+          "subNum": "c",
+          "text": "Illustrate the mechanisms of $S_N1$ and $S_N2$ reactions.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Or",
+          "subNum": "a",
+          "text": "Outline the Common Ion effect.",
+          "displayMath": null,
+          "marks": "2+3+3=8",
+          "clo": "CO-3 (C4)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Or",
+          "subNum": "b",
+          "text": "Establish the relation between Kp & Kc with the help of the law of mass action.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Or",
+          "subNum": "c",
+          "text": "At a certain temperature 0.1 mole of $H_2$ and 0.1 mole of $I_2$ were placed in a one litre flask. The purple color of Iodine vapour was used to monitor the reaction. After a time, the equilibrium, $H_2 + I_2 \\rightleftharpoons 2HI$ was established and it was found that the concentration of $I_2$ decreased to 0.025 mole/L. Estimate the value of Kc for the reaction.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

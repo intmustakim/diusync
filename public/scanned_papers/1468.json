@@ -1,0 +1,87 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Spring 2025",
+    "courseCode": "SE216",
+    "courseTitle": "Object Oriented Programming",
+    "sectionsAndTeachers": "Sections: A-J & Teachers: RJM, MAAA, NAN, PC, KMH",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Solve the following scenario using appropriate UML diagrams, illustrating the association relationships. Alex is a Learner. Alex has a fullName, studentID of type String, int. Learner has a studentNumber of type int and performs an action showDetails() of type void. Alex must have a ReportCard, and without this, Alex cannot graduate. ReportCard has a recordID of type int.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "You are organizing a tech fest with participants from two different departments: SWE and CSE., Your task is to manage and manipulate the list of participants using ArrayLists in Java. Customize a class called TechFest that performs the following:\n1. Create two ArrayLists: One for SWE participants and one for CSE participants. Add the following participants to each list:\n   - SWE participants: Alice, Bob, Charlie\n   - CSE participants: David, Eva, Frank\n2. Combine both lists into a single FinalList.\n3. Replace the first occurrence of the participant \"Alice\" in the FinalList with \"Grace\".\n4. Display the first and last participants in the FinalList.\n5. Find the last occurrence of the participant \"David\" in the FinalList and display the index. If \"David\" is not found, display the message: \"David is not in the list.\"\n6. Remove all CSE participants from the FinalList.\n7. Display the size of the FinalList.\n8. Clear the FinalList.\n9. Check if the FinalList is empty and display the message: \"The list is empty!\" if it is empty, otherwise display: \"The list is not empty!\"",
+          "displayMath": null,
+          "marks": "7",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "You are given the following two Java programs that use a Student class. Construct the Student class so that both programs produce the expected outputs shown in the right column.\n\nCode:\nClass1:\npublic class StudentTest {\npublic static void main(String [] args) {\nStudent s1 = new Student();\nSystem.out.println(s1.getName());\n\nStudent s2 = new Student(\"Elizabeth\");\nSystem.out.println(s2.getName());\n\nStudent s3 = new Student(\"Teylor\");\nSystem.out.println(s3.getName());\nSystem.out.println(Student.numberOfStudents); }}\n\nClass2:\npublic class StudentSetNameTest {\npublic static void main(String [] args) {\nStudent s = new Student();\nSystem.out.println(s.getName());\ns.setName(\"Anabia\");\nSystem.out.println(s.getName()); }}",
+          "displayMath": null,
+          "marks": "8",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Table showing code and expected output for Class1 and Class2"
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Translate the following class diagram into a proper JAVA code. Expected Output: Fill the shape with color.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "UML class diagram showing <<Shape>> interface, <<Colorable>> interface, and ColoredShape class implementing both."
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Create an abstract class Instrument with two abstract methods: play() and adjust(). The class also has one concrete method: compose(). Then, create subclasses Guitar, Keyboard, and Violin that implement the necessary methods from the Instrument class. Finally, in a TesterClass Create instance(object) of every class and invoke(call) every method on each object.\n\nThe output should display the corresponding messages for each method call, as follows:\nGuitar Class:\nIn the playing method of Guitar\nAdjusting the strings of Guitar\nComposing music for Guitar\nKeyboard Class:\nIn the playing method of Keyboard\nAdjusting the keys of Keyboard\nComposing music for Keyboard\nViolin Class:\nIn the playing method of Violin\nAdjusting the strings of Violin\nComposing music for Violin",
+          "displayMath": null,
+          "marks": "12",
+          "clo": "CLO-4 Level-6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Develop a Java program that asks the user to input two integers and divides the first number by the second. You must use nested try-catch blocks to handle the following cases:\n1. If the user enters a non-integer input, catch the InputMismatchException and display:\n   - \"Invalid input! Please enter integers only.\"\n   - If the input is correct, print \"Input is correct.\"\n2. If the user enters zero as the divisor, throw and handle a custom exception named DivideByZeroException that displays:\n   - \"Custom Exception: Division by zero is not allowed.\"\n   - If both integers are valid and the divisor is non-zero, print the result of the division.\n3. Finally, the program should always print: \"Program terminated.\" regardless of any exception.\nAll exceptions must be handled using a single pair of nested try-catch blocks — one outer try for input mismatch and one inner try for division and custom exception.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Agriculture Sciences",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Mid-term Examination, Summer 2026",
+    "courseCode": "0814-1205",
+    "courseTitle": "Agricultural Chemistry -I (Fertilizers, Agro Chemicals & Environmental Chemistry)",
+    "sectionsAndTeachers": "Section: 253 All, Teacher's Initial: MSA, Level-Term: L-1, T-3",
+    "time": "1 Hour 30 Minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": "\"Split answering is strictly prohibited\""
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define colloids and classify colloids based on the physical state.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO1,CLO1,C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "How does a colloidal system work in the purification of air by a Cottrell precipitator?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "PLO1,CLO1,C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Rafi planted some vegetables in his garden. He knows that the soil contains nutrients and that fertilizers are sometimes added, but he does not understand how plants take up nutrients from the soil for their growth. Explain how plants uptake nutrients from the soil for their growth with proper diagrams, if needed.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO1,CLO2,C3",
+          "hasFigure": true,
+          "figureDescription": "Diagrams for nutrient uptake"
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "A researcher in an agricultural laboratory receives plant and soil samples from different regions of Bangladesh to analyze the presence of alkali and alkaline earth metals. To identify and measure elements such as sodium and potassium, he uses a flame emission spectrometer. Based on this situation, explain how a flame emission spectrometer works with a schematic diagram and mention its applications.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO3,CLO5,C3",
+          "hasFigure": true,
+          "figureDescription": "Schematic diagram of flame emission spectrometer"
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "We recently learned from social media that Daffodil International University has started a biogas project that will produce electricity and use the leftover material as fertilizer. Explain the full process of biogas production, including how organic waste is changed into biogas and fertilizer. Also, describe the main steps of the process and how this project can help in energy production and agriculture.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO2,CLO6,C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Define bioenergy. Describe the different sources of biomass used for producing bioenergy.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO4,CLO6,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Briefly explain how biomass is converted into bioenergy.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "PLO2,CLO6,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

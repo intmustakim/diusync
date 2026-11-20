@@ -1,0 +1,92 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Fall 2024",
+    "courseCode": "SE222",
+    "courseTitle": "Computer Architecture",
+    "sectionsAndTeachers": "Sections & Teachers: All",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Explain the three key performance parameters of memory systems with appropriate equation.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Describe the structure of cache memory and Explain the process of a cache read operation with proper diagram.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2 Level-2",
+          "hasFigure": true,
+          "figureDescription": "Requires a diagram of cache memory structure and read operation process."
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Demonstrate your understanding of cache mapping techniques by explaining how each method resolves cache conflicts theoretically.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Apply the Booth's algorithm for 2's complement multiplication for the following values: (Using 4 bits) Multiplier: -5, Multiplicand: -7",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Calculate the following floating point binary numbers into denary. Assuming 10 bits for the mantissa and 6 bits for the exponent, both in 2's complement.",
+          "displayMath": "0100001000111101\n101110110111110",
+          "marks": "8",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Investigate the following expression, representing it as coding for both two-address and one-address representations: $Z = [(b * b) + (c * c)] - (ab + bc + ca)$",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-4 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Model the pipeline architecture for an instruction set with 21 instructions, following the considerations - 2nd instruction is a branch instruction which indicates 12th instruction. 12th instruction is another branch instruction which indicates 19th instruction.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-4 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

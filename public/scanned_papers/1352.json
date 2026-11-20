@@ -1,0 +1,57 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": "Department of Computer Science and Engineering",
+    "examTitle": "Quiz1 Summer 2026",
+    "courseCode": "CSE 123",
+    "courseTitle": "Data Structure",
+    "sectionsAndTeachers": null,
+    "time": "30 Minutes",
+    "marks": "15",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": null,
+          "subNum": "a",
+          "text": "Identify the methods mentioned in the scenario and differentiate between them.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": null,
+          "subNum": "b",
+          "text": "If anyone wants to insert a book at the end of method 2 which steps he /she needs to take, explain with necessary code.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": null,
+          "subNum": "c",
+          "text": "Which method is dynamic and why ? Explain the difference between malloc() and calloc() function with examples.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Examination, Fall 2025",
+    "courseCode": "CSE228",
+    "courseTitle": "Theory of Computation",
+    "sectionsAndTeachers": "Level: L2 Term: T2 Batch: 66",
+    "time": "02:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Consider the following Context Free Grammar (CFG):\n$S \\rightarrow S O S | T$\n$O \\rightarrow + | - | * | /$\n$T \\rightarrow x | y | z$\nAnalyze the given CFG for the input string : $xy-yxz+*/$\nPerform the following i) Leftmost Derivation ii) Rightmost Derivation iii) Based on both derivations, infer whether the grammar is ambiguous or unambiguous for this input string with parse tree.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "i) Design a set of production rules for a language that generates strings over {a, b} where the number of a's is equal to the number of b's.\nii) Drive the following regular expression into CFG: $0^*101(0+1)^*$",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Consider the following CFG:\n$S \\rightarrow AB | aS | B$\n$A \\rightarrow aA | \\epsilon$\n$B \\rightarrow bB | C$\n$C \\rightarrow a | \\epsilon$\n$D \\rightarrow dD$\nFor the given grammar, perform the following transformations:\ni) Eliminate all epsilon ($\\epsilon$) productions.\nii) Remove all unit productions from the grammar.\niii) Identify and eliminate all useless symbols.\niv) Convert the simplified grammar into Chomsky Normal Form (CNF).",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Determine, with proper evaluation and justification, whether the following language is regular or not using Pumping Lemma: $L = \\{x^n y^{2n} | n \\ge 1\\}$",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Design a Turing Machine that recognizes the language $L = \\{x^n y^{2n} | n \\ge 1\\}$",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "After designing the Push Down Automata (PDA) for the Language, $L = \\{a^{3n}b^n | n>=1\\}$, evaluate that for the string \"aaaaaaaaabbb\" is accepted or not in PDA.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Consider the following PDA:\n$P = (\\{q_0, q_1, q_2, q_3, q_4, f\\}, \\{0,1\\}, \\{Z_0, A, B\\}, \\delta, q_0, Z_0, \\{f\\})$.\nThe transition functions are given below:\n1. $\\delta(q_0, 0, Z_0) = (q_1, AZ_0)$\n2. $\\delta(q_1, 0, A) = (q_1, AAA)$\n3. $\\delta(q_2, 0, B) = (q_3, \\epsilon)$\n4. $\\delta(q_3, \\epsilon, B) = (q_2, \\epsilon)$\n5. $\\delta(q_0, 1, Z_0) = (q_2, BZ_0)$\n6. $\\delta(q_1, 1, A) = (q_1, \\epsilon)$\n7. $\\delta(q_2, 1, B) = (q_2, BB)$\n8. $\\delta(q_3, \\epsilon, Z_0) = (q_1, AZ_0)$\n9. $\\delta(q_0, \\epsilon, Z_0) = (f, \\epsilon)$\n10. $\\delta(q_1, \\epsilon, Z_0) = (q_0, Z_0)$\n11. $\\delta(q_2, \\epsilon, Z_0) = (q_0, Z_0)$\n12. $\\delta(q_3, 1, Z_0) = (q_2, BZ_0)$\nEvaluate the execution of the given PDA and provide the sequence of Instantaneous Descriptions (IDs) to demonstrate that the strings \"101\" and \"011\" are accepted or not accepted by L(P).",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

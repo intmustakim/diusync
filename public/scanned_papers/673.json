@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Midterm Examination Summer 2026",
+    "courseCode": "0512-2201",
+    "courseTitle": "Biofertilizer and Renewable Energy",
+    "sectionsAndTeachers": "Level and Term: L-2, T-2; Section- 251 (A+B); Course Teacher Initials: KMH & MAR",
+    "time": "1 Hour 30 Minutes",
+    "marks": "25",
+    "answerAll": "Answer the following questions",
+    "instructions": "The figures in the right margin indicate the full marks and corresponding course outcomes."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define biofertilizer. Illustrate the different types of biofertilizers with examples.",
+          "displayMath": null,
+          "marks": "3.0",
+          "clo": "CLO5, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Explain the importance of nitrogen and present the sources of nitrogen in tabular form available in nature.",
+          "displayMath": null,
+          "marks": "2.0",
+          "clo": "CLO3, PLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "State atmospheric nitrogen fixation by electrical discharge and show the mechanism of symbiotic nitrogen fixation.",
+          "displayMath": null,
+          "marks": "3.0",
+          "clo": "CLO1, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Diagrammatically show the root hair curling mechanism and nodule development.",
+          "displayMath": null,
+          "marks": "2.0",
+          "clo": "CLO1, PLO2, C4",
+          "hasFigure": true,
+          "figureDescription": "Root hair curling mechanism and nodule development"
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "List the major nitrogen-fixing organisms and the methods used for measuring $N_2$ fixation.",
+          "displayMath": null,
+          "marks": "2.0",
+          "clo": "CLO3, PLO2, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Define nitrogenase and illustrate its mode of action. State the agricultural, economic and biotechnological significance of nitrogenase.",
+          "displayMath": null,
+          "marks": "3.0",
+          "clo": "CLO1, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Illustrate the conceptual diagram of energy. Compare renewable and non-renewable energy sources and state which one is better.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO1, PLO2, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Classify biomass sources with examples and explain the process of biomass formation with a suitable diagram.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO1, PLO2, C2",
+          "hasFigure": true,
+          "figureDescription": "Biomass formation diagram"
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Illustrate the Calvin cycle. What is biomass energy? List the major sources of biomass.",
+          "displayMath": null,
+          "marks": "2.0",
+          "clo": "CLO3, PLO2, C6",
+          "hasFigure": true,
+          "figureDescription": "Calvin cycle"
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "State the major methods of biomass energy production and illustrate the biomass conversion technologies.",
+          "displayMath": null,
+          "marks": "3.0",
+          "clo": "CLO1, PLO2, C1",
+          "hasFigure": true,
+          "figureDescription": "Biomass conversion technologies"
+        }
+      ]
+    }
+  ]
+}

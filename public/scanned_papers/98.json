@@ -1,0 +1,172 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": "Department Of CIS",
+    "examTitle": "Class Test 1",
+    "courseCode": "BI 417",
+    "courseTitle": "Information System for Business Intelligence",
+    "sectionsAndTeachers": "Semester: Summer 2026",
+    "time": "25 minutes",
+    "marks": "15",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Section A:",
+          "subNum": null,
+          "text": "Short Answer Questions",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Define Information System (IS) in your own words.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Write one example of data and one example of information from a university or business context.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "List any two components of an Information System.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Which type of Information System is mainly used for daily routine transactions such as POS billing or ATM withdrawal?",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "Mention one reason why Business Intelligence depends on Information Systems.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Section B:",
+          "subNum": null,
+          "text": "Conceptual Questions",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "6",
+          "subNum": null,
+          "text": "Differentiate between Data, Information, and Knowledge using one practical example.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "7",
+          "subNum": null,
+          "text": "Explain the difference between TPS, MIS, DSS, and EIS in terms of decision-making level.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Section C:",
+          "subNum": null,
+          "text": "Case-Based Question",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "9",
+          "subNum": null,
+          "text": "A retail shop in Bangladesh records the following sales data: [Table provided in image]",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Table containing columns: Date, Branch, Product, Quantity, Price, Payment Method"
+        },
+        {
+          "mainNum": "9a",
+          "subNum": "a",
+          "text": "Identify any three data fields from the dataset.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "9b",
+          "subNum": "b",
+          "text": "Calculate the total sales amount for Mirpur branch.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "9c",
+          "subNum": "c",
+          "text": "Which branch has the highest sales amount?",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "9d",
+          "subNum": "d",
+          "text": "Suggest one business decision based on the sales or payment pattern.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Spring 2026",
+    "courseCode": "AOL101",
+    "courseTitle": "Art of Living",
+    "sectionsAndTeachers": "Sections & Teachers: MSP(A,B,C,D), SAM(E,F,G), SAS(H,I,J)",
+    "time": "1 Hour 30 Mins",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "text": "Shawon is a university student who is helping to organize a departmental competition. Usually, the event follows the same format every year. The same types of activities are repeated, the same students lead the teams, and success is judged only by winning prizes.\n\nWhile working on the event, Shawon feels that the competition can be more meaningful. He notices that many students have creative ideas, but they are not encouraged to share them. Some students feel left out and believe that only a few people matter in such events.\n\nEven though Shawon is not holding a top position in the organizing team, he wants to make the event better. He believes that new ideas, fair participation, and a positive mindset can set a new standard for the competition.",
+          "subQuestions": [
+            {
+              "subNum": "a",
+              "text": "Shawon believes that \"thinking beyond the box\" is necessary to organize the competition in a better way. Describe whether his perception is necessary or not. If it is necessary, Explain what practical steps Shawon can take to organize the event using new ideas and set a better standard for the competition.",
+              "marks": "5",
+              "clo": "CLO-1",
+              "hasFigure": false
+            },
+            {
+              "subNum": "b",
+              "text": "Clarify whether Shawon shows leadership and responsibility to \"be a change maker\" even without having a top position, and Discuss how his actions can help him achieve success using the universal human values through this event.",
+              "marks": "5",
+              "clo": "CLO-1",
+              "hasFigure": false
+            }
+          ]
+        },
+        {
+          "mainNum": "2",
+          "text": "Shabiba leads a repeated life every day. She always maintains a routine life where she has not learnt anything new. One day one of her friends asked her to start a new business. The business has a large opportunity of growing big. But she didn't want to join the business. She thinks that she is okay with her regular life.",
+          "subQuestions": [
+            {
+              "subNum": "a",
+              "text": "From that scenario, suppose she has some bad habits such as anger and a short temper, and she often misbehaves with her neighbors. What do you understand by Learning to Learn and Learning to Unlearn? identify how she can unlearn these bad habits and relearn positive behaviors and new skills?",
+              "marks": "5",
+              "clo": "CLO-2",
+              "hasFigure": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subQuestions": [
+            {
+              "subNum": "b",
+              "text": "Discuss the importance of your parents in your life. Explain the responsibilities of children towards their parents and analyze how modern lifestyle affects family values. Explain in your own words.",
+              "marks": "5",
+              "clo": "CLO-3",
+              "hasFigure": false
+            }
+          ]
+        },
+        {
+          "mainNum": "3",
+          "text": "Situation 1: Image of a person helping an elderly person cross the street. Situation 2: Image of an Email Etiquette icon.",
+          "subQuestions": [
+            {
+              "subNum": "a",
+              "text": "From Situation 1 shown in above picture, How does helping elderly people contribute to social harmony and ethical living? Determine how such behavior reflects personal responsibility in daily life. From Situation 2, Interpret the email etiquette mistakes. How should the email be written in a professional manner? Why is proper email etiquette important in academic and professional life?",
+              "marks": "5",
+              "clo": "CLO-3",
+              "hasFigure": true,
+              "figureDescription": "Two images: Situation 1 showing a person helping an elderly person cross a street, and Situation 2 showing an 'Email Etiquette' graphic."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

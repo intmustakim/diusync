@@ -1,0 +1,82 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Midterm Examination, Summer-2026",
+    "courseCode": "0713-227",
+    "courseTitle": "Transmission and Distribution of Electrical Power",
+    "sectionsAndTeachers": "Section: A, B, C, D, E | Level-Term: L3-T1 | Teacher's Initial: SMP, SHS, AJA",
+    "time": "1 Hour 30 Minutes",
+    "marks": "25",
+    "answerAll": "There are 3 questions. Answer all of them.",
+    "instructions": "COs on the right side indicate course learning outcomes."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1.",
+          "subNum": "a",
+          "text": "Discuss the basic differences between AC and DC transmission systems.",
+          "displayMath": null,
+          "marks": "03",
+          "clo": "CO1, C-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1.",
+          "subNum": "b",
+          "text": "Explain how high transmission voltage is economical in terms of conductor material.",
+          "displayMath": null,
+          "marks": "03",
+          "clo": "CO1, C-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2.",
+          "subNum": "a",
+          "text": "Show that the generalized circuit constants for a medium transmission line Nominal Pi model satisfy the condition that $AD - BC = 1$. Where A, B, C, and D have their usual meaning.",
+          "displayMath": null,
+          "marks": "04",
+          "clo": "CO2, C-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2.",
+          "subNum": "b",
+          "text": "An overhead 3-phase transmission line delivers $5000\\text{ kW}$ at $22\\text{ kV}$ at $0.8\\text{ p.f.}$ lagging. The resistance and reactance of each conductor are $5\\text{ }\\Omega$ and $8\\text{ }\\Omega$ respectively. Determine: (i) Sending End Voltage (ii) Sending End Power Factor (iii) transmission efficiency. Draw the phasor diagram for this problem.",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "CO2, C-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3.",
+          "subNum": "a",
+          "text": "The towers of height $30\\text{ m}$ and $90\\text{ m}$ respectively support a transmission line conductor at a water crossing. The horizontal distance between the towers is $500\\text{ m}$. If the tension in the conductor is $1600\\text{ kg}$, find the minimum clearance of the conductor and water and clearance mid-way between the supports. Weight of conductor is $1.5\\text{ kg/m}$. Bases of the towers can be considered to be at water level.",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "CO3, C-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3.",
+          "subNum": "b",
+          "text": "A 3-phase, $50\\text{ Hz}$ transmission line $100\\text{ km}$ long delivers $20\\text{ MW}$ at $0.9\\text{ p.f.}$ lagging and at $110\\text{ kV}$. The resistance and reactance of the line per phase per km are $0.2\\text{ }\\Omega$ and $0.4\\text{ }\\Omega$ respectively, while capacitance admittance is $2.5 \\times 10^{-6}\\text{ siemen/km/phase}$. Determine: (i) the current and voltage at the sending end; (ii) efficiency of transmission. Assume the capacitance of the entire line is localized at the center of the transmission line.",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "CO2, C-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "B.Sc. in Civil Engineering",
+    "department": "Department of Civil Engineering",
+    "examTitle": "Mid Term Examination, Summer - 2026",
+    "courseCode": "CE 101",
+    "courseTitle": "Engineering Mechanics",
+    "sectionsAndTeachers": "Section: A, B, C | Level-Term: 1-1 | Teacher's Initial: MHz, TTL",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": "Answer all.",
+    "instructions": "[Right side figures indicate full marks]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Two spheres are at rest against smooth surfaces, as shown in Fig: 1. Sphere A weighs 4000 lb. and sphere B weighs 1000 lb. Let F = 1500 lb. and θ = 75°, and find the reactions at C, D, and E. [CO1, C3]",
+          "displayMath": null,
+          "marks": "6.5",
+          "clo": "CO1, C3",
+          "hasFigure": true,
+          "figureDescription": "Fig: 1"
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "A 2000 lb. Wheel with a radius of R = 15 in. is acted upon by a force F, in Fig: 2. [6.5] which tends to pull the wheel over the obstruction at A. At the instant the wheel is about to move, the pressure between the wheel and the ground is zero. What is the magnitude of the force F at this instant? Given that, θ = 35°, h = 6\" [CO1, C3]",
+          "displayMath": null,
+          "marks": "6.5",
+          "clo": "CO1, C3",
+          "hasFigure": true,
+          "figureDescription": "Fig: 2"
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "In Fig: 3, MN is a rigid weightless body, F = 200 lb., the pegs are smooth, and the cable is weightless and flexible. Determine the weights of A and B if the bodies are in equilibrium and MN remains horizontal. Given that, a = 12 ft, b = 4 ft, θ = 70° [CO1, C3]",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO1, C3",
+          "hasFigure": true,
+          "figureDescription": "Fig: 3"
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "In the truss of Fig: 4 calculate the forces in members AB, BC, CD, DE, BD. Given that, F = 150 kips, a = 13 ft, b = 12 ft. [CO1, C3]",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO1, C3",
+          "hasFigure": true,
+          "figureDescription": "Fig: 4"
+        }
+      ]
+    }
+  ]
+}

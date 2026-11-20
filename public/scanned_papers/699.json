@@ -1,0 +1,177 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computing and Information System",
+    "examTitle": "Final Examination, Fall-2025",
+    "courseCode": "CIS121",
+    "courseTitle": "Introduction to Industry 4.0",
+    "sectionsAndTeachers": "Level: 1 Term: 1",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "State the historical background of the 4th Industrial Revolution.",
+          "displayMath": null,
+          "marks": "2x4=8",
+          "clo": "CLO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Briefly describe any two applications of AI in modern industrial systems.",
+          "displayMath": null,
+          "marks": "2x4=8",
+          "clo": "CLO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "List two limitations of implementing AI in Industry 4.0.",
+          "displayMath": null,
+          "marks": "2x4=8",
+          "clo": "CLO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "Mention two reasons why cloud services are important in advanced manufacturing.",
+          "displayMath": null,
+          "marks": "2x4=8",
+          "clo": "CLO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Department of CIS is planning to build an automated medical project named \"Niramoy\" to remotely monitor patients' health using wearable sensors and smart medical devices that measure heart rate, blood pressure, oxygen saturation, glucose levels, and body temperature. The collected data is transmitted to a centralized system where it is securely stored, processed, and analyzed to provide real-time insights for patient care. Doctors and caregivers can access this information through a web or mobile platform, receiving alerts, dashboards, and notifications about abnormal readings, medication schedules, and potential health risks. By integrating the data-gathering devices with the centralized management system, Niramoy enables timely interventions, personalized treatment plans, and better management of chronic diseases. This approach reduces the need for frequent hospital visits, improves patient outcomes, optimizes resource use, and allows healthcare providers to monitor multiple patients simultaneously while keeping sensitive data secure, creating a smart and efficient healthcare ecosystem. Identify which technology can be used for \"Niramoy\" to remotely monitor patients' health and explain its benefits.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Explain a suitable method for analyzing patient health data to help doctors make timely and effective treatment decisions.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "i",
+          "text": "Create two lists in Python: food_items = [\"Burger\", \"Pizza\", \"Biryani\", \"Fries\", \"Sandwich\", \"Pasta\", \"Hotdog\", \"Donut\", \"Fried Chicken\", \"Ice Cream\"] calories = [500, 600, 700, 300, 250, 550, 400, 350, 800, 200]",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "ii",
+          "text": "Apply the following calorie-based health category policy: Calories ≥ 800 → \"Very High Calorie\", Calories 700-799 → \"High Calorie\", Calories 500-699 → \"Moderate Calorie\", Calories 400-499 → \"Slightly Low Calorie\", Calories < 400 → \"Low Calorie\"",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Write a python program to implement the above-mentioned calorie-based health category policy.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Remove food items from both lists that fall under the 'Very High Calorie' and 'High Calorie' categories and print the updated lists.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Explain different sequence slicing techniques used in python.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Here, Figure-1 shows the month-wise temperatures of cities and Figure-2 shows the \"Distance vs Time Graph\".",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO3",
+          "hasFigure": true,
+          "figureDescription": "Figure-1: Table of month-wise temperatures for Dhaka, Chittagong, Khulna, and Sylhet. Figure-2: Distance vs Time Graph."
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Use the appropriate python library to create and display the DataFrame shown in Figure-1.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Implement the graph shown in Figure-2 using a suitable python library.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO3",
+          "hasFigure": true,
+          "figureDescription": "Figure-2"
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Calculate the average temperature of Dhaka city.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

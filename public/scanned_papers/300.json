@@ -1,0 +1,97 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Examination, Fall 2025",
+    "courseCode": "CSE223",
+    "courseTitle": "Digital Logic Design",
+    "sectionsAndTeachers": "Level: 2 Term: 2 Batch: 66",
+    "time": "02:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "An automated campus parking gate uses three binary sensors and one control signal:\n• E: Entry sensor (1 = vehicle entering detected, 0 = none)\n• X: Exit sensor (1 = vehicle exiting detected, 0 = none)\n• R: Reserve/override button (1 = Reserve mode active, 0 = normal)\n• CLK: System clock (edge triggered)\nDesign a 3-bit bidirectional car occupancy counter (counts current cars in lot) with range 0 to 7 and the following control logic:\n1. When E = 1 and R = 0, the counter increments by 1 on the next clock (vehicle entered).\n2. When X = 1, the counter decrements by 1 on the next clock (vehicle exited). If both E and X = 1 simultaneously, they cancel and the count does not change.\n3. If the count reaches 7 (full), a FULL LED should be ON; further entry attempts (E=1) while at 7 must not increase the count.\n4. If the count is 0 (empty), an EMPTY LED should be ON; further exit attempts (X=1) while at 0 must not decrease the count.\n5. When R = 1 (Reserve mode), no new entries are permitted — E must be ignored for incrementing; exits still decrement the count.\nTasks:\na) Build the complete truth table / state-action table covering inputs (E, X, R) and present state (Q2 Q1 Q0) to next state (Q2+ Q1+ Q0+) and outputs (FULL, EMPTY).\nb) Choose a flip-flop type (D or JK or T) and derive the flip-flop input equations required to implement the next-state logic.\nc) Draw the logic circuit diagram (flip-flops + combinational logic) implementing the counter and FULL / EMPTY indicators. Indicate clocking and any necessary gating for the Reserve input.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "F(A,B,C,D)= ∑(0, 1, 4, 5, 9, 10, 14, 15)\nImplement the following function using multiplexer, where C, D is input and A, B selector.",
+          "displayMath": "F(A,B,C,D)= \\sum(0, 1, 4, 5, 9, 10, 14, 15)",
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "For the positive edge triggered Flip-Flop determine the following output timing diagram Q and Q' with the given state of S, R, and CLK in figure below. The flip-flop is initially in SET state. Now draw the timing diagram of Q and Q'.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO4",
+          "hasFigure": true,
+          "figureDescription": "Timing diagram showing Clk, S, and R signals."
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "State the difference between latch and flip-flop.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "A communication system stores data in a 4-bit word 1110, where all four bits are loaded into the flip-flops simultaneously but need to be transmitted one bit at a time to another device. Based on this requirement, apply your understanding to identify the type of register suitable for this operation explaining the process. Design block diagram and truth table to illustrate how the bits move through the circuit.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Draw a block diagram 4-bit binary synchronous up counter.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "Implement the following Boolean expression using PAL, F1= ∑ m (3,5,7) and F2 = ∑ m (4,5,7)",
+          "displayMath": "F1= \\sum m (3,5,7) \\text{ and } F2 = \\sum m (4,5,7)",
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

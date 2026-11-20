@@ -1,0 +1,72 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Information Technology & Management",
+    "examTitle": "Midterm Examination, Fall 2026",
+    "courseCode": "ITM 302",
+    "courseTitle": "Business and Web Analytics",
+    "sectionsAndTeachers": "Instructor: IM",
+    "time": "1:30 Hrs",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Create Business Model Canvas for Metro rail",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO 1, Level 3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Develop a digital dashboard with relevant data from Metro rail using appropriate data visualization techniques",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO 2, Level 3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Apply the concept of a Decision Matrix to evaluate and select the most suitable logo for Dhaka Metro Rail, incorporating the evaluations of three managers.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO 1, Level 2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Suggest Cost and ERP life which can be used for Metro rail",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO 1, Level 1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "Explain how WBS and Kanban can be applied to the development of a Dhaka Metro Rail mobile application, providing relevant examples for each.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO 2, Level 2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

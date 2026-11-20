@@ -1,0 +1,102 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Spring 2025",
+    "courseCode": "SE 225",
+    "courseTitle": "Data Communication & Computer Networking",
+    "sectionsAndTeachers": "Sections & Teachers: Sec: A to I (Batch-40); NIR, RT, SR",
+    "time": "2:00 Hrs.",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Illustrate the process of data transmission from the sender to the receiver across the seven layers of the OSI model. Use a diagram to represent the encapsulation and decapsulation process.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2 Level 2",
+          "hasFigure": true,
+          "figureDescription": "Diagram of encapsulation and decapsulation process"
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Articulate the process of determining the transmitted bit stream for the bit sequence 10011101 using the CRC method with the generator polynomial $x^4 + x$.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2 Level 2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Illustrate with a diagram the process of 3-way handshaking in TCP connection establishment.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3 Level 4",
+          "hasFigure": true,
+          "figureDescription": "Diagram of 3-way handshaking"
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Distinguish between TCP and UDP.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3 Level 4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Explain with a diagram the working process of DNS server.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3 Level 4",
+          "hasFigure": true,
+          "figureDescription": "Diagram of DNS server working process"
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Figure Out the limitations in classful addressing led to the development of classless addressing (CIDR) and explain the ways used in CIDR to improve the limitations.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-4 Level 4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Explore the IP addresses 200.112.17.23 and 192.168.10.129/26. Identify the subnet mask, network address, broadcast address, and range of valid host addresses of both IP.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-4 Level 4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "Given IP = 192.168.10.0, New SM = 255.255.255.192. Investigate the answers to the following questions: 1. Number of Subnets? 2. Number of Valid Hosts per subnet? 3. Network & Broadcast IP of each Subnet? 4. FVH & LVH IP?",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO-4 Level 4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -12,7 +12,7 @@ export function RelaxMascot() {
           opacity: [0.3, 0.5, 0.3],
         }}
         transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute w-44 h-44 bg-cyan-400/30 rounded-full blur-[30px]"
+        className="absolute w-44 h-44 bg-secondary/50 rounded-full"
       />
       
       {/* Cute Character */}
@@ -51,6 +51,7 @@ export function RelaxMascot() {
           <motion.ellipse 
             cx="100" cy="140" rx="75" ry="35" 
             fill="url(#waterGrad)"
+            initial={{ rx: 70, ry: 33 }}
             animate={{ rx: [70, 75, 70], ry: [33, 37, 33] }}
             transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
           />
@@ -59,12 +60,14 @@ export function RelaxMascot() {
           <motion.ellipse 
             cx="100" cy="140" rx="55" ry="25" 
             stroke="#ffffff" strokeWidth="2" strokeOpacity="0.3" fill="none"
+            initial={{ rx: 45, ry: 20, opacity: 0.1 }}
             animate={{ rx: [45, 60, 45], ry: [20, 28, 20], opacity: [0.1, 0.4, 0.1] }}
             transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
           />
           <motion.ellipse 
             cx="100" cy="140" rx="85" ry="40" 
             stroke="#ffffff" strokeWidth="2" strokeOpacity="0.2" fill="none"
+            initial={{ rx: 75, ry: 35, opacity: 0.2 }}
             animate={{ rx: [75, 90, 75], ry: [35, 45, 35], opacity: [0.2, 0, 0.2] }}
             transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
           />

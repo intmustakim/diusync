@@ -1,0 +1,187 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computing and Information System",
+    "examTitle": "Final Examination, Summer-2026",
+    "courseCode": "CIS235",
+    "courseTitle": "Software Engineering",
+    "sectionsAndTeachers": "Level: 2 Term: 3",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Explain the key phases of the Software Development Life Cycle (SDLC) and discuss why documentation is essential across all development phases.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO 1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Differentiate between Functional Requirements (FRs) and Non-Functional Requirements (NFRs).",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO 1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "A healthcare organization is building a Mobile Patient Health Portal. Apply your knowledge of requirements classification to construct two Functional Requirements and two Non-Functional Requirements for this platform, ensuring each written statement is verifiable and unambiguous",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO 1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "OmniCart is an online shopping platform running on a single, large codebase (a monolithic Java application) that handles orders, inventory, users, and payments all together. During big sales events, the application frequently crashes. The chief architect found that when the inventory module updates stock levels, it directly changes global variables that belong to the payment module. To fix these performance and reliability issues, the team wants to modularize the system and is considering moving to a microservices architecture.",
+          "displayMath": null,
+          "marks": "5x2 = 10",
+          "clo": "CO 2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "i",
+          "text": "Based on the scenario, identify the current type of coupling and cohesion present in OmniCart's codebase.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO 2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "ii",
+          "text": "Explain two major software engineering risks caused by this current setup.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO 2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "iii",
+          "text": "Propose how the engineering team can refactor the code to achieve Functional Cohesion and Data Coupling.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO 2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "iv",
+          "text": "Compare a Layered Architecture with a Microservices Architecture for OmniCart in terms of system maintainability versus performance.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO 2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "v",
+          "text": "Using the ATAM (Architecture Tradeoff Analysis Method) framework, identify and briefly explain:\n■ One Sensitivity Point\n■ One Trade-off Point",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO 2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Explain the Single Responsibility Principle (SRP) and the Open/Closed Principle (OCP) in low-level object-oriented design.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO 3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "A developer has built an InvoiceManager class that calculates tax formulas, prints invoice PDF layouts, and saves records directly to a database. Explain why this design violates SRP. Show how to refactor this structure into separate classes.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO 3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "Define Code Refactoring and state its fundamental rule regarding external system behavior",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO 3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "d",
+          "text": "Explain how Docker containerization solves the \"works on my machine\" deployment issue",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO 3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Analyze how neglecting Preventive Maintenance leads to structural degradation under Lehman's Law of Increasing Complexity. Relate this degradation to the \"Software Cost Iceberg\" concept, where 60% to 80% of total lifecycle costs reside below the waterline",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO 4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Contrast Verification (\"Are we building it right?\") with Validation (\"Are we building the right thing?\")",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO 4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "c",
+          "text": "Analyze the following conditional code structure and calculate its Cyclomatic Complexity using Thomas McCabe's decision formula $V(G)=D+1$\n\nvoid processTransaction(int amount, bool isVerified)\n{\n    if (amount > 5000 && isVerified == true) {\n        flagHighValue();\n    } else {\n        standardProcess();\n    }\n}",
+          "displayMath": "$V(G)=D+1$",
+          "marks": "4",
+          "clo": "CO 4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

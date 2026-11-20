@@ -1,0 +1,152 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Nutrition and Food Engineering",
+    "examTitle": "Final Examination Spring 2025",
+    "courseCode": "0812-2103/ NFE 233",
+    "courseTitle": "Technology of Fruits and Vegetable",
+    "sectionsAndTeachers": "Level and Term: L-1, T-2; Section: 241 (all), A; Course Teacher Initials: MAR, DSA, SR",
+    "time": "2 hours",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": "Splitting any answer is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "How does freezing preserve fruits?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO3,PLO1,C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Summarize the process of preserve cabbage by light salting.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3,PLO1,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Identify the main mechanisms by which salt acts as a preservative.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3,PLO1,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Analyze the purpose of adding sugar syrup in canning of fruits.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3,PLO1,C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Design a safe and effective canning process that includes the exhausting step before sealing. Justify the importance of this step, describe how it should be performed, and predict the potential consequences if it is not done correctly.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO3,PLO1,C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Classify chemical preservative.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO3,PLO1,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Explain any four main purposes for adding food additive during preservation.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3,PLO1,C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "Compare the advantages and disadvantages of Benzoic acid as preservative",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3,PLO1,C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Compare between jam, jelly and marmalade.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO4,PLO5,C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Construct a follow diagram for making jelly from guava.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO4,PLO5,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "c",
+          "text": "Identify the effective conditions of sun drying.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO4,PLO5,C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Analyze the juice extraction process using a basket press and illustrate the process with a labeled diagram.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO4,PLO5,C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Construct a flow diagram for making mango squash.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO4,PLO5,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

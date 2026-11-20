@@ -1,0 +1,152 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Information Technology and Management",
+    "examTitle": "Final Examination, Summer 2025",
+    "courseCode": "AOL 101",
+    "courseTitle": "Art of Living",
+    "sectionsAndTeachers": "TI: NI",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Nahal, a recent HSC graduate from the 13th ITM batch, is passionate about a career blending Information Technology and management. However, he is overwhelmed by the many paths available and fears making the wrong choice. The story concludes as he realizes he needs help navigating this confusing landscape and reaches out to a family friend for advice, hoping to find a clear direction for his future.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO2 L4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "i",
+          "text": "Explain with a category-wise 21st-century Skill he should focus on",
+          "displayMath": null,
+          "marks": "7",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "ii",
+          "text": "Suggest a career plan for him",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Mira's she could not manage time hands trembled, a stack of notes now a source of dread. She found me, eyes wide with panic. \"I'm so nervous about my presentation,\" she confessed. I offered her a calming cup of tea and a comforting smile. \"Don't think of it as a performance,\" I advised. \"Just think of it as a friendly conversation with a group of people. Share what you know.\" She took a breath, feeling the tension finally release as she walked away, ready to connect.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO1 L4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "i",
+          "text": "Suggest a list of how to deal with Engity and Preparation for the Presentation",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "ii",
+          "text": "Explain 5 time management theories that she can use in life, with examples that she can understand",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Suppose you are a mentor for Mr. Zero Alom. he is not properly guided in iife his public presence social media activities is inappropriate and disturbing. he is not goot at technology",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO3 L5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "i",
+          "text": "Recommend a guideline for Impression management",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "ii",
+          "text": "Explain some basic etiquette of social media use",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "iii",
+          "text": "Suggest some basic technology and AI tools for general use in life",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Bangladesh is going through a transformation",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO4 L5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "i",
+          "text": "Students from Bangladesh public universities study with the tax money of the Country, and receive scholarships the wents abroad. What is your position on the matter? Do you agree or disagree with the process? Justify your answer",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "ii",
+          "text": "Suggest some activities university Students can do for their country during their studies",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

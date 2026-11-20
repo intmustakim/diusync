@@ -1,0 +1,107 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Final Examination, Summer - 2026",
+    "courseCode": "0713-223",
+    "courseTitle": "Energy Conversion II",
+    "sectionsAndTeachers": "Section: A, B, C, D | Level-Term: L2-T2 | Teacher's Initial: NR, RS",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer all the questions below.",
+    "instructions": "The second right most column indicates the course outcomes [COs] with respective Bloom's level and the right most column indicates the allocated marks."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1",
+          "subNum": null,
+          "text": "Explain the commutation process in a DC generator with necessary illustrative diagrams.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-1 C(2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": null,
+          "text": "Briefly describe the followings with necessary curve for series DC motor,\n(i) Torque versus Armature Current Characteristic\n(ii) Speed versus Torque Characteristic",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-1 C(2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": null,
+          "text": "Analyze how variations in field current affect the operation of a synchronous motor, and justify your analysis using an appropriate phasor diagram.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-2 C(4)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4",
+          "subNum": null,
+          "text": "A d.c. shunt machine generates 250-V on open circuit at 1000 r.p.m. Effective armature resistance is $0.5 \\ \\Omega$, field resistance is $250 \\ \\Omega$, input to machine running as a motor on no load is 4 A at 250 V. Analyze the behavior of the machine by determining the speed as a motor taking 40 A at 250 V. Armature reaction weakens field by 4%.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-2 C(4)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q5",
+          "subNum": null,
+          "text": "A 220-V compound generator is supplying a load of 100 A at 220 V. The resistances of its armature, shunt and series windings are $0.1 \\ \\Omega$, $50 \\ \\Omega$ and $0.06 \\ \\Omega$ respectively. Evaluate the induced e.m.f. and the armature current when the machine is connected (i) short shunt (ii) long shunt (iii) how will the series amp-turns be changed in long shunt if a divertor of $0.14 \\ \\Omega$ is connected in parallel with the series windings? Neglect armature reaction and brush contact drop.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-3 C(5)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q6",
+          "subNum": null,
+          "text": "A 4-pole, 250 V d.c. series motor takes 20 A and runs at 900 r.p.m. Each field coil has resistance of 0.025 ohm and the resistance of the armature is 0.1 ohm. Determine the speed that run the motor by developing the same torque if:\n(i) rearranging the field coils in two series and parallel groups\\nAssume unsaturated magnetic operation.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-3 C(5)",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "Q7",
+          "subNum": null,
+          "text": "A 2300-V 1000-hp 0.8-PF leading 60-Hz two-pole Y-connected synchronous motor has a synchronous reactance of $2.8 \\ \\Omega$ and an armature resistance of $0.4 \\ \\Omega$. At 60 Hz, its friction and windage losses are 24 kW, and its core losses are 18 kW. The field circuit has a dc voltage of 200 V, and the maximum $I_f$ is 10 A. Answer the following questions about the motor, assuming that it is being supplied by an infinite bus.\n(i) Evaluate $I_A$ and $E_A$ with angle if this machine operates at unity power factor when supplying full load.\n(ii) Determine the motor's efficiency at full load and unity power factor.\n(iii) If the flux were increased by 2.83 %, calculate the new armature current.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-3 C(5)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q8",
+          "subNum": null,
+          "text": "A 75-kW, 3-$\\phi$, Y-connected, 50-Hz, 440-V cylindrical rotor synchronous motor operates at rated condition with 0.8 p.f. leading. The motor efficiency excluding field and stator losses is 95% and $X_s = 2.5 \\ \\Omega$.\\nEvaluate:\\ni. mechanical power developed\\nii. armature current\\niii. back e.m.f.\\niv. power angle\\nv. pull-out torque of the motor",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-3 C(5)",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,277 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Midterm Examination Fall 2025",
+    "courseCode": "0231-111",
+    "courseTitle": "Communicative English",
+    "sectionsAndTeachers": "Level: L-1, T-1, Section: 253 (A+B), Course Teacher Initials: MRS",
+    "time": "1 Hour 30 Minutes",
+    "marks": "25",
+    "answerAll": "Splitting any answer is strictly prohibited",
+    "instructions": "Read the passage and answer the following questions."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Read the passage and answer the following questions.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO2, PLO10, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "What percentage of the world's population is expected to live in cities by 2050?",
+          "displayMath": null,
+          "marks": "0.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "What dual nature of cities is highlighted in the passage?",
+          "displayMath": null,
+          "marks": "0.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Define a \"sustainable city\" in your own words based on the passage.",
+          "displayMath": null,
+          "marks": "0.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "Enlist two environmental goals of sustainable cities.",
+          "displayMath": null,
+          "marks": "0.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "e",
+          "text": "What role do smart technologies play in urban planning?",
+          "displayMath": null,
+          "marks": "0.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "f",
+          "text": "According to the passage, why is sustainability not only about technology?",
+          "displayMath": null,
+          "marks": "0.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "g",
+          "text": "Name two social problems that can make cities unsustainable.",
+          "displayMath": null,
+          "marks": "0.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "h",
+          "text": "Who must collaborate to achieve sustainable urban development?",
+          "displayMath": null,
+          "marks": "0.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "i",
+          "text": "What is meant by cities being \"resilient, inclusive, and adaptable\"?",
+          "displayMath": null,
+          "marks": "0.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "j",
+          "text": "What is the overall message of the passage about urban living?",
+          "displayMath": null,
+          "marks": "0.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Identify the patterns of writing",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO3, PLO12, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "The forest floor was carpeted with golden leaves, and the scent of pine hung in the cool morning air.",
+          "displayMath": null,
+          "marks": "0.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Time management is the ability to plan and control how you spend your hours to increase effectiveness.",
+          "displayMath": null,
+          "marks": "0.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "If we reduce plastic packaging, we can lower waste levels and protect marine life.",
+          "displayMath": null,
+          "marks": "0.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "d",
+          "text": "Some people prefer online learning for its flexibility, while others value face-to-face classes for engagement.",
+          "displayMath": null,
+          "marks": "0.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "e",
+          "text": "To prepare a presentation, first research your topic, then outline your main points, and finally design your slides.",
+          "displayMath": null,
+          "marks": "0.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "f",
+          "text": "Childhood memories often shape who we become, as seen in how early encouragement builds lifelong confidence.",
+          "displayMath": null,
+          "marks": "0.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "g",
+          "text": "Literature can be divided into three major forms: prose, poetry, and drama.",
+          "displayMath": null,
+          "marks": "0.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "h",
+          "text": "For example, using public transportation instead of private cars can help reduce air pollution.",
+          "displayMath": null,
+          "marks": "0.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "i",
+          "text": "When the lights went out, the children screamed, but then started laughing when the candles were lit.",
+          "displayMath": null,
+          "marks": "0.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "j",
+          "text": "The city faces traffic congestion every morning; introducing dedicated bus lanes could improve the situation.",
+          "displayMath": null,
+          "marks": "0.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Define CV. What should be included in a CV?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO3, PLO12, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Develop a paragraph on, \"The Power of Positive Thinking.\"",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO3, PLO12, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "Develop a paragraph on, \"How Biotechnology is Changing Medicine.\"",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO3, PLO12, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

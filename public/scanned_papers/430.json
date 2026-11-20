@@ -1,0 +1,167 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Examination, Fall 2025",
+    "courseCode": "CSE123",
+    "courseTitle": "Data Structure",
+    "sectionsAndTeachers": "Level: 1 Term: 3 Batch: 68",
+    "time": "02:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "A logistics company is redesigning its backend system to handle unique package IDs more efficiently. To improve search, insertion, and deletion operations, the engineers decide to store all unique package IDs in a specially organized tree structure where each ID follows a specific ordering rule. The company has provided the following unique package IDs: (45, 12, 78, 34, 56, 90, 23, 67)",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Write a C program to create the tree from the given data elements and display all the package IDs in ascending order based on the tree's ordering property.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Write a function (deleteID) to delete a specific package ID from the tree.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "The logistics company discovers that 56 package IDs was mistakenly inserted into the tree. Now write a C function to update the incorrect package ID (replace 56 with 65) while maintaining the tree's ordering property.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "A tech company is testing a self-balancing data structure for fast searching and provides the following unique integers to be stored in a tree: (40, 20, 60, 10, 30, 50, 70, 25, 60, 55)",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Construct the tree step-by-step after inserting all the elements in the given order, clearly showing self-balancing wherever they occur.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Draw the updated tree after deleting the element 30 while maintaining height balance.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "A ride-sharing company is developing a priority system to always identify the driver with the highest rating during peak hours. To efficiently process the ratings, the system stores them in a Heap, where the highest-rated driver is always at the top. You are given the following unique driver ratings: (42, 15, 88, 27, 63, 51, 90, 33)",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Build the Heap step-by-step after inserting all driver ratings in the given order.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Show the inorder, preorder and postorder of Q3(a) heap.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "Draw the updated Heap after deleting the highest-rated driver from the heap.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "A city transit authority is designing a routing aid for commuters on a small metro network. Stations: Central (C), North (N), East (E), South (S), West (W), Park (P), Hill (H), Market (M), River (R), Harbor (B). Directed edges (unweighted): C \\to N, C \\to W, C \\to E, N \\to P, W \\to P, E \\to H, E \\to M, P \\to H, H \\to B, M \\to R, R \\to B, P \\to R.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Construct the directed graph (clearly label all nodes and edges) and show the corresponding adjacency matrix.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Show the step-by-step procedure for finding the shortest path from Central (C) to Harbor (B) using either BFS or DFS and justify your choosing technique.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

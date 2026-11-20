@@ -1,0 +1,127 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Examination, Spring-2024",
+    "courseCode": "CSE427",
+    "courseTitle": "Digital Image Processing",
+    "sectionsAndTeachers": "Level: 4 Term: 2 Batch: 56",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Apply opening and closing morphological operations in the above image and also show the differences between the two output images where the structural element is",
+          "displayMath": "\\begin{bmatrix} 1 & 1 \\\\ 1 & 1 \\end{bmatrix}",
+          "marks": "5",
+          "clo": "CO4",
+          "hasFigure": true,
+          "figureDescription": "A 5x5 binary matrix containing 0s and 1s."
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Consider a sample image, Examine different morphological image operations to the image and explain the resultant effect.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Apply Huffman coding and generate the optimal code for the source symbols. Also find the average number of bits needed to represent the code. $P(A)=0.3, P(B)=0.2, P(C)=0.3, P(D)=0.06, P(E)=0.04, P(F)=0.1$",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "The social media platform hosts millions of images uploaded by users daily. However, due to limited server capacity and the need for efficient data transfer, there's a requirement to compress these images without significant loss of quality. Now Construct a general image compression model for the platform.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Which compression is better \"Lossy\" or \"Lossless\"? Explain in your own words.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "You're a software engineer working for a security company tasked with developing an automated system for facial recognition in surveillance footage. The system aims to identify and track individuals of interest in real-time from a large volume of video data captured by security cameras in public spaces, such as airports, train stations, and shopping malls. Explain the phases of pattern recognition in digital image processing within the context of developing an automated facial recognition system for surveillance footage.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Explain the fuzzy based algorithm and hybrid algorithm in terms of pattern recognition.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Apply Region Split and Merge segmentation technique on above image. Assume the thresholding values as 3. After that also apply Region Growing Techniques.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "An 8x8 matrix containing integer values ranging from 2 to 9."
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Show the use of thresholding technique in image segmentation based on following image.",
+          "displayMath": "\\begin{bmatrix} 5 & 4 & 6 & 2 \\\\ 7 & 8 & 6 & 3 \\\\ 8 & 7 & 6 & 1 \\\\ 6 & 7 & 8 & 2 \\end{bmatrix}",
+          "marks": "3",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "A 4x4 matrix containing integer values."
+        },
+        {
+          "mainNum": "4",
+          "subNum": "c",
+          "text": "Define segmentation and mention four different segmentation techniques.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

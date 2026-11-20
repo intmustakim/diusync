@@ -1,0 +1,137 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Spring-2026",
+    "courseCode": "MAT 102",
+    "courseTitle": "Mathematics II",
+    "sectionsAndTeachers": "Sections & Teachers: (A-L) MMH, ZT, DMMK, RAR, MSIM",
+    "time": "2:00 Hours",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Explain the argument of a complex number in all quadrants.",
+          "displayMath": null,
+          "marks": "4 x 2 = 8",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Describe the geometric meaning of conjugate of a complex number.",
+          "displayMath": null,
+          "marks": "4 x 2 = 8",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Describe why a harmonic function (non-constant) can't have a local maximum inside a region.",
+          "displayMath": null,
+          "marks": "4 x 2 = 8",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "Describe the Fourier series for even and odd function.",
+          "displayMath": null,
+          "marks": "4 x 2 = 8",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Identify all the $5^{th}$ roots of the following complex number $z$ and locate them in the complex plane, where $z$ is:",
+          "displayMath": "z = \\left( \\frac{2 + i}{3 - i} \\right)^2",
+          "marks": "5",
+          "clo": "CLO-2 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Examine whether the following function $f(z)$ is analytic or not; if it is analytic, then identify $f'(z)$",
+          "displayMath": "f(z) = \\frac{z}{|z|}; \\ z = x + iy",
+          "marks": "5",
+          "clo": "CLO-2 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Construct the complex function $f(z) = u + iv$, where $u$ is given below",
+          "displayMath": "u(x, y) = 2x + 3xy^2 - x^3 + \\frac{1}{2} \\ln e^x",
+          "marks": "6",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Compute the Fourier series (upto $5^{th}$ terms) of the following function:",
+          "displayMath": "F(x) = \\pi x^2; \\ -\\pi < x < \\pi",
+          "marks": "6",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "A web server shows two different types of load behavior within each daily cycle. The server-load signal function $f(x)$ over one period $[-\\pi, \\pi]$ is defined as:",
+          "displayMath": "F(x) = \\begin{cases} \\sin(nx) &, -\\pi < x < 0 \\\\ x^2 &, 0 < x < \\pi \\end{cases}",
+          "marks": "5",
+          "clo": "CLO-4 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Detect the Fourier series of the load signal function $F(x)$",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-4 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "Identify the solution of the following system of linear equations",
+          "displayMath": "\\begin{cases} x + y - 2z + s + 3t = 1 \\\\ 2x - y + 2z + 2s + 6t = 2 \\\\ 3x + 2y - 4z - 3s - 9t = 3 \\end{cases}",
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

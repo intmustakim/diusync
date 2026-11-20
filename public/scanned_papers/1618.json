@@ -1,0 +1,102 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Final Examination, Summer - 2026",
+    "courseCode": "0541-113",
+    "courseTitle": "Linear Algebra and Complex Variable",
+    "sectionsAndTeachers": "Section: A, B, C, D, E, F | Level-Term: L1-T1 | Teacher's Initial: HRP, SS",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer all the following questions",
+    "instructions": "[The second right-most column indicates the COs with the respective Bloom's level] [The right-most column indicates the assigned marks]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1.",
+          "subNum": null,
+          "text": "Explain the following with example i) Singularity ii) Characteristic Polynomial",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO-1 (C2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2.",
+          "subNum": "a",
+          "text": "Identify the eigenvalues of $P^T$, $P^3$, $P^{-1}$, $P^{-3}$",
+          "displayMath": "P = \\begin{pmatrix} 2 & -1 & 1 \\\\ -1 & 2 & -1 \\\\ 1 & -1 & 2 \\end{pmatrix} \\text{ is a matrix}",
+          "marks": "8",
+          "clo": "CO-1 (C2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2.",
+          "subNum": "b",
+          "text": "Identify the eigenvectors of the matrix P.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3.",
+          "subNum": "a",
+          "text": "Interpret whether or not the vector $(5, -3, 2, -2)$ as a linear combination of the vectors $(1, -1, 0, 1)$, $(0, 2, -1, -1)$, $(2, -1, 1, 0)$ and $(-1, 1, 2, -1)$ in $\\mathbb{R}^4$.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-2 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3.",
+          "subNum": "b",
+          "text": "Identify the following mapping is linear or not and discover $T^{-1}$ if it exists, where $T: \\mathbb{R}^3 \\to \\mathbb{R}^3$ is given by $T(x, y, z) = (2x + 3y, y - z, 4z)$",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-2 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3.",
+          "subNum": "c",
+          "text": "Calculate whether or not the following vectors are linearly dependent $2t^2 + t + 3, 3t^2 + 2t + 1, t^2 + t - 2$ in $\\mathbb{R}^3$.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-2 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4.",
+          "subNum": "a",
+          "text": "In Electrical and Electronic Engineering, complex analysis plays a crucial role in analyzing signals and systems, especially in frequency-domain techniques. One important result is the Cauchy's Integral Formula. Analyze the following integrals by identifying the singularities inside the given contours and determine their values: i. $\\oint \\frac{\\sin\\pi z^2 + \\cos\\pi z^2}{(z-1)(z-2)} dz$, where the circle is $|z| = 3$ ii. $\\oint \\frac{9z^2 - iz + 4}{z(z^2+1)} dz$, where the circle is $|z| = 2$",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CO-3 (C4)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4.",
+          "subNum": "b",
+          "text": "In an Electrical Engineering context, the steady-state complex voltage (z) is represented by the following equations i) $z^8 - 1 = 0$ ii) $z^4 = -2\\sqrt{3} - 2i$. Analyze each equation using De Moivre's theorem to obtain the roots of the complex voltage (z) along with their corresponding phase angles, and illustrate the roots on the complex plane by indicating the position of each root.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CO-3 (C4)",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

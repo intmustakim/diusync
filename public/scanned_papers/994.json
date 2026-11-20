@@ -1,0 +1,182 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": "Department of Software Engineering",
+    "examTitle": "Quiz-01",
+    "courseCode": "GE-235",
+    "courseTitle": "Principles of Accounting, Business and Economics",
+    "sectionsAndTeachers": "Summer-2026",
+    "time": "45 Minutes",
+    "marks": "15",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Alpha Dk is a internet basesd marketing company was started on 1st January, 2025. The following transactions occurred durning the first month operation :",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Jan- 01 Shareholders invested cash tk. 1000000 as owners.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Jan-02 Purchase office equipment tk 400000 paid tk. 220000 cash and the rest on credit.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Jan-05 Rented an office and paid tk 80000 in cash for the current months' rent.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Jan-10 Purchase office supplies from Tasman Stationery shop on credit tk. 5000.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Jan-15 Hired an receptionist at a monthly salary tk. 50000.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Jan-16 Took a Bank Loan Tk. 200000.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Jan-18 Performed Online Marketing services received immediately tk. 120000 in cash and issued an invoice(bill) for tk. 50000 to be collected later.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Jan- 20 Paid to the the supplier for purchased equipment on credit (jan-02).",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Jan-22 Received an utility bill tk. 5000 as electricity bill from NESCO-not yet paid.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Jan-25 Received full payment from the client who have previously billed tk. 50000.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Jan-25 Paid the electricity bill to NESCO.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Jan- 31. Paid Receptionist's monthly salary tk. 50000.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Jan- 31 Paid cash dividend of tk. 110000 to shareholders.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Show the effect of each transaction on accounting equation( $A = L + OE$ ) and also prove the Accounting equation.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Prepare an Income Statement for the month ended 31st January, 2025",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

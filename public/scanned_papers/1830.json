@@ -1,0 +1,77 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Information Technology & Management",
+    "examTitle": "Mid-Term Examination, Fall 2026",
+    "courseCode": "ITM 323",
+    "courseTitle": "Software Quality Assurance & Testing",
+    "sectionsAndTeachers": "Sections & Teachers: FM (A)",
+    "time": "1:30 Hrs",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "A ride-sharing company launches a mobile application that allows passengers to book rides, calculate fares, and make payments. Before launch, the QA team reports that all identified defects have been fixed. However, after deployment, passengers experience incorrect fare calculations during peak hours and occasional failures when cancelling rides. Further investigation reveals that the testing team repeatedly used the same test cases, focused equally on all modules despite a higher risk in payment processing, and started testing only after development was completed. Based on the scenario, identify and describe five relevant principles of software testing. Justify each principle with appropriate evidence from the scenario.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "A company is developing an online examination platform for educational institutions. The major requirements include question management, candidate authentication, examination scheduling, and automatic result generation. Management wants a development approach that establishes clear relationships between development activities and their corresponding testing activities. However, some examination policies may change after the requirements are initially documented. Answer the following: i. Describe the V-Model and explain its suitability for developing the proposed examination platform. Support your answer with relevant details from the scenario. [2 Marks] ii. Explain the major development phases of the V-Model and their corresponding testing phases. Illustrate the relationships using a clearly labelled diagram. [3 Marks]",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "A software company has limited time and resources to test its online examination system, which contains multiple input fields with defined valid ranges. Define test effort in software testing and analyze how the selection of Worst-Case and Robust Worst-Case Boundary Value Analysis affects the number of test cases and the required testing effort. Recommend the more appropriate technique for this project and justify your decision based on testing coverage and resource constraints.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "A commercial bank offers additional interest bonuses on fixed deposits based on certain conditions. The bonus depends on the deposit amount: deposits below 50,000 BDT receive no bonus, amounts from 50,000 to less than 200,000 receive 5%; from 200,000 to 500,000 receive 8%, and amounts above 500,000 receive 10%. Customers who have maintained their account for more than 3 years are eligible for an additional 2% bonus. Customers with a \"Premium\" status receive an extra 3% bonus. However, regardless of these additional benefits, the total bonus interest must not exceed 15%. Furthermore, any deposit amount exceeding 1,000,000 BDT is considered invalid and will not be accepted. Identify the valid and invalid equivalence classes for the given system and apply the Equivalence Class Partitioning (ECP) technique to create appropriate test cases.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "The ABC bank has a strict policy for cashing checks to prevent losses from bad checks. A check will be cashed if the person presenting it has a valid account number and the signature matches the account records. Government checks can also be cashed, but only if the person provides valid photo identification; no account number is required in this case. Additionally, company payroll checks can be cashed only for account holders, even if they have a photo ID. No other types of checks are accepted under any circumstances. Using the Decision Table testing technique, construct a decision table for the check-cashing policy that includes all conditions and corresponding actions.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Mid Examination, Fall 2025",
+    "courseCode": "CSE328",
+    "courseTitle": "Introduction to Data Science",
+    "sectionsAndTeachers": "Level: 3 Term: 3 Batch: 63",
+    "time": "01:30 Hrs",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Scenario 1 : An organization whose core operations depend on data specifically through the collection, storage, and processing of large-scale datasets has recently implemented a new system. This system now produces an extensive matrix containing millions of observations and thousands of variables that capture detailed aspects of customer behavior and operational performance.\n\nThe CEO has outlined a broad business objective:\n\n\"We need to understand our customers better in order to extract value from our data and make our marketing campaigns more effective.\"\n\nHowever, the data science team is uncertain where to begin and has not yet established a clear direction for the project.\n\nQuestion: Apply the concepts of Data Science to develop a step-by-step plan that the data science team could follow to achieve the CEO's goal.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Scenario: A large research organization has been assigned to investigate the professional opinions of all IT professionals across an entire nation, defined as the population. However, due to limitations in time, manpower, and financial resources, conducting a full census survey is not practical. The organization must therefore select a representative sample of IT professionals.\n\nThe lead statistician has proposed three possible sampling approaches:\n\n1. Approach A: The statistician personally selects individuals they believe are most informative. No probability mechanism is used.\n\n2. Approach B: The population is divided into homogenous groups based on years of experience (e.g., 0–5 years, 6–15 years, 16+ years), and samples are drawn separately from each group.\n\n3. Approach C: Samples are selected by following a specific sequence, such as choosing every 5th IT professional listed in the national database.\n\nThe statistician need your help to find appropriate method among these.\n\nQuestion: Analyze the three proposed sampling approaches (A, B, and C) and Select the most appropriate method for obtaining a representative sample of IT professionals with proper justification.\n\n[NB. You must name the methods first]",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Scenario: A data scientist is analyzing the number of daily support tickets logged for a new software feature over a two-week period (14 days). The daily ticket counts are recorded as follows:\n\n12, 15, 13, 11, 14, 16, 10, 14, 13, 15, 12, 14, 30, 11\n\nQuestion: Examine the daily support ticket data, Distinguish any values that deviate from the typical pattern, and infer how these values could affect the interpretation of overall performance metrics.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "An investor is deciding which of four technology companies, Innovatech, FutureCorp, TechSolutions, and NextGen, represents the most stable investment. All four firms have achieved the same average annual profit over the past five years, but their year-to-year performance varies.\n\nTable: Year-to-year performance\n\n| Year | Innovatech | FutureCorp | TechSolutions | NextGen |\n| :--- | :--- | :--- | :--- | :--- |\n| 1 | 10 | 15 | 12 | 8 |\n| 2 | 11 | 5 | 14 | 10 |\n| 3 | 10 | 10 | 12 | 12 |\n| 4 | 9 | 15 | 13 | 9 |\n| 5 | 10 | 5 | 12 | 11 |\n\nQuestion: Apply appropriate measures to determine the most stable investment, and demonstrate how your analysis can guide the investor's decision.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "Table showing year-to-year profit performance for four companies."
+        }
+      ]
+    }
+  ]
+}

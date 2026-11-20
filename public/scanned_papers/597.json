@@ -1,0 +1,132 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Final Examination Summer 2025",
+    "courseCode": "0512-1201",
+    "courseTitle": "Principle of Genetics",
+    "sectionsAndTeachers": "Level: L-1, T-2, Section: 251 A, B, Course Teacher Initials: MZA",
+    "time": "2 hours",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": "Splitting any answer is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define independent assortment and explain conditions where it does not occur in human genes.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO2, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "What are complete linkage and incomplete linkage.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO3, PLO3, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Illustrate the process of mitochondrial DNA replication with a labeled diagram.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO6, PLO1, C2",
+          "hasFigure": true,
+          "figureDescription": "Requires a labeled diagram of mitochondrial DNA replication"
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Justify the statement - \"compartmentalization of a transgene may be necessary in cells\".",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3, PLO3, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Explain the two methods of mitochondrial transformation.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO3, PLO3, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Provide one of the examples of chromosomal DNA manipulation and analyze its outcome.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO4, PLO3, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Explain the clinical features of Kearns-Sayre Syndrome.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO1, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Differentiate between linkage and crossing over.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3, PLO3, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "c",
+          "text": "Which part of DNA control gene expression in A cell? Discuss.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO6, PLO4, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Explain the mechanism of sex determination in butterflies.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO1, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Do you think hormonal imbalance can determine sex in a specie? Show your reasons",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO1, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

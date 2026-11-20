@@ -1,0 +1,102 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Fall 2025",
+    "courseCode": "SE333",
+    "courseTitle": "Artificial Intelligence",
+    "sectionsAndTeachers": "Sections & Teachers: A (MAT), B (AF), C (MMN), D, E, F (NF), G (MMN), H (NF), I (MMN)",
+    "time": "1 Hour 30 Mins",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "A team of Artificial Intelligence (AI) engineers is working on a project to introduce search capability to resource-constrained systems. That is why, instead of advanced Machine Learning (ML), they must use simple search algorithms.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO-1 Level-C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Now, observe the situation and categorize the different types of search algorithms according to the similarity and dissimilarity of their characteristics.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "After that, prepare a list of potential terminologies necessary to implement the search algorithms and define them with relevant examples so that the team can easily implement the project.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Mr. Red has a class at 8:30 AM on the 12th floor, and he needs to take the lift to get there. Normally, he wakes up early in the morning, but the cool weather and the sound of rain and thunder since midnight made his sleep deeper than usual. As a result, he overslept. When he finally woke up, he suddenly remembered that an assignment was due today and had to finish it right away. Meanwhile, the ongoing rain and thunder caused frequent power outages, which might delay the lift and make him even later for his class.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO-2 Level-C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Analyze the story carefully, identify the random variables, and define the corresponding elements of these random variables.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Using appropriate symbols, implement a Bayesian network to predict if Mr. Red will reach the classroom early, late, or very late.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "After carefully analyzing the network you created, prepare a list of joint probability tables necessary to train the network. Assume realistic probabilities for these joint probability tables.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "d",
+          "text": "Finally, explain the working principle of the Bayesian network you implemented, using the concept of conditional probabilities along with relevant mathematical representations.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

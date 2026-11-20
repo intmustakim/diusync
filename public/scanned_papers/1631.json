@@ -1,0 +1,112 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computing and Information System",
+    "examTitle": "Final Examination, Summer-2026",
+    "courseCode": "CIS133",
+    "courseTitle": "Web Development Essentials",
+    "sectionsAndTeachers": "Level: 1 Term: 3",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "What are HTML attributes? Explain the difference between block-level and inline elements in HTML. Give suitable examples of each.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "What are CSS selectors? Explain the CSS Box Model. Describe the roles of content, padding, border, and margin with a suitable diagram/example.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Construct an HTML registration form for a university workshop using a table layout. The form should include fields for Participant Name, Email Address, and Contact Number. There should also be a Preferred Workshop Topics using checkboxes. Finally, the form must contain both a Submit button and a Reset button to allow users to submit the form or clear the entered information. The code output should be:",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": true,
+          "figureDescription": "University Workshop Registration Form table layout with input fields and checkboxes."
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Write HTML markup to produce the following formatted text: i. Warning: Please save your work before closing the browser. ii. My favorite book is The Alchemist by Paulo Coelho. iii. The chemical formula of sulfuric acid is H$_2$SO$_4$. iv. The area of a circle is A = $\\pi r^2$. v. The original price was <del>Tk. 500</del> Tk. 5000Tk. but the discounted price is Tk. 900.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Generate the following webpage using HTML and CSS. The required images are provided as A.jpg, B.jpg, and C.jpg.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "Layout showing three feature cards with icons and text."
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Construct the following Table using HTML & internal CSS. [Font name = \"Times New Roman\"].",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "Seminar Schedule table with merged cells."
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "You are developing a simple password validation system for a website. Each user creates a password during registration. Develop a JavaScript program that: 1. Takes a password as input. 2. Checks the length of the password according to the given conditions. 3. Displays the appropriate validation message. Conditions: - If the password is less than 5 characters, display \"Password Unacceptable\". - If the password is 5 to 10 characters, display \"Weak Password\". - If the password is more than 10 characters, display \"Strong Password\". Sample Input: abc Sample Output: Password Unacceptable",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 3,
+      "questions": [
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "A small online bookstore stores information about a book using a JavaScript object. The object contains the book title, price, quantity, and discount percentage. Write a JavaScript program to create an object named book, with appropriate values and perform the following tasks: 1. Display the book title. 2. Calculate the total price based on the price and quantity. 3. Calculate the discount amount. 4. Calculate the final price after applying the discount. 5. If the final price is greater than 5000, display \"Premium Purchase\"; otherwise, display \"Regular Purchase\".",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO4",
+          "hasFigure": true,
+          "figureDescription": "Table showing Sample Input and Expected Output for the bookstore task."
+        }
+      ]
+    }
+  ]
+}

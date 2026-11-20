@@ -80,61 +80,39 @@ export function QuestionBankHero({
         {/* Left Column: Heading, Subtitle, Search, Department Pills */}
         <div className="flex-1 max-w-2xl">
           {/* 1. DIUSync Branding Pill */}
-          <motion.div
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-semibold bg-primary/10 text-primary border border-primary/20 mb-4 select-none shadow-xs"
-          >
-            <Sparkles className="w-3.5 h-3.5 shrink-0 text-amber-500" />
-            <span>DIUSync Academic Hub · Past Exam Papers</span>
-          </motion.div>
+          <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--card)] px-3 py-1 text-xs font-semibold text-[var(--fg)] shadow-xs mb-3">
+            <Sparkles className="h-3.5 w-3.5 text-[var(--fg)]" />
+            <span>Academic Hub · Past Exam Papers</span>
+          </div>
 
           {/* 2. Headline */}
-          <motion.h1
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.05 }}
-            className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight text-foreground leading-[1.08]"
-          >
+          <h1 className="font-['Bricolage_Grotesque',sans-serif] text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-[var(--fg)] leading-[1.08]">
             Ace Your Exams with <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-indigo-500 to-sky-500">
-              DIUSync Q. Bank
-            </span>
-          </motion.h1>
+            <span>DIUSync Question Bank</span>
+          </h1>
 
           {/* 3. Subtitle */}
-          <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-            className="mt-4 text-sm sm:text-base text-muted-foreground leading-relaxed max-w-xl font-normal"
-          >
-            Access <span className="font-semibold text-foreground">{papersCount.toLocaleString()}+ previous exam question papers</span> across {departments.length || 14} departments. Practice past semester midterms, finals, and class tests right on DIUSync.
-          </motion.p>
+          <p className="mt-4 text-sm sm:text-base text-[var(--muted)] leading-relaxed max-w-xl font-normal">
+            Access <span className="font-semibold text-[var(--fg)]">{papersCount.toLocaleString()}+ previous exam question papers</span> across {departments.length || 14} departments. Practice past semester midterms, finals, and class tests right on DIUSync.
+          </p>
 
           {/* 4. Search Bar with Dropdown */}
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.15 }}
-            className="relative mt-7 w-full"
-            ref={searchContainerRef}
-          >
-            <div className="relative flex items-center w-full rounded-2xl bg-card border border-border/80 shadow-sm focus-within:border-primary focus-within:ring-4 focus-within:ring-primary/10 transition-all p-1.5">
-              <Search className="w-5 h-5 text-muted-foreground ml-3 shrink-0" />
+          <div className="relative mt-7 w-full" ref={searchContainerRef}>
+            <div className="relative flex items-center w-full rounded-[12px] bg-[var(--card)] border border-[var(--border)] p-1.5 focus-within:border-[var(--fg)] transition-colors">
+              <Search className="w-4 h-4 text-[var(--muted)] ml-3 shrink-0" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 onFocus={() => setIsFocused(true)}
                 placeholder={`Search ${courseCount} courses (e.g. Mathematics, Algorithm, OOP)`}
-                className="w-full bg-transparent px-3 py-2 text-sm sm:text-base font-medium text-foreground placeholder:text-muted-foreground/70 outline-none"
+                className="w-full bg-transparent px-3 py-2 text-sm sm:text-base font-medium text-[var(--fg)] placeholder:text-[var(--muted)] outline-none"
               />
 
               {searchQuery && (
                 <button
                   onClick={() => setSearchQuery("")}
-                  className="p-1 rounded-full hover:bg-muted text-muted-foreground mr-1"
+                  className="p-1 rounded-full hover:bg-[var(--card-hover)] text-[var(--muted)] mr-1"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -147,7 +125,7 @@ export function QuestionBankHero({
                     setIsFocused(false);
                   }
                 }}
-                className="px-5 sm:px-6 py-2.5 rounded-xl bg-primary hover:bg-primary/90 text-primary-foreground text-sm font-semibold shadow-xs transition-transform active:scale-95 shrink-0"
+                className="px-5 py-2 rounded-[8px] bg-primary hover:opacity-90 text-primary-foreground text-sm font-semibold transition-opacity shrink-0"
               >
                 Search
               </button>
@@ -156,12 +134,7 @@ export function QuestionBankHero({
             {/* Dropdown Results */}
             <AnimatePresence>
               {isFocused && searchQuery.trim() && (
-                <motion.div
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: 4 }}
-                  className="absolute left-0 right-0 top-full mt-2 z-50 bg-card/95 backdrop-blur-xl border border-border/80 rounded-2xl shadow-xl overflow-hidden max-h-80 overflow-y-auto"
-                >
+                <div className="absolute left-0 right-0 top-full mt-2 z-50 bg-[var(--card)] border border-[var(--border)] rounded-[12px] shadow-lg overflow-hidden max-h-80 overflow-y-auto">
                   {filteredCourses.length > 0 ? (
                     <div className="p-2 space-y-1">
                       {filteredCourses.map((course) => (
@@ -172,54 +145,49 @@ export function QuestionBankHero({
                             setIsFocused(false);
                             setSearchQuery("");
                           }}
-                          className="w-full flex items-center justify-between p-3 rounded-xl hover:bg-primary/10 text-left transition-colors group"
+                          className="w-full flex items-center justify-between p-2.5 rounded-[8px] hover:bg-[var(--card-hover)] text-left transition-colors group"
                         >
-                          <div className="flex items-center gap-3 min-w-0">
-                            <div className="w-8 h-8 rounded-lg bg-primary/15 text-primary flex items-center justify-center font-bold text-xs shrink-0">
+                          <div className="flex items-center gap-2.5 min-w-0">
+                            <div className="w-7 h-7 rounded-[6px] bg-[var(--card-hover)] border border-[var(--border)] text-[var(--fg)] flex items-center justify-center font-bold text-xs shrink-0">
                               {course.departmentShortName || "DIU"}
                             </div>
                             <div className="truncate">
-                              <p className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors truncate">
+                              <p className="text-xs sm:text-sm font-semibold text-[var(--fg)] truncate">
                                 {course.name}
                               </p>
-                              <p className="text-xs text-muted-foreground">
+                              <p className="text-[11px] text-[var(--muted)]">
                                 {course.departmentName || course.departmentShortName}
                               </p>
                             </div>
                           </div>
-                          <div className="flex items-center gap-2 shrink-0">
-                            <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-muted text-muted-foreground">
+                          <div className="flex items-center gap-1.5 shrink-0">
+                            <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-[var(--card-hover)] border border-[var(--border)] text-[var(--muted)]">
                               {course.publishedCount} papers
                             </span>
-                            <ChevronRight className="w-4 h-4 text-muted-foreground group-hover:text-primary transition-colors" />
+                            <ChevronRight className="w-3.5 h-3.5 text-[var(--muted)]" />
                           </div>
                         </button>
                       ))}
                     </div>
                   ) : (
-                    <div className="p-6 text-center text-sm text-muted-foreground">
+                    <div className="p-6 text-center text-xs text-[var(--muted)]">
                       No courses found matching "{searchQuery}"
                     </div>
                   )}
-                </motion.div>
+                </div>
               )}
             </AnimatePresence>
-          </motion.div>
+          </div>
 
           {/* 5. Department Filter Pills */}
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-            className="mt-6 flex flex-wrap items-center gap-2 select-none"
-          >
+          <div className="mt-6 flex flex-wrap items-center gap-1.5 select-none">
             {/* All Departments Toggle */}
             <button
               onClick={() => onSelectDepartment(null)}
-              className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-all flex items-center gap-1.5 ${
+              className={`px-3 py-1.5 rounded-[8px] text-xs font-semibold transition-colors flex items-center gap-1.5 border ${
                 selectedDepartmentId === null
-                  ? "bg-foreground text-background shadow-xs"
-                  : "bg-muted/60 text-muted-foreground hover:bg-muted hover:text-foreground"
+                  ? "bg-primary text-primary-foreground border-transparent"
+                  : "bg-[var(--card)] border-[var(--border)] text-[var(--muted)] hover:text-[var(--fg)]"
               }`}
             >
               <span>All Departments</span>
@@ -232,18 +200,18 @@ export function QuestionBankHero({
                 <button
                   key={dept.id}
                   onClick={() => onSelectDepartment(isSelected ? null : dept.id)}
-                  className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-all flex items-center gap-1.5 border ${
+                  className={`px-3 py-1.5 rounded-[8px] text-xs font-semibold transition-colors flex items-center gap-1.5 border ${
                     isSelected
-                      ? "bg-primary text-primary-foreground border-primary shadow-xs"
-                      : "bg-card border-border/70 text-foreground/80 hover:border-primary/40 hover:text-foreground"
+                      ? "bg-primary text-primary-foreground border-transparent"
+                      : "bg-[var(--card)] border-[var(--border)] text-[var(--fg)] hover:border-[var(--fg)]"
                   }`}
                 >
                   <span className="font-bold">{dept.shortName}</span>
                   <span
-                    className={`text-[11px] px-1.5 py-0.2 rounded-full font-medium ${
+                    className={`text-[10px] px-1.5 py-0.2 rounded font-medium ${
                       isSelected
-                        ? "bg-white/20 text-white"
-                        : "bg-muted text-muted-foreground"
+                        ? "bg-[var(--bg)] text-[var(--fg)]"
+                        : "bg-[var(--card-hover)] text-[var(--muted)] border border-[var(--border)]"
                     }`}
                   >
                     {dept.publishedCount.toLocaleString()}
@@ -256,44 +224,37 @@ export function QuestionBankHero({
             {morePills.length > 0 && (
               <button
                 onClick={() => setShowMoreDepts(!showMoreDepts)}
-                className="px-3 py-1.5 rounded-full text-xs font-semibold bg-muted/50 hover:bg-muted text-muted-foreground hover:text-foreground transition-colors"
+                className="px-3 py-1.5 rounded-[8px] text-xs font-semibold border border-[var(--border)] bg-[var(--card)] text-[var(--muted)] hover:text-[var(--fg)] transition-colors"
               >
                 {showMoreDepts ? "Less" : `+${morePills.length} more`}
               </button>
             )}
 
             {/* Extended Pills */}
-            <AnimatePresence>
-              {showMoreDepts && (
-                <motion.div
-                  initial={{ opacity: 0, height: 0 }}
-                  animate={{ opacity: 1, height: "auto" }}
-                  exit={{ opacity: 0, height: 0 }}
-                  className="w-full flex flex-wrap items-center gap-2 pt-2"
-                >
-                  {morePills.map((dept) => {
-                    const isSelected = selectedDepartmentId === dept.id;
-                    return (
-                      <button
-                        key={dept.id}
-                        onClick={() => onSelectDepartment(isSelected ? null : dept.id)}
-                        className={`px-3 py-1.5 rounded-full text-xs font-semibold transition-all flex items-center gap-1.5 border ${
-                          isSelected
-                            ? "bg-primary text-primary-foreground border-primary"
-                            : "bg-card border-border/70 text-foreground/80 hover:border-primary/40"
-                        }`}
-                      >
-                        <span className="font-bold">{dept.shortName}</span>
-                        <span className="text-[11px] px-1.5 rounded-full bg-muted text-muted-foreground font-medium">
-                          {dept.publishedCount.toLocaleString()}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </motion.div>
+            {showMoreDepts && (
+              <div className="w-full flex flex-wrap items-center gap-1.5 pt-1.5">
+                {morePills.map((dept) => {
+                  const isSelected = selectedDepartmentId === dept.id;
+                  return (
+                    <button
+                      key={dept.id}
+                      onClick={() => onSelectDepartment(isSelected ? null : dept.id)}
+                      className={`px-3 py-1.5 rounded-[8px] text-xs font-semibold transition-colors flex items-center gap-1.5 border ${
+                        isSelected
+                          ? "bg-primary text-primary-foreground border-transparent"
+                          : "bg-[var(--card)] border-[var(--border)] text-[var(--fg)] hover:border-[var(--fg)]"
+                      }`}
+                    >
+                      <span className="font-bold">{dept.shortName}</span>
+                      <span className="text-[10px] px-1.5 py-0.2 rounded bg-[var(--card-hover)] text-[var(--muted)] border border-[var(--border)] font-medium">
+                        {dept.publishedCount.toLocaleString()}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+          </div>
         </div>
 
         {/* Right Column: Academic Stats Glass Deck (Hidden on mobile devices) */}

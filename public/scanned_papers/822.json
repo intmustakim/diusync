@@ -1,0 +1,147 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Computer Network || Summer-25",
+    "courseCode": "N/A",
+    "courseTitle": "Computer Network",
+    "sectionsAndTeachers": "Section: 65_J",
+    "time": "N/A",
+    "marks": "7.5",
+    "answerAll": "N/A",
+    "instructions": "N/A"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Set A",
+          "subNum": null,
+          "text": "A company has been assigned the network 172.20.0.0/16 and plans to expand its operations across 8 branch offices. Each branch office requires the same number of IP addresses. Using Fixed-Length Subnet Masking (FLSM), complete the following table and answer the questions:",
+          "displayMath": null,
+          "marks": "7.5",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Table with columns: Branch Office, Network Address, Broadcast Address. Rows: Branch Office 1 to 8."
+        },
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Given an IP address of 192.168.1.0/24, how many hosts can be assigned in this network?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "What is the broadcast address for the network 192.168.10.0/24?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Given an IP address of 192.168.1.0/24, what would be the result of changing the subnet mask to /26, and how many subnets and hosts will this create?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "How would you calculate the number of subnets and hosts if you are given a subnet mask of /27 for a Class C network?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "What is the broadcast address for the network 10.1.2.32/27?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "Set B",
+          "subNum": null,
+          "text": "You are assigned the network 172.20.0.0/16 and need to divide it into 16 equal-sized subnets using Fixed Length Subnet Masking (FLSM). Fill in the following details for each subnet.",
+          "displayMath": null,
+          "marks": "7.5",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Table with columns: Network Address, Broadcast Address, Last Usable IP. Rows: Subnet 1 to 8."
+        },
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Given an IP address of 192.168.1.0/25, how many hosts can be assigned in this network?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "What is the broadcast address for the network 10.0.0.0/8?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Given an IP address of 192.168.1.0/24, what would be the result of changing the subnet mask to /27, and how many subnets and hosts will this create?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Calculate the number of subnets and hosts if you are given a subnet mask of /28 for a Class C network?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "What is the broadcast address for the network 192.168.50.64/26",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Fall 2025",
+    "courseCode": "ENG 101",
+    "courseTitle": "English-1",
+    "sectionsAndTeachers": "Sections & Teachers: (A-P); MA, IMT, JR, NAT.",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": []
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Select the most suitable headings for the given paragraphs from the list of ten headings below. Write the appropriate number I-X with paragraph list i-v in your script. There are more headings than the number of paragraphs, so you will not use them all.\nFor example: Paragraph G= IV\nList of headings:\nI) Completion of the Reconquista and national unification\nII) Conflicts between European powers in the New World\nIII) Spain's motives for sponsoring westward voyages\nIV) Columbus's mistaken ideas and first landfalls\nV) The spread and impact of Columbus's letters\nVI) Native resistance to Spanish rule\nVII) Early Spanish settlements and famous conquistadors\nVIII) Naming the new continents\nIX) Financial backers and supporters of voyages\nX) The role of religion in Spanish expansion\n\nParagraph A ________\nParagraph C ________\nParagraph D ________\nParagraph E ________\nParagraph F ________",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3 Level-C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Identify the correct answer to the following questions.\ni. In the passage, Ferdinand and Isabella's main political achievement in 1492 was\nA. defeating Portugal in a major sea battle.\nB. completing the Christian reconquest of the Iberian Peninsula.\nC. discovering a direct sea route to Asia.\nD. founding the first settlement on Hispaniola.\n\nii. Columbus's westward voyage was finally approved because\nA. Spain wanted to catch up with Portugal in reaching Asia.\nB. other European monarchs forced Spain to cooperate.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3 Level-C4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 3,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "b (continued)",
+          "text": "C. Columbus had already proved his route by earlier voyages.\nD. the Portuguese refused to sail around Africa again.\n\niii. When Columbus reached the Caribbean islands, he\nA. realized immediately that he had found a new continent.\nB. believed he had arrived in the East Indies of Asia.\nC. tried to avoid contact with the Taínos.\nD. refused any titles from the Spanish crown.\n\niv. The probanzas de méritos mentioned in the passage were written mainly to\nA. criticize Spanish policies in the New World.\nB. provide neutral, objective scientific reports.\nC. persuade the crown to grant rewards and favors.\nD. discourage further voyages of exploration.\n\nv. Amerigo Vespucci is important in the passage because he\nA. led the first successful voyage around Africa.\nB. proved that Columbus had really reached India.\nC. showed that the lands across the Atlantic were previously unknown to Europeans.\nD. commanded the Spanish fleet that conquered the Taínos.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

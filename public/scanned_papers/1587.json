@@ -1,0 +1,87 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": "Department of Software Engineering",
+    "examTitle": "Class Test",
+    "courseCode": "SE 121",
+    "courseTitle": "Structured Programming",
+    "sectionsAndTeachers": "Section: SET: A",
+    "time": null,
+    "marks": null,
+    "answerAll": null,
+    "instructions": "NB: Write your answer on this page only, you can rough on the other side."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Select (✓) the inappropriate variable names from the following:",
+          "displayMath": null,
+          "marks": "05",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "A table containing variable names: short, short_num, num_#1, 01_student, register, my name, StudentOne, union, human223, _01Pagol, auto, Pagol_01"
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Write the change of values in each step and the output at the end.\n#include <stdio.h>\nint main() {\nint a=5, b=2,c,d,e,f,g,h;\nc = a++;\nd = --b;\ne = a;\nf = b--;\ng = (a+b);\ng = g--;\nprintf(\"%d\\n\", a);\nprintf(\"%d\\n\", b);\nprintf(\"%d\\n\", c);\nprintf(\"%d\\n\", d);\nprintf(\"%d\\n\", e);\nprintf(\"%d\\n\", f);\nprintf(\"%d\\n\", g);\nreturn 0;\n}",
+          "displayMath": null,
+          "marks": "07",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Write the output of the following operation with explanation.\nif a=25 and b= 3, (a >> b) = ?",
+          "displayMath": null,
+          "marks": "03",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Select (✓) the appropriate variable names from the following:",
+          "displayMath": null,
+          "marks": "05",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "A table containing variable names: short, short_num, num_#1, 01_student, register, my name, StudentOne, union, human223, _01Pagol, auto, Pagol_01"
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Write the change of values in each step and the output at the end.\n#include <stdio.h>\nint main() {\nint a=5, b=2,c,d,e,f,g,h;\nc = a++;\nd = --b;\ne = a;\nf = b--;\ng = (a+b);\ng = g--;\nprintf(\"%d\\n\", a);\nprintf(\"%d\\n\", b);\nprintf(\"%d\\n\", c);\nprintf(\"%d\\n\", d);\nprintf(\"%d\\n\", e);\nprintf(\"%d\\n\", f);\nprintf(\"%d\\n\", g);\nreturn 0;\n}",
+          "displayMath": null,
+          "marks": "07",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Write the output of the following operation with explanation.\nif a=25 and b= 3, (a << b) = ?",
+          "displayMath": null,
+          "marks": "03",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

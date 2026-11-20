@@ -1,0 +1,127 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science and Engineering",
+    "examTitle": "Midterm Examination, Summer-2026",
+    "courseCode": "CSE442",
+    "courseTitle": "Software Quality Assurance",
+    "sectionsAndTeachers": "Level: 4 Term: 2 Batch: 64",
+    "time": "1 Hour and 30 Minutes",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "A software company is developing an online result publication system for a university. After release, students complain that some results are missing, some grades are calculated incorrectly, and the system becomes slow when many students log in together. The management claims that the software was delivered on time and within budget, but users are dissatisfied with its quality. From the given scenario, explain whether this system can be considered quality software or not. Justify your answer by mentioning at least three characteristics of quality software.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Differentiate between Software Quality Assurance (SQA) and Software Quality Control (SQC).",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "A developer tests a student registration system and finds that entering an invalid course code sometimes produces a wrong registration confirmation. However, in some test cases, the same fault does not produce any visible failure because the wrong internal state is not shown in the final output. Using the RIPR model, explain the conditions that must occur for the fault in the registration system to be observed as a failure.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Why is abstraction important in Model-Driven Test Design (MDTD)?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "A mobile banking application is updated with a new “instant fund transfer” feature. Before full release, the testing team first checks whether the basic functions such as login, balance checking, and fund transfer are working properly. Later, they retest the old features to ensure that the new update has not broken any previously working functionality. However, after release, users report that the app becomes very slow during peak transaction hours. From the given scenario, identify and explain the suitable types of testing that should be performed.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Differentiate between testing and debugging.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "A university admission system accepts an applicant's HSC GPA as input. The valid GPA range is from 0.00 to 5.00. The system should reject invalid values, accept eligible students with GPA 3.00 or above, and mark students with GPA below 3.00 as not eligible. A tester wants to apply input space partitioning instead of testing every possible GPA value. Identify suitable input partitions/blocks for the GPA input and explain why testing at least one value from each block is useful.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "What two properties must a proper partition satisfy? Explain briefly.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "A ride-sharing app calculates the final fare based on three inputs: distance, ride type, and promo code status. The possible input blocks are:\n• Distance: short, medium, long\n• Ride type: bike, car, premium\n• Promo code status: valid, invalid, not used\nTesting all possible combinations may take more time, but the tester still wants to design effective test cases using input domain modeling. Using Input Space Partitioning, explain how the tester can model the input domain for this fare calculation feature. Also mention why testing all combinations may become costly.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Differentiate between interface-based approach and functionality-based approach in input domain modeling.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

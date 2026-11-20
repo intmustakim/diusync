@@ -1,0 +1,227 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Business & Entrepreneurship",
+    "department": "Department of Business Administration",
+    "examTitle": "Examination: Final",
+    "courseCode": "0541-122",
+    "courseTitle": "Business Mathematics",
+    "sectionsAndTeachers": "Section: All, Teachers' Initial: SAS, AA",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer the followings questions",
+    "instructions": "Semester: Summer-25, Program: BBA"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "A workshop makes two types of chairs: wooden chairs and plastic chairs. Making one wooden chair takes 20 minutes and costs $8. Making one plastic chair takes 10 minutes and costs $5. If the workshop has 2500 minutes of labor and a budget of $1200, Identify the number of each type of chair can be made.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO 2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "The total cost $C$ of producing $q$ units of a product is given by, $C(q) = 60q + 40,000$ and if the selling price per unit is $90, answer the following when 1500 units are made and sold:",
+          "displayMath": "C(q) = 60q + 40,000",
+          "marks": "3",
+          "clo": "CLO 2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Estimate the variable cost.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Evaluate the average cost per unit.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Determine the total revenue.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "d",
+          "text": "If because of a strike, the most the company can produce is 500 units, should it shut down? Analyze your explanation using profit function.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO 3 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "A boutique speaker maker finds that producing 120 speakers cost $28,000, and producing 180 speakers cost $34,000. Each speaker is sold for $200. Using q for the number of speakers:",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO 2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Develop the Revenue $R(q)$, Cost $C(q)$, and Profit $P(q)$ functions.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Determine the break-even quantity.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "Identify the total cost if 250 speakers are made.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "d",
+          "text": "Construct the break-even chart.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Show the linear equation $3y - 2x = 24$ in slope intercept form.",
+          "displayMath": "3y - 2x = 24",
+          "marks": "2",
+          "clo": "CLO 1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Explain the break-even point with a break-even chart.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO 1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "A small bakery chain plans to expand by opening a new branch in 10 years. To fund the expansion, they want to accumulate $20,000 by making an equal deposit at the end of every 6-month period into an account that pays 8% annual interest, compounded semi-annually. Identify the amount should deposit at the end of each 6-month period to have $20,000 in 10 years. Also choose the total paid amount and total interest earned by this investment.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO 2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "6",
+          "subNum": null,
+          "text": "Breezy Bikes, a custom bicycle shop, has fixed costs of $25,000 per year. Margin is to be 40% on retail. Extra variable expenses (marketing, delivery, etc.) are $0.15 per dollar of sales.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO 2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "6",
+          "subNum": "a",
+          "text": "Build Revenue, Cost, and Profit functions using s for sales volume.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "6",
+          "subNum": "b",
+          "text": "Identify the break-even sales.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "6",
+          "subNum": "c",
+          "text": "Calculate net profit if sales are $90,000.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "7",
+          "subNum": null,
+          "text": "Determine $Z_{max}$ graphically, if $Z = 3x + 5y - 2$ Subject to, $x + 2y \\ge 18$, $3x + 3y \\le 36$, $x, y \\ge 0$",
+          "displayMath": "Z = 3x + 5y - 2 \\\\ \\text{Subject to, } x + 2y \\ge 18 \\\\ 3x + 3y \\le 36 \\\\ x, y \\ge 0",
+          "marks": "5",
+          "clo": "CLO 2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "8",
+          "subNum": null,
+          "text": "A student-run catering business is preparing Mini Pizzas (P) and Fruit Bowls (F) for a campus event. A Mini Pizza sells for $10 and costs $5 to make. A Fruit Bowl sells for $6 and costs $3 to make. Preparing one mini pizza takes 6 minutes in the Kitchen and 4 minutes at the Serving Table. Preparing one fruit bowl takes 14 minutes in the Kitchen and 2 minutes at the Serving Table. The Kitchen will be available for no more than 84 minutes, and the Serving Table will be available for no more than 34 minutes. Construct the LP model. And solve this for selecting of each item should be prepared to maximize profit and also choose the maximum profit.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO 2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

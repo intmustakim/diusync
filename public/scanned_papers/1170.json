@@ -1,0 +1,112 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": null,
+    "examTitle": "Quiz: 02",
+    "courseCode": "ACT (64_M)",
+    "courseTitle": "Robin Service Agency",
+    "sectionsAndTeachers": null,
+    "time": null,
+    "marks": null,
+    "answerAll": null,
+    "instructions": "Robin Service Agency was started on August 1, 2024 by Al Robin. The following events and transactions occurred during the month:"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Mr. Robin started his business with Tk. 85,000 cash, and Tk. 35,000 equipment.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "The company purchased furniture of Tk. 40,000 of which 40% is on account.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Employees' salaries paid Tk. 15,000.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Services provided of Tk. 28,000 cash & Tk. 12,000 on account.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "Purchased additional Equipment for Tk. 20,000. Robin paid Tk. 8,000 cash.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "6",
+          "subNum": null,
+          "text": "Received a cash payment of Tk. 8,000 for services provided in (4).",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "7",
+          "subNum": null,
+          "text": "The owner has withdrawn Tk. 3,500 from the business.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "8",
+          "subNum": null,
+          "text": "Paid Tk. 10,000 of the accounts payable.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Instruction",
+          "subNum": null,
+          "text": "a) Prepare journal entries for the transactions.\nb) Prepare ledger for i) Cash & ii) Service revenue account for the month of August.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

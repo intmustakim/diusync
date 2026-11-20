@@ -1,0 +1,62 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": "CSE Department",
+    "examTitle": "Cass Test - 2",
+    "courseCode": null,
+    "courseTitle": null,
+    "sectionsAndTeachers": null,
+    "time": "20 min.",
+    "marks": "15",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1.",
+          "subNum": null,
+          "text": "CSE Department of DIU is interested in predicting whether students will pass or fail their final exams based on certain characteristics, Study Hours per week, Previous Exam Scores Average, and Attendance percentages. The target variable indicating whether the student will pass (1) or fail (0) in the final exam.\nTable 1: Example dataset\n| Study Hours | Previous Exam Scores | Attendance (%) | Passed Exam (Target) |\n|---|---|---|---|\n| 5 | 75 | 90 | Pass |\n| 1 | 60 | 65 | Fail |\n| 7 | 85 | -95 | Pass |\n| 3 | 50 | 80 | Fail |\n| 8 | Null | 92 | Pass |\n| 2 | 65 | 70 | Null |\nNow answer the following questions,",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Table 1: Example dataset"
+        },
+        {
+          "mainNum": "Q1.",
+          "subNum": "a",
+          "text": "Apply appropriate data pre-processing technique(s) to prepare the Dataset. Justify why the technique(s) is/are used.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1.",
+          "subNum": "b",
+          "text": "Apply encoding strategy if required. Explain where and why the technique is used.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1.",
+          "subNum": "c",
+          "text": "Consider an important feature and design a univariate linear regression model where applicable. Justify your answer.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

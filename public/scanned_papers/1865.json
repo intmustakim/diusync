@@ -1,0 +1,92 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Agriculture Sciences",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Mid-term Examination, Fall 2026",
+    "courseCode": "0814-1205",
+    "courseTitle": "Agricultural Chemistry -1 (Fertilizers, Agro Chemicals & Environmental Chemistry)",
+    "sectionsAndTeachers": "Section: 261 All, Level-Term: L-1, T-3, Teacher's Initial: MSA",
+    "time": "1 Hour 30 Minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": "\"Split answering is strictly prohibited\""
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define colloids. Mention the applications of colloids with brief descriptions.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO1,CLO1,C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Define plant nutrients. Enlist the name of macronutrient.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "PLO1,CLO1,C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "A farmer notices that his crop grows well when the soil has enough nutrients and water. However, he wants to know how these nutrients enter the plant and reach different parts of it. Explain the full process of nutrient uptake by plant roots with suitable diagram.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO1,CLO2,C3",
+          "hasFigure": true,
+          "figureDescription": "suitable diagram"
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "A young farmer wants to control crop pests using either biopesticides or synthetic pesticides. Describe both types and explain when each would be suitable, with examples.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO1,CLO3,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Pesticides have been used for a long time to protect crops from pests. Over time, different types of pesticides have been developed. Define pesticides, briefly describe their history, analyze the toxicity of pesticides.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO1,CLO3,C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "A pesticide can be prepared in different forms for easy and effective use. Describe any two pesticide formulations: one solid and one liquid, with suitable examples.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO1,CLO4,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Why do we add inert materials to the formulation?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "PLO1,CLO4,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

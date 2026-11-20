@@ -1,0 +1,182 @@
+{
+  "header": {
+    "university": "Daffodil International University (DIU)",
+    "faculty": "Faculty of Agricultural Sciences",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Final-term Examination, Spring – 2026",
+    "courseCode": "0231-111",
+    "courseTitle": "Basic English",
+    "sectionsAndTeachers": "Level and Term: 1-1, Section: A, Course Teacher Initials: SML",
+    "time": "2 hours",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Read the following passage and answer the questions 1x12=12 CLO3, PLO2, C2",
+          "displayMath": null,
+          "marks": "12",
+          "clo": "CLO3, PLO2, C2",
+          "hasFigure": true,
+          "figureDescription": "Passage titled 'The origins of birds'"
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "3",
+          "text": "Feduccia and Martin believe that the ancestor of today's birds was a kind of early .............",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "4",
+          "text": "In cladistics, the ............. between organisms' characteristics are of major importance.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "5",
+          "text": "The dangerous ............. on a primitive bird from Madagascar adds weight to the 'dino-bird' argument.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "6",
+          "text": "Cladistics focuses on features that are shared by organisms regardless of whether they are evolutionary novelties.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "7",
+          "text": "Thomas Huxley compared a dinosaur bone with a bird bone and concluded that they were structurally similar.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "8",
+          "text": "Gerhard Heilmann believed that collarbones in dinosaurs disappeared permanently and could not reappear in later species.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "9",
+          "text": "John Ostrom discovered more than 50 shared features between birds and meat-eating dinosaurs in the late 1960s.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "10",
+          "text": "Archaeopteryx is universally accepted as a fully modern bird by all scientists.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Fill in the blanks with the correct form of the verbs in brackets 1x5=5 CLO2, PLO1, C1",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO2, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Complete the following sentences based on conditionals 1x5=5 CLO2, PLO1, C1",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO2, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Write an application to your course teacher regarding extension of assignment submission deadline.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO4, PLO4, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "Write a paragraph on the following topic: The Impact of Social Media on Students' Academic Life",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CLO4, PLO4, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 3,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "1",
+          "text": "Huxley formulated his theory while studying a dinosaur belonging to a group called .............",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "2",
+          "text": "Heilmann rejected Huxley's theory because of the apparent absence of ............. in dinosaurs.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

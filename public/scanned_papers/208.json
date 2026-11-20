@@ -1,0 +1,82 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Business & Entrepreneurship",
+    "department": "Department of Accounting",
+    "examTitle": "Midterm Examination",
+    "courseCode": "0311-102",
+    "courseTitle": "Microeconomics",
+    "sectionsAndTeachers": "Teachers' Initial: DSMR",
+    "time": "90 minutes",
+    "marks": "25",
+    "answerAll": "Answer the following questions:",
+    "instructions": "Semester: Summer-2026"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Explain Opportunity Cost understanding as a past of decision making science and draw a Production Possibilities Frontier (PPF) as an example.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO 1, Level 2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "A telecommunications company reduces the price of its mobile data packages by 30%. Following the price reduction, smartphone sales increase significantly. Analyze the relationship between smartphone sales and mobile data price. Explain why smartphone demand increased after the reduction in data package prices. How would the demand curve for smartphones be affected by this change?",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO 3, Level 4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Assume that the market for cherries is in equilibrium. Suddenly, the cherry market is subject to a major change. It is found that a group of insects destroyed a significant proportion of the cherry crop over the last week. Using the supply and demand model show and explain the impact of this changes on the equilibrium price and quantity in the cherry market.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO 3, Level 4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Suppose, you are a dealer of pen. You observe the demand and supply functions for pen are:",
+          "displayMath": "Qd = 30 - 2P\nQs = -5 + 5P",
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Identify equilibrium price and quantity from above equations.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO 2, Level 3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "If you want to sell your pen at a price of Taka 30 per unit then what will happen to your business, surplus or deficit? Would it be a right decision taken by you? Apply appropriate logic to support your decision.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO 2, Level 3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

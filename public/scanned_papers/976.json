@@ -1,0 +1,87 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Spring 2026",
+    "courseCode": "SE212",
+    "courseTitle": "Software Requirements Specification & Analysis",
+    "sectionsAndTeachers": "Sections & Teachers: RMS(A-B), KBB(E-G), RHH(H-K), MJM(L-O), AG(P)",
+    "time": "1 Hour 30 Mins",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Analyze the above scenario and clarify the functional and non-functional requirements of the Smart Farm Management System. Clearly explain how they contribute to system effectiveness and user satisfaction.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-1 | Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Develop the user profile of a Field Supervisor and describe how the system design supports smooth interaction for this user.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-1 | Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Identify and explain the relevant feasibility study types applicable to this Smart Farm Management System. Discuss how each selected feasibility type helps determine project viability and long-term sustainability.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-1 | Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Select and justify the most appropriate requirements elicitation techniques for gathering requirements for the EduFlex platform. Explain how each chosen technique effectively captures stakeholder needs.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO-2 | Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Discuss the limitations of at least two elicitation techniques that you did not select, explaining why they would be less suitable in this scenario.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-2 | Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Sketch a Use Case Diagram for the QuickCart system. Include relevant actors and clearly represent their relationships.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3 | Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Business & Entrepreneurship",
+    "department": "Department of Business Administration (BBA)",
+    "examTitle": "Final Examination, Summer 2025",
+    "courseCode": "0613-114",
+    "courseTitle": "Programming for Business Analytics",
+    "sectionsAndTeachers": "Sections & Teachers: 68(A-D) & MFH, TR",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Explain how a for loop and functions work in Python with examples.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Construct a Python program that uses a loop that calculates the sum of all even numbers up to a number n entered by the user.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Construct a Python program using Nested Loop that takes an integer n as input and prints the following pattern.\n1\n22\n333\n4444\n55555",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Design a loan eligibility checker function that evaluates income and credit score, and classifies applicants as: The Function will return the following values.\n- \"Eligible\" if income $\\ge 30000$ and credit score $\\ge 650$\n- \"Conditionally Eligible\" if income $\\ge 30000$ but credit score $< 650$\n- \"Not Eligible\" otherwise.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "d",
+          "text": "Construct a Python function to convert temperatures between Celsius and Fahrenheit using the formulas $F = (C \\times 9/5) + 32$ and $C = (F - 32) \\times 5/9$. Demonstrate the output for sample inputs.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "You are given a dataset Sales_Channel_Data.csv with the columns Channel_Name and Revenue. Using Python, list the steps to:\n- Load the dataset\n- Count revenue by channel\n- Visualize the results using a bar chart",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO-3 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "A bar chart titled \"Market Share by Brand\" shows the percentage of sales for each brand. Analyze the chart and explain how this can inform competitive strategy.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Bar chart showing market share percentages for brands A, B, C, D, E, and F."
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "Analyze and illustrate how to declare the following in Python:\n1. A list of top-selling products\n2. A tuple of store locations\n3. A dictionary mapping products to prices\n4. A set of unique customer IDs\nExplain one business use case for each.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

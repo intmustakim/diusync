@@ -1,0 +1,227 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Spring 2025",
+    "courseCode": "SE131",
+    "courseTitle": "Data Structure",
+    "sectionsAndTeachers": "Sections: A,B,C,D,E,F,G,H,I,J,K & Teachers: RI, AB, DMA, MSP, SAM, MRD, TM,KF",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "A software tool is parsing arithmetic expressions using a binary expression tree. The tree stores the operands and operators in nodes and uses different traversals to evaluate or represent the expression in different notations. If the traversal of the tree is:\nInorder Traversal: 15, 20, 25, 30, 35, 40, 45\nPostorder Traversal: 15, 25, 20, 35, 45, 40, 30\nBased on the given traversals, Construct the preorder traversal of the binary tree.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-4 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "You are developing an AI-powered scheduling system for a university. Each class is assigned a unique numeric priority code (lower number = higher priority) and is stored in a Binary Search Tree (BST) for efficient access. A new term is starting, and the BST is initially empty. The following classes need to be scheduled in the given order:\n401 (Math), 201 (Physics), 601 (Chemistry), 101 (English), 301 (Biology), 501 (Islamiyah), 701 (ICT).\nLater, the Math class (code 401, which was the first class inserted and thus the root) is merged with another department and must be deleted.\ni. Draw the BST after all insertions, showing class codes clearly.\nii. Draw the BST after deleting class 401, and explain which class replaces it in the root and why briefly?",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-4 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "You are implementing a simplified BST-based contact manager. Each contact is stored using an integer key (e.g. phone number). Simulate the short C functions to:\ni. Insert a new node into a BST\nii. Delete a node from the BST.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-4 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Leuna wants to travel to Sundarbans. She starts from her Home to the Train Station (600 TK), then Train Station to Jessore (1800 TK), Jessor to Khulna (2000 TK), Khulna to Mongla Port (2300 TK), and finally Mongla Port to the Sundarbans (3000 TK). Alternatively, she can go directly from the Train Station to Mongla Port (5000 TK) or from Home to Khulna (4500 TK). On her return, she travels from Sundarbans to Mongla Port (2800 TK), then Mongla Port to Home (5500 TK). Alternatively, she can go from Sundarbans to Jessore (6500 TK), then Jessore to Home (2000 TK), or directly from Sundarbans to Home via helicopter for 48000 TK.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO-4 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Draw the Weighted Directed graph.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-4 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Show the Adjacency Matrix representation of the graph which you have just drawn in the previous question.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-4 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Show the Adjacency List representation of the graph which you have just drawn in the first question.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-4 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "d",
+          "text": "Illustrate the DFS Traversal 'Train Station' to 'Sundarban'.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-4 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Assume a Circular Queue of Size 6 (Index 0 to 5). Initially, the Queue is empty with Front = -1 and Rear = -1.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "i",
+          "text": "Sketch the Circular Queue after Enqueuing the elements M, S, P, A, L. Show the Front and Rear pointer values.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "ii",
+          "text": "Illustrate the Queue after performing a Delete operation for two elements. Update the Front and Rear accordingly.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "iii",
+          "text": "Insert C, T, R, U into the Queue. Show the final state of the Queue. Is Insertion still possible?",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "iv",
+          "text": "Show what happens when we try to delete an element from a Circular Queue of Front = -1.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Demonstrate the working of Linear Queue vs Circular Queue with an example.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "Demonstrate Double Ended Queue (Deque) with example and mention the restrictions associated with it.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "You are developing a resource tracking system for an emergency relief coordination platform in Gaza, Palestine. The system needs to efficiently manage a dynamic list of Relief Center Names currently connected to the central network for distributing aid.\nThe Relief Center Names are:\nGaza, Rafah, Salfit, Nablus\nThe memory cells available for storing logistics data are:\n0x1782, 0x1783, 0x1784, 0x1785, 0x1786, 0x1787",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Construct a Double-way Linked list using the available memory cells and store data elements in the list following the above instructions and sketch the available linked lists.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "After constructing the linked list, as done in question 'a', insert \"Jenin\" as the 1st element, \"Tulkarm\" as the 4th element, and \"Hebron\" as the last element of the list, and sketch the resulting linked list.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "c",
+          "text": "Now, Construct a circular linked list with the given data and memory with a flag value and sketch the linked list.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "d",
+          "text": "After constructing the linked list, as done in question 'c' Convert the resulting list into a circular linked list with a sentinel value, insert \"Bethlehem\" as the 3rd element of the list and sketch the linked list.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

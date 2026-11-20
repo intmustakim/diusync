@@ -1,0 +1,107 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Fall 2026",
+    "courseCode": "SE 131",
+    "courseTitle": "Data Structure",
+    "sectionsAndTeachers": "Level: 2 Term: 1 Section: A, B, C, D, E, F, G Instructor: AB (A, B), MAK (C), TRN (D, E, F), ABS (G)",
+    "time": "1:30 Hrs",
+    "marks": "25",
+    "answerAll": "Answer questions serially.",
+    "instructions": "Directions: Answer questions serially."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "A",
+          "text": "Describe linear and non-linear Data Structure with examples.",
+          "displayMath": null,
+          "marks": "2+2",
+          "clo": "CLO-1, Level-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "B",
+          "text": "Define the following terms: I. Stack II. Linked List III. Recursion IV. Iteration",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "A",
+          "text": "A teacher stores student ID numbers in an unsorted array. Explain the appropriate searching algorithm to find a particular student ID and also explain why it is suitable.",
+          "displayMath": null,
+          "marks": "1+3",
+          "clo": "CLO-2, Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "B",
+          "text": "Consider the sorted array of student IDs: $[12, 25, 38, 46, 59, 67, 81, 94]$. Calculate the number of comparisons (complexity) required by Linear Search and Binary Search to find the student ID 67. Which algorithm is more suitable for this system? Justify your answer.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "A",
+          "text": "For the recursive function below, explore the base case and the recursive case, and show what would happen if the base case were not there.\nint findMax(int a[], int n) {\nint m;\nif (n == 1)\nreturn a[0];\nm = findMax(a, n - 1);\nif (a[n - 1] > m)\nreturn a[n - 1];\nreturn m; }",
+          "displayMath": null,
+          "marks": "2+4",
+          "clo": "CLO-3, Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "B",
+          "text": "Scenario: At the DIU Software Engineering Fest, seven food stalls were set up in a row. By evening, the first stall had sold 25 plates of fuchka, the second 47, the third 33, the fourth only 18, the fifth 64, the sixth 56, and the last stall 41. The organisers stored these sales in an array in the order of the stalls. To give a prize, they want to check whether any stall sold exactly 47 plates, using Binary Search. Apply all the steps needed to find 47 with Binary Search, and state where it is found.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "A",
+          "text": "A hospital uses a singly linked list to maintain the queue of patients waiting for medical consultation. Each patient is represented by one node. Each node occupies 8 bytes, and memory is allocated sequentially from addresses 5000, 5008, 5016, 5024, 5032, 5040, and 5048. Initially, six patients are added to the linked list in the following order: P101, P102, P103, P104, P105, P106. Show the following operations:\na) Sketch the initial linked list containing all six patients in the given order.\nb) Three emergency patients arrive and must be inserted at specific positions:\n- P109 must be inserted immediately after P102.\n- P110 must be inserted immediately after P104.\n- P111 must be inserted at last.\nSketch each updated linked list, showing the node sequence, memory addresses, and next pointers.\nc) If we want to prepare a registry of all the patients' ID, Name, Mobile, and address, how will the structure be written in a C program?",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO-3, Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "B",
+          "subNum": null,
+          "text": "A web browser maintains a history of recently visited pages using a stack implemented with an array. The most recently visited page always stays on top, and when a page is removed, the most recently visited page is removed first. The maximum capacity of the stack is 5. Initially, the browser history contains the following pages: P1, P2, P3, P4, where P4 is the most recently visited page.\nIllustrate the following operations step by step:\na) Draw the initial arrangement of the browser history, clearly indicating the TOP position and array index positions.\nb) Two new pages, P5 and P6, are visited and added to the browser history. Show the stack after each insertion.\nc) Four pages are removed from the browser history one after another. Show the stack after each removal.\nd) Attempt to remove two more pages consecutively. Show the stack after each operation and indicate if any stack underflow occurs.\ne) Show the main part of a C program to POP a new page into the browser history, checking whether the stack is full before insertion.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3, Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Final Examination, Summer-2026",
+    "courseCode": "0541-111",
+    "courseTitle": "Differential and Integral Calculus",
+    "sectionsAndTeachers": "Section: A, B, C, D, E, F, Retake Level-Term: L1-T1 Teacher's Initial: SDN, TRS",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "[Answer all the following questions sequentially]",
+    "instructions": "[The second right-most column indicates the Cos with the respective Bloom's level] [The right-most column indicates the assigned marks]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1.",
+          "subNum": "a",
+          "text": "Express the Gamma function as the generalization of the factorial function.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-1 (C2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1.",
+          "subNum": "b",
+          "text": "Express the solution of the definite integral $\\int_{0}^{\\pi/2} \\sin^p \\theta \\cos^q \\theta d\\theta$ in terms of the Gamma function.",
+          "displayMath": "\\int_{0}^{\\pi/2} \\sin^p \\theta \\cos^q \\theta d\\theta",
+          "marks": "3",
+          "clo": "CO-1 (C2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1.",
+          "subNum": "c",
+          "text": "Describe Walli's formula and identify the value of $\\int_{0}^{\\pi} \\sin^7 x \\cos^2 x dx$ using this formula.",
+          "displayMath": "\\int_{0}^{\\pi} \\sin^7 x \\cos^2 x dx",
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2.",
+          "subNum": "a",
+          "text": "Prepare the reduction formula for $\\int x^n (\\ln x)^m dx$. Hence, solve the integral $\\int x^5 (\\ln x)^4 dx$",
+          "displayMath": "\\int x^n (\\ln x)^m dx",
+          "marks": "4",
+          "clo": "CO-2 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2.",
+          "subNum": "b",
+          "text": "Solve the indefinite integral $\\int \\frac{x+1}{(x^2+5)(x^2-3)} dx$",
+          "displayMath": "\\int \\frac{x+1}{(x^2+5)(x^2-3)} dx",
+          "marks": "4",
+          "clo": "CO-2 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3.",
+          "subNum": "a",
+          "text": "Calculate the value of the following definite integrals using the appropriate techniques of definite integration.",
+          "displayMath": "(i) \\int_{0}^{\\pi/2} \\frac{dx}{3+5\\cos x} \\quad (ii) \\int_{0}^{\\pi} \\frac{x \\sin x}{1+\\cos^2 x} dx",
+          "marks": "10",
+          "clo": "CO-2 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3.",
+          "subNum": "b",
+          "text": "Solve the definite integrals",
+          "displayMath": "(i) \\int_{0}^{\\infty} x^{\\frac{-7}{2}} e^{-x} dx \\quad (ii) \\int_{0}^{1} x^3 (1-x)^{\\frac{5}{2}} dx",
+          "marks": "3",
+          "clo": "CO-2 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4.",
+          "subNum": "a",
+          "text": "Calculate the area of the ellipse $\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1, a > b$ using the integration technique. Hence, compute the area of the ellipse $\\frac{x^2}{16} + \\frac{y^2}{9} = 1$.",
+          "displayMath": "\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1",
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4.",
+          "subNum": "b",
+          "text": "A Capacitor has capacitance $c(t) = c_0(1 + \\beta t)$ and is driven by the voltage $v(t) = v_0 \\sin(\\omega t)$. The instantaneous current is $i(t) = c(t) \\frac{dv(t)}{dt} + v(t) \\frac{dc(t)}{dt}$. Compute the energy delivered to the capacitor, $W = \\int_{0}^{\\pi/\\omega} v(t)i(t)dt$, when $C_0 = 10^{-6}F, \\beta = 0.1s^{-1}, v_0 = 10V$ and $\\omega = 100 \\text{ rad/s}$.",
+          "displayMath": "W = \\int_{0}^{\\pi/\\omega} v(t)i(t)dt",
+          "marks": "5",
+          "clo": "CO-3 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

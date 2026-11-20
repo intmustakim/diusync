@@ -1,0 +1,57 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, FALL 2024",
+    "courseCode": "ITM 101",
+    "courseTitle": "Principles of Accounting",
+    "sectionsAndTeachers": "Instructor: DAR",
+    "time": "Not specified",
+    "marks": "25",
+    "answerAll": "Answer all the Questions.",
+    "instructions": "[at right side the allocated marks and corresponding course outcomes are indicated]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Explain, how does the accounting equation \"Assets = Liabilities + Owner's Equity\" ($A = L + P$) reflect the fundamental principles of accounting, and what are the key components of each element in this equation?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-1 L-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Santa Ana Services was formed on May 1, 2023. The following transactions took place during the first month.\nTransactions on May 1:\n1. Don Humes invested $40,000 cash in the company, as its sole owner.\n2. Hired two employees to work in the warehouse. They will each be paid a salary of $3,050 per month.\n3. Signed a 2-year rental agreement on a warehouse; paid $24,000 cash in advance for the first year.\n4. Purchased furniture and equipment costing $30,000. A cash payment of $10,000 was made immediately; the remainder will be paid in 6 months.\n5. Paid $1,800 cash for a one-year insurance policy on the furniture and equipment.\n6. Purchased basic office supplies for $500 cash.\n7. Purchased more office supplies for $1,500 on account.\n8. Total revenues earned were $20,000—$8,000 cash and $12,000 on account.\n9. Paid $400 to suppliers for accounts payable due.\n10. Received $3,000 from customers in payment of accounts receivable.\n11. Received utility bills in the amount of $350, to be paid next month.\n12. Paid the monthly salaries of the two employees, totalling $6,100.\n\nInstructions\n(a) Develop the journal entries to record each of the events listed.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CLO-1 L-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Peter Nimmer opened a veterinary business in Nashville, Tennessee, on August 1, 2022. On August 31, the balance sheet showed:\nCash $9,000,\nAccounts Receivable $1,700\nSupplies $600\nEquipment $6,000\nAccounts Payable $3,600\nOwner's Capital $13,700\n\nDuring September, the following transactions occurred.\n1. Paid $2,900 cash on accounts payable.\n2. Collected $1,300 of accounts receivable.\n3. Purchased additional equipment for $2,100, paying $800 in cash and the balance on account.\n4. Recognized revenue of $7,800, of which $2,500 is received in cash and the balance is due in October.\n5. Withdrew $1,100 cash for personal use.\n6. Paid salaries $1,700, rent for September $900, and advertising expense $450.\n7. Incurred utilities expense for month on account $170.\n8. Received $10,000 from Capital Bank (money borrowed on a note payable).\n\nInstructions\n(a) Construct a tabular analysis of the September transactions beginning with August 31 balances. The column headings should be as follows: Cash, Accounts Receivable, Supplies, Equipment, Notes Payable, Accounts Payable, Owner's Capital, Owner's Drawings, Revenues, Expenses.\n(b) Construct an income statement for September, an owner's equity statement for September, and a balance sheet at September 30.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CLO-1 L-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

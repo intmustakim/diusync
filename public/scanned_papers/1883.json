@@ -1,0 +1,102 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Midterm Examination, Fall-2026",
+    "courseCode": "0541-111",
+    "courseTitle": "Differential and Integral Calculus",
+    "sectionsAndTeachers": "Section: A, B, C, D, R; Level-Term: L1-T1; Teacher's Initial: SDN",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": "[Answer all the following questions sequentially]",
+    "instructions": "[The second right-most column indicates the COs with the respective Bloom's level] [The right-most column indicates the assigned marks]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1.",
+          "subNum": "a",
+          "text": "Describe the Mean Value Theorem with its physical meaning.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1.",
+          "subNum": "b",
+          "text": "A function is defined as follows\n(i) Discuss the continuity and differentiability at $x = 0$.\n(ii) Describe your findings graphically.",
+          "displayMath": "f(x) = \\begin{cases} x^2 + 1, & \\text{when } x < 0 \\\\ x, & \\text{when } 0 \\le x \\le 1 \\\\ \\frac{1}{x}, & \\text{when } x > 1 \\end{cases}",
+          "marks": "5",
+          "clo": "CO-1 C(2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1.",
+          "subNum": "c",
+          "text": "Identify the horizontal asymptotes of the Sigmoid function $\\sigma(x) = \\frac{1}{1+e^{-x}}$.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2.",
+          "subNum": "a",
+          "text": "Determine $y_n$ for the function $y = \\ln(ax + b)$",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2.",
+          "subNum": "b",
+          "text": "An equation used in thermodynamics is the Benedict-Webb-Rubine equation of state for the expansion of a gas. The equation is:\nshow that $\\frac{\\partial^2 p}{\\partial T^2} = \\frac{6}{V^2 T^4} \\left\\{ \\frac{C}{V} \\left( 1 + \\frac{\\gamma}{V^2} \\right) e^{\\frac{-\\gamma}{V^2}} - C_0 \\right\\}$.",
+          "displayMath": "p = \\frac{RT}{V} + \\frac{(B_0 RT - A_0 - \\frac{C_0}{T^2})}{V^2} + \\frac{bRT - a}{V^3} + \\frac{A\\alpha}{V^6} + \\frac{C \\left( 1 + \\frac{\\gamma}{V^2} \\right)}{T^2} \\left( \\frac{1}{V^3} \\right) e^{\\frac{-\\gamma}{V^2}}",
+          "marks": "3",
+          "clo": "CO-2 C(3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2.",
+          "subNum": "c",
+          "text": "Determine the n-th derivative of the function $y = (1 + x^2)e^{2x}$ using Leibnit'z theorem.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3.",
+          "subNum": "a",
+          "text": "A capacitor in an RC circuit discharges according to $v_c(t) = V_0 e^{-t/RC}$ where $V_0 = 12\\text{ V}, R = 1\\text{ kohm}, C = 1\\text{ muF}$.\n(i) Construct a fourth-order Maclaurin polynomial.\n(ii) Calculate the percentage error of $v_c(t)$ at $t = 0.5\\text{ ms}$.\n(iii) Calculate the fourth-order Lagrange's form of the remainder.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-3 C(3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3.",
+          "subNum": "b",
+          "text": "The output voltage of a temperature sensor is given by $V(T) = 0.001T^2 + 0.5T + 1$. Calculate the temperature T at which the average rate of change of the sensor voltage occurs over the interval $[20, 80] ^\\circ\\text{C}$.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

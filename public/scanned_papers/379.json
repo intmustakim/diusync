@@ -1,0 +1,102 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Midterm Examination Spring 2026",
+    "courseCode": "0512-1105",
+    "courseTitle": "Basic Plant Science",
+    "sectionsAndTeachers": "Level: L-1, T-1, Section: 261A, Course Teacher Initials: SBN",
+    "time": "1 Hour 30 Minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "List the basic characteristics of five subgroups of the plant kingdom with example.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO3, PLO1, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Briefly discuss the unique features of plant.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO3, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Elaborate the importance of horticulture.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO4, PLO1, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Construct the structure of a typical plant cell.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO1, PLO1, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Explain the functions of cell wall in plants.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO1, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Define plant issue. Provide a flow diagram on classification of plant tissue.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Illustrate the method of differentiation of plant tissue.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "Elaborate the steps of tea processing.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO4, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

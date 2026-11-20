@@ -1,0 +1,197 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science and Information Technology (FSIT)",
+    "department": "Department of Computer Science and Engineering (CSE)",
+    "examTitle": "Final Examination, Semester: Summer 2017",
+    "courseCode": "STA 133",
+    "courseTitle": "Statistics and Probability",
+    "sectionsAndTeachers": "Section: ALL, Course Teacher: ALL",
+    "time": "2.0 hrs",
+    "marks": "40",
+    "answerAll": "Answer any three of the following questions including question # 1:",
+    "instructions": "The figures in the right margin indicate the full marks."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "The following table shows, for a sample of towns in Great Britanis, the number of solicitors and number of car stolen last week",
+          "displayMath": "\\begin{array}{|l|c|c|c|c|c|c|} \\hline \\text{Number of solicitors} & 12 & 7 & 11 & 19 & 5 & 21 \\\\ \\hline \\text{Number of stolen car} & 14 & 3 & 21 & 18 & 6 & 42 \\\\ \\hline \\end{array}",
+          "marks": "6+7",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a(i)",
+          "text": "Is there any correlation between number of solicitors and stolen car? Justify your answer by graphically and mathematically. Interpret your result.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a(ii)",
+          "text": "Determine the regression model. Interpret your result.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "The Quality Control department of Plainsville Peanut Company is responsible for checking the weight of the 8-ounce jar of peanut butter. The weights of a sample of 6 jars produced last hour are: 7.69, 7.80, 7.86, 7.90, 8.09, and 8.11. Find the coefficient of skewness and interpret the result for this sample.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "The probability of raining Tuesday is 0.07. If today is Tuesday the find the probability of rain is today.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "The following values are the starting salaries, (in thousands), for a sample of five CSE graduates who accepted positions in IT officer last year. 36, 26, 33, 28, and 31. Calculate range and standard deviation.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "The accompanying contingency table gives frequencies for a classification of the equipment used in a manufacturing plant.",
+          "displayMath": "\\begin{array}{|l|c|c|c|c|} \\hline \\text{Equipment use} & \\text{Low} & \\text{Moderate} & \\text{High} & \\text{Total} \\\\ \\hline \\text{In working order} & 10 & 18 & 12 & 40 \\\\ \\hline \\text{Under repair} & 2 & 6 & 8 & 16 \\\\ \\hline \\text{Total} & 12 & 24 & 20 & 56 \\\\ \\hline \\end{array}",
+          "marks": "2+1+1+2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b(i)",
+          "text": "If a piece of equipment is using low, what is the probability that it is in under repair item?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b(ii)",
+          "text": "Find the probably that the selected equipment is in working order status and highly used",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b(iii)",
+          "text": "What is the probability that the randomly selected equipment is in working order?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b(iv)",
+          "text": "Are working status and equipment use status independent events? Justify your answer.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "If the independent probabilities that two people A and B will be alive in 30 years time are 0.4 and 0.3, calculate the probability that in 30 years' time i. Both will alive ii. At least one will alive iii. None will alive",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "The rock group Blue String Beans is touring the United States. The following tables shows concert seating capacity and revenue in $000 for a sample of concerts.",
+          "displayMath": "\\begin{array}{|l|c|c|c|c|c|} \\hline \\text{Concert seating capacity} & 56 & 68 & 60 & 58 & 65 \\\\ \\hline \\text{Revenue} & 2 & 6 & 4 & 3 & 5 \\\\ \\hline \\end{array}",
+          "marks": "7",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b(i)",
+          "text": "Calculate standard error.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "The net incomes of a sample of large importers of antiques were organized into the following table:",
+          "displayMath": "\\begin{array}{|c|c|} \\hline \\text{Net Income (\\$ millions)} & \\text{Number of Importers} \\\\ \\hline 2 \\text{ up to } 6 & 1 \\\\ \\hline 6 \\text{ up to } 10 & 4 \\\\ \\hline 10 \\text{ up to } 14 & 10 \\\\ \\hline 14 \\text{ up to } 18 & 3 \\\\ \\hline \\end{array}",
+          "marks": "6",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a(i)",
+          "text": "Calculate the 2nd quartile, 4th decile and P85.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Define different types of kurtosis. Write down the difference between correlation and regression.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

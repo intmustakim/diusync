@@ -1,0 +1,112 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Summer 2025",
+    "courseCode": "PHY 101",
+    "courseTitle": "Physics-I",
+    "sectionsAndTeachers": "Level: 1 Term: 2 Section: A-L Instructor: SH(A-D), AEE(E-H,L), MAM(I,J), JB(K)",
+    "time": "1:30 Hrs",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define with physical significant the terms Center of Mass and Moment of Inertia.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Draw and describe a graph that represents the relationship between force and friction.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Compare the distinctions between damping and resonance in their application to wave.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CLO-1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Explain mathematically why the trajectory of a projectile launched at an angle follows a parabolic path. Consider the forces acting on the projectile and how they influence its motion.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Describe using mathematical equation that the total energy of a particle engaged in Simple Harmonic Motion (SHM) remains constant at any given moment.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Estimate mathematical expression for a standing wave.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "A projectile is launched with an initial speed of $20\\text{ m/s}$ at an angle of $30$ degrees above the horizontal from a height of $40$ meters. Compute: a) The time and range it takes for the projectile to hit the ground. b) velocity of the ball when it reaches the ground.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-3, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "The plane surface is inclined at an angle of $50^\\circ$. A body of mass $15\\text{ kg}$ is placed on it. If the value of coefficient of friction $\\mu_s$, between the body and the inclined surface is $0.2$, calculate the downward acceleration of the body, along the inclined plane surface. (Take $g=15\\text{ms}^{-2}$).",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-3, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "A simple harmonic vibration equation is defined by $Y = 5 \\sin(60.832t + \\phi)$. The displacement at $0\\text{ sec}$ is $2\\text{cm}$. Find (i) the epoch (ii) the frequency and (iii) the maximum velocity.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-3, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

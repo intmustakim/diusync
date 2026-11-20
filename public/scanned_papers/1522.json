@@ -1,0 +1,117 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computing and Information System",
+    "examTitle": "Final Examination, Summer 2025",
+    "courseCode": "CIS222",
+    "courseTitle": "Database Management System",
+    "sectionsAndTeachers": "Level: 2 Term: 2",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "List three significant differences between a file-processing system and a DBMS.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO1 L-1,2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "What is a candidate key in a relational database, and how does it differ from a primary key? Give an example.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO1 L-1,2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Consider the following relation schema. If each student can enroll in multiple courses and each course can have multiple students, which key(s) would you define as the primary key?\nRelation Schema: StudentCourses(StudentID, CourseID)",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1 L-1,2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Unnormalized Table (Student Management Systems)\n[Table provided in image]\nDisplay the result of each step in the normalization process (up to 3NF), and provide the data dictionary for each resulting table.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CO3 L-1,2,4",
+          "hasFigure": true,
+          "figureDescription": "Unnormalized Table (Student Management Systems) showing Enroll_ID, Student_ID, Student_Name, Dept, Course_Code, Course_Title, Instructor_Name, and Instructor_Contact."
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Differentiate between Natural Join and Inner Join in SQL with proper examples. Highlight how they handle join conditions, output, and control over attributes.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO3 L-1,2,4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "In Summer 2025, 50 new patients registered at a community clinic. The clinic kept basic records; the first six are shown below.\nTable 02: Patient_Information\nWrite the SQL DDL & DML for three Patient records, enforcing appropriate integrity constraints for all attributes.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO3 L-3,5",
+          "hasFigure": true,
+          "figureDescription": "Table 02: Patient_Information containing P_ID, P_Name, Gender, Age, District, and Phone."
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Write the SQL queries for the following tasks based on Table 02.\nI. Find the patient(s) with the highest age.\nII. Increase Age by 3 for patients under 20.\nIII. Find the patient(s) phone number who uses the \"Robi Sim Operator\".\nIV. Find patients whose age is between 19 and 23.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CO3 L-3,5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Explain what a derived attribute is in a database, and illustrate your answer with a real-world example.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO2 L-2,3,4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "An online bookstore wants to create a database to manage its inventory, customer information, and sales. This system will track books, customers, and orders. The business has identified the following requirements:\n- Customers can place orders, and a customer can place many orders.\n- An order can contain one or more products (books).\n- A book can have one or more authors, and an author can write multiple books.\nNow, visualize an ER diagram that will be designed by you. Make sure to capture the constraints on the relationships involved, and designate appropriate primary keys for the entities.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2 L-2,3,4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

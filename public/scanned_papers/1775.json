@@ -1,0 +1,172 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Information Technology and Management",
+    "examTitle": "Final Examination, Spring 25",
+    "courseCode": "ITM- 103",
+    "courseTitle": "Principles of Marketing",
+    "sectionsAndTeachers": "Level: 2 Term: 1 Instructor/Teachers: NI",
+    "time": "2 hr",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "In recent times, the world has seen new innovations and automation in life and devices to make life easier. Now you want to sell home Automation products (Sensor light, Google nest, Amazon Alexa) with Home appliances (AC, washing machine) with AI feature",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define Derived demand.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO 4 L 5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Point out the Major Influences on Business Buyers for your new business",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO 4 L 5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "As a new business, what major buying situations will you use? Select one out of 4. Justify your answer",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO 4 L 5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "Explain the Business Buyer Decision Process for your business with examples",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO 4 L 5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "now you want to understand the market",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Explain Requirements for Effective Segmentation. Identify 1 profitable segment for your product. (hint: For a selling phuska Geographic: Education institutes Demography: Girl )",
+          "displayMath": null,
+          "marks": "4+1",
+          "clo": "CLO 2 L 5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Explain Market-Targeting Strategies. Select 1 strategy you want to follow",
+          "displayMath": null,
+          "marks": "4+1",
+          "clo": "CLO 2 L 5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "You want to sell you product with Amazon in whole world. Lets try to understand how it is unique compared to other websites",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Show 2 major differences between Product Service and experience.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO 1 L 5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Explain the Three Levels of Product",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO 1 L 5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "Define Style and Explain Product Life-Cycle",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO 1 L 5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Lets set the price for the Products",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Value-Based Pricing versus Cost-Based Pricing. Which one will you use, Justify your answer ?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO 3 L 5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Explain Product Mix Pricing",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO 3 L 5",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

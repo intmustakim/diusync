@@ -1,0 +1,147 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computing and Information System",
+    "examTitle": "Final Examination, Fall 2024",
+    "courseCode": "CIS 232",
+    "courseTitle": "Operating Systems",
+    "sectionsAndTeachers": null,
+    "time": "02:00 Hours",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "What do you mean by process? Explain the process state diagram?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "How does a CPU switch from one process to another, and what steps are involved in making this transition?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "What is a Process Control Block (PCB) in the context of operating systems, and what specific information does it typically store for each process? How is the PCB used in process management and scheduling within an operating system?",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Consider the following set of processes with their respective arrival times (in milliseconds) and burst times (in milliseconds) provided below. If the CPU scheduling policy is Round Robin with time quantum = 2 unit, calculate the average waiting time and average turnaround time.",
+          "displayMath": "Table: \\begin{array}{|c|c|c|} \\hline \\text{Process} & \\text{Arrival time} & \\text{Burst time} \\\\ \\hline P1 & 0 & 5 \\\\ \\hline P2 & 1 & 3 \\\\ \\hline P3 & 2 & 1 \\\\ \\hline P4 & 3 & 2 \\\\ \\hline P5 & 4 & 3 \\\\ \\hline \\end{array}",
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "Table of processes with arrival and burst times"
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Which of the following scheduling algorithms could result in starvation? Justify your answer.\ni. First-come, First served\nii. Shortest Job First\niii. Round robin\niv. Priority",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Differentiate between preemptive and non-preemptive CPU scheduling.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Consider the following snapshot of a system. What is the content of the matrix Need?",
+          "displayMath": "\\begin{array}{|c|c|c|c|} \\hline & \\text{Allocation} & \\text{Max} & \\text{Available} \\\\ \\hline & A B C D & A B C D & A B C D \\\\ \\hline P0 & 0 0 1 2 & 0 0 1 2 & 1 5 2 0 \\\\ \\hline P1 & 1 0 0 0 & 1 7 5 0 & \\\\ \\hline P2 & 1 3 5 4 & 2 3 5 6 & \\\\ \\hline P3 & 0 6 3 2 & 0 6 5 2 & \\\\ \\hline P4 & 0 0 1 4 & 0 6 5 6 & \\\\ \\hline \\end{array}",
+          "marks": "2",
+          "clo": "CO4",
+          "hasFigure": true,
+          "figureDescription": "Banker's algorithm snapshot table"
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Is the system in a safe state? Describe with proper explanation.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "If a request from process P1 arrives for (0,4,2,0), can the request be granted immediately?",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "State the differences between Paging and Segmentation.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Explain the concept of contiguous allocation in main memory within the context of operating systems.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "c",
+          "text": "Consider the following reference string, and also page frame size is three: 7, 0, 1, 2, 0, 3, 0; 4, 2, 3; 0, 3, 1, 2, 0\ni. Find total number of page fault using Optimal Page Replacement Algorithm.\nii. Find total number of page Hits.\niii. Find page fault and page hits ratio.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO5",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

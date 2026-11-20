@@ -52,20 +52,17 @@ export function CounselingViewer({
   ];
 
   return (
-    <div className="mt-8 relative overflow-hidden rounded-[2rem] border border-border/40 bg-card/40 shadow-xl backdrop-blur-md">
-      <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-accent/10 opacity-50" />
-      
+    <div className="mt-8 relative overflow-hidden rounded-[18px] border border-border bg-card shadow-xs">
       <div className="relative p-6 sm:p-8">
         <div className="flex items-center gap-4 mb-8">
-          <div className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-accent shadow-lg">
-            <div className="absolute inset-0 rounded-2xl bg-black/10" />
-            <Clock className="relative z-10 h-7 w-7 text-white drop-shadow-md" />
+          <div className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-[12px] bg-secondary border border-border text-foreground">
+            <Clock className="h-6 w-6" />
           </div>
           <div>
-            <h3 className="bg-gradient-to-br from-foreground to-foreground/70 bg-clip-text text-2xl font-extrabold tracking-tight text-transparent">
+            <h3 className="text-xl sm:text-2xl font-display font-bold tracking-tight text-foreground">
               Counseling Hours
             </h3>
-            <p className="text-sm font-medium text-muted-foreground mt-1">
+            <p className="text-sm font-medium text-muted-foreground mt-0.5">
               Available time slots for student consultations
             </p>
           </div>
@@ -78,20 +75,20 @@ export function CounselingViewer({
               className="group relative flex items-center gap-4 transition-all"
             >
               {/* Day Box (Fixed) */}
-              <div className="relative z-10 flex items-center justify-center w-20 sm:w-24 shrink-0 bg-primary/10 border border-primary/20 py-2.5 rounded-xl shadow-sm">
-                <span className="font-bold tracking-widest text-primary uppercase text-sm sm:text-base text-center">
+              <div className="relative z-10 flex items-center justify-center w-20 sm:w-24 shrink-0 bg-secondary border border-border py-2.5 rounded-[8px]">
+                <span className="font-mono font-bold tracking-wider text-foreground uppercase text-xs sm:text-sm text-center">
                   {day.substring(0, 3)}
                 </span>
               </div>
 
               {/* Time Slots (Scrollable) */}
-              <div className="relative z-10 flex-1 flex items-center gap-3 overflow-x-auto scrollbar-thin scrollbar-thumb-primary/20 scrollbar-track-transparent pb-1 pt-1">
+              <div className="relative z-10 flex-1 flex items-center gap-2.5 overflow-x-auto pb-1 pt-1">
                 {[...times]
                   .sort((a, b) => ALL_TIME_SLOTS.indexOf(a) - ALL_TIME_SLOTS.indexOf(b))
                   .map((time, idx) => (
-                  <div key={idx} className="shrink-0 font-semibold text-foreground text-xs sm:text-sm tracking-tight flex items-center gap-1.5 bg-secondary/60 px-3.5 py-2.5 rounded-xl border border-border/50 shadow-sm transition-all hover:bg-primary hover:text-primary-foreground hover:shadow-md cursor-default">
-                    <Clock className="h-3.5 w-3.5 opacity-70" />
-                    {time}
+                  <div key={idx} className="shrink-0 font-medium text-foreground text-xs sm:text-sm tracking-tight flex items-center gap-1.5 bg-secondary px-3 py-2 rounded-[8px] border border-border transition-colors hover:bg-secondary/80 cursor-default">
+                    <Clock className="h-3.5 w-3.5 text-muted-foreground" />
+                    <span>{time}</span>
                   </div>
                 ))}
               </div>

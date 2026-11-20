@@ -1,0 +1,112 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Final Examination Spring 2026",
+    "courseCode": "0231-111",
+    "courseTitle": "Communicative English",
+    "sectionsAndTeachers": "Level and Term: L-1; T-1, Section: 261A, Course Teacher Initials: SML",
+    "time": "02 Hours",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Read the passage carefully and answer the questions below: [CLO2, PLO1, C3]",
+          "displayMath": null,
+          "marks": "12.0",
+          "clo": "CLO2, PLO1, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "A",
+          "subNum": null,
+          "text": "Find whether the statements are True / False / Not Given",
+          "displayMath": null,
+          "marks": "4x1=4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "B",
+          "subNum": null,
+          "text": "Multiple Choice Questions",
+          "displayMath": null,
+          "marks": "4x1=4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "C",
+          "subNum": null,
+          "text": "Short Answer Questions:",
+          "displayMath": null,
+          "marks": "4x1=4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 3,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Fill in the blanks with the Right Form of Verbs [CLO1, PLO1, C3]",
+          "displayMath": null,
+          "marks": "5.0",
+          "clo": "CLO1, PLO1, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Fill in the blanks with the most Appropriate Prepositions [CLO1, PLO1, C3]",
+          "displayMath": null,
+          "marks": "5.0",
+          "clo": "CLO1, PLO1, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Write a formal application to the Dean of the Faculty requesting permission to: Establish a Biotechnology Research Club in your department mentioning purpose of the club, benefits for the students and proposed activities. [CLO3, PLO1, C6]",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO3, PLO1, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Write a paragraph on: \"Why I Chose Genetic Engineering and Biotechnology as My Field of Study\" [CLO3, PLO1, C6]",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CLO3, PLO1, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

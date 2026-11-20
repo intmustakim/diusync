@@ -1,0 +1,172 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Agricultural Sciences",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Final Examination, Semester: Spring 2026",
+    "courseCode": "0815-1105",
+    "courseTitle": "Biochemistry-I (General Biochemistry)",
+    "sectionsAndTeachers": "Level & Term: L-1, T-2 Section: A, B, C Course Teacher: DFB, DRH",
+    "time": "2 Hrs",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": "Split answering is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define metabolites and explain their importance in living organisms",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "PLO1 CLO2 C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Classify metabolites and describe primary and secondary metabolites with examples",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO1 CLO2 C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Explain characteristics and importance of secondary metabolites",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO1 CLO3 C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Describe alkaloids, their Sources, and their pharmaceutical applications",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "PLO5 CLO4 C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Define enzyme? Describe the different factors affect enzyme activity",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "PLO1 CLO2 C1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Explain importance of enzymes in industrial and agricultural applications",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "PLO2 CLO4 C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Describe the classification of enzyme with example",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "PLO1 CLO2 C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Explain the lock-and-key model with figure",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "PLO1 CLO1 C5",
+          "hasFigure": true,
+          "figureDescription": "lock-and-key model"
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Define protein? Explain the process of protein Synthesis step by step",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "PLO1 CLO2 C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Describe the central dogma in protein synthesis",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "PLO1 CLO1 C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Explain the structure and function of the ribosome in protein synthesis",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "PLO1 CLO1 C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "c",
+          "text": "Define gene? Discuss the characteristics of the genetic code",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO1 CLO1 C1 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "6",
+          "subNum": "a",
+          "text": "Describe the classification proteins based on functional, chemical nature and solubility",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "PLO1 CLO2 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "6",
+          "subNum": "b",
+          "text": "Define peptide bond and explain the structure of proteins",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO1 CLO1 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "6",
+          "subNum": "c",
+          "text": "Describe the physical properties of amino acid",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "PLO1 CLO1 C1",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science and Information Technology",
+    "department": "Department of CSE",
+    "examTitle": "Final Examination, Semester: Fall 2022",
+    "courseCode": "CSE 411",
+    "courseTitle": "Computer Architecture & Organization",
+    "sectionsAndTeachers": "Section: All",
+    "time": "02:00H",
+    "marks": "40",
+    "answerAll": "Answer All the Questions.",
+    "instructions": "Figure in the right-side margin indicate full marks"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Multiply the given unsigned binary numbers $1101 * 1010$ and demonstrate the AND array for this multiplier.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Calculating exponentiation and trigonometric functions are harder to implement. Illustrate the technique which is used to solve this problem and show its working procedure in the pipeline processing where the input capacity is 4 words.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Construct the Pipeline for a situation where instruction 4 is a conditional branch to instruction 10. Mention till when the branch cannot be determined and in which time unit no instructions are completed in the pipeline.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Identify the Hazard which will occur in the given instruction with Hazard Diagram:\n$I_1$: ADD R1, R2, R3\n$I_2$: SUB R4, R1, R2",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Suppose you have 11 instructions to process with no-branch. Assume that the instruction cycle time without pipeline is 7 milliseconds. Now identify the total time required for a pipeline with 4 stages to execute all the instructions and find out the speedup factor.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Discover the performance factors with the memory hierarchy. State the Cache Read Operation with flowchart.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Assume you have a Main Memory which is size of 128 Byte and a Cache Memory size of 16 Byte. Each line of cache memory can hold a block of 32 bits at a time and each block contain 4 data. Now sketch the Associative Mapping from Cache to Main Memory with example of Address Structure. Also mention two advantages and disadvantages of Set-Associative Mapping.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Discover the necessity of virtual memory and prepare the Address Translation technique of virtual memory with proper figures.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Construct transfer of a Paged Memory to Contiguous Disk Space (Swap in/out) with figure.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "c",
+          "text": "Analyze the sharing process of virtual memory with proper diagrams.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

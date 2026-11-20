@@ -1,0 +1,142 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Lab Final Examination, Summer 2026",
+    "courseCode": "PHY103",
+    "courseTitle": "Physics II Lab",
+    "sectionsAndTeachers": "Level: 1 Term: 3 Batch: 70_M",
+    "time": "01:10 Hrs",
+    "marks": "20",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "What is spring constant (k)?",
+          "displayMath": null,
+          "marks": "1*3=3",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "What is compound pendulum?",
+          "displayMath": null,
+          "marks": "1*3=3",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Write the formula of specific resistance using a meter bridge.",
+          "displayMath": null,
+          "marks": "1*3=3",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Derive the expression for the resistance of a galvanometer by the half-deflection method.",
+          "displayMath": null,
+          "marks": "4*2=8",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Derive the condition of balance of a Wheatstone Bridge using Kirchhoff's Laws.",
+          "displayMath": null,
+          "marks": "4*2=8",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Prove that the period of a compound pendulum is the same when oscillated about two parallel axes equidistant from the center of mass, and derive the expression for (g).",
+          "displayMath": null,
+          "marks": "4*2=8",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "d",
+          "text": "Derive the equivalent resistance for both series and parallel combinations of resistors using Ohm's law and Kirchhoff's rules.",
+          "displayMath": null,
+          "marks": "4*2=8",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "d",
+          "text": "Draw the circuit diagram used in half deflection method to determine resistance of a galvanometer.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO2",
+          "hasFigure": true,
+          "figureDescription": "Circuit diagram for half deflection method"
+        },
+        {
+          "mainNum": "2",
+          "subNum": "e",
+          "text": "Draw the experimental setup (circuit diagram) for the meter bridge experiment used to determine the specific resistance of a wire.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO2",
+          "hasFigure": true,
+          "figureDescription": "Circuit diagram for meter bridge experiment"
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Draw the graph of Number of Nuclei versus Time. Data: Time (minute) [0, 2, 4, 6, 8, 10], Number of Nuclei (x10^3) [100, 82, 67, 55, 45, 37]",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Describe the nature of the graph.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "Does the rate of decay remain constant throughout the experiment?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

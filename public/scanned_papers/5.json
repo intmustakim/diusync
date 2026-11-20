@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Agriculture Science",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Final Examination-Summer 2026",
+    "courseCode": "0821-1201",
+    "courseTitle": "Principles of agroforestry",
+    "sectionsAndTeachers": "Section: A, B & C; Course Teacher Initials: DMM, MSJ, MGJH",
+    "time": "2 hours",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": "Splitting any answer is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "How do you differentiate Alley cropping and Taungya system? Write down the benefits of Shifting cultivation.",
+          "displayMath": null,
+          "marks": "2+2",
+          "clo": "CLO3, PLO1.C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Explain the suitability of Alley cropping for multiple productivity in the same unit of land. Name the suitable tree-crop combination for Alley cropping system.",
+          "displayMath": null,
+          "marks": "2+2",
+          "clo": "CLO3, PLO1 C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Point out both positive and negative effects involve in Tree - crop interface (TCI) and Tree - animal interface (TAI).",
+          "displayMath": null,
+          "marks": "2+2",
+          "clo": "CLO3, PLO1 C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Provide 'nutrient cycling' diagram in TCI and 'positive effects' involved in TAI.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO3, PLO1 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Explain 'Pruning', 'Crown reduction,' and 'Coppicing' practices for management of agroforestry system.",
+          "displayMath": null,
+          "marks": "2+1+1",
+          "clo": "CLO6, PLO1 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Briefly describe the techniques of Natural Tree Regeneration (NTR) used in agroforestry system and write down the ecological and environmental benefits of tree regeneration.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO4, PLO1 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Identify the suitability of SALT in hilly areas and discuss the traditional cropland agroforestry practices in Bangladesh.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO5, PLO1 C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Describe the layer's homestead agroforestry practices with figure. Explain the economic importance of homestead agroforestry.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO5, PLO1 C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Write down the name of some timber and non-timber forest products (NTFPs) found in agroforestry systems and list down harvesting and processing methods of agroforestry product.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO6, PLO1 C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Show the marketing channels of agroforestry product and the challenges of agroforestry product marketing. Explain the basic concept of land equivalent ratio (LER).",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO5, PLO1 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

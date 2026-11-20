@@ -1,0 +1,42 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Quiz 1",
+    "courseCode": "CSE223",
+    "courseTitle": "Digital Logic Design",
+    "sectionsAndTeachers": "Section: 67_A",
+    "time": "25 min",
+    "marks": "15",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Convert the number system $4163.53_7 = ?_5$.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Draw circuit diagram using NOR gate $B+(A'C)+BC'$.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

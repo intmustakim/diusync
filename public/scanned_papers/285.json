@@ -1,0 +1,132 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Nutrition and Food Engineering",
+    "examTitle": "Midterm Examination Spring 2026",
+    "courseCode": "0732-3101",
+    "courseTitle": "Food Plant and Machine Design",
+    "sectionsAndTeachers": "Level and Term: L-3, T-1; Section: 241 All; Course Teacher Initials: DSAM, MNR",
+    "time": "1 hour 30 minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": "Maintaining the order of the questions is highly appreciated"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Illustrate a flowchart showing the major steps involved in food plant design.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1,PLO1,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Explain the differences between food processing plant layout and non-food processing plant layout.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1,PLO1,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "How do different factors influence the selection of a suitable site for establishing a food processing plant?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1,PLO1,C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Suppose, you want to design a plant layout where both continuous and batch production will be applied. Choose the best plant layout option for you in this situation with proper illustration.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1,PLO1,C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Identify the characteristics of doors.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2,PLO3,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Write the concept of different types of floors with their unique characteristics and application.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2, PLO3, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "List out the composition, characteristics and uses of most commonly used stainless steel in food industry.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2,PLO3,C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Analyze the properties of any three non-ferrous metals used in food machinery design.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2,PLO3,C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "A belt drive is to be designed for $F_1/F_2=3$, while transmitting 50 hp at 2550 rpm of the driver $D_1$; $m_w=1.9$; use a medium double belt, cemented joint, a squirrel-cage, compensator-motor drive with mildly jerking loads; center distance is expected to be about twice the diameter of larger pulley.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Choose the appropriate iron-pulley sizes based on the given design data.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2,PLO3,C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Determine the belt width for a maximum permissible $s=295$ psi and evaluate your results from question (a).",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2,PLO3,C5",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

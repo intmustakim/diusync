@@ -1,0 +1,87 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Term Examination, Fall 2025",
+    "courseCode": "SE 311",
+    "courseTitle": "Design Pattern",
+    "sectionsAndTeachers": "Sections & Teachers: RJM(A,B), AH(C,D,M), NML(E,F,G,H), MRN(I,J,K,L), DB(N)",
+    "time": "2:00 Hrs.",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "At DIU, students can register for courses. The process involves: Checking course availability (CourseCatalog), Verifying fee payment (FeeSystem), Allocating a seat (SeatAllocation). Students should be able to register by calling only one method, without interacting with the internal steps. Now, Apply the proper pattern to execute the classes with the given names: CourseCatalog, FeeSystem, SeatAllocation, StudentRegistration, Test. Ensure the student can register successfully through a single method call in the main method.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Imagine you are designing a notification system for Hogwarts students.\n\npublic interface MagicalObserver {\nvoid magicalAlert(String event); }\npublic class HogwartsStudent implements MagicalObserver {\nprivate String name;\npublic HogwartsStudent(String name) {\nthis.name = name; }\npublic void magicalAlert(String event) {\nSystem.out.println(name + \" receives magical alert: \" + event); }}\npublic interface MagicalEvent {\nvoid enrollStudent(MagicalObserver s);\nvoid expelStudent(MagicalObserver s);\nvoid announceEvent(); }\n\ni) Specify the role of the HogwartsStudent classpublic.\nii) Which method in the MagicalEvent interface sends updates to all students?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "At \"DIU Smart Result System\", the system accepts data only in JSON format. However, some old departmental modules still provide data in XML format. The university wants both systems to work together without modifying the old XML module.\n\na) Determine and explain which Structural Design Pattern can solve this problem.\nb) Draw the complete class diagram of the pattern applied in this scenario.\nc) Implement Java code for this scenario using the following classes:\n• JSONData\n• OldXMLModule\n• XMLToJSONAdapter\n• DIUSmartResultSystem\n• Test\nEnsure that the client can retrieve results in JSON format from the old XML module through a single method call",
+          "displayMath": null,
+          "marks": "1+4+7",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "You are designing a live sports score application. Multiple matches happen simultaneously. Fans receive notifications whenever a score changes. The class MatchManager handles updating scores, managing fan subscriptions, and sending notifications. All fans must implement all notification methods (Email, SMS, Push), even if they only want one.\nCurrent Implementation Problems:\n• MatchManager mixes different responsibilities.\n• Adding a new notification type requires modifying MatchManager.\n• Fans are forced to implement unnecessary notification methods.\nSpecify the name of three SOLID principle violations in this design with explanation.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "A Traffic Light can be in three states: Red, Green, and Yellow. Depending on the current state, calling nextLight() changes it to the next state in this order:\nRed → Green → Yellow → Red → .......\n• Produce the State interface and concrete states: RedState, GreenState, and YellowState.\n• Implement the TrafficLight class that maintains the current state.\n• Demonstrate the traffic light changing states by calling nextLight() 5 times in a main method.\nExpected Output:\nTraffic Light is RED\nTraffic Light is GREEN\nTraffic Light is YELLOW\nTraffic Light is RED\nTraffic Light is GREEN",
+          "displayMath": null,
+          "marks": "11",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "public interface Msg {\nString show(); }\npublic class Base implements Msg {\npublic String show() {\nreturn \"A\"; }}\npublic abstract class Wrap implements Msg {\nprotected Msg m;\npublic Wrap(Msg m) {\nthis.m = m; }\npublic String show() {\nreturn m.show(); }}\npublic class X extends Wrap {\npublic X(Msg m) {\nsuper(m); }\npublic String show() {\nreturn \"Exam\"; }}\npublic class Y extends Wrap {\npublic Y(Msg m) {\nsuper(m); }\npublic String show() {\nreturn super.show(); }}\npublic class Test {\npublic static void main(String[] args) {\nMsg m = new X(new Y(new X(new Base())));\nSystem.out.println(m.show()); }}\n\nSolve the code and\ni) Identify which design pattern is implemented in the given code?\nii) Write the final output.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-3 Level-6",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

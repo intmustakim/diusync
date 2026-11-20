@@ -1,0 +1,97 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Midterm Examination, Summer 2025",
+    "courseCode": "CSE221",
+    "courseTitle": "Object Oriented Programming",
+    "sectionsAndTeachers": "Level: 2 Term: 2 Batch: ALL",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "A Food-Delivery Platform connects Customers with Restaurants.\n\n• A Customer has custid, name and email.\n• Each Customer places many Orders.\n• An Order has an orderID, orderDate, and totalAmount.\n• Each Order contains one or more MenuItems (name, price).\n\nA class-level attribute is required in Order to keep the running total of orders placed on the platform.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Business-Case Analysis\na) List three attributes (with Java data types) for Customer and Order.\nb) Identify two behaviours (methods) relevant to classes in the case.\nc) Describe the relationships among Customer, Order and MenuItem, including multiplicity.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "UML Class Diagram\nDraw a UML diagram comprising Customer, Order and MenuItem showing:\n• attributes with visibility and data types\n• methods you identified in part a)\n• association links with multiplicities\n• the static attribute that tracks total orders",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Java Implementation\nImplement the UML model:",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "c (continued)",
+          "text": "1. Create the three classes with constructors and the members from UML model.\n2. Declare and update the static attribute in Order.\n3. In a main() method, instantiate one Customer who places two Orders, each containing at least one MenuItem.\n4. Print a summary showing customer name, order IDs, item names and total orders so far.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "Reasoning on Design Choices\nWhy is the totalOrders counter best declared static? Write 3 points which may further enhance your model.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Problem Solving\nScenario: A Car-Pooling Service matches Drivers (driverID, rating) with Rides (rideID, distance, fare) requested by Riders (riderID, name). A Rider can join many Rides; a Ride can include many Riders; a Driver drives many Rides but each Ride has one Driver.\n\nTasks\n1. Identify the classes and principal attributes (no methods needed).\n2. Sketch a high-level UML class diagram with correct multiplicities (show Driver-Ride and Rider-Ride separately).",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

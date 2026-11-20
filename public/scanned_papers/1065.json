@@ -1,0 +1,72 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Midterm Examination, Summer – 2026",
+    "courseCode": "0714-217",
+    "courseTitle": "Continuous Signals & Linear Systems",
+    "sectionsAndTeachers": "Section: A, B, C, D, E, F, G; Level-Term: L2-T1; Teacher's Initial: MFI, SRH",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": "Answer all the following Questions",
+    "instructions": "The figures in the right margin indicate the full marks and corresponding course outcomes."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1",
+          "subNum": null,
+          "text": "A continuous-time signal $x(t)$ is shown in Fig. 1. Sketch and label each of the following signals. (a) $0.5x(t)$; (b) $x(2t)$; (c) $2x(t+3)$; (d) $x(t) - 3$; (e) $2x(-t)$",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-1, C(3)",
+          "hasFigure": true,
+          "figureDescription": "A graph of x(t) vs t. The signal is a trapezoidal shape starting at t=-1 with value 0, rising to 3 at t=0, staying at 3 until t=1, then decreasing linearly to 0 at t=4."
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": null,
+          "text": "Identify whether or not each of the following signals is periodic. If a signal is periodic, find its fundamental period: (a) $x(t) = \\sin\\frac{2\\pi}{3}t + \\cos\\frac{4\\pi}{5}t$; (b) $x(t) = 3\\cos 5t + 2 \\sin \\left(\\frac{\\pi t}{2}\\right)$.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-1, C(2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": null,
+          "text": "Identify whether the following signals are energy signals, power signals, or neither. (a) $x(t) = tu(t)$; (b) [Figure 2 provided]",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-1, C(2)",
+          "hasFigure": true,
+          "figureDescription": "Fig. 2 shows a rectangular pulse x(t) with amplitude 2 from t=0 to t=1, and 0 elsewhere."
+        },
+        {
+          "mainNum": "Q4",
+          "subNum": null,
+          "text": "The input $x(t)$ and the impulse response $h(t)$ of a continuous time LTI system are given by $x(t) = e^{at}u(-t)$, $h(t) = e^{-at}u(t)$, $a > 0$. Compute the output $y(t) = h(t) * x(t)$.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-1, C(3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q5",
+          "subNum": null,
+          "text": "Determine the even and odd components of the following signals: (a) $x(t) = e^{jt}$; (b) [Figure 3 provided]",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-1, C(3)",
+          "hasFigure": true,
+          "figureDescription": "Fig. 3 shows an exponential decay signal x(t) = 2e^{-at} for t >= 0."
+        }
+      ]
+    }
+  ]
+}

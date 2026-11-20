@@ -1,0 +1,167 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computing and Information System",
+    "examTitle": "Final Examination, Spring-2026",
+    "courseCode": "CIS121",
+    "courseTitle": "Introduction to Industry 4.0",
+    "sectionsAndTeachers": "Level: 1 Term: 1",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Mention any two applications of AI in real-world systems.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Briefly describe the historical background of the 3rd Industrial Revolution.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "List two limitations of using Cloud Computing in Industry 4.0.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "State two benefits of IoT in Industry 4.0.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "e",
+          "text": "Write two roles of robotics in smart manufacturing.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Define Artificial Intelligence (AI) and mention its types.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Explain how Artificial Intelligence is applied in the \"AI Professor\" platform.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Describe the benefits of using Cloud Computing in \"AI Professor\" platform.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Which technology will be suitable for collecting the real-time data for DNCC.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Explain the process of collecting real-time data for the above mentioned system.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "Describe how Big Data is generated in transportation systems.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Formulate a Python program for the above performance rules.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO3",
+          "hasFigure": true,
+          "figureDescription": "Table showing Match ID, Azizul, Jubayer, and Rizan scores across 5 matches."
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Implement a Pandas DataFrame using the given table with appropriate column names.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO3",
+          "hasFigure": true,
+          "figureDescription": "Table showing Match ID, Azizul, Jubayer, and Rizan scores across 5 matches."
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Find the average runs scored by \"Azizul\" from Figure-1.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO3",
+          "hasFigure": true,
+          "figureDescription": "Table showing Match ID, Azizul, Jubayer, and Rizan scores across 5 matches."
+        }
+      ]
+    }
+  ]
+}

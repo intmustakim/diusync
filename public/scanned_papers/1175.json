@@ -1,0 +1,107 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Spring 2023",
+    "courseCode": "SE234",
+    "courseTitle": "Theory of Computing",
+    "sectionsAndTeachers": "Sections & Teachers: A (35 Batch) , A (36 Batch) & FBR",
+    "time": "1 Hour 30 Mins",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Identify the difference between $\\Sigma$ and $\\phi$ with finite automata diagram.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-1 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Construct Deterministic finite Automata for following language: {w | every odd position of w is a 1 for binary alphabet}. Let $\\Sigma = \\{a, b\\}$ and let L = {baa}. Design a DFA for L",
+          "displayMath": null,
+          "marks": "2.5+2.5",
+          "clo": "CLO-1 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Demonstrate the following DFA and show epsilon acceptance.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-1 Level-3",
+          "hasFigure": true,
+          "figureDescription": "A state diagram showing states q0, q1, and q2. q0 has a transition to q1 on 'a' and to q2 on 'b'. q1 has a self-loop on 'a' and a transition to q2 on 'b'. q2 has a self-loop on 'a,b'."
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Differentiate DFA and NFA by showing a proper example with diagram.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-2 Level-5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Formulate subset construction method to convert the following Non-Deterministic Finite Automata (NFA) to Deterministic Finite Automata (DFA)-",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-2 Level-5",
+          "hasFigure": true,
+          "figureDescription": "An NFA diagram with states q0, q1, q2. q0 has a self-loop on '0' and a transition to q1 on '1'. q1 has a self-loop on '0' and a transition to q2 on '0,1'. q0 also has a transition to q2 on '0'. q1 has a transition to q2 on '0,1'."
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Construct a Non deterministic finite automata for input {a,b} where L = {w| w where any numbers of a's followed by any number of b's}",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-2 Level-5",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Explain Regular Expression and compare $a^*$ and $a^+$",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Construct Regular Expression for the following Language: L = {w| w does contain 3 consecutive b's where alphabet in {b,c}}",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

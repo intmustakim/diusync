@@ -187,6 +187,7 @@ export interface Contributor {
   githubUrl?: string;
   linkedinUrl?: string;
   portfolioUrl?: string;
+  messageUrl?: string;
   isLead?: boolean;
   isAdvisor?: boolean;
   active?: boolean;
@@ -194,6 +195,9 @@ export interface Contributor {
   description?: string;
   department?: string;
   batch?: string;
+  quote?: string;
+  roleIcon?: string;
+  skills?: Array<{ icon: string; label: string }>;
 }
 
 export interface UploadedDocument {
@@ -315,6 +319,20 @@ export interface FeedbackConfig {
   reviewsWallSubtitle?: string;
 }
 
+export type MaintenanceLockMode = "full_lock" | "page_off" | "partial_lock";
+
+export interface MaintenanceConfig {
+  enabled: boolean;
+  lockMode?: MaintenanceLockMode;
+  title: string;
+  message: string;
+  timerEndsAt?: number | null; // Milliseconds timestamp
+  lockedPages?: string[]; // e.g. ["home", "routine", "exams", "questionbank", "handnotes", "transport", "empty-rooms", "faculty", "cgpa", "blood-donors"]
+  allowAdminBypass?: boolean;
+  bypassKey?: string;
+  isFestival?: boolean;
+}
+
 export interface SiteConfig {
   branding: {
     siteName: string;
@@ -386,12 +404,7 @@ export interface SiteConfig {
     };
     radius: string;
   };
-  maintenance?: {
-    enabled: boolean;
-    title: string;
-    message: string;
-    timerEndsAt?: number | null; // Milliseconds timestamp
-  };
+  maintenance?: MaintenanceConfig;
   examMode?: {
     enabled: boolean;
     term?: ExamTerm | "all";
@@ -402,6 +415,7 @@ export interface SiteConfig {
   promotion?: PromotionConfig;
   feedback?: FeedbackConfig;
   announcement: string;
+  imgbbApiKey?: string;
 }
 
 export interface PromotionPackage {
@@ -515,4 +529,37 @@ export interface Broadcast {
   createdAt: number;
   link?: string;
   image?: string;
+}
+
+export interface CampaignRecipientRecord {
+  email: string;
+  status: "pending" | "sent" | "failed";
+  sentAt?: string;
+  failedAt?: string;
+  messageId?: string;
+  error?: string;
+}
+
+export interface CampaignRecord {
+  id: string;
+  name: string;
+  subject: string;
+  senderName: string;
+  headline: string;
+  content: string;
+  ctaText: string;
+  ctaUrl: string;
+  features?: Array<{
+    title: string;
+    description: string;
+    iconText?: string;
+  }>;
+  status: "draft" | "running" | "paused" | "completed";
+  ratePerMinute: number;
+  totalTargeted: number;
+  totalSent: number;
+  totalFailed: number;
+  createdAt: string;
+  lastActiveAt?: string;
+  recipients?: Record<string, CampaignRecipientRecord>;
 }

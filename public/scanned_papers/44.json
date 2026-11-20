@@ -1,0 +1,123 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Examination, Summer 2026",
+    "courseCode": "CSE414",
+    "courseTitle": "Research Innovation & Technical Writings",
+    "sectionsAndTeachers": "Level:4 Term:1 Batch: 65",
+    "time": "02:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "text": "Configuration table:",
+          "displayMath": "\\begin{array}{|l|l|l|l|} \\hline \\text{Configuration} & \\text{Accuracy} & \\text{Precision} & \\text{Recall} \\\\ \\hline \\text{Full Model} & 96\\% & 94\\% & 93\\% \\\\ \\hline \\text{Without Preprocessing} & 91\\% & 90\\% & 88\\% \\\\ \\hline \\text{Without Data Augmentation} & 89\\% & 88\\% & 87\\% \\\\ \\hline \\text{Without Attention Module} & 93\\% & 91\\% & 90\\% \\\\ \\hline \\end{array}",
+          "marks": null,
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Explain the purpose of conducting an ablation study in deep learning research. Based on the given results, identify which configuration contributes the most to the model's performance and justify your answer.",
+          "displayMath": null,
+          "marks": "2+2",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Suppose the proposed model is developed without performing an ablation study. Discuss the possible consequences and explain why an ablation study is important for validating the effectiveness of a deep learning model.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "text": "A hospital has deployed a deep learning-based system to classify chest X-ray images into four categories: Normal, Pneumonia, COVID-19, and Tuberculosis (TB). The system is used as an initial screening tool to assist doctors in making faster clinical decisions. After deployment, doctors observe that some COVID-19 patients are classified as Pneumonia or TB, while some non-COVID patients are incorrectly classified as COVID-19. Such errors may result in delayed treatment, unnecessary isolation, additional diagnostic tests, and increased healthcare costs. Moreover, missing an actual COVID-19 case may increase the risk of disease transmission to other patients and healthcare workers. Therefore, the hospital management wants to evaluate the model using the given confusion matrix before using it for large-scale clinical screening.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Considering COVID-19 as the positive class, explain the concepts of True Positive, False Positive, False Negative, and True Negative using appropriate examples from the given scenario. Discuss how each type of prediction may influence clinical decision-making and patient management.",
+          "displayMath": null,
+          "marks": "2+4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "In a medical diagnosis system, a false-negative COVID-19 prediction may delay treatment and increase disease transmission, whereas a false-positive prediction may lead to unnecessary isolation and further medical testing. Analyze which type of error is more critical in this scenario. Based on your analysis, explain why accuracy alone is insufficient and identify the performance metrics that should receive greater importance while evaluating the model.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "text": "A healthcare startup is developing a deep learning-based system to detect diabetic retinopathy from retinal fundus images. The dataset is collected from multiple eye hospitals using different camera devices, resulting in variations in image quality, illumination, and resolution. Some images contain artifacts such as blurred regions and reflections, while the dataset is highly imbalanced because severe cases are much less frequent than mild or normal cases. Engineers preprocess the images, apply data augmentation, and train several deep learning models, including EfficientNet, ResNet50, Vision Transformer (ViT), and MobileNetV3. The models are evaluated using accuracy, precision, recall, F1-score, and AUC. Since the system is intended for deployment in rural health centers with limited computing resources, the selected model must provide high diagnostic performance while maintaining low computational complexity and fast inference.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Based on the above scenario, analyze the engineering problem and identify the relevant CEP (Complex Engineering Problem), KP (Knowledge Profile), and EA (Engineering Activities) attributes. Justify your answers with reference to the problem complexity, required engineering knowledge, and the engineering activities involved.",
+          "displayMath": null,
+          "marks": "5+5+5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "text": "A research team consisting of a supervisor, two graduate students, and a research assistant collaborates on a journal manuscript. One graduate student performs most of the work, including developing the research idea, conducting the experiments, analyzing the data, and writing the majority of the manuscript. However, before submission, the supervisor decides to list another faculty member as the first author, even though that person made only minor contributions, such as providing general comments during meetings. The student who completed most of the research is listed as the second author. Feeling concerned about fairness, the student remains silent, fearing that objecting may negatively affect future academic opportunities and recommendations.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Analyze the ethical issues in this scenario with reference to authorship criteria, fairness, and academic integrity. Apply ethical principles to explain how authorship order should be determined and recommend appropriate practices to ensure fair and transparent authorship in scientific publications.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

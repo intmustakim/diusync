@@ -1,0 +1,62 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science and Engineering",
+    "examTitle": "Final Examination, Spring-2026",
+    "courseCode": "BNS101",
+    "courseTitle": "Bangladesh Studies",
+    "sectionsAndTeachers": "Level: 2 Term: 1 Batch: 68",
+    "time": "02:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "The independence movement in Bangladesh did not arise suddenly. It was the result of multiple layers of discrimination that gradually united the people. Over time, these forms of discrimination created widespread frustration and a growing sense of shared identity among the people of East Pakistan. Extend how the different forms of discrimination played a big role to create a strong independence movement for the people of East Pakistan in 1971.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Unsustainable economic practices have driven environmental degradation and climate change. Industrialized countries may grow quickly, but they threaten long-term environmental stability. Principles of climate justice, like historical responsibility and equal shares, guide fair strategies for a sustainable transition. Identify the 'historical responsibility' and 'equal shares' principles of climate justice. Apply your knowledge to determine which principle is more effective in supporting Bangladesh's transition from a brown economy to a green economy with relevant economic arguments.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "The participatory development model emerged as an alternative to traditional \"top-down\" approaches to rural development, where decisions were made by governments or external agencies without involving local communities. Examine the role of the participatory development model in rural development by showing its impact on the productivity, employment, income distribution, and social transformation of the rural development process in Bangladesh.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Bangladesh's ICT sector lacks global competitiveness and creates few jobs. The government can improve various initiatives for digital infrastructure, offer incentives to tech startups, and attract foreign investment. The private sector, on the other hand, can focus on innovation, train skilled workers, and develop software and services for international markets. Prioritize the strategies that the government and private sector can adopt to make Bangladesh's ICT sector internationally competitive and generate more job opportunities.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Class Test - 1, Spring-2026",
+    "courseCode": "CSE421",
+    "courseTitle": "Computer Graphics",
+    "sectionsAndTeachers": null,
+    "time": "30 minutes",
+    "marks": null,
+    "answerAll": "Answer all the questions",
+    "instructions": "**Your answer must be hand written**"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1.",
+          "subNum": null,
+          "text": "Write the differences between Raster Scan and Random Scan (Vector) display. (at least 3 points of each display)",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2.",
+          "subNum": null,
+          "text": "Write the working process of Plasma Panel Display with figure and advantages of this display. (at least 3)",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "The question asks for a figure of the Plasma Panel Display."
+        },
+        {
+          "mainNum": "Q3.",
+          "subNum": null,
+          "text": "You are designing a simple 2D graphics system where lines are drawn pixel by pixel on a raster display. Your goal is to implement the Digital Differential Analyzer (DDA) algorithm for line drawing from $(7, -5)$ to $(-2, 6)$. calculated all the $(x, y)$ coordinates for the given line.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4.",
+          "subNum": null,
+          "text": "What is the full form of PPI?",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

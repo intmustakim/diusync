@@ -1,0 +1,127 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Fall 2026",
+    "courseCode": "SE 232",
+    "courseTitle": "Operating System & System Programming",
+    "sectionsAndTeachers": "Sections & Teachers: 44(A-J), IS(A-C), FJT(D, E), KM(F,G), SMR(H, I), FMD(J)",
+    "time": "1 Hour 30 Mins",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "A university computer laboratory has 40 computers connected through a network to a central server. Each computer has its own operating system and can run applications independently. Students can log in from any authorized computer to access files stored on the server and use shared printers. The laboratory administrator manages user accounts, shared folders, printers, and access permissions from the server. It has been structured in such a way that network device drivers can run as separate processes, improving reliability, but communication overhead may increase.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Describe the system structure and Identify the characteristics of the operating system demonstrated in the given scenario.",
+          "displayMath": null,
+          "marks": "4+4",
+          "clo": "CLO-1 Level-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "State one of the system calls for creating a child process.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Process Scheduler selects among the available processes where to go, One scheduler is used to control the degree of multiprogramming. To improve the execution process can be divided in threads. Consider the following pseudo-code program block:\n\nfor (int i = 0; i<50; i++){\n  printf(\"Hello world\");\n}",
+          "displayMath": null,
+          "marks": "3+2",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a(i)",
+          "text": "Demonstrate how you can run this program block in a thread.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a(ii)",
+          "text": "Determine the characteristics of the mentioned scheduler from the scenario.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Apply the preemptive version of the priority scheduling algorithm to schedule the process according to its priority value (Low value = High Priority).\n\n| PID | Arrival Time | Burst Time | Priority |\n| :--- | :--- | :--- | :--- |\n| P1 | 4 | 6 | 2 |\n| P2 | 0 | 5 | 6 |\n| P3 | 5 | 5 | 0 |\n| P4 | 2 | 7 | 4 |\n| P5 | 6 | 3 | 1 |",
+          "displayMath": null,
+          "marks": "5+1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b(i)",
+          "text": "Consider the scenario and calculate the average waiting time.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b(ii)",
+          "text": "Determine the major problem of this algorithm.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Apply the round robin scheduling algorithm for the above scenario to find out the average waiting time, where each process gets a very high quantum value.\n\n| PID | Arrival Time | Burst Time |\n| :--- | :--- | :--- |\n| P1 | 4 | 6 |\n| P2 | 3 | 4 |\n| P3 | 1 | 1 |\n| P4 | 6 | 5 |\n| P5 | 3 | 4 |",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Exam Examination, Summer 2025",
+    "courseCode": "SE 131",
+    "courseTitle": "Data Structure",
+    "sectionsAndTeachers": "Level: 2 Term: 1 Section: A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P Instructor: AB(A), DMA(B,C,D), RJM(E,F), MHS(G), MBH(H,I), MRD(J,K,O), SAN(L), AAS(M,N), AF(P)",
+    "time": "One and a half hours (1:30 Hrs)",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": "Directions: Students need to go through the CASE STUDY shown in this exam paper. Analyze and answer specific section based on your own thinking and work. Answer questions serially."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "A",
+          "text": "Describe why is it important to organize data using data structures? Write one example each of a linear and a non-linear data structure.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-1, Level-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "B",
+          "text": "Describe what is time complexity in algorithms, and also describe why is it important when comparing two solutions to the same problem?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-1, Level-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Scenario 1: You are participating in an intergalactic space mission where each completed mission grants you encrypted coordinates required to unlock the next galaxy sector. After successfully completing a mission, you have collected the following 12 encrypted coordinates: 57, 23, 89, 12, 46, 78, 35, 64, 91, 18, 53, 80. Compute the complexity of Bubble Sort and complexity Binary Search to sort and search in this array. Show both complexity calculation steps and reasoning.",
+          "displayMath": null,
+          "marks": "2+2",
+          "clo": "CLO-2, Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Use the same scenario \"Scenario 1\" and data given in Question 2 for this question. These 12 coordinates are stored in an unsorted array. To unlock the next galaxy, you need to verify whether the coordinate '64' exists in your collection.",
+          "displayMath": null,
+          "marks": "2+2+2=6",
+          "clo": "CLO-3, Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "If you need to sort by applying Bubble Sort to arrange the coordinates in Descending order, then Build the basic part of the code to perform this sorting operation.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "To find out the coordinate \"64\", by using Binary Search, Apply the steps of Binary search to find out it.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "If the required coordinate 64 is found, Build the basic part of the code to delete that coordinate from the array.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "A",
+          "text": "You are given a set of available memory addresses: \"4001\", \"4010\", \"4030\", \"4050\", \"4070\", \"4080\". You are tasked with storing the following country names into a singly linked list: \"Bangladesh\", \"Yeomen\", \"Canada\", \"USA\", \"Germany\". Illustrate the following operation:",
+          "displayMath": null,
+          "marks": "2*4=8",
+          "clo": "CLO-3, Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Sketch the linked list.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Sketch the linked list, after deleting \"USA\".",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "c",
+          "text": "After deletion sketch the linked list, after inserting the \"Pakistan\", \"Palestine\" as 2nd and 4th elements.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "d",
+          "text": "After the answer of question number (c), Insert \"Israel\"?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "B",
+          "text": "Scenario 2: In a theater ticket booking system, users' booking requests are handled using a stack. Each time a user books a ticket, their booking ID is pushed onto a stack. The system allows the following operations: push(),pop(),peek(),display(). The following code simulates how bookings are managed: int main() { push(10); push(20); push(30); display(); pop(); peek(); pop(); pop(); display(); return 0; } Now, what happens internally when you call push(10), to explain it build the code to implement the push function only.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-3, Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

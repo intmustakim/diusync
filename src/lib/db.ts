@@ -10,7 +10,7 @@ import {
   get,
   serverTimestamp,
 } from "firebase/database";
-import { db } from "./firebase";
+import { db, firebaseConfig } from "./firebase";
 import { getFriendlyErrorMessage } from "./friendly-errors";
 import { DEFAULT_SITE_CONFIG } from "./defaults";
 import type {
@@ -28,6 +28,8 @@ import type {
   FeedbackItem,
   FeedbackStatus,
   FeedbackCategory,
+  CampaignRecord,
+  CampaignRecipientRecord,
 } from "./types";
 import { dayIndex, sortBatches, sortSections, timeToMinutes } from "./normalize";
 import { DEFAULT_DEPARTMENT, DEFAULT_DEPARTMENTS, type Department } from "./departments";
@@ -47,14 +49,140 @@ function deepMerge<T>(base: T, override: unknown): T {
   return out as T;
 }
 
-/** Generic realtime subscription to a database path. */
+const DB_CACHE_PREFIX = "diusync_db_v1:";
+const memoryDbCache = new Map<string, unknown>();
+
+export function getDbCache<T>(path: string): T | null {
+  if (memoryDbCache.has(path)) {
+    return memoryDbCache.get(path) as T;
+  }
+  if (typeof window !== "undefined") {
+    try {
+      // 1. Try persistent localStorage first for 0ms instant load across sessions on low internet
+      const stored = localStorage.getItem(DB_CACHE_PREFIX + path);
+      if (stored) {
+        const parsed = JSON.parse(stored) as T;
+        memoryDbCache.set(path, parsed);
+        return parsed;
+      }
+    } catch {
+      // Fallback if localStorage is restricted
+    }
+    try {
+      // 2. Try sessionStorage fallback
+      const stored = sessionStorage.getItem(DB_CACHE_PREFIX + path);
+      if (stored) {
+        const parsed = JSON.parse(stored) as T;
+        memoryDbCache.set(path, parsed);
+        return parsed;
+      }
+    } catch {
+      // Ignore storage errors (private browsing, quotas)
+    }
+  }
+  return null;
+}
+
+export function setDbCache(path: string, value: unknown) {
+  if (value === undefined || value === null) {
+    memoryDbCache.delete(path);
+    if (typeof window !== "undefined") {
+      try {
+        localStorage.removeItem(DB_CACHE_PREFIX + path);
+      } catch {}
+      try {
+        sessionStorage.removeItem(DB_CACHE_PREFIX + path);
+      } catch {}
+    }
+    return;
+  }
+  memoryDbCache.set(path, value);
+  if (typeof window !== "undefined") {
+    const serialized = JSON.stringify(value);
+    try {
+      localStorage.setItem(DB_CACHE_PREFIX + path, serialized);
+    } catch {
+      // If localStorage is full, fallback to sessionStorage
+    }
+    try {
+      sessionStorage.setItem(DB_CACHE_PREFIX + path, serialized);
+    } catch {}
+  }
+}
+
+export function clearDbCache(pathPrefix?: string) {
+  if (!pathPrefix) {
+    memoryDbCache.clear();
+    if (typeof window !== "undefined") {
+      try {
+        const localKeys = Object.keys(localStorage).filter((k) => k.startsWith(DB_CACHE_PREFIX));
+        localKeys.forEach((k) => localStorage.removeItem(k));
+      } catch {}
+      try {
+        const sessionKeys = Object.keys(sessionStorage).filter((k) => k.startsWith(DB_CACHE_PREFIX));
+        sessionKeys.forEach((k) => sessionStorage.removeItem(k));
+      } catch {}
+    }
+    return;
+  }
+  for (const key of Array.from(memoryDbCache.keys())) {
+    if (key.startsWith(pathPrefix)) {
+      memoryDbCache.delete(key);
+    }
+  }
+  if (typeof window !== "undefined") {
+    const prefix = DB_CACHE_PREFIX + pathPrefix;
+    try {
+      const localKeys = Object.keys(localStorage).filter((k) => k.startsWith(prefix));
+      localKeys.forEach((k) => localStorage.removeItem(k));
+    } catch {}
+    try {
+      const sessionKeys = Object.keys(sessionStorage).filter((k) => k.startsWith(prefix));
+      sessionKeys.forEach((k) => sessionStorage.removeItem(k));
+    } catch {}
+  }
+}
+
+/** Fetch a Firebase Realtime Database path via public REST API (used as fallback when WebSockets stall/block). */
+export async function fetchDbRest<T = unknown>(
+  dbPath: string,
+  timeoutMs = 5000
+): Promise<T | null> {
+  const baseUrl = (
+    firebaseConfig.databaseURL || "https://diusyncs-default-rtdb.firebaseio.com"
+  ).replace(/\/+$/, "");
+  const cleanPath = dbPath
+    .replace(/^\/+|\/+$/g, "")
+    .split("/")
+    .map((seg) => encodeURIComponent(seg))
+    .join("/");
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const res = await fetch(`${baseUrl}/${cleanPath}.json`, {
+      cache: "no-store",
+      signal: controller.signal,
+    });
+    if (!res.ok) {
+      throw new Error(`RTDB REST request failed (${res.status})`);
+    }
+    const json = await res.json();
+    return (json as T) ?? null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/** Generic realtime subscription to a database path with instant SWR local caching and REST fallback. */
 export function useDbValue<T>(path: string | null): {
   data: T | null;
   loading: boolean;
   error: string | null;
 } {
-  const [data, setData] = useState<T | null>(null);
-  const [loading, setLoading] = useState(true);
+  const cachedVal = path ? getDbCache<T>(path) : null;
+  const [data, setData] = useState<T | null>(() => cachedVal);
+  const [loading, setLoading] = useState<boolean>(() => !cachedVal && !!path);
   const [error, setError] = useState<string | null>(null);
   const prevPathRef = useRef<string | null>(path);
 
@@ -64,8 +192,9 @@ export function useDbValue<T>(path: string | null): {
     prevPathRef.current = path;
   }
 
-  const actualLoading = isPathChanged ? !!path : loading;
-  const actualData = isPathChanged ? null : data;
+  const freshCached = isPathChanged && path ? getDbCache<T>(path) : null;
+  const actualLoading = isPathChanged ? (!freshCached && !!path) : loading;
+  const actualData = isPathChanged ? freshCached : data;
   const actualError = isPathChanged ? null : error;
 
   useEffect(() => {
@@ -74,20 +203,67 @@ export function useDbValue<T>(path: string | null): {
       setLoading(false);
       return;
     }
-    setLoading(true);
+    let isActive = true;
+    let settledViaSdk = false;
+    const currentCached = getDbCache<T>(path);
+    if (!currentCached) {
+      setLoading(true);
+    } else {
+      setData(currentCached);
+    }
+
+    const tryRestFallback = async (reportErrorIfFailed: boolean, sdkErr?: unknown) => {
+      try {
+        const val = await fetchDbRest<T>(path, 5000);
+        if (!isActive || settledViaSdk) return;
+        setDbCache(path, val);
+        setData(val);
+        setError(null);
+        setLoading(false);
+      } catch (restErr) {
+        if (!isActive || settledViaSdk) return;
+        if (reportErrorIfFailed && !currentCached) {
+          setError(
+            getFriendlyErrorMessage(
+              sdkErr || restErr,
+              "Unable to load data at this time."
+            )
+          );
+        }
+        setLoading(false);
+      }
+    };
+
+    // Low-internet / WebSocket-blocked resilience: fall back to RTDB REST if onValue doesn't respond promptly
+    const timeoutId = setTimeout(() => {
+      if (!settledViaSdk) {
+        void tryRestFallback(!currentCached);
+      }
+    }, currentCached ? 5000 : 1200);
+
     const unsubscribe = onValue(
       ref(db, path),
       (snapshot) => {
-        setData((snapshot.val() as T) ?? null);
+        if (!isActive) return;
+        settledViaSdk = true;
+        clearTimeout(timeoutId);
+        const val = (snapshot.val() as T) ?? null;
+        setDbCache(path, val);
+        setData(val);
         setError(null);
         setLoading(false);
       },
       (err) => {
-        setError(getFriendlyErrorMessage(err, "Unable to load data at this time."));
-        setLoading(false);
+        if (!isActive) return;
+        clearTimeout(timeoutId);
+        void tryRestFallback(true, err);
       },
     );
-    return () => unsubscribe();
+    return () => {
+      isActive = false;
+      clearTimeout(timeoutId);
+      unsubscribe();
+    };
   }, [path]);
 
   return { data: actualData, loading: actualLoading, error: actualError };
@@ -246,12 +422,16 @@ export function useActiveVersionId(
   };
 }
 
-/** The exam routine currently pinned for a department (if any). */
+/** The exam routine currently pinned for a department (if any). Only returns a version when examMode is enabled in Settings. */
 export function useActiveExamVersionId(
   department: string = DEFAULT_DEPARTMENT.id,
 ): { versionId: string | null; loading: boolean } {
-  const { data, loading } = useDbValue<string>(department ? `routines/activeExam/${department}` : null);
-  if (!department) return { versionId: null, loading: false };
+  const { config } = useSiteConfig();
+  const isExamEnabled = Boolean(config?.examMode?.enabled);
+  const { data, loading } = useDbValue<string>(
+    department && isExamEnabled ? `routines/activeExam/${department}` : null
+  );
+  if (!department || !isExamEnabled) return { versionId: null, loading: false };
   return { versionId: data ?? null, loading };
 }
 
@@ -709,6 +889,8 @@ export function useMenuSections(): { menuSections: MenuSection[]; loading: boole
 
 export interface AdminUserRecord {
   id: string;
+  name?: string;
+  displayName?: string;
   email?: string;
   canManageAdmins?: boolean;
   fullControl?: boolean;
@@ -716,6 +898,8 @@ export interface AdminUserRecord {
   permissions?: string[];
   createdAt?: number;
   updatedAt?: number;
+  banned?: boolean;
+  status?: string;
 }
 
 export function useAdminUsers(): { admins: AdminUserRecord[]; loading: boolean } {
@@ -755,11 +939,13 @@ export interface AppUserRecord {
   initial?: string;
   batch?: string;
   section?: string;
+  studentId?: string;
   phone?: string;
   creationTime?: string | number;
   lastSignInTime?: string | number;
   status?: string;
   source?: string;
+  banned?: boolean;
 }
 
 export function useAppUsers(): { users: AppUserRecord[]; loading: boolean } {
@@ -769,6 +955,23 @@ export function useAppUsers(): { users: AppUserRecord[]; loading: boolean } {
     return Object.values(data);
   }, [data]);
   return { users, loading };
+}
+
+export interface BannedUserRecord {
+  uid: string;
+  email?: string;
+  displayName?: string;
+  name?: string;
+  role?: string;
+  banned: boolean;
+  status?: string;
+  bannedAt: number;
+  reason?: string;
+}
+
+export function useBannedUsers(): { bannedUsers: Record<string, BannedUserRecord>; loading: boolean } {
+  const { data, loading } = useDbValue<Record<string, BannedUserRecord>>("banned_users");
+  return { bannedUsers: data || {}, loading };
 }
 
 /* ------------------------------ writers ------------------------------ */
@@ -802,20 +1005,27 @@ export function usePromotionRequests(): {
 }
 
 export const dbWrite = {
-  setSiteConfig: (partial: Record<string, unknown>) =>
-    update(ref(db, "siteConfig"), partial),
-  setSiteSection: (section: string, value: unknown) =>
-    set(ref(db, `siteConfig/${section}`), value),
+  setSiteConfig: (partial: Record<string, unknown>) => {
+    clearDbCache("siteConfig");
+    return update(ref(db, "siteConfig"), partial);
+  },
+  setSiteSection: (section: string, value: unknown) => {
+    clearDbCache(`siteConfig/${section}`);
+    clearDbCache("siteConfig");
+    return set(ref(db, `siteConfig/${section}`), value);
+  },
   setActiveVersion: async (
     versionId: string,
     department: string = DEFAULT_DEPARTMENT.id,
   ) => {
+    clearDbCache("routines/active");
     await set(ref(db, `routines/active/${department}`), versionId);
     if (department === DEFAULT_DEPARTMENT.id) {
       await set(ref(db, "routines/activeVersion"), versionId);
     }
   },
   clearActiveVersion: async (department: string = DEFAULT_DEPARTMENT.id) => {
+    clearDbCache("routines/active");
     await remove(ref(db, `routines/active/${department}`));
     if (department === DEFAULT_DEPARTMENT.id) {
       await remove(ref(db, "routines/activeVersion"));
@@ -824,17 +1034,35 @@ export const dbWrite = {
   setActiveExamVersion: (
     versionId: string,
     department: string = DEFAULT_DEPARTMENT.id,
-  ) => set(ref(db, `routines/activeExam/${department}`), versionId),
-  clearActiveExamVersion: (department: string = DEFAULT_DEPARTMENT.id) =>
-    remove(ref(db, `routines/activeExam/${department}`)),
-  saveDepartment: (id: string, value: Omit<Department, "id">) =>
-    set(ref(db, `departments/${id}`), value),
-  deleteDepartment: (id: string) => remove(ref(db, `departments/${id}`)),
-  setVersionHidden: (versionId: string, hidden: boolean) =>
-    update(ref(db, `routines/versions/${versionId}/metadata`), { hidden }),
-  updateVersionMeta: (versionId: string, partial: Partial<RoutineVersionMeta>) =>
-    update(ref(db, `routines/versions/${versionId}/metadata`), partial),
-  deleteVersion: (versionId: string) => remove(ref(db, `routines/versions/${versionId}`)),
+  ) => {
+    clearDbCache("routines/activeExam");
+    return set(ref(db, `routines/activeExam/${department}`), versionId);
+  },
+  clearActiveExamVersion: (department: string = DEFAULT_DEPARTMENT.id) => {
+    clearDbCache("routines/activeExam");
+    return remove(ref(db, `routines/activeExam/${department}`));
+  },
+  saveDepartment: (id: string, value: Omit<Department, "id">) => {
+    clearDbCache("departments");
+    return set(ref(db, `departments/${id}`), value);
+  },
+  deleteDepartment: (id: string) => {
+    clearDbCache("departments");
+    return remove(ref(db, `departments/${id}`));
+  },
+  setVersionHidden: (versionId: string, hidden: boolean) => {
+    clearDbCache(`routines/versions/${versionId}`);
+    return update(ref(db, `routines/versions/${versionId}/metadata`), { hidden });
+  },
+  updateVersionMeta: (versionId: string, partial: Partial<RoutineVersionMeta>) => {
+    clearDbCache(`routines/versions/${versionId}`);
+    return update(ref(db, `routines/versions/${versionId}/metadata`), partial);
+  },
+  deleteVersion: (versionId: string) => {
+    clearDbCache(`routines/versions/${versionId}`);
+    clearDbCache("routines/versions");
+    return remove(ref(db, `routines/versions/${versionId}`));
+  },
   saveClass: (
     versionId: string,
     batch: string,
@@ -979,6 +1207,45 @@ export const dbWrite = {
   deleteAppUser: (uid: string) => {
     return remove(ref(db, `app_users/${uid}`));
   },
+  banUser: async (
+    uid: string,
+    details?: { email?: string; name?: string; role?: string; reason?: string }
+  ) => {
+    const bannedAt = Date.now();
+    const bannedRecord: BannedUserRecord = {
+      uid,
+      banned: true,
+      status: "banned",
+      bannedAt,
+      email: details?.email || "",
+      name: details?.name || "",
+      displayName: details?.name || "",
+      role: details?.role || "User",
+      reason: details?.reason || "Abnormal activities detected",
+    };
+    await set(ref(db, `banned_users/${uid}`), bannedRecord);
+    await update(ref(db, `app_users/${uid}`), {
+      banned: true,
+      status: "banned",
+      bannedAt,
+    }).catch(() => {});
+    await update(ref(db, `admins/${uid}`), {
+      banned: true,
+      status: "banned",
+      bannedAt,
+    }).catch(() => {});
+  },
+  unbanUser: async (uid: string) => {
+    await remove(ref(db, `banned_users/${uid}`));
+    await update(ref(db, `app_users/${uid}`), {
+      banned: false,
+      status: "active",
+    }).catch(() => {});
+    await update(ref(db, `admins/${uid}`), {
+      banned: false,
+      status: "active",
+    }).catch(() => {});
+  },
   saveBroadcast: (broadcast: Omit<any, "id"> & { id?: string }) => {
     const id = broadcast.id || (push(ref(db, "broadcasts")).key as string);
     const { id: _, ...rest } = broadcast;
@@ -1117,3 +1384,19 @@ export const dbWrite = {
     update(ref(db, `feedbacks/${id}`), { isFeatured }),
   deleteFeedback: (id: string) => remove(ref(db, `feedbacks/${id}`)),
 };
+
+export function useCampaigns(): { campaigns: CampaignRecord[]; loading: boolean } {
+  const { data, loading } = useDbValue<Record<string, CampaignRecord>>("campaigns");
+  const campaigns = useMemo(() => {
+    if (!data) return [];
+    return Object.entries(data)
+      .map(([id, val]) => ({ ...val, id }))
+      .sort((a, b) => new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime());
+  }, [data]);
+  return { campaigns, loading };
+}
+
+export function useCampaign(id: string | null): { campaign: CampaignRecord | null; loading: boolean } {
+  const { data, loading } = useDbValue<CampaignRecord>(id ? `campaigns/${id}` : null);
+  return { campaign: data && id ? { ...data, id } : null, loading };
+}

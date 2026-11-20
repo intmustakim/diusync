@@ -1,0 +1,142 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Examination, Summer 2025",
+    "courseCode": "CSE215",
+    "courseTitle": "Electronic Devices and Circuits",
+    "sectionsAndTeachers": "Level: 2 Term: 2 Batch: 66",
+    "time": "02:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Name the components in a practical circuit of a transistor amplifier.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Recall 3-db frequency.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Define unipolar transistor.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "List down the characteristics of an ideal operational amplifier.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "e",
+          "text": "Write a short note on CMOS.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Explain in detail the operation of a tank circuit and the process through which undamped oscillations are achieved within it.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Differentiate between positive and negative feedback in amplifiers with respect to phase relation between input and feedback signals. Illustrate the answer with diagrams.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Demonstrate the construction and working of a JFET with neat diagrams.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "For a Hartley Oscillator, the values of the inductors are $L_1 = 1000 \\mu H$, $L_2 = 100 \\mu H$, and the capacitance is $C = 20 \\text{ pF}$. The mutual inductance between the coils is $M = 40 \\mu H$. If the output voltage developed across $L_1$ is $10 \\text{ V}$, Solve for the following: (i) The operating frequency of the oscillator. (ii) The feedback voltage developed across $L_2$.",
+          "displayMath": "$f = \\frac{1}{2\\pi\\sqrt{L_{eq}C}}, \\quad L_{eq} = L_1 + L_2 + 2M$",
+          "marks": "4",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "An amplifier rated at $80 \\text{W}$ output is connected to a $5 \\Omega$ speaker. Solve for the value of (i) Calculate the input power required for full power output if the power gain is $29 \\text{ db}$. (ii) Calculate the input current for rated output if the amplifier current gain is $38 \\text{ db}$.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "An amplifier has an open-loop gain of $100,000$. A negative feedback of $10 \\text{ db}$ is applied. If due to ageing, the amplifier gain falls to $80,000$; Solve for the value of (i) Voltage gain with feedback (ii) Value of feedback fraction (iii) The percentage reduction in stage gain without feedback.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "d",
+          "text": "A silicon transistor with $\\beta = 150$ is biased with a $V_{CC}$ of $9\\text{V}$ using the fixed-bias method, with $R_B = 415 \\text{ k}\\Omega$ and $R_C = 2 \\text{ k}\\Omega$. Solve the biasing circuit for (i) Draw the proper bias circuit (ii) Determine the operating point and (iii) The load line.",
+          "displayMath": "$V_{BE} = 0.7\\text{V}$",
+          "marks": "6",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

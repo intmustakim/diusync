@@ -1,0 +1,87 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Examination, Spring 2023",
+    "courseCode": "CSE236",
+    "courseTitle": "Math for Computer Science",
+    "sectionsAndTeachers": "Level: 3 Term: 1 Batch: 59",
+    "time": "2:00 Hrs.",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Justify whether the following graph has at least one Euler path and Euler Circuit (Fig 1), Hamiltonian Path and Hamiltonian Circuit (Fig 2)",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "Two graphs labeled Fig 1 and Fig 2."
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Construct Hasse Diagram for ({2,4,6,8,10,16,18,20,24,36,72}, |) Using the constructed Hasse Diagram Identify the following attributes i) Maximal Elements and greatest Elements ii) Minimal Elements and Least Elements iii) All upper bound of {2,10,18} iv) All lower bound of {4,20,24}",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Solve $\\sum_{k=1}^{n} K^2 = \\frac{n(n+1)(2n+1)}{6}$ using proof by induction method.",
+          "displayMath": "\\sum_{k=1}^{n} K^2 = \\frac{n(n+1)(2n+1)}{6}",
+          "marks": "4",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Use rules of inference to prove the following argument is valid: i) If it rains, I will take a leave. If it is hot outside, I will go for a shower. Either it will rain or it is hot outside. Prove Therefore - \"I will take a leave or I will go for a shower\" using rules of inference. ii) Prove that if, $p \\to (q \\lor r)$ and $q \\to s$ and $r \\to t$, then $p \\to (s \\lor t)$.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Find How many strings of eight English letters are there (consider only uppercase letter)? i) That contain no vowels, if letters can be repeated? ii) That contain no vowels, if letters cannot be repeated? iii) That start with a consonant, if letters can be repeated? iv) That start with a vowel, if letters cannot be repeated?",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Illustrate the undirected graph represented by the given adjacency matrix and Prove handshaking theorem for this graph.",
+          "displayMath": "\\begin{bmatrix} 1 & 2 & 0 & 1 \\\\ 2 & 0 & 3 & 0 \\\\ 0 & 3 & 2 & 2 \\\\ 0 & 1 & 0 & 1 \\end{bmatrix}",
+          "marks": "6",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "Adjacency matrix for vertices a, b, c, d."
+        }
+      ]
+    }
+  ]
+}

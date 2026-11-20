@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Final Examination - B.Sc. in Agricultural Science (L1 T2), Fall 2025",
+    "courseCode": "0851-1103",
+    "courseTitle": "Farm Power and Machinery",
+    "sectionsAndTeachers": "Section: 252 (A, B, C), Teacher's Initial: MJA+ MAR",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer any eight questions below",
+    "instructions": "Split answering is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Define Agricultural Mechanization. What are the power sources of farm power and write down the status of mechanization in Bangladesh on the basis of statistical references published?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO1, CLO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Draw and label of a simple carburetor and explain how it works in a petrol engine.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO1, CLO2",
+          "hasFigure": true,
+          "figureDescription": "Simple carburetor diagram"
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Why cooling is important for IC engines? Compare among the all water-cooling systems in a tabular form.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO3, CLO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "A 4stroke 4cylinder engine has a stroke length of 12cm and stroke bore ratio 1.2:1. If the IMEP, total number of explosions and mechanical efficiency are 7 kg/cm² 800/min and 75% respectively. Calculate Brake horse power and Firing interval.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO3, CLO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "Define tillage, what are the types of tillage. Why disc plow is more preferable over mould board plow?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO2, CLO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "6",
+          "subNum": null,
+          "text": "A farmer uses a 3-bottom 36 cm mould board plow operated by a tractor for tilling 8 ha of land at a forward speed of 7.2 km/hr. If 20% time is lost for turning and other reasons. Find the effective operating time of tillage for this land. Calculate the cost of tillage if the tractor hiring cost with operator and implements is Tk.260 per hour.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO4, CLO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "7",
+          "subNum": null,
+          "text": "Shortly explain the seed sowing methods and compare between seeder and planter machines.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO4, CLO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "8",
+          "subNum": null,
+          "text": "Define priming and the necessity of priming of centrifugal pump. Shortly describe the working principle of centrifugal pump.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO5, CLO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "9",
+          "subNum": null,
+          "text": "What are the criteria for selecting a good tractor? What do you mean by 2WD and 4WD tractors? Narrate different uses of tractor and power tiller",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "10",
+          "subNum": null,
+          "text": "Write short notes on (a) Combine harvester (b) Thresher (c) Mower (d) Rice transplanter, and (e) Centrifugal pump",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO6",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

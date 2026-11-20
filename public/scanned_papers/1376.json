@@ -1,0 +1,82 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Practical Exam Examination, Semester: Summer 2025",
+    "courseCode": "0811-1102",
+    "courseTitle": "Principles of Agronomy Practical",
+    "sectionsAndTeachers": "Level & Term: L-1, T-1 Section: A Course Teacher: UHH",
+    "time": "1 Hr",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": "Split answering is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Complete the following table",
+          "displayMath": null,
+          "marks": "08",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "A table with columns: Crop name, Scientific name, Family, Growing season, Purpose of Growing, and 8 numbered rows."
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "List down the implements required for intercultural operation.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Write down the function of these implements, Knap sak sprayer, watering can, spade, field rake, Japanese rice weeder.",
+          "displayMath": null,
+          "marks": "08",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "What is compost. What are the basic ingredients of preparing compost? Describe heap method.",
+          "displayMath": null,
+          "marks": "08",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Define cereal crop, pulse crop and oil seed crop, fiber crop with two examples? Difference between fertilizer and manure?",
+          "displayMath": null,
+          "marks": "08",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "Identify parts of the figures and give figure name.",
+          "displayMath": null,
+          "marks": "08",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Two figures: one showing a cross-section of a flower with labeled parts, and one showing a plow implement."
+        }
+      ]
+    }
+  ]
+}

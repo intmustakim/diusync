@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useMemo } from "react";
+import Link from "next/link";
 import { 
   Search, LayoutGrid, CloudUpload, BookOpen, Megaphone, MessageSquare, Plus, X, ClipboardList, Trash2, Pencil, ChevronDown, ChevronUp
 } from "lucide-react";
@@ -9,6 +10,7 @@ import { onAuthStateChanged } from "firebase/auth";
 import { ref, onValue, remove } from "firebase/database";
 import { AnimatePresence, motion } from "framer-motion";
 import { useTrackVisit } from "@/lib/analytics";
+import { fetchDbRest } from "@/lib/db";
 import { usePersonalization } from "@/hooks/use-personalization";
 import { ExamMascot, DeadlineMascot, AnnouncementMascot, NotesMascot, DoneMascot } from "@/components/academic/Mascots";
 import { CRAccessModal } from "@/components/academic/CRAccessModal";
@@ -17,6 +19,7 @@ import { AnnouncementModal } from "@/components/academic/AnnouncementModal";
 import { TaskDetailsModal } from "@/components/academic/TaskDetailsModal";
 import { format, formatDistanceToNow } from "date-fns";
 import { SiteFooter } from "@/components/SiteFooter";
+import { PageHeader } from "@/components/shared/PageHeader";
 
 type TabType = "Exams" | "Deadlines" | "CR Announcements" | "Academic Notes";
 type ExamFilterType = "Quizzes & Labs" | "Mid/Final";
@@ -41,47 +44,91 @@ export default function AcademicHub() {
   const tabs: TabType[] = ["Exams", "Deadlines", "CR Announcements", "Academic Notes"];
 
   useEffect(() => {
-    let unsubscribeDb: () => void;
-    
+    let isActive = true;
+    let unsubscribeDb: (() => void) | undefined;
+    let tasksSettled = false;
+
+    const applyTasksData = (raw: Record<string, any> | null) => {
+      if (!raw) {
+        setAcademicTasks([]);
+        return;
+      }
+      const tasks = Object.entries(raw).map(([id, val]: any) => ({ id, ...val }));
+      tasks.sort((a, b) => new Date(a.dueDate).getTime() - new Date(b.dueDate).getTime());
+      setAcademicTasks(tasks);
+    };
+
     // Fetch CR status if logged in
     const unsubscribeAuth = onAuthStateChanged(auth, (user) => {
+      if (unsubscribeDb) {
+        unsubscribeDb();
+        unsubscribeDb = undefined;
+      }
       if (user) {
-        const requestsRef = ref(db, 'crRequests');
-        unsubscribeDb = onValue(requestsRef, (snapshot) => {
-          if (snapshot.exists()) {
-            const data = snapshot.val();
-            const reqs = Object.values(data) as any[];
-            const myReq = reqs.find((r) => r.userEmail === user.email);
-            if (myReq) {
-              setCrStatus(myReq.status);
-              setCrData(myReq);
+        const requestsRef = ref(db, "crRequests");
+        unsubscribeDb = onValue(
+          requestsRef,
+          (snapshot) => {
+            if (snapshot.exists()) {
+              const data = snapshot.val();
+              const reqs = Object.values(data) as any[];
+              const myReq = reqs.find((r) => r.userEmail === user.email);
+              if (myReq) {
+                setCrStatus(myReq.status);
+                setCrData(myReq);
+              } else {
+                setCrStatus("none");
+                setCrData(null);
+              }
             } else {
               setCrStatus("none");
               setCrData(null);
             }
+          },
+          (err) => {
+            console.warn("Academic crRequests listener error:", err);
           }
-        });
+        );
       } else {
         setCrStatus("none");
         setCrData(null);
       }
     });
 
-    // Listen for academic tasks (visible to everyone, logged in or not)
-    const tasksRef = ref(db, 'academicTasks');
-    const unsubscribeTasks = onValue(tasksRef, (snapshot) => {
-      if (snapshot.exists()) {
-        const data = snapshot.val();
-        const tasks = Object.entries(data).map(([id, val]: any) => ({ id, ...val }));
-        // sort by due date ascending
-        tasks.sort((a, b) => new Date(a.dueDate).getTime() - new Date(b.dueDate).getTime());
-        setAcademicTasks(tasks);
-      } else {
-        setAcademicTasks([]);
+    const tryTasksRestFallback = async () => {
+      try {
+        const restVal = await fetchDbRest<Record<string, any>>("academicTasks", 5000);
+        if (!isActive || tasksSettled) return;
+        applyTasksData(restVal);
+      } catch (err) {
+        console.warn("Academic tasks REST fallback failed:", err);
       }
-    });
+    };
+
+    const tasksFallbackTimer = setTimeout(() => {
+      if (!tasksSettled) void tryTasksRestFallback();
+    }, 2800);
+
+    // Listen for academic tasks (visible to everyone, logged in or not)
+    const tasksRef = ref(db, "academicTasks");
+    const unsubscribeTasks = onValue(
+      tasksRef,
+      (snapshot) => {
+        if (!isActive) return;
+        tasksSettled = true;
+        clearTimeout(tasksFallbackTimer);
+        applyTasksData(snapshot.exists() ? snapshot.val() : null);
+      },
+      (err) => {
+        console.warn("Academic tasks listener error, trying REST fallback:", err);
+        clearTimeout(tasksFallbackTimer);
+        void tryTasksRestFallback();
+      }
+    );
 
     return () => {
+      isActive = false;
+      clearTimeout(tasksFallbackTimer);
       unsubscribeAuth();
       if (unsubscribeDb) unsubscribeDb();
       unsubscribeTasks();
@@ -124,57 +171,65 @@ export default function AcademicHub() {
   }, [academicTasks, savedRoutine, crData]);
 
   return (
-    <div className="flex flex-col min-h-screen pb-20">
-      <main className="flex-1 mx-auto w-full max-w-6xl px-4 flex flex-col">
+    <div className="flex min-h-screen w-full flex-col bg-[var(--bg)] text-[var(--fg)]">
+      <main id="top" className="flex-1 w-full">
+        <div className="w">
+          <PageHeader
+            eyebrow="Academic notices"
+            eyebrowIcon={BookOpen}
+            title="Academic Hub"
+            description="Upcoming class tests, quizzes, lab submissions, and official CR announcements."
+          />
 
-        {/* Not saved routine state */}
-        {isPersonalizationLoaded && !savedRoutine && !crData && (
-           <div className="bg-primary/5 border border-primary/20 rounded-xl p-4 mb-6 flex flex-col items-center text-center">
-             <BookOpen className="w-8 h-8 text-primary mb-2" />
-             <h3 className="font-bold text-foreground">Save your routine first</h3>
-             <p className="text-xs text-muted-foreground mt-1 max-w-xs">
-               To view exams, deadlines, and announcements for your specific section, please save your class routine first.
-             </p>
-           </div>
-        )}
+          {/* Not saved routine state */}
+          {isPersonalizationLoaded && !savedRoutine && !crData && (
+             <div className="bg-[var(--card)] border border-[var(--border)] rounded-[18px] p-6 mt-6 mb-6 flex flex-col items-center text-center shadow-xs">
+               <div className="w-12 h-12 rounded-[12px] bg-[var(--sub)] border border-[var(--border)] flex items-center justify-center text-[var(--fg)] mb-3">
+                 <BookOpen className="w-6 h-6" />
+               </div>
+               <h3 className="font-bold text-[var(--fg)] text-base font-display">Save your routine first</h3>
+               <p className="text-xs text-[var(--muted)] mt-1 max-w-sm">
+                 To view exams, deadlines, and announcements for your specific section, please save your class routine first.
+               </p>
+             </div>
+          )}
 
+          {/* Segmented Tabs */}
+          <div className="mt-6 flex bg-[var(--fld)] p-1 rounded-[10px] border border-[var(--fbd)] gap-1 mb-6 overflow-x-auto">
+            {tabs.map((tab) => (
+              <button
+                key={tab}
+                onClick={() => setActiveTab(tab)}
+                className={`whitespace-nowrap px-4 py-1.5 rounded-[7px] text-xs font-semibold transition-colors cursor-pointer ${
+                  activeTab === tab
+                    ? "bg-[var(--card)] text-[var(--fg)] shadow-xs"
+                    : "text-[var(--muted)] hover:text-[var(--fg)]"
+                }`}
+              >
+                {tab}
+              </button>
+            ))}
+          </div>
 
-        {/* Tabs */}
-        <div className="flex overflow-x-auto border-b border-border/50 mb-6 hide-scrollbar">
-          {tabs.map((tab) => (
-            <button
-              key={tab}
-              onClick={() => setActiveTab(tab)}
-              className={`whitespace-nowrap px-4 py-2.5 text-sm font-medium transition-colors border-b-2 ${
-                activeTab === tab
-                  ? "border-primary text-primary"
-                  : "border-transparent text-muted-foreground hover:text-foreground hover:border-border"
-              }`}
-            >
-              {tab}
-            </button>
-          ))}
-        </div>
-
-        {/* Tab Content */}
-        <div className="flex-1 flex flex-col">
-          {activeTab === "Exams" && (
-            <div className="flex flex-col flex-1">
-              <div className="flex gap-2 mb-6">
-                {(["Quizzes & Labs", "Mid/Final"] as ExamFilterType[]).map((filter) => (
-                  <button
-                    key={filter}
-                    onClick={() => setExamFilter(filter)}
-                    className={`px-4 py-1.5 rounded-full text-sm font-medium transition-colors ${
-                      examFilter === filter
-                        ? "bg-primary text-primary-foreground"
-                        : "bg-secondary text-secondary-foreground hover:bg-secondary/80"
-                    }`}
-                  >
-                    {filter}
-                  </button>
-                ))}
-              </div>
+          {/* Tab Content */}
+          <div className="flex-1 flex flex-col">
+            {activeTab === "Exams" && (
+              <div className="flex flex-col flex-1">
+                <div className="flex gap-2 mb-6">
+                  {(["Quizzes & Labs", "Mid/Final"] as ExamFilterType[]).map((filter) => (
+                    <button
+                      key={filter}
+                      onClick={() => setExamFilter(filter)}
+                      className={`px-3.5 py-1.5 rounded-[7px] text-xs font-semibold transition-colors border cursor-pointer ${
+                        examFilter === filter
+                          ? "bg-[var(--primary)] text-[var(--on-primary)] border-transparent shadow-xs"
+                          : "bg-[var(--card)] text-[var(--muted)] border-[var(--border)] hover:bg-[var(--sub)] hover:text-[var(--fg)]"
+                      }`}
+                    >
+                      {filter}
+                    </button>
+                  ))}
+                </div>
 
               {examFilter === "Quizzes & Labs" ? (
                 activeTasks.filter(t => ["QUIZ", "LAB ASSESSMENT", "LAB FINAL", "LAB REPORT", "LAB PROJECT", "LAB TASK"].includes(t.type)).length > 0 || (crStatus === "approved" && expiredTasks.filter(t => ["QUIZ", "LAB ASSESSMENT", "LAB FINAL", "LAB REPORT", "LAB PROJECT", "LAB TASK"].includes(t.type)).length > 0) ? (
@@ -337,12 +392,16 @@ export default function AcademicHub() {
                 secondaryButtonText="Browse all notes"
               />
 
-              <button className="fixed bottom-24 right-5 bg-primary text-primary-foreground hover:bg-primary/90 px-5 py-3 rounded-full font-medium shadow-lg flex items-center gap-2 transition-transform hover:scale-105 z-40">
+              <Link
+                href="/handnotes"
+                className="fixed bottom-24 right-5 bg-primary text-primary-foreground hover:bg-primary/90 px-5 py-3 rounded-full font-medium shadow-lg flex items-center gap-2 transition-transform hover:scale-105 z-40"
+              >
                 <CloudUpload className="h-5 w-5" />
                 Share Note
-              </button>
+              </Link>
             </div>
           )}
+        </div>
         </div>
       </main>
 
@@ -385,9 +444,9 @@ export default function AcademicHub() {
                     setIsFabOpen(false);
                     setIsAnnouncementModalOpen(true);
                   }}
-                  className="group flex items-center gap-3 bg-gradient-to-r from-[#6366f1] to-[#7c3aed] text-white px-6 py-3.5 rounded-full font-bold text-sm shadow-xl shadow-indigo-500/30 border border-white/10 transition-all hover:scale-105 active:scale-95"
+                  className="group flex items-center gap-2.5 bg-[var(--card)] text-[var(--fg)] border border-[var(--border)] px-4 py-2.5 rounded-[8px] font-bold text-xs shadow-md transition-all hover:bg-[var(--sub)]"
                 >
-                  <Megaphone className="h-4 w-4 group-hover:-rotate-12 transition-transform" />
+                  <Megaphone className="h-4 w-4 text-[var(--muted)]" />
                   Send Announcement
                 </button>
                 <button 
@@ -395,8 +454,9 @@ export default function AcademicHub() {
                     setIsFabOpen(false);
                     setIsExamModalOpen(true);
                   }}
-                  className="group flex items-center gap-3 bg-gradient-to-r from-[#0084ff] to-[#0066cc] text-white px-6 py-3.5 rounded-full font-bold text-sm shadow-xl shadow-blue-500/30 border border-white/10 transition-all hover:scale-105 active:scale-95">
-                  <ClipboardList className="h-4 w-4 group-hover:scale-110 transition-transform" />
+                  className="group flex items-center gap-2.5 bg-[var(--card)] text-[var(--fg)] border border-[var(--border)] px-4 py-2.5 rounded-[8px] font-bold text-xs shadow-md transition-all hover:bg-[var(--sub)]"
+                >
+                  <ClipboardList className="h-4 w-4 text-[var(--muted)]" />
                   Add Exam / Deadline
                 </button>
               </motion.div>
@@ -404,17 +464,13 @@ export default function AcademicHub() {
           </AnimatePresence>
           <button
             onClick={() => setIsFabOpen(!isFabOpen)}
-            className={`w-14 h-14 rounded-full flex items-center justify-center shadow-2xl transition-all duration-300 hover:scale-110 active:scale-95 border border-white/10 z-50 relative ${
-              isFabOpen 
-                ? 'bg-secondary text-foreground hover:bg-secondary/80' 
-                : 'bg-gradient-to-tr from-[#0084ff] to-[#00d4ff] text-white shadow-blue-500/40'
-            }`}
+            className="w-12 h-12 rounded-full flex items-center justify-center shadow-lg transition-all border border-[var(--border)] z-50 relative bg-primary text-primary-foreground hover:opacity-90"
           >
             <motion.div
               animate={{ rotate: isFabOpen ? 90 : 0 }}
               transition={{ type: "spring", stiffness: 300, damping: 20 }}
             >
-              {isFabOpen ? <X className="h-6 w-6" /> : <Plus className="h-7 w-7" />}
+              {isFabOpen ? <X className="h-5 w-5" /> : <Plus className="h-6 w-6" />}
             </motion.div>
           </button>
         </div>
@@ -467,32 +523,21 @@ function renderFormattedText(text: string) {
   return parts.map((part, index) => {
     if (part.match(linkRegex)) {
       return (
-        <a key={index} href={part} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline" onClick={(e) => e.stopPropagation()}>
+        <a key={index} href={part} target="_blank" rel="noopener noreferrer" className="text-[var(--fg)] underline hover:opacity-80" onClick={(e) => e.stopPropagation()}>
           {part}
         </a>
       );
     }
 
-    // Now apply WhatsApp-style formatting to the text part
-    // ```code``` -> <code className="bg-secondary px-1 py-0.5 rounded text-xs font-mono">code</code>
-    // *bold* -> <strong className="font-bold">bold</strong>
-    // _italic_ -> <em className="italic">italic</em>
-    // ~strike~ -> <del className="line-through">strike</del>
-    // =highlight= -> <mark className="bg-yellow-500/20 text-yellow-600 dark:text-yellow-400 px-1 rounded">highlight</mark>
-
-    const formattedParts = [];
-    const currentText = part;
-    const keyCounter = 0;
-
     const regex = /(```[\s\S]*?```|\*[^*]+\*|_[^_]+_|~[^~]+~|=[^=]+=)/g;
-    const tokens = currentText.split(regex);
+    const tokens = part.split(regex);
 
     return tokens.map((token, i) => {
       if (token.startsWith('```') && token.endsWith('```')) {
-        return <code key={i} className="bg-secondary px-1 py-0.5 rounded text-[11px] font-mono whitespace-pre-wrap">{token.slice(3, -3)}</code>;
+        return <code key={i} className="bg-[var(--sub)] border border-[var(--border)] px-1 py-0.5 rounded-[4px] text-[11px] font-mono whitespace-pre-wrap">{token.slice(3, -3)}</code>;
       }
       if (token.startsWith('*') && token.endsWith('*')) {
-        return <strong key={i} className="font-bold text-foreground">{token.slice(1, -1)}</strong>;
+        return <strong key={i} className="font-bold text-[var(--fg)]">{token.slice(1, -1)}</strong>;
       }
       if (token.startsWith('_') && token.endsWith('_')) {
         return <em key={i} className="italic">{token.slice(1, -1)}</em>;
@@ -501,7 +546,7 @@ function renderFormattedText(text: string) {
         return <del key={i} className="line-through">{token.slice(1, -1)}</del>;
       }
       if (token.startsWith('=') && token.endsWith('=')) {
-        return <mark key={i} className="bg-yellow-500/20 text-yellow-600 dark:text-yellow-400 px-1 rounded text-foreground">{token.slice(1, -1)}</mark>;
+        return <mark key={i} className="bg-[var(--sub)] border border-[var(--border)] px-1 rounded-[4px] text-[var(--fg)] font-semibold">{token.slice(1, -1)}</mark>;
       }
       return token;
     });
@@ -518,7 +563,7 @@ function TaskCard({ task, isCR, onEdit, onClick }: { task: any, isCR?: boolean, 
 
   return (
     <div 
-      className="bg-card border border-border/50 rounded-2xl p-5 shadow-sm hover:shadow-md transition-shadow relative overflow-hidden group cursor-pointer"
+      className="bg-[var(--card)] border border-[var(--border)] rounded-[18px] p-5 shadow-xs hover:border-[var(--fg)]/30 transition-all relative overflow-hidden group cursor-pointer"
       onClick={() => onClick?.(task)}
     >
       {/* Delete Confirmation Overlay */}
@@ -528,25 +573,25 @@ function TaskCard({ task, isCR, onEdit, onClick }: { task: any, isCR?: boolean, 
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[100] bg-background/80 backdrop-blur-sm flex items-center justify-center p-4"
+            className="fixed inset-0 z-[100] bg-[var(--bg)]/80 backdrop-blur-xs flex items-center justify-center p-4"
           >
             <motion.div
-              initial={{ scale: 0.9, y: 10 }}
+              initial={{ scale: 0.95, y: 10 }}
               animate={{ scale: 1, y: 0 }}
-              exit={{ scale: 0.9, y: 10 }}
-              className="bg-card border border-border/50 rounded-2xl p-6 shadow-2xl text-center w-full max-w-[320px]"
+              exit={{ scale: 0.95, y: 10 }}
+              className="bg-[var(--card)] border border-[var(--border)] rounded-[18px] p-6 shadow-xl text-center w-full max-w-[320px]"
             >
-              <p className="text-base font-bold text-foreground mb-6">Delete this task?</p>
-              <div className="flex gap-3 justify-center">
+              <p className="text-sm font-bold text-[var(--fg)] mb-5">Delete this task?</p>
+              <div className="flex gap-2.5 justify-center">
                 <button 
                   onClick={() => setShowDeleteConfirm(false)}
-                  className="px-5 py-2.5 rounded-xl bg-secondary text-foreground text-sm font-semibold flex-1 hover:bg-secondary/80 transition-colors"
+                  className="px-4 py-2 rounded-[8px] bg-[var(--sub)] border border-[var(--border)] text-[var(--fg)] text-xs font-bold flex-1 hover:bg-[var(--border)] transition-colors"
                 >
                   Cancel
                 </button>
                 <button 
                   onClick={handleDelete}
-                  className="px-5 py-2.5 rounded-xl bg-red-500 text-white text-sm font-semibold flex-1 shadow-lg shadow-red-500/20 hover:bg-red-600 transition-colors"
+                  className="px-4 py-2 rounded-[8px] bg-red-600 text-white text-xs font-bold flex-1 hover:bg-red-700 transition-colors"
                 >
                   Delete
                 </button>
@@ -555,19 +600,18 @@ function TaskCard({ task, isCR, onEdit, onClick }: { task: any, isCR?: boolean, 
           </motion.div>
         )}
       </AnimatePresence>
-      <div className="absolute top-0 right-0 w-24 h-24 bg-primary/5 rounded-bl-full translate-x-4 -translate-y-4 group-hover:scale-110 transition-transform duration-500" />
       <div className="flex items-start justify-between gap-4 relative z-10">
         <div>
-          <div className="flex items-center gap-2 mb-2">
-            <span className="px-2.5 py-1 rounded-md bg-primary/10 text-primary text-[10px] font-bold tracking-wider uppercase">
+          <div className="flex items-center gap-1.5 mb-2">
+            <span className="px-2 py-0.5 rounded-[4px] border border-[var(--border)] bg-[var(--sub)] text-[var(--fg)] text-[10px] font-bold tracking-wider uppercase">
               {task.type}
             </span>
-            <span className="px-2.5 py-1 rounded-md bg-secondary text-muted-foreground text-[10px] font-bold tracking-wider uppercase">
+            <span className="px-2 py-0.5 rounded-[4px] border border-[var(--border)] bg-[var(--card)] text-[var(--muted)] text-[10px] font-bold tracking-wider uppercase">
               {task.courseCode}
             </span>
           </div>
           {task.type !== "ANNOUNCEMENT" && (
-            <h3 className="text-base font-bold text-foreground">{task.title}</h3>
+            <h3 className="text-sm font-bold text-[var(--fg)]">{task.title}</h3>
           )}
         </div>
         <div 
@@ -576,31 +620,31 @@ function TaskCard({ task, isCR, onEdit, onClick }: { task: any, isCR?: boolean, 
         >
           <div className="flex items-center gap-2">
             {task.type !== "ANNOUNCEMENT" && (
-              <div className="bg-secondary/50 px-3 py-1.5 rounded-lg border border-border/50">
-                <p className="text-sm font-bold text-foreground">{format(new Date(task.dueDate), "MMM d, yyyy")}</p>
+              <div className="bg-[var(--sub)] px-2.5 py-1 rounded-[6px] border border-[var(--border)]">
+                <p className="text-xs font-bold text-[var(--fg)]">{format(new Date(task.dueDate), "MMM d, yyyy")}</p>
               </div>
             )}
             {isCR && (
-              <div className="flex items-center -ml-1">
+              <div className="flex items-center -ml-1 gap-1">
                 <button 
                   onClick={() => onEdit?.(task)}
-                  className="p-1.5 rounded-md text-muted-foreground hover:text-primary hover:bg-primary/10 transition-colors"
+                  className="p-1 rounded-[6px] text-[var(--muted)] hover:text-[var(--fg)] hover:bg-[var(--sub)] transition-colors"
                   title="Edit task"
                 >
-                  <Pencil className="w-4 h-4" />
+                  <Pencil className="w-3.5 h-3.5" />
                 </button>
                 <button 
                   onClick={() => setShowDeleteConfirm(true)}
-                  className="p-1.5 rounded-md text-muted-foreground hover:text-red-500 hover:bg-red-500/10 transition-colors"
+                  className="p-1 rounded-[6px] text-[var(--muted)] hover:text-red-500 hover:bg-red-500/10 transition-colors"
                   title="Delete task"
                 >
-                  <Trash2 className="w-4 h-4" />
+                  <Trash2 className="w-3.5 h-3.5" />
                 </button>
               </div>
             )}
           </div>
           {task.dueTime && (
-            <p className="text-xs font-semibold text-muted-foreground">
+            <p className="text-[11px] font-semibold text-[var(--muted)]">
               {format(new Date(`2000-01-01T${task.dueTime}`), "h:mm a")}
             </p>
           )}
@@ -628,33 +672,42 @@ function EmptyState({
   const hidePrimaryButton = buttonText === "Get CR access" && crStatus === "approved";
 
   return (
-    <div className="flex flex-col items-center text-center mt-4">
+    <div className="flex flex-col items-center text-center mt-6 p-8 border border-[var(--border)] rounded-[18px] bg-[var(--card)] shadow-xs">
       <div className="mb-2 transform scale-75 sm:scale-90">
         {mascot}
       </div>
-      <h3 className="text-xl font-bold tracking-tight mb-2">{title}</h3>
-      <p className="text-sm text-muted-foreground max-w-sm mb-6">
+      <h3 className="text-lg font-bold tracking-tight mb-1 text-[var(--fg)]">{title}</h3>
+      <p className="text-xs text-[var(--muted)] max-w-sm mb-5">
         {description}
       </p>
-      <div className="flex flex-col sm:flex-row items-center gap-3">
+      <div className="flex flex-col sm:flex-row items-center gap-2.5">
         {!hidePrimaryButton && (
           buttonText === "Get CR access" ? (
             <CRAccessModal>
-              <button className="bg-primary text-primary-foreground hover:bg-primary/90 px-6 py-2 rounded-full font-medium text-sm transition-colors shadow-sm">
+              <button className="bg-primary text-primary-foreground hover:opacity-90 px-4 py-2 rounded-[8px] font-bold text-xs transition-colors shadow-xs">
                 {buttonText}
               </button>
             </CRAccessModal>
           ) : (
-            <button className="bg-primary text-primary-foreground hover:bg-primary/90 px-6 py-2 rounded-full font-medium text-sm transition-colors shadow-sm">
+            <button className="bg-primary text-primary-foreground hover:opacity-90 px-4 py-2 rounded-[8px] font-bold text-xs transition-colors shadow-xs">
               {buttonText}
             </button>
           )
         )}
         
         {secondaryButtonText && (
-          <button className="bg-secondary text-secondary-foreground hover:bg-secondary/80 px-6 py-2 rounded-full font-medium text-sm transition-colors">
-            {secondaryButtonText}
-          </button>
+          secondaryButtonText === "Browse all notes" ? (
+            <Link
+              href="/handnotes"
+              className="bg-[var(--card)] border border-[var(--border)] text-[var(--fg)] hover:bg-[var(--sub)] px-4 py-2 rounded-[8px] font-bold text-xs transition-colors inline-block"
+            >
+              {secondaryButtonText}
+            </Link>
+          ) : (
+            <button className="bg-[var(--card)] border border-[var(--border)] text-[var(--fg)] hover:bg-[var(--sub)] px-4 py-2 rounded-[8px] font-bold text-xs transition-colors">
+              {secondaryButtonText}
+            </button>
+          )
         )}
       </div>
     </div>
@@ -663,11 +716,11 @@ function EmptyState({
 
 function FeatureCard({ icon: Icon, title }: { icon: any, title: string }) {
   return (
-    <button className="flex flex-col items-center justify-center p-4 bg-card border border-border/50 rounded-2xl hover:bg-secondary/50 transition-colors gap-3">
-      <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center">
-        <Icon className="h-5 w-5 text-primary" />
+    <button className="flex flex-col items-center justify-center p-5 bg-[var(--card)] border border-[var(--border)] rounded-[18px] hover:border-[var(--fg)]/30 hover:bg-[var(--sub)]/30 transition-all gap-3 shadow-xs">
+      <div className="h-10 w-10 rounded-[12px] bg-[var(--sub)] border border-[var(--border)] flex items-center justify-center text-[var(--fg)]">
+        <Icon className="h-4 w-4" />
       </div>
-      <span className="text-sm font-semibold">{title}</span>
+      <span className="text-xs font-bold text-[var(--fg)]">{title}</span>
     </button>
   );
 }

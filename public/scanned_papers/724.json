@@ -1,0 +1,42 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Department of Software Engineering",
+    "department": "Department of Software Engineering",
+    "examTitle": "Quiz",
+    "courseCode": "Not specified",
+    "courseTitle": "Not specified",
+    "sectionsAndTeachers": "Shared by Md Fuad Hassan Shiraji",
+    "time": "35 Minutes",
+    "marks": "15",
+    "answerAll": "Answer the following questions:",
+    "instructions": "The figures in the right margin indicate the full marks."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "You are configuring a Machine Learning training cluster that runs three types of batch jobs: NLP Models, Vision Models, and Audio Models. Let $x$, $y$, and $z$ represent the number of active jobs for each category. The cluster must operate at exactly 100% utilization based on the following per-job resource requirements:\n- GPU Allocation: NLP jobs require 4 GPUs each, Vision jobs require 2 GPUs each, and Audio jobs require 1 GPU each. The total available GPUs are 20.\n- Memory Allocation: NLP jobs require 1 TB, Vision jobs require 3 TB, and Audio jobs require 2 TB. The total available memory is 17 TB.\n- Network I/O: NLP jobs consume 2 Gbps, Vision jobs consume 1 Gbps, and Audio jobs consume 3 Gbps. The total network capacity is 20 Gbps.\n\na) Extract the data from the scenario to formulate the system of linear equations.\nb) Solve the system to find the required number of active NLP, Vision, and Audio training jobs.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Given the matrix: $A = \\begin{bmatrix} 4, 0, 1; -2, 1, 0; -2, 0, 1 \\end{bmatrix}$, a) Determine all the eigenvalues of matrix $A$. b) Find the eigenvector corresponding to the maximum eigenvalue.",
+          "displayMath": "A = \\begin{bmatrix} 4 & 0 & 1 \\\\ -2 & 1 & 0 \\\\ -2 & 0 & 1 \\end{bmatrix}",
+          "marks": "7",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

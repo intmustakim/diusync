@@ -1,0 +1,112 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Midterm Examination, Spring 2026",
+    "courseCode": "CSE 323",
+    "courseTitle": "Operating Systems",
+    "sectionsAndTeachers": "Level: 3 Term: 3 Batch: 65",
+    "time": "01:30 Hrs",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "text": "A university computer lab consists of several desktop computers connected to a central server. Students perform multiple tasks such as programming, browsing, and submitting assignments at the same time. The lab also uses a shared printer. At times, the CPU repeatedly checks the printer status to detect completion, while in other cases the printer sends a direct signal with the address of the required service routine to the CPU.",
+          "marks": null,
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Describe how time-sharing (multitasking) allows multiple programs to appear as if they are running at the same time.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Name the two mechanisms used for handling the printer and differentiate between them in terms of CPU efficiency and response handling.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "text": "A software developer is building a file-management application on a computer system. The application allows users to open, read, write, and save files. When the user clicks the \"Save File\" button, the program uses a function such as: fopen(\"data.txt\", \"w\");\nThe developer notices that although this function is part of the API library, the actual process of saving the file requires interaction with the Operating System kernel. Demonstrate with a diagram how API calls interact with the OS kernel through system calls.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO2",
+          "hasFigure": true,
+          "figureDescription": "Diagram showing interaction between API calls and OS kernel"
+        },
+        {
+          "mainNum": "3",
+          "text": "A Linux-based server is running a multi-user web application. When a user submits a request through the browser, the server creates a process. The process then replaces its address space using necessary system calls to run a request-handling program. Meanwhile, the parent process continues to serve other incoming requests without waiting for the child to terminate.\nAfter several hours of operation, the system administrator notices that system performance is degrading, and the process table shows a large number of zombie processes.",
+          "marks": null,
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Construct the process state diagram from the given scenario and show all state transitions with proper justification.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Identify the reason why zombie processes are created in this system and how this can be prevented here.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "A single-processor system uses Round Robin scheduling with time quantum = 4 units. Each context switch takes 0.2 units and must be included in all calculations. (There is no context switch before the first process starts, but one occurs whenever the CPU switches between processes.)\nThe system receives the following processes:\n| Process | Arrival Time | Burst time |\n|---|---|---|\n| P1 | 0 | 11 |\n| P2 | 2 | 5 |\n| P3 | 4 | 7 |\n| P4 | 6 | 9 |\n| P5 | 8 | 6 |\nThe ready queue follows FIFO order.\ni) Construct the complete Gantt chart showing all process executions and context-switch intervals.\nii) Compute the Completion Time (CT), Turnaround Time (TAT), and Waiting Time (WT) for each process.\niii) Analyze how the inclusion of context-switch overhead affects overall scheduling performance.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "Table of processes with arrival and burst times"
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "A CPU uses Shortest Job First (SJF) scheduling.\nThe following processes are given:\n| Process ID | Burst Time | Arrival Time |\n|---|---|---|\n| P1 | 6 | 5 |\n| P2 | 1 | 8 |\n| P3 | 3 | 13 |\n| P4 | 2 | 3 |\n| P5 | 8 | 24 |\ni) Construct the Gantt chart based on SJF scheduling.\nii) Compute the Completion Time (CT) for each process and calculate the average Turnaround Time and average Waiting Time.\niii) Examine the scheduling outcome and explain how SJF improves or affects system performance compared to FCFS.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "Table of processes with burst and arrival times"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Agricultural Science",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Final Examination, Spring 2026",
+    "courseCode": "0816-1207",
+    "courseTitle": "Agricultural Extension -I (Fundamentals of Agricultural Extension Education)",
+    "sectionsAndTeachers": "Section: All | Level: 1-Term: 3 | Teacher's Initial: MRR",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": "\"Split answering is strictly prohibited\""
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "What do you mean by teaching aids and teaching methods?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "PLO1 CLO3 C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Identify teaching methods based on MAGNITUDE and FORM.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO2 CLO4 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "What is leadership? How can we make recognition of a good leader?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO4 CLO2 C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Explain motivation. Show the components of a 'Motivation Cycle'?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO4 CLO4 C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Analyze the advantages and limitations of group and mass contact teaching methods.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO3 CLO3 C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "List down the factors to be considered for selecting teaching methods.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "PLO3 CLO3 C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Define need. Compare between NEED and WANT.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO5 CLO3 C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Choose the name of different types of teaching aids with examples.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO5 CLO4 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "c",
+          "text": "Demonstrate FIVE important duties and responsibilities of a local leader in extension work.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO5 CLO1 C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Evaluate the factors that governs the motivate the farmers towards Good Agriculture Practices (GAP)?",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "PLO4 CLO5 C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Develops at least TEN ways of motivating extension workers.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO4 CLO5 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "c",
+          "text": "Formulate a schematic diagram of Maslow's Need Theory in extension work.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "PLO6 CLO6 C6",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

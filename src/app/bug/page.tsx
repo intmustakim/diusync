@@ -1,569 +1,643 @@
 "use client";
 
-import { useState, useRef, useMemo } from "react";
+import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
-import {
-  Bug,
-  UploadCloud,
-  ImageIcon,
-  X,
-  Loader2,
-  CheckCircle2,
-  ChevronDown,
-  ExternalLink,
-  Send,
-  MessageSquare,
-} from "lucide-react";
-import { toast } from "sonner";
-import { useTrackVisit } from "@/lib/analytics";
 import { SiteFooter } from "@/components/SiteFooter";
+import { useTrackVisit } from "@/lib/analytics";
 import { dbWrite, useMenuSections, useSiteConfig } from "@/lib/db";
-import { useMinLoadingTime } from "@/hooks/use-min-loading-time";
-import { PageLoader } from "@/components/PageLoader";
 import { uploadImageSafe } from "@/lib/image-upload";
+import { SearchableDropdown, DropdownOption } from "@/components/ui/SearchableDropdown";
+import { toast } from "sonner";
+import { Crop as CropIcon } from "lucide-react";
+import { ImageCropperModal } from "@/components/ui/ImageCropperModal";
+import "./bug.css";
 
-// Helper to ensure only internal public website pages are shown (no external, no admin panel)
-function isInternalPublicPage(url: string): boolean {
-  if (!url || typeof url !== "string") return false;
-  const trimmed = url.trim();
+const PROBLEM_TYPES = ["Bug", "Routine conflict", "Layout glitch", "Other"];
 
-  // Must be an internal path starting with a single '/'
-  if (!trimmed.startsWith("/") || trimmed.startsWith("//")) return false;
+const DEFAULT_PAGES = [
+  "Dashboard",
+  "Class routine",
+  "Faculty routine",
+  "Exam routine",
+  "Academic hub",
+  "Question bank",
+  "Rooms and empty classrooms",
+  "Custom routine maker",
+  "Routine matcher",
+  "Faculty directory",
+  "Blood donor network",
+  "CR information",
+  "Campus transport",
+  "Notice board",
+  "Notes",
+  "Login or account",
+  "Other",
+];
 
-  // Exclude external links with protocols or anchor/mailto
-  if (
-    trimmed.includes("://") ||
-    trimmed.startsWith("mailto:") ||
-    trimmed.startsWith("tel:") ||
-    trimmed.startsWith("#")
-  ) {
-    return false;
-  }
-
-  const lower = trimmed.toLowerCase();
-
-  // Exclude admin panel and control room paths
-  if (
-    lower.startsWith("/main") ||
-    lower.startsWith("/control-room") ||
-    lower.startsWith("/admin") ||
-    lower.startsWith("/system")
-  ) {
-    return false;
-  }
-
-  // Exclude internal API, system or static asset routes
-  if (
-    lower.startsWith("/api") ||
-    lower.startsWith("/_") ||
-    lower.endsWith(".png") ||
-    lower.endsWith(".jpg") ||
-    lower.endsWith(".ico") ||
-    lower.endsWith(".xml") ||
-    lower.endsWith(".txt")
-  ) {
-    return false;
-  }
-
-  return true;
+interface AttachedImage {
+  file: File;
+  previewUrl: string;
 }
 
-// Base core pages in clean serial order
-const CORE_PAGES = [
-  { name: "Homepage", path: "/" },
-  { name: "Class Routine", path: "/routine" },
-  { name: "Routine Matcher", path: "/routine-matcher" },
-  { name: "Custom Routine Builder", path: "/custom-routine" },
-  { name: "Empty Rooms Finder", path: "/empty-rooms" },
-  { name: "Attendance Tracker", path: "/attendance" },
-  { name: "CGPA Calculator", path: "/cgpa" },
-  { name: "Blood Donors Directory", path: "/blood-donors" },
-  { name: "Faculty Directory", path: "/faculty" },
-  { name: "Academic Notes", path: "/notes" },
-  { name: "Transport & Bus Schedule", path: "/transport" },
-  { name: "Registered Courses", path: "/registered-courses" },
-  { name: "CR Information", path: "/cr-info" },
-  { name: "Contributors Directory", path: "/contributor" },
-  { name: "Promotion & Advertising", path: "/promotion" },
-  { name: "Contact & Support", path: "/contact" },
-  { name: "Privacy Policy", path: "/privacy" },
-];
+function formatFileSize(bytes: number): string {
+  if (bytes > 1024 * 1024) {
+    return (bytes / (1024 * 1024)).toFixed(1) + " MB";
+  }
+  return Math.round(bytes / 1024) + " KB";
+}
 
 export default function BugReportPage() {
   useTrackVisit();
-  const { config, loading: configLoading } = useSiteConfig();
-  const { menuSections, loading: menuLoading } = useMenuSections();
+  const { config } = useSiteConfig();
+  const { menuSections } = useMenuSections();
 
   const [pageWithIssue, setPageWithIssue] = useState("");
   const [customPageName, setCustomPageName] = useState("");
+  const [problemType, setProblemType] = useState("Bug");
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
   const [description, setDescription] = useState("");
-  const [reporterName, setReporterName] = useState("");
-  const [reporterEmail, setReporterEmail] = useState("");
 
-  const [imageUrl, setImageUrl] = useState("");
-  const [uploadingImage, setUploadingImage] = useState(false);
+  const [attachedFiles, setAttachedFiles] = useState<AttachedImage[]>([]);
+  const [fileError, setFileError] = useState("");
+  const [isDragOver, setIsDragOver] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const [cropperOpen, setCropperOpen] = useState(false);
+  const [cropFileIndex, setCropFileIndex] = useState<number | null>(null);
 
+  const [errors, setErrors] = useState<{ pg?: boolean; ds?: boolean; em?: boolean }>({});
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
-  const isLoading = useMinLoadingTime(configLoading || menuLoading);
+  // Build searchable page options
+  const [pageOptions, setPageOptions] = useState<DropdownOption[]>(() =>
+    DEFAULT_PAGES.map((p) => ({ value: p, label: p }))
+  );
 
-  // Dynamically assemble only valid public website pages in serial order
-  const { corePages, dynamicPages } = useMemo(() => {
-    const coreMap = new Map<string, string>();
-    for (const p of CORE_PAGES) {
-      coreMap.set(p.path, p.name);
-    }
-
-    const dynamicMap = new Map<string, string>();
-
-    const checkAndAdd = (rawUrl?: string, rawTitle?: string) => {
-      if (!rawUrl || !rawTitle) return;
-      const cleanUrl = rawUrl.trim();
-      const cleanTitle = rawTitle.trim();
-      if (!isInternalPublicPage(cleanUrl)) return;
-      if (coreMap.has(cleanUrl)) return;
-      if (!dynamicMap.has(cleanUrl)) {
-        dynamicMap.set(cleanUrl, cleanTitle);
-      }
-    };
-
-    // 1. Add internal pages from Menu Manager
+  useEffect(() => {
+    const pagesSet = new Set<string>(DEFAULT_PAGES);
+    const extraPages: string[] = [];
     if (menuSections && menuSections.length > 0) {
       for (const section of menuSections) {
         if (section.links) {
           for (const link of section.links) {
-            checkAndAdd(link.url, link.title);
+            if (
+              link.title &&
+              !link.url.startsWith("http") &&
+              !pagesSet.has(link.title)
+            ) {
+              extraPages.push(link.title);
+            }
           }
         }
       }
     }
 
-    // 2. Add internal pages from Footer Manager
     if (config?.footer?.sections) {
       for (const section of config.footer.sections) {
         if (section.links) {
           for (const link of section.links) {
-            checkAndAdd(link.url, link.label);
+            if (
+              link.label &&
+              !link.url.startsWith("http") &&
+              !pagesSet.has(link.label) &&
+              !extraPages.includes(link.label)
+            ) {
+              extraPages.push(link.label);
+            }
           }
         }
       }
     }
 
-    const coreList = CORE_PAGES.map((p) => ({
-      name: p.name,
-      path: p.path,
-      label: `${p.name} (${p.path})`,
-    }));
+    extraPages.sort((a, b) => a.localeCompare(b));
 
-    const dynamicList = Array.from(dynamicMap.entries())
-      .map(([path, name]) => ({
-        name,
-        path,
-        label: `${name} (${path})`,
-      }))
-      .sort((a, b) => a.name.localeCompare(b.name));
+    const finalPages = [
+      ...DEFAULT_PAGES.filter((p) => p !== "Other"),
+      ...extraPages.filter((p) => p !== "Other"),
+      "Other",
+    ];
 
-    return { corePages: coreList, dynamicPages: dynamicList };
+    setPageOptions(finalPages.map((p) => ({ value: p, label: p })));
   }, [menuSections, config]);
 
-  // Image Upload handler (ImgBB)
-  const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-
-    if (!file.type.startsWith("image/")) {
-      toast.error("Please upload a valid image file (PNG, JPG, WebP).");
-      return;
+  // Support paste from clipboard
+  useEffect(() => {
+    function handlePaste(e: ClipboardEvent) {
+      const items = e.clipboardData?.items;
+      if (!items) return;
+      const files: File[] = [];
+      for (let i = 0; i < items.length; i++) {
+        if (items[i].type.startsWith("image/")) {
+          const file = items[i].getAsFile();
+          if (file) files.push(file);
+        }
+      }
+      if (files.length > 0) {
+        handleAddFiles(files);
+      }
     }
 
-    if (file.size > 10 * 1024 * 1024) {
-      toast.error("Image file size should be under 10MB.");
-      return;
-    }
+    document.addEventListener("paste", handlePaste);
+    return () => document.removeEventListener("paste", handlePaste);
+  }, [attachedFiles]);
 
-    setUploadingImage(true);
+  const handleAddFiles = (fileList: FileList | File[]) => {
+    let msg = "";
+    const validFiles: AttachedImage[] = [...attachedFiles];
 
-    try {
-      const res = await uploadImageSafe(file);
-      if (res.success && res.url) {
-        setImageUrl(res.url);
-        toast.success("Screenshot uploaded successfully!");
+    Array.from(fileList).forEach((f) => {
+      if (!["image/png", "image/jpeg", "image/webp"].includes(f.type)) {
+        msg = "Only PNG, JPG or WebP images are allowed.";
+      } else if (f.size > 10 * 1024 * 1024) {
+        msg = `${f.name} is larger than 10 MB.`;
+      } else if (validFiles.length >= 3) {
+        msg = "You can attach up to 3 images.";
       } else {
-        toast.error(res.error || "Failed to upload image. Please try again.");
+        validFiles.push({
+          file: f,
+          previewUrl: URL.createObjectURL(f),
+        });
       }
-    } catch {
-      toast.error("Network error while uploading image.");
-    } finally {
-      setUploadingImage(false);
-      if (fileInputRef.current) {
-        fileInputRef.current.value = "";
-      }
-    }
+    });
+
+    setFileError(msg);
+    setAttachedFiles(validFiles);
+  };
+
+  const handleRemoveFile = (index: number) => {
+    setAttachedFiles((prev) => {
+      const next = [...prev];
+      URL.revokeObjectURL(next[index].previewUrl);
+      next.splice(index, 1);
+      return next;
+    });
+    setFileError("");
+  };
+
+  const handleStartCrop = (index: number) => {
+    setCropFileIndex(index);
+    setCropperOpen(true);
+  };
+
+  const handleCropComplete = (croppedFile: File, previewUrl: string) => {
+    if (cropFileIndex === null) return;
+    setAttachedFiles((prev) => {
+      const next = [...prev];
+      URL.revokeObjectURL(next[cropFileIndex].previewUrl);
+      next[cropFileIndex] = {
+        file: croppedFile,
+        previewUrl,
+      };
+      return next;
+    });
+    toast.success("Screenshot cropped in 1:1 ratio!");
+    setCropFileIndex(null);
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (!pageWithIssue) {
-      toast.error("Please select the page with the issue.");
+    const pgBad = !pageWithIssue;
+    const dsBad = !description.trim();
+    const emBad = email.trim() !== "" && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim());
+
+    setErrors({ pg: pgBad, ds: dsBad, em: !!emBad });
+
+    if (pgBad || dsBad || emBad) {
       return;
     }
-
-    if (!description.trim()) {
-      toast.error("Please enter a bug description.");
-      return;
-    }
-
-    const resolvedPage =
-      pageWithIssue === "other"
-        ? customPageName.trim() || "Unspecified / Custom Page"
-        : pageWithIssue;
 
     setSubmitting(true);
 
     try {
-      // Save directly to contactMessages in Firebase Realtime Database
-      // Categorized as 'bug' so it shows up on the Contact Page in the Admin Panel
+      // 1. Upload any attached images to ImgBB
+      const uploadedUrls: string[] = [];
+      for (const item of attachedFiles) {
+        try {
+          const res = await uploadImageSafe(item.file);
+          if (res.success && res.url) {
+            uploadedUrls.push(res.url);
+          }
+        } catch (uploadErr) {
+          console.warn("Failed to upload image file:", uploadErr);
+        }
+      }
+
+      const resolvedPage =
+        pageWithIssue === "Other"
+          ? customPageName.trim() || "Unspecified / Custom Page"
+          : pageWithIssue;
+
+      // 2. Save directly to contactMessages in Firebase Realtime Database
       await dbWrite.saveContactMessage({
-        name: reporterName.trim() || "Student / Community User",
-        email: reporterEmail.trim() || "",
+        name: name.trim() || "Student / Community User",
+        email: email.trim() || "",
         category: "bug",
-        subject: `[Bug Report] ${resolvedPage}`,
-        message: `Affected Page: ${resolvedPage}\n\nDescription:\n${description.trim()}`,
-        imageUrl: imageUrl.trim() || undefined,
+        subject: `[${problemType}] ${resolvedPage}`,
+        message: `Affected Page: ${resolvedPage}\nProblem Type: ${problemType}\n\nDescription:\n${description.trim()}${
+          uploadedUrls.length > 0 ? `\n\nScreenshots:\n${uploadedUrls.join("\n")}` : ""
+        }`,
+        imageUrl: uploadedUrls[0] || undefined,
       });
 
       setSubmitted(true);
       toast.success("Bug report submitted successfully! Thank you for your feedback.");
-    } catch (err: any) {
+    } catch (err) {
       console.error(err);
-      toast.error("Could not submit bug report. Please check your connection.");
+      toast.error("Could not send the report. Please try again.");
     } finally {
       setSubmitting(false);
     }
   };
 
-  if (isLoading) {
-    return <PageLoader />;
-  }
+  const handleReset = () => {
+    // Revoke any created URLs
+    attachedFiles.forEach((item) => URL.revokeObjectURL(item.previewUrl));
+    setAttachedFiles([]);
+    setPageWithIssue("");
+    setCustomPageName("");
+    setProblemType("Bug");
+    setName("");
+    setEmail("");
+    setDescription("");
+    setFileError("");
+    setErrors({});
+    setSubmitted(false);
+  };
 
   return (
-    <div className="flex min-h-screen flex-col bg-background selection:bg-primary/20">
-      {/* Hero Section */}
-      <section className="relative overflow-hidden border-b border-border/60 bg-gradient-to-b from-secondary/40 via-background to-background pt-14 pb-12 sm:pt-20 sm:pb-16">
-        <div className="absolute inset-0 pointer-events-none select-none overflow-hidden z-0">
-          <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-[650px] h-[340px] bg-primary/10 blur-[130px] rounded-full" />
-          <svg
-            className="absolute inset-0 h-full w-full stroke-neutral-900/[0.06] dark:stroke-white/[0.08] [mask-image:radial-gradient(ellipse_75%_65%_at_50%_0%,#000_20%,transparent_90%)]"
-            aria-hidden="true"
-          >
-            <defs>
-              <pattern id="bug-grid" width="60" height="60" patternUnits="userSpaceOnUse">
-                <path d="M 60 0 L 0 0 0 60" fill="none" strokeWidth="1" strokeDasharray="2 3" />
-              </pattern>
-            </defs>
-            <rect width="100%" height="100%" fill="url(#bug-grid)" />
-          </svg>
-        </div>
+    <div className="flex min-h-screen w-full flex-col bg-[var(--bg)] text-[var(--fg)]">
+      {/* SVG Definitions Hubuhu matching design-reference/report-problem.html */}
+      <svg width="0" height="0" style={{ position: "absolute", display: "none" }}>
+        <defs>
+          <symbol id="bug" viewBox="0 0 24 24">
+            <path d="m8 2 1.9 1.9M14.1 3.9 16 2M9 7.1v-1a3 3 0 1 1 6 0v1M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6zM12 20v-9M6.5 9C4.6 8.8 3 7.1 3 5M6 13H2M3 21c0-2.1 1.7-3.9 3.8-4M21 5c0 2.1-1.6 3.8-3.5 4M22 13h-4M17.2 17c2.1.1 3.8 1.9 3.8 4" />
+          </symbol>
+          <symbol id="upl" viewBox="0 0 24 24">
+            <path d="M4 14.9A7 7 0 1 1 15.7 8h1.8a4.5 4.5 0 0 1 2.5 8.2M12 12v9M16 16l-4-4-4 4" />
+          </symbol>
+          <symbol id="snd" viewBox="0 0 24 24">
+            <path d="m22 2-7 20-4-9-9-4zM22 2 11 13" />
+          </symbol>
+          <symbol id="chk" viewBox="0 0 24 24">
+            <path d="M20 6 9 17l-5-5" />
+          </symbol>
+          <symbol id="x" viewBox="0 0 24 24">
+            <path d="M6 6l12 12M18 6 6 18" />
+          </symbol>
+        </defs>
+      </svg>
 
-        <div className="mx-auto max-w-4xl px-4 relative z-10 text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-semibold tracking-wider uppercase mb-4 border border-primary/20 shadow-xs"
-          >
-            <Bug className="h-3.5 w-3.5" />
-            <span>Problem Reporter</span>
-          </motion.div>
-
-          <motion.h1
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.08 }}
-            className="text-3xl xs:text-4xl sm:text-5xl font-extrabold tracking-tight text-foreground"
-          >
-            Report a{" "}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-blue-500 to-indigo-500">
-              Bug or Issue
+      <main id="top" className="bug-page flex-1 w-full pb-16">
+        <div className="w">
+          {/* Hero Header */}
+          <div className="rh report-header">
+            <span className="pill">
+              <svg className="i">
+                <use href="#bug" />
+              </svg>
+              Problem reporter
             </span>
-          </motion.h1>
+            <h1>Report a bug or issue</h1>
+            <p>
+              Found a problem, routine conflict, or layout glitch? Tell us what happened and we will look into it.
+            </p>
+          </div>
 
-          <motion.p
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.15 }}
-            className="mt-3 sm:mt-4 text-sm sm:text-base text-muted-foreground max-w-2xl mx-auto leading-relaxed px-2"
-          >
-            Found a problem, routine conflict, or layout glitch? Help us improve by submitting a quick report.
-          </motion.p>
-        </div>
-      </section>
+          {/* 2-Column Layout */}
+          <div className="lay2">
+            <section className="fc" aria-labelledby="ft">
+              {!submitted ? (
+                <form id="f" noValidate onSubmit={handleSubmit}>
+                  <h2 id="ft">Issue details</h2>
+                  <p className="rsub">
+                    Choose the affected page, describe what happened, and attach a screenshot if you can.
+                  </p>
 
-      {/* Main Content Area */}
-      <main className="flex-1 max-w-3xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12">
-        <div className="rounded-3xl border border-border/80 bg-card/70 backdrop-blur-xl p-6 sm:p-10 shadow-sm">
-          {submitted ? (
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              className="text-center py-10 space-y-4"
-            >
-              <div className="h-16 w-16 rounded-2xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center mx-auto border border-emerald-500/20">
-                <CheckCircle2 className="h-9 w-9" />
-              </div>
-              <h2 className="text-2xl font-bold text-foreground tracking-tight">Report Received!</h2>
-              <p className="text-sm text-muted-foreground max-w-md mx-auto leading-relaxed">
-                Thank you for helping us make DIUSync better. Your bug report has been logged directly into our administrative dashboard for quick review and fix.
-              </p>
-              <div className="pt-4 flex flex-wrap items-center justify-center gap-3">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSubmitted(false);
-                    setPageWithIssue("");
-                    setCustomPageName("");
-                    setDescription("");
-                    setImageUrl("");
-                  }}
-                  className="px-6 py-2.5 rounded-xl bg-primary text-primary-foreground font-semibold text-xs sm:text-sm hover:bg-primary/90 transition-all shadow-xs"
-                >
-                  Submit Another Report
-                </button>
-                <Link
-                  href="/"
-                  className="px-6 py-2.5 rounded-xl border border-border bg-card hover:bg-secondary text-foreground font-semibold text-xs sm:text-sm transition-all"
-                >
-                  Return to Home
-                </Link>
-              </div>
-            </motion.div>
-          ) : (
-            <form onSubmit={handleSubmit} className="space-y-5">
-              {/* Header inside card */}
-              <div className="mb-2">
-                <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
-                  Issue Details
-                </h2>
-                <p className="text-xs sm:text-sm text-muted-foreground mt-0.5">
-                  Select the affected page, describe what happened, and attach an optional screenshot.
-                </p>
-              </div>
-
-              {/* Field 1: Page with an issue */}
-              <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-muted-foreground mb-1.5">
-                  Page with an issue *
-                </label>
-                <div className="relative">
-                  <select
-                    required
-                    value={pageWithIssue}
-                    onChange={(e) => setPageWithIssue(e.target.value)}
-                    className="w-full appearance-none px-3.5 py-2.5 rounded-xl border border-input bg-background/60 focus:bg-background focus:border-primary focus:ring-2 focus:ring-primary/20 text-xs sm:text-sm text-foreground outline-hidden transition-all cursor-pointer pr-10"
-                  >
-                    <option value="" disabled className="text-muted-foreground">
-                      Select a page
-                    </option>
-                    <optgroup label="Main Website Pages & Tools" className="font-semibold text-foreground">
-                      {corePages.map((page) => (
-                        <option
-                          key={page.path}
-                          value={page.label}
-                          className="py-1 text-foreground bg-background"
-                        >
-                          {page.label}
-                        </option>
-                      ))}
-                    </optgroup>
-                    {dynamicPages.length > 0 && (
-                      <optgroup label="Additional Pages" className="font-semibold text-foreground">
-                        {dynamicPages.map((page) => (
-                          <option
-                            key={page.path}
-                            value={page.label}
-                            className="py-1 text-foreground bg-background"
-                          >
-                            {page.label}
-                          </option>
-                        ))}
-                      </optgroup>
-                    )}
-                    <option value="other" className="text-primary font-medium bg-background">
-                      Other / Custom URL...
-                    </option>
-                  </select>
-                  <div className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-muted-foreground">
-                    <ChevronDown className="h-4 w-4" />
-                  </div>
-                </div>
-
-                {pageWithIssue === "other" && (
-                  <motion.div
-                    initial={{ opacity: 0, height: 0 }}
-                    animate={{ opacity: 1, height: "auto" }}
-                    className="pt-2"
-                  >
-                    <input
-                      type="text"
-                      value={customPageName}
-                      onChange={(e) => setCustomPageName(e.target.value)}
-                      placeholder="Enter the page URL or feature name (e.g. /batch/60)..."
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-input bg-background/60 focus:bg-background focus:border-primary focus:ring-2 focus:ring-primary/20 text-xs sm:text-sm text-foreground outline-hidden transition-all"
+                  {/* 1. Page with an issue (Questionbank Searchable Dropdown) */}
+                  <div className="rg">
+                    <SearchableDropdown
+                      id="pg"
+                      label="Page with an issue"
+                      required
+                      value={pageWithIssue}
+                      onChange={(val) => {
+                        setPageWithIssue(val);
+                        setErrors((prev) => ({ ...prev, pg: false }));
+                      }}
+                      options={pageOptions}
+                      placeholder="Select a page"
+                      searchPlaceholder="Search pages..."
+                      error={errors.pg ? "Choose the page where it happened." : undefined}
                     />
-                  </motion.div>
-                )}
-              </div>
 
-              {/* Field 2: Reporter Info (Optional) */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-muted-foreground mb-1.5">
-                    Your Name (Optional)
-                  </label>
-                  <input
-                    type="text"
-                    value={reporterName}
-                    onChange={(e) => setReporterName(e.target.value)}
-                    placeholder="e.g. John Doe"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-input bg-background/60 focus:bg-background focus:border-primary focus:ring-2 focus:ring-primary/20 text-xs sm:text-sm text-foreground outline-hidden transition-all"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-muted-foreground mb-1.5">
-                    Contact Email (Optional)
-                  </label>
-                  <input
-                    type="email"
-                    value={reporterEmail}
-                    onChange={(e) => setReporterEmail(e.target.value)}
-                    placeholder="student@diu.edu.bd"
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-input bg-background/60 focus:bg-background focus:border-primary focus:ring-2 focus:ring-primary/20 text-xs sm:text-sm text-foreground outline-hidden transition-all"
-                  />
-                </div>
-              </div>
-
-              {/* Field 3: Bug Description */}
-              <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-muted-foreground mb-1.5">
-                  Bug Description *
-                </label>
-                <textarea
-                  required
-                  rows={5}
-                  value={description}
-                  onChange={(e) => setDescription(e.target.value)}
-                  placeholder="Please describe the bug in detail. What did you expect to happen, and what happened instead?"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-input bg-background/60 focus:bg-background focus:border-primary focus:ring-2 focus:ring-primary/20 text-xs sm:text-sm text-foreground outline-hidden transition-all resize-y leading-relaxed"
-                />
-              </div>
-
-              {/* Field 4: Attach an Image (Optional) */}
-              <div className="space-y-2 pt-1">
-                <label className="block text-xs font-bold uppercase tracking-wider text-muted-foreground">
-                  Attach Screenshot or Image (Optional)
-                </label>
-
-                {imageUrl ? (
-                  <div className="relative rounded-2xl border border-border bg-card p-3 flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-3 min-w-0">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={imageUrl}
-                        alt="Screenshot attached"
-                        className="h-14 w-14 object-cover rounded-xl border border-border shrink-0"
-                      />
-                      <div className="min-w-0 flex-1">
-                        <p className="text-xs font-semibold text-foreground truncate">
-                          Screenshot attached
-                        </p>
-                        <a
-                          href={imageUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-[11px] text-primary hover:underline inline-flex items-center gap-1"
-                        >
-                          <span>View uploaded image</span>
-                          <ExternalLink className="h-3 w-3" />
-                        </a>
+                    {pageWithIssue === "Other" && (
+                      <div className="mt-2.5">
+                        <input
+                          type="text"
+                          value={customPageName}
+                          onChange={(e) => setCustomPageName(e.target.value)}
+                          placeholder="Enter page name or URL (e.g. /custom-page)..."
+                          className="in"
+                        />
                       </div>
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => setImageUrl("")}
-                      className="p-1.5 rounded-lg border border-border text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors"
-                      title="Remove image"
-                    >
-                      <X className="h-4 w-4" />
-                    </button>
+                    )}
                   </div>
-                ) : (
-                  <div
-                    onClick={() => fileInputRef.current?.click()}
-                    className="group relative cursor-pointer border-2 border-dashed border-border/80 hover:border-primary/50 rounded-2xl p-5 text-center transition-all bg-card/40 hover:bg-card/70"
-                  >
-                    <input
-                      ref={fileInputRef}
-                      type="file"
-                      accept="image/*"
-                      onChange={handleImageUpload}
-                      disabled={uploadingImage}
-                      className="hidden"
-                    />
 
-                    <div className="flex flex-col items-center justify-center space-y-1.5">
-                      {uploadingImage ? (
-                        <div className="flex items-center gap-2 text-xs font-medium text-primary py-2">
-                          <Loader2 className="h-5 w-5 animate-spin" />
-                          <span>Uploading screenshot to cloud...</span>
-                        </div>
-                      ) : (
-                        <>
-                          <div className="h-10 w-10 rounded-full bg-primary/10 text-primary flex items-center justify-center group-hover:scale-110 transition-transform">
-                            <UploadCloud className="h-5 w-5" />
-                          </div>
-                          <p className="text-xs font-bold text-foreground">
-                            Click or drag to attach a screenshot
-                          </p>
-                          <p className="text-[11px] text-muted-foreground">
-                            PNG, JPG, or WebP up to 10MB
-                          </p>
-                        </>
+                  {/* 2. What kind of problem? */}
+                  <div className="rg">
+                    <span className="lb" id="tl">
+                      What kind of problem?
+                    </span>
+                    <div className="ty" id="ty" role="radiogroup" aria-labelledby="tl">
+                      {PROBLEM_TYPES.map((type) => (
+                        <button
+                          key={type}
+                          type="button"
+                          role="radio"
+                          aria-checked={problemType === type}
+                          onClick={() => setProblemType(type)}
+                        >
+                          {type}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* 3. Name & Email (Two Column) */}
+                  <div className="two">
+                    <div className="rg">
+                      <label htmlFor="nm">
+                        Your name <span>optional</span>
+                      </label>
+                      <input
+                        className="in"
+                        id="nm"
+                        value={name}
+                        onChange={(e) => setName(e.target.value)}
+                        placeholder="e.g. John Doe"
+                        autoComplete="name"
+                      />
+                    </div>
+                    <div className="rg">
+                      <label htmlFor="em">
+                        Contact email <span>optional</span>
+                      </label>
+                      <input
+                        className="in"
+                        id="em"
+                        type="email"
+                        value={email}
+                        onChange={(e) => {
+                          setEmail(e.target.value);
+                          setErrors((prev) => ({ ...prev, em: false }));
+                        }}
+                        placeholder="student@diu.edu.bd"
+                        autoComplete="email"
+                        aria-invalid={errors.em}
+                      />
+                      {errors.em && (
+                        <p className="er" id="e-em">
+                          Enter a valid email or leave it empty.
+                        </p>
                       )}
                     </div>
                   </div>
-                )}
-              </div>
 
-              {/* Submit Button */}
-              <div className="pt-2">
-                <button
-                  type="submit"
-                  disabled={submitting || uploadingImage}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3 rounded-xl bg-primary text-primary-foreground font-bold text-xs sm:text-sm hover:bg-primary/90 active:scale-[0.99] transition-all shadow-sm disabled:opacity-50 cursor-pointer"
-                >
-                  {submitting ? (
-                    <>
-                      <Loader2 className="h-4 w-4 animate-spin" />
-                      <span>Submitting Report...</span>
-                    </>
-                  ) : (
-                    <>
-                      <Send className="h-4 w-4" />
-                      <span>Submit Bug Report</span>
-                    </>
-                  )}
-                </button>
-              </div>
-            </form>
-          )}
+                  {/* 4. Bug Description */}
+                  <div className="rg">
+                    <label htmlFor="ds">
+                      Bug description <b>*</b>
+                    </label>
+                    <textarea
+                      className="in"
+                      id="ds"
+                      maxLength={1000}
+                      value={description}
+                      onChange={(e) => {
+                        setDescription(e.target.value);
+                        setErrors((prev) => ({ ...prev, ds: false }));
+                      }}
+                      placeholder="What did you expect to happen, and what happened instead?"
+                      aria-invalid={errors.ds}
+                    />
+                    <div className="fm">
+                      {errors.ds && (
+                        <p className="er" id="e-ds">
+                          Please describe the problem.
+                        </p>
+                      )}
+                      <small id="ct">{description.length} / 1000</small>
+                    </div>
+                  </div>
+
+                  {/* 5. Screenshot Dropzone */}
+                  <div className="rg">
+                    <span className="lb">
+                      Screenshot{" "}
+                      <span
+                        style={{
+                          fontWeight: 500,
+                          color: "var(--mut)",
+                          fontSize: "13px",
+                          marginLeft: "6px",
+                        }}
+                      >
+                        optional
+                      </span>
+                    </span>
+                    <div
+                      className={`dz ${isDragOver ? "on" : ""}`}
+                      id="dz"
+                      tabIndex={0}
+                      role="button"
+                      aria-label="Attach a screenshot"
+                      onClick={() => fileInputRef.current?.click()}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter" || e.key === " ") {
+                          e.preventDefault();
+                          fileInputRef.current?.click();
+                        }
+                      }}
+                      onDragEnter={(e) => {
+                        e.preventDefault();
+                        setIsDragOver(true);
+                      }}
+                      onDragOver={(e) => {
+                        e.preventDefault();
+                        setIsDragOver(true);
+                      }}
+                      onDragLeave={(e) => {
+                        e.preventDefault();
+                        setIsDragOver(false);
+                      }}
+                      onDrop={(e) => {
+                        e.preventDefault();
+                        setIsDragOver(false);
+                        if (e.dataTransfer.files) handleAddFiles(e.dataTransfer.files);
+                      }}
+                    >
+                      <span className="ib">
+                        <svg className="i">
+                          <use href="#upl" />
+                        </svg>
+                      </span>
+                      <b>Click, drag or paste a screenshot</b>
+                      <small>PNG, JPG or WebP, up to 10 MB each, max 3 files</small>
+                    </div>
+
+                    <input
+                      type="file"
+                      id="fi"
+                      ref={fileInputRef}
+                      accept="image/png,image/jpeg,image/webp"
+                      multiple
+                      hidden
+                      onChange={(e) => {
+                        if (e.target.files) handleAddFiles(e.target.files);
+                        e.target.value = "";
+                      }}
+                    />
+
+                    {attachedFiles.length > 0 && (
+                      <ul className="th" id="thl">
+                        {attachedFiles.map((item, idx) => (
+                          <li key={idx}>
+                            <img alt="" src={item.previewUrl} />
+                            <div>
+                              <b>{item.file.name}</b>
+                              <small>{formatFileSize(item.file.size)}</small>
+                            </div>
+                            <div style={{ display: "flex", alignItems: "center", gap: "4px" }}>
+                              <button
+                                type="button"
+                                className="btn ic"
+                                aria-label="Crop in 1:1 ratio"
+                                title="Crop in 1:1 ratio"
+                                onClick={() => handleStartCrop(idx)}
+                              >
+                                <CropIcon style={{ width: "16px", height: "16px", color: "var(--ok)" }} />
+                              </button>
+                              <button
+                                type="button"
+                                className="btn ic"
+                                aria-label="Remove file"
+                                onClick={() => handleRemoveFile(idx)}
+                              >
+                                <svg className="i">
+                                  <use href="#x" />
+                                </svg>
+                              </button>
+                            </div>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+
+                    {fileError && (
+                      <p className="er" id="e-fi">
+                        {fileError}
+                      </p>
+                    )}
+                  </div>
+
+                  {/* Submit Button */}
+                  <button
+                    className="btn p sb"
+                    id="sb"
+                    type="submit"
+                    disabled={submitting}
+                  >
+                    <svg className="i">
+                      <use href="#snd" />
+                    </svg>
+                    {submitting ? "Sending…" : "Submit report"}
+                  </button>
+                </form>
+              ) : (
+                <div className="done" id="ok">
+                  <div className="ck">
+                    <svg className="i">
+                      <use href="#chk" />
+                    </svg>
+                  </div>
+                  <h2>Report sent</h2>
+                  <p>Thanks for helping improve DIU Sync. We read every report.</p>
+                  <button
+                    type="button"
+                    className="btn"
+                    id="again"
+                    onClick={handleReset}
+                  >
+                    Report another problem
+                  </button>
+                </div>
+              )}
+            </section>
+
+            {/* Aside / Sidebar Cards Hubuhu from report-problem.html */}
+            <aside className="sd2">
+              <section className="fc">
+                <h3>Writing a useful report</h3>
+                <ol className="tp">
+                  <li>
+                    <span className="n">1</span>
+                    <div>
+                      <b>Say where it happened</b>
+                      <span>The page, and what you tapped or typed just before.</span>
+                    </div>
+                  </li>
+                  <li>
+                    <span className="n">2</span>
+                    <div>
+                      <b>Say what you expected</b>
+                      <span>Compare it with what actually happened.</span>
+                    </div>
+                  </li>
+                  <li>
+                    <span className="n">3</span>
+                    <div>
+                      <b>Add a screenshot</b>
+                      <span>Layout problems are fastest to fix when we can see them.</span>
+                    </div>
+                  </li>
+                </ol>
+              </section>
+
+              <section className="fc">
+                <h3>Prefer to talk?</h3>
+                <div className="ct2">
+                  <a href="mailto:diusync@gmail.com">
+                    Email us<small>diusync@gmail.com</small>
+                  </a>
+                  <a href="https://t.me/diusync" target="_blank" rel="noopener noreferrer">
+                    Telegram community<small>Fast replies</small>
+                  </a>
+                  <Link href="/feedback">
+                    Support &amp; feedback<small>Ideas, questions</small>
+                  </Link>
+                </div>
+              </section>
+            </aside>
+          </div>
         </div>
       </main>
 
-      <SiteFooter />
+      <SiteFooter showVisitorStats={true} />
+
+      {/* 1:1 Image Cropper Modal */}
+      <ImageCropperModal
+        isOpen={cropperOpen}
+        onClose={() => {
+          setCropperOpen(false);
+          setCropFileIndex(null);
+        }}
+        imageFile={cropFileIndex !== null ? attachedFiles[cropFileIndex]?.file : null}
+        onCropComplete={handleCropComplete}
+        circularMaskDefault={false}
+        title="Crop Bug Screenshot (1:1 Ratio)"
+      />
     </div>
   );
 }

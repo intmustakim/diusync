@@ -1,0 +1,82 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science and Information Technology",
+    "department": "Department of Information Technology & Management",
+    "examTitle": "Mid-Term Examination, Summer 2026",
+    "courseCode": "ITM206",
+    "courseTitle": "Entrepreneurship in IT",
+    "sectionsAndTeachers": "Sections & Teachers: A (AR)",
+    "time": "1:30 Hours",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "In recent years, mental health challenges among university students have increased significantly due to academic pressure, social media addiction, sleep disruption, and job uncertainty. To address this issue, the ITM 10th batch of DIU launches a startup initiative called \"MindCare AI\", an AI-powered mental health companion app that provides emotional support, stress tracking, mood analysis, and basic conversational counseling using AI chatbots. Initially, the app gains rapid popularity among students due to free accessibility and novelty. However, over time, users begin to show dependency on the system, while concerns arise about data privacy, lack of professional psychological validation, and long-term sustainability of the service without strong funding or expert integration. Mr. X, a faculty from the ITM, closely analyzes this initiative and identifies both opportunities and limitations in the system.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Identify the key business problem presented in the scenario. Explain why it can be considered an entrepreneurial opportunity. Also, list the key traits of an entrepreneur that Mr. X demonstrates in this situation.",
+          "displayMath": null,
+          "marks": "20 [4*5=20]",
+          "clo": "CLO-1,2-Level-5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Propose a possible IT-based business solution to address the problem, then suggest a suitable business model (platform-based, service-based or subscription etc.) and explain why it is appropriate.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Apply the basic steps of the entrepreneurial process (idea generation, feasibility analysis, business planning, and implementation) in the context of this scenario, then identify possible challenges an entrepreneur may face.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "Critique the \"MindCare AI\" startup plan and evaluate whether the plan is practically viable, ethically responsible, and sustainable in the long run.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Develop a comprehensive IT business plan for a proposed start-up, including all key sections - Executive Summary, Product/Service Plan, Marketing Plan and Financial Plan.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

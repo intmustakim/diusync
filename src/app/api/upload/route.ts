@@ -1,63 +1,172 @@
 import { NextRequest, NextResponse } from "next/server";
 import { adminDb } from "@/lib/firebase-admin";
+import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 
 export const maxDuration = 30;
 
-const CORS_HEADERS = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Methods": "POST, OPTIONS",
-  "Access-Control-Allow-Headers": "Content-Type, Authorization, X-Requested-With",
-};
+function getAllowedOrigin(request: Request): string {
+  const origin = request.headers.get("origin");
+  if (!origin) return "https://diusync.com";
 
-export async function OPTIONS() {
+  try {
+    const parsed = new URL(origin);
+    const hostname = parsed.hostname.toLowerCase();
+    if (
+      hostname === "diusync.com" ||
+      hostname === "www.diusync.com" ||
+      hostname.endsWith(".diusync.com") ||
+      hostname === "localhost" ||
+      hostname === "127.0.0.1"
+    ) {
+      return origin;
+    }
+  } catch {}
+  return "https://diusync.com";
+}
+
+function getCorsHeaders(request: Request) {
+  return {
+    "Access-Control-Allow-Origin": getAllowedOrigin(request),
+    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type, Authorization, X-Requested-With",
+    "X-Content-Type-Options": "nosniff",
+  };
+}
+
+/**
+ * Validates image magic bytes to prevent masqueraded executable or script uploads.
+ */
+function isValidImageSignature(buf: Buffer): { valid: boolean; detectedMime?: string } {
+  if (buf.length < 8) return { valid: false };
+
+  // JPEG: FF D8 FF
+  if (buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff) {
+    return { valid: true, detectedMime: "image/jpeg" };
+  }
+
+  // PNG: 89 50 4E 47 0D 0A 1A 0A
+  if (
+    buf[0] === 0x89 &&
+    buf[1] === 0x50 &&
+    buf[2] === 0x4e &&
+    buf[3] === 0x47 &&
+    buf[4] === 0x0d &&
+    buf[5] === 0x0a &&
+    buf[6] === 0x1a &&
+    buf[7] === 0x0a
+  ) {
+    return { valid: true, detectedMime: "image/png" };
+  }
+
+  // GIF: GIF87a or GIF89a (47 49 46 38)
+  if (buf[0] === 0x47 && buf[1] === 0x49 && buf[2] === 0x46 && buf[3] === 0x38) {
+    return { valid: true, detectedMime: "image/gif" };
+  }
+
+  // WEBP: RIFF .... WEBP
+  if (
+    buf[0] === 0x52 &&
+    buf[1] === 0x49 &&
+    buf[2] === 0x46 &&
+    buf[3] === 0x46 &&
+    buf[8] === 0x57 &&
+    buf[9] === 0x45 &&
+    buf[10] === 0x42 &&
+    buf[11] === 0x50
+  ) {
+    return { valid: true, detectedMime: "image/webp" };
+  }
+
+  return { valid: false };
+}
+
+export async function OPTIONS(request: NextRequest) {
   return new NextResponse(null, {
     status: 200,
-    headers: CORS_HEADERS,
+    headers: getCorsHeaders(request),
   });
 }
 
 export async function POST(request: NextRequest) {
-  try {
-    const origin =
-      request.headers.get("origin") ||
-      request.nextUrl.origin ||
-      "https://diusync.com";
+  const corsHeaders = getCorsHeaders(request);
+  const clientIp = getClientIp(request);
 
+  // 1. IP Rate Limiting: Max 15 uploads per minute per IP
+  const rateCheck = checkRateLimit(`upload_ip_${clientIp}`, {
+    limit: 15,
+    windowMs: 60 * 1000,
+  });
+  if (!rateCheck.allowed) {
+    return NextResponse.json(
+      { success: false, error: { message: "Upload rate limit exceeded. Please wait a minute before uploading again." } },
+      { status: 429, headers: corsHeaders }
+    );
+  }
+
+  try {
     const formData = await request.formData();
     const file = formData.get("image") || formData.get("file");
 
     if (!file || typeof file === "string") {
       return NextResponse.json(
-        { success: false, error: { message: "No image file provided" } },
-        { status: 400, headers: CORS_HEADERS }
+        { success: false, error: { message: "No image file provided." } },
+        { status: 400, headers: corsHeaders }
       );
     }
 
     const fileBlob = file as File;
 
-    // Reject files larger than Vercel's serverless function payload limit (4.5MB)
+    // 2. Reject files larger than 4.5MB
     if (fileBlob.size > 4.5 * 1024 * 1024) {
       return NextResponse.json(
         {
           success: false,
           error: { message: "File size exceeds 4.5MB limit. Please choose a smaller image." },
         },
-        { status: 413, headers: CORS_HEADERS }
+        { status: 413, headers: corsHeaders }
       );
     }
 
     const arrayBuffer = await fileBlob.arrayBuffer();
     const buffer = Buffer.from(arrayBuffer);
-    const base64Data = buffer.toString("base64");
-    const mimeType = fileBlob.type || "image/jpeg";
 
-    // 1. Try ImgBB if environment variable is set
-    const apiKey = process.env.IMGBB_API_KEY || process.env.NEXT_PUBLIC_IMGBB_API_KEY;
+    // 3. Strict Magic Byte Verification (Protects against XSS and RCE)
+    const sigCheck = isValidImageSignature(buffer);
+    if (!sigCheck.valid) {
+      return NextResponse.json(
+        {
+          success: false,
+          error: { message: "Invalid image file format. Only authentic JPEG, PNG, WEBP, and GIF images are allowed." },
+        },
+        { status: 400, headers: corsHeaders }
+      );
+    }
+
+    const mimeType = sigCheck.detectedMime || fileBlob.type || "image/jpeg";
+    const base64Data = buffer.toString("base64");
+    const safeFilename = (fileBlob.name || "image.jpg").replace(/[^a-zA-Z0-9._-]/g, "_");
+
+    // 4. Resolve ImgBB API Key:
+    // Priority: (1) Process env IMGBB_API_KEY, (2) NEXT_PUBLIC_IMGBB_API_KEY, (3) Realtime Database siteConfig/imgbbApiKey
+    let apiKey = process.env.IMGBB_API_KEY || process.env.NEXT_PUBLIC_IMGBB_API_KEY;
+    if (!apiKey && adminDb) {
+      try {
+        const snapshot = await adminDb.ref("siteConfig/imgbbApiKey").once("value");
+        const dbKey = snapshot.val();
+        if (typeof dbKey === "string" && dbKey.trim()) {
+          apiKey = dbKey.trim();
+        }
+      } catch (e) {
+        console.warn("Could not fetch imgbbApiKey from database:", e);
+      }
+    }
 
     if (apiKey) {
       try {
+        // Attempt 1: Upload binary Blob directly to ImgBB
         const uploadData = new FormData();
-        uploadData.append("image", base64Data);
+        const blob = new Blob([buffer], { type: mimeType });
+        uploadData.append("image", blob, safeFilename);
 
         const res = await fetch(`https://api.imgbb.com/1/upload?key=${apiKey}`, {
           method: "POST",
@@ -78,60 +187,88 @@ export async function POST(request: NextRequest) {
               success: true,
               data: {
                 url: data.data.url,
+                display_url: data.data.display_url || data.data.url,
+                thumb_url: data.data.thumb?.url,
+                delete_url: data.data.delete_url,
               },
             },
-            { headers: CORS_HEADERS }
+            { headers: corsHeaders }
           );
         }
+
+        // Attempt 2: Fallback to base64 payload if binary formData returned error
+        console.warn("ImgBB binary upload unsuccessful, trying base64 fallback:", res.status, data?.error?.message || text);
+        const b64Data = new FormData();
+        b64Data.append("image", base64Data);
+
+        const res2 = await fetch(`https://api.imgbb.com/1/upload?key=${apiKey}`, {
+          method: "POST",
+          body: b64Data,
+        });
+
+        const text2 = await res2.text();
+        let data2: any = null;
+        try {
+          data2 = JSON.parse(text2);
+        } catch {
+          data2 = null;
+        }
+
+        if (res2.ok && data2?.status === 200 && data2.data?.url) {
+          return NextResponse.json(
+            {
+              success: true,
+              data: {
+                url: data2.data.url,
+                display_url: data2.data.display_url || data2.data.url,
+                thumb_url: data2.data.thumb?.url,
+                delete_url: data2.data.delete_url,
+              },
+            },
+            { headers: corsHeaders }
+          );
+        } else {
+          console.warn("ImgBB upload failed with key, falling back to database storage:", data2?.error?.message || text2);
+        }
       } catch (imgbbErr) {
-        console.warn("ImgBB upload attempt failed, falling back to database storage:", imgbbErr);
+        console.warn("ImgBB upload attempt error, falling back to database storage:", imgbbErr);
       }
     }
 
-    // 2. Reliable Fallback: Save directly to Firebase Database
+    // 5. Secure Fallback: Save directly to Firebase Database (Community Images)
     if (adminDb) {
       const imageId = `${Date.now()}_${Math.random().toString(36).substring(2, 9)}`;
       await adminDb.ref(`community/images/${imageId}`).set({
         contentType: mimeType,
         data: base64Data,
-        name: fileBlob.name || "image.png",
+        name: (fileBlob.name || "image.png").replace(/[^a-zA-Z0-9._-]/g, "_"),
         size: buffer.length,
         createdAt: Date.now(),
       });
 
-      const fullImageUrl = `${origin}/api/community-image?id=${imageId}`;
+      const currentOrigin = getAllowedOrigin(request);
+      const url = `${currentOrigin}/api/community-image?id=${imageId}`;
 
       return NextResponse.json(
         {
           success: true,
           data: {
-            url: fullImageUrl,
-            relativeUrl: `/api/community-image?id=${imageId}`,
+            url,
           },
         },
-        { headers: CORS_HEADERS }
+        { headers: corsHeaders }
       );
     }
 
-    // 3. Fallback to inline Data URL if database is unavailable
-    const inlineDataUrl = `data:${mimeType};base64,${base64Data}`;
     return NextResponse.json(
-      {
-        success: true,
-        data: {
-          url: inlineDataUrl,
-        },
-      },
-      { headers: CORS_HEADERS }
+      { success: false, error: { message: "Image storage service is currently unavailable." } },
+      { status: 500, headers: corsHeaders }
     );
   } catch (error: any) {
-    console.error("Image upload API error:", error);
+    console.error("Upload error:", error);
     return NextResponse.json(
-      {
-        success: false,
-        error: { message: error?.message || "Failed to process image upload" },
-      },
-      { status: 500, headers: CORS_HEADERS }
+      { success: false, error: { message: "Failed to process image upload." } },
+      { status: 500, headers: corsHeaders }
     );
   }
 }

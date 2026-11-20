@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Final Examination Fall 2025",
+    "courseCode": "0512-1105",
+    "courseTitle": "Basic Plant Science",
+    "sectionsAndTeachers": "Level and Term: L-1, T-1, Section: 253 (A+B), Course Teacher Initials: SBN",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": "Splitting any answer is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Classify the permanent tissues of plants and discuss them.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO1, PLO1, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Illustrate the differentiation process of plant tissues.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO1, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Discuss the significance of embryology in regard to plant science.",
+          "displayMath": null,
+          "marks": "3.0",
+          "clo": "CLO2, PLO2, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Briefly discuss the process of microsporogenesis.",
+          "displayMath": null,
+          "marks": "5.0",
+          "clo": "CLO2, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Explain the scopes of economic plants.",
+          "displayMath": null,
+          "marks": "3.0",
+          "clo": "CLO4, PLO1, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Describe the methods of tea processing.",
+          "displayMath": null,
+          "marks": "5.0",
+          "clo": "CLO4, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Medicines derived from plants are better than synthetic pharmaceuticals. Justify the statement.",
+          "displayMath": null,
+          "marks": "3.0",
+          "clo": "CLO4, PLO1, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "List major phytochemicals and write their functions in respect of health issues.",
+          "displayMath": null,
+          "marks": "5.0",
+          "clo": "CLO4, PLO1, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Explain the term plant diseases. Classify plant diseases with examples.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO5, PLO1, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "State the control measure strategies for plant diseases.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO5, PLO1, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

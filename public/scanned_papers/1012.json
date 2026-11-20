@@ -1,0 +1,97 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Examination, Fall 2025",
+    "courseCode": "MAT101",
+    "courseTitle": "Mathematics I",
+    "sectionsAndTeachers": "Level: 1 Term: 1 Batch: 70",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Construct the following rational fraction into the partial fraction",
+          "displayMath": "\\frac{x^2 + 5x + 1}{x(x^2 + 3)(x^2 + 6)}",
+          "marks": "6",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Construct the following rational fraction into the partial fraction",
+          "displayMath": "\\frac{x^2 + 4x}{x^2 + 3x - 40}",
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "A temperature distribution along a thin metal rod is modeled by a continuous function $T(x)$, where $x$ (in meters) represents the position along the rod.\n\n$$T(x) = x^5 - 4x^4 + 6x^3 - 4x^2 + x$$\n\n1. List all critical points of the temperature function $T(x)$.\n2. Examine using derivative tests to classify each critical point as a local maximum, local minimum, or point of inflection.\n3. Interpret the results physically:\ni. At what positions is the rod hottest?\nii. At what positions is the rod coldest?",
+          "displayMath": "T(x) = x^5 - 4x^4 + 6x^3 - 4x^2 + x",
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Simplify the following integrals\n(i)\n(ii)",
+          "displayMath": "(i) \\int \\frac{1}{\\sqrt{(x^2 - 1)} \\{9x + x(\\sec^{-1} x)^2\\}} dx\n(ii) \\int \\frac{1}{1 + \\sin^2 x} dx",
+          "marks": "5",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Consider the circle given by the equation $x^2 + y^2 = 144$ and the vertical line $x = c$ where $c$ is a real number and they intersect each other. If $c = 6$ then examine the smallest area of the region bounded by the circle and the line.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "Let the function\n$$\\int a^{2x} \\sin 4x dx$$\nrepresent a rate of thermal exchange along a thin rod.\nExamine the total accumulated exchange from $x = 0$ to $x = \\pi$",
+          "displayMath": "\\int a^{2x} \\sin 4x dx",
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Assume the vector $\\varphi = (2xy + z)i + (x^2 + 2yz)j + (y^2 + 3xz)k$, then examine that the vector is rotational (i.e. $\\text{Curl } \\varphi \\neq 0$). Also simplify the Divergence of $\\varphi$.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

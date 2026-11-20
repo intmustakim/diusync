@@ -1,0 +1,112 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Information Technology and Management",
+    "examTitle": "Final Examination, Fall 25",
+    "courseCode": "GE- 215",
+    "courseTitle": "Legal Environment in Business",
+    "sectionsAndTeachers": "Level: 2 Term: 2 Instructor/Teachers: NI",
+    "time": "2 hr",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": "You may answer the question (1,2 or 3) randomly, but the sections (a, b and c) should be answered sequentially. Be respectful to the Exam ethics. Use own Stationary."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define VAT, Income Tax, Rebate, Free Consent and Artificial entity",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO 3 L 4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Explain the coercion concept with examples",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Describe Duties of partners in a Partnership",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO 2 L 5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Distinguish Between Partnership and Co-ownership",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Point out the essential features of a Company",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "d",
+          "text": "Point out how to reconstitute the firm for Incoming and outgoing Partners",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "e",
+          "text": "Explain Metule agency in partnership",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Mr zaman went to a Ship company JAHAZ. He wanted to send a cargo of 11,100 ton of Cloths. The Ship company executive said the ship can easily take these in 100 containers. During cargo loading the clots seem to take more containers then 100. You are the The port magistrate came to solve the issue. Solve the Case: Who will win the case? Identify the status of the contract. Reasons for the judgment.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Mr Richhi has a total of 15,00,000 taka in income in the last year. He invested 1,00,000 Taka to collect a rebate (lower of 15% of your Actual Investment or 1,000,000 (10 Lakhs) or 3% of your Total Taxable Income). The government now grants 1/3 tax exemption on total income. He paid 1,00,000 Taka tax to the government. His tax file is in review. Solve the Case: Apply your tax knowledge and solve the tax amount. Prove a judgment if he paid more or less tax.",
+          "displayMath": "$1/3$",
+          "marks": "5",
+          "clo": "CLO 1 L 5",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

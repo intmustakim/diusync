@@ -1,0 +1,92 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Midterm Examination, Fall 2026",
+    "courseCode": "CSE221",
+    "courseTitle": "Numerical Methods",
+    "sectionsAndTeachers": "Level: 2 Term: 2",
+    "time": "1:30 Hrs",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q4",
+          "subNum": null,
+          "text": "In a Signal Processing Unit, a parameter named kappa is dependent on two hyper-parameters u and v. u and v both are dependent on time. u is defined by the equation: $u(t) = C_0 e^{-\\alpha t}$. In a particular experiment, $C_0$ and $\\alpha$ was 2 and 0.3 respectively. And the below chart was found:",
+          "displayMath": "\\begin{array}{|l|l|l|l|l|l|} \\hline \\text{Time (t)} & 0 & 3 & 6 & 9 & 12 \\\\ \\hline v & 2 & 5 & 7 & 9 & 18 \\\\ \\hline \\end{array}",
+          "marks": "8",
+          "clo": "CO-1, C(3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": null,
+          "subNum": "i",
+          "text": "If $\\kappa$ is a parameter and is defined by $\\kappa(t) = \\frac{d}{dt}(uv)$, then determine $\\kappa(1)$",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": null,
+          "subNum": "ii",
+          "text": "$\\kappa(7)$",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q5",
+          "subNum": null,
+          "text": "A differential equation is defined by $\\frac{dy}{dx} = -xy^2, y(2) = 1$. Using the Runge-Kutta method of order two with $h = 0.1$ for the initial problem, determine the value of $y(2.3)$",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CO-1, C(3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q6",
+          "subNum": null,
+          "text": "A lossy communication channel is modeled by a second degree polynomial. The experimental data are given in the following table:",
+          "displayMath": "\\begin{array}{|l|l|l|l|l|l|l|} \\hline X(m) & 0 & 1 & 2 & 3 & 4 & 5 \\\\ \\hline Y(dB \\text{ loss}) & 2 & 8 & 14 & 27 & 41 & 61 \\\\ \\hline \\end{array}",
+          "marks": "8",
+          "clo": "CO-1, C(3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": null,
+          "subNum": "i",
+          "text": "Fit a second degree polynomial with the experimental data above.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": null,
+          "subNum": "ii",
+          "text": "Determine the Y (dB loss) for $X = 1.5m$ with the polynomial",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

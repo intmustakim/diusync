@@ -1,0 +1,107 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science and Engineering",
+    "examTitle": "Class Test 3, Summer-2026",
+    "courseCode": "ENG101",
+    "courseTitle": "Basic Functional English & English Spoken",
+    "sectionsAndTeachers": "Batch: 7_P",
+    "time": "35 Minutes",
+    "marks": "15",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Identify the misspelled words and Subject-Verb Agreement errors in the passage below and record only the correct versions on your answer sheet.",
+          "displayMath": null,
+          "marks": "10x0.5= 05",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Generate English translations of the following sentences.",
+          "displayMath": null,
+          "marks": "05x01=05",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "গতকাল আমরা একটি শিক্ষামূলক সেমিনারে অংশ নিয়েছিলাম।",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "যদিও সে অসুস্থ ছিল, তবুও সে গুরুত্বপূর্ণ সভায় উপস্থিত হয়েছিল।",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "সামাজিক যোগাযোগমাধ্যম মানুষের পারস্পরিক সম্পর্ককে যেমন শক্তিশালী করেছে; তেমনি কিছু ক্ষেত্রে দূরত্বও সৃষ্টি করেছে।",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "d",
+          "text": "বিশ্বায়নের প্রভাবে স্থানীয় সংস্কৃতিগুলো যেমন নতুন সম্ভাবনার মুখোমুখি হয়েছে, তেমনি তাদের স্বকীয়তা হারানোর আশঙ্কাও বেড়েছে।",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "e",
+          "text": "শিক্ষার প্রকৃত উদ্দেশ্য শুধু ভালো চাকরি পাওয়া নয়, বরং নৈতিক মূল্যবোধ গড়ে তোলা।",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Apply the right forms of verbs.",
+          "displayMath": null,
+          "marks": "10x0.5=05",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

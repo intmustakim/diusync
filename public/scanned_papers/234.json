@@ -1,0 +1,92 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science and Engineering",
+    "examTitle": "Midterm Examination, Summer-2026",
+    "courseCode": "MAT 102",
+    "courseTitle": "Mathematics II",
+    "sectionsAndTeachers": "Level: 01 Term: 02 Batch: 71",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": "Answer All Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Demonstrate the value of $\\int_{0}^{\\frac{\\pi}{2}} \\sqrt{\\sin^{11}\\theta} \\cot\\theta \\, d\\theta$.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Illustrate $\\beta$-$\\Gamma$ function to find the value of $\\int_{0}^{1} \\frac{\\left(\\sqrt{1-x^3}\\right)^5}{\\sqrt[3]{x^{-5}}} \\, dx$.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Demonstrate the value of $\\int_{0}^{\\infty} 13 \\, e^{-32x^2} x^7 \\, dx$.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Identify the value of $Q_{xz}$.",
+          "displayMath": "\\text{Where, } Q(x,y,z) = 2z \\sin^2(xy) - \\ln\\left(\\frac{y}{z}\\right).",
+          "marks": "2",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Apply Euler's theorem to show that $x\\frac{\\partial w}{\\partial x} + y\\frac{\\partial w}{\\partial y} + z\\frac{\\partial w}{\\partial z} + u\\frac{\\partial w}{\\partial u} = \\frac{1}{4} \\cot w$",
+          "displayMath": "\\text{for the function } w(x,y,z,u) = \\cos^{-1}\\left( \\frac{\\sqrt{x - 2y + 3z + 2u}}{\\sqrt[4]{x^3} - \\sqrt[4]{y^3} + \\sqrt[4]{z^3} + \\sqrt[4]{u^3}} \\right).",
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Construct the Matrix form of, $Z = 10Z_1 - \\frac{11}{3}Z_2 + 7(Z_3)^5$",
+          "displayMath": "\\text{where, } Z_1 = (4.2, 218^\\circ), \\, Z_2 = 2e^{3.9i}, \\text{ and } Z_3 = (4 - 7i).",
+          "marks": "6",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "A mathematician finds a mysterious 3D chamber which is bounded by $(0 \\le x \\le \\ln y^2)$, $(\\pi \\le y \\le e^2)$, and $(-1 \\le z \\le 3)$. To uncover the vault's secret, the mathematician must calculate the total measure of what lies within.",
+          "displayMath": "V = \\iiint \\left(\\frac{e^x z}{y^3}\\right) dz dx dy",
+          "marks": "5",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

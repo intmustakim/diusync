@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Examination, SPRING 2026",
+    "courseCode": "CSE113",
+    "courseTitle": "Programming and Problem Solving",
+    "sectionsAndTeachers": "Level: 1 Term: 2 Batch: 70",
+    "time": "02:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Identify the errors in the following code? Explain the errors and reasons why you think they are errors.\n1 #include<stdio.h>\n2 int add(int *x, int *y)\n3 {\n4 *x = *x + y;\n5 }\n6 char string(char a[])\n7 {\n8 (a+1)='B';\n9 printf(\"%c\\n\", a);\n10 }\n11 int main()\n12 {\n13 int a = 7, b = 8;\n14 add(b, &a);\n15 int result = fact(a+8);\n16 printf(\"The result is %d\\n\", b**);\n17 char s[100] = \"Hello\";\n18 string(s+1);\n19 }",
+          "displayMath": null,
+          "marks": "03",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Rewrite the code without any errors.",
+          "displayMath": null,
+          "marks": "03",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Generate the output of given codes below (write only the output segment in a box):\n#include <stdio.h>\nvoid track(int n) {\nif(n == 5) return;\nprintf(\"%d \", n);\nif(n == 0) return;\ntrack(n - 1);\nprintf(\"%d \", ++n);\n}\nint main() {\ntrack(3);\n}",
+          "displayMath": null,
+          "marks": "03",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "#include<stdio.h>\nint spFunction(int N)\n{\nint i, space, j;\nfor (i = 1; i <= N; i++) {\nfor (space = 1; space <= N - i; space++) {\nprintf(\" \");\n}\nfor (j = 1; j <= (2 * i - 1); j++) {\nprintf(\"Z\");\n}\nprintf(\"\\n\");\n}\n}\nint main()\n{\nspFunction(3);\n}",
+          "displayMath": null,
+          "marks": "03",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "#include <stdio.h>\nvoid date(int a, int *b) {\na = a * 2;\n*b = a + *b;\n}\nvoid add(int *x, int y) {\nint temp = *x + 1;\n*x = y - 1;\ny = temp;\n}\nint main() {\nint a = 5, b = 3;\ndate(a, &b);\nprintf(\"%d %d\\n\", a, b);\nadd(&a, b);\nprintf(\"%d %d\\n\", a, b);\n}",
+          "displayMath": null,
+          "marks": "03",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Construct a complete C program based on the following scenario of each problem statement.\nMushfiq and Tanvir have been waiting eagerly to watch the blockbuster movie \"Bonolota Express\". The theatre authority has designed a smart seating system where each seat is marked with a number:\n0 → Seat is open for sale\n1 → Seat is already booked\n2 → Seat is reserved\nSince Mushfiq and Tanvir are inseparable best friends, they want to sit side by side in the same row. If they can find two adjacent open seats, they'll cheerfully go for the show. Otherwise, they'll skip this screening and wait for the next one. The theatre hall is square-shaped, meaning the number of rows equals the number of columns. Your task is to determine whether they can sit together.\nInput:\n- First line: An integer n representing the number of rows and columns.\n- Next n lines: Each line contains n integers (0, 1, or 2) representing the seating arrangement.\nOutput:\n- Print \"Letssss Goooo\" if Mushfiq and Tanvir can sit together.\n- Otherwise print \"Skip for next show\"",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 3,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Before entering the hall to watch Bonolota Express, Mushfiq and Tanvir buy a large bucket of popcorn. Being playful best friends, they decide to toss a coin to decide who eats first:\nIf the toss result is H, Mushfiq wins and eats first.\nIf the toss result is T, Tanvir wins and eats first.\nAfter that, they eat alternately, one handful at a time. Your task is to write a recursive function that takes the current turn number and prints who is eating. The process continues for 5 turns.\nYOU MUST WRITE RECURSIVE FUNCTION TO SOLVE THIS\nInput:\n- Only Line containing a character 'H' or 'T'\nOutput:\n- In each turn, print who is currently enjoying the popcorn by printing either \"Mushfiq eats\" or \"Tanvir eats\"",
+          "displayMath": null,
+          "marks": "05",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "After the movie ended, a group of journalists gathered outside the cinema hall. They were eager to capture the audience's impressions and asked the spectators to share their favourite character from the film. The choices included: RashidUddin, Chittra, DrAshab, AbulKhayerKhan, Afia, and Nitu. Among the crowd, Mushfiq and Tanvir were interviewed. Your task is to determine whether their preferences align or differ. If both selected the same favourite character, print: \"Their taste of choice is the same\". If they chose different characters, print: \"We believe in diversity\". N.B don't use builtin functions like strcmp for string comparison.\nInput:\n- The first line contains Mushfiq's favourite character(string), second line contains Tanvir's favourite character(string)\nOutput:\n- Print \"Their taste of choice is same\" or \"We believe in diversity\" according to the condition.",
+          "displayMath": null,
+          "marks": "05",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "d",
+          "text": "After finishing the screening of Bonolota Express, the hall authority invited the audience to share their opinions by giving a rating on a scale of 1 to 10. Every person seated in the hall submitted their rating, and the management decided to calculate the average rating to guide their decision: If the average rating is strictly greater than 8.75, they will increase the number of shows for this movie. Otherwise, they will conclude that there is no need for an extra show.\nInput:\n- The first line contains two integers representing the number of rows and columns (the seating arrangement).\n- The next n lines each contain n integers, where each integer represents the rating (from 1 to 10) given by the person sitting in that position.\nOutput:\n- \"Increase a Show\" if the average rating is strictly greater than 8.75. \"No need for an extra show\" otherwise.",
+          "displayMath": null,
+          "marks": "05",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

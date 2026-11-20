@@ -1,0 +1,87 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Spring 2025",
+    "courseCode": "SE 121",
+    "courseTitle": "Structured Programming",
+    "sectionsAndTeachers": "Sections & Teachers: MTK(A, B), SA (C), SCS (D, E), AHZ (F, G) MSA (H), MR (I, J, M), JIC (K, L), MSSS (N), ST (O), MRN (P), NML (Q)",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Detect any errors in the following codes and Modify them with the necessary changes.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Suppose you are working as a junior intern at a local weather station. Your task is to analyze the weekly temperature data to find the average temperature over 7 days. Construct a C program that uses an array to store daily temperatures (°C) over a week and compute the average temperature.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Suppose you are building a simple registration system for a workshop. The system should take first and last names separately and then display the full name. Construct a C program that concatenates the first and last name and displays the full name.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Identify the output of the following C codes and Explain the reasoning behind your answer.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO-4 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Suppose you are developing a math helper tool for primary school students. The students are having trouble recognizing the prime numbers. Analyze and simulate a function that checks whether the entered number is prime.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Suppose you are simulating an ATM system that must validate withdrawal requests. To ensure proper denomination availability, the ATM only allows withdrawals that are divisible by 500 or 1000, and only if the amount is less than or equal to the account balance. Analyze and simulate the function int withdraw (int balance, int amount) to determine whether a withdrawal amount is valid based on ATM rules (divisibility by 500 or 1000 and sufficient balance). Update the balance accordingly and write the complete C program to implement this logic.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

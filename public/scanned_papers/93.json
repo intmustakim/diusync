@@ -1,0 +1,82 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Summer 2026",
+    "courseCode": "SE 532",
+    "courseTitle": "Introduction to Robotics",
+    "sectionsAndTeachers": "Sections & Teachers: MTE (A, B), HI (C, D, J), SCS (E, F, G, H), FF(I)",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "A point $p(5,5,5)^T$ is attached to a rotating frame. The frame rotates $90^\\circ$ about the z-axis of the reference frame. Compute the coordinates of the point relative to the reference frame after the rotation, and sketch the result graphically.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "A frame $F_{noa}$ is located in the position P. After the following transformation the frame position has changed to $Q[2,5,7]^T$. A rotation along Z axis by anti-clock 30 degree but before that a translation along all axis by $[2,3,5]$. After those two, another rotation along Y axis by 45 degrees followed by a translation along all axis by $[3,-5,3]$. Calculate the position P with respect to Q.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "An H-bridge is an electronic circuit made of four switches that lets a motor driver run a DC motor forward, backwards, and stop quickly. Sketch the H-bridge circuit and the truth table to describe its functionality.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": true,
+          "figureDescription": "H-bridge circuit diagram"
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "In a robotic arm system, there is one servo motor labelled as servo-1. Initially, servo-1 = $90^\\circ$. When the program starts, the robotic arm should perform the following sequence: Rotate servo-1 by $30^\\circ$, Wait for 2 seconds, Rotate servo-1 by $45^\\circ$, Wait for 2 seconds, Finally, return the servo motor to its initial positions. Build the circuit and code the Arduino program for this servo motor action.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "An agro-tech startup is deploying an Autonomous Crop Monitoring Rover to optimize large-scale farming efficiency. The rover operates independently in outdoor crop fields to navigate rows, monitor environmental conditions, and transmit data without human intervention. Rover Specifications & Features are: \n- Field Navigation: Moves through uneven crop rows using a motorized chassis. \n- Obstacle Avoidance: Detects and bypasses obstacles like rocks, animals, or fences. \n- Soil Monitoring: Identifies dry soil patches requiring immediate irrigation. \n- Weather Detection: Senses sudden rainfall to protect its electronics or alter behavior. \n- Data Transmission: Sends real-time field data wirelessly to a central farm dashboard. \n- Local Alerts: Activates a visual strobe and audible buzzer during critical events. \n- Power Management: Operates for extended periods using a battery and solar charging system. \nCollaborate the answers to the following questions in order to design this robot: \ni. List the components required to design this robot. \nii. Draw and label the circuit diagram for this robot. \niii. Describe the programming logic or code needed to make the robot detect dry soil and rainfall while also avoiding obstacles.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CLO-3 Level-5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "In ROS, different parts of a robot can communicate with each other using nodes, topics, and messages. Explain these concepts with a simple example of a robot system.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3 Level-5",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

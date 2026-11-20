@@ -1,0 +1,92 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": "Department of Agriculture Sciences",
+    "examTitle": "Lab Final Course 261 Spring 2026",
+    "courseCode": "261",
+    "courseTitle": "Fundamental of Horticulture",
+    "sectionsAndTeachers": null,
+    "time": null,
+    "marks": "100",
+    "answerAll": "Answer the following Question:",
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Identification",
+          "displayMath": null,
+          "marks": "7.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Prepare model of stem cutting with the supplied materials. Draw and label the same",
+          "displayMath": null,
+          "marks": "7.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Prepare a model of air layering with the supplied specimen. Draw and label the same.",
+          "displayMath": null,
+          "marks": "7.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Draw and level an ideal seed bed.",
+          "displayMath": null,
+          "marks": "7.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "Lab performance: Report, tour, seminar etc.",
+          "displayMath": null,
+          "marks": "25",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "6",
+          "subNum": null,
+          "text": "Practical notebooks",
+          "displayMath": null,
+          "marks": "25",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "7",
+          "subNum": null,
+          "text": "Viva Voce",
+          "displayMath": null,
+          "marks": "10",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

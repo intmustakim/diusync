@@ -1,0 +1,62 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Final examination, Spring- 2026",
+    "courseCode": "0222-111",
+    "courseTitle": "Emergence of Bangladesh",
+    "sectionsAndTeachers": "Section: A, B, C, D, E, F, G | Level-Term: L1-T2 | Teacher's Initial: NHA",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer all of the following questions",
+    "instructions": "Figures of the right side indicate marks allocated for the question"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Analyze the 'Independent Bengal Sultanate' (1338- 1538) as a prosperous, two century period of sovereign Muslim rule in then medieval Bengal.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO-1 C(4)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Relate the Fakir- Sannyasi Resistance and the Resistance Movement by ( Hazi Shariatullah and Titumir) in terms of their mission, vision and activities.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO-1 C(4)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Review the 'Battle of Plassey' as the \"Not merely fall of the Nawab to the Robert Clive but fall of the East to the west.\"",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO-2 C(2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Examine the 'Partition of Bengal- 1905' and the 'Partition of Bengal- 1947' as a quite inevitable reality on the ground of emerging communal orientation of then British indians.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO-3 C(4)",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science and Engineering",
+    "examTitle": "Midterm Examination, Fall-2023",
+    "courseCode": "CSE445",
+    "courseTitle": "Natural LanguageProcessing",
+    "sectionsAndTeachers": "Level: 4 Term: 1, 2 Batch: 56, 57",
+    "time": "1 Hour and 30 Minutes",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define Natural Language Processing. Write down the major areas of research and development in NLP.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Write down the regular expression based on the following scenario: \"First match the word Column, then followed by a number and optional spaces, the whole pattern repeated any number of times\"",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Describe the difference between lemmatization and stemming with proper examples.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Analyze the best suitable algorithm for calculating minimum edit distance to convert \"EDITING\" to \"DISTANCE\" ( using insertion cost = 1, deletion cost = 1 and substitution cost = 2 ).",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Analyze Naive Bayes Theorem to predict the category of this testing data: Bangladesh cricket team get excellent victory",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CO2",
+          "hasFigure": true,
+          "figureDescription": "Table containing training data with columns 'words' and 'class'."
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Explain shortly about \"discounting\". Mention the problems regarding HMM and give proper solutions.",
+          "displayMath": null,
+          "marks": "2+3",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

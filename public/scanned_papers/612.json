@@ -1,0 +1,82 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Mid-Term Examination, Spring – 2026",
+    "courseCode": "0541-121",
+    "courseTitle": "Linear Algebra and Complex Variable",
+    "sectionsAndTeachers": "Section: A, B, C, D, E, F, G | Level-Term: L1-T2 | Teacher's Initial: HRP, SS",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": "Answer all the following questions",
+    "instructions": "[The second right-most column indicates the COs with the respective Bloom's level] [The right-most column indicates the assigned marks]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1.",
+          "subNum": "a",
+          "text": "Explain the following with example: i) Skew-Symmetric Matrix, ii) Inconsistent SLE, iii) Hermitian Matrix, iv) Homogeneous System",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO-1 (C2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1.",
+          "subNum": "b",
+          "text": "Show that the following system of linear equations is not consistent.",
+          "displayMath": "\\begin{cases} x + y + z = -3 \\\\ 3x + y - 2z = -2 \\\\ 2x + 4y + 7z = 7 \\end{cases}",
+          "marks": "3",
+          "clo": "CO-1 (C2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2.",
+          "subNum": "a",
+          "text": "Express A as the sum of symmetric matrix and skew-symmetric matrix, where",
+          "displayMath": "A = \\begin{pmatrix} \\sin 90^\\circ & \\left. \\frac{d}{dx}(x^2 - x) \\right|_{x=2} & e^0 \\\\ \\ln 1 & \\int_0^2 \\int_0^1 (x+y) dy dx & -2 \\\\ |-3| & -\\frac{3}{4} & 3! \\end{pmatrix}",
+          "marks": "5",
+          "clo": "CO-1 (C2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2.",
+          "subNum": "b",
+          "text": "Identify the echelon form, row reduced echelon form and normal form of the following matrix",
+          "displayMath": "W = \\begin{pmatrix} -2 & 1 & 3 & 4 \\\\ 5 & 0 & -1 & -1 \\\\ 3 & 1 & 2 & 3 \\\\ 1 & 0 & 1 & 3 \\end{pmatrix}",
+          "marks": "5",
+          "clo": "CO-1 (C2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3.",
+          "subNum": "a",
+          "text": "Categorize the values of 'β' so that the following SLE has (i) No solution (ii) Infinitely many solutions (iii) Unique solution",
+          "displayMath": "\\begin{cases} x + 2y - z = 3 \\\\ 3x - y + 2z = 3 \\\\ 4x + y + (\\beta^2 - 8)z = \\beta + 3 \\end{cases}",
+          "marks": "5",
+          "clo": "CO-1 (C2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3.",
+          "subNum": "b",
+          "text": "Using only elementary row transformations to reduce P to I, identify the inverse of P when",
+          "displayMath": "P = \\begin{pmatrix} 3 & -3 & 4 \\\\ 2 & -3 & 4 \\\\ 0 & -1 & 1 \\end{pmatrix}",
+          "marks": "5",
+          "clo": "CO-1 (C2)",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

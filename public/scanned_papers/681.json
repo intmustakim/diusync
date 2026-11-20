@@ -1,0 +1,102 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Mid Term Examination, Fall-2025",
+    "courseCode": "0713-227",
+    "courseTitle": "Transmission and Distribution of Electrical Power",
+    "sectionsAndTeachers": "Section: A, B & C | Level-Term: L2-T2 | Teacher's Initial: KA",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": "There are three (3) questions, answer all of them.",
+    "instructions": "[The figures in the right-hand margin indicate the allocated marks.] [COs represent learning outcomes of the course.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Explain why A.C.S.R. conductors the ideal choice for distribution and transmission lines.",
+          "displayMath": null,
+          "marks": "02",
+          "clo": "CO1 C-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Compare DC and AC voltage transmission based on their advantages and disadvantages.",
+          "displayMath": null,
+          "marks": "03",
+          "clo": "CO1 C-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Define skin effect and corona? Discuss the methods for reducing corona effect in an overhead transmission line.",
+          "displayMath": null,
+          "marks": "03",
+          "clo": "CO1 C-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "Identify the main advantages of suspension type insulator over pin type insulator. List the methods for improving string efficiency?",
+          "displayMath": null,
+          "marks": "04",
+          "clo": "CO1 C-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Show that in a string of suspension insulators, the disc nearest to the conductor has the highest voltage across it.",
+          "displayMath": null,
+          "marks": "03",
+          "clo": "CO2 C-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "The three bus-bar conductors are being supported by three-disc insulators having a safe working voltage of $2A\\cdot C$ kV. The voltage across the top unit is $1B\\cdot C$ kV. Calculate i) The bus-bar voltage ii) String efficiency. Here, ABC is last 3 digit of your Student ID.",
+          "displayMath": null,
+          "marks": "03",
+          "clo": "CO2 C-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "A three-phase transmission line 120 km long, is delivering 20 MW at 66 kV 0.85 power factor lagging has the following constants: Resistance/km = $0.03\\ \\Omega$, Reactance/km = $0.065\\ \\Omega$, Susceptance/km = $0.06 \\times 10^{-6}$ siemens. Estimate (i) The voltage regulation (ii) The transmission efficiency, considering the total capacitance of the line is localized at the receiving end alone.",
+          "displayMath": null,
+          "marks": "04",
+          "clo": "CO2 C-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "A transmission line has a span of 250 m between level supports. The conductor has a cross-sectional area of $3.80\\ \\text{cm}^2$. The breaking stress of the conductor is $4218\\ \\text{kg/cm}^2$. The specific gravity of the conductor material is $2.7\\ \\text{gm/cm}^3$ and wind pressure is $1.2\\ \\text{kg/m}$ length. Determine the height of the conductor above the ground level at which it should be supported if a minimum clearance of 6.5 m is to be left between the ground and the conductor and safety factor is 3.",
+          "displayMath": null,
+          "marks": "03",
+          "clo": "CO3 C-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

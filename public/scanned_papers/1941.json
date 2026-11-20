@@ -1,0 +1,77 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Midterm Examination, Fall-2026",
+    "courseCode": "0714-221",
+    "courseTitle": "Electronics-II",
+    "sectionsAndTeachers": "Section: A,B,C,D,E,F,G | Level-Term: L2-T2 | Teacher's Initial: MH, RS, MMJ",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": "Answer all the questions.",
+    "instructions": "[Note: Answer all the questions. CO's represent one of the learning outcomes of the course. Figure on the right hand side indicate marks allocated for the question]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1",
+          "subNum": null,
+          "text": "Explain the working of the op-amp circuit in Figure 1 as a Pulse Width Modulator (PWM). Using this explanation, determine $V_s$, $V_s'$, $V_k$ and $\\omega$ so that the given output waveform is obtained. (From Figure 1)",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-1",
+          "hasFigure": true,
+          "figureDescription": "Circuit diagram showing an op-amp with a DC source $V_k$ connected through $R_k$ to the inverting terminal, and a sinusoidal source $V_2 = 10 \\sin \\omega t$ connected to the non-inverting terminal. Below is a pulse waveform $V_o(t)$ with high level +10V and low level -15V."
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": null,
+          "text": "Calculate Output voltage of this circuit. (From Figure-2)",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-2",
+          "hasFigure": true,
+          "figureDescription": "A multi-stage op-amp circuit involving multiple resistors (5k, 20k, 10k, 40k, 80k, 100k, 20k, 30k, 50k) and DC voltage sources (1.5V, 2.25V)."
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "Q3",
+          "subNum": null,
+          "text": "Calculate Voltage gain for the circuit below. (From Figure-3)",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-2",
+          "hasFigure": true,
+          "figureDescription": "A differential amplifier configuration with resistors 30k, 60k, 20k, 50k and a load resistor $R_L$."
+        },
+        {
+          "mainNum": "Q4",
+          "subNum": null,
+          "text": "Draw the output voltage waveform, $V_o(t)$. (From Figure-4)",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-2",
+          "hasFigure": true,
+          "figureDescription": "An op-amp integrator circuit with a 0.2 $\\mu$F capacitor and 5k resistor, with an input triangular waveform $V_i(t)$ peaking at 4V."
+        },
+        {
+          "mainNum": "Q5",
+          "subNum": null,
+          "text": "Design a closed-loop op-amp circuit to implement the equation",
+          "displayMath": "3 \\frac{d^2V_o}{dt^2} - 5 \\frac{dV_o}{dt} + 2V_o = 4V_i",
+          "marks": "5",
+          "clo": "CO-2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Business & Entrepreneurship",
+    "department": "Department of Business Administration",
+    "examTitle": "Mid-term Examination",
+    "courseCode": "0541-122",
+    "courseTitle": "Business Mathematics",
+    "sectionsAndTeachers": "Section: All, Teachers' Initial: SAS, AA",
+    "time": "1 Hour and 30 Minutes",
+    "marks": "25",
+    "answerAll": "Answer the followings questions:",
+    "instructions": "Semester: Summer-2025, Program: BBA"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Explain annuity, compound interest and amortization.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO 1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Interpret the property of equilateral triangle and right-angled triangle.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO 1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "A landowner wants to make a small triangular garden. The three corners of the garden will be at points $(3, 6)$, $(x, 0)$, and $(6, -4)$ on a map. The garden must have an area of exactly 29 square meters. Identify the value of $x$ that makes the area of this triangle 29 square meters.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO 2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Michael opens a savings account and deposits $5,000. After 2 years, the total amount in his account grows to $5,600. Assuming the bank pays simple interest, choose the annual interest rate offered by the bank.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO 2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Solve the following equation:",
+          "displayMath": "\\log_x 2 + \\log_x 9 + \\log_x 12 = 3",
+          "marks": "2.5",
+          "clo": "CLO 2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "If $\\log \\left( \\frac{x+y}{9} \\right) = \\frac{1}{2} (\\log x + \\log y)$ then show that $\\frac{x}{y} + \\frac{y}{x} = 79$",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO 2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Identify the number of months it will take at 9 percent interest compounded semi-annually for $5,000 to grow to $10,000.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO 2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "A hospital wants to set up a medical equipment replacement fund by depositing a fixed amount at the end of every three months into a reserve account. The goal is to accumulate $120,000 in 7 years. If the fund earns 7% interest compounded quarterly, select the value should be transferred in each deposit.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO 2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Identify the value of $k$ that the points $(2, \\frac{3}{2})$, $(-3, -\\frac{1}{2})$ and $(k, \\frac{9}{2})$ are on the same line.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO 2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Examine that the points $A(6, 6)$, $B(2, 3)$ and $C(4, 7)$ are the vertices of right-angled triangle or not.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO 3 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

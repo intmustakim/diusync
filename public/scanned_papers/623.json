@@ -1,0 +1,112 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health & Life Sciences",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Midterm Examination, Summer 2025",
+    "courseCode": "0812-1203",
+    "courseTitle": "Horticulture-I (Fundamentals of Horticulture)",
+    "sectionsAndTeachers": "Section: A, B & C | Level-Term: L1 T1 | Teacher's Initial: DMM",
+    "time": "1 Hr 30 minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": "\"Split answering is strictly prohibited\""
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define Horticulture?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO1 C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "List down the branches of Horticulture.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO1 C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Illustrate your idea highlighting the various aspects of how horticulture is important.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO1, PLO2 C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Classify Fruits.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO2 C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Categorize fruits into different groups based on their morphological characteristics. Demonstrate your understanding by citing specific fruit examples.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO2 C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Choose the major objectives of orchard floor management",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO2 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Identify the basic components of Orchard floor management.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO2 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Develop a short note on orchard and orchard layout?",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CLO1, PLO2 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Describe the different methods used for planting trees in an orchard. Apply your understanding by constructing a scaled model of an orchard planting method.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO2, PLO2 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

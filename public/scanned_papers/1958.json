@@ -1,0 +1,127 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Information & Communication Engineering (ICE)",
+    "examTitle": "Mid-Term Examination, Fall 2026",
+    "courseCode": "ICE 1141",
+    "courseTitle": "Computer Fundamentals",
+    "sectionsAndTeachers": "Level: 1 Term: 1, Course Teacher: Adnan Ibney Faruq (AIF)",
+    "time": "1:30 Hrs",
+    "marks": "25",
+    "answerAll": "Answer to question No. 01 and 02 is Compulsory. Answer any three from Questions 03-06",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Justify that adding the same numbers in hexadecimal and in octal leads to different results with given example.",
+          "displayMath": "234.65 + 66.03",
+          "marks": "3",
+          "clo": "CLO-2, C/4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Outline the functions of the Arithmetic Logic Unit (ALU), Control Unit (CU), and Central Processing Unit (CPU), and show how they work together to form a computer system.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-3, C/2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Formulate a new number system using a base of your choice, excluding bases 2, 8, 10, and 16. Define the symbols (digits) used in your number system and represent a suitable number using your newly created system.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-2, C/5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Perform the binary subtraction of $(1000001000)_2 - (0101000111)_2$ show all intermediate borrow operations and carry values clearly, and express the final answer in binary.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-2, C/3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Define BCD and EBCDIC and list the number of bits used in each encoding scheme.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-2, C/1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Perform the subtraction of $(51)_8$ from $(13)_8$ using the complement method. Show all necessary calculations and express the final answer in base 8.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-2, C/3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Analyse the differences between primary storage and secondary storage in terms of their characteristics, accessibility, speed, and data retention. Support your analysis with suitable examples.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-3, C/4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Convert the decimal numbers 1234 and -8976 into their respective zoned decimal representations, and then convert them into packed decimal format. Show all the steps clearly.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-2, C/3",
+          "hasFigure": true,
+          "figureDescription": "Figure 1: supporting table for question 4(b)"
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "Explain the different generations of computer, highlighting the key hardware technologies, software developments, and major characteristics of each generation.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3, C/2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "6",
+          "subNum": null,
+          "text": "Calculate the product of $(10100)_2$ and $(111)_2$ using the binary multiplication method. Show all intermediate steps and express the final answer in binary.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2, C/3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

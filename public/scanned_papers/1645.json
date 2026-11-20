@@ -1,0 +1,167 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Examination, Summer 2026",
+    "courseCode": "CSE454",
+    "courseTitle": "Cyber Security and Forensic",
+    "sectionsAndTeachers": "Level: 4 Term: 1 Batch: 64",
+    "time": "02:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Question",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "text": "A private hospital uses a centralized information system to store patients' medical records, laboratory reports, billing information, and staff login credentials. The system is protected by firewall and antivirus software, but an important security update has not been installed. An attacker sends a specially crafted request to the hospital's web application and exploits the unpatched weakness. The attacker gains access to a staff account, copies confidential patient records, modifies several laboratory reports, and installs malicious software that slows down the hospital's network. During the incident, doctors could not access patient records for nearly three hours.",
+          "marks": null,
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Explain the difference between cybersecurity and information security using two examples from the scenario.",
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Identify how confidentiality, integrity, and availability were affected. Give one relevant example for each element of the CIA triad.",
+          "marks": "3",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "In the context of this scenario, distinguish between vulnerability, exploit, and impact. Then recommend two technical security controls that could have prevented or reduced the attack.",
+          "marks": "5",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "text": "A financial organization receives an email that appears to come from its software vendor. The email claims that an urgent security update must be installed and includes a link to download a file named Security_Update.exe. An accounts officer downloads and runs the program using an administrator account. The program displays a normal installation window, but it secretly installs Malware. The Malware creates a hidden connection to an also disables some security tools, records keystrokes, captures screenshots, steals saved browser credentials, and allows the attacker to browse and download files remotely. Using the stolen credentials, the attacker accesses the organization's internal file server and copies financial reports and customer information. The attacker then creates another user account and installs the RAT on two additional computers to maintain access. The activity continues unnoticed for several weeks, suggesting that the attacker is interested in long-term surveillance and data theft rather than immediate damage.",
+          "marks": null,
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Identify the main type of malware used in the incident and mention two characteristics that support your answer.",
+          "marks": "2",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Explain three malicious activities performed by the RAT after installation.",
+          "marks": "3",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Analyze how the attacker gained initial access, maintained persistence, and moved to other systems. Also discuss whether this incident may be considered part of an APT and recommend two security controls.",
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "text": "A university uses an online portal where students can view their own assignment submissions, marks, and instructor feedback. After logging in, a student opens the following request in the browser: GET /api/v1/submissions/5842. The server returns the student's submission details. The student changes the number from 5842 to 5843 and receives another student's name, student ID, uploaded file, marks, and instructor comments. The student then notices that the portal sends the following request when an instructor updates a result: PATCH /api/v1/submissions/5843 { \"marks\": 95, \"status\": \"graded\" }. The student sends the same request using their own valid login session. The server accepts it and updates the other student's result. The application verifies that the requester is logged in, but it does not properly verify whether the requester owns the requested record or has permission to modify academic results. The student writes a script that sends requests using sequential submission numbers and successfully retrieves many student records. The same script can also modify selected marks.",
+          "marks": null,
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Identify the vulnerability demonstrated by the GET request and justify your answer.",
+          "marks": "2",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Identify three authorization weaknesses demonstrated by the PATCH request.",
+          "marks": "3",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "Analyze how the weakness could be exploited at scale, describe its impact on confidentiality and integrity, and recommend three technical controls.",
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "text": "A security researcher analyzes WordPress source code and identifies two weaknesses that may be chained together. The researcher uses an advanced OpenAI model to review the code, test different attack paths, and help develop a working proof of concept named wp2shell. The combined weaknesses allow an unauthenticated attacker to send specially crafted API requests and execute commands on a vulnerable WordPress server. This could allow the attacker to install a web shell, steal data, modify website content, or take control of the server. The case demonstrates how AI can accelerate vulnerability analysis, exploit validation, and defensive security research.",
+          "marks": null,
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Identify two cybersecurity tasks in which AI assisted the researcher.",
+          "marks": "2",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Explain three security consequences if the weakness is exploited against a vulnerable website.",
+          "marks": "3",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "c",
+          "text": "Analyze the benefits and risks of using advanced AI for vulnerability research. Recommend three controls for ensuring that such AI-assisted research is performed safely and ethically.",
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

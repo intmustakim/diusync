@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Final Examination Summer 2026",
+    "courseCode": "0512-2107",
+    "courseTitle": "Metabolism",
+    "sectionsAndTeachers": "Level: L-2, T-1, Section: 252 (A+B), Course Teacher Initials: DMI",
+    "time": "02 Hours",
+    "marks": "40",
+    "answerAll": "Answer the following questions:",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define nucleotides. Describe the pathway of de novo pyrimidine nucleotides synthesis with flowchart.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO1, PLO1, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Explain the major metabolic functions of nucleotides and briefly discuss the regulation of nucleotides biosynthesis.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO2, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Explain the term amino acid metabolism. Briefly discuss the major pathways involved in amino acid catabolism.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO1, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Discuss the regulation of amino acid metabolism. Explain the significance of amino acid biosynthesis.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO2, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Define biosynthetic pathways. Explain the major steps involved in triglyceride biosynthesis.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO1, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Construct a flowchart of the fatty acid biosynthesis pathway and describe its major applications in biotechnology and metabolic engineering.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO2, PLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Define the de novo and salvage pathways of nucleotide synthesis. Explain how purine nucleotides are synthesized via the de novo pathway.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO1, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "What is mineral metabolism? Briefly describe the major functions of minerals in the body.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO3, PLO7, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Discuss the major amino acids biosynthetic pathways with suitable examples.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO1, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "What are macrominerals and trace minerals? Distinguish between glucogenic and ketogenic amino acids.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO3, PLO7, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

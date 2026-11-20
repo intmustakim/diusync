@@ -1,0 +1,72 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health & Life Sciences",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Mid-Term Examination, Fall 2025",
+    "courseCode": "0232-111",
+    "courseTitle": "Bangla Language and Literature",
+    "sectionsAndTeachers": "Section: A,B,C | Level-Term: L1-T1 | Teacher's Initial: HMH",
+    "time": "1.30 Hours",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": "Split answering is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "১",
+          "subNum": null,
+          "text": "উদাহরণসহ বাংলা সাহিত্যের প্রাচীন যুগ ও আধুনিক যুগ সম্পর্কে আলোচনা কর।",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO2,PLO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "২",
+          "subNum": null,
+          "text": "বাংলা একাডেমী প্রণীত প্রমিত বাংলা বানানের ১০টি নিয়ম উদাহরণসহ আলোচনা কর",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO1,PLO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "৩",
+          "subNum": null,
+          "text": "মধ্যযুগে রচিত শ্রীকৃষ্ণকীর্তন পুথি সম্পর্কে আলোচনা কর",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO2,PLO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "৪",
+          "subNum": null,
+          "text": "সংক্ষেপে লেখ:\n১. কবিতা\n২. নাটক\n৩. উপন্যাস\n৪. ছোটগল্প\n৫. প্রবন্ধ",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO2,PLO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "৫",
+          "subNum": null,
+          "text": "টীকা লেখ (যেকোন ২টি)\n১। রবীন্দ্রনাথ ঠাকুর\n২। মাইকেল মধুসূদন দত্ত\n৩। কাজী নজরুল ইসলাম",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO2,PLO1",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

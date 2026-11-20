@@ -1,0 +1,87 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Spring 2026",
+    "courseCode": "SE 532",
+    "courseTitle": "Introduction to Robotics",
+    "sectionsAndTeachers": "Sections & Teachers: 43 (All);",
+    "time": "1 Hour 30 Mins",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "A smart kitchen appliance can automatically blend ingredients based on pre-set recipes. It has no sensors to detect the environment and cannot change its behavior once started. Using the definition of a robot discussed in class, explain whether this appliance qualifies as a robot or not. And if this does not qualify as a real robot, suggest some modification that will make it a real robot.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-1 Level- 2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "A robot arm repeatedly places components on a PCB.\na. Robot A places components very close to each other but slightly off from the target point.\nb. Robot B places components scattered around the target but averages near the true location.\nIdentify which robot demonstrates high precision and which demonstrates high accuracy and explain why both accuracy and precision are important in robotic assembly.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-1 Level- 2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "A service robot in a hospital is ordered by a technician to move a heavy trolley quickly through a crowded corridor. The robot's sensors detect a high risk of collision with patients. Which of Asimov's Laws of Robotics applies most strongly in this situation? Should the robot obey the technician's order? Defend your answer using the laws.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-1 Level- 2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "An environmental monitoring robot is deployed in an industrial area. The robot must:\n• Detect rainfall to protect sensitive equipment\n• Measure the distance to nearby obstacles while moving\n• Detect the presence of hazardous gas leakage in the environment\nExpress which sensors will be suitable for each requirement described in the given scenario. Classify each selected sensor as active or passive.\nPrepare the circuit for this robot for sensor data collection and program the necessary Arduino code to develop this system.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "What is Pulse Width Modulation (PWM)? Apply the concept of PWM to briefly explain how PWM is used to control the speed of a DC motor.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "A mobile robot uses a wheel encoder with 20 counts per revolution. The wheel diameter is 8 cm.\ni) Calculate the distance traveled per encoder count.\nii) Explain what happens to distance measurement if the wheel diameter increases.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

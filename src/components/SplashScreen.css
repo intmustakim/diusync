@@ -1,0 +1,342 @@
+.diu-ld {
+  --ld-acc: #2563eb;
+  --ld-bg: #f2f1ec;
+  --ld-fg: #0e0e0c;
+  --ld-mut: #6d6c66;
+  --ld-bd: #dedcd5;
+  --ld-pri: #0e0e0c;
+  --ld-onpri: #f4f3ee;
+
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: clamp(20px, 4vw, 40px);
+  background: var(--ld-bg);
+  color: var(--ld-fg);
+  font-family: var(--font-sans), "Geist", system-ui, sans-serif;
+  transition: transform 0.8s cubic-bezier(0.76, 0, 0.24, 1);
+  will-change: transform;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) .diu-ld:not([data-ld-theme="light"]) {
+    --ld-acc: #60a5fa;
+    --ld-bg: #0b0b0a;
+    --ld-fg: #f4f3ee;
+    --ld-mut: #8e8d86;
+    --ld-bd: #242422;
+    --ld-pri: #f4f3ee;
+    --ld-onpri: #0e0e0c;
+  }
+}
+
+.dark .diu-ld:not([data-ld-theme="light"]),
+.diu-ld[data-ld-theme="dark"] {
+  --ld-acc: #60a5fa;
+  --ld-bg: #0b0b0a;
+  --ld-fg: #f4f3ee;
+  --ld-mut: #8e8d86;
+  --ld-bd: #242422;
+  --ld-pri: #f4f3ee;
+  --ld-onpri: #0e0e0c;
+}
+
+.diu-ld[data-ld-theme="light"] {
+  --ld-acc: #2563eb;
+  --ld-bg: #f2f1ec;
+  --ld-fg: #0e0e0c;
+  --ld-mut: #6d6c66;
+  --ld-bd: #dedcd5;
+  --ld-pri: #0e0e0c;
+  --ld-onpri: #f4f3ee;
+}
+
+.diu-ld.out {
+  transform: translateY(-100%);
+}
+
+.diu-ld .diu-ld-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.diu-ld .diu-ld-lg {
+  width: 46px;
+  height: 46px;
+  background: transparent;
+  border-radius: 0;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.diu-ld .diu-ld-lg img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.diu-ld .diu-ld-top small {
+  display: block;
+  font-size: clamp(9.5px, 2.3vw, 12px);
+  font-weight: 700;
+  letter-spacing: clamp(0.06em, 0.35vw, 0.16em);
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: var(--ld-mut);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.diu-ld .diu-ld-mid {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.diu-ld .diu-ld-wm {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-display), "Bricolage Grotesque", var(--font-sans), "Geist", sans-serif;
+  font-weight: 800;
+  font-size: clamp(54px, 15vw, 190px);
+  line-height: 0.9;
+  letter-spacing: -0.065em;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.12em;
+  color: var(--ld-fg);
+}
+
+.diu-ld .diu-ld-w {
+  display: inline-flex;
+  width: auto;
+  max-width: none;
+  margin: 0 0 -0.14em;
+  padding: 0.04em 0.02em 0.24em;
+  overflow: hidden;
+  box-sizing: content-box;
+}
+
+.diu-ld .diu-ld-c {
+  display: inline-block;
+  transform: translateY(112%);
+  animation: diu-ld-up 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  animation-delay: calc(var(--i) * 60ms + 150ms);
+}
+
+@keyframes diu-ld-up {
+  to {
+    transform: none;
+  }
+}
+
+.diu-ld .diu-ld-wm mark {
+  background: var(--ld-pri);
+  color: var(--ld-onpri);
+  border-radius: 0.17em;
+  padding: 0 0.12em;
+  margin: 0;
+  transform: rotate(-1.6deg);
+  display: inline-flex;
+  width: auto;
+  opacity: 0;
+  animation: diu-ld-pop 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) 0.55s forwards;
+}
+
+@keyframes diu-ld-pop {
+  from {
+    opacity: 0;
+    transform: rotate(-1.6deg) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(-1.6deg);
+  }
+}
+
+.diu-ld .diu-ld-wm mark .diu-ld-w {
+  padding: 0.04em 0.02em 0.24em;
+  margin: 0 0 -0.14em;
+}
+
+.diu-ld .diu-ld-tag {
+  margin: 22px 0 0;
+  font-size: clamp(12px, 1.6vw, 15px);
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--ld-mut);
+  opacity: 0;
+  animation: diu-ld-fi 0.5s ease 0.7s forwards;
+}
+
+@keyframes diu-ld-fi {
+  to {
+    opacity: 1;
+  }
+}
+
+.diu-ld .diu-ld-tip {
+  margin: 14px 0 0;
+  min-height: 26px;
+  font-size: clamp(14px, 1.8vw, 17px);
+  font-weight: 500;
+  color: var(--ld-mut);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  opacity: 0;
+  animation: diu-ld-fi 0.5s ease 0.85s forwards;
+}
+
+.diu-ld .diu-ld-tip b {
+  color: var(--ld-fg);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.diu-ld .diu-ld-tip span {
+  transition: opacity 0.25s, transform 0.25s;
+}
+
+.diu-ld .diu-ld-tip span.diu-ld-sw {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.diu-ld .diu-ld-bot {
+  display: grid;
+  gap: 18px;
+}
+
+.diu-ld .diu-ld-mq {
+  overflow: hidden;
+  white-space: nowrap;
+  margin: 0 0 22px;
+  margin-inline: calc(clamp(20px, 4vw, 40px) * -1);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+
+.diu-ld .diu-ld-mq-track {
+  display: inline-block;
+  animation: diu-ld-mq 44s linear infinite;
+}
+
+@keyframes diu-ld-mq {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.diu-ld .diu-ld-mq span {
+  display: inline-block;
+  margin-right: 0.5em;
+  font-family: var(--font-display), "Bricolage Grotesque", var(--font-sans), "Geist", sans-serif;
+  font-weight: 800;
+  font-size: clamp(30px, 5.5vw, 64px);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px color-mix(in srgb, var(--ld-fg) 30%, transparent);
+}
+
+.diu-ld .diu-ld-mq span.diu-ld-a {
+  -webkit-text-stroke: 0;
+  color: color-mix(in srgb, var(--ld-fg) 16%, transparent);
+}
+
+.diu-ld .diu-ld-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.diu-ld .diu-ld-st {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  min-height: 28px;
+  color: var(--ld-fg);
+}
+
+.diu-ld .diu-ld-st i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--ld-acc);
+  animation: diu-ld-pu 1.2s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+@keyframes diu-ld-pu {
+  50% {
+    opacity: 0.2;
+  }
+}
+
+.diu-ld .diu-ld-pct {
+  font-family: var(--font-ld-mono), "Geist Mono", ui-monospace, monospace;
+  font-weight: 800;
+  font-size: clamp(56px, 13vw, 150px);
+  line-height: 0.8;
+  letter-spacing: -0.07em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ld-fg);
+}
+
+.diu-ld .diu-ld-bar {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--ld-bd);
+  overflow: hidden;
+}
+
+.diu-ld .diu-ld-bar i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--ld-acc);
+  border-radius: 3px;
+  transition: width 0.25s linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .diu-ld .diu-ld-c {
+    transform: none;
+    animation: none;
+  }
+  .diu-ld .diu-ld-wm mark,
+  .diu-ld .diu-ld-tag,
+  .diu-ld .diu-ld-tip {
+    animation: none;
+    opacity: 1;
+  }
+  .diu-ld .diu-ld-st i,
+  .diu-ld .diu-ld-mq-track {
+    animation: none;
+  }
+  .diu-ld {
+    transition: opacity 0.4s ease;
+  }
+  .diu-ld.out {
+    transform: none;
+    opacity: 0;
+  }
+}

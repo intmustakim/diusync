@@ -1,0 +1,43 @@
+Daffodil International University
+Faculty of Science & Information Technology
+Department of Computer Science & Engineering
+Final Examination, Summer 2025
+Course Code: CSE212, Course Title: Discrete Mathematics
+Time: 2:00 Hrs
+Marks: 40
+
+Answer ALL Questions
+[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]
+
+1. a) Determine whether the relation R on the set of all real numbers is reflexive, symmetric, antisymmetric, and/or transitive, where $(x, y) \in R$ if and only if $xy \ge 0$. Justify your answers. [4]
+
+1. b) By using mathematical induction prove that the given equation is true for all positive integers. [6] [CO2]
+$1 \times 2 + 3 \times 4 + 5 \times 6 + \dots + (2n - 1) \times 2n = n(n + 1)(4n - 1)/3$
+
+2. a) Prove whether the following graphs G and G' are Isomorphic or not. [5] [CO3]
+[Figure: Two graphs labeled Graph G and Graph G'. Graph G is a heptagon with vertices A, B, E, G, F, C and an internal node D connected to A, C, E, G. Graph G' is a 6-node perimeter graph labeled 1, 2, 3, 7, 6, 5 with internal node 4 connected to 1, 3, 5, 7, and additional internal cross-edges.]
+
+2. b) Apply the concept of Dijkstra's algorithm to find the shortest path from Node 1 to Node 8. [5]
+[Figure: A weighted undirected graph with nodes numbered 1 through 8. Edges and weights: (1,7)=2, (1,3)=11, (7,4)=3, (7,3)=1, (7,6)=17, (7,5)=3, (3,5)=12, (3,2)=9, (4,6)=3, (4,5)=2, (6,5)=6, (6,2)=1, (6,8)=2, (2,8)=15.]
+
+3. a) Find out if the graph below is Eulerian or Hamiltonian or both. If so, write the sequence of vertices of an Eulerian circuit and/or Hamiltonian cycle. If not, explain why it isn't Eulerian or Hamiltonian. [4] [CO3]
+
+[Figure: Graph with 6 vertices labeled a, b, c, d, e, f and interconnected edges]
+
+3. b) Justify whether each of the following graphs are Bipartite or not. If Bipartite, redraw the graph identifying the partite sets. If not, explain why they are not Bipartite. [6]
+
+[Figure: Graph A with vertices labeled a, b, c, d, e, f, g, h, i, j]
+
+Graph: A
+
+[Figure: Graph B with vertices labeled r, s, t, u, v, w, x, y, z]
+
+Graph: B
+
+4. a) Apply Prim's algorithm on the following graph starting at Node A to construct a Minimum Spanning Tree (MST) indicating the order in which edges are added to form the tree, and find the weight of the tree. [7] [CO3]
+
+[Figure: Weighted connected graph with nodes A, B, C, D, E, F, G, H, J and edge weights]
+
+4. b) Draw Graph A from the following adjacency matrix. [3]
+
+$$A = \begin{pmatrix} 0 & 2 & 3 & 0 & 0 \\ 2 & 0 & 15 & 2 & 0 \\ 3 & 15 & 0 & 0 & 13 \\ 0 & 2 & 0 & 0 & 9 \\ 0 & 0 & 13 & 9 & 0 \end{pmatrix}$$

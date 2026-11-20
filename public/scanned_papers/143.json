@@ -1,0 +1,147 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Examination, Summer 2026",
+    "courseCode": "CSE221",
+    "courseTitle": "Object Oriented Programming",
+    "sectionsAndTeachers": "Level: 2 Term: 1 Batch: 68",
+    "time": "02:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "What is a Java Collection? Mention two advantages of using the Java Collections Framework.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "What is a Map? Explain the meaning of key-value pair with one example.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Explain why ArrayList is suitable for maintaining an ordered list of student records. Mention whether it allows duplicate elements.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "A Vehicle Service Center manages maintenance tasks for different types of vehicles, specifically Cars and Bikes. All vehicles must support two distinct tiers of maintenance: basic servicing (such as oil changes) and advanced servicing (such as engine tuning). To standardize operations, the system requires two interfaces: ServiceA containing the method basicService() and ServiceB containing the method advancedService(). Both Car and Bike classes must implement both interfaces to provide their respective service behavior.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Draw a UML class diagram representing the system design.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Implement a Java program that includes the interfaces and classes according to the specification. In your main method, instantiate one Car and one Bike object, and execute both service methods on each object.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "In an e-commerce system, a PaymentProcessor class needs to record transaction details for auditing. To do this, it uses a Logger object - but only briefly, inside a single method that calls Logger's method to write the log entry. The PaymentProcessor does not keep the Logger as one of its fields, and the Logger object is not created or stored beforehand; it is simply passed in and used at the moment it is needed, then discarded.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Relate which UML relationship exists between PaymentProcessor and Logger, illustrate UML Class diagram. Justify your answer.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Develop a Java code for both classes, showing how PaymentProcessor uses Logger inside a method to log a transaction.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Imagine you are developing the core payment module for an online food delivery application. When a user places an order, the application attempts to process the transaction by deducting the order total from the user's digital wallet balance. Before proceeding with the transaction, the payment module must check for two critical conditions: the payment amount must be strictly greater than zero, and the user's account must have sufficient funds to cover the purchase. If either condition fails, the system must immediately generate a specific runtime exception with an explanatory error message to halt invalid processing. Additionally, during this payment operation, a network socket connection to the bank's gateway server is opened. Because network resources are limited, the system must ensure that the connection to the gateway server is always closed and logged, whether the transaction finishes successfully, encounters a validation error, or experiences an unexpected failure.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Based on the scenario above, write a Java program containing a method processPayment(double balance, double amount) and a main method to simulate this process. Your code must explicitly handle input validation using the throw keyword and manage transaction flow and cleanup using try, catch, and finally blocks.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Explain the technical roles of throw and finally in your Java solution. Why is the finally block critical in this payment gateway scenario?",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

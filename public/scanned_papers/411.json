@@ -1,0 +1,92 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Mid Term Examination, Fall 2023",
+    "courseCode": "CSE112",
+    "courseTitle": "Computer Fundamentals",
+    "sectionsAndTeachers": "Level: 1 Term: 1 Batch: 65",
+    "time": "1 Hr 30 Min",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "What are the fundamental components and their interconnections in the basic organization of a computer system, and how does this organization contribute to the system's concept?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Compare impact and non-impact printers.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "You have just installed a new operating system on your computer and want to learn more about its features and functionality. Describe the difference between system software and application software. Give particular examples of each category and explain their functions in controlling and improving the computer's capabilities.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "How does fixed word-length memory addressing differ from variable word-length memory addressing, and what are the advantages and disadvantages of each approach in terms of memory utilization, and addressing flexibility within computer systems?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Perform the following number conversion:\ni. $(132)_4 = (? )_6$\nii. $(A7B)_{16} = (? )_8$",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "i. Unlike humans, computers do not perform subtraction directly; instead, they utilize an additive method. Now demonstrate this by subtracting $(-41)_{10}$ from $(80)_{10}$ using the additive approach.\nii. $(1010111)_2 \\div (110)_2$\niii. $(11010111)_2 \\times (1111)_2$",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "How will you represent $-29.55 \\times 2^{-3}$ in using IEEE 754 binary 32 bit format?",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

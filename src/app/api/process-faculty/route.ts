@@ -1,23 +1,33 @@
 import { NextResponse } from 'next/server';
 import * as xlsx from 'xlsx';
+import { verifyAdminRequest } from '@/lib/server-auth';
 
 /**
  * Faculty Excel Parser — Deterministic, header-aware.
- *
- * Supports any Excel/CSV layout that has a header row with columns like:
- *   Name | Initial | Designation | Department | Email | Phone
- * Column order doesn't matter — we detect by header keyword.
- *
- * Fallback: If no header row is found we use positional heuristics
- * (Initial = short uppercase-only cell, Name = longer text, etc.)
+ * Protected by Admin Authentication and strict file size/extension validation.
  */
 export async function POST(request: Request) {
+  // 1. Enforce Admin Authentication
+  const authCheck = await verifyAdminRequest(request);
+  if (!authCheck.authorized) {
+    return authCheck.response;
+  }
+
   try {
     const formData = await request.formData();
     const file = formData.get('file') as File;
 
     if (!file) {
       return NextResponse.json({ error: 'No file uploaded' }, { status: 400 });
+    }
+
+    if (file.size > 15 * 1024 * 1024) {
+      return NextResponse.json({ error: 'Uploaded faculty document exceeds 15MB limit.' }, { status: 413 });
+    }
+
+    const fileName = file.name.toLowerCase();
+    if (!fileName.endsWith('.xlsx') && !fileName.endsWith('.xls') && !fileName.endsWith('.csv')) {
+      return NextResponse.json({ error: 'Invalid file format. Only Excel (.xlsx, .xls) and CSV spreadsheets are accepted.' }, { status: 400 });
     }
 
     const buffer = await file.arrayBuffer();

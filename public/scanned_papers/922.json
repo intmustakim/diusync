@@ -1,0 +1,102 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Semester Examination, Spring 2025",
+    "courseCode": "MAT211",
+    "courseTitle": "Engineering Mathematics",
+    "sectionsAndTeachers": "Level: 2 Term: 1 Batch: 66",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Solve the following higher order ODE: $x^3 \\frac{d^3y}{dx^3} + 4x^2 \\frac{d^2y}{dx^2} - 8x \\frac{dy}{dx} + 8y = x$",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Solve the following higher order ODE: $\\frac{d^3y}{dx^3} - \\frac{d^2y}{dx^2} - 4\\frac{dy}{dx} + 4y = e^{2x} + e^{-x}$.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Simplify the following expression: $\\mathcal{L} \\left\\{ t^{3/2} + 10t^3 + 2e^{-5t} - 7\\cos 4t + 9\\sin 9t \\right\\}$.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Simplify the following expression: $\\mathcal{L} \\left\\{ 4e^{3t} t \\cos^2 2t \\right\\}$.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Apply the Convolution theorem to calculate the expression: $\\mathcal{L}^{-1} \\left\\{ \\frac{s}{(s-1)(s^2+1)} \\right\\}$.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Apply the Laplace transformation technique to solve the following higher order ODE: $Y''(t) + 4Y(t) = 8te^{2t}, Y(0) = 2, Y'(0) = -3$.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Construct the Finite Fourier Cosine transformation $f_c(n)$ of the following function: $F(x) = 3x + e^{4x}, 0 < x < \\pi$.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Develop the Fourier Sine series of the given function: $F(x) = \\cos x; 0 < x < \\pi$.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computing and Information System",
+    "examTitle": "Final Examination, Summer-2025",
+    "courseCode": "CIS121",
+    "courseTitle": "Introduction to Industry 4.0",
+    "sectionsAndTeachers": "Level: 1 Term: 1",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Write the output of the following codes: a) def sum_numbers(n): total = 0 for i in range(1, n+1): total += i return total result = sum_numbers(5) print(result)",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "b) marks = {'Rakib': 85, 'Aman': 90, 'Samia': 78} for name in marks: marks[name] += 5 print(marks)",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "i",
+          "text": "Two lists are defined in Python as follows: names → [\"Smartphone\", \"Earphones\", \"Backpack\", \"Water Bottle\", \"Headphones\"] shopping_amount → [12000, 1500, 8000, 400, 9000]",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "ii",
+          "text": "Apply the following discount policy: Total ≥ 15,000 BDT → 25% discount, Total 10,000-14,999 BDT → 15% discount, Total 7,500-9,999 BDT → 10% discount, Total 5,000-7,499 BDT → 5% discount, Total < 5,000 BDT → No discount",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Write a Python program to implement the above-mentioned online shopping discount policy.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CLO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Remove items from both lists mentioned in (i) that have no discount and print the updated lists.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Differentiate between Python list and tuple.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Create a Pandas DataFrame using the following student data: Jersey_No: [75, 28, 15, 30, 90], Name: [\"Shakib Al Hasan\", \"Tamim Iqbal\", \"Mushfiqur Rahim\", \"Mahmudullah\", \"Mustafizur Rahman\"], Role: [\"All-Rounder\", \"Batsman\", \"Wicket-Keeper\", \"All-Rounder\", \"Bowler\"], Matches: [240, 220, 230, 200, 100], Runs: [6600, 7800, 6200, 4500, 250], Average: [37.5, 36.2, 34.8, 32.1, 18.3]",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO3",
+          "hasFigure": true,
+          "figureDescription": "Table containing student data with columns Jersey_No, Name, Role, Matches, Runs, and Average."
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Write Python code to create & display the DataFrame.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "How can we use arrays in NumPy? Explain with an example.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "A smart agriculture startup named \"AgriSense\" wants to monitor its farmland using sensors that measure soil moisture, temperature, humidity, sunlight, and pH levels. The collected data is sent to a centralized system where it is stored, processed, and analyzed to provide real-time insights for irrigation, fertilization, and crop management. Farmers can access this information through a web or mobile platform, receiving alerts, dashboards, and notifications about soil conditions, weather forecasts, and crop health. By combining the data-gathering sensors with the centralized management system, AgriSense can make better decisions for crop scheduling, resource optimization, and farm operations. This approach reduces manual monitoring, improves crop yield, optimizes resource use, and enables scaling across multiple farms while keeping sensitive data secure, creating a smart and efficient farming ecosystem.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Recommend a technology for AgriSense to manage farmland data remotely and explain its benefits.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Suggest a suitable technology to collect and transmit farmland data and describe its use.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "c",
+          "text": "Propose how both technologies can assist in making better decisions for crop and farm management.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

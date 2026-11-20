@@ -1,0 +1,82 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Not specified",
+    "department": "Not specified",
+    "examTitle": "Class Test No.: 01",
+    "courseCode": "MAT102",
+    "courseTitle": "Mathematics II",
+    "sectionsAndTeachers": "Section: 47_E, Signature of the Course Teacher: SST",
+    "time": "Not specified",
+    "marks": "Not specified",
+    "answerAll": "Answer the following questions",
+    "instructions": "Date: 27/09/26"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define Lower Triangular Matrix, Involuntary Matrix and Sparse Matrix with example.",
+          "displayMath": null,
+          "marks": "03",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "\"All inverse matrixes are singular square matrix\"- verify it.",
+          "displayMath": null,
+          "marks": "01",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Write down the condition for matrix addition and matrix multiplication.",
+          "displayMath": null,
+          "marks": "01",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Test the orthogonally of the following matrix, $B = $",
+          "displayMath": "\\begin{bmatrix} 1/3 & 2/3 & -2/3 \\\\ 2/3 & 1/3 & 2/3 \\\\ 2/3 & -2/3 & 1/3 \\end{bmatrix}",
+          "marks": "03",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Prove that $A = \\begin{bmatrix} 1 & -1 & 1 \\\\ 1 & 2 & -3 \\\\ 1 & 4 & 9 \\end{bmatrix}$ is invertible matrix.",
+          "displayMath": null,
+          "marks": "04",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Given that, $C = \\begin{bmatrix} 2 & 3 & 1 \\\\ 0 & 1 & 5 \\end{bmatrix}$ & $D = \\begin{bmatrix} 1 & 2 & -6 \\\\ 0 & -1 & 3 \\end{bmatrix}$. Find $3C - 4D = ?$",
+          "displayMath": null,
+          "marks": "03",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

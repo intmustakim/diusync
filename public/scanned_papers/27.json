@@ -1,0 +1,112 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Summer 2026",
+    "courseCode": "SE234",
+    "courseTitle": "Theory of Computing",
+    "sectionsAndTeachers": "Sections & Teachers: DDK (A-C), KRY (D, N-O), SHN (E-H), AMR (I-L), AAA (M)",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Demonstrate the regular language for the following expression and show one supported and one not supported string:",
+          "displayMath": "i. \\ 1^* (011)^* \\\\ ii. \\ (0+1)^* 1 (0+1) (0+1)",
+          "marks": "2+2=4",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Construct an $\\epsilon$-NFA equivalent to the following regular expression using the lemma method.",
+          "displayMath": "R = (0+1)^* + (01+10)^* ",
+          "marks": "6",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Construct a context-free grammar (CFG) for the following language:",
+          "displayMath": "L = \\{a^b c^m d^{n+m+1} \\mid n, m \\ge 0\\}",
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "Show the Leftmost derivation and then construct a Parse Tree for the string aabbabba using the following context-free grammar:",
+          "displayMath": "S \\to aB \\mid bA \\\\ A \\to a \\mid aS \\mid bAA \\\\ B \\to b \\mid bS \\mid aBB",
+          "marks": "3+3=6",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "e",
+          "text": "Consider the following context-free grammar: $S \\to AB \\mid C$, $A \\to aA \\mid a$, $B \\to aB \\mid b$, $C \\to aCb \\mid ab$. Examine whether it is ambiguous by considering the string aaaab.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Parse tree diagram showing two different derivations for the string."
+        },
+        {
+          "mainNum": "1",
+          "subNum": "f",
+          "text": "Construct a Pushdown Automata (PDA) that accepts the following language: $L = \\{wcw^R \\mid w \\in \\{a, b\\}^*\\}$, where $w^R$ denotes the reverse of $w$. Clearly show the state diagram and transition functions of the PDA.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "g",
+          "text": "For the PDA constructed in Question 1(f), trace the input string abbabcbabba by showing the current state, remaining input, and stack content after each transition.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Provide the formal definition of a Turing Machine as a 7-tuple and briefly explain each component.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-4 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Draw and label the basic components of a Turing Machine, and briefly describe the function of each component.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-4 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

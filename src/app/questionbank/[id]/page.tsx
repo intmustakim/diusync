@@ -55,8 +55,8 @@ export default function QuestionDetailPage({
   if (loading) {
     return (
       <div className="min-h-[70vh] flex flex-col items-center justify-center gap-3 text-muted-foreground">
-        <Loader2 className="w-8 h-8 animate-spin text-primary" />
-        <p className="text-sm font-semibold">Loading question paper...</p>
+        <Loader2 className="w-7 h-7 animate-spin text-foreground" />
+        <p className="text-xs font-semibold uppercase tracking-wider font-mono">Loading question paper...</p>
       </div>
     );
   }
@@ -64,15 +64,15 @@ export default function QuestionDetailPage({
   if (error || !question) {
     return (
       <div className="min-h-[60vh] flex flex-col items-center justify-center text-center p-6">
-        <h2 className="text-2xl font-bold text-foreground mb-2">Question paper not found</h2>
+        <h2 className="text-2xl font-bold font-display text-foreground mb-2">Question paper not found</h2>
         <p className="text-sm text-muted-foreground mb-6">
           The requested question paper may have been moved or is currently unavailable.
         </p>
         <Link
           href="/questionbank"
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-primary-foreground font-semibold text-sm"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-[8px] bg-foreground text-background font-semibold text-xs hover:opacity-90 transition-opacity"
         >
-          <ArrowLeft className="w-4 h-4" />
+          <ArrowLeft className="w-3.5 h-3.5" />
           <span>Back to Question Bank</span>
         </Link>
       </div>
@@ -80,14 +80,13 @@ export default function QuestionDetailPage({
   }
 
   return (
-    <div className="min-h-screen bg-background font-sans antialiased text-foreground">
-      <QuestionPaperViewer
-        question={question}
-        relatedExams={relatedExams}
-        initialSubmissionId={initialSubmissionId}
-        initialCopy={initialCopy}
-        initialCopyCode={initialCopyCode}
-      />
-    </div>
+    <QuestionPaperViewer
+      key={`${question.id}-${initialCopyCode || initialCopy || initialSubmissionId || "default"}`}
+      question={question}
+      relatedExams={relatedExams}
+      initialSubmissionId={initialSubmissionId}
+      initialCopy={initialCopy}
+      initialCopyCode={initialCopyCode}
+    />
   );
 }

@@ -39,6 +39,7 @@ export default function FacultyLoginPage() {
     try {
       setAuthState("loading");
       const provider = new GoogleAuthProvider();
+      provider.setCustomParameters({ prompt: "select_account" });
       const result = await signInWithPopup(auth, provider);
       
       if (result.user.email) {
@@ -57,6 +58,24 @@ export default function FacultyLoginPage() {
   const verifyFacultyEmail = async (email: string) => {
     setAuthState("verifying");
     try {
+      const user = auth.currentUser;
+      if (user) {
+        try {
+          const banSnap = await get(ref(db, `banned_users/${user.uid}`));
+          if (banSnap.exists() && (banSnap.val()?.banned === true || banSnap.val()?.status === "banned")) {
+            await signOut(auth).catch(() => {});
+            localStorage.removeItem("faculty_teacher_id");
+            sessionStorage.setItem("account_restricted", "true");
+            window.dispatchEvent(new CustomEvent("diu:account-restricted", { detail: { email } }));
+            setAuthState("denied");
+            setErrorMsg("We notice a abnormal activities on your account so that your account got restricted . Please contact admin to unrestrict it again .");
+            return;
+          }
+        } catch {
+          // Safe ignore if banned_users query fails
+        }
+      }
+
       // Fetch all teachers to find by email
       const teachersRef = ref(db, "teachers");
       const snapshot = await get(teachersRef);
@@ -94,87 +113,77 @@ export default function FacultyLoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-background flex flex-col pt-0">
-      <main className="flex-1 flex items-center justify-center p-6 relative overflow-hidden">
-        {/* Background elements */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/5 rounded-full blur-[100px] -z-10 pointer-events-none" />
-        
-        <div className="w-full max-w-4xl grid md:grid-cols-2 gap-8 items-center z-10">
+    <div className="min-h-screen w-full bg-[var(--bg)] flex flex-col items-center pt-0">
+      <main className="flex-1 w-full flex items-center justify-center p-4 sm:p-6">
+        <div className="w-full max-w-4xl grid md:grid-cols-2 gap-8 items-center">
           
           {/* Instructions Column */}
-          <div className="space-y-8 hidden md:block">
+          <div className="space-y-6 hidden md:block">
             <div>
-              <h1 className="text-4xl font-black text-foreground mb-4">
-                Faculty <span className="text-primary">Zone</span>
+              <span className="inline-block text-[11px] font-bold tracking-[0.14em] uppercase text-[var(--muted)] mb-2">
+                Faculty Portal
+              </span>
+              <h1 className="font-['Bricolage_Grotesque',sans-serif] text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--fg)] mb-3">
+                Faculty Zone
               </h1>
-              <p className="text-muted-foreground text-lg">
-                Manage your academic schedule, update your profile, and set your counseling hours efficiently.
+              <p className="text-[var(--muted)] text-sm sm:text-base leading-relaxed">
+                Manage your academic routine, update your faculty contact details, and set your student counseling hours.
               </p>
             </div>
 
-            <div className="space-y-6">
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
-                  <CalendarCheck className="w-6 h-6 text-primary" />
+            <div className="space-y-4">
+              <div className="flex items-start gap-3.5 p-3.5 rounded-[12px] border border-[var(--border)] bg-[var(--card)]">
+                <div className="w-10 h-10 rounded-[8px] bg-[var(--card-hover)] flex items-center justify-center shrink-0 border border-[var(--border)]">
+                  <CalendarCheck className="w-5 h-5 text-[var(--fg)]" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-foreground">Your Routine</h3>
-                  <p className="text-sm text-muted-foreground mt-1">View your personalized class schedule based on the master routine.</p>
+                  <h3 className="font-bold text-sm text-[var(--fg)]">Your Routine</h3>
+                  <p className="text-xs text-[var(--muted)] mt-0.5">View your personalized class schedule based on the live routine.</p>
                 </div>
               </div>
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
-                  <Clock className="w-6 h-6 text-primary" />
+              <div className="flex items-start gap-3.5 p-3.5 rounded-[12px] border border-[var(--border)] bg-[var(--card)]">
+                <div className="w-10 h-10 rounded-[8px] bg-[var(--card-hover)] flex items-center justify-center shrink-0 border border-[var(--border)]">
+                  <Clock className="w-5 h-5 text-[var(--fg)]" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-foreground">Counseling Hours</h3>
-                  <p className="text-sm text-muted-foreground mt-1">Set available time slots for student counseling directly from your dashboard.</p>
+                  <h3 className="font-bold text-sm text-[var(--fg)]">Counseling Hours</h3>
+                  <p className="text-xs text-[var(--muted)] mt-0.5">Set and publish open counseling slots directly for students.</p>
                 </div>
               </div>
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
-                  <User className="w-6 h-6 text-primary" />
+              <div className="flex items-start gap-3.5 p-3.5 rounded-[12px] border border-[var(--border)] bg-[var(--card)]">
+                <div className="w-10 h-10 rounded-[8px] bg-[var(--card-hover)] flex items-center justify-center shrink-0 border border-[var(--border)]">
+                  <User className="w-5 h-5 text-[var(--fg)]" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-foreground">Profile Management</h3>
-                  <p className="text-sm text-muted-foreground mt-1">Update your contact number and profile picture.</p>
+                  <h3 className="font-bold text-sm text-[var(--fg)]">Profile Management</h3>
+                  <p className="text-xs text-[var(--muted)] mt-0.5">Update your contact numbers and profile photo.</p>
                 </div>
               </div>
             </div>
           </div>
 
           {/* Login Card */}
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="bg-card border border-border/50 rounded-[24px] p-8 shadow-xl relative overflow-hidden"
-          >
+          <div className="bg-[var(--card)] border border-[var(--border)] rounded-[18px] p-6 sm:p-8 shadow-xs relative">
             <AnimatePresence mode="wait">
               
               {/* IDLE STATE */}
               {authState === "idle" && (
-                <motion.div
-                  key="idle"
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: 20 }}
-                  className="space-y-8"
-                >
+                <div key="idle" className="space-y-6">
                   <div className="text-center">
-                    <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                      <LogIn className="w-8 h-8 text-primary" />
+                    <div className="w-12 h-12 bg-[var(--card-hover)] rounded-full flex items-center justify-center mx-auto mb-3 border border-[var(--border)]">
+                      <LogIn className="w-5 h-5 text-[var(--fg)]" />
                     </div>
-                    <h2 className="text-2xl font-bold text-foreground">Sign In</h2>
-                    <p className="text-muted-foreground mt-2 text-sm">
+                    <h2 className="font-['Bricolage_Grotesque',sans-serif] text-xl font-bold text-[var(--fg)]">Faculty Sign In</h2>
+                    <p className="text-[var(--muted)] mt-1.5 text-xs sm:text-sm">
                       Please sign in with your official university email address to access the Faculty Zone.
                     </p>
                   </div>
 
                   <button
                     onClick={handleGoogleLogin}
-                    className="w-full flex items-center justify-center gap-3 bg-foreground text-background py-4 rounded-xl font-bold hover:bg-foreground/90 transition-colors"
+                    className="w-full flex items-center justify-center gap-3 bg-primary text-primary-foreground h-11 rounded-[8px] text-sm font-semibold hover:opacity-90 transition-opacity"
                   >
-                    <svg className="w-5 h-5" viewBox="0 0 24 24">
+                    <svg className="w-4 h-4" viewBox="0 0 24 24">
                       <path
                         fill="currentColor"
                         d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
@@ -194,66 +203,55 @@ export default function FacultyLoginPage() {
                     </svg>
                     Continue with Google
                   </button>
-                </motion.div>
+                  {errorMsg && (
+                    <p className="text-xs text-rose-500 text-center font-medium">{errorMsg}</p>
+                  )}
+                </div>
               )}
 
               {/* LOADING & VERIFYING STATE */}
               {(authState === "loading" || authState === "verifying") && (
-                <motion.div
+                <div
                   key="loading"
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.95 }}
-                  className="flex flex-col items-center justify-center py-12 space-y-6"
+                  className="flex flex-col items-center justify-center py-10 space-y-4"
                 >
-                  <div className="relative">
-                    <div className="w-16 h-16 border-4 border-primary/20 border-t-primary rounded-full animate-spin" />
-                    <div className="absolute inset-0 flex items-center justify-center">
-                      <div className="w-6 h-6 bg-primary rounded-full animate-pulse" />
-                    </div>
-                  </div>
+                  <div className="w-10 h-10 border-2 border-[var(--border)] border-t-[var(--fg)] rounded-full animate-spin" />
                   <div className="text-center">
-                    <h3 className="text-lg font-bold text-foreground">
-                      {authState === "loading" ? "Authenticating..." : "Verifying Faculty Status..."}
+                    <h3 className="text-sm font-bold text-[var(--fg)]">
+                      {authState === "loading" ? "Authenticating..." : "Verifying Faculty Profile..."}
                     </h3>
-                    <p className="text-muted-foreground text-sm mt-2">
+                    <p className="text-[var(--muted)] text-xs mt-1">
                       Please wait a moment.
                     </p>
                   </div>
-                </motion.div>
+                </div>
               )}
 
               {/* CONFIRM INITIAL STATE */}
               {authState === "confirm_initial" && matchedTeacher && (
-                <motion.div
-                  key="confirm"
-                  initial={{ opacity: 0, x: 20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -20 }}
-                  className="space-y-6 text-center"
-                >
-                  <div className="w-20 h-20 bg-green-500/10 rounded-full flex items-center justify-center mx-auto mb-2">
-                    <CheckCircle2 className="w-10 h-10 text-green-500" />
+                <div key="confirm" className="space-y-5 text-center">
+                  <div className="w-14 h-14 bg-emerald-500/10 rounded-full flex items-center justify-center mx-auto border border-emerald-500/20">
+                    <CheckCircle2 className="w-7 h-7 text-emerald-500" />
                   </div>
                   
                   <div>
-                    <h2 className="text-2xl font-bold text-foreground">Welcome, {matchedTeacher.name}!</h2>
-                    <p className="text-muted-foreground mt-2">
-                      We found your profile in the database. Please confirm your initial to proceed.
+                    <h2 className="font-['Bricolage_Grotesque',sans-serif] text-lg font-bold text-[var(--fg)]">Welcome, {matchedTeacher.name}!</h2>
+                    <p className="text-[var(--muted)] mt-1 text-xs">
+                      We found your profile in the directory. Please confirm your initial to proceed.
                     </p>
                   </div>
 
-                  <div className="bg-primary/5 border border-primary/20 rounded-xl p-6 my-6">
-                    <p className="text-sm text-muted-foreground uppercase tracking-widest font-bold mb-1">Your Initial</p>
-                    <p className="text-5xl font-black text-primary">{matchedTeacher.initial}</p>
+                  <div className="bg-[var(--card-hover)] border border-[var(--border)] rounded-[12px] p-5 my-4">
+                    <p className="text-[11px] text-[var(--muted)] uppercase tracking-widest font-bold mb-1">Your Initial</p>
+                    <p className="text-4xl font-black text-[var(--fg)]">{matchedTeacher.initial}</p>
                   </div>
 
                   <button
                     onClick={confirmAndProceed}
-                    className="w-full flex items-center justify-center gap-2 bg-primary text-primary-foreground py-4 rounded-xl font-bold hover:bg-primary/90 transition-colors group"
+                    className="w-full flex items-center justify-center gap-2 bg-primary text-primary-foreground h-11 rounded-[8px] text-sm font-semibold hover:opacity-90 transition-opacity group"
                   >
-                    Yes, proceed to Dashboard
-                    <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                    <span>Proceed to Dashboard</span>
+                    <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                   </button>
                   
                   <button
@@ -261,29 +259,23 @@ export default function FacultyLoginPage() {
                       signOut(auth);
                       setAuthState("idle");
                     }}
-                    className="text-muted-foreground text-sm hover:text-foreground mt-4 underline"
+                    className="text-[var(--muted)] text-xs hover:text-[var(--fg)] underline block w-full"
                   >
                     Not you? Sign out
                   </button>
-                </motion.div>
+                </div>
               )}
 
               {/* DENIED STATE */}
               {authState === "denied" && (
-                <motion.div
-                  key="denied"
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.95 }}
-                  className="space-y-6 text-center"
-                >
-                  <div className="w-20 h-20 bg-red-500/10 rounded-full flex items-center justify-center mx-auto mb-2">
-                    <XCircle className="w-10 h-10 text-red-500" />
+                <div key="denied" className="space-y-5 text-center">
+                  <div className="w-14 h-14 bg-rose-500/10 rounded-full flex items-center justify-center mx-auto border border-rose-500/20">
+                    <XCircle className="w-7 h-7 text-rose-500" />
                   </div>
                   
                   <div>
-                    <h2 className="text-2xl font-bold text-foreground">Access Denied</h2>
-                    <p className="text-muted-foreground mt-4 leading-relaxed">
+                    <h2 className="font-['Bricolage_Grotesque',sans-serif] text-lg font-bold text-[var(--fg)]">Access Denied</h2>
+                    <p className="text-[var(--muted)] mt-2 text-xs leading-relaxed">
                       Your email address was not found in our faculty database. <br />
                       If you are a faculty member, kindly contact the administrator to have your profile added.
                     </p>
@@ -293,9 +285,9 @@ export default function FacultyLoginPage() {
                     href="https://wa.me/mustakim.error"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full flex items-center justify-center gap-2 bg-[#25D366] text-white py-4 rounded-xl font-bold hover:bg-[#20bd5a] transition-colors mt-6"
+                    className="w-full flex items-center justify-center gap-2 bg-[#25D366] text-white h-11 rounded-[8px] text-sm font-semibold hover:opacity-90 transition-opacity"
                   >
-                    <Phone className="w-5 h-5" />
+                    <Phone className="w-4 h-4" />
                     Contact Admin on WhatsApp
                   </a>
 
@@ -305,14 +297,14 @@ export default function FacultyLoginPage() {
                       setAuthState("idle");
                       setErrorMsg("");
                     }}
-                    className="text-muted-foreground text-sm hover:text-foreground mt-4 underline block w-full"
+                    className="text-[var(--muted)] text-xs hover:text-[var(--fg)] underline block w-full"
                   >
                     Try another account
                   </button>
-                </motion.div>
+                </div>
               )}
             </AnimatePresence>
-          </motion.div>
+          </div>
         </div>
       </main>
     </div>

@@ -1,0 +1,132 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Final Examination Fall 2025",
+    "courseCode": "0512-1301",
+    "courseTitle": "Basic Biochemistry",
+    "sectionsAndTeachers": "Level: L-1, T-3, Section: 251 (A+B), Course Teacher Initials: DMI & AR",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": "Splitting any answer is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Explain the concept of amino acids and classify amino acids.",
+          "displayMath": null,
+          "marks": "3.0",
+          "clo": "CLO2, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Illustrate the structure of three essential amino acids and three basic amino acids.",
+          "displayMath": null,
+          "marks": "3.0",
+          "clo": "CLO2, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Discuss briefly the physical properties of amino acids.",
+          "displayMath": null,
+          "marks": "2.0",
+          "clo": "CLO2, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "State the term proteins. Elaborate the structure of proteins.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO2, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Discuss the N-terminus identification by Edman Degradation method.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO2, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Distinguish between the nucleoside and nucleotide. State the physiochemical properties of nucleic acids.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO2, PLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Discuss the double helical structure of DNA.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO2, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "What is RNA? Explain the different types of RNA.",
+          "displayMath": null,
+          "marks": "3.5",
+          "clo": "CLO2, PLO2, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Elaborate the functions of RNA. Explain the Denaturation and renaturation of nucleic acids.",
+          "displayMath": null,
+          "marks": "4.5",
+          "clo": "CLO2, PLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Define the term vitamins. Elaborate the Functions and importance of vitamins.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO4, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Classify hormones based on chemical structure. Explain how hormones work in the human body.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO4, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

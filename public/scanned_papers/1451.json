@@ -1,0 +1,72 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Quiz No: 03",
+    "courseCode": "CSE112",
+    "courseTitle": "Computer Fundamentals",
+    "sectionsAndTeachers": "Shared by Md. Oliul Islam Bappy",
+    "time": "50 minutes",
+    "marks": "15",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "The figures in the right margin indicate the full marks."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1",
+          "subNum": null,
+          "text": "You are developing a system for a local library to manage the book-borrowing process. The library allows users to borrow books for a specific duration (e.g., 14 days). The system should perform the following steps:\n1. Ask the user to input the book title and the days they want to borrow it.\n2. Check if the number of days entered is valid (i.e., greater than 0 but less than or equal to 30).\n3. If the number of days is valid:\n   - Display a message confirming the book borrowing along with the borrowing period.\n   - Ask if the user wants to borrow another book.\n4. If the number of days is not valid:\n   - Display an error message and ask the user to again enter the number of days.\n5. End the process when the user chooses not to borrow another book.\nCreate a flowchart that outlines the steps of the book borrowing process as described in the scenario.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": null,
+          "text": "You are asked to write an algorithm and corresponding pseudocode to simulate a basic ATM withdrawal system. The system should allow a user to input their PIN, check account balance, and withdraw money (only if sufficient balance exists). Now critically analyze and answer the following:",
+          "displayMath": null,
+          "marks": "9",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "1",
+          "text": "What are the key steps you would include in your algorithm to ensure both correctness and user security?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "2",
+          "text": "How would you design the pseudocode to handle incorrect PIN entries (with a limit of 3 attempts) and insufficient balance?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "3",
+          "text": "Could your pseudocode lead to any logical or runtime errors? Justify your answer.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

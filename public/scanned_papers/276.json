@@ -1,0 +1,92 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": null,
+    "examTitle": "Quiz - 01",
+    "courseCode": "0713-121",
+    "courseTitle": "Electrical Circuits II",
+    "sectionsAndTeachers": null,
+    "time": "15 Minutes",
+    "marks": "15",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1",
+          "subNum": null,
+          "text": "Calculate I of the following circuit.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Circuit diagram showing a 12V DC source, R1=2kΩ, R2=4kΩ, L2=3mH, C3=3.3μF, L3=4.7mH, R3=4kΩ."
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": null,
+          "text": "In a series RLC circuit, the source voltage is given by $v(t) = 20 \\cos(\\omega t)$, where $\\omega = 10^3 \\text{ rad/s}$, the resistance $R = 400 \\text{ } \\Omega$, the capacitance $C = 200 \\text{ } \\mu\\text{F}$. If the current flowing through the circuit is given by $i(t) = 35.58 \\cos(\\omega t - 44.64^\\circ) \\text{ mA}$, find the value of the inductance $(L)$.",
+          "displayMath": null,
+          "marks": "05",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "Q1",
+          "subNum": null,
+          "text": "Find the equivalent impedance of the following circuit.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Circuit diagram showing a bridge-like network with impedances $1-j\\Omega$, $1+j3\\Omega$, $1+j2\\Omega$, and $j5\\Omega$."
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": null,
+          "text": "In a series circuit containing a $100 \\text{ } \\Omega$ resistor and an unknown capacitor, the voltage across the resistor and the capacitor are equal in magnitude. If the frequency is $60 \\text{ Hz}$, calculate the capacitance $C$.",
+          "displayMath": null,
+          "marks": "05",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 3,
+      "questions": [
+        {
+          "mainNum": "Q1",
+          "subNum": null,
+          "text": "Determine the equivalent impedance of the following circuit, when $\\omega = 10^3 \\text{ rad/s}$.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Circuit diagram showing R1=2kΩ, R2=2kΩ, C1=1nF, L1=4.7mH, L2=1μH, C2=3.3μF."
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": null,
+          "text": "A branch has $Z_1 = 10 + j10 \\text{ } \\Omega$. If you want to add a parallel capacitor $X_c$ such that the total impedance is purely real, what must be the value of $X_c$?",
+          "displayMath": null,
+          "marks": "05",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

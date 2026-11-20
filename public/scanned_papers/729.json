@@ -1,0 +1,62 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Mid Term Examination, Spring-2026",
+    "courseCode": "BNS 101",
+    "courseTitle": "Bangladesh Studies",
+    "sectionsAndTeachers": "Batch: 47, Teachers: DEH (A-D) & DMR (EFG)",
+    "time": "1.30 Hours",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Explore the Strengths, Weaknesses, Opportunities, and Threats of Bangladesh's geographical location applying SWOT technique.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-1 L-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Illustrate cultural identities of the people of Bangladesh in line with religion, ethnicity and nationality.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-1 L-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Explain the fundamental principles of Bangladesh foreign policy and the dilemma between humanity and security on the Rohingya issue.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CLO-2 L-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Explore the key shortcomings of the constitution of Bangladesh along with your suggestion to improve the quality of Bangladesh constitution.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-1 L-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

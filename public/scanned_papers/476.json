@@ -1,0 +1,187 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Final Examination, Spring-2025",
+    "courseCode": "0714-221",
+    "courseTitle": "Electronics II",
+    "sectionsAndTeachers": "Section: A,B,C,D | Level-Term: L2-T2 | Teacher's Initial: SR",
+    "time": "2.00 Hours",
+    "marks": "40",
+    "answerAll": "Answer all the following questions",
+    "instructions": "[Notes: Answer all the following questions]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1",
+          "subNum": null,
+          "text": "A series-tuned antenna circuit consists of a variable capacitor (40 pF to 360 pF) and a 240-µH antenna coil that has a dc resistance of 12 Ω.",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "CO-3 C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1",
+          "subNum": "a",
+          "text": "Find the frequency range of radio signals to which the radio is tunable.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1",
+          "subNum": "b",
+          "text": "Determine the value of Quality Factor, $Q$ at each end of the frequency range.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "i",
+          "text": "In a certain application, a simple RC lowpass filter needed to design to reduce high frequency noise. If the desired corner frequency is 20 kHz and $C= 0.5 \\mu F$, find the value of $R$.",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "CO-3 C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "ii",
+          "text": "In an amplifier circuit, a simple RC highpass filter is needed to design to block the dc component while passing the time-varying component. If the desired rolloff frequency is 15 Hz and $C = 10 \\mu F$, find the value of $R$.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": "i",
+          "text": "An amplifier has a voltage amplification $A_v$ and a fraction $m_v$ of its output is feedback in opposition to the input. If $m_v=0.1$ and $A_v=200$, calculate the percentage change in the gain of the system if $A_v$ falls 5 db due to ageing.",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "CO-2 C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": "ii",
+          "text": "Explain how negative voltage feedback improve the gain stability, reduce non-linear distortion and improve frequency response of an amplifier.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4",
+          "subNum": "i",
+          "text": "State Barkhausen criterion and explain how a positive feedback amplifier can act as an Oscillator and show the essential components of a transistor oscillator.",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "CO-2 C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4",
+          "subNum": "ii",
+          "text": "The below fig. shows the negative voltage feedback amplifier. If the gain of the amplifier without feedback is $10^6$, find: (i) Feedback fraction (ii) overall voltage gain (iii) output voltage if input voltage is 1 mV.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Circuit diagram showing an op-amp with feedback resistors R1=2kΩ and R2=18kΩ."
+        },
+        {
+          "mainNum": "Q5",
+          "subNum": null,
+          "text": "Explain the circuit operation of Colpitt's Oscillator. Focus how feedback circuit can produce a phase shift of $180^0$ and show the frequency of oscillation and feedback fraction.",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "CO-3 C4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "Q6",
+          "subNum": null,
+          "text": "Design a Hartley oscillator to produce a sine wave of frequency 95 MHz, use Capacitors of LC tank circuit $C=12$ pF. And consider the feedback fraction $m_v=0.1$ (Find the parameter values and Draw the Complete Designed Circuit)",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "CO-3 C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q7",
+          "subNum": null,
+          "text": "A \"general\" first-order filter is shown in the below Fig.",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "CO-3 C4",
+          "hasFigure": true,
+          "figureDescription": "Circuit diagram of a general first-order filter using an op-amp."
+        },
+        {
+          "mainNum": "Q7",
+          "subNum": "a",
+          "text": "Show the transfer function of the Circuit. What kind of filter is it?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q7",
+          "subNum": "b",
+          "text": "What condition must be satisfied for the circuit to operate as a highpass filter?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q7",
+          "subNum": "c",
+          "text": "What condition must be satisfied for the circuit to operate as a lowpass filter?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q8",
+          "subNum": null,
+          "text": "Analyze and find the transfer function and pass band gain (as a function corner frequency of low pass and high pass filter) of the below filter circuit. What kind of filter is it?",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "CO-3 C4",
+          "hasFigure": true,
+          "figureDescription": "Circuit diagram showing a cascaded filter circuit."
+        }
+      ]
+    }
+  ]
+}

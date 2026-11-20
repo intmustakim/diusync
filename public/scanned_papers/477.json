@@ -1,0 +1,72 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Mid-term Examination, Fall 2025",
+    "courseCode": "SE 442/ SWE 412",
+    "courseTitle": "Management Information System",
+    "sectionsAndTeachers": "Level: 3 Term: 2 Section: 40 (A-H) Instructor: IM, NYK, AZ",
+    "time": "1:30 Hrs",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Illustrate an ERRC Grid for LinkedIn App.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO 1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Provide example of WBS and Kanban for any project of LinkedIn.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO 1, Level - 3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Outline Business Model Canvas for LinkedIn.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Lay out a digital dashboard (bar, line, waterfall, pie, tree map) with the relevant data from LinkedIn.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO 2, Level - 4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "If LinkedIn management decides to implement an Enterprise Resource Planning (ERP) system, Identify the Cost and ERP Life.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

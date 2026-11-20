@@ -1,0 +1,112 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Final Examination, Fall 2025",
+    "courseCode": "0541-111",
+    "courseTitle": "Differential and Integral Calculus",
+    "sectionsAndTeachers": "Section: A, B, C, D, E; Level-Term: L1-T1; Teacher's Initial: SDN, HRP, TRS",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "[Answer all the following questions sequentially]",
+    "instructions": "[The second right-most column indicates the Cos with the respective Bloom's level] [The right-most column indicates the assigned marks]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1.",
+          "subNum": "a",
+          "text": "Describe Euler's theorem on homogeneous function. If $u = \\frac{x}{y} + \\frac{y}{x} + \\frac{z}{x}$, then show that $x \\frac{\\partial u}{\\partial x} + y \\frac{\\partial u}{\\partial y} + z \\frac{\\partial u}{\\partial z} = 0$",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-1 (C2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1.",
+          "subNum": "b",
+          "text": "If $u = e^x (x \\cos y - y \\sin y)$ then show that $\\frac{\\partial^2 u}{\\partial x^2} + \\frac{\\partial^2 u}{\\partial y^2} = 0$.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-1 (C2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2.",
+          "subNum": "a",
+          "text": "Solve the following indefinite integrals: (i) $\\int e^{2x} \\cos 3x \\, dx$ (ii) $\\int \\frac{2x^2+x+1}{x^3+x} \\, dx$",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CO-2 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2.",
+          "subNum": "b",
+          "text": "Solve the following definite integrals: (i) $\\int_0^1 \\frac{\\ln(1+x)}{1+x^2} \\, dx$ (ii) $\\int_0^{\\frac{\\pi}{2}} \\frac{1}{a^2 \\cos^2 x + b^2 \\sin^2 x} \\, dx$",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CO-2 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3.",
+          "subNum": "a",
+          "text": "Compute the area bounded by the curves $y = x^2$ and $x = y^2$.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-3 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3.",
+          "subNum": "b",
+          "text": "A Capacitor has capacitance $C(t) = C_0(1 + \\beta t)$ and is driven by the voltage $v(t) = v_0 \\sin(\\omega t)$. The instantaneous current is $i(t) = C(t) \\frac{dv(t)}{dt} + v(t) \\frac{dC(t)}{dt}$. Compute the energy delivered to the capacitor, $W = \\int_0^{\\frac{\\pi}{\\omega}} v(t)i(t)dt$ when $C_0 = 1.0 \\times 10^{-6} F$, $\\beta = 0.1 s^{-1}$, $v_0 = 10V$ and $\\omega = 100 \\text{ rad/s}$.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-3 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3.",
+          "subNum": "c",
+          "text": "The Magnetic flux through a rectangular surface is given by $\\int_0^3 \\int_0^1 B_0 e^{-\\alpha x} y \\, dy dx$. Now, compute the magnetic flux if $B_0 = 0.1 \\, T$ and $\\alpha = 0.5 \\, m^{-1}$.",
+          "displayMath": "\\int_0^3 \\int_0^1 B_0 e^{-\\alpha x} y \\, dy dx",
+          "marks": "3",
+          "clo": "CO-3 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4.",
+          "subNum": "a",
+          "text": "Solve the integral $\\int_0^\\infty e^{-x} x^{\\frac{7}{3}} \\, dx$ if $\\Gamma(\\frac{1}{3}) = \\frac{27}{10}$.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO-2 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4.",
+          "subNum": "b",
+          "text": "Solve the integral $\\int_0^\\infty \\frac{x^3}{(1+x^2)^{\\frac{9}{2}}} \\, dx$",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-2 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

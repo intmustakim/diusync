@@ -1,0 +1,112 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Midterm Examination Fall 2026",
+    "courseCode": "0512-2107",
+    "courseTitle": "Metabolism",
+    "sectionsAndTeachers": "Level: L2, T1, Section: 253 (A+B), Course Teacher Initials: DMI & AR",
+    "time": "1 Hour 30 Minutes",
+    "marks": "25",
+    "answerAll": "Answer the Following Questions:",
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define metabolism and identify the major mechanisms involved in regulating metabolic pathways.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO1, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Compare anabolism and catabolism in terms of their purposes, energy requirements, and roles in cellular metabolism.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO1, PLO1, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Explain the pathway of glycolysis, identifying its intermediates, enzymes, and energy-producing steps.",
+          "displayMath": null,
+          "marks": "5.0",
+          "clo": "CLO3, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Evaluate the aerobic and anaerobic fates of pyruvate in terms of ATP production, and physiological significance.",
+          "displayMath": null,
+          "marks": "3.0",
+          "clo": "CLO1, PLO1, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Illustrate the TCA cycle, indicating its substrates, intermediates, enzymes, and products at each step.",
+          "displayMath": null,
+          "marks": "2.0",
+          "clo": "CLO3, PLO2, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Explain transamination with a suitable biochemical reaction, marking the substrates, products, and enzyme involved.",
+          "displayMath": null,
+          "marks": "2.0",
+          "clo": "CLO3, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Discuss the urea cycle, showing its major intermediates, enzymes, and the sequence of reactions.",
+          "displayMath": null,
+          "marks": "3.0",
+          "clo": "CLO3, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "What is lipid metabolism? Analyze the major pathways of lipid metabolism.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO1, PLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Elaborate the process of $\\beta$-oxidation, showing the sequence of reactions, enzymes, and products.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO3, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

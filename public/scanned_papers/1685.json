@@ -1,0 +1,72 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": null,
+    "examTitle": "Quiz Test 01",
+    "courseCode": "CIS133",
+    "courseTitle": "Web Development Essentials",
+    "sectionsAndTeachers": null,
+    "time": "40 mins",
+    "marks": "15",
+    "answerAll": "Answer ALL Questions:",
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "What is an HTML attribute? Give one example.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "What is an HTML element? Name its main parts.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Differentiate between block-level and inline elements.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Differentiate between IP address and Domain names.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "Write the complete HTML code to create a webpage that uses a table. The page must meet these requirements:\ni. Set the page title as \"My Profile\".\nii. Display the main heading \"My Profile\" using a heading tag.\niii. Insert an image (\"flower.png\"), where width=150, height=150.\niv. Create a nested list.\nv. Add a hyperlink to the website \"www.google.com\".",
+          "displayMath": null,
+          "marks": "6",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "A table layout containing an image of flowers on the left, and a 'My Profile' heading, 'My Hobbies' list (Reading -> Novels, Magazines), and 'Search the Web' link on the right."
+        }
+      ]
+    }
+  ]
+}

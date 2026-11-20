@@ -1,0 +1,102 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": null,
+    "examTitle": "Quiz 3",
+    "courseCode": "SE 442",
+    "courseTitle": "Management Information System",
+    "sectionsAndTeachers": "Batch: 40 | Section: H | Instructor: AZ",
+    "time": "30 Mins",
+    "marks": "15",
+    "answerAll": null,
+    "instructions": "Date: 10/12/2025"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Set Sun",
+          "subNum": null,
+          "text": "(ID's last digit is 0, 1, 2, 3, 4) Biman Bangladesh Airlines is the national flag carrier of Bangladesh, established in 1972 after the country's independence. It plays a major role in connecting Bangladesh with the rest of the world through domestic and international flights. Biman operates from its main hub at Hazrat Shahjalal International Airport in Dhaka, with additional operations from Chattogram and Sylhet. The airline flies to destinations in Asia, the Middle East, and Europe, serving millions of passengers every year. Its fleet includes modern aircraft such as the Boeing 787 Dreamliner, Boeing 777, and Boeing 737. Biman offers services like passenger flights, cargo transportation, Hajj flights, and special chartered flights. Over the years, the airline has worked to improve its safety, service quality, and efficiency. Biman Bangladesh Airlines holds a symbolic importance as it represents the country's identity, culture, and global presence in international aviation.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1",
+          "subNum": null,
+          "text": "Discover strategies how self paced e-learning online, and groups based e-learning asynchronous can support Biman Bangladesh Airlines users or employees",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": null,
+          "text": "Express with example for the followings as social media metrics for Biman Bangladesh Airlines. \n- Followers \n- Conversion Rate \n- Story Views \n- Traffic Referrals \n- Post Frequency",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": null,
+          "text": "Analyze how Biman Bangladesh Airlines could implement two types of e-commerce services – dropshipping and private labelling. You may think of new services that can be created in Biman Bangladesh Airlines.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Set Moon",
+          "subNum": null,
+          "text": "(ID's last digit is 5, 6, 7, 8, 9) Bangladesh Road Transport Corporation (BRTC) is a state-owned public transport agency responsible for providing safe and affordable bus and truck services across the country. Established in 1961, BRTC plays an important role in improving road transport, reducing traffic pressure, and supporting the mobility needs of millions of people. The corporation operates a wide range of services, including city buses, inter-district buses, and international routes to neighboring countries. BRTC also runs special services during emergencies, national events, and school or college transportation. Besides passenger transport, BRTC manages a large fleet of trucks that support government logistics and goods movement. It operates several training institutes to develop skilled drivers and mechanics, contributing to road safety and employment. As a government organization, BRTC aims to ensure reliable, comfortable, and accessible transportation for the people of Bangladesh.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1",
+          "subNum": null,
+          "text": "Discover strategies how self paced e-learning offline, and groups based e-learning synchronous can support BRTC users or employees",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": null,
+          "text": "Express with example for the followings as social media metrics for BRTC. \n- Engagement Rate \n- Hashtag Performance \n- Unfollows \n- Cost Per Click (CPC) \n- Event Attendance",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": null,
+          "text": "Analyze how BRTC could implement two types of e-commerce services – subscription model and white labelling. You may think of new services that can be created in BRTC.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

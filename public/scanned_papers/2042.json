@@ -1,0 +1,117 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Department of Innovation & Entrepreneurship",
+    "department": "Department of Innovation & Entrepreneurship",
+    "examTitle": "Midterm Exam, Fall 2026",
+    "courseCode": "0413-311",
+    "courseTitle": "Managing the Innovation",
+    "sectionsAndTeachers": "Section: 30 A, Teachers' Initial: MH",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": "Answer all questions.",
+    "instructions": "[CLO, L] marks indicated per question."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1",
+          "subNum": "a",
+          "text": "Many innovation initiatives fail, yet firms continue to invest in innovation. Explain two reasons why firms cannot afford to stop innovating.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, L2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1",
+          "subNum": "b",
+          "text": "Explain the difference between incremental innovation and radical innovation, with appropriate examples.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, L2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1",
+          "subNum": "c",
+          "text": "Explain how the Chain-Linked Model differs from the Linear Model of innovation.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, L2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1",
+          "subNum": "d",
+          "text": "Explain the concept of the National Innovation System (NIS) and identify two important actors within it.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, L2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1",
+          "subNum": "e",
+          "text": "Explain the difference between technology push and demand-pull approaches to innovation.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, L2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": null,
+          "text": "A Bangladeshi startup introduces an affordable solar-powered irrigation pump. Although farmers who have tried it report positive results, most farmers in nearby villages are reluctant to adopt it. Some are concerned about reliability, while others prefer to wait until more farmers start using it. Using Rogers' Diffusion of Innovations theory, analyze two factors that may explain the slow adoption and suggest how the startup could address them.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO2, L4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": null,
+          "text": "A Bangladeshi medical technology startup has developed a low-cost diagnostic device. It is considering two strategies: building its own manufacturing and distribution capabilities or collaborating with established manufacturers and healthcare organizations. Analyze two advantages of strategic alliances over independent expansion in this situation.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO2, L3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4",
+          "subNum": null,
+          "text": "A successful Bangladeshi consumer goods company has been operating for 20 years. Its management follows a highly centralized decision-making system. Employees rarely suggest new ideas because they fear criticism or punishment if an experiment fails. Recently, smaller competitors have introduced innovative products and started attracting the company's customers. The CEO realizes that the company needs to change its approach to innovation. Analyze three organizational barriers that may be limiting innovation in this company. Recommend two management practices that could help create a more innovative organization, and justify your recommendations.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CLO3, L4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "OR",
+          "subNum": null,
+          "text": "A Bangladeshi electronics manufacturer receives many new product ideas from its engineers and marketing team. However, there is no clear process for selecting ideas, testing prototypes, or deciding which projects deserve investment. As a result, some promising ideas are abandoned while resources are spent on projects with limited market potential. Analyze two weaknesses in the company's current approach. Explain how an Innovation Funnel or Stage-Gate process could help management improve project selection and implementation. Recommend one governance mechanism to ensure better innovation decisions.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CLO3, L4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

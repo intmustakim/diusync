@@ -1,0 +1,127 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Midterm Examination, Summer 2026",
+    "courseCode": "ECO426",
+    "courseTitle": "Engineering Economics",
+    "sectionsAndTeachers": "Level: L4 Term: T2 Batch: 64",
+    "time": "01:30 Hrs",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define Engineering Economics and Time Value of Money.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Calculate your income elasticity of demand as your income increases from $20,000 to $24,000 if (i) the price is $12 and (ii) the price is $16.",
+          "displayMath": "Price | Quantity Demanded (income= $20,000) | Quantity Demanded (income= $24,000)\n--- | --- | ---\n$8 | 40 Pizza | 50 Pizza\n10 | 32 Pizza | 45 Pizza\n12 | 24 Pizza | 30 Pizza\n14 | 16 Pizza | 20 Pizza\n16 | 8 Pizza | 12 Pizza",
+          "marks": "3",
+          "clo": "CO2",
+          "hasFigure": true,
+          "figureDescription": "Table showing price and quantity demanded at two different income levels."
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Bangladesh's digital economy is experiencing rapid growth. As a CSE graduate planning to launch a tech startup: Compare the Free Price Mechanism and the Controlled Price System. Which mechanism would be more appropriate for your startup ecosystem in Bangladesh and justify.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "State the Law of Diminishing Marginal Utility and explains its relevance to a software engineers who uses a productivity tool for multiple hours a day.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Briefly explain the concept of Marginal Rate of Substitution (MRS) in the IC Curve. Why two ICs can never intersect? Briefly explain with graph.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "A student has a monthly budget of BDT 1,200 to spend on two goods: mobile data packages (Price = BDT 200 each) and online course subscriptions (Price = BDT 300 each). i. Write the equation of the budget constraint and demonstrate in the graph. ii. What are the maximum affordable units for mobile data and online course subscriptions separately).",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Distinguish between Short-Run and Long-Run production function.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "A Dhaka-based IT startup has a fixed server infrastructure (K = 10 units). The table below shows the total output (number of apps deployed per month) as more developers are hired. Identify the Rational Region of Production for the Dhaka-based IT Startup and explain why this rational firm should operate in that region. Present with schedule and graph.",
+          "displayMath": "Labor (Developers) | Total Product (Apps Deployed per Month)\n--- | ---\n0 | 0\n1 | 30\n2 | 70\n3 | 120\n4 | 120\n5 | 160\n6 | 185\n7 | 195",
+          "marks": "3",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "Table showing labor input and total output."
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Explain in the light of Brook's Law which type of input (Fixed vs. Variable) a software developer represents in a software company?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "A software solutions company currently uses: Determine the type of Returns to Scale at each stage (IRS, CRS, or DRS) by comparing the proportional change in inputs to the proportional change in output. Show your calculations.",
+          "displayMath": "Developers (Labor) | Servers (Capital) | Output (Units)\n--- | --- | ---\n2 | 2 | 100\n4 | 4 | 250\n6 | 6 | 350\n8 | 8 | 400",
+          "marks": "3",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "Table showing labor, capital, and output."
+        }
+      ]
+    }
+  ]
+}

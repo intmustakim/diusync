@@ -1,0 +1,77 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Examination, Summer 2025",
+    "courseCode": "CSE325",
+    "courseTitle": "Data Mining and Machine Learning",
+    "sectionsAndTeachers": "Level: 3 Term: 3 Batch: 63",
+    "time": "02:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Organize the table based on the given data. Which algorithm is suitable for analyzing this dataset, and why? Explain your reasoning with Examples.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Find all possible 3-itemset association rules (meeting the same minimum thresholds of support and confidence) that can be generated from these transactions. Additionally, Analyze and interpret the rule {Bread, Eggs} ⇒ {Milk} in comparison with the other strong rules to provide meaningful business insights for inventory planning and promotional offers. Min Support = 20% and Min confidence = 60%",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Analyze the suitability of K-Means clustering for the given patient dataset. Based on its limitations, identify and justify one alternative unsupervised learning method that could better group patients by health risk.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Apply the K-Means clustering technique to cluster the patients based on BMI and blood pressure. Use the results to assign each patient to a group. (K=2)",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "Draw the Neural Network, and Apply forward propagation on the given data using the provided weights. Calculate the final outputs and find the Mean Squared Error. Show each step of the calculations clearly.",
+          "displayMath": "X = [[0.5, 0.9], [0.8, 0.1]] \\quad Y = [[0.60], [0.15]]",
+          "marks": "10",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

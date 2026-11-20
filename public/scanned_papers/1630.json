@@ -1,0 +1,52 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": "Dept. of CIS",
+    "examTitle": null,
+    "courseCode": "CIS133",
+    "courseTitle": null,
+    "sectionsAndTeachers": "Section – 23C",
+    "time": null,
+    "marks": null,
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Explain the CSS Box Model with a neat diagram. Describe the purpose of content, padding, border, and margin.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Compare Flexbox and CSS Grid. Analyze which layout technique is more suitable for designing a photo gallery and justify your answer.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "A company wants to design a responsive navigation bar for its website. Create the HTML and CSS code to meet the following requirements:\n- The navigation bar background should be dark blue.\n- The menu items (Home, About, Services, Contact) should be white.\n- The menu items should be displayed horizontally using CSS Flexbox.\n- When the user hovers over a menu item, its background color should change to black.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

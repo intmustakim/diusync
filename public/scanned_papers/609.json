@@ -1,0 +1,117 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Spring 2026",
+    "courseCode": "SE234",
+    "courseTitle": "Theory of Computing",
+    "sectionsAndTeachers": "Sections & Teachers: FJT(A-D), TM(E), FBR (F-J)",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Demonstrate the regular language for the following expression and show one supported and one not supported string: $(0+1)(0+1)^*1(0+1)(0+1)$",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Discover Regular Expression for the following languages over {0,1}\ni. $L=\\{w|w$ starts with 0 and has odd length or ends with 1 and has even length\\}\nii. $L=\\{w|w$ has exactly one occurrence of 0\\}",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Apply state elimination method to discover the Regular expression from the following DFA",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "A DFA with states q0, q1, q2. q0 is start state. q1 is final state. Transitions: q0->q1 on 'a', q0->q2 on 'b', q1->q1 on 'a,b', q2->q2 on 'a,b'."
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "Construct context free grammars to accept the following languages.\ni) $L=\\{w|w$ is a binary string such that the number of 0's in w is divisible by 3\\}\nii) $L=\\{w|w$ is a odd length palindrome over the alphabet {x,y}\\}",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "e",
+          "text": "Given the grammar:\n$S \\rightarrow aB | bA$\n$A \\rightarrow a | aS | bAA$\n$B \\rightarrow b | bS | aBB$\n\ni. Construct a Parse tree by showing LMD for the string aabbabba following the above CFG grammar.\nii. Prove that the grammar is ambiguous or not?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "f",
+          "text": "Illustrate a Non deterministic finite automata for the following regular expression by using the Lemma method.\n$((a+b)(c+d)^*) + (a^*bc^*)$",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "g",
+          "text": "Context-free grammar for the Language L\n$S \\rightarrow AB$\n$A \\rightarrow aAb | ab$\n$B \\rightarrow cBd | cd$\nConstruct a Pushdown Automaton (PDA) that recognizes the language L.\nSpecify the transition functions of the PDA.\nDemonstrate how the PDA processes the input string aaabbbccdd, showing the sequence of transitions including stack operation.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Picture a Turing Machine graphically over $\\Sigma = \\{a,b\\}$ for the language, $L=\\{a^n b^n | n \\ge 1\\}$",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-4 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Turing machines are abstract computational models used to determine which problems can be solved algorithmically. Describe the working principle of a Turing machine in detail, including its components and step-by-step execution process.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

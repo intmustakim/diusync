@@ -1,0 +1,67 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Summer 26",
+    "courseCode": "SE216",
+    "courseTitle": "Object Oriented Programming",
+    "sectionsAndTeachers": "Sections & Teachers: UKD(A,B,C), RJM(D,E,H), MBH(F), MSN(G), AJE(I), MIH(J)",
+    "time": "1 Hour 30 Mins",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Convert the below JAVA Code to the appropriate Class Diagram.\npublic class Movie {\nprotected String title;\nvoid showMovie() {\nSystem.out.println(\"Movie: \" + title);\n}}\npublic class Horror extends Movie {\nvoid showMovie() {\nSystem.out.println(\"Horror Movie: \" + title);\n}\nprotected void showHorror() {\nSystem.out.println(\"Scare Level: Goosebumps \");\n}}\npublic class Thriller extends Movie {\nString suspenseLevel;\npublic void showThriller() {\nSystem.out.println(\"Suspense Level: \" + suspenseLevel);\n}}\npublic class SupernaturalHorror extends Horror {\nString ghostType;\nprotected void showHorror() {\nSystem.out.println(\"Supernatural Horror Level: creepy\");\n}}\npublic class PhysicalHorror extends SupernaturalHorror {\nprivate String injuryType;\npublic void showInjury() {\nSystem.out.println(\"Physical Injury: \" + injuryType);\n}}",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "A university is developing an employee management program. The system is divided into two packages named pack1 and pack2. Rewrite & design the classes using correct access modifiers.\nPackage 1: pack1 holds class Employee\n1. Class level: The class should be accessible from other packages.\n2. Variables:\n• name: accessible only inside the same package\n• salary: accessible within the same package and in subclasses outside the package\n• id: should be fully hidden and only accessible inside the class\n• university: accessible from everywhere\n3. Method: showDetails(): display all employee information and be accessible from other packages.\nPackage 2: pack2 holds class Main\nTasks: Inside the Main class\n• Create an object(non-parameterized) of Employee named spy\n• Try to access all variables directly: variables (name, salary, id, university)\n• Call showDetails() method\nObserve and write:\n• which ones are accessible from the class Main\n• which ones give error\n• why they are not accessible",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Compute the output of the following code:\npublic class Argentina {\nint score = 3;\nint bonus;\nstatic double rating = 10.5;\npublic Argentina() {\nSystem.out.println(\"3 world cups\");\n}\npublic Argentina(int x) {}\npublic void matchStart() {\nrating = 15.5;\nscore = 6;\nSystem.out.println(\"Score: \" + score);\nSystem.out.println(\"Rating: \" + rating);\n}\npublic void playGame() {\nint bonus= 50;\nSystem.out.println(\"Bonus Points: \" + bonus);\nSystem.out.println(\"Score: \" + score);\nrating= 20.0;\n}\npublic void showStats() {\nSystem.out.println(\"Score \" + score);\nSystem.out.println(\"Bonus \" + bonus);\nSystem.out.println(\"Rating: \" + rating);\n}\npublic static void main(String[] args) {\nArgentina p1 = new Argentina();\nArgentina p2 = new Argentina(4);\np2.matchStart();\np1.playGame();\np1.matchStart();\np2.showStats(); }}",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Observe the given code below to write a Player & StarPlayer class (Design class) to get the output as shown. Here, you have to deal with Upcasting, constructor overloading and method overloading, Inheritance. // Rewrite your design codes here:\nDriver Code:\npublic class Main {\npublic static void main(String[] args) {\nPlayer p1 = new Player(\"Messi\", \"Playmaker\");\nPlayer p2 = new Player();\nStarPlayer p3 = new StarPlayer(\"Neymar\");\np1.showInfo();\np2.showInfo();\np3.showInfo();\np1.updateStats(7);\np2.updateStats(5);\np3.updateStats(\"Neymar\", \"Winger\");\np1.updateStats(\"Captain\");\np1.Skill();\np3.specialSkill();\n}}\nExpected Output:\nMessi is the star player\nUnknown Star Player\nNeymar is the star player\nMessi scored 7 goals\nUnknown Player scored 5 goals\nNeymar played as winger\nMessi played as captain\nA Magical dribbler\nA Clinical Finisher",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

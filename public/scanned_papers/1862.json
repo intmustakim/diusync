@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Agriculture Sciences",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Mid-term Examination, Fall 2026",
+    "courseCode": "0817-2105",
+    "courseTitle": "Plant Pathology-I (Fundamentals of Plant Pathology)",
+    "sectionsAndTeachers": "Level and Term: 2-1, Section: 253 (A, B & C), Teacher Initial: SI",
+    "time": "1 hour and 30 minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": "Split answering is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define plant pathology, plant disease, pathogen and saprophyte?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO1 C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Explain the major categories of plant diseases based on their symptoms with proper example.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2, PLO2 C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "List the major stages of disease development?",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CLO1, PLO1 C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Illustrate the theory of Koch's Postulates with diagram.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO1, PLO1 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Explain the criteria of the egg fungi.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO2 C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Write down the comparisons between Pythium and Phytophthora.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO2 C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "State the Major Characteristics of Zygomycotina fungi.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO1 C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Draw and describe sexual reproduction of Rhizopus fungi.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO2 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Analyze the beneficial and harmful economic impacts of Mucor fungi, using suitable examples.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO2 C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Apply the classification of plant diseases based on spread, including suitable examples.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2, PLO2 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

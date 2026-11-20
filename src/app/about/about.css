@@ -1,0 +1,230 @@
+/* ============================================================== */
+/* DEDICATED SCOPED STYLES: DIU Sync – About.html */
+/* Scoped under: .about-page */
+/* ============================================================== */
+
+/* about page */
+.about-page .ph {
+padding:15px 0 0
+}
+
+.about-page .ph h1 {
+font-family:"Bricolage Grotesque",Geist,sans-serif;font-weight:800;font-size:clamp(38px,8.5vw,80px);line-height:1;letter-spacing:-.045em;margin:16px 0 0
+}
+
+.about-page .ph h1 span {
+display:block
+}
+.about-page .ph h1 span+span {
+color:var(--mut)
+}
+
+.about-page .ph p {
+color:var(--mut);margin-top:18px;max-width:58ch;font-size:16.5px
+}
+
+.about-page .ey {
+display:inline-flex;align-items:center;gap:8px;color:var(--mut);font-size:14px
+}
+
+.about-page .ey i {
+width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 20%,transparent)
+}
+
+.about-page .sec {
+padding-top:80px
+}
+
+.about-page .sh {
+max-width:680px;margin-bottom:28px
+}
+.about-page .sh .ey {
+margin-bottom:12px
+}
+.about-page .sh p {
+color:var(--mut);margin-top:12px;max-width:58ch
+}
+
+.about-page .g3 {
+display:grid;gap:12px
+}
+
+.about-page .cd {
+padding:22px;border:1px solid var(--bd);border-radius:18px;background:var(--card)
+}
+
+.about-page .cd .ic, .about-page .gu .ic {
+width:44px;height:44px;border-radius:12px;background:var(--sub);display:grid;place-items:center;flex:none
+}
+
+.about-page .cd .ic {
+margin-bottom:22px
+}
+
+.about-page .cd h3 {
+font-size:18px;font-weight:600;letter-spacing:-.02em;margin-bottom:6px
+}
+.about-page .cd p {
+color:var(--mut);font-size:14px
+}
+
+.about-page .gl {
+display:grid;gap:28px
+}
+
+.about-page .toc {
+display:none
+}
+
+.about-page .gus {
+display:grid;gap:12px
+}
+
+.about-page .gu {
+padding:22px;border:1px solid var(--bd);border-radius:18px;background:var(--card);scroll-margin-top:80px
+}
+
+.about-page .gu .hd2 {
+display:flex;align-items:center;gap:14px
+}
+
+.about-page .gu h3 {
+font-size:19px;font-weight:600;letter-spacing:-.02em;line-height:1.25
+}
+
+.about-page .goal {
+margin-top:16px;padding:10px 14px;border-radius:10px;background:var(--sub);font-size:14px;color:var(--mut)
+}
+.about-page .goal b {
+color:var(--fg);font-weight:600
+}
+
+.about-page .bl {
+list-style:none;padding:0;display:grid;gap:10px;margin-top:16px
+}
+
+.about-page .bl li {
+position:relative;padding-left:18px;font-size:14.5px;line-height:1.55;color:var(--mut)
+}
+
+.about-page .bl li:before {
+content:"";position:absolute;left:3px;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--mut)
+}
+
+.about-page .bl b {
+color:var(--fg);font-weight:600
+}
+
+.about-page .cm {
+display:grid;gap:28px;padding:28px;border:1px solid var(--bd);border-radius:20px;background:var(--sub);align-items:center
+}
+
+.about-page .cm h2 {
+margin:12px 0 12px
+}
+.about-page .cm p {
+color:var(--mut);max-width:52ch
+}
+
+.about-page .rg {
+display:flex;flex-direction:column;gap:18px;align-items:flex-start
+}
+
+.about-page .stk {
+display:flex
+}
+.about-page .stk span {
+width:48px;height:48px;border-radius:50%;margin-left:-12px;border:3px solid var(--sub);background:var(--card);display:grid;place-items:center;font:800 15px "Bricolage Grotesque",Geist,sans-serif;letter-spacing:-.02em;outline:1px solid var(--bd)
+}
+.about-page .stk span:first-child {
+margin-left:0
+}
+
+.about-page .sp2 {
+margin-top:12px;padding:28px;border:1px solid var(--bd);border-radius:20px;background:var(--card)
+}
+
+.about-page .sp2 .hd2 {
+display:flex;align-items:center;gap:14px;margin-bottom:16px
+}
+
+.about-page .sp2 .ic {
+width:44px;height:44px;border-radius:12px;background:var(--sub);display:grid;place-items:center;flex:none
+}
+
+.about-page .sp2 h3 {
+font-size:22px;letter-spacing:-.025em;font-weight:600;line-height:1.2
+}
+.about-page .sp2 small {
+display:block;color:var(--mut);font-size:13.5px;margin-top:2px
+}
+
+.about-page .sp2 p {
+color:var(--mut);font-size:14.5px;max-width:70ch
+}
+
+.about-page .bt {
+display:flex;flex-wrap:wrap;gap:10px;margin-top:22px
+}
+.about-page .bt .btn {
+height:44px
+}
+
+.about-page .gt2 {
+margin-top:56px;padding-top:28px;border-top:1px solid var(--bd);text-align:center
+}
+.about-page .gt2 b {
+display:block;font-size:16px
+}
+.about-page .gt2 a {
+color:var(--mut);font-size:14px
+}
+.about-page .gt2 a:hover {
+color:var(--fg)
+}
+
+@media(min-width:700px){.about-page .g3 {
+grid-template-columns:repeat(3,1fr)
+}
+.about-page .cm {
+grid-template-columns:1fr auto;padding:40px;gap:40px
+}
+.about-page .rg {
+align-items:flex-end
+}
+.about-page .gu {
+padding:28px
+}
+.about-page .sp2 {
+padding:36px
+}
+}
+@media(min-width:900px){.about-page .gl {
+grid-template-columns:220px 1fr;gap:48px
+}
+.about-page .toc {
+display:block;position:sticky;top:88px;align-self:start
+}
+.about-page .toc h4 {
+font-size:13px;color:var(--mut);font-weight:500;margin-bottom:10px
+}
+.about-page .toc a {
+display:block;padding:7px 0 7px 14px;border-left:2px solid var(--bd);color:var(--mut);font-size:14px;transition:color .15s,border-color .15s
+}
+.about-page .toc a:hover {
+color:var(--fg)
+}
+.about-page .toc a.on {
+color:var(--fg);border-color:var(--fg);font-weight:500
+}
+.about-page .ph {
+padding-top:15px
+}
+.about-page .sec {
+padding-top:96px
+}
+}
+@media(prefers-reduced-motion:reduce){.about-page * {
+transition:none!important;scroll-behavior:auto!important
+}
+}

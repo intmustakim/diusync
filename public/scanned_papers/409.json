@@ -1,0 +1,127 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science and Engineering",
+    "examTitle": "Midterm Examination, Spring-2024",
+    "courseCode": "CSE445",
+    "courseTitle": "Natural Language Processing",
+    "sectionsAndTeachers": "Level: 4 Term: 1 Batch: 58",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Assume the given corpus: \"Walking is a good exercise. Mr. M. A. Sattar walks every morning. His email is sattar_143@diu.edu.bd\"",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Apply the following preprocessing techniques on the corpus and determine the final outcome.\ni) Remove punctuation and special character\nii) Tokenization\niii) Remove stopwords (determinant, auxiliary verbs)\niv) Lemmatization",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Construct a Regular Expression that can identify any email (email consists of any small letter, number and special character like \"_\", \".\" and \"@\").",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Apply the Hidden Markov model to find out the Emission and Transition Probabilities considering the corpus below:\n1. Sandy <Noun> Maya <Noun> enjoy <Verb> university <Noun>.\n2. Can <Modal> Sandy <Noun> find <Verb> university <Noun>?\n3. Will <Modal> Maya <Noun> find <Verb> university <Noun>?\n4. Sandy <Noun> can <Modal> observe <Verb> Will <Noun>.\n5. Maya <Noun> will <Modal> cherish <Verb> MIT <Noun>.\n6. Will <Noun> is <Verb> student <Noun>.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Determine the appropriate sequence of tags for the sentence, \"Will can find campus.\" from the above probabilities.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Explain whether the following Context free grammar G is suitable for the CYK algorithm mentioning appropriate reason:",
+          "displayMath": "S \\rightarrow AC | BD\nA \\rightarrow AA | a\nB \\rightarrow CC | b\nC \\rightarrow AB | c\nD \\rightarrow DC | d",
+          "marks": "2",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "If possible, apply the CYK algorithm step by step using the formula to determine if \"cadbba\" is in L(G).",
+          "displayMath": null,
+          "marks": "6",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Consider the following documents:\nDoc1: <Bangladesh is an independent country.>\nDoc2: <Bangladesh became independent with a liberation war.>\nDoc3: <Myanmar become independent this year.>",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Build the vocabulary of the corpus (alphabetic order) and vectors for the documents (based on the ordered vocabulary) after applying the following preprocessing:\ni) Remove punctuation and special character\nii) Convert the corpus into small letter\niii) Tokenization\niv) Remove stopwords (determinants and prepositions)",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Determine the similarity between Doc2 and Doc3 using cosine similarity and Euclidean distance.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Mid Examination, Summer 2025",
+    "courseCode": "CSE325",
+    "courseTitle": "Data Mining and Machine Learning",
+    "sectionsAndTeachers": "Level: 3 Term: 3 Batch: 63",
+    "time": "01:30 Hrs",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Organize the table based on the given data and identify any missing values. If some of these missing values are Missing Not At Random (MNAR), what kind of preprocessing techniques can be applied to handle them? Please explain your reasoning.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Explain how measuring distance or similarity between data points can assist in handling missing values in a dataset.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Select appropriate features and estimate the missing financial value using a method that models a continuous trend over time. After that, use an appropriate classifier to find the missing location",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Justify the rationale behind your model selection in part 2 a). How would you evaluate their performance using suitable metrics? Explain with examples for each.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Find the first and second (pc1 and pc2) principal components for the above dataset.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CO2",
+          "hasFigure": true,
+          "figureDescription": "Table containing Employee, Years in Company, and Monthly Sales (units) for employees A, B, C, D, and E."
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Compute the Mahalanobis distance, and explain why the Mahalanobis distance might be preferred over the Euclidean distance in analyzing the above dataset. Employee A: (2.0 years, 150 sales), Employee C: (1.2 years, 120 sales)",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

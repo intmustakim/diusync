@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Final Examination Spring 2026",
+    "courseCode": "0512-1204",
+    "courseTitle": "Introduction to Genetic Engineering and Biotechnology",
+    "sectionsAndTeachers": "Level and Term: L1, T1; Section: 261A; Course Teacher Initials: MAR",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define Food Biotechnology and its benefits.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO2, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Write the applications of biotechnology and genetic engineering to improve food quality.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO1, PLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Mention the name of some biotechnological products manufactured from plants and crops.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO2, PLO3, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "List some plant-produced antibodies and pharmaceutical production in plants.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO2, PLO4, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Explain ATRYN goat and aqua-advantage salmon fish.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO2, PLO4, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Outline some biotechnological methods for transgenic animal production.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO2, PLO4, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "What is meant by enzyme technology?",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO3, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Identify the applications of biosensors.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO3, PLO1, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Compare conventional plant breeding and mutation breeding.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3, PLO10, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Discuss major types of biofertilizers and their roles in crop improvement.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO3, PLO10, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

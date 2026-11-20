@@ -1,0 +1,167 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Business & Entrepreneurship",
+    "department": "Department of Accounting",
+    "examTitle": "Examination: Final",
+    "courseCode": "0542-102",
+    "courseTitle": "Business Statistics",
+    "sectionsAndTeachers": "Semester: Summer 2026, Section: 5A, Teachers' Initial: RNK",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "[NB: Answer all the following questions]",
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1",
+          "subNum": "a",
+          "text": "Define the following terms (i) Sample Space, (ii) Mutually Exclusive Event.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "[CLO-2, L-2]",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1",
+          "subNum": "b",
+          "text": "Explain the concept of the Sampling error and Random Variable.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "[CLO-2, L-2]",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": null,
+          "text": "The following table lists the probability distribution of the number of customer complaints received per day by a customer service center based on historical records.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Table showing Customer Complaints per Day (0, 1, 2, 3, 4) and their corresponding Probabilities (0.12, 0.28, 0.20, 0.25, 0.15)."
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "a",
+          "text": "Illustrate this probability distribution graphically.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "[CLO-2, L-2]",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "b",
+          "text": "Demonstrate the above table find the probability that the number of breakdowns for this machine during a given week is\ni. exactly 4 breakdowns; ii. 0 to 3 breakdowns; iii. more than 2 break down; iv. at most 4 breakdowns",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "[CLO-2, L-3]",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": null,
+          "text": "Suppose all 200 employees of a company were asked whether they are in favor of paying high salaries to CEOs of US companies. The following table shows the response of these 200 employees.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Contingency table for Gender (Male, Female) vs Opinion (In Favor, Against). Values: Male/In Favor: 30, Male/Against: 90, Female/In Favor: 8, Female/Against: 72."
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": "a",
+          "text": "Solve the following conditional probability\ni. $P(In\\ Favor | Female)$\nii. $P(Against | Male)$\niii. $P(Male | In\\ Favor)$",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "[CLO-3, L-3]",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": "b",
+          "text": "Select whether the events 'Male' and 'Female' are mutually exclusive?",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "[CLO-3, L-3]",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4",
+          "subNum": "a",
+          "text": "A teacher gives a quiz to 6 students. Based on past records, the probability that a student answers a question correctly is 0.6.\nApplying binomial probability distribution, find the probability-\ni. Exactly 4 students answer the question correctly.\nii. At most 2 students answer the question correctly.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "[CLO-3, L-3]",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4",
+          "subNum": "b",
+          "text": "On an average, 7 customers arrive at a shop per hour. Applying the Poisson probability distribution, find the probability-\ni. At most 5 customers will arrive in the next hour.\nii. No customers will arrive in the next hour.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3, L-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q5",
+          "subNum": "a",
+          "text": "Choose the following probabilities for the standard normal distribution.\ni. $P(z < -1.96)$\nii. $P(-0.78 \\le z \\le 2.16)$",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "[CLO-3, L-3]",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "Q5",
+          "subNum": "b",
+          "text": "The heights of plants in a nursery are normally distributed with a mean of 50 cm and a standard deviation of 5 cm. Identify the probability that a randomly selected plant has a height between 45 cm and 55 cm.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "[CLO-3, L-3]",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q6",
+          "subNum": null,
+          "text": "A bakery claims that the average weight of a loaf of bread is 500 g. A sample of 100 loaves has a mean weight of 506 g. The population standard deviation is 20 g. At the 5% level of significance, test for the current mean weight is different from 500 g.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "[CLO-4, L-4]",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Appendix",
+          "subNum": null,
+          "text": "Standard Normal Distribution (Z) Table. Values are cumulative probabilities $P(Z \\le z)$",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "A standard normal distribution table showing Z-scores from -3.0 to 3.0 and their corresponding cumulative probabilities."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,267 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Spring 2024",
+    "courseCode": "SE 131",
+    "courseTitle": "Data Structure",
+    "sectionsAndTeachers": "Level: 1 Term: 3 Section: A, B, C, D, E, F, G, H, I Instructor: AB-A,B,E, RMS-C,D, MHS-F, SI-G,H,I",
+    "time": "Two hours (2:00)",
+    "marks": "40",
+    "answerAll": "Answer all the questions, sequentially",
+    "instructions": "Students need to go through the CASE STUDY shown in this exam paper. Analyze and answer specific sections based on your own thinking and work."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Suppose you have some elements to construct a Binary Search Tree. The elements are: 51, 53, 60, 45, 70, 54, 32, 46, 21, 11, 18, 22, 74, 63, 91",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CLO-4, Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Sketch the BST",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Delete 50 from the tree, as you have drawn from question no 'a', Sketch the BST",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Insert 70 from the tree, as you have drawn from question no 'a', Sketch the BST",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "Deploy traversing in the BST: Perform in-order and post-order traversals of the BST obtained in part",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "e",
+          "text": "Map the types of trees: For each of the given examples, identify the type of tree (e.g., full tree, complete tree, balanced tree) and explain your reasoning:",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Three tree diagrams labeled Fig-I, Fig-II, and Fig-III"
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Suppose you have a graph as follows:",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CLO-4, Level-3",
+          "hasFigure": true,
+          "figureDescription": "A directed graph with nodes 1 through 9"
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "From Array of Linked list, which one is suitable to represent graph in a computer program. Express why this data structure is the best choice for representing the graph.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Show the adjacency matrix representation of the given Graph",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Show the adjacency List representation of the given Graph",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "d",
+          "text": "Illustrate the Weighted graph and Complete Graph.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Draw the operation for circular/advance Queue, where maximum capacity of a queue is 5 memory locations. Now show one after another operation as given below: i. Initially 10, 20 and 30 inserted ii. Delete three elements iii. Insert 40, 50, 60 iv. Delete 2 ITEMs v. Insert 11, 22, 33, 44, 55 vi. Insert 66 vii. Delete 5 elements viii. Delete 1 Item",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Illustrate the Priority Queue with an example.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3, Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Suppose you have to store \"I\", \"N\", \"A\", \"Y\",\"A\" inside a linked list. Assume the following 7 memory cells are available for the linked list:",
+          "displayMath": null,
+          "marks": "15",
+          "clo": "CLO-3, Level-3",
+          "hasFigure": true,
+          "figureDescription": "A table showing memory cells 1000 to 1006"
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Construct a double-way linked list using the available memory cells and store data elements in the list following the above instructions, and sketch the available linked lists.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "After constructing the double-way linked list, as done in part 'a', insert \"I\" as the 6th element and \"B\" as the last element of the list, and sketch the resulting linked list.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "c",
+          "text": "Following the creation of the double-way linked list in part 'b', delete all the \"A\"s from the linked list if exist, and sketch the resulting linked list.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "d",
+          "text": "Construct a circular linked list with flag using the available memory cells for the given data in the question and sketch the resulting list.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "e",
+          "text": "After constructing the circular linked list in question number 'd', insert \"N\" as the 1st element into the list, \"P\" as the last element and sketch the resulting linked list.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "f",
+          "text": "Following the insertion in question number 'e', delete \"B\" from the list if it exists, and if it exists multiple times, then delete the first occurrence, and sketch the resulting list.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "g",
+          "text": "Construct a circular linked list with a sentinel value using the available memory cells and store the given elements, and sketch the available linked lists.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "h",
+          "text": "After constructing the circular linked list with a sentinel value in part 'g', delete the first occurrence of \"A\" from the linked list if it exists, and sketch the resulting list.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "i",
+          "text": "Following the insertion in part 'h', insert \"H\", \"I\", \"M\", and \"G\" as the last four elements into the circular linked list with a sentinel value, and sketch the resulting list.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "j",
+          "text": "Prepare the basic part of the code for linked list construction and print.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

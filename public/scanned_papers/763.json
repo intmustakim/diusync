@@ -1,0 +1,72 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Fall 2025",
+    "courseCode": "SE 442",
+    "courseTitle": "Management Information System",
+    "sectionsAndTeachers": "Level: 3 Term: 3 Section: 40 (A,B,C,D,E,F,G,H,I) Instructor: IM, RRB, AZ",
+    "time": "2 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the total marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Express with formula and example for the followings as social media metrics for Metro Rail.\na) Sentiment analysis\nb) Follower Growth Rate\nc) Traffic Referrals\nd) Influencer Engagement Rate\ne) Engagement per Follower",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CLO 1, Level 3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Illustrate a decision matrix to improve the logo of Metro Rail for three directors.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Lay out a table with three rows of data and provide the example for Metro Rail.\na) One hypothesis for one sample t-test\nb) One hypothesis for independent sample t-test\nc) Three hypothesis for linear regression",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CLO 2, Level 4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Analyze how Metro Rail could implement two types of e-learning services—self-paced online learning and group-based asynchronous e-learning.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "Analyze how Metro Rail could implement two types of e-commerce services—subscription model and white labelling.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

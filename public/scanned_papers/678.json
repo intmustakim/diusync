@@ -1,0 +1,92 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health & Life Sciences",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Mid-term Examination, Spring 2026",
+    "courseCode": "0311-111",
+    "courseTitle": "Fundamentals of Agricultural Economics",
+    "sectionsAndTeachers": "Section: Spring 2026, Level-Term: L1-T2, Teacher's Initial: MA",
+    "time": "1 Hour 30 Minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": "Split answering is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Define and interpret modern definition of economics",
+          "displayMath": null,
+          "marks": "1+2",
+          "clo": "PLO1, CLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "What do mean by agricultural economics? List down five scopes of agricultural economics.",
+          "displayMath": null,
+          "marks": "1+1",
+          "clo": "PLO1, CLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Define the any two key concepts with basic characteristics: a. Goods b. Value c. Price",
+          "displayMath": null,
+          "marks": "1+1",
+          "clo": "PLO2, CLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "What is/are the fundamental problem(s) that every economy must solve? Explain the fundamental economic problems with agricultural examples from Bangladesh.",
+          "displayMath": null,
+          "marks": "3+2",
+          "clo": "PLO5, CLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "Define utility. Explain different types of utility with appropriate agriculturally based practical example.",
+          "displayMath": null,
+          "marks": "1+2",
+          "clo": "PLO2, CLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "6",
+          "subNum": null,
+          "text": "State Law of Diminishing Marginal Utility. Graphically develop the relationships between total utility and marginal utility.",
+          "displayMath": null,
+          "marks": "2+3",
+          "clo": "PLO5, CLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "7",
+          "subNum": null,
+          "text": "Why MU curve slopes downward to right? Graphically explain. Write four Practical Importance of Law of Diminishing Marginal Utility",
+          "displayMath": null,
+          "marks": "4+1",
+          "clo": "PLO4, CLO2, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

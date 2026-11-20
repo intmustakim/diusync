@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computing and Information System",
+    "examTitle": "1st Quiz, Fall-2026",
+    "courseCode": "ACC213",
+    "courseTitle": "Accounting",
+    "sectionsAndTeachers": "Set A, B, C",
+    "time": "45 minutes",
+    "marks": "15",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "Identify whether each of the following is an event or a transaction. Give a brief explanation for your answer."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Set A",
+          "subNum": "1",
+          "text": "Identify whether each of the following is an event or a transaction. Give a brief explanation for your answer.",
+          "displayMath": null,
+          "marks": "05",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Set A",
+          "subNum": "2",
+          "text": "Consider the following transactions of Rahman Services: 1. The owner invested Tk. 50,000 cash into the business. 2. The business purchased office furniture for Tk. 10,000 cash. 3. The business purchased supplies worth Tk. 8,000 on credit. 4. The business provided services and received Tk. 15,000 cash. 5. The business paid Tk. 3,000 cash for office rent. Analyze the above transactions through a tabular format using the accounting equation: Assets = Liabilities + Owner's Equity",
+          "displayMath": "Assets = Liabilities + Owner's Equity",
+          "marks": "05",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Set A",
+          "subNum": "3",
+          "text": "Explain two accounting principles and two accounting assumptions with appropriate examples.",
+          "displayMath": null,
+          "marks": "05",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "Set B",
+          "subNum": "1",
+          "text": "Identify whether each of the following is an event or a transaction. Give a brief explanation for your answer.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Set B",
+          "subNum": "2",
+          "text": "Consider the following transactions of Tasnim Consultancy: 1. The owner started the business by investing Tk. 70,000 cash. 2. The business purchased a computer for Tk. 25,000 cash. 3. The business borrowed Tk. 30,000 from a bank. 4. The business provided consultancy services and earned Tk. 22,000 on credit. 5. The business paid Tk. 6,000 cash as employee salary. Analyze the above transactions through a tabular format using the accounting equation: Assets = Liabilities + Owner's Equity",
+          "displayMath": "Assets = Liabilities + Owner's Equity",
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Set B",
+          "subNum": "3",
+          "text": "Who are the users of accounting? Explain, with examples, the interest of at least two users.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 3,
+      "questions": [
+        {
+          "mainNum": "Set C",
+          "subNum": "1",
+          "text": "Identify whether each of the following is an event or a transaction. Give a brief explanation for your answer.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Set C",
+          "subNum": "2",
+          "text": "Consider the following transactions of Nila Services: 1. The owner invested Tk. 80,000 cash in the business. 2. The business purchased office furniture for Tk. 14,000 cash. 3. The business purchased supplies worth Tk. 6,000 on credit. 4. The business provided services and received Tk. 20,000 cash. 5. The business paid Tk. 4,000 as employee salary. Analyze the above transactions through a tabular format using the accounting equation: Assets = Liabilities + Owner's Equity",
+          "displayMath": "Assets = Liabilities + Owner's Equity",
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Set C",
+          "subNum": "3",
+          "text": "Why is ethics important in financial reporting? Explain with one real-life example.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

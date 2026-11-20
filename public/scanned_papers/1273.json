@@ -1,0 +1,162 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Final Examination, Fall - 2025",
+    "courseCode": "0541-121",
+    "courseTitle": "Linear Algebra and Complex Variable",
+    "sectionsAndTeachers": "Section: A, B, C, D | Level-Term: L1-T2 | Teacher's Initial: HRP",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer all the following questions",
+    "instructions": "[The second right-most column indicates the Cos with the respective Bloom's level] [The right-most column indicates the assigned marks]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1.",
+          "subNum": null,
+          "text": "Explain the following with example",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO-1 (C2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1.",
+          "subNum": "a",
+          "text": "Analytic Function",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1.",
+          "subNum": "b",
+          "text": "Spectrum",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1.",
+          "subNum": "c",
+          "text": "Algebraic Multiplicity",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1.",
+          "subNum": "d",
+          "text": "Linear Transformation",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2.",
+          "subNum": null,
+          "text": "$A = \\begin{pmatrix} 2 & -1 & 1 \\\\ -1 & 2 & -1 \\\\ 1 & -1 & 2 \\end{pmatrix}$ is a matrix",
+          "displayMath": "A = \\begin{pmatrix} 2 & -1 & 1 \\\\ -1 & 2 & -1 \\\\ 1 & -1 & 2 \\end{pmatrix}",
+          "marks": "8",
+          "clo": "CO-1 (C2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2.",
+          "subNum": "a",
+          "text": "Identify the eigenvalues of $A^T$, $A^3$, $A^{-1}$, $A^{-3}$",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2.",
+          "subNum": "b",
+          "text": "Identify the eigenvectors of the matrix A.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3.",
+          "subNum": "a",
+          "text": "Calculate whether or not the following vectors are linearly dependent $t^2 + 2t + 3, 3t^2 - t + 2, 5t^2 + 3t + 8$ in $\\mathbb{R}^3$.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-2 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3.",
+          "subNum": "b",
+          "text": "Identify the following mapping is linear or not and discover $T^{-1}$ if it exists, where $T: \\mathbb{R}^3 \\to \\mathbb{R}^3$ is given by $T(x, y, z) = (x - 2y, -2z, z + x)$",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-2 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3.",
+          "subNum": "c",
+          "text": "Interpret whether or not the vector $(5, -3, 2, -2)$ as a linear combination of the vectors $(1, -1, 0, 1), (0, 2, -1, -1), (2, -1, 1, 0)$ and $(-1, 1, 2, -1)$ in $\\mathbb{R}^4$.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-2 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4.",
+          "subNum": "a",
+          "text": "List out all the possible roots of i) $z^3 = -1 + i$ ii) $z^4 = -2\\sqrt{3} - 2i$",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-3 (C4)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4.",
+          "subNum": "b",
+          "text": "Consider the complex expression $\\frac{(2+i)^2}{(3-i)^2}$. First, evaluate the expression and represent your answer in the form A+iB, where A and B are real numbers. Then, classify the resulting complex number based on its position on the complex plane by identifying the quadrant or axis it lies on.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-3 (C4)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4.",
+          "subNum": "c",
+          "text": "Using Cauchy's integral formula, analyze i. $\\oint \\frac{z}{(9-z^2)(z+i)} dz$, Where the circle is $|z| = 2$ ii. $\\oint \\frac{2z-1}{z(z+2)(2z+1)} dz$, Where the circle is $|z| = 1$ iii. $\\oint \\frac{\\sin\\pi z^2 + \\cos\\pi z^2}{(z-1)(z-2)} dz$, Where the circle is $|z| = 3$",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO-3 (C4)",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

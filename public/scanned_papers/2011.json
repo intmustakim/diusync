@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Midterm Examination Fall 2026",
+    "courseCode": "0512-1205",
+    "courseTitle": "Animal Reproduction and Embryology",
+    "sectionsAndTeachers": "Level and Term: L1, T2; Section: 262-A; Course Teacher Initials: AR",
+    "time": "1 Hour 30 Minutes",
+    "marks": "25",
+    "answerAll": "Answer the Following Questions:",
+    "instructions": "The figures in the right margin indicate the full marks and corresponding course outcomes."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define reproduction. Write the adaptive mechanisms related to reproductive ability.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO1, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Explain the external and internal factors responsible for reproduction.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO1, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "What is reproduction? Classify reproduction with examples.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO1, PLO2, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Describe male reproductive system of cow with suitable figure.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO1, PLO1, C4",
+          "hasFigure": true,
+          "figureDescription": "suitable figure"
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Define endocrine gland. Describe different types of hormone receptor with suitable example.",
+          "displayMath": null,
+          "marks": "3.0",
+          "clo": "CLO3, PLO1, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Illustrate the regulation of female reproductive hormones.",
+          "displayMath": null,
+          "marks": "2.0",
+          "clo": "CLO3, PLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "What is a hormone? Mention the different reproductive hormones, their sites of secretion, and their functions.",
+          "displayMath": null,
+          "marks": "3.0",
+          "clo": "CLO3, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Discuss the hormone-like substances that regulate reproductive function.",
+          "displayMath": null,
+          "marks": "2.0",
+          "clo": "CLO3, PLO2, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "What is primordial germ cell? How does it migrate during development of fetus.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO2, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Describe the process of oogenesis in human with suitable illustration.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO2, PLO2, C5",
+          "hasFigure": true,
+          "figureDescription": "suitable illustration"
+        }
+      ]
+    }
+  ]
+}

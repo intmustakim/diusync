@@ -1,0 +1,162 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Final Examination, Spring – 2026",
+    "courseCode": "0541-121",
+    "courseTitle": "Linear Algebra and Complex Variable",
+    "sectionsAndTeachers": "Section: A, B, C, D, E, F, G | Level-Term: L1-T2 | Teacher's Initial: HRP, SS",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer all the following questions",
+    "instructions": "[The second right-most column indicates the COs with the respective Bloom's level] [The right-most column indicates the assigned marks]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1.",
+          "subNum": null,
+          "text": "Explain the following with example",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO-1 (C2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1.",
+          "subNum": "i",
+          "text": "Cayley-Hamilton Theorem",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1.",
+          "subNum": "ii",
+          "text": "Analytic Function",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2.",
+          "subNum": null,
+          "text": "Consider the matrix $A$",
+          "displayMath": "A = \\begin{pmatrix} 6 & -2 & 2 \\\\ -2 & 3 & -1 \\\\ 2 & -1 & 3 \\end{pmatrix}",
+          "marks": "8",
+          "clo": "CO-1 (C2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2.",
+          "subNum": "a",
+          "text": "Identify the eigenvalues of $A^T$, $A^2$, $A^{-1}$, $A^{-2}$",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2.",
+          "subNum": "b",
+          "text": "Identify the eigenvectors of the matrix $A$.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3.",
+          "subNum": "a",
+          "text": "Calculate whether or not the following vectors are linearly dependent $t^2 + t + 2, 2t^2 + t, 3t^2 + 2t + 2$ in $\\mathbb{R}^3$.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-2 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3.",
+          "subNum": "b",
+          "text": "Identify the following mapping is linear or not and discover $T^{-1}$ if it exists, where $T: \\mathbb{R}^3 \\to \\mathbb{R}^3$ is given by $T(x, y, z) = (3x + y, -2x - 4y + 3z, 5x + 4y - 2z)$",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-2 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3.",
+          "subNum": "c",
+          "text": "Interpret whether or not the vector $(12, 5, 11, 8)$ as a linear combination of the vectors $(2, 1, 0, 1), (1, 0, 1, 1), (1, 1, 1, 0)$ and $(3, -1, 1, 2)$ in $\\mathbb{R}^4$.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-2 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4.",
+          "subNum": "a",
+          "text": "In Electrical and Electronic Engineering, complex analysis plays a crucial role in analyzing signals and systems, especially in frequency-domain techniques. One important result is the Cauchy's Integral Formula. Analyze the following integrals by identifying the singularities inside the given contours and determine their values",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-3 (C4)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4.",
+          "subNum": "i",
+          "text": "Evaluate the integral",
+          "displayMath": "\\oint \\frac{9z^2 - iz + 4}{z(z^2 + 1)} dz, \\text{ Where the circle is } |z| = 2",
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4.",
+          "subNum": "ii",
+          "text": "Evaluate the integral",
+          "displayMath": "\\oint \\frac{z - 3}{z^2 + 2z + 5} dz, \\text{ Where the circle is } |z + 1 - i| = 2",
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4.",
+          "subNum": "b",
+          "text": "List out all the possible roots of i) $z^5 + 32 = 0$, ii) $z^4 + 8 - 8\\sqrt{3} i = 0$",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CO-3 (C4)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4.",
+          "subNum": "c",
+          "text": "Consider the complex expression $(\\frac{1-i}{1+i})^{100}$. First, evaluate the expression and represent your answer in the form $P+iQ$, where $P$ and $Q$ are real numbers. Then, classify the resulting complex number based on its position on the complex plane by identifying the quadrant or axis it lies on.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-3 (C4)",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

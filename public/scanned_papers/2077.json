@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Nutrition and Food Engineering",
+    "examTitle": "Midterm Examination Fall 2026",
+    "courseCode": "0531-1201",
+    "courseTitle": "Organic Chemistry",
+    "sectionsAndTeachers": "Level and Term: L-1, T-2; Section: 262 All; Course Teacher Initials: DMR, DFR, SKP",
+    "time": "1 hour 30 minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": "Maintaining the order of the questions is highly appreciated"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Write down the IUPAC names of the following organic compounds. i) $CH_3-CH_2-CH(C_2H_5)-CH_2-C(CH_3)_2-CH_2-CH_3$ ii) $CH_3-CH_2-C(Cl)(CH_3)-COOH$",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO1, C1",
+          "hasFigure": true,
+          "figureDescription": "Chemical structures for IUPAC naming"
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Show the possible structural isomers of $C_4H_{10}O$.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Differentiate between addition and elimination reactions with examples.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Write the structure of the following compounds. i) 3-ethyl-2,4-dimethylhexane (ii) 3-ethyl-4,5-dimethyloct-2-ene (iii) 3,5-dimethylheptan-3-ol",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Identify the following as nucleophilic or electrophilic reagents with justifications: i) $H_2O$, ii) $OH^-$, iii) $SO_3$, iv) $NH_3$",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO1, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Explain: (i) Why are alkanes almost insoluble in water? (ii) Why does a cis-isomer generally have a higher boiling point than its corresponding trans-isomer?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO1, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "How does combustion of an alkane cause environmental problems?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2, PLO2, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Explain the mechanism for the chlorination of an alkane.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2, PLO2, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Explain why a branched-chain alkane has a lower boiling point than its straight-chain isomer.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2, PLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Outline the mechanism of addition of $Br_2$ to $CH_2=CH_2$.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2, PLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

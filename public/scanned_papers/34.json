@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Summer-2026",
+    "courseCode": "MAT 102",
+    "courseTitle": "Mathematics II",
+    "sectionsAndTeachers": "Sections & Teachers: (A-O) DK, ZT, MSIM, DMMK, SST",
+    "time": "2:00 Hours",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Explain the geometric representation of the argument of a complex number, and describe how to determine its value across all four quadrants.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Explain the mathematical conditions required for a complex function $f(z)$ to be analytic at a specific point.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Explain why an even periodic function's Fourier series has only cosine terms plus a constant.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "Describe the difference between the Fourier sine and cosine transforms of a function.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Solve the equation $z^5 + 2^5 = 0$ for all five roots, and express each in the form $a + ib$. Analyze the geometric pattern they form on the complex plane.",
+          "displayMath": null,
+          "marks": "4+1",
+          "clo": "CLO-2 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Compute the principal and general arguments of $z^9$ where $z = -3 + 3i$. Briefly analyze why the general argument, not just the principal one, is needed to track a phase that has completed several full rotations.",
+          "displayMath": null,
+          "marks": "4+1",
+          "clo": "CLO-2 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Determine whether $u(x,y)$ is harmonic; if it is, construct the conjugate harmonic function $v(x,y)$, where $u(x,y)$ is given below: $u(x,y) = 2x^2 + 3x^3 - 9xy^2 - 2y^2$",
+          "displayMath": null,
+          "marks": "1+4",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Apply the Cauchy-Riemann equations to check whether the function $f(z) = e^{z^2}$ is analytic; if analytic, find $f'(z)$.",
+          "displayMath": null,
+          "marks": "4+1",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Calculate the infinite Fourier sine transform $f_s(n)$ of the following function: $F(x) = \\begin{cases} x, & 0 \\le x < \\pi \\\\ 0, & \\pi \\le x \\end{cases}$. Obtain $f_s(n)$ at $n = 1$ and $n = 2$, and briefly analyze whether the magnitude increases or decreases as $n$ increases.",
+          "displayMath": null,
+          "marks": "5+1",
+          "clo": "CLO-4 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Find the Fourier series of the function $F(x) = x^2$ on the interval $[-\\pi, \\pi]$. Briefly analyze what the constant term $(\\frac{a_0}{2})$ represents in the series.",
+          "displayMath": null,
+          "marks": "5+1",
+          "clo": "CLO-4 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

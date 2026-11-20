@@ -1,33 +1,38 @@
 "use client";
 
 import { useState, useEffect, useMemo } from "react";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { 
-  Table, 
-  TableBody, 
-  TableCell, 
-  TableHead, 
-  TableHeader, 
-  TableRow 
-} from "@/components/ui/table";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
-import { Check, X, ShieldCheck, Settings, Plus, UserPlus } from "lucide-react";
+import {
+  Check,
+  X,
+  ShieldCheck,
+  Settings,
+  Plus,
+  UserPlus,
+  CheckCircle2,
+  Clock,
+  ExternalLink,
+  Trash2,
+  UserCheck,
+  AlertTriangle,
+  Mail,
+  Phone,
+  Layers,
+} from "lucide-react";
+import { toast } from "sonner";
 import { db } from "@/lib/firebase";
 import { ref, onValue, update, remove, set, push, serverTimestamp } from "firebase/database";
 import { useDepartments, useActiveVersionId, useDirectory } from "@/lib/db";
 import { DEFAULT_DEPARTMENT } from "@/lib/departments";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import "./admin-dashboard.css";
 
 export function CRManagerPanel() {
   const { departments } = useDepartments();
-  const [activeTab, setActiveTab] = useState("crs");
+  const [activeTab, setActiveTab] = useState<"crs" | "requests" | "settings">("crs");
   const [requests, setRequests] = useState<any[]>([]);
   const [approvedCRs, setApprovedCRs] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
 
-  // Manual CR state
+  // Manual CR Modal state
   const [isAddingCR, setIsAddingCR] = useState(false);
   const [newCRName, setNewCRName] = useState("");
   const [newCREmail, setNewCREmail] = useState("");
@@ -36,42 +41,23 @@ export function CRManagerPanel() {
   const [newCRSection, setNewCRSection] = useState("");
   const [addingCR, setAddingCR] = useState(false);
 
-  const [editingCRId, setEditingCRId] = useState<string | null>(null);
-  const [editData, setEditData] = useState<any>({});
-
-  const { versionId } = useActiveVersionId(editData.department || (departments.length > 0 ? departments[0].id : DEFAULT_DEPARTMENT.id));
-  const { directory } = useDirectory(versionId);
-
-  const batches = useMemo(() => {
-    return Object.keys(directory).sort((a, b) => parseInt(a) - parseInt(b));
-  }, [directory]);
-
-  const sections = useMemo(() => {
-    if (editData.batch === "All") {
-      const s = new Set<string>();
-      Object.values(directory).forEach(secList => (secList as string[]).forEach(sec => s.add(sec)));
-      return Array.from(s).sort();
-    }
-    return [...(directory[editData.batch] || [])].sort();
-  }, [directory, editData.batch]);
-
   // Settings State
   const [fastTrackLinks, setFastTrackLinks] = useState<any[]>([]);
   const [communityLinks, setCommunityLinks] = useState<any[]>([]);
-  const [saving, setSaving] = useState(false);
+  const [savingSettings, setSavingSettings] = useState(false);
 
   useEffect(() => {
-    const requestsRef = ref(db, 'crRequests');
-    
+    const requestsRef = ref(db, "crRequests");
+
     const unsubscribe = onValue(requestsRef, (snapshot) => {
       if (snapshot.exists()) {
         const data = snapshot.val();
-        const reqList = Object.keys(data).map(key => ({
+        const reqList = Object.keys(data).map((key) => ({
           id: key,
-          ...data[key]
+          ...data[key],
         }));
-        setRequests(reqList.filter(req => req.status === 'pending'));
-        setApprovedCRs(reqList.filter(req => req.status === 'approved'));
+        setRequests(reqList.filter((req) => req.status === "pending"));
+        setApprovedCRs(reqList.filter((req) => req.status === "approved"));
       } else {
         setRequests([]);
         setApprovedCRs([]);
@@ -79,7 +65,7 @@ export function CRManagerPanel() {
       setLoading(false);
     });
 
-    const settingsRef = ref(db, 'crSettings');
+    const settingsRef = ref(db, "crSettings");
     onValue(settingsRef, (snapshot) => {
       if (snapshot.exists()) {
         setFastTrackLinks(snapshot.val().fastTrackLinks || []);
@@ -90,458 +76,623 @@ export function CRManagerPanel() {
     return () => unsubscribe();
   }, []);
 
-  const handleApprove = async (id: string) => {
-    await update(ref(db, `crRequests/${id}`), { status: 'approved' });
-  };
-
-  const handleReject = async (id: string) => {
-    await update(ref(db, `crRequests/${id}`), { status: 'rejected' });
-  };
-
-  const handleRevoke = async (id: string) => {
-    if (confirm("Are you sure you want to revoke this CR's access?")) {
-      await remove(ref(db, `crRequests/${id}`));
-    }
-  };
-
-  const handleEditSave = async (id: string) => {
-    if (id === 'new') {
-      if (!editData.email || !editData.department || !editData.batch || !editData.section) {
-        alert("Please fill in Department, Batch, Section and Email.");
-        return;
-      }
-      const newRef = push(ref(db, 'crRequests'));
-      await set(newRef, {
-        userName: editData.name || editData.email.split('@')[0],
-        userEmail: editData.email,
-        department: editData.department,
-        batch: editData.batch,
-        section: editData.section,
-        status: 'approved',
-        createdAt: serverTimestamp(),
-        userId: 'manual_' + Date.now(),
-        ...editData
+  const handleSaveSettings = async () => {
+    try {
+      setSavingSettings(true);
+      await set(ref(db, "crSettings"), {
+        fastTrackLinks,
+        communityLinks,
+        updatedAt: serverTimestamp(),
       });
-    } else {
-      await update(ref(db, `crRequests/${id}`), editData);
+      toast.success("CR settings saved successfully!");
+    } catch (err: any) {
+      toast.error(err.message || "Failed to save CR settings");
+    } finally {
+      setSavingSettings(false);
     }
-    setEditingCRId(null);
   };
 
-  const saveSettings = async () => {
-    setSaving(true);
-    await set(ref(db, 'crSettings'), {
-      fastTrackLinks,
-      communityLinks
+  const addFastTrackLink = () => {
+    setFastTrackLinks((prev) => [
+      ...prev,
+      { platform: "WhatsApp", title: "WhatsApp", url: "" },
+    ]);
+  };
+
+  const removeFastTrackLink = (index: number) => {
+    setFastTrackLinks((prev) => prev.filter((_, i) => i !== index));
+  };
+
+  const updateFastTrackLink = (index: number, field: string, val: string) => {
+    setFastTrackLinks((prev) => {
+      const copy = [...prev];
+      copy[index] = { ...copy[index], [field]: val };
+      return copy;
     });
-    setSaving(false);
-    alert("Settings saved successfully!");
   };
 
-  const handleAddCR = async () => {
-    if (!newCREmail || !newCRDept || !newCRBatch || !newCRSection) return;
+  const addCommunityLink = () => {
+    setCommunityLinks((prev) => [
+      ...prev,
+      { platform: "Facebook", title: "Facebook", url: "" },
+    ]);
+  };
+
+  const removeCommunityLink = (index: number) => {
+    setCommunityLinks((prev) => prev.filter((_, i) => i !== index));
+  };
+
+  const updateCommunityLink = (index: number, field: string, val: string) => {
+    setCommunityLinks((prev) => {
+      const copy = [...prev];
+      copy[index] = { ...copy[index], [field]: val };
+      return copy;
+    });
+  };
+
+  const handleApprove = async (id: string, name: string) => {
+    try {
+      await update(ref(db, `crRequests/${id}`), {
+        status: "approved",
+        approvedAt: serverTimestamp(),
+      });
+      toast.success(`Approved ${name} as Class Representative.`);
+    } catch {
+      toast.error("Failed to approve request.");
+    }
+  };
+
+  const handleReject = async (id: string, name: string) => {
+    try {
+      await update(ref(db, `crRequests/${id}`), {
+        status: "rejected",
+        rejectedAt: serverTimestamp(),
+      });
+      toast.info(`Application for ${name} rejected.`);
+    } catch {
+      toast.error("Failed to reject request.");
+    }
+  };
+
+  const handleRevokeCR = async (id: string, name: string) => {
+    if (!confirm(`Revoke CR status for ${name}?`)) return;
+    try {
+      await remove(ref(db, `crRequests/${id}`));
+      toast.success(`CR status revoked for ${name}.`);
+    } catch {
+      toast.error("Failed to remove CR.");
+    }
+  };
+
+  const handleCreateManualCR = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newCRName.trim() || !newCREmail.trim() || !newCRDept || !newCRBatch) {
+      toast.error("Please fill in Name, Email, Department, and Batch.");
+      return;
+    }
+
     setAddingCR(true);
     try {
-      const requestsRef = ref(db, 'crRequests');
-      await push(requestsRef, {
-        userName: newCRName || newCREmail.split('@')[0],
-        userEmail: newCREmail,
-        department: newCRDept,
-        batch: newCRBatch,
-        section: newCRSection,
-        status: 'approved',
-        createdAt: serverTimestamp(),
-        userId: 'manual_' + Date.now() // specific id mapping if logged manually
+      const newRef = push(ref(db, "crRequests"));
+      await set(newRef, {
+        name: newCRName.trim(),
+        email: newCREmail.trim().toLowerCase(),
+        department: newCRDept.toUpperCase(),
+        batch: newCRBatch.trim(),
+        section: newCRSection.trim().toUpperCase() || "ALL",
+        status: "approved",
+        approvedAt: serverTimestamp(),
+        manuallyAdded: true,
       });
+
+      toast.success(`Representative ${newCRName} added.`);
       setIsAddingCR(false);
       setNewCRName("");
       setNewCREmail("");
       setNewCRDept("");
       setNewCRBatch("");
       setNewCRSection("");
-    } catch (e) {
-      console.error(e);
-    }
-    setAddingCR(false);
-  };
-
-  const addLink = (listType: 'fastTrack' | 'community') => {
-    const newLink = { id: Date.now().toString(), platform: 'facebook', label: 'New Link', url: '' };
-    if (listType === 'fastTrack') {
-      setFastTrackLinks([...fastTrackLinks, newLink]);
-    } else {
-      setCommunityLinks([...communityLinks, newLink]);
+    } catch (err: any) {
+      toast.error("Failed to add representative.");
+    } finally {
+      setAddingCR(false);
     }
   };
-
-  const updateLink = (listType: 'fastTrack' | 'community', id: string, field: string, value: string) => {
-    const updater = (links: any[]) => links.map(l => l.id === id ? { ...l, [field]: value } : l);
-    if (listType === 'fastTrack') {
-      setFastTrackLinks(updater(fastTrackLinks));
-    } else {
-      setCommunityLinks(updater(communityLinks));
-    }
-  };
-
-  const removeLink = (listType: 'fastTrack' | 'community', id: string) => {
-    if (listType === 'fastTrack') {
-      setFastTrackLinks(fastTrackLinks.filter(l => l.id !== id));
-    } else {
-      setCommunityLinks(communityLinks.filter(l => l.id !== id));
-    }
-  };
-
-  const renderLinkEditor = (title: string, desc: string, links: any[], listType: 'fastTrack' | 'community') => (
-    <div className="space-y-4 mb-8">
-      <div>
-        <h4 className="text-md font-medium text-slate-200">{title}</h4>
-        <p className="text-sm text-slate-400">{desc}</p>
-      </div>
-      
-      {links.map((link) => (
-        <div key={link.id} className="flex gap-2 items-center bg-black/20 p-3 rounded-lg border border-slate-800">
-          <select 
-            value={link.platform} 
-            onChange={(e) => updateLink(listType, link.id, 'platform', e.target.value)}
-            className="bg-[#13141a] border border-slate-700 rounded py-2 px-2 text-sm text-slate-200 focus:outline-none"
-          >
-            <option value="facebook">Facebook</option>
-            <option value="telegram">Telegram</option>
-            <option value="discord">Discord</option>
-            <option value="whatsapp">WhatsApp</option>
-            <option value="other">Other</option>
-          </select>
-          <input 
-            type="text" 
-            value={link.label}
-            onChange={(e) => updateLink(listType, link.id, 'label', e.target.value)}
-            placeholder="Label (e.g. CR Channel)" 
-            className="w-32 bg-black/40 border border-slate-800 rounded py-2 px-3 text-sm text-slate-100 focus:outline-none focus:border-blue-500"
-          />
-          <input 
-            type="text" 
-            value={link.url}
-            onChange={(e) => updateLink(listType, link.id, 'url', e.target.value)}
-            placeholder="URL (https://...)" 
-            className="flex-1 bg-black/40 border border-slate-800 rounded py-2 px-3 text-sm text-slate-100 focus:outline-none focus:border-blue-500"
-          />
-          <Button variant="ghost" size="icon" onClick={() => removeLink(listType, link.id)} className="text-red-400 hover:text-red-300 hover:bg-red-900/20">
-            <X className="w-4 h-4" />
-          </Button>
-        </div>
-      ))}
-      <Button variant="outline" size="sm" onClick={() => addLink(listType)} className="border-slate-700 text-slate-300 hover:text-white">
-        <Plus className="w-4 h-4 mr-2" /> Add Link
-      </Button>
-    </div>
-  );
-
-  if (loading) {
-    return <div className="p-8 text-center text-slate-400 animate-pulse">Loading CR data...</div>;
-  }
 
   return (
-    <div className="space-y-6">
-      <div className="flex justify-between items-center">
-        <h2 className="text-2xl font-bold tracking-tight">CR Manager</h2>
+    <div className="diu-admin-wrap diu-cr-wrap">
+      {/* Lead Section */}
+      <div className="diu-rtn-lead">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h1 className="diu-lead-title font-sans">CR Manager</h1>
+            <p className="diu-lead-sub">
+              Review Class Representative applications, manage verified representatives, and link batch communication channels.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setIsAddingCR(true)}
+            className="diu-bt p"
+          >
+            <UserPlus className="h-4 w-4" /> Add Representative
+          </button>
+        </div>
       </div>
 
-      <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-        <TabsList className="grid w-full grid-cols-2 md:w-[400px]">
-          <TabsTrigger value="crs">CRs List</TabsTrigger>
-          <TabsTrigger value="settings">CR Settings</TabsTrigger>
-        </TabsList>
-        
-        <TabsContent value="crs" className="mt-6 space-y-8">
-          
-          {/* Pending Requests */}
-          <div className="space-y-3">
-            <h3 className="text-lg font-semibold flex items-center gap-2">
-              Pending Requests <Badge variant="secondary">{requests.length}</Badge>
-            </h3>
-            <div className="rounded-md border border-slate-800 bg-black/20">
-              <Table>
-                <TableHeader>
-                  <TableRow className="border-slate-800 bg-slate-900/50">
-                    <TableHead>User</TableHead>
-                    <TableHead>Dept</TableHead>
-                    <TableHead>Batch</TableHead>
-                    <TableHead>Section</TableHead>
-                    <TableHead>Date</TableHead>
-                    <TableHead className="text-right">Actions</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {requests.length === 0 ? (
-                    <TableRow>
-                      <TableCell colSpan={6} className="text-center h-24 text-slate-400">
-                        No pending requests.
-                      </TableCell>
-                    </TableRow>
-                  ) : (
-                    requests.map((req) => (
-                      <TableRow key={req.id} className="border-slate-800">
-                        <TableCell className="font-medium">
-                          <div className="flex flex-col">
-                            <span>{req.userName || 'Unknown'}</span>
-                            <span className="text-xs text-slate-400">{req.userEmail}</span>
-                          </div>
-                        </TableCell>
-                        <TableCell>{req.department}</TableCell>
-                        <TableCell>{req.batch}</TableCell>
-                        <TableCell>
-                          <Badge variant="outline" className="bg-blue-900/20 text-blue-400 border-blue-900">
-                            {req.section}
-                          </Badge>
-                        </TableCell>
-                        <TableCell className="text-slate-400 text-sm">
-                          {req.createdAt ? new Date(req.createdAt).toLocaleDateString() : 'N/A'}
-                        </TableCell>
-                        <TableCell className="text-right">
-                          <div className="flex justify-end gap-2">
-                            <Button size="icon" variant="ghost" className="h-8 w-8 text-green-400 hover:text-green-300 hover:bg-green-900/20" onClick={() => handleApprove(req.id)}>
-                              <Check className="h-4 w-4" />
-                            </Button>
-                            <Button size="icon" variant="ghost" className="h-8 w-8 text-red-400 hover:text-red-300 hover:bg-red-900/20" onClick={() => handleReject(req.id)}>
-                              <X className="h-4 w-4" />
-                            </Button>
-                          </div>
-                        </TableCell>
-                      </TableRow>
-                    ))
-                  )}
-                </TableBody>
-              </Table>
-            </div>
+      {/* Summary Stat Grid */}
+      <div className="diu-rtn-stat-grid">
+        <div className="diu-rtn-stat-card">
+          <small>Verified CRs</small>
+          <b>{approvedCRs.length}</b>
+          <span>Active representatives</span>
+        </div>
+
+        <div className="diu-rtn-stat-card">
+          <small>Pending Requests</small>
+          <div className="flex items-center gap-2 mt-1">
+            <b className={`text-xl ${requests.length > 0 ? "text-amber-500" : ""}`}>
+              {requests.length}
+            </b>
+            {requests.length > 0 && (
+              <span className="diu-doc-pl wn" style={{ height: "24px", fontSize: "11px" }}>
+                <Clock className="h-3 w-3" /> Review
+              </span>
+            )}
           </div>
+          <span>Awaiting verification</span>
+        </div>
 
-          {/* Active CRs */}
-          <div className="space-y-3">
-            <div className="flex justify-between items-center">
-              <h3 className="text-lg font-semibold flex items-center gap-2">
-                Active CRs <Badge variant="secondary">{approvedCRs.length}</Badge>
-              </h3>
-              <Button size="sm" variant="outline" className="gap-2" onClick={() => {
-                setEditData({ department: '', batch: '', section: '', name: '', email: '' });
-                setEditingCRId('new');
-              }}>
-                <UserPlus className="w-4 h-4" />
-                Add CR Manually
-              </Button>
-            </div>
+        <div className="diu-rtn-stat-card">
+          <small>Department Scope</small>
+          <b>{departments.length} Depts</b>
+          <span>Campus coverage</span>
+        </div>
 
-            <div className="rounded-md border border-slate-800 bg-black/20">
-              <Table>
-                <TableHeader>
-                  <TableRow className="border-slate-800 bg-slate-900/50">
-                    <TableHead>User</TableHead>
-                    <TableHead>Dept</TableHead>
-                    <TableHead>Batch</TableHead>
-                    <TableHead>Section</TableHead>
-                    <TableHead>Status</TableHead>
-                    <TableHead className="text-right">Actions</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {approvedCRs.length === 0 ? (
-                    <TableRow>
-                      <TableCell colSpan={6} className="text-center h-24 text-slate-400">
-                        No active CRs found.
-                      </TableCell>
-                    </TableRow>
-                  ) : (
-                    approvedCRs.map((cr) => (
-                      <TableRow key={cr.id} className="border-slate-800">
-                        <TableCell className="font-medium">
-                          <div className="flex flex-col">
-                            <span>{cr.userName || 'Unknown'}</span>
-                            <span className="text-xs text-slate-400">{cr.userEmail}</span>
-                          </div>
-                        </TableCell>
-                        <TableCell>{cr.department}</TableCell>
-                        <TableCell>{cr.batch}</TableCell>
-                        <TableCell>
-                          <Badge variant="outline" className="bg-blue-900/20 text-blue-400 border-blue-900">
-                            {cr.section}
-                          </Badge>
-                        </TableCell>
-                        <TableCell>
-                          <div className="flex items-center gap-1.5 text-xs font-medium text-emerald-400 bg-emerald-900/20 w-fit px-2 py-0.5 rounded-full border border-emerald-900">
-                            <ShieldCheck className="w-3 h-3" />
-                            Active
-                          </div>
-                        </TableCell>
-                        <TableCell className="text-right">
-                          <div className="flex justify-end gap-2">
-                            <Button 
-                              variant="ghost" 
-                              size="sm" 
-                              className="text-blue-400 hover:text-blue-300 hover:bg-blue-900/20"
-                              onClick={() => {
-                                setEditingCRId(cr.id);
-                                setEditData({ 
-                                  userPhoto: cr.userPhoto || cr.photo || "",
-                                  userName: cr.userName || cr.name || "", 
-                                  studentId: cr.studentId || "",
-                                  userEmail: cr.userEmail || cr.email || "", 
-                                  personalPhone: cr.personalPhone || "",
-                                  facebookId: cr.facebookId || "",
-                                  personalWhatsapp: cr.personalWhatsapp || "",
-                                  telegramNumber: cr.telegramNumber || "",
-                                  department: cr.department, 
-                                  batch: cr.batch, 
-                                  section: cr.section 
-                                });
-                              }}
-                            >
-                              Edit
-                            </Button>
-                            <Button 
-                              variant="ghost" 
-                              size="sm" 
-                              className="text-red-400 hover:text-red-300 hover:bg-red-900/20"
-                              onClick={() => handleRevoke(cr.id)}
-                            >
-                              Remove
-                            </Button>
-                          </div>
-                        </TableCell>
-                      </TableRow>
-                    ))
-                  )}
-                </TableBody>
-              </Table>
-            </div>
+        <div className="diu-rtn-stat-card">
+          <small>Fast-Track Status</small>
+          <div className="flex items-center gap-2 mt-1">
+            <b className="text-xl text-emerald-500">Live</b>
+            <span className="diu-doc-pl ok" style={{ height: "24px", fontSize: "11px" }}>
+              <CheckCircle2 className="h-3 w-3" /> Auto
+            </span>
           </div>
-        </TabsContent>
+          <span>Instant validation enabled</span>
+        </div>
+      </div>
 
-        <TabsContent value="settings" className="mt-6 space-y-6 max-w-2xl">
-          <div className="bg-[#13141a] rounded-xl p-6 border border-slate-800">
-            <div className="mb-6">
-              <h3 className="text-lg font-semibold flex items-center gap-2 mb-1">
-                <Settings className="w-5 h-5 text-blue-400" />
-                CR Verification Settings
-              </h3>
-              <p className="text-sm text-slate-400">
+      {/* Tabs */}
+      <div className="diu-psr-tabs mt-6">
+        <button
+          type="button"
+          onClick={() => setActiveTab("crs")}
+          className={`diu-psr-tab-btn ${activeTab === "crs" ? "active" : ""}`}
+        >
+          Approved CRs ({approvedCRs.length})
+        </button>
+        <button
+          type="button"
+          onClick={() => setActiveTab("requests")}
+          className={`diu-psr-tab-btn ${activeTab === "requests" ? "active" : ""}`}
+        >
+          Pending Applications ({requests.length})
+        </button>
+        <button
+          type="button"
+          onClick={() => setActiveTab("settings")}
+          className={`diu-psr-tab-btn ${activeTab === "settings" ? "active" : ""}`}
+        >
+          Community Links & Fast-Track
+        </button>
+      </div>
+
+      {/* Content Panes */}
+      <div className="mt-4">
+        {loading ? (
+          <div className="py-12 text-center text-sm text-[var(--mut)]">
+            Loading representative directory...
+          </div>
+        ) : activeTab === "crs" ? (
+          approvedCRs.length === 0 ? (
+            <div className="diu-card diu-doc-em p-10 text-center space-y-4">
+              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--sub)] text-[var(--mut)]">
+                <UserCheck className="h-7 w-7" />
+              </div>
+              <div className="max-w-md mx-auto">
+                <h3 className="text-base font-bold text-[var(--fg)]">No verified CRs registered</h3>
+                <p className="mt-1 text-xs text-[var(--mut)]">
+                  Add verified class representatives manually or approve incoming applications.
+                </p>
+              </div>
+            </div>
+          ) : (
+            <div className="diu-ver-list">
+              {approvedCRs.map((cr) => (
+                <div key={cr.id} className="diu-ver-item">
+                  <div className="diu-ver-top">
+                    <div className="min-w-0">
+                      <div className="diu-ver-title">
+                        <span className="diu-rtn-dept-chip active" style={{ height: "24px", fontSize: "11px", padding: "0 8px" }}>
+                          {cr.department || "DEPT"}
+                        </span>
+                        <span className="text-[var(--fg)]">{cr.name}</span>
+                        <span className="diu-doc-pl ok" style={{ height: "24px", fontSize: "11px" }}>
+                          <CheckCircle2 className="h-3 w-3" /> Verified CR
+                        </span>
+                      </div>
+
+                      <div className="diu-ver-meta">
+                        Email: <span className="font-mono text-[var(--fg)]">{cr.email}</span>
+                        {cr.phone ? ` · Phone: ${cr.phone}` : ""}
+                        {cr.studentId ? ` · ID: ${cr.studentId}` : ""}
+                      </div>
+
+                      <div className="diu-ver-tags">
+                        <span className="diu-rtn-tag">
+                          Batch: {cr.batch}
+                        </span>
+                        <span className="diu-rtn-tag">
+                          Section: {cr.section || "All"}
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="diu-ver-actions">
+                      <button
+                        type="button"
+                        onClick={() => handleRevokeCR(cr.id, cr.name)}
+                        className="diu-bt cf sm"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" /> Revoke CR
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )
+        ) : activeTab === "requests" ? (
+          requests.length === 0 ? (
+            <div className="diu-card diu-doc-em p-10 text-center space-y-4">
+              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--sub)] text-[var(--ok)]">
+                <CheckCircle2 className="h-7 w-7" />
+              </div>
+              <div className="max-w-md mx-auto">
+                <h3 className="text-base font-bold text-[var(--fg)]">No pending applications</h3>
+                <p className="mt-1 text-xs text-[var(--mut)]">
+                  All submitted student CR requests have been processed.
+                </p>
+              </div>
+            </div>
+          ) : (
+            <div className="diu-ver-list">
+              {requests.map((req) => (
+                <div key={req.id} className="diu-ver-item">
+                  <div className="diu-ver-top">
+                    <div className="min-w-0">
+                      <div className="diu-ver-title">
+                        <span className="diu-rtn-dept-chip active" style={{ height: "24px", fontSize: "11px", padding: "0 8px" }}>
+                          {req.department || "DEPT"}
+                        </span>
+                        <span className="text-[var(--fg)]">{req.name}</span>
+                        <span className="diu-doc-pl wn" style={{ height: "24px", fontSize: "11px" }}>
+                          <Clock className="h-3 w-3" /> Pending Review
+                        </span>
+                      </div>
+
+                      <div className="diu-ver-meta">
+                        Email: <span className="font-mono text-[var(--fg)]">{req.email}</span>
+                        {req.phone ? ` · Phone: ${req.phone}` : ""}
+                        {req.studentId ? ` · ID: ${req.studentId}` : ""}
+                      </div>
+
+                      <div className="diu-ver-tags">
+                        <span className="diu-rtn-tag">Batch: {req.batch}</span>
+                        <span className="diu-rtn-tag">Section: {req.section}</span>
+                      </div>
+                    </div>
+
+                    <div className="diu-ver-actions">
+                      <button
+                        type="button"
+                        onClick={() => handleApprove(req.id, req.name)}
+                        className="diu-bt p sm"
+                      >
+                        <Check className="h-3.5 w-3.5" /> Approve CR
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleReject(req.id, req.name)}
+                        className="diu-bt cf sm"
+                      >
+                        <X className="h-3.5 w-3.5" /> Reject
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )
+        ) : (
+          /* Settings Pane */
+          <div className="rounded-2xl border border-[var(--bd)] bg-[var(--card)] p-6 sm:p-7 space-y-6">
+            <div className="space-y-1">
+              <div className="flex items-center gap-2">
+                <Settings className="h-4 w-4 text-blue-500" />
+                <h2 className="text-base font-bold text-[var(--fg)] tracking-tight">
+                  CR Verification Settings
+                </h2>
+              </div>
+              <p className="text-xs text-[var(--mut)]">
                 Configure the fast-track approval links shown to students after they submit a CR access request.
               </p>
             </div>
 
-            {renderLinkEditor(
-              "Fast-Track Approval Links",
-              "Links shown prominently for immediate CR verification.",
-              fastTrackLinks,
-              'fastTrack'
-            )}
+            {/* Fast-Track Approval Links */}
+            <div className="space-y-3 pt-1">
+              <div>
+                <h3 className="text-xs font-bold text-[var(--fg)] tracking-wide">
+                  Fast-Track Approval Links
+                </h3>
+                <p className="text-[11px] text-[var(--mut)] mt-0.5">
+                  Links shown prominently for immediate CR verification.
+                </p>
+              </div>
 
-            <div className="w-full h-px bg-slate-800 my-6"></div>
+              <div className="space-y-2.5">
+                {fastTrackLinks.map((link, idx) => (
+                  <div key={idx} className="flex flex-wrap sm:flex-nowrap items-center gap-2">
+                    <div className="w-36 shrink-0">
+                      <select
+                        value={link.platform || "WhatsApp"}
+                        onChange={(e) => updateFastTrackLink(idx, "platform", e.target.value)}
+                        className="w-full h-10 rounded-xl border border-[var(--bd)] bg-[var(--sub)] px-3 text-xs font-semibold text-[var(--fg)] outline-none focus:border-[var(--fg)]"
+                      >
+                        <option value="WhatsApp">WhatsApp</option>
+                        <option value="Telegram">Telegram</option>
+                        <option value="Facebook">Facebook</option>
+                        <option value="Email">Email</option>
+                        <option value="Discord">Discord</option>
+                        <option value="Other">Other</option>
+                      </select>
+                    </div>
 
-            {renderLinkEditor(
-              "General Community Links",
-              "Secondary links shown below for general student communities.",
-              communityLinks,
-              'community'
-            )}
+                    <div className="w-36 shrink-0">
+                      <input
+                        type="text"
+                        value={link.title || ""}
+                        onChange={(e) => updateFastTrackLink(idx, "title", e.target.value)}
+                        placeholder="Label"
+                        className="w-full h-10 rounded-xl border border-[var(--bd)] bg-[var(--sub)] px-3 text-xs text-[var(--fg)] outline-none focus:border-[var(--fg)]"
+                      />
+                    </div>
 
-            <Button onClick={saveSettings} disabled={saving} className="bg-blue-600 hover:bg-blue-700">
-              {saving ? "Saving..." : "Save Settings"}
-            </Button>
+                    <div className="flex-1 min-w-[200px]">
+                      <input
+                        type="text"
+                        value={link.url || ""}
+                        onChange={(e) => updateFastTrackLink(idx, "url", e.target.value)}
+                        placeholder="https://..."
+                        className="w-full h-10 rounded-xl border border-[var(--bd)] bg-[var(--sub)] px-3 text-xs font-mono text-[var(--fg)] outline-none focus:border-[var(--fg)]"
+                      />
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => removeFastTrackLink(idx)}
+                      className="w-9 h-9 rounded-xl border border-[var(--bd)] bg-[var(--sub)] flex items-center justify-center text-red-500 hover:bg-red-500/10 shrink-0 transition"
+                      title="Remove link"
+                    >
+                      <X className="h-4 w-4" />
+                    </button>
+                  </div>
+                ))}
+
+                <button
+                  type="button"
+                  onClick={addFastTrackLink}
+                  className="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg border border-[var(--bd)] bg-[var(--sub)] text-xs font-semibold text-[var(--fg)] hover:bg-[var(--card)] transition"
+                >
+                  <Plus className="h-3.5 w-3.5" />
+                  <span>Add Link</span>
+                </button>
+              </div>
+            </div>
+
+            {/* General Community Links */}
+            <div className="border-t border-[var(--bd)] pt-5 space-y-3">
+              <div>
+                <h3 className="text-xs font-bold text-[var(--fg)] tracking-wide">
+                  General Community Links
+                </h3>
+                <p className="text-[11px] text-[var(--mut)] mt-0.5">
+                  Secondary links shown below for general student communities.
+                </p>
+              </div>
+
+              <div className="space-y-2.5">
+                {communityLinks.map((link, idx) => (
+                  <div key={idx} className="flex flex-wrap sm:flex-nowrap items-center gap-2">
+                    <div className="w-36 shrink-0">
+                      <select
+                        value={link.platform || "Facebook"}
+                        onChange={(e) => updateCommunityLink(idx, "platform", e.target.value)}
+                        className="w-full h-10 rounded-xl border border-[var(--bd)] bg-[var(--sub)] px-3 text-xs font-semibold text-[var(--fg)] outline-none focus:border-[var(--fg)]"
+                      >
+                        <option value="Facebook">Facebook</option>
+                        <option value="Telegram">Telegram</option>
+                        <option value="WhatsApp">WhatsApp</option>
+                        <option value="Email">Email</option>
+                        <option value="Discord">Discord</option>
+                        <option value="Other">Other</option>
+                      </select>
+                    </div>
+
+                    <div className="w-36 shrink-0">
+                      <input
+                        type="text"
+                        value={link.title || ""}
+                        onChange={(e) => updateCommunityLink(idx, "title", e.target.value)}
+                        placeholder="Label"
+                        className="w-full h-10 rounded-xl border border-[var(--bd)] bg-[var(--sub)] px-3 text-xs text-[var(--fg)] outline-none focus:border-[var(--fg)]"
+                      />
+                    </div>
+
+                    <div className="flex-1 min-w-[200px]">
+                      <input
+                        type="text"
+                        value={link.url || ""}
+                        onChange={(e) => updateCommunityLink(idx, "url", e.target.value)}
+                        placeholder="https://..."
+                        className="w-full h-10 rounded-xl border border-[var(--bd)] bg-[var(--sub)] px-3 text-xs font-mono text-[var(--fg)] outline-none focus:border-[var(--fg)]"
+                      />
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => removeCommunityLink(idx)}
+                      className="w-9 h-9 rounded-xl border border-[var(--bd)] bg-[var(--sub)] flex items-center justify-center text-red-500 hover:bg-red-500/10 shrink-0 transition"
+                      title="Remove link"
+                    >
+                      <X className="h-4 w-4" />
+                    </button>
+                  </div>
+                ))}
+
+                <button
+                  type="button"
+                  onClick={addCommunityLink}
+                  className="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg border border-[var(--bd)] bg-[var(--sub)] text-xs font-semibold text-[var(--fg)] hover:bg-[var(--card)] transition"
+                >
+                  <Plus className="h-3.5 w-3.5" />
+                  <span>Add Link</span>
+                </button>
+              </div>
+            </div>
+
+            <div className="pt-2 border-t border-[var(--bd)]">
+              <button
+                type="button"
+                onClick={handleSaveSettings}
+                disabled={savingSettings}
+                className="diu-bt p"
+              >
+                {savingSettings ? "Saving Settings..." : "Save Settings"}
+              </button>
+            </div>
           </div>
-        </TabsContent>
-      </Tabs>
+        )}
+      </div>
 
-      <Dialog open={!!editingCRId} onOpenChange={(open) => !open && setEditingCRId(null)}>
-        <DialogContent className="bg-[#1a1c23] border border-slate-800 text-slate-100 max-h-[90vh] overflow-y-auto">
-          <DialogHeader>
-            <DialogTitle>Edit CR Information</DialogTitle>
-          </DialogHeader>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 py-4">
-            <div className="space-y-1.5 sm:col-span-2">
-              <label className="text-xs font-medium text-slate-400">Photo URL</label>
-              <input value={editData.userPhoto || ''} onChange={e => setEditData({...editData, userPhoto: e.target.value})} className="w-full bg-black/40 border border-slate-700 rounded py-2 px-3 text-sm text-slate-100" />
+      {/* Manual Add CR Modal */}
+      {isAddingCR && (
+        <div
+          className="diu-modal-scrim"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setIsAddingCR(false);
+          }}
+        >
+          <div className="diu-modal-box max-w-md animate-in fade-in zoom-in-95 duration-150">
+            <div className="diu-modal-header">
+              <div className="flex items-center gap-2">
+                <UserPlus className="h-5 w-5 text-blue-500" />
+                <h3 className="text-base font-bold text-[var(--fg)]">Add Representative</h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsAddingCR(false)}
+                className="diu-bt sm"
+                style={{ width: "32px", height: "32px", padding: 0 }}
+              >
+                <X className="h-4 w-4" />
+              </button>
             </div>
-            <div className="space-y-1.5">
-              <label className="text-xs font-medium text-slate-400">Name</label>
-              <input value={editData.userName || ''} onChange={e => setEditData({...editData, userName: e.target.value})} className="w-full bg-black/40 border border-slate-700 rounded py-2 px-3 text-sm text-slate-100" />
-            </div>
-            <div className="space-y-1.5">
-              <label className="text-xs font-medium text-slate-400">Email</label>
-              <input value={editData.userEmail || ''} onChange={e => setEditData({...editData, userEmail: e.target.value})} className="w-full bg-black/40 border border-slate-700 rounded py-2 px-3 text-sm text-slate-100" />
-            </div>
-            <div className="space-y-1.5">
-              <label className="text-xs font-medium text-slate-400">Student ID</label>
-              <input value={editData.studentId || ''} onChange={e => setEditData({...editData, studentId: e.target.value})} className="w-full bg-black/40 border border-slate-700 rounded py-2 px-3 text-sm text-slate-100" />
-            </div>
-            <div className="space-y-1.5">
-              <label className="text-xs font-medium text-slate-400">Department</label>
-              <Select value={editData.department || ''} onValueChange={v => setEditData({...editData, department: v, batch: '', section: ''})}>
-                <SelectTrigger className="w-full bg-black/40 border border-slate-700 h-[38px] text-sm text-slate-100">
-                  <SelectValue placeholder="Select Dept" />
-                </SelectTrigger>
-                <SelectContent className="bg-[#1a1c23] border-slate-800 text-slate-100">
-                  {departments.map((dept) => (
-                    <SelectItem key={dept.id} value={dept.id} className="focus:bg-slate-800 focus:text-slate-100 cursor-pointer">
-                      {dept.id.toUpperCase()} - {dept.name}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-            <div className="space-y-1.5">
-              <label className="text-xs font-medium text-slate-400">Batch</label>
-              <Select value={editData.batch || ''} onValueChange={v => setEditData({...editData, batch: v, section: v === 'All' ? 'All' : ''})} disabled={!editData.department}>
-                <SelectTrigger className="w-full bg-black/40 border border-slate-700 h-[38px] text-sm text-slate-100">
-                  <SelectValue placeholder="Select Batch" />
-                </SelectTrigger>
-                <SelectContent className="bg-[#1a1c23] border-slate-800 text-slate-100">
-                  <SelectItem value="All" className="focus:bg-slate-800 focus:text-slate-100 cursor-pointer">All</SelectItem>
-                  {batches.map((batch) => (
-                    <SelectItem key={batch} value={batch} className="focus:bg-slate-800 focus:text-slate-100 cursor-pointer">
-                      {batch}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-            <div className="space-y-1.5">
-              <label className="text-xs font-medium text-slate-400">Section</label>
-              <Select value={editData.section || ''} onValueChange={v => setEditData({...editData, section: v})} disabled={!editData.batch || editData.batch === "All"}>
-                <SelectTrigger className="w-full bg-black/40 border border-slate-700 h-[38px] text-sm text-slate-100">
-                  <SelectValue placeholder="Select Section" />
-                </SelectTrigger>
-                <SelectContent className="bg-[#1a1c23] border-slate-800 text-slate-100">
-                  <SelectItem value="All" className="focus:bg-slate-800 focus:text-slate-100 cursor-pointer">All</SelectItem>
-                  {sections.map((section) => (
-                    <SelectItem key={section as string} value={section as string} className="focus:bg-slate-800 focus:text-slate-100 cursor-pointer">
-                      {section as string}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-            <div className="space-y-1.5">
-              <label className="text-xs font-medium text-slate-400">Phone</label>
-              <input value={editData.personalPhone || ''} onChange={e => setEditData({...editData, personalPhone: e.target.value})} className="w-full bg-black/40 border border-slate-700 rounded py-2 px-3 text-sm text-slate-100" />
-            </div>
-            <div className="space-y-1.5">
-              <label className="text-xs font-medium text-slate-400">WhatsApp</label>
-              <input value={editData.personalWhatsapp || ''} onChange={e => setEditData({...editData, personalWhatsapp: e.target.value})} className="w-full bg-black/40 border border-slate-700 rounded py-2 px-3 text-sm text-slate-100" />
-            </div>
-            <div className="space-y-1.5">
-              <label className="text-xs font-medium text-slate-400">Telegram</label>
-              <input value={editData.telegramNumber || ''} onChange={e => setEditData({...editData, telegramNumber: e.target.value})} className="w-full bg-black/40 border border-slate-700 rounded py-2 px-3 text-sm text-slate-100" />
-            </div>
-            <div className="space-y-1.5">
-              <label className="text-xs font-medium text-slate-400">Facebook</label>
-              <input value={editData.facebookId || ''} onChange={e => setEditData({...editData, facebookId: e.target.value})} className="w-full bg-black/40 border border-slate-700 rounded py-2 px-3 text-sm text-slate-100" />
-            </div>
+
+            <form onSubmit={handleCreateManualCR}>
+              <div className="diu-modal-body space-y-3.5">
+                <div className="space-y-1">
+                  <label className="text-xs font-semibold text-[var(--fg)]">Representative Name *</label>
+                  <input
+                    type="text"
+                    required
+                    value={newCRName}
+                    onChange={(e) => setNewCRName(e.target.value)}
+                    placeholder="e.g. Nur Said"
+                    className="w-full h-10 rounded-xl border border-[var(--bd)] bg-[var(--sub)] px-3 text-xs text-[var(--fg)] outline-none focus:border-[var(--fg)]"
+                  />
+                </div>
+
+                <div className="space-y-1">
+                  <label className="text-xs font-semibold text-[var(--fg)]">Student DIU Email *</label>
+                  <input
+                    type="email"
+                    required
+                    value={newCREmail}
+                    onChange={(e) => setNewCREmail(e.target.value)}
+                    placeholder="username@diu.edu.bd"
+                    className="w-full h-10 rounded-xl border border-[var(--bd)] bg-[var(--sub)] px-3 text-xs font-mono text-[var(--fg)] outline-none focus:border-[var(--fg)]"
+                  />
+                </div>
+
+                <div className="grid grid-cols-3 gap-2">
+                  <div className="space-y-1">
+                    <label className="text-xs font-semibold text-[var(--fg)]">Department</label>
+                    <input
+                      type="text"
+                      required
+                      value={newCRDept}
+                      onChange={(e) => setNewCRDept(e.target.value.toUpperCase())}
+                      placeholder="SWE"
+                      className="w-full h-10 rounded-xl border border-[var(--bd)] bg-[var(--sub)] px-2.5 text-xs text-[var(--fg)] font-bold outline-none focus:border-[var(--fg)]"
+                    />
+                  </div>
+
+                  <div className="space-y-1">
+                    <label className="text-xs font-semibold text-[var(--fg)]">Batch</label>
+                    <input
+                      type="text"
+                      required
+                      value={newCRBatch}
+                      onChange={(e) => setNewCRBatch(e.target.value)}
+                      placeholder="64"
+                      className="w-full h-10 rounded-xl border border-[var(--bd)] bg-[var(--sub)] px-2.5 text-xs text-[var(--fg)] outline-none focus:border-[var(--fg)]"
+                    />
+                  </div>
+
+                  <div className="space-y-1">
+                    <label className="text-xs font-semibold text-[var(--fg)]">Section</label>
+                    <input
+                      type="text"
+                      value={newCRSection}
+                      onChange={(e) => setNewCRSection(e.target.value.toUpperCase())}
+                      placeholder="A"
+                      className="w-full h-10 rounded-xl border border-[var(--bd)] bg-[var(--sub)] px-2.5 text-xs text-[var(--fg)] outline-none focus:border-[var(--fg)]"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div className="diu-modal-footer">
+                <button
+                  type="button"
+                  onClick={() => setIsAddingCR(false)}
+                  className="diu-bt sm"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={addingCR}
+                  className="diu-bt p sm"
+                >
+                  {addingCR ? "Adding..." : "Confirm & Authorize"}
+                </button>
+              </div>
+            </form>
           </div>
-          <DialogFooter>
-            <Button variant="ghost" onClick={() => setEditingCRId(null)} className="text-slate-400 hover:text-slate-200">Cancel</Button>
-            <Button onClick={() => editingCRId && handleEditSave(editingCRId)} className="bg-blue-600 hover:bg-blue-700">Save Changes</Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+        </div>
+      )}
     </div>
   );
 }

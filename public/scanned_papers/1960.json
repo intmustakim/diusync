@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Agriculture",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Final Examination-Summer 2026",
+    "courseCode": "0818-2201",
+    "courseTitle": "Genetics and Plant Breeding -I (Principles of Genetics and Cytogenetics)",
+    "sectionsAndTeachers": "Level and Term: L-2, T-2; Section: 251 (A & B); Course Teacher Initials: MAS & MAR",
+    "time": "2 Hr",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": "Splitting any answer is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Explain the key events of pachytene and anaphase I with proper diagram.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO1,CLO1,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Explain the significance of meiosis in sexually reproducing organisms.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO1,CLO1,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Define mutation and mutagen. Mention the characteristics of mutation.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO2,CLO2,C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "List different types of mutagens.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO2,CLO2,C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "In a plant, red flower color is incompletely dominant over white flower color. Apply the principle of incomplete dominance to determine the phenotypic and genotypic ratio of the $F_2$ generation from a cross between red-flowered and white-flowered plants.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO1,CLO3,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Apply the concept of chromosomal translocation using two non-homologous chromosome segments and show how gene arrangement changes after segment exchange.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO2,CLO3,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "A diploid plant has $2n = 6$ chromosomes ($B_1B_1B_2B_2B_3B_3$). Apply the concept of aneuploidy to show the chromosome number of monosomic, nullisomic, and trisomic conditions.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO2,CLO4,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "A diploid organism has lost one chromosome from a homologous pair. Identify the condition, write its formula, and mention cytogenetic consequence.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO1,CLO4,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Analyze the $F_2$ phenotypic classes of a dihybrid cross involving duplicate dominant genes and explain how the ratio $9:3:3:1$ is modified into $15:1$.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO5,CLO3,C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Diagrammatically show the relationship among Brassica sp.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO1,CLO5,C4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

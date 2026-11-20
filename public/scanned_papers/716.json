@@ -1,0 +1,102 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Mid Term Examination Spring- 2025",
+    "courseCode": "EEE :0541-211",
+    "courseTitle": "Coordinate Geometry and Vector Analysis",
+    "sectionsAndTeachers": "Section: A,B,C,D,E | Level-Term: L1-T1 | Teacher's Initial: IJM",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": "Answer all the following questions",
+    "instructions": "[Notes: Answer all the following questions. CO's represent one of the learning outcome of the course Figures on the right hand side indicate marks allocated for the questions]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1.",
+          "subNum": "a",
+          "text": "Explain general equation of second degree and identify the nature of the equation $x^2 + 2xy + y^2 + 2x - 1 = 0$.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-1 (C2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2.",
+          "subNum": "a",
+          "text": "Discuss the diagram of 3-D coordinates systems.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO-1 (C2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2.",
+          "subNum": "b",
+          "text": "Identify the cylindrical coordinates $(5, \\frac{4\\pi}{3}, -4)$ to rectangular coordinates.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO-1 (C2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3.",
+          "subNum": "a",
+          "text": "Generalise the equation of the plane through the point $(2, -1, -4)$ and perpendicular to the plane $3x + 4y - 5z + 6 = 0$ and $x - 2y + 2z + 1 = 0$.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-1 (C2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3.",
+          "subNum": "b",
+          "text": "Identify the constant $\\underline{k}$ so that the planes $x - 2y + kz = 0$ and $2x + 5y - z = 0$ are at right angles; find in that case the plane through the point $(1, -1, -1)$ and perpendicular to both the given planes",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-1 (C2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4.",
+          "subNum": null,
+          "text": "Estimate the standard form of the following equation $32x^2 + 52xy - 72y^2 - 64x - 52y - 148 = 0$",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CO-1 (C2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q5.",
+          "subNum": "a",
+          "text": "A quadratic equation $3x^2 + 7xy - 15y^2 = 0$. Interpret the lines represented by the equation.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-1 (C2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q5.",
+          "subNum": "b",
+          "text": "Identify the angle between the lines $3x^2 + 7xy - 5y^2 = 0$.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-1 (C2)",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

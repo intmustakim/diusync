@@ -1,0 +1,97 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "QUIZ - 01",
+    "courseCode": "CSE326",
+    "courseTitle": "Social and Professional Issues in Computing",
+    "sectionsAndTeachers": "Instructor: Subarna Akter Liza(SAL)",
+    "time": "35 Minutes",
+    "marks": "15",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "What is the primary focus of Outcome-Based Education (OBE)?\nA. Completing the course syllabus\nB. Achieving defined learning outcomes\nC. Increasing classroom hours\nD. Conducting frequent examinations",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "What does a Program Educational Objective (PEO) primarily describe?\nA. What students learn in a particular course\nB. What graduates are expected to achieve after a few years of graduation\nC. The weekly topics of a course\nD. The grading system of a university",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Which of the following best describes the relationship between PEO and PO?\nA. PEOs are short-term course topics, while POs are exam questions\nB. PEOs describe broader career achievements, while POs describe competencies graduates should demonstrate\nC. PEOs and POs are exactly the same\nD. PEOs are related only to attendance",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "What is the main purpose of a Knowledge Profile in an engineering program?\nA. To identify the types of knowledge required and covered in the program\nB. To measure students' attendance\nC. To determine teachers' salaries\nD. To prepare the examination schedule",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "Which statement best represents the role of Knowledge Profile in OBE?\nA. It helps ensure that the program provides appropriate breadth and depth of knowledge\nB. It determines the number of students in a class\nC. It replaces assessment methods\nD. It defines the university admission policy",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "A healthcare organization stores sensitive patient information such as medical records, personal details, and financial information in a digital system. To protect this information from unauthorized access, the organization transforms the original data into an unreadable form before storing or transmitting it. Only authorized users with the appropriate mechanism can convert it back into its original form.\n\nAnalyze how this approach can protect individuals' privacy. Discuss its importance, possible limitations, and the social and professional responsibilities of computing professionals in protecting sensitive personal information.",
+          "displayMath": null,
+          "marks": "05",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "A social media platform collects users' personal information to provide personalized advertisements and recommendations. During registration, users are automatically enrolled in data collection and must change their settings if they do not want their information to be used for advertising. The company argues that this approach provides a better user experience, while privacy advocates argue that users should actively give permission before their data is collected and used.\n\nAnalyze this situation from the perspective of Opt-in and Opt-out policies. Which approach provides stronger protection for user privacy, and why?",
+          "displayMath": null,
+          "marks": "05",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

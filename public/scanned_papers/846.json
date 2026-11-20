@@ -1,0 +1,97 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Spring 2026",
+    "courseCode": "DS411",
+    "courseTitle": "Statistical Data Analysis",
+    "sectionsAndTeachers": "Sections & Teachers: A (FA), B (NAJ), C (SAM)",
+    "time": "1:30 Hours",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "The Election Commission of Bangladesh plans to conduct a nationwide survey to assess voter awareness and satisfaction with the electoral process. The voting population is large and geographically distributed across divisions, districts, upazilas, and polling areas. Due to constraints related to time, cost, and manpower, it is not feasible to survey voters from every polling center in the country.\n\nAs a data analyst, you are required to recommend the most suitable sampling technique for conducting this survey. Identify the most suitable sampling method for this scenario and justify your choice by explaining how the sampling process would be conducted. Also, demonstrate the advantages and disadvantages of different sampling techniques in this context to justify your answer.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO-1 Level-5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "A public health institute is conducting a study to examine the relationship between daily screen time and sleep quality scores among university students. The students are categorized into two groups based on their primary device usage: Mobile Users and Laptop Users. The dataset below shows average daily screen time (in hours) and corresponding sleep quality scores (higher score indicates better sleep quality).\n\n| Student ID | Device Type | Screen Time (Hours) | Sleep Quality Score |\n| :--- | :--- | :--- | :--- |\n| S1 | Mobile | 6 | 62 |\n| S2 | Mobile | 5 | 65 |\n| S3 | Mobile | 7 | 58 |\n| S4 | Mobile | 4 | 68 |\n| S5 | Laptop | 3 | 72 |\n| S6 | Laptop | 4 | 70 |\n| S7 | Laptop | 5 | 66 |\n| S8 | Laptop | 2 | 75 |",
+          "displayMath": null,
+          "marks": "5 + 5 = 10",
+          "clo": "CO-2 Level-5",
+          "hasFigure": true,
+          "figureDescription": "Table containing student data with ID, Device Type, Screen Time, and Sleep Quality Score."
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Evaluate the sleep quality scores using appropriate descriptive statistics (Standard deviation) separately for each category; and analyze the relationship between daily screen time and sleep quality score by calculating and interpreting the correlation coefficient.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Draw and interpret the most appropriate data visualization techniques (e.g., box plots and scatter plots) to effectively compare the distribution of sleep quality scores between Mobile and Laptop users and to illustrate the relationship between daily screen time and sleep quality score.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "A government agency conducts a study to evaluate public satisfaction with a newly introduced digital service. Data is collected through an online questionnaire distributed via the agency's official website and social media platforms. The results of the study are intended to guide future policy decisions.",
+          "displayMath": null,
+          "marks": "3 + 2 = 5",
+          "clo": "CO-3 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Explain the ethical or social concerns associated with the data collection method used in this study.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Identify and explain one type of bias that may arise from this data collection approach and briefly suggest how it could be reduced.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

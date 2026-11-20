@@ -1,0 +1,77 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Quiz-1 , Spring 2026",
+    "courseCode": "SE222",
+    "courseTitle": "Computer Architecture",
+    "sectionsAndTeachers": "Section: 44 I",
+    "time": null,
+    "marks": "15",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "A program executes instructions on a 2 GHz processor with the following instruction set:",
+          "displayMath": "\\begin{array}{|c|c|c|} \\hline \\text{Instruction} & \\text{Instruction Count} & \\text{Processor Clock Cycle} \\\\ \\hline \\text{Integer arithmetic} & 420,000 & 1 \\\\ \\hline \\text{Load} & 330,000 & 4 \\\\ \\hline \\text{Store} & 210,000 & 2 \\\\ \\hline \\text{Branch} & 140,000 & 3 \\\\ \\hline \\end{array}",
+          "marks": null,
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Table showing instruction counts and clock cycles for different instruction types."
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Calculate the average CPI , MIPS of the processor using the given instruction mix.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "A second processor executes the same program at a clock rate of 2.6 GHz. However, the load instruction requires 2 cycles instead of 4, while all other instructions retain the same number of clock cycles as in the first processor. Analyze the MIPS and determine which can execute more instructions per second.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "In the year 2020, the first processor contained $10 \\times 10^6$ transistors. Assume that the number of transistors doubles every 3 years. Evaluate the expected number of transistors in the year 2035.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "A CPU executes a program that reads a list of numbers from memory, computes their multiplication, and stores the result back to memory. Identify and describe the functional units of the CPU that are active during the execution of this program.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

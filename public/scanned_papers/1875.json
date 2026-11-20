@@ -1,0 +1,92 @@
+{
+  "header": {
+    "university": "Daffodil International University (DIU)",
+    "faculty": "Faculty of FSIT",
+    "department": "Department of CSE",
+    "examTitle": "Class Test- 1 (65-M)",
+    "courseCode": "CSE 453",
+    "courseTitle": "Wireless Sensor Network",
+    "sectionsAndTeachers": "Class Test Script FALL 2026 Semester",
+    "time": "30 Minutes",
+    "marks": "15",
+    "answerAll": "Answer ALL",
+    "instructions": "(Question 1-5 contains 01 mark each and just chose the correct answer. Question 6-7 contains 05 mark each. Answer ALL.)"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Which one doesn't directly match with vision of dept. of CSE, DIU?",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Which PLO is mostly connected to 'Modern Tool Usage'?",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "How much level is in cognitive domain according to Bloom's Taxonomy?",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "COs are directly connected to___",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "Bloom's Taxonomy is directly connected to___",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "6",
+          "subNum": null,
+          "text": "Illustrate the concept of Ad-hoc network with an example.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "7",
+          "subNum": null,
+          "text": "Distinguish 'Proactive' from 'Reactive' routing with proper diagram.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

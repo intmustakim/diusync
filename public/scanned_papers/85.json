@@ -1,0 +1,87 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Examination, Summer 2026",
+    "courseCode": "CSE 311",
+    "courseTitle": "Database Management System",
+    "sectionsAndTeachers": "Level: 3 Term: 1 Batch: 67",
+    "time": "02:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "A bank stores customer data across several branches and keeps copies of important account information at multiple locations. During a network failure, some branches remain available but may show outdated data. Identify the suitable DDBMS type, fragmentation and replication techniques, and explain the CAP theorem trade-off in this scenario.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "A university plans to move its student database from local servers to the cloud for better accessibility, scalability, and cost management. Explain the suitable cloud service model and deployment model, and describe two cloud characteristics, and mention one security concern the university should consider.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Normalize the relation up to Third Normal Form (3NF). Show the resulting relations and clearly identify the primary keys and foreign keys. The table provided is: Student ID, Student Name, Dept ID, Dept Name, Course ID, Course Name, Instructor ID, Instructor Name, Semester, Grade.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO1",
+          "hasFigure": true,
+          "figureDescription": "Table containing student enrollment data with columns: Student ID, Student Name, Dept ID, Dept Name, Course ID, Course Name, Instructor ID, Instructor Name, Semester, Grade."
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Employee (Emp_ID, Emp_Name, Job_Title, Salary, Hire_Date, Dept_ID, Manager_ID)\nDepartment (Dept_ID, Dept_Name, Location_ID)\nLocation (Location_ID, City, Country)\nProject (Project_ID, Project_Name, Budget, Dept_ID)\nEmployee_Project (Emp_ID, Project_ID, Assigned_Date, Working_Hours)\nWrite SQL queries for the following:\ni. Display the employee name, job title, department name, city, and salary of employees earning more than 50,000. Sort the result by salary in descending order.\nii. Define a view employee_details(Emp_ID, Emp_Name, Job_title, Dept_Name).\niii. Display each employee's name, manager's name, department name, and city. Employees without an assigned manager must also appear.\niv. Display the employee name, project name, department name, and working hours for employees assigned to projects with a budget greater than 500,000.\nv. Display the project name, department name, and budget of projects whose budget is greater than the average project budget.\nvi. Display the employee name, department name, project name, and working hours of employees whose working hours are greater than the average working hours of employees assigned to the same project.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Write stored procedures for the following:\ni. Create a stored procedure named CreateRoleWithPrivilege that accepts the role name, table name, and privilege type as IN parameters. The procedure should create the role and grant the specified privilege on the given table.\nii. Create a stored procedure named CreateDatabaseUser that accepts a username and password as IN parameters and creates a new database user using the provided credentials.\niii. Create a stored procedure named AssignRoleToUser that accepts a role name and username as IN parameters and grants the specified role to the user.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Buses (bus_id, bus_name, total_seats, booked_seats)\nBookings (booking_id, passenger_id, bus_id, booking_date, booking_status)\ni. Write a trigger on the Bookings table that checks seat availability when a passenger attempts to book a ticket. The booking must be prevented if all seats on the selected bus have already been booked. Display a suitable error message when the booking cannot be completed.\nii. Write a trigger that decreases the number of booked seats by 1 when a booking status changes from Confirmed to Cancelled.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

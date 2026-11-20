@@ -1,0 +1,127 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Spring 2026",
+    "courseCode": "SE-225",
+    "courseTitle": "Data Communication & Computer Networking",
+    "sectionsAndTeachers": "Sections & Teachers: KBB (A), RT (B, C, J), AMR (D, E, F), MH (G, H), HBM (I)",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Examine the differences between Classful and Classless Addressing.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-1 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Illustrate the HTTP request-response cycle.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-1 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Suppose, the Parity Coverage Rules are;\nP1 -----> D3 D5 D7\nP2 -----> D3 D6 D7\nP4 -----> D5 D6 D7\nNow, If the satellite uses an Even-Parity Hamming Code for error correction. Compute the final transmitted codeword for the 4-bit command 1010.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "If the satellite system uses a Cyclic Redundancy Check (CRC) to detect burst errors in image payloads. Given the generator polynomial $x^3 + x^2 + 1$, apply your knowledge on CRC to find the final transmitted frame for the data message 1001.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "A satellite system uses a standard Internet Checksum for routine telemetry data. Given the two 8-bit data blocks 10101010 and 11001100, derive the final 8-bit checksum to be transmitted. Show all calculation steps.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Identify the subnet mask, network address, broadcast address, and range of valid host addresses of the IP address 136.112.17.23.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-4 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Transform the given IP address 11000101.10100000.00101000.00000000/27 into its decimal representation and identify the subnet mask.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-4 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "Examine each subnet and identify the network ID, broadcast IP, and range of usable host IP addresses for every subnet.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CLO-4 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "d",
+          "text": "Suppose a corporate office needs to design its internal network. The office has been allocated a single IP network block and must divide it efficiently among its departments. The organization consists of the following departments with their respective number of devices:\n- HR Department: 18 devices\n- Finance Department: 26 devices\n- IT Support Department: 64 devices\n- All department are connected with each other via wan link\nIdentify subnet masks and CIDR for each department.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-4 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "e",
+          "text": "A Weighted Network Graph is given below. Identify the initial routing table for each node in the network. Trace the Distance Vector algorithm to figure out the updated routing tables for Node B, Node D.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-4 Level-4",
+          "hasFigure": true,
+          "figureDescription": "A weighted graph with nodes A, B, C, D, E and edges with weights: A-B(5), A-D(8), B-C(12), B-D(3), B-E(7), C-E(10), D-E(4)."
+        }
+      ]
+    }
+  ]
+}

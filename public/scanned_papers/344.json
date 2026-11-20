@@ -1,0 +1,127 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Spring 2026",
+    "courseCode": "SE332",
+    "courseTitle": "Information System Security",
+    "sectionsAndTeachers": "Sections & Teachers: 41 & (A,K) RI, (B)AE, (C,D,E,F)IAT, (G,H,I,J)MBH, (L,M)HT, (N)RBG",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "The provided tables represent Appendix A (32 bit $L_{i-1}$) and Appendix B (32 bit $R_{i-1}$):",
+          "displayMath": "\\begin{array}{c|c|c|c} \\hline 1 & 0 & 0 & 1 \\\\ \\hline 1 & 0 & 1 & 1 \\\\ \\hline 0 & 1 & 1 & 0 \\\\ \\hline 0 & 1 & 1 & 1 \\\\ \\hline 1 & 0 & 0 & 0 \\\\ \\hline 1 & 1 & 0 & 0 \\\\ \\hline 0 & 1 & 1 & 0 \\\\ \\hline 1 & 0 & 1 & 1 \\\\ \\hline \\end{array} \\quad \\begin{array}{c|c|c|c} \\hline 1 & 0 & 0 & 1 \\\\ \\hline 1 & 0 & 1 & 1 \\\\ \\hline 1 & 1 & 1 & 0 \\\\ \\hline 0 & 1 & 1 & 1 \\\\ \\hline 0 & 0 & 0 & 0 \\\\ \\hline 0 & 1 & 0 & 0 \\\\ \\hline 0 & 0 & 1 & 0 \\\\ \\hline 1 & 0 & 1 & 1 \\\\ \\hline \\end{array}",
+          "marks": null,
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Two 8x4 tables representing 32-bit blocks L_{i-1} and R_{i-1}"
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Evaluate how the principles of confusion and diffusion address the weaknesses of classical stream ciphers. Justify your answer by illustrating the Fiestal network concept.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO-3 Level-5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "In the DES Expansion Permutation, each 4-bit block of the 32-bit input (Appendix B) is expanded into a 6-bit block. If the third 4-bit input block is 1110 and if you are asked to expand this 4 bit input block to 6 bit input block, then how expansion logic will help you. To justify this, calculate the 6-bit output for this 3rd block using the expansion logic.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3 Level-5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Suppose you are asked to calculate the value of S-box. Determine why DES expands the 32-bit right half to 48 bits before the XOR operation. Figure out the issues or obstacles that would occur in the S-box substitution if this step were skipped. And also if you are asked to calculate the value of $L_i$, identify the logical operation used to calculate the value of $L_i$, and explain how Appendix B helps you determine the output.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-3 Level-5",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Explain how the number of rounds in Advanced Encryption Standard varies with key size. Justify your answer with a diagram.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3 Level-5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "To explain the process of AES round key generation, determine how the Rcon table contributes to generating the Round 2 (R2) key from Round 1 (R1), justifying your answer with the appropriate steps.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3 Level-5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "An attacker is attempting a brute-force attack on two encrypted systems: System A uses AES-128, System B uses AES-256. The attacker has a total budget of $2,000,000, where each custom ASIC costs $200 (including all operational overhead). Each ASIC can test $2 \\times 10^9$ keys per second, and all ASICs operate in parallel. Using appropriate calculations and reasoning: i) Assess the feasibility of successfully brute-forcing each system. ii) Compare and evaluate the computational effort required for AES-128 and AES-256.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3 Level-5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "A secure communication system named DataTrust uses RSA for encryption and Digital Signature Algorithm (DSA) for authentication. The system ensures that all sensitive messages exchanged between users remain confidential and tamper-proof. Suppose a user, Neerai, wants to send a secure message to a server. The system performs the following: \n- RSA is used to generate public and private keys using two prime numbers.\n- Neerai signs the message using a digital signature scheme before sending it.\n- The receiver verifies the signature using Neerai's public key.\n- If the message is altered during transmission, the system should detect it.\nAnswer all the questions with proper justification.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Using the prime numbers $p = 13$ and $q = 19$, and a public key $e = 5$, determine the private key and verify the correctness of the key pair using a message $M = 4$.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-4 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Explain how a digital signature is generated and verified using RSA in this system. Clearly describe: \n- The signing process\n- The verification process\n- How authentication and integrity are ensured",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-4 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

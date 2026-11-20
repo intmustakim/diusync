@@ -1,0 +1,107 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science and Engineering",
+    "examTitle": "Class Test - 1, Summer-2026",
+    "courseCode": "CSE432",
+    "courseTitle": "NLP",
+    "sectionsAndTeachers": null,
+    "time": "45 minutes",
+    "marks": "15",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1.",
+          "subNum": "a",
+          "text": "Consider the following three documents:\nD1: \"data science is fun\"\nD2: \"data science is hard\"\nD3: \"football is fun\"\n(a) Compute the Cosine Similarity between:\n• D1 and D2\n• D1 and D3",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1.",
+          "subNum": "b",
+          "text": "(b) Which pair of documents is most similar according to Cosine Similarity?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2.",
+          "subNum": "a",
+          "text": "Given the following corpus of 4 documents:\nD1: \"the cat sat on the mat\"\nD2: \"the cat sat on the hat\"\nD3: \"the dog sat on the log\"\nD4: \"the bird flew over the mat\"\n(a) Calculate the TF-IDF score for \"cat\", \"mat\", and \"sat\" in document D1.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2.",
+          "subNum": "b",
+          "text": "(b) Which word gets the highest TF-IDF score in D1?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3.",
+          "subNum": "a",
+          "text": "A spam classifier is trained on the following dataset:\nD1: \"win free money now\" → Spam\nD2: \"free lottery win prize\" → Spam\nD3: \"meeting at noon today\" → Not Spam\nD4: \"lunch meeting tomorrow noon\" → Not Spam\nD5: \"win the lottery today\" → Spam\nTest Document: \"win free lunch\"\n(a) Calculate the Prior Probabilities.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "Q3.",
+          "subNum": "b",
+          "text": "(b) Calculate the Likelihood of each word in the test document for both classes using Laplace Smoothing.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3.",
+          "subNum": "c",
+          "text": "(c) Which class does the classifier assign to the test document?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4.",
+          "subNum": null,
+          "text": "What is Maximum Likelihood Estimation (MLE) in the context of Bigram models?\nWrite the MLE formula for computing a Bigram probability and explain each component.",
+          "displayMath": "P(w_n | w_{n-1}) = \\frac{Count(w_{n-1}, w_n)}{Count(w_{n-1})}",
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

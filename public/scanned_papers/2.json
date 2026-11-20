@@ -1,0 +1,77 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Final Examination, Summer - 2025",
+    "courseCode": "EEE 0223-121",
+    "courseTitle": "Art of Living & Engineering Ethics",
+    "sectionsAndTeachers": "Section: A, B, C, D | Level-Term: L2-T2 | Teacher's Initial: MW, AS",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "All questions are compulsory.",
+    "instructions": "The second rightmost column indicates the corresponding Course Outcomes (COs) along with their respective Bloom's Taxonomy levels, and the rightmost column indicates the allocated marks for each question."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1",
+          "subNum": null,
+          "text": "A proposal suggests launching a city-wide autonomous drone network to deliver blood, vaccines, and emergency medicines between hospitals across Dhaka. Battery-powered drones would fly pre-approved low-altitude corridors, coordinated by a central control platform that automatically reroutes or grounds aircraft when weather, battery charge, or airspace conflicts approach safety limits, and uses priority-based dispatch during peak demand. The system integrates mobile ordering and payment, real-time flight monitoring, and remote override of drones over telecom networks, aiming to cut delivery times, ease road congestion, and improve emergency healthcare access. Discuss the risk-benefit analysis and decide whether this project should be implemented or not, considering sustainability and impact of engineering decision/work on society and environment.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CO-3, C-5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "a, b, c",
+          "text": "(a) Explain any three models of professional roles for engineers. (b) What is utilitarianism? Distinguish between act utilitarianism and rule utilitarianism. (c) How does duty ethics differ from utilitarianism?",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CO-1, C-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": "a, b",
+          "text": "(a) Interpret what happened to the reactor power at each stage of the graph: the steady operation near 1600 MW, the sudden fall to about 30 MW, the partial recovery to about 200 MW, and the final spike above 3200 MW. (b) Explain design flaw of control-rods that triggered the final power spike during the test in Chernobyl Nuclear Reactor-4.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CO-2, C-4",
+          "hasFigure": true,
+          "figureDescription": "A line graph showing Reactor Power over time from 06:00 PM to 02:00 AM, with specific power levels marked at 30 MW, 200 MW, 700 MW, 1600 MW, and 3200 MW."
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "Q4",
+          "subNum": "a, b, c",
+          "text": "Factory joints are permanently mated and insulated under controlled warehouse conditions during manufacturing, while field joints are mechanically connected and sealed on-site at the launch facility which was used in challenger mission. (a) Identify the technical causes of the challenger disaster. (b) Explain the ethical issues in this scenario. (c) Describe how this disaster could've been avoided.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CO-1, C-3",
+          "hasFigure": true,
+          "figureDescription": "A diagram of a rocket booster showing components: Ignition System, Propellant Grain Shape, Other-Ground Support Equipment Assembly Aids, Factory Joint Insulation, Field Joints, Nozzle-to-Case Joint, and Nozzle."
+        },
+        {
+          "mainNum": "Q5",
+          "subNum": "a, b, c",
+          "text": "The world is changing rapidly, and keeping up with new technologies alongside your studies is a major challenge. (a) What are the three categories of 21st-century skills? Name the skills under each. (b) Why is life-long learning necessary in the broadest context of technological change? (c) Why are communication skills important for an engineer?",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CO-1, C-3, CO-4, C-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

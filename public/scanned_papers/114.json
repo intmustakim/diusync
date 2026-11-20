@@ -1,0 +1,107 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Examination, Summer 2026",
+    "courseCode": "CSE325",
+    "courseTitle": "Instrumentation and Control",
+    "sectionsAndTeachers": "Level: 4 Term: 1 Batch: 65",
+    "time": "02:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define source and sink node.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Explain the error of a type '2' system with unit ramp and unit parabolic input.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Apply the concepts of sampling, quantization, and encoding to explain the conversion of an analog signal into a digital signal in a digital measurement system.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "The circuit shown below uses operational amplifiers to process two closely spaced input voltages (8.00 V and 8.01 V). Identify the output current $i_o$ through the 1 k$\\Omega$ load resistor.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO2",
+          "hasFigure": true,
+          "figureDescription": "Operational amplifier circuit diagram with two input voltages (8.00 V and 8.01 V), resistors of 20 k$\\Omega$, 40 k$\\Omega$, and a 1 k$\\Omega$ load resistor."
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Apply the working principle of an electro-mechanical pressure measurement system to show how applied pressure is changed into mechanical movement and then into an electrical signal using a suitable transducer.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "The block diagram of an electronic pacemaker is given in the figure below. Identify the steady state error for unit ramp input when $K = 300$ and select the value of $K$ for which the steady state error to a unit ramp will be 0.056",
+          "displayMath": "G(s) = \\frac{K}{s+20} \\cdot \\frac{1}{s}",
+          "marks": "6",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "Block diagram of a pacemaker system with a feedback loop containing a gain K/(s+20) and a plant 1/s."
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Solve the signal flow graph using Mason's Gain formula to find the ratio of $Y_6/Y_1$",
+          "displayMath": null,
+          "marks": "6",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Signal flow graph with nodes y1 to y6 and branches labeled a12, a23, a34, a45, a56, a35, a42, a53."
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "Apply Routh-Hurwitz criterion to the following equation and investigate the stability.",
+          "displayMath": "s^5 + s^4 + 2s^3 + 2s^2 + 3s + 5 = 0",
+          "marks": "6",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

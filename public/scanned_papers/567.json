@@ -1,0 +1,102 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Examination, Summer 2025",
+    "courseCode": "MAT211",
+    "courseTitle": "Engineering Mathematics",
+    "sectionsAndTeachers": "Level: 1 Term: 3 Batch: 67",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Solve the following higher order ODE:",
+          "displayMath": "x^2 \\frac{d^2y}{dx^2} + x \\frac{dy}{dx} - 4y = x^2 \\cos(\\ln x).",
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Solve the following higher order ODE:",
+          "displayMath": "\\frac{d^3y}{dx^3} - 6\\frac{d^2y}{dx^2} + 11\\frac{dy}{dx} - 6y = 10 + e^{3x}.",
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Test for the proof of the following equation:",
+          "displayMath": "\\mathcal{L} \\{e^{at}\\} = \\frac{1}{s-a}.",
+          "marks": "2",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Simplify the following expression: a) $\\mathcal{L} \\{19 + 2e^{3t} - t^{3/2}\\}$, b) $\\mathcal{L} \\{6e^{-5t} t \\sin^2 3t\\}$.",
+          "displayMath": null,
+          "marks": "3+5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Apply the Convolution theorem to calculate the expression:",
+          "displayMath": "\\mathcal{L}^{-1} \\left\\{ \\frac{30}{s^3 - 2s^2 + 9s - 18} \\right\\}.",
+          "marks": "5",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Apply the Laplace transformation technique to solve the following higher order ODE:",
+          "displayMath": "Y''(t) + 4Y(t) = \\cos 3t, Y(0) = 1, Y'(0) = \\frac{12}{5}.",
+          "marks": "5",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Construct the Finite Fourier Sine and Cosine transformation of the following function:",
+          "displayMath": "F(x) = e^{2x}, 0 < x < \\pi.",
+          "marks": "5",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Develop the Half-Range Fourier Cosine series of the given function:",
+          "displayMath": "F(x) = x; \\quad 0 < x < 4.",
+          "marks": "5",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

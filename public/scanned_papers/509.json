@@ -1,0 +1,137 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Semester Examination, Summer 2025",
+    "courseCode": "CSE 227",
+    "courseTitle": "System Analysis and Design",
+    "sectionsAndTeachers": "Level:2 Term:3 Batch:65",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "The following tasks represent the development plan for a Smart Agriculture Monitoring System that collects sensor data, monitors soil and weather conditions, provides crop recommendations, and allows remote irrigation control.",
+          "displayMath": "Table: \\begin{tabular}{|l|l|l|} \\hline Activities/Tasks & Dependency & Time (Weeks) \\\\ \\hline A. System Planning & - & (2,3.5) \\\\ \\hline B. Requirement Gathering & A & (2,2,2) \\\\ \\hline C. Field Sensor Setup & A & (3,4,5) \\\\ \\hline D. Data Processing Module & B & (4,5,6) \\\\ \\hline E. Weather API Integration & C & (2,2,3) \\\\ \\hline F. Mobile App Design & B, C & (3,3,4) \\\\ \\hline G. System Testing & D, E, F & (2,3,4) \\\\ \\hline H. Feedback & Evaluation & G & (1,2,4) \\\\ \\hline I. Deployment & H & (2,2,4) \\\\ \\hline J. Staff Training & I & (1,1,2) \\\\ \\hline K. Final Review & J & (1,1,1) \\\\ \\hline \\end{tabular}",
+          "marks": null,
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "Table showing tasks, dependencies, and time estimates (o, r, p)"
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Apply the given time sequence (time sequence: $o, r, p$) to calculate the estimated duration for all tasks in the project.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Sketch a Gantt Chart for the project timeline.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Construct a PERT Diagram with nodes and arrows showing task dependencies. Identify the Critical Path and total Project Duration.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "Show tasks with slack time and determine which activities can be delayed without affecting the project deadline.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "A university is developing an Integrated Resource Management System (IRMS) to handle both library and departmental inventory resources. The system should allow staff to input new resource details (e.g., books, lab equipment, or stationery) and enable real-time stock monitoring. Students should be able to reserve resources, such as books or lab kits. If the item is unavailable, the system must queue the student and notify them when it becomes available.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Analyze the requirements for the IRMS and design a user-friendly input interface for staff to enter new resource details (e.g., item name, category, quantity, department, supplier, purchase date etc.). Also, develop an output interface that displays a real-time stock status report with low-stock alerts.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Evaluate the reservation functionality of the IRMS by preparing a detailed test case. Your test case should include the test input, expected output, and condition being tested.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "A new online electronics store, TechKart, recently launched its e-commerce platform. Customers can browse products, make online payments, and track their orders. Within weeks, the platform experienced a phishing attack, where users were tricked into entering login credentials on a fake website. At the same time, the company plans to expand its business by introducing more product categories and improving its online visibility through digital marketing. Analyze the cyber threat described in the scenario and determine how phishing attacks compromise user data. Evaluate and recommend at least two preventive security measures TechKart should implement to strengthen its platform security.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Explain the types of e-commerce models that can be applied to TechKart's operations based on the scenario in question no. 3, and illustrate with examples how each model fits the business context.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "A company is developing a mobile banking application that must meet high standards for reliability, security, usability, and performance. Since the app will handle sensitive financial transactions, the development team is required to follow a strict Software Quality Assurance (SQA) process. The project manager emphasizes that quality must be built into every phase of the software development life cycle to ensure the final product meets both user expectations and regulatory standards. Examine and identify the Quality Assurance (QA) factors that the company should adopt to improve security in the development of the mobile banking application. Explain how each factor contributes to meeting security requirements.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

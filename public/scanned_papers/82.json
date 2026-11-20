@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Final Examination Summer 2026",
+    "courseCode": "0512-1201",
+    "courseTitle": "Principles of Genetics",
+    "sectionsAndTeachers": "Level and Term: L1, T2; Section: 261-A; Course Teacher Initials: AR",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer the Following Questions:",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "What is chromosomal sex determination? Explain chromosomal sex determination in different organisms with suitable examples.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO1, PLO1, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "In humans, the presence of the Y chromosome initiates a series of developmental events leading to male differentiation. Analyze how sex determination occurs in humans.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO1, PLO1, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "What is mutation? Identify the different types of gene mutations with suitable examples, considering a single nucleotide change that could alter gene function.",
+          "displayMath": null,
+          "marks": "4.5",
+          "clo": "CLO5, PLO2, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Gene mutations may cause genetic disorders but can also contribute to genetic variation. Discuss the significance of gene mutations in humans.",
+          "displayMath": null,
+          "marks": "3.5",
+          "clo": "CLO5, PLO1, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "What are mutagens? Explain how radiation can cause DNA damage when a cell is exposed to harmful radiation.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO5, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "What is a chemical mutagen? Elaborate on the major types of chemical mutagens and explain how they can alter DNA, with suitable examples.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO5, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "What is extrachromosomal inheritance? Classify it with suitable examples, considering genetic traits that are inherited independently of nuclear chromosomes.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO6, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "What is a plasmid? Outline how a bacterium carrying an antibiotic-resistance plasmid can transfer this extranuclear DNA to another bacterial cell.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO6, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "What is cpDNA? Explain how maternal inheritance occurs in plants like \\textit{Mirabilis jalapa}, where leaf colour can be inherited through the cytoplasm.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO6, PLO2, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "What are the major features of mtDNA? Analyze how mitochondrial genes can affect male fertility in plants.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO6, PLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

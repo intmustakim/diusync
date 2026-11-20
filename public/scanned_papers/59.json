@@ -1,0 +1,77 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Finalterm Examination, Summer 2026",
+    "courseCode": "SE216",
+    "courseTitle": "Object Oriented Programming",
+    "sectionsAndTeachers": "Sections & Teachers: UKD(A,B,C), RJM(D,E,H), MBH(F), MSN(G), AJE(I), MIH(J)",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Generate a Java class called Fest with a main() method that does the following, in order:\n1. Create a list called list containing 5 values: A, B, C, D, E.\n2. A new item, \"X\", needs to be placed into the list so that it sits exactly between \"B\" and \"C\", without disturbing the rest of the order.\n3. The value \"D\" has been recorded incorrectly. Correct it to \"Z\" in-place, without removing and re-adding it.\n4. The item currently sitting second in the list is no longer needed. Get rid of it using its position, not its value.\n5. Create a second list called junk containing A and X. Update list so that every value also present in junk is gone from it.\n6. Store how many items remain in the list, letting Java figure out the type of that value on its own instead of stating it explicitly. Then print \"Non-empty: \" + <that value> if there's at least one item left, otherwise print \"Empty\".\n7. Two more items, \"M\" and \"N\", arrived together and both need to go in at once, starting right at the beginning of the list (index 0), keeping their own order relative to each other.\n8. The team is asked to check for an item called \"Q\": a value that was never part of any list here. Before trying to find its position, first check whether it's even present. Print \"Not found: Q\" if it isn't there then do NOT let the code attempt to locate a position for something that doesn't exist.\n9. Put the remaining items in the list into alphabetical order.\n10. Print list, then empty it out completely, then print it once more to confirm nothing remains.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Solve the following scenario using appropriate UML diagrams, illustrating the association relationships.\n• A Professor teaches at a university. The professor has a name of type String. The Professor performs an action teachCourse() of type void.\n• A Professor is associated with a Course, where one professor can teach multiple courses, and each course is taught by one professor.\n• A Department contains multiple Professors, but professors can continue to exist even if the department is removed or reorganized. The Department has a departmentName of type String.\n• Each Department must have at least one Course. If a department is removed, all of its courses are removed as well. A Course has a courseCode of type String.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "i) You are building a system to manage product stock records, split across two packages:\nshop: contains the core product class\nrun: contains the class that creates and tests product objects\nBuild a class called Product inside the shop package that stores:\n• A product name (String)\n• A quantity (int)\nRequirements:\n1. Both fields must be fully inaccessible directly from outside the class, even from classes in other packages.\n2. Provide controlled access so other packages can read and update the values - but the setter for quantity must reject any value below 0 (print an error message instead of applying the change).\n3. In a separate class called ProductTest, placed in the run package, import the Product class from shop and:\n• Create a Product object with a name and starting quantity of 50.\n• Attempt to set the quantity directly to -10 (should be rejected).\n• Print the final product name and quantity using the getters.\nExpected Output:\nError: Quantity cannot be negative. Update ignored.\nFinal Name: Notebook\nFinal Quantity: 50\nii) If the Product class itself (not just its fields) was declared without the public keyword, would ProductTest still compile? Why or why not?",
+          "displayMath": null,
+          "marks": "6+1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Build the full JAVA code for the below given scenario.\n• Create an interface Netty with one abstract method: zap().\n• Create an interface Hero with one abstract method: bond().\n• Create an interface Juicy that extends Netty, and adds one more abstract method: fuel().\n• Create an abstract class Gizmo that implements Juicy. Gizmo should have:\n→ Two of its own abstract methods: wake() and sleep()\n→ One concrete method: report()\n• Then, create a subclass Boom that extends Gizmo and implements Hero, providing implementations for all necessary methods.\n• Finally, in a TesterClass, create an instance (object) of every class and invoke (call) every method on each object.\nThe output should display the corresponding messages for each method call, as follows:\nBoom is waking up\nBoom zapped into WiFi\nBoom fueling up\nBoom bonded with Hero\nBoom's report is currently active\nBoom going to sleep",
+          "displayMath": null,
+          "marks": "12",
+          "clo": "CLO-4 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "You are developing a simple ATM withdrawal system that validates customer withdrawal requests and handles errors using custom exceptions and nested try-catch blocks.\nHandle the Exceptions Using the Given Requirements:\n1. Create one custom exception class:\n• InvalidAmountException: Thrown when the withdrawal amount is less than or equal to 0, or when it is not a multiple of 100.\n2. Create an ATM class that includes:\n• A balance field initialized to 5000.\n• A withdraw(double amount) method that uses a simple if / else if / else structure:\n• If the withdrawal amount is invalid (less than or equal to 0, or not a multiple of 100), throw an InvalidAmountException.\n• Else if the withdrawal amount is greater than the available balance, throw an ArithmeticException.\n• Otherwise, deduct the withdrawal amount from the balance and display a success message.\n3. In the main method:\nUse an outer try-catch block to process an array of withdrawal requests (e.g., {-500, 200, 7000, 350}).\nInside the loop, use an inner try-catch block to call the withdraw() method.\nCatch InvalidAmountException and ArithmeticException separately, and display the exception message using e.getMessage().\nUse the outer catch block to handle any unexpected exceptions.\n4. Add a finally block that prints \"Transaction attempt finished.\" after each withdrawal attempt.\n5. After all transactions have been processed, display the final account balance.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

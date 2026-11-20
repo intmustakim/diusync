@@ -1,0 +1,97 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computing and Information System",
+    "examTitle": "Final Examination, Summer 2025",
+    "courseCode": "FIN-232",
+    "courseTitle": "Financial Management System",
+    "sectionsAndTeachers": "Sections: 19_A; Teacher's Initial: JM",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "\"A business may have two major sources of funds which are needed for its business operations. They are internal sources of funds and external sources of funds.\" Articulate in detail with relevant examples.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Following information are for the year of 2024 of ABC Company-",
+          "displayMath": "Table: [Current assets: 1200, Current liabilities: 800, Cash: 200, Marketable securities: 100, Net receivables: 300, Net sales: 4000, Average net trade receivables: 250, Cost of goods sold (COGS): 2400, Average total inventory: 600, Average working capital: 400, Average net fixed assets: 1500, Average total assets: 3000, Net income: 600, Average total shareholders' equity: 1800, Gross profit: 1600, Dividends Paid: 180, Interest Expense: 100]",
+          "marks": "4",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Table containing financial data for ABC Company"
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a-h",
+          "text": "Calculate the following ratios: a) Current Ratio b) Quick (acid-test) Ratio c) Working Capital d) Receivable Turnover e) Inventory Turnover f) Fixed Asset Turnover g) Asset Turnover h) Return on Equity (ROE)",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Find the cost of preferred stock, debenture, and common stock from the following information: a) 10% Preferred stock of Tk. 100 par value is to be redeemed after 6 years sold for Tk. 95 and floatation cost Tk. 5 per share. b) 12% Debenture of Tk. 4200 par value for 7 years sold for 3700. The corporate tax rate is 40%. c) 14% Preferred Stock of Tk. 100 par value sold for Tk. 110 with a floatation cost of Tk. 7 per share. d) 13% Bond of Tk. 100 par value sold for 10% discount with 5% floatation cost of the market price. Corporate tax rate 35%.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "ABL granted a term loan of Tk. 50 lakh to be repaid annually in equal installment basis over 5 years. The interest rate is 13%. Prepare the loan repayment schedule under both 'Balloon Method' and 'Capital Recovery Method'.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "(a) Calculate expected return, standard deviation, and CV from the following information-",
+          "displayMath": "\\sum PR, \\sqrt{\\sum (R-E(R))^2 \\times P}, \\frac{SD}{E(R)}",
+          "marks": "6",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Table with Situation (A, B, C), Probability (40%, 53%, 48%), and Return (13%, 11%, 12%)"
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "(b) Calculate required rate of return from the following information and find out which situation is preferable?",
+          "displayMath": "R_f + \\beta(R_m - R_f)",
+          "marks": "4",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Table with Situation (X, Y), Risk-free return (5%, 4%), Market return (8%, 9%), and Beta (1.2, 1.4)"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Mid Term Examination, Summer - 2026",
+    "courseCode": "0713-223",
+    "courseTitle": "Energy Conversion II",
+    "sectionsAndTeachers": "Section: A, B, C, D; Level: L2-T2; Teacher's Initial: NR, RS",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": "Answer all the questions below.",
+    "instructions": "The second right most column indicates the course outcomes (COs) with respective Bloom's level and the right most column indicates the allocated marks."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Draw and explain the complete brushless excitation system of a synchronous generator that includes a pilot exciter with the function of each component.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-1 C(2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Analyze the effect of load changes on a synchronous generator for lagging, unity, and leading power factor loads using phasor diagram.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-2 C(4)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "A 100 kVA, 3000 V, 50 Hz, 3-phase star-connected alternator has an armature resistance of $0.2 \\; \\Omega$ per phase. A field current of 40 A produces a short-circuit current of 200 A and an open-circuit line voltage of 1040 V. Analyze how the power factor affects the voltage regulation by determining the full-load voltage regulations and drawing the corresponding phasor diagrams of the alternator at 0.8 power factor lagging and 0.8 power factor leading.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-2 C(4)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "A 480-V, 50-Hz, Y-connected, six-pole synchronous generator has a per-phase synchronous reactance of $1.0 \\; \\Omega$. Its full-load armature current is 60 A at 0.8 PF lagging. This generator has friction and windage losses of 1.5 kW and core losses of 1.0 kW at 60 Hz at full load. The armature resistance is negligible and the field current has been adjusted so that the terminal voltage is 480 V at no load.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-3 C(5)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "i",
+          "text": "Determine the speed of rotation of this generator.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "ii",
+          "text": "Evaluate the terminal voltage of this generator if the following are true:\n1. It is loaded with the rated current at 0.8 PF lagging.\n2. It is loaded with the rated current at 1.0 PF.\n3. It is loaded with the rated current at 0.8 PF leading.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "iii",
+          "text": "Calculate the efficiency of this generator (ignoring the unknown electrical losses) when it is operating at the rated current and 0.8 PF lagging.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science and Engineering",
+    "examTitle": "Final Examination, Spring 2024",
+    "courseCode": "CSE421",
+    "courseTitle": "Computer Graphics",
+    "sectionsAndTeachers": "Level: 4 Term: 1 Batch: 58th",
+    "time": "02:00 Hours",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Suppose Ms. Ahmed is planning to start a digital marketing agency where she will create digital content such as online ads, social media graphics, and website designs. She is unsure about which color model to employ for her projects. Could you advise her on the best color model to use for her digital content creation and explain why?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Suppose an architect, Ms. Thompson, is utilizing 3D modeling software to create visualizations of her building designs for client presentations. She needs to choose between perspective and parallel projection techniques to best represent the spatial relationships and dimensions in her models. Now explain the differences between perspective and parallel projection, highlighting their respective advantages and disadvantages for architectural visualization?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "In the following Figure: A, the rectangle box depicts a clipping window and the black lines depict the axes. Now, find out the categories of each lines and apply clipping operation using a proper Algorithm",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "Figure: A showing a clipping window and lines labeled A, B, C, D, E, F, G, H"
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Discover the new points and plot of Figure: B. i. Rotate the following Figure: B, ** degree in clockwise direction. ii. Shear the object in x-axis with 4. iii. Reflect the object across y-axis. Instruction: ** is the last two digits of your ID (If your ID is 211-15-10534, then the degree will be 34)",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CO2",
+          "hasFigure": true,
+          "figureDescription": "Figure: B showing a triangle on a grid with vertices labeled G, E, C, D"
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "In the following Figure: C, V1V2V3V4V5V6V7V8V9V10 is the subject polygon and abcd is the clipping window. Now construct the clipped polygon using appropriate polygon clipping Algorithm. Show all the steps. And explain the reason for choosing the algorithm.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "Figure: C showing a complex polygon V1-V10 and a rectangular clipping window abcd"
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "In the following Figure: D, P1P2P3P4P5P6P7P8 is the clipping window and abcdefghijk is the Subject polygon. Now apply a polygon clipping algorithm for constructing the clipped polygon. Show all the steps. And explain the reason for choosing the algorithm.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "Figure: D showing a complex polygon abcdefghijk and a clipping window P1-P8"
+        }
+      ]
+    }
+  ]
+}

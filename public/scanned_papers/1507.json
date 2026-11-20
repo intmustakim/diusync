@@ -1,0 +1,140 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Examination, Spring-2024",
+    "courseCode": "CSE212",
+    "courseTitle": "Discrete Mathematics",
+    "sectionsAndTeachers": "Level: 2 Term: 1 Batch: 64",
+    "time": "02 Hours",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Consider the following adjacent matrix where a, b, c, d, e and f are the vertices of an undirected graph.",
+          "displayMath": "\\begin{array}{|c|c|c|c|c|c|c|} \\hline & a & b & c & d & e & f \\\\ \\hline a & 1 & 1 & 3 & 0 & 0 & 0 \\\\ \\hline b & 1 & 0 & 2 & 2 & 0 & 9 \\\\ \\hline c & 3 & 2 & 0 & 1 & 0 & 3 \\\\ \\hline d & 0 & 2 & 1 & 0 & 9 & 1 \\\\ \\hline e & 0 & 0 & 0 & 9 & 0 & 1 \\\\ \\hline f & 0 & 9 & 3 & 1 & 1 & 0 \\\\ \\hline \\end{array}",
+          "marks": null,
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Construct a graph from the given matrix.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Prove handshaking theorem for the graph.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Prove whether the following graphs G and H are isomorphic or not?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Two graphs G and H. Graph G has 6 vertices labeled 1 to 6 arranged in two rows. Graph H has 6 vertices labeled a to f arranged in a circular/pentagonal pattern with one central vertex.",
+          "figureUrl": "/figures/1507/q1c.svg"
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Derive a relation from the graph and find whether the relation is reflexive, symmetric, antisymmetric and transitive. If not make at least one relation putting the pair which are needed.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": true,
+          "figureDescription": "A directed weighted graph with 9 vertices labeled 1 to 9 and various directed edges with weights.",
+          "figureUrl": "/figures/1507/q2a.svg"
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Prove that $2 - 2.7 + 2.7^2 - \\dots + 2.(-7)^n = (1 - (-7)^{n+1})/4$ whenever $n$ is a nonnegative integer.",
+          "displayMath": "2 - 2.7 + 2.7^2 - \\dots + 2.(-7)^n = \\frac{1 - (-7)^{n+1}}{4}",
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Draw the following graphs and also find out the degree of each vertices of the graphs.",
+          "displayMath": "i. \\ K_{4,7} \\\\ ii. \\ W_5",
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Apply coloring algorithm to show whether the graphs are bipartite or not.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Two graphs labeled Graph: A and Graph: B. Graph A is a planar graph with vertices a, b, c, d, e, f. Graph B is a grid-like graph with vertices a, b, c, d, e, f, g, h, i, j, k, l, m, n, p, q.",
+          "figureUrl": "/figures/1507/q3b.svg"
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Suppose that the nodes of Graph G are {a, b, c, d, e, g, h} and the weights of the edges in G are given in the following matrix. Here, the symbol (*) when there is no edge between a given pair nodes.",
+          "displayMath": "\\begin{array}{|c|c|c|c|c|c|c|c|c|} \\hline & a & b & c & d & e & f & g & h \\\\ \\hline a & 0 & 4 & 5 & * & 1 & 2 & 1 & 5 \\\\ \\hline b & 4 & 0 & 1 & 3 & * & 1 & 8 & 15 \\\\ \\hline c & 5 & 1 & 0 & 9 & 2 & * & 4 & 7 \\\\ \\hline d & * & 3 & 9 & 0 & 8 & 2 & 4 & 6 \\\\ \\hline e & 1 & * & 2 & 8 & 0 & * & * & 10 \\\\ \\hline f & 2 & 1 & * & 2 & * & 0 & 5 & 8 \\\\ \\hline g & 1 & 8 & 4 & 4 & * & 5 & 0 & * \\\\ \\hline h & 5 & 15 & 7 & 6 & 10 & 8 & * & 0 \\\\ \\hline \\end{array}",
+          "marks": null,
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Now, Apply Prim's algorithm, starting at node a, to construct a minimum spanning tree and find the weight based on the given matrix.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Apply Dijkstra on this weighted graph to find the shortest path from a to h.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

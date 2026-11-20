@@ -1,0 +1,32 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Object Oriented Programming Lab",
+    "courseCode": "SE 217",
+    "courseTitle": "Object Oriented Programming Lab",
+    "sectionsAndTeachers": null,
+    "time": null,
+    "marks": null,
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Question 4: Courier Delivery Service\n\nA courier company delivers different types of packages. Every package contains a tracking number, receiver name, and weight (kg).\n\nThe company provides three delivery services:\n\n- StandardDelivery - Charge = Weight $\\times$ BDT 50\n- ExpressDelivery - Charge = Weight $\\times$ BDT 80 + BDT 200 service fee\n- InternationalDelivery - Charge = Weight $\\times$ BDT 150 + BDT 1,000 customs fee\n\nRequirements:\n1. Create a superclass Package.\n2. Create subclasses StandardDelivery, ExpressDelivery, and InternationalDelivery.\n3. Override the method calculateDeliveryCharge().\n4. Implement a method displayPackageInfo().\n5. In the main() method:\n   - Create 3 objects of each delivery type.\n   - Calculate and display the delivery charge using runtime polymorphism.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

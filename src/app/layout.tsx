@@ -1,20 +1,30 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fbfbfa" },
+    { media: "(prefers-color-scheme: dark)", color: "#0e0e0d" },
+  ],
+};
+
 export const metadata: Metadata = {
   title: {
-    default: "DIU Routine | Daffodil University Class Schedule",
-    template: "%s | DIU Sync"
+    default: "DIUSync | Daffodil International University Routine & Academic Hub",
+    template: "%s | DIUSync"
   },
-  description: "Get the latest DIU class routine, question bank past papers, bus transport schedules, empty rooms, faculty directory, CR contacts, and CGPA calculator for Daffodil International University (DIU).",
+  description: "DIUSync is the all-in-one student and academic platform for Daffodil International University (DIU). Access live class routines, question bank past papers, bus transport schedules, empty rooms, hand notes, faculty profiles, and CGPA calculator.",
   keywords: [
     "DIU Question Bank", "DIU Question Papers", "DIU past questions", "DIU exam questions",
     "DIU midterm questions", "DIU final questions", "DIU previous year questions", "DIU quiz questions",
     "DIU Transport", "DIU Bus Schedule", "DIU Bus Routes", "DIU Campus Shuttle",
     "DIU CGPA Calculator", "DIU SGPA Calculator", "DIU Grading System",
     "DIU Faculty Directory", "DIU Teacher Initial", "DIU Empty Classrooms", "DIU Room Finder",
-    "DIU CR Directory", "DIU Class Representative", "DIU Notes", "DIU Attendance Tracker",
+    "DIU CR Directory", "DIU Class Representative", "DIU Notes", "DIU Hand Notes", "DIU Attendance Tracker",
     "DIU Routine", "DIU routine", "DIUSync", "DIU Sync", "DIU-Sync", "DIU Schedule", 
     "DIU Class Routine", "DIU Class Schedule", "DIU Academic Routine", "DIU Academic Schedule", 
     "DIU Student Portal", "DIU Students", "DIU Student", "DIU University", "DIU Campus", 
@@ -72,7 +82,7 @@ export const metadata: Metadata = {
     "DIU Architecture routine", "DIU Department Routine", "DIU Department Schedule", "DIU routine by batch", 
     "DIU routine by section", "DIU routine by department", "DIU routine by batch and section"
   ],
-  authors: [{ name: "DIUSync" }],
+  authors: [{ name: "DIUSync Team" }],
   creator: "DIUSync",
   publisher: "DIUSync",
   metadataBase: new URL("https://diusync.com"),
@@ -83,23 +93,29 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "https://diusync.com",
-    title: "DIU Routine | Daffodil University Class Schedule",
-    description: "Get the latest DIU class routine, academic schedule, empty rooms, faculty info, and student portal updates for Daffodil International University (DIU).",
+    title: "DIUSync | Daffodil International University Routine & Academic Hub",
+    description: "Access live DIU class routines, question bank past papers, bus transport schedules, empty rooms, hand notes, faculty profiles, and CGPA calculator for Daffodil International University.",
     siteName: "DIU Sync",
     images: [
       {
-        url: "https://diusync.com/logo.png",
+        url: "https://diusync.com/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "DIUSync - DIU Routine & Academic Dashboard",
+        alt: "DIU Sync - All DIU academic services in one Sync",
+      },
+      {
+        url: "https://diusync.com/opengraph-image.png",
+        width: 1200,
+        height: 630,
+        alt: "DIU Sync - All DIU academic services in one Sync",
       }
     ]
   },
   twitter: {
     card: "summary_large_image",
-    title: "DIU Routine | Daffodil University Class Schedule",
-    description: "Get the latest DIU class routine, academic schedule, empty rooms, faculty info, and student portal updates for Daffodil International University (DIU).",
-    images: ["https://diusync.com/logo.png"],
+    title: "DIUSync | Daffodil International University Routine & Academic Hub",
+    description: "Access live DIU class routines, question bank past papers, bus transport schedules, empty rooms, hand notes, and CGPA calculator.",
+    images: ["https://diusync.com/opengraph-image"],
   },
   manifest: "/manifest.json",
   appleWebApp: {
@@ -111,17 +127,36 @@ export const metadata: Metadata = {
     google: "YOUR_GOOGLE_SEARCH_CONSOLE_VERIFICATION_CODE",
   },
 };
+import { Bricolage_Grotesque, Geist } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
 import { VersionNotifier } from "@/components/VersionNotifier";
 import { MobileNav } from "@/components/MobileNav";
 import { PreferencesProvider } from "@/lib/preferences";
 import { LanguageProvider } from "@/lib/i18n/context";
+import { MenuSheetProvider } from "@/context/menu-sheet-context";
 import { GlobalHeader } from "@/components/GlobalHeader";
+import { MenuSheet } from "@/components/MenuSheet";
 import { SplashScreen } from "@/components/SplashScreen";
 import { NotificationManager } from "@/components/NotificationManager";
-
 import { ThemeVars } from "@/components/ThemeVars";
+import { Suspense } from "react";
+import { GlobalMaintenanceGuard } from "@/components/maintenance/GlobalMaintenanceGuard";
+import { AccountRestrictionGuard } from "@/components/auth/AccountRestrictionGuard";
+
+const bricolage = Bricolage_Grotesque({
+  subsets: ["latin"],
+  weight: ["800"],
+  variable: "--font-display",
+  display: "swap",
+});
+
+const geist = Geist({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-sans",
+  display: "swap",
+});
 
 export default function RootLayout({
   children,
@@ -129,11 +164,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      className={cn(bricolage.variable, geist.variable)}
+      suppressHydrationWarning
+    >
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600;700;800;900&family=Geist:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Geist:wght@400;500;600;700&display=swap"
+          rel="stylesheet"
+        />
         <link rel="preconnect" href="https://diusyncs.firebaseapp.com" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://diusyncs-default-rtdb.firebaseio.com" crossOrigin="anonymous" />
         <link rel="preconnect" href="https://apis.google.com" crossOrigin="anonymous" />
@@ -142,10 +184,48 @@ export default function RootLayout({
         <link rel="dns-prefetch" href="https://apis.google.com" />
         <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9069769214349936" crossOrigin="anonymous"></script>
         <meta name="google-adsense-account" content="ca-pub-9069769214349936" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@graph": [
+                {
+                  "@type": "WebSite",
+                  "@id": "https://diusync.com/#website",
+                  "url": "https://diusync.com",
+                  "name": "DIUSync",
+                  "alternateName": [
+                    "DIU Sync",
+                    "Daffodil International University Routine & Academic Hub",
+                    "DIU Student Portal"
+                  ],
+                  "description": "Smart student & academic platform for Daffodil International University (DIU).",
+                  "potentialAction": {
+                    "@type": "SearchAction",
+                    "target": {
+                      "@type": "EntryPoint",
+                      "urlTemplate": "https://diusync.com/questionbank?q={search_term_string}"
+                    },
+                    "query-input": "required name=search_term_string"
+                  }
+                },
+                {
+                  "@type": "EducationalOrganization",
+                  "@id": "https://daffodilvarsity.edu.bd/#organization",
+                  "name": "Daffodil International University",
+                  "alternateName": "DIU",
+                  "url": "https://daffodilvarsity.edu.bd",
+                  "logo": "https://diusync.com/logo.png"
+                }
+              ]
+            })
+          }}
+        />
       </head>
       <body
         suppressHydrationWarning
-        className="min-h-screen bg-background font-sans antialiased text-foreground"
+        className="min-h-screen bg-[var(--bg)] font-sans antialiased text-[var(--fg)]"
       >
         <script
           dangerouslySetInnerHTML={{
@@ -203,16 +283,24 @@ export default function RootLayout({
           <LanguageProvider>
             <ThemeVars />
             <PreferencesProvider>
-              <SplashScreen>
-                <div className="flex min-h-screen flex-col">
-                  <GlobalHeader />
-                  <main className="flex-1">{children}</main>
-                </div>
-                <MobileNav />
-                <Toaster />
-                <VersionNotifier />
-                <NotificationManager />
-              </SplashScreen>
+              <MenuSheetProvider>
+                <SplashScreen>
+                  <Suspense fallback={null}>
+                    <GlobalMaintenanceGuard>
+                      <div className="flex min-h-screen w-full flex-col items-center">
+                        <GlobalHeader />
+                        <div className="flex-1 w-full flex flex-col items-center">{children}</div>
+                      </div>
+                      <MobileNav />
+                      <MenuSheet />
+                      <Toaster />
+                      <VersionNotifier />
+                      <NotificationManager />
+                      <AccountRestrictionGuard />
+                    </GlobalMaintenanceGuard>
+                  </Suspense>
+                </SplashScreen>
+              </MenuSheetProvider>
             </PreferencesProvider>
           </LanguageProvider>
         </ThemeProvider>
@@ -220,3 +308,4 @@ export default function RootLayout({
     </html>
   );
 }
+

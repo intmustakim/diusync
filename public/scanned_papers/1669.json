@@ -1,0 +1,97 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Multimedia and Creative Technology (MCT)",
+    "examTitle": "Final Examination, Summer 2026",
+    "courseCode": "0222-111",
+    "courseTitle": "Bangladesh Studies",
+    "sectionsAndTeachers": "Level: 2 Term: 1 Batch: 39",
+    "time": "2.00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Show the concept of urbanization and explain how it takes place.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "A rapidly expanding city is experiencing traffic congestion, waterlogging, air and river pollution, overcrowding, environmental degradation, and imbalanced administrative development due to unplanned urbanization. Explain the major social, economic, and environmental problems resulting from rapid and unplanned urbanization, and propose suitable measures to address these challenges.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CLO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "As a business consultant, identify and explain four main characteristics of the Bangladesh economy that will make it attractive to foreign investors.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Before making its final investment decision, the company asks you to assess the economic environment of Bangladesh. Evaluate five major challenges that may discourage foreign investors from investing in Bangladesh.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Briefly examine the Kyoto Protocol and its significance in addressing global environmental and climate-related challenges.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "A rapidly growing industrial city in Bangladesh is facing serious environmental challenges due to population growth, poverty, rapid urbanization, and industrialization. Analyze how these factors contribute to environmental degradation and propose effective actions for achieving sustainable development.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CLO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "As a creative industry professional, critically evaluate Bangladesh's potential to become a knowledge-based, industrially advanced economy. Discuss how internet-based public services, Hi-Tech Parks, ICT infrastructure, and technology-driven industries can contribute to economic growth, employment generation, innovation, and entrepreneurship. Also, identify the major skills required for an MCT student relating to the future workforce for achieving sustainable ICT-based economic development.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CLO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

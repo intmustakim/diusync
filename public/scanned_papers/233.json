@@ -1,0 +1,72 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Midterm Examination, Summer-26",
+    "courseCode": "0223-121",
+    "courseTitle": "Art of Living & Engineering Ethics",
+    "sectionsAndTeachers": "Section: A, B, C, D | Level-Term: L2-T2 | Teacher's Initial: MW, AS",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": "All questions are compulsory.",
+    "instructions": "The second rightmost column indicates the corresponding Course Outcomes (COs) along with their respective Bloom's Taxonomy levels, and the rightmost column indicates the allocated marks for each question."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "A recently graduated engineer joins a company that has adopted a new AI-based design software. One engineer refuses to learn the software, believing that technical abilities are fixed and cannot be significantly improved, while another engineer actively practices the software and views challenges as opportunities to develop new skills.\n\n(a) Differentiate between the mindsets demonstrated by the two engineers by citing at least three points of contrast.\n(b) Using the concept of neuroplasticity, explain how the second engineer's approach can help him/her adapt to new technologies and continuously improve professional competencies.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO-4, C-3, P-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "A newly appointed engineer in a manufacturing company frequently ignores workplace communication protocols, fails to respect team members' opinions, and does not follow professional behavior during meetings and project discussions. Interpret how the absence of professional etiquette can affect ethical decision-making, teamwork and engineering practice.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-1, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "A civil engineer working on a bridge construction project discovers that a slightly cheaper grade of steel was used during construction. It still passes the minimum safety code, but it gives a much smaller safety margin than the original design specified. The project's opening has already been publicly announced, and the supervisor insists the steel \"passed inspection, so it's fine,\" pressuring the engineer to stay quiet. Raising the issue now would delay the opening and damage the contractor's reputation, but staying silent leaves a reduced safety margin if the bridge ever faces above-expected loads. Justify what kind of moral situation this represents, mention possible causes behind such situations, and outline the key steps the engineer should take to resolve it responsibly.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CO-3, C-5, A-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Analyze the concept of moral autonomy in the context of ethical decision-making. Mention the levels of moral development according to Kohlberg and analyze how Gilligan's theory differs from Kohlberg's theory with appropriate examples.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-2, C-4, A-4, P-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "Demonstrate the normative sense of engineering ethics. Using the codes of ethics that engineering professional societies typically uphold, explain how an engineer should reason through deciding when raising a safety concern becomes a professional obligation rather than just a personal choice.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-1, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Midterm Examination Spring 2026",
+    "courseCode": "0512-1205",
+    "courseTitle": "Animal Reproduction and Embryology",
+    "sectionsAndTeachers": "Level: L-1 and T-2, Section: 253 (A+B), Course Teacher Initials: HKC",
+    "time": "1 Hour 30 Minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Outline animal reproduction and embryology. Explain different types of animal reproduction.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1,PLO2,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Demonstrate the core stages of embryonic development.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2,PLO2,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Briefly discuss the female reproductive system of cattle with a diagram.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1,PLO2,C6",
+          "hasFigure": true,
+          "figureDescription": "diagram"
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Explain the male reproductive system of the Sheep (Ram).",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1,PLO2,C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Elaborate on the female reproductive system of the goat.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1,PLO2,C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Discuss the reproductive system of a hen with a diagram.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1,PLO2,C6",
+          "hasFigure": true,
+          "figureDescription": "diagram"
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "What is reproductive endocrinology? Elucidate the key reproductive hormones and hormone receptors.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO3,PLO2,C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Elaborate on the properties of reproductive hormones. Diagrammatically represent the endocrine system",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO3,PLO2,C6",
+          "hasFigure": true,
+          "figureDescription": "Diagrammatically represent the endocrine system"
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Illustrate the uses of synthetic hormones in pregnancy and health.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO3,PLO2,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Elaborate on the transport and survival mechanisms of sperm, oocytes and embryos in vivo.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3,PLO2,C6",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

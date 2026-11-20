@@ -1,0 +1,137 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Examination, Summer 2025",
+    "courseCode": "CSE115",
+    "courseTitle": "Introduction to Biology and Chemistry for Computation",
+    "sectionsAndTeachers": "Level: 1 Term: 1 Batch: 69",
+    "time": "02:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Mr. Max is analyzing the Pentane ($C_5H_{12}$) molecule using molecular mechanics to determine its total potential energy. He has gathered data for various energy components involved in the system, which include bond stretching energy of 2.5 kcal/mol, angle bending energy of 1.8 kcal/mol, torsional energy of 3.0 kcal/mol, and non-bonded interaction energy of 0.7 kcal/mol. As part of his analysis, he rotates one of the methyl groups around the central carbon-carbon bond and records how the torsional energy varies with the dihedral angle. He observes that the torsional energy is 3.0 kcal/mol at 0°, 120°, 240°, and 360°, while it drops to 0.0 kcal/mol at 60°, 180°, and 300°.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define Energy Minimization. Compute the total potential energy of the Pentane molecule using the given data.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Plot the torsional energy versus dihedral angle graph and explain which conformations are most and least stable based on the trends shown in the plot and the given data.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "You are working in a bioinformatics lab tasked with storing genome data efficiently while monitoring cancer-related mutations in patients. The patient's DNA sequence has already been transformed using the Burrows-Wheeler Transform (BWT) for storage efficiency. You are given the original reference sequence before mutation: AGCTGA and the BWT of the patient's mutated sequence: AATTGG$GA",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Apply LF mapping to retrieve the mutated genome from the BWT. Then Generate the Burrows-Wheeler Matrix from the calculated mutated sequence.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Compare the recovered genome with the original and classify the types of mutations observed.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Dr. Khalid, a bioinformatician, and Dr. Rehnuma, a computational physicist, are decoding a noisy signal intercepted from a distant star system. The transmission appears to contain both DNA-like sequences and symbolic message fragments. Khalid is responsible for extracting all occurrences of the nucleotide T from the DNA-like portion of the signal:\n\n| T | C | A | G | C | A | T | G | A | G | C | A |\n| G | T | T | T | C | T | G | C | T | A | G | G |\n\nHe should have extracted TTTTTT, but his system returned TATTTGT. On the other hand Dr. Rehnuma studies a symbolic part of the signal QWERTYU with the known alien fragment XDTWERTYUQ using k = 1 to find matching symbols.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "Table containing DNA-like sequence fragments"
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Analyze the model's performance by calculating and interpreting the Selectivity and Sensitivity based on Khalid's extraction results.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Choose a suitable algorithm that Dr. Rehnuma used to show the match between the query sequence and the target sequence, and find out at what positions the sequences match.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Dr. Nadia Malik, a molecular geneticist, is investigating two short DNA sequences retrieved from different ancient bacterial genomes. She suspects these sequences may contain conserved short segments of DNA that could be functionally important due to evolutionary conservation. She applies an alignment strategy using the Smith-Waterman algorithm. She uses the following scoring scheme:\nMatch: +2 Mismatch: -1 Gap penalty: -2\nSequence 1 (S1): C G G A T T G\nSequence 2 (S2): A A T T C G G",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Apply the sequence alignment algorithm to find the best possible alignments. Then find the alignment score matrix and calculate the optimal similarity score based on the given scoring scheme.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

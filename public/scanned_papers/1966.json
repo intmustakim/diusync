@@ -1,0 +1,142 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Nutrition and Food Engineering",
+    "examTitle": "Midterm Examination Fall 2026",
+    "courseCode": "0915-3211",
+    "courseTitle": "Nutrition in Emergencies",
+    "sectionsAndTeachers": "Level and Term: L-3, T-2; Section: 241 All; Course Teacher Initials: NS/IJR/SHN",
+    "time": "1 hour 30 minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": "Maintaining the order of the questions is highly encouraged"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Suggest how you would prevent scurvy in a camp that has had no fresh food for 10 weeks.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2,PLO2,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "During a measles outbreak in a camp, a 3-year-old child is found with a dry, milky cornea (X2) and a 4-year-old child has a cornea scar (XS). A health workers says, \"Both children will fully recover their sight with vitamin A capsules.\" Evaluate this statement using the xerophthalmia classification, and justify which child needs the most urgent action and why.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2,PLO2,C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Explain the major clinical signs and physiological consequences of PEM in children.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1,PLO1,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Explain why severe PEM in children must be treated as soon as possible.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1,PLO1,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "In a flood-affected area of Bangladesh, woman and children are among the most vulnerable populations. A nutritional survey conducted in the previous year found that the prevalence of iron-deficiency anemia was 37.75%. Children under five years of age account for 15% of the total population, while pregnant women constitute 5.75%. What are the appropriate iron supplementation does for children under five years of age and pregnant women in the affected community?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2,PLO2,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Explain how vitamin C and phytates influence the absorption of non-haem iron in the human body.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2,PLO2,C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Differentiate between iodized salt and iodized oil as methods of preventing iodine deficiency.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2,PLO2,C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Evaluate the use of dried fish instead of iodized salt to prevent iodine deficiency.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2,PLO2,C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "Sami, a 9.5-month-old boy, was admitted on 8 September with persistent diarrhea, convulsions, vomiting, and inability to breastfeed. His weight was 2.75 Kg, with a weight-for-length Z-score of -3.5, indicating severe acute malnutrition (SAM). He also had conjunctival ulceration. After stabilization and therapeutic feeding with F-100, he improved and was discharged on 22 September weighing 4.5 Kg.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Calculate the final weight gain of Sami.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CLO1,PLO1,C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Does Sami require antibiotics? If so, prescribe him required antibiotics along with exact doses.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1,PLO1,C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "c",
+          "text": "Provide appropriate treatment for Sami's micronutrient deficiency.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1,PLO1,C6",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

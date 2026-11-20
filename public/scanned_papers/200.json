@@ -1,0 +1,62 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": null,
+    "examTitle": "Quiz-4 (Spring-2026)",
+    "courseCode": "MAT 101",
+    "courseTitle": "Mathematics I",
+    "sectionsAndTeachers": "Section: 23-A",
+    "time": "30 min",
+    "marks": "15",
+    "answerAll": "Answer all the following questions",
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "i",
+          "text": "Simplify the following expressions into partial fractions",
+          "displayMath": "\\frac{2x+12}{(x-2)(x+2)}",
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "ii",
+          "text": "Simplify the following expressions into partial fractions",
+          "displayMath": "\\frac{3x^2+7}{(x-1)(x^2+4)}",
+          "marks": "6",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "i",
+          "text": "Evaluate the following integrations",
+          "displayMath": "\\int \\frac{x^4+3\\sqrt{x}-2}{x^3} dx",
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "ii",
+          "text": "Evaluate the following integrations",
+          "displayMath": "\\int \\frac{1+\\cos x}{x+\\sin x} dx",
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

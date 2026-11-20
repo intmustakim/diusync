@@ -1,0 +1,107 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Semester Final Examination Spring 2026",
+    "courseCode": "SE113",
+    "courseTitle": "Introduction to Software Engineering",
+    "sectionsAndTeachers": "Sections & Teachers: IM (47-A), RM (47-B, 47-C, 47-D, 47-E), NML (47-F), FF (47-G)",
+    "time": "2:00 Hours",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Explain the phases of software project management in the context of the OHMS project.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Define software testing and explain its importance for this system.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "The OHMS appointment scheduling system allows booking appointments between 1 and 30 days in advance. Explain how Boundary Value Analysis (BVA) can help in identifying important test cases at the limits of this input range.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "The project consists of the following tasks: \n| Task | Duration (weeks) | Dependency |\n| :--- | :--- | :--- |\n| A | 3 | - |\n| B | 4 | A |\n| C | 3 | A |\n| D | 5 | B |\n| E | 4 | B, C |\n| F | 3 | C |\n| G | 2 | D, E, F |\n| H | 4 | G |\nDraw the task dependency diagram and demonstrate the critical path and total project duration.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO2",
+          "hasFigure": true,
+          "figureDescription": "Table of tasks and dependencies"
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Calculate the Cyclomatic Complexity using adjacency matrix and predicated nodes from the above Control Flow Graph (CFG).",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CLO2",
+          "hasFigure": true,
+          "figureDescription": "Control Flow Graph (CFG) with nodes 1 through 7"
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Outline three risks in the OHMS project from Question 1 and discuss mitigation strategies for any one of them.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Explain any two appropriate software testing techniques with examples from the scenario described in Question 1.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "Assume that the expected size of an organic software project is 43.1 KLOC. Using the coefficients in the table below and the Basic COCOMO model, calculate Effort, Development Time and Number of People required to complete the project.\n| Project Class | ab | bb | cb | db |\n| :--- | :--- | :--- | :--- | :--- |\n| Organic | 2.4 | 1.05 | 2.5 | 0.38 |\n| Semidetached | 3.0 | 1.12 | 2.5 | 0.38 |\n| Embedded | 3.6 | 1.20 | 2.5 | 0.12 |",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO3",
+          "hasFigure": true,
+          "figureDescription": "COCOMO coefficient table"
+        }
+      ]
+    }
+  ]
+}

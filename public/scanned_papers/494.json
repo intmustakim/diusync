@@ -1,0 +1,77 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Examination, Summer 2025",
+    "courseCode": "CSE445",
+    "courseTitle": "Natural Language Processing",
+    "sectionsAndTeachers": "Level: 3 Term: 3 Batch: 62",
+    "time": "02:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Explain the architecture and working principle of a Recurrent Neural Network (RNN). In your answer:\n1. Describe how the hidden state is updated over time using the input vector, previous hidden state, and weight matrices (include the mathematical equations).\n2. Explain the concept of vanishing and exploding gradients in RNNs and how they affect training.\n3. Compare RNNs with LSTMs in terms of their ability to capture long-term dependencies.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Define Large Language Models (LLMs) and explain their key characteristics. In your answer:\n1. Describe what a prompt is and how it is used to interact with an LLM.\n2. Discuss how prompt design can affect the quality and reliability of the model's output.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Consider a simple feedforward neural network with:\n• Input layer: 2 neurons ($x_1, x_2$)\n• Hidden layer: 2 neurons with sigmoid activation\n• Output layer: 1 neuron with sigmoid activation\n• Loss function: Mean Squared Error (MSE)\nGiven:\n• Inputs: $x_1=0.05, x_2=0.10$\n• Target output: $y=0.01$\n• Initial weights:\n  o From input to hidden:\n    $w_{1,1}=0.15, w_{2,1}=0.20$ (to hidden neuron h1)\n    $w_{1,2}=0.25, w_{2,2}=0.30$ (to hidden neuron h2)\n  o From hidden to output:\n    $w_{h1,o}=0.40, w_{h2,o}=0.45$\n• Biases: $b_{h1}=b_{h2}=0.35, b_o=0.60$\n• Learning rate: $\\eta=0.5$\nAfter calculating MSE, you need to apply back propagation and adjust $w_{1,1}, w_{1,2}$.",
+          "displayMath": null,
+          "marks": "15",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "A small dataset of short reviews about phones. We want to discover hidden topics such as Hardware (battery, camera, screen) and Service/Price (price, warranty, support).",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "4",
+          "subNum": "continued",
+          "text": "Vocabulary $V=\\{\\text{battery, camera, screen, price, warranty, support\\}}$\nBelow each document is a short review (words repeated = token counts):\n• d1: battery camera battery screen\n• d2: camera screen camera battery\n• d3: price warranty support price\n• d4: price support warranty price\nWe choose the number of topics $K=2$. Use symmetric priors: $\\alpha=0.5$ (document-topic), $\\eta=0.5$ (topic-word). Apply LDA for the above scenario.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

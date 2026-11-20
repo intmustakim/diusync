@@ -1,0 +1,82 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Summer 2026",
+    "courseCode": "SE 411",
+    "courseTitle": "Software Project Management & Documentation",
+    "sectionsAndTeachers": "Sections 44 (A, B, C, D, E, F, G, H & I) Teachers: MKS, MH, FF, KNA & MSN",
+    "time": "1:30 Hrs",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Allocate two requirements in an empty RTM related to above case.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-1 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Generate a list of success factors which are appropriate for this project.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-1 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Identify the values of Network Diagram with CP after filling the \"?\" sections below.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO-2 Level-4",
+          "hasFigure": true,
+          "figureDescription": "A network diagram showing nodes labeled A through L with various duration values and dependencies."
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Outline a sample budget for the above project given in case study.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-2 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Identify one quality issue from the given case and explain how quality can be improved with any quality management tool.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-2 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "d",
+          "text": "Distinguish between i. EV vs PV; ii. CV vs SV; and iii. Contingency Reserve vs Management reserve.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-2 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

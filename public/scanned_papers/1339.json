@@ -1,0 +1,127 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Final Examination, Spring-2026",
+    "courseCode": "0713-121",
+    "courseTitle": "Electrical Circuits II",
+    "sectionsAndTeachers": "Section: A, B, C, D, E, F, G | Level-Term: L1-T2 | Teacher's Initial: MSA, KMT, KNA",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Question no. 1 is COMPULSORY. Answer ANY FOUR from the remaining Questions.",
+    "instructions": "The figures in the right margin indicate the full marks and corresponding course outcomes."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1",
+          "subNum": null,
+          "text": "The switch in the circuit of Fig. 1 closes at $t = 0$, after being open for a long time. Calculate the transient current $i_3(t)$, if $V_s = 120\\sqrt{2} \\sin(100\\pi t + 30^\\circ) \\text{ V}$.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CO-3 C(3)",
+          "hasFigure": true,
+          "figureDescription": "Circuit diagram showing a voltage source $V_s$ in series with $R_1=10\\Omega$, connected to a parallel branch containing $R_2=10\\Omega$ in series with $L_1=10\\text{ mH}$, and a switch leading to $R_3=10\\Omega$."
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": null,
+          "text": "The energy stored in the coupled inductors of the circuit diagram shown in Fig. 2 is given by $\\frac{1}{2}L_1i_1^2 + \\frac{1}{2}L_2i_2^2 - M i_1 i_2$. Derive an expression for the maximum possible value of $M$ from the limiting value of the energy, and define coupling coefficient ($k$) from your derived expression. What is the range of coupling coefficient?",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CO-2 C(2)",
+          "hasFigure": true,
+          "figureDescription": "Coupled inductors $L_1$ and $L_2$ with mutual inductance $M$."
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": null,
+          "text": "Explain mathematically what type of filter the circuit in Fig. 3 works as. Illustrate the ideal and actual frequency response of the corresponding filter, labeling important point(s).",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CO-2 C(2)",
+          "hasFigure": true,
+          "figureDescription": "RLC circuit with voltage source $v_i(t)$ and output $v_o(t)$."
+        },
+        {
+          "mainNum": "Q4",
+          "subNum": "a",
+          "text": "In a parallel RLC resonance circuit, $R = 8\\text{ k}\\Omega, L = 0.2\\text{ mH}, C = 8\\text{ }\\mu\\text{F}$. Calculate $\\omega_0, B, Q, \\omega_1, \\text{ and } \\omega_2$.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-2 C(3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4",
+          "subNum": "b",
+          "text": "A designer has to design a bandstop filter that will reject a $200\\text{ Hz}$ sinusoid while allowing other frequencies to pass. The required bandwidth of the filter is $100\\text{ Hz}$, and the only available resistor has a value of $150\\text{ }\\Omega$. Draw a suitable circuit that can achieve the required specification using passive components ($L$ and $C$), and determine the values of all necessary components required for the design.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "Q5",
+          "subNum": "a",
+          "text": "For the $\\Delta$-$\\Delta$ circuit in Fig. 5, determine the phase currents, line currents, and total power absorbed by the load.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-2 C(3)",
+          "hasFigure": true,
+          "figureDescription": "Three-phase $\\Delta$-$\\Delta$ circuit with source voltages $120\\angle 0^\\circ\\text{ V}, 120\\angle 120^\\circ\\text{ V}, 120\\angle -120^\\circ\\text{ V}$ and load impedances $30+j10\\text{ }\\Omega$."
+        },
+        {
+          "mainNum": "Q5",
+          "subNum": "b",
+          "text": "A three-phase Y-connected motor draws $5.6\\text{ kW}$ when the line voltage is $220\\text{ V}$ and the line current is $18.2\\text{ A}$. Determine the power factor, reactive power, and complex power absorbed by the motor.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q6",
+          "subNum": null,
+          "text": "Determine the currents $i_1$ and $i_2$ in the circuit of Fig. 6. Calculate the energy stored in the coupled coils at time $t = 1\\text{s}$, if $v_s = 120 \\cos(10t)\\text{ V}$.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CO-2 C(3)",
+          "hasFigure": true,
+          "figureDescription": "Circuit with coupled coils $0.5\\text{ H}$ and $1\\text{ H}$ with mutual inductance $0.2\\text{ H}$, a $25\\text{ mF}$ capacitor, and a $5\\text{ }\\Omega$ resistor."
+        },
+        {
+          "mainNum": "Q7",
+          "subNum": "a",
+          "text": "Find the line currents $I_a, I_b, \\text{ and } I_c$.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-2 C(3)",
+          "hasFigure": true,
+          "figureDescription": "Unbalanced $\\Delta$-load with impedances $10-j5\\text{ }\\Omega, 8+j6\\text{ }\\Omega, 16\\text{ }\\Omega$."
+        },
+        {
+          "mainNum": "Q7",
+          "subNum": "b",
+          "text": "Compute the total power absorbed by the load.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-2 C(3)",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

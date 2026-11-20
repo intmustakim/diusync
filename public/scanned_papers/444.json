@@ -1,0 +1,142 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Summer 2026",
+    "courseCode": "SE123",
+    "courseTitle": "Discrete Mathematics",
+    "sectionsAndTeachers": "Sections & Teachers: A,B,C,D(MSM), E,F,G(MSI),H,I,J,K(AR), L,M(KNA),N,O(HIM)",
+    "time": "1 Hour 30 Mins",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "University Scholarship Eligibility: A university awards a scholarship based on the following conditions, \"A student will receive the scholarship if the student has a CGPA above 3.60 and has attended at least 85% of classes.\"",
+          "displayMath": null,
+          "marks": "[Marks:3+3+4]",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Interpret the possible statement in variable and express the scholarship policy using propositional logic symbols.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Express the truth table for the proposition representing the policy and identify under which conditions a student receives the scholarship.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Clarify the DeMorgan's law for propositional logic.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "A fair coin has two possible outcomes: Heads (H) and Tails (T). The coin is tossed independently 6 times. Let a Head be considered a success. Now apply the concept of probability and show the full solution to the following problems:",
+          "displayMath": null,
+          "marks": "[Mark: 7.5 (2.5+2.5+2.5)]",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "The probability that exactly two heads occurs.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "The probability of getting at least four heads.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "The probability of getting no heads.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "A university conducted a survey of 100 students regarding membership in three student clubs. There are 45 students who are members of the Programming Club and 35 students who are members of the Robotics Club. Also 30 students who are members of the AI Club. The survey revealed that 15 students are members of both the Programming Club and the Robotics Club, 10 students are members of both the Programming Club and the AI Club, and 8 students are members of both the Robotics Club and the AI Club. Furthermore, 5 students are members of all three clubs simultaneously. Now apply the concepts of set theory and answer the following questions:",
+          "displayMath": null,
+          "marks": "[Mark: 7.5 (2.5+2.5+2.5)]",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Determine the number of students who are members of either the Programming Club or Robotics Club.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Find the number of students who belong to at least one of the three clubs.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "Calculate the number of students who are not members of any club.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

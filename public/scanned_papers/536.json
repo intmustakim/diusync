@@ -1,0 +1,112 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Midterm Examination, Summer-2026",
+    "courseCode": "0542-221",
+    "courseTitle": "Probability and Statistics",
+    "sectionsAndTeachers": "Section: A, B, C, D | Level-Term: L2-T2 | Teacher's Initial: MAR, SS",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": "Answer all the following questions",
+    "instructions": "[The second right-most column indicates the COs with the respective Bloom's level] [The right-most column indicates the assigned marks]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Explain parameter and statistics with example.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Identify the following variables \"type\" and \"level of measurement\" with proper justifications:\n• Circuit ID\n• Number of Faults per Day\n• Phone Number",
+          "displayMath": null,
+          "marks": "C(2)",
+          "clo": "CO-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Compute the average voltage output for transformer A.",
+          "displayMath": null,
+          "marks": "9",
+          "clo": "CO-3",
+          "hasFigure": true,
+          "figureDescription": "Table showing Transformer A: [130, 180, 100, 120, 140] and Transformer B: [122, 126, 127, 130, 132]"
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Identify which transformer serves customers with more uniform output by applying the most appropriate statistical method.",
+          "displayMath": null,
+          "marks": "C(3)",
+          "clo": "CO-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Calculate the skewness for both transformers by calculating coefficient of skewness.",
+          "displayMath": null,
+          "marks": "C(3)",
+          "clo": "CO-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Construct a frequency distribution table using an appropriate class interval. Data: 18, 22, 15, 30, 24, 28, 20, 16, 35, 25, 32, 19",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Illustrate an appropriate graph for the above data.",
+          "displayMath": null,
+          "marks": "C(3)",
+          "clo": "CO-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Construct a Box-whisker plot for the data identify any outliers, if present. Data: 8, 9, 11, 12, 14, 17, 19, 21, 35, 45",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Choose the most appropriate measure of central tendency for this dataset and justify your answer.",
+          "displayMath": null,
+          "marks": "C(3)",
+          "clo": "CO-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

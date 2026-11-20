@@ -1,0 +1,92 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science and Information Technology",
+    "department": "Department of Computing and Information System",
+    "examTitle": "Final Examination, Fall 2025",
+    "courseCode": "FIN-232",
+    "courseTitle": "Financial Management System",
+    "sectionsAndTeachers": "Sections: 20_A & 20_B; Teacher's Initial: JM",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Bright Future Ltd. requires funds to finance a new machinery purchase and has entered into a revolving credit agreement with a bank for 4 years. The company has the option to convert the credit into a 3-year term loan at the end of the revolving period.\n\n• The bank charges 4% above the prime rate for revolving credit and 2.5% above the term loan.\n• A commitment fee of 1% is charged on the unused portion of the loan for both arrangements.\n• The prime rate of interest is 8%.\n\nPlanned Borrowings:\n• Tk. 40,000 at the start of year 1\n• Tk. 20,000 at the end of year 2\n• Full utilization of the remaining revolving credit at the end of year 4\n\nPlanned Principal Repayments for Term Loan:\n• Tk. 25,000 at the end of year 5\n• Tk. 20,000 at the end of year 6\n• Tk. 15,000 at the end of year 7\n\nRequired:\na) Calculate the total cost of the revolving credit facility for each year of the agreement and determine the effective interest rate for year 1, year 2, year 3, and year 4.\nb) Calculate the total cost of the term loan for each repayment year and determine the effective interest rate for year 5, year 6, and year 7.",
+          "displayMath": null,
+          "marks": "3+3=6",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Following information are for the year of 2025 of Ajan Company-\n\n| Item | Value |\n| :--- | :--- |\n| Current assets | 2300 |\n| Current liabilities | 1200 |\n| Cash | 500 |\n| Marketable securities | 400 |\n| Net receivables | 500 |\n| Net sales | 5600 |\n| Average net trade receivables | 350 |\n| Cost of goods sold (COGS) | 3100 |\n| Average total inventory | 700 |\n| Average working capital | 600 |\n| Average net fixed assets | 1900 |\n| Average total assets | 3600 |\n| Net income | 900 |\n| Average total shareholders' equity | 2500 |\n| Gross profit | 2800 |\n| Dividends Paid | 350 |\n| Interest Expense | 200 |\n\nCalculate the following ratios with interpretation:\na) Quick (acid-test) Ratio\nb) Working Capital\nc) Receivable Turnover\nd) Fixed Asset Turnover\ne) Asset Turnover\nf) Return on Equity (ROE)",
+          "displayMath": null,
+          "marks": "6",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Businesses require funds at different stages of their life cycle to operate smoothly and to grow. Discuss how firms meet their financial requirements through internally generated funds and externally raised funds. Explain each source with appropriate real-life business examples.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Ajan Manufacturing Ltd. is planning to upgrade its machinery and expand production capacity to meet increasing market demand. To finance this expansion, the company approached Pubali Bank Ltd. for intermediate-term financing. After evaluating the project, the bank sanctioned a term loan of Tk. 80 lakh at an annual interest rate of 12%, repayable over a period of 4 years.\n\na) Prepare the loan amortization schedule assuming the loan is repaid under the Balloon Method.\nb) Prepare the loan amortization schedule assuming repayment is made under the Capital Recovery Method.",
+          "displayMath": null,
+          "marks": "4+6=10",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 3,
+      "questions": [
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Investment Analysis:\nA firm is considering three possible market conditions for a new project. The probabilities and expected returns under each scenario are as follows:\n\n| Scenario | Probability | Expected Return |\n| :--- | :--- | :--- |\n| A | 0.35 | 10% |\n| B | 0.45 | 14% |\n| C | 0.20 | 12% |\n\nRequired:\n(i) Calculate the expected return of the project.\n(ii) Compute the standard deviation of returns.\n(iii) Determine the coefficient of variation (CV) and comment on which scenario is relatively riskier per unit of return.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Required Rate of Return and Investment Preference:\nTwo investment options, P and Q, are being evaluated. The relevant data is:\n\n| Investment | Risk-Free Rate | Market Return | Systematic Risk |\n| :--- | :--- | :--- | :--- |\n| P | 6% | 10% | 1.3 |\n| Q | 5% | 12% | 1.5 |\n\nRequired:\n(i) Calculate the required rate of return for each investment using the CAPM model.\n(ii) Based on your calculation, indicate which investment is more suitable for a risk-taker investor.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

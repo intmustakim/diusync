@@ -1,0 +1,72 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Mid-Term Exam Examination, Fall 2023",
+    "courseCode": "CSE331",
+    "courseTitle": "Compiler Design",
+    "sectionsAndTeachers": "Level: L3 Term: T2 Batch: 58",
+    "time": "1.5 Hrs",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "#include <iostream>\nusing namespace std;\nint main() {\nint first, second, sum;\ncin >> first >> second;\nsum = first + second;\ncout << first << \" + \" << second<< \" = \" << sum;\nreturn 0;\n}\nExplain which translator should be used between compiler and interpreter for the given source code",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Identify the typical order in which the phases of a compiler are executed, and why is this order important for the overall compilation process. Use the given expression to construct the front end phases of the compiler.\nTotal = 25/100*Quiz+25/100*Mid+50/100*Final",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Consider the following CFG and answer the following question.\n$S \\rightarrow a | aAb | abSb$\n$A \\rightarrow aAAb | bS$\nExplain if the above mentioned CFG is ambiguous or not, and give proper justification. You may use \"aababbb\" as input string to test the ambiguousness.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Consider the given regular expression $[ ab + (b + aa)b* a ]$ and convert it to $\\epsilon$-NFA and write the 5 tuples for the $\\epsilon$-NFA.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Identify if the given FSM is deterministic. If not then convert it into a deterministic FSM.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "FSM diagram showing states labeled 'a' and 'b' with transitions for 0 and 1."
+        }
+      ]
+    }
+  ]
+}

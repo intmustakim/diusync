@@ -1,0 +1,72 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Mid-Term Examination, Fall - 2025",
+    "courseCode": "0531-111",
+    "courseTitle": "Chemistry",
+    "sectionsAndTeachers": "Section: A, B, C, D, E, F, G, H | Level-Term: L1-T1 | Teacher's Initial: AAA, SRA",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": "Answer all the following questions",
+    "instructions": "[Notes: Answer all the following questions. CO's represent one of the learning outcome of the course. Figures on the right hand side indicate marks allocated for the questions]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1.",
+          "subNum": null,
+          "text": "Define Isotope & Isotones with examples. Explain the Bohr's atomic model.",
+          "displayMath": null,
+          "marks": "1+4",
+          "clo": "CO-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2.",
+          "subNum": null,
+          "text": "Summarize the confusion regarding the position of hydrogen in the periodic table.\nInterpret the reason of Beryllium having higher ionization energy than Boron.",
+          "displayMath": null,
+          "marks": "2+3",
+          "clo": "CO-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3.",
+          "subNum": null,
+          "text": "Demonstrate the formation steps of Ionic compound.\nConstruct a table with the differences of ionic compound and covalent compound.",
+          "displayMath": null,
+          "marks": "3+2",
+          "clo": "CO-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4.",
+          "subNum": null,
+          "text": "Demonstrate the limitations of Mendeleev's classification.\nSolve the problem by comparing the frequencies of $H_{\\alpha}$ & $H_{\\beta}$ lines of atomic spectrum of hydrogen atom for Balmer series.",
+          "displayMath": null,
+          "marks": "2+3",
+          "clo": "CO-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q5.",
+          "subNum": null,
+          "text": "Calculate the quantum numbers for $19^{th}$ & $23^{rd}$ electrons of Cr.\nDistinguish between the two isomeric structures of nitrophenol in terms of H-bonds.",
+          "displayMath": null,
+          "marks": "2+3",
+          "clo": "CO-2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

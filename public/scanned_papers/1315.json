@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Semester Examination, Spring 2026",
+    "courseCode": "325",
+    "courseTitle": "Instrumentation and Control",
+    "sectionsAndTeachers": "Level: 4 Term: 1 Batch: 64",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define the Time-of-Flight method for liquid level measurement.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Recall why an amplifier should have high input impedance and low output impedance.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "State $K_p$ and $K_a$.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "List steps involved in A/D conversion.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "e",
+          "text": "Explain the phenomenon of aliasing.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Analyze the block diagrams of complete telemetering system from measurand to end devices to describe the process.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Formulate a table to compare the steady-state error of Type 0, Type 1, and Type 2 systems for step, ramp, and parabolic inputs.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Design a unity feedback control system with open-loop transfer function $G(s) = \\frac{108}{s^2(s + 1)(s^2 + 3s + 12)}$ for the input $r(t) = 2 + 5t + 2t^2$ by finding system type, static error constants $(K_p, K_v, K_a)$ and the steady-state error.",
+          "displayMath": "G(s) = \\frac{108}{s^2(s + 1)(s^2 + 3s + 12)}",
+          "marks": "6",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Construct the signal flow graph representation of the given system and calculate the transfer function $x_5/x_1$ Mason's Gain Formula. $x_2 = a_{12} \\cdot x_1 + a_{32} \\cdot x_3 + a_{42} \\cdot x_4 + a_{52} \\cdot x_5$, $x_3 = a_{23} \\cdot x_2$, $x_4 = a_{34} \\cdot x_3 + a_{44} \\cdot x_4$, $x_5 = a_{35} \\cdot x_3 + a_{45} \\cdot x_4$. Here, $x_1$ is the input and $x_5$ is the output.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "Design a stability analysis for a control system with the characteristic equation $s^5 + 2s^4 + 25s^3 + 45s^2 + 11s + 10 = 0$ by applying the Routh-Hurwitz criterion to determine system stability.",
+          "displayMath": "s^5 + 2s^4 + 25s^3 + 45s^2 + 11s + 10 = 0",
+          "marks": "6",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

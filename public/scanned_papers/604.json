@@ -1,0 +1,72 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Fall 2023",
+    "courseCode": "DS411",
+    "courseTitle": "Statistical Data Analysis",
+    "sectionsAndTeachers": "Sections & Teachers: A (MHS)",
+    "time": "1:30 Hours",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Explain the following concepts with appropriate examples:\na. Random Experiment\nb. Random Variable\nc. Probability Distribution\nd. Discrete Random Variable\ne. Continuous Random Variable",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "You are to participate in an exam for which you had no chance to study, and for that reason cannot do anything but guess for each question (all questions being of the multiple choice type, so the chance of guessing the correct answer for each question is $1/d$, $d$ being the number of options per question; so in case of a 4-choice question, your chance is $0.25$). Your instructor offers you the opportunity to choose amongst the following exam formats:\n1. 6 questions of the 4-choice type; you pass when 5 or more answers are correct.\n2. 5 questions of the 5-choice type; you pass when 4 or more answers are correct.\n3. 4 questions of the 10-choice type; you pass when 3 or more answers are correct.\nCalculate the probabilities of your chance of passing in each of the above formats.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "You read about a survey in a newspaper and find that $70\\%$ of the 250 people sampled prefer Candidate A. You are surprised by this survey because you thought that more like $50\\%$ of the population preferred this candidate. Based on this sample, is $50\\%$ a possible population proportion? Calculate the $95\\%$ confidence interval to be sure.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "You were interested in how long the average psychology major at your college studies per night, so you asked 10 psychology majors to tell you the amount they study. They told you the following times: $2, 1.5, 3, 2, 3.5, 1, 0.5, 3, 2, 4$.\n1) Calculate the $95\\%$ confidence interval on the population mean.\n2) Calculate the $90\\%$ confidence interval on the population mean.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Suppose a random sample of 10,000 individuals from Bangladesh is taken, revealing that 1,111 individuals exhibit left-handedness. A significance test was conducted to see whether the sample data provides evidence that the proportion of left-handed individuals in the Bangladeshi population exceeds $10\\%$. The obtained test statistic was $3.70$, with a corresponding p-value of $0.0001$. Moreover, a $99\\%$ confidence interval is calculated to estimate the proportion of individuals in Bangladesh that exhibit left-handedness, yielding a range of $(0.103, 0.119)$.\n\nPlease consider the following assertions:\n1) The data suggests that a proportion above $10\\%$ of the Bangladeshi population is characterized as left-handed.\n2) The data presented in the sample indicates that the prevalence of left-handed individuals in Bangladesh exceeds the expected proportion of $10\\%$.\n\nEvaluate both statements and decide which of these two leads to the more appropriate conclusion? Justify your answer based on the significance test and confidence interval results.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-4 Level-5",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

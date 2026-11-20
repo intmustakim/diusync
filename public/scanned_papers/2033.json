@@ -1,0 +1,117 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Midterm Examination, Fall 2026",
+    "courseCode": "CSE121",
+    "courseTitle": "Electrical Circuits",
+    "sectionsAndTeachers": "Level: 1 Term: 3 Batch: 71",
+    "time": "1:30 Hrs",
+    "marks": "25",
+    "answerAll": "Answer all the following Three questions",
+    "instructions": "[All portions of each question must be answered sequentially]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1.",
+          "subNum": "a.",
+          "text": "Define an electrical circuit with a simple diagram.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1.",
+          "subNum": "b.",
+          "text": "State DC and AC current and show them in the time domain.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1.",
+          "subNum": "c.",
+          "text": "Define a dependent current source with a symbol.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1.",
+          "subNum": "d.",
+          "text": "Define a loop and a mesh in an electrical circuit.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1.",
+          "subNum": "e.",
+          "text": "Write a short note on Thevenin's Theorem.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2.",
+          "subNum": "a.",
+          "text": "Solve for the total current of the following circuit, if a voltage source of $22.4\\text{ V}$ is applied between the points a and b :",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": true,
+          "figureDescription": "A resistor bridge network with nodes a, b, c, d. A $10\\ \\Omega$ resistor is connected between node a and node c. A $3\\ \\Omega$ resistor is between c and b. A $6\\ \\Omega$ resistor is between c and d, and a $12\\ \\Omega$ resistor is also connected in the bridge network. A $1\\ \\Omega$ resistor is between c and d upper rail, another $1\\ \\Omega$ resistor to the right. Resistors of $4\\ \\Omega$ and $5\\ \\Omega$ are connected vertically in parallel branches leading to node b at the bottom."
+        },
+        {
+          "mainNum": "Q2.",
+          "subNum": "b.",
+          "text": "Apply mesh analysis to determine the current $i_o$ and the voltage $v_{ab}$ in the following circuit :",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": true,
+          "figureDescription": "A multi-mesh circuit with two $80\\text{ V}$ voltage sources on the left branch, resistors of $20\\ \\Omega$, $20\\ \\Omega$, $20\\ \\Omega$, $30\\ \\Omega$, $30\\ \\Omega$, $30\\ \\Omega$ forming three mesh loops labeled $i_1$, $i_2$, and $i_3$. The output current $i_o$ and voltage $v_{ab}$ across terminals a and b are indicated on the right."
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "Q3.",
+          "subNum": "a.",
+          "text": "Analyze the following circuit using the superposition theorem by determining the contribution of each independent source separately and hence finding the output voltage, $v$ :",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "A circuit diagram containing a $6\\text{ V}$ DC voltage source on the left, an $8\\ \\Omega$ resistor in the top horizontal branch, a $4\\ \\Omega$ resistor in the central vertical branch across which voltage $v$ (+ at top, - at bottom) is defined, and a $3\\text{ A}$ independent current source pointing upwards in the rightmost vertical branch."
+        },
+        {
+          "mainNum": "Q3.",
+          "subNum": "b.",
+          "text": "Analyze the circuit using Norton's theorem by obtaining the Norton equivalent circuit at terminals a and b in the following circuit :",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "A circuit with a $2\\text{ A}$ current source on the left branch, a middle branch with a $4\\ \\Omega$ resistor in series with a $12\\text{ V}$ voltage source (+ top, - bottom), top and bottom horizontal resistors of $8\\ \\Omega$ each, a parallel $5\\ \\Omega$ resistor, and open terminals labeled a and b on the right."
+        }
+      ]
+    }
+  ]
+}

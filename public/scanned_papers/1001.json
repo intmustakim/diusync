@@ -1,0 +1,147 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Examination, Fall 2025",
+    "courseCode": "CSE215",
+    "courseTitle": "Electronic Devices and Circuits",
+    "sectionsAndTeachers": "Level: 2 Term: 1 Batch: 67",
+    "time": "02:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define the term Decibel gain.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Recall the functions of bypass capacitor in the transistor amplifier.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "List the characteristics of an ideal op-amp.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "Recall the block diagrams of positive and negative feedback.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "e",
+          "text": "Name the conditions must be satisfied to achieve faithful amplification.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Illustrate the transfer characteristic graph for n-channel D-MOSFET and explain its characteristics.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Explain the impact of negative feedback on the gain of an amplifier with derivation.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Demonstrate the circuit operation of the Hartley Oscillator with the proper circuit diagram and explain how the total phase shift in closed loop is 360 degrees.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "The gain of an amplifier without feedback is 100 whereas with negative voltage feedback, it falls to 50. If due to ageing, the amplifier gain falls to 80, Solve for the percentage reduction in stage gain (i) Without feedback and (ii) With negative feedback.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "An amplifier rated at 40W output is connected to a 10$\\Omega$ speaker. Solve for the value of (i) The input power required for full power output if the power gain is 25 db. (ii) The input voltage for rated output if the amplifier voltage gain is 40 db.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "c",
+          "subNum": null,
+          "text": "For the JFET in Fig. 1, $V_P = 4V$ and $I_{DSS} = 12 mA$. Solve for the value of (i) Drain Current, $I_D$ and (ii) Drain-Source voltage, $V_{DS}$",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Circuit diagram showing a JFET with a 1.8 kΩ resistor at the drain, a 1 MΩ resistor at the gate, and a 1.5V battery connected to the gate."
+        },
+        {
+          "mainNum": "d",
+          "subNum": null,
+          "text": "Applying base resistor biasing method for a CE amplifier such that the operating point is $V_{CE} = 8V$ and $I_C = 2mA$ with a fixed 15V d.c. supply and a silicon transistor with $\\beta = 100$. Here base-emitter voltage $V_{BE} = 0.6V$. Solve the biasing circuit for i) The value of $R_B$ and $R_C$ that would be employed in the circuit. ii) Draw d.c. load line.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Circuit diagram of a CE amplifier with a base resistor $R_B$ and a collector resistor $R_C$ connected to a $V_{CC} = 15V$ supply."
+        }
+      ]
+    }
+  ]
+}

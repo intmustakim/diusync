@@ -1,0 +1,82 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Spring 2026",
+    "courseCode": "SE 213",
+    "courseTitle": "Digital Electronics & Logic design",
+    "sectionsAndTeachers": "Sections & Teachers: 45: NIR (A-D), SP (G-J), NJN (E, F, K, L), RRB (M)",
+    "time": "1:30 Hrs",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Convert the following numbers: $(9AF3.31A)_{16} = (?)_{8}$",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "A parking management system's central processor internally processes subtraction of two values $(10101011 - 11010110)$ using binary arithmetic with the 1's complement method; the result is then passed to the display unit to show the output. Subtract the values to find the output shown on the display unit, showing the necessary steps.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Compute the binary arithmetic operation Division, where Dividend is 1001101 and Divisor is 1010.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "In a fire Alarm System, the alarm (F) is triggered based on the following Boolean expression $F = wy(\\overline{w}xz) + wxyz + w(\\overline{x} + y)$. Illustrate the simplified expression for the above Fire Alarm System using Boolean Laws and sketch the simplified circuit.",
+          "displayMath": null,
+          "marks": "3+2",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "$F(A, B, C, D) = \\sum(0,4,8,9,10,12,13,14)$. Apply k-map simplification technique to derive the most simplified version of the above expressions. Construct the logic diagrams of the simplified output.",
+          "displayMath": null,
+          "marks": "3+2",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Express the following function into Product of Sum (POS) standard canonical form and then change it into its opposite canonical form: $F(X,Y,Z) = (XY + Z') (X'Z + Y)$",
+          "displayMath": null,
+          "marks": "3 + 2",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

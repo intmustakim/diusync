@@ -1,0 +1,82 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Not specified",
+    "department": "Not specified",
+    "examTitle": "Midterm Examination, Summer-2026",
+    "courseCode": "0714-323",
+    "courseTitle": "Digital Electronics",
+    "sectionsAndTeachers": "Sections: A, B, C, D, E | Level-Term: L3-T1 | Teacher's Initial: I",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": "Answer all the questions.",
+    "instructions": "The number on the rightmost side of the question indicates the marks."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Simplify the following Boolean function to a minimum number of literals using the laws of Boolean algebra.",
+          "displayMath": "F(A, B, C, D) = (A + B + C' + D)(B' + C' + D)(A' + C + D')",
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Design a combinational circuit that accepts decimal digits represented in 84-2-1 code as input and generates the corresponding 8421 code as output.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Implement the following Boolean function using NOR gates only.",
+          "displayMath": "F(A, B, C) = \\sum(0, 6)",
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "Using K-map find the simplest form in SOP and POS for the following Boolean function: $F(w, x, y, z) = \\sum(3, 4, 13, 15)$ with the don't care conditions given by $d(w, x, y, z) = \\sum(1, 2, 5, 6, 8, 10, 12, 14)$",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Define noise margin and propagation delay. Explain how the fan out capability of DTL can be increased.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Draw neat and properly labeled circuit diagrams of the CMOS NOR and NAND gates.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Nutrition and Food Engineering",
+    "examTitle": "Midterm Examination Summer 2025",
+    "courseCode": "0231-111",
+    "courseTitle": "Communicative English",
+    "sectionsAndTeachers": "Level and Term: L-1, T-1 | Section: 252 All | Course Teacher Initials: RIS, NC",
+    "time": "1 hour and 20 minutes",
+    "marks": "20+5 (Listening)",
+    "answerAll": "Splitting any answer is strictly prohibited",
+    "instructions": "[CLO1, PLO10, C3] [CLO2, PLO10, C3] [CLO2, PLO10, C2]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "A",
+          "text": "Complete the following sentences using 1st, 2nd, 3rd and Zero conditional sentence structures. Kindly write the full sentence in the answer script.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO1, PLO10, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "B",
+          "text": "Fill in the gaps with the correct prepositions [of, at, on, with, by]: The keynote speaker was scheduled to arrive (i) _____ 9:30 a.m., but due to heavy traffic, she arrived (ii) _____ a car nearly twenty minutes late. The presentation focused (iii) _____ the influence of technology on education and was supported (iv) _____ statistical data from recent studies. The audience, composed mostly (v) _____ postgraduate students, remained engaged in the entire session, asking thoughtful questions during the Q&A.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO1, PLO10, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Reading Comprehension: Food technology is a vital branch of science that involves the processing, preservation, packaging, and distribution of food products. It blends food science with engineering principles to ensure food safety, extend shelf life, and improve nutritional value. One of the key innovations in food technology is pasteurization—a process of heating food to eliminate harmful microorganisms without compromising its quality. Similarly, vacuum packaging prevents spoilage by removing air that could carry bacteria. Advances in biotechnology now allow the modification of food at a genetic level, resulting in crops that resist pests and grow in extreme conditions. In recent years, nanotechnology has entered the food industry, where nanoparticles are used in packaging to detect contamination or improve food storage. Although these advancements offer benefits, food technologists must ensure that health and ethical standards are maintained. The goal of food technology is not only to feed more people but also to enhance the quality, safety, and sustainability of the food we consume every day.",
+          "displayMath": null,
+          "marks": "15",
+          "clo": "CLO2, PLO10, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "A",
+          "subNum": null,
+          "text": "Choose the correct option (MCQ): a) What does the term pasteurization refer to? b) Why is vacuum packaging used in food storage? c) Which of the following is an example of food biotechnology? d) How does nanotechnology contribute to food packaging innovation? e) What is the holistic objective of food technology as described in the text?",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO2, PLO10, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "B",
+          "subNum": null,
+          "text": "Apply your comprehension skills to make judgments to the following statements: Write only True/ False/ Not given. True- If the statement is aligned with the information given. False- If the statement contradicts the given information. Not Given- If no such information is given in the text. i) Food technology only focuses on cooking methods. ii) Pasteurization helps to eliminate bacteria without lowering food quality. iii) Genetic engineering can make crops more pest-resistant. iv) Nanoparticles are used to improve the color of food. v) Food technology ensures that only organic food is produced.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO2, PLO10, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 3,
+      "questions": [
+        {
+          "mainNum": "C",
+          "subNum": null,
+          "text": "Answer to the following questions, explain if needed: i) What is food technology? ii) How does vacuum packaging help in food safety? iii) What role does biotechnology play in food technology? Explain with examples. iv) Mention a few advantages and one concern of using nanotechnology in food. v) Why is food technology important for future sustainability? Explain reasons.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO2, PLO10, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "D",
+          "subNum": null,
+          "text": "Read the text again and complete the paragraph by using one word in each gap. [Fill in the Gap Activity] Modern food industries use science to make food safer and healthier. Special methods are used to kill (a) _____ that can cause diseases. Removing air from food packs helps stop (b) _____ and keeps food fresh for longer. Some crops are changed using new (c) _____ so they can grow in poor weather and fight off insects. Tiny materials are now being used to improve food (d) _____ and to detect problems. Overall, food technology plays an important role in making our meals safe and (e) _____.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO2, PLO10, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "A Listening Test will be conducted section wise. Students will be provided answer script and audio tape will be played twice. Students will listen to the audio carefully and write the correct answers. The test will be taken on the later date.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO2, PLO10, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

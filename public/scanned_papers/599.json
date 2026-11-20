@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Final Examination Spring 2026",
+    "courseCode": "0512-1201",
+    "courseTitle": "Principles of Genetics",
+    "sectionsAndTeachers": "Level and Term: L1, T2; Section: 253 (A+B); Course Teacher Initials: AR",
+    "time": "2 hours",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define chromosomal linkage and crossing over. Classify chromosomal linkage with examples.",
+          "displayMath": null,
+          "marks": "3.5",
+          "clo": "CLO4, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Discuss chromosome maps. Write down the linkage map of Drosophila chromosomes 2 and 3.",
+          "displayMath": null,
+          "marks": "4.5",
+          "clo": "CLO4, PLO2, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "What is sex determination? Describe the basis of sex determination.",
+          "displayMath": null,
+          "marks": "3.0",
+          "clo": "CLO6, PLO1, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Explain the cytological sex determination of different organisms.",
+          "displayMath": null,
+          "marks": "5.0",
+          "clo": "CLO6, PLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Define mutagens. Describe physical mutagens that cause mutation in DNA.",
+          "displayMath": null,
+          "marks": "3.5",
+          "clo": "CLO5, PLO1, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Briefly discuss the types of chromosomal mutation I and II.",
+          "displayMath": null,
+          "marks": "4.5",
+          "clo": "CLO5, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Define mutation. Classify gene mutations with examples.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO5, PLO2, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Write down the significance of gene mutation in Biological Science.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO5, PLO1, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "What is extrachromosomal inheritance? Briefly describe its characteristics and classification.",
+          "displayMath": null,
+          "marks": "4.5",
+          "clo": "CLO6, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "How do bacterial cells transfer their plasmid DNA into other bacteria? Explain the process with a diagram.",
+          "displayMath": null,
+          "marks": "3.5",
+          "clo": "CLO3, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

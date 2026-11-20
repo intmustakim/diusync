@@ -1,0 +1,112 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Examination, Spring 2023",
+    "courseCode": "CSE411",
+    "courseTitle": "Computer Architecture and Organization",
+    "sectionsAndTeachers": "Level: 4 Term: 1 Batch: 56",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Assume a direct mapped cache with a block size of 4 KB. The size of the main memory is 16 GB and there are 10 bits in the tag. Find the Size of cache memory and calculate the logical and physical address for this mapping. Analyze the drawbacks of direct mapping.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "List the parameters considered to measure the performance of memory. As one goes down the hierarchy, Analyze the change in cost per bit, capacity, access time, and frequency of access of the memory by the processor.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Demonstrate the diagram of the multiplier which is used for fixed point multiplication of 5*5 unsigned binary numbers.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO2",
+          "hasFigure": true,
+          "figureDescription": "Diagram of the multiplier for fixed point multiplication"
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "In computer architecture, the pipeline is a fundamental concept for improving CPU performance. Considering the basic structure of a pipeline, assuming that you are working with 5 bits number, Explain the basic structure of a pipeline in a CPU and the purpose of each stage.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "The pipeline has a five-stage structure: Instruction Fetch (IF), Instruction Decode (ID), Execute (EX), Memory Access (MEM), and Write Back (WB). The processor encounters a control hazard in the form of a conditional branch instruction. The control hazard introduces a pipeline stall of three cycles, during which no new instructions can enter the pipeline. Assume that the pipeline encounters a control hazard at cycle 25, and the branch instruction takes a total of five cycles to complete. Construct the timing diagram, at which the pipeline can resume its normal execution flow without any additional stalls, considering the control hazard and the required cycles for the branch instruction.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "A non-pipeline system takes 50 ns to process a task. The same task can be processed in a six segments pipeline with a clock cycle of 10 ns. Identify the speedup ratio of the pipeline for 100 tasks.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "You are a system administrator for a company that runs a high-traffic e-commerce website. The website experiences a significant increase in traffic during seasonal sales events, causing performance issues due to limited physical memory on the servers. To address this, Analyze the technique you will follow.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "For the above question, the operating system runs on a server that hosts multiple applications simultaneously. To optimize memory utilization, you are exploring the concept of memory sharing in virtual memory. List its benefits and potential challenges.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "c",
+          "text": "Analyze the process of address translation with proper diagrams",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO4",
+          "hasFigure": true,
+          "figureDescription": "Diagram of address translation process"
+        }
+      ]
+    }
+  ]
+}

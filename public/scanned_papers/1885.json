@@ -1,0 +1,92 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science and Engineering",
+    "examTitle": "Midterm Examination, Fall-2026",
+    "courseCode": "MAT 102",
+    "courseTitle": "Mathematics II",
+    "sectionsAndTeachers": "Level: 01 Term: 02 Batch: 72",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": "Answer All Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Demonstrate the value of $\\int_{0}^{\\frac{\\pi}{2}} \\sqrt{64 \\sin^{12} \\theta \\cos^{7} \\theta} \\, d\\theta$ using $\\beta-\\Gamma$ function.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Illustrate $\\beta-\\Gamma$ function to find the value of $\\int_{0}^{1} x^{\\frac{3}{2}} (1-\\sqrt{x})^{5} \\, dx$",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Demonstrate the value of $\\int_{0}^{\\infty} 5^{10} e^{-5x} x^{9} \\, dx$ using $\\Gamma$ function.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Identify the rate of volume changing of the given box",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO2",
+          "hasFigure": true,
+          "figureDescription": "A rectangular box (3D cuboid) with labels: Height = 5 ft (increasing at 1 ft/sec.), Length = 10 ft (increasing at 4 ft/sec.), Width = 8 ft (increasing at 3 ft/sec.)."
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Apply Euler's theorem to show that $x\\frac{\\partial r}{\\partial x} + y\\frac{\\partial r}{\\partial y} + z\\frac{\\partial r}{\\partial z} = \\frac{1}{2}\\sin 2r$, where $r = \\tan^{-1}\\frac{x^2+y^2+z^2}{x+y+z}$",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Construct the Matrix form of, $Z = (Z_1)^5 - 7Z_2 + 6Z_3$ by following $Z_1 = -8 + 3i$, $Z_2 = e^{2.5i}$, and $Z_3 = (4.9, 231^\\circ)$",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Solve the following triple integration of $V = \\int_{0}^{2\\pi} \\int_{0}^{\\pi/4} \\int_{0}^{4} (\\rho \\cos\\phi) \\rho^2 \\sin\\phi \\, d\\rho \\, d\\phi \\, d\\theta$",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

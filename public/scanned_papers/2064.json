@@ -1,0 +1,127 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Midterm Examination, Fall 2026",
+    "courseCode": "ACT_327",
+    "courseTitle": "Financial and Managerial Accounting",
+    "sectionsAndTeachers": "Level:3 Term:2 Batch: 67",
+    "time": "1:30 Hrs",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Mr. Jamal owns a small grocery shop. He paid his house rent of Tk. 20,000 from the shop's bank account and recorded it as a business expense. Identify the accounting assumption that has been violated and briefly explain it.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Mr. Tanvir checks a company's profit before buying its shares. The manager of the same company checks branch cost reports before closing a branch. Identify the type of user in each case and explain how accounting information helps them.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Mr. Arif Hossain started a photography business named Lens Craft Studio on March 1, 2026. During the first month of operation, the following transactions occurred:\n1. March 1 - He invested Tk. 250,000 cash and a camera worth Tk. 60,000 in the business.\n2. March 4 - Purchased lighting equipment for Tk. 45,000 in cash.\n3. March 7 - Purchased photography supplies of Tk. 12,000 on account.\n4. March 10 - Completed a wedding photo shoot for Tk. 60,000; received 40% in cash and billed the client for the remaining amount.\n5. March 20 - Received an advertising bill of Tk. 5,000 from a digital ad agency, to be paid later.\n6. March 24 - Paid studio rent of Tk. 15,000 and staff salaries of Tk. 10,000 in cash.\n7. March 26 - Collected Tk. 20,000 cash from the customer billed on March 10.\n8. March 30 - The owner withdrew Tk. 10,000 cash for personal use.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Demonstrate the effects of the transactions on the accounting equation in tabular form.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Build the income statement for the month ended March 31, 2026",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Swift Wash Laundry Services began operations on November 1, 2026. During the month, the following events and transactions occurred:\nNovember 1 - The owner, Ms. Farzana Akter, invested Tk. 400,000 cash in the business.\nNovember 3 - Purchased a delivery van for Tk. 200,000; paying Tk. 50,000 in cash and the balance on account from RV Motors.\nNovember 6 - Paid Tk. 24,000 in advance for six months' shop rent.\nNovember 9 - Borrowed Tk. 30,000 cash from a bank on a note payable.\nNovember 12 - Signed a contract with a hotel to wash its bed sheets from December 1 at Tk. 30,000 per month.\nNovember 18 - Received Tk. 15,000 cash in advance from a hostel for laundry services to be provided in December.\nNovember 25 - Paid Tk. 150,000 to RV Motors on account.\nNovember 30 - Paid staff salaries of Tk. 16,000.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Demonstrate the above transactions by journalizing them.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Construct the ledger account for Cash.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Ms. Sumaiya Rahman started her design firm, Sumaiya Design Studio, on January 1, 2026. The trial balance at 30 June 2026 is as follows:\nSumaiya Design Studio\nTrial Balance\n30 June 2026\nAccount Title | Debit (Tk) | Credit (Tk)\nCash | 1,85,000 | -\nAccounts Receivable | 52,000 | -\nSupplies | 24,000 | -\nPrepaid Rent | 48,000 | -\nEquipment | 1,20,000 | -\nAccounts Payable | - | 38,000\nUnearned Service Revenue | - | 60,000\nNotes Payable | - | 80,000\nOwner's Capital | - | 2,00,000\nOwner's Drawings | 15,000 | -\nService Revenue | - | 1,30,000\nSalaries Expense | 42,000 | -\nUtilities Expense | 22,000 | -\nTotal | 5,08,000 | 5,08,000\n\nOther data:\n1. A physical count showed that one-fourth of supplies remained on hand at June 30.\n2. The prepaid rent was paid on January 1, 2026 and covers 24 months.\n3. The interest rate on the note payable is 9% per year. The note was issued on March 1, 2026.\n4. Tk. 40,000 of the unearned service revenue has been earned as of June 30.\n5. Annual depreciation on equipment is Tk. 24,000, with no salvage value.\n6. Salaries of Tk. 3,000 per month has been accrued for the six months but not yet paid at June 30.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Identify and illustrate the necessary adjusting entries for the six months ended June 30, 2026.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,308 @@
+<svg viewBox="0 0 700 850" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .label-text { font-family: 'Times New Roman', Times, serif; font-size: 16px; fill: #000; }
+      .bold-text { font-family: 'Times New Roman', Times, serif; font-weight: bold; font-size: 16px; fill: #000; }
+      .italic-text { font-family: 'Times New Roman', Times, serif; font-style: italic; font-size: 16px; fill: #000; }
+      .node-text { font-family: 'Times New Roman', Times, serif; font-style: italic; font-size: 17px; fill: #000; text-anchor: middle; dominant-baseline: central; }
+      .weight-text { font-family: 'Times New Roman', Times, serif; font-size: 15px; fill: #000; text-anchor: middle; dominant-baseline: central; }
+      .graph-stroke { stroke: #000000; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+      .border-stroke { stroke: #000000; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+      .node-circle { fill: #ffffff; stroke: #000000; stroke-width: 1.8; }
+    </style>
+  </defs>
+
+  <!-- Outer Frame / Layout Grid Lines -->
+  <!-- Main horizontal dividing lines -->
+  <line x1="10" y1="200" x2="690" y2="200" class="border-stroke" />
+  <line x1="10" y1="520" x2="690" y2="520" class="border-stroke" />
+  <line x1="10" y1="900" x2="690" y2="900" class="border-stroke" />
+
+  <!-- Vertical dividing lines -->
+  <line x1="45" y1="10" x2="45" y2="900" class="border-stroke" />
+  <line x1="648" y1="10" x2="648" y2="900" class="border-stroke" />
+  <line x1="688" y1="10" x2="688" y2="900" class="border-stroke" />
+
+  <!-- TOP SECTION (GRAPH G and GRAPH H) -->
+  <!-- Graph G -->
+  <g transform="translate(170, 0)">
+    <!-- Vertices coordinates -->
+    <!-- Top left (unlabeled top-left corner), Top right (unlabeled), F, G, B, C -->
+    <!-- Edges for G -->
+    <!-- Outer rectangle -->
+    <line x1="40" y1="10" x2="120" y2="10" class="graph-stroke" />
+    <line x1="40" y1="10" x2="40" y2="70" class="graph-stroke" />
+    <line x1="120" y1="10" x2="120" y2="70" class="graph-stroke" />
+    <!-- Cross diagonals from top -->
+    <line x1="40" y1="10" x2="95" y2="70" class="graph-stroke" />
+    <line x1="120" y1="10" x2="65" y2="70" class="graph-stroke" />
+    <!-- Middle horizontal line through F and G -->
+    <line x1="40" y1="70" x2="120" y2="70" class="graph-stroke" />
+    <!-- Tick mark on right edge -->
+    <line x1="117" y1="25" x2="123" y2="25" class="graph-stroke" />
+    
+    <!-- Bottom triangle part -->
+    <line x1="40" y1="70" x2="35" y2="110" class="graph-stroke" />
+    <line x1="120" y1="70" x2="125" y2="110" class="graph-stroke" />
+    <line x1="65" y1="70" x2="35" y2="110" class="graph-stroke" />
+    <line x1="95" y1="70" x2="125" y2="110" class="graph-stroke" />
+    <line x1="35" y1="110" x2="125" y2="110" class="graph-stroke" />
+
+    <!-- Circles for nodes -->
+    <circle cx="40" cy="10" r="3" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <circle cx="120" cy="10" r="3" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <circle cx="65" cy="70" r="3" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <circle cx="95" cy="70" r="3" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <circle cx="35" cy="110" r="3" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <circle cx="125" cy="110" r="3" fill="#fff" stroke="#000" stroke-width="1.5"/>
+
+    <!-- Labels for Graph G -->
+    <text x="65" y="85" class="italic-text" text-anchor="middle">F</text>
+    <text x="95" y="85" class="italic-text" text-anchor="middle">G</text>
+    <text x="28" y="125" class="bold-text">B</text>
+    <text x="130" y="125" class="bold-text">C</text>
+    <text x="80" y="165" class="label-text" text-anchor="middle">Graph: G</text>
+  </g>
+
+  <!-- Graph H -->
+  <g transform="translate(330, 0)">
+    <!-- Edges for H -->
+    <path d="M 30,20 L 55,110 L 130,105 L 145,20 Z" class="graph-stroke" />
+    <!-- Curved top edge -->
+    <path d="M 30,20 Q 87.5,-10 145,20" class="graph-stroke" />
+    <!-- Internal edges -->
+    <line x1="30" y1="20" x2="90" y2="25" class="graph-stroke" />
+    <line x1="145" y1="20" x2="90" y2="25" class="graph-stroke" />
+    <line x1="55" y1="110" x2="90" y2="25" class="graph-stroke" />
+    <line x1="130" y1="105" x2="90" y2="25" class="graph-stroke" />
+    <path d="M 30,20 Q 55,75 90,80" class="graph-stroke" />
+    <line x1="90" y1="80" x2="130" y2="105" class="graph-stroke" opacity="0.7" stroke-dasharray="2,2"/>
+    <line x1="55" y1="110" x2="90" y2="80" class="graph-stroke" stroke-dasharray="2,2"/>
+
+    <!-- Circles for nodes -->
+    <circle cx="30" cy="20" r="3" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <circle cx="145" cy="20" r="3" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <circle cx="90" cy="25" r="3" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <circle cx="55" cy="110" r="3" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <circle cx="130" cy="105" r="3" fill="#fff" stroke="#000" stroke-width="1.5"/>
+    <circle cx="90" cy="80" r="2" fill="#000"/>
+
+    <!-- Labels for Graph H -->
+    <text x="18" y="22" class="italic-text">q</text>
+    <text x="152" y="22" class="italic-text">t</text>
+    <text x="65" y="32" class="italic-text" font-size="13">u</text>
+    <text x="100" y="30" class="italic-text" font-size="13">v</text>
+    <text x="110" y="28" class="italic-text" font-size="10">11</text>
+    <text x="43" y="120" class="italic-text">r</text>
+    <text x="135" y="120" class="italic-text">s</text>
+    <text x="98" y="82" class="italic-text" font-size="13">w</text>
+
+    <text x="90" y="165" class="label-text" text-anchor="middle">Graph: H</text>
+  </g>
+
+  <!-- MIDDLE SECTION: Question b) -->
+  <text x="20" y="230" class="bold-text" font-style="italic">b)</text>
+  <text x="60" y="230" class="label-text">Find out if the graph below is Eulerian. If so, write the sequence of vertices of an</text>
+  <text x="60" y="260" class="label-text">Eulerian circuit. If not, explain why it isn’t Eulerian.</text>
+
+  <text x="655" y="230" class="label-text">[4]</text>
+  <text x="655" y="340" class="bold-text">[CO3]</text>
+
+  <!-- Graph b (Grid-like Graph) -->
+  <g transform="translate(200, 310)">
+    <!-- Edges -->
+    <!-- Horizontal lines -->
+    <line x1="30" y1="30" x2="100" y2="30" class="graph-stroke" />
+    <line x1="100" y1="30" x2="170" y2="30" class="graph-stroke" />
+    
+    <line x1="30" y1="90" x2="100" y2="90" class="graph-stroke" />
+    <line x1="100" y1="90" x2="170" y2="90" class="graph-stroke" />
+
+    <line x1="30" y1="150" x2="100" y2="150" class="graph-stroke" />
+    <line x1="100" y1="150" x2="170" y2="150" class="graph-stroke" />
+
+    <!-- Vertical lines -->
+    <line x1="30" y1="30" x2="30" y2="90" class="graph-stroke" />
+    <line x1="30" y1="90" x2="30" y2="150" class="graph-stroke" />
+
+    <line x1="100" y1="30" x2="100" y2="90" class="graph-stroke" />
+    <line x1="100" y1="90" x2="100" y2="150" class="graph-stroke" />
+
+    <line x1="170" y1="30" x2="170" y2="90" class="graph-stroke" />
+    <line x1="170" y1="90" x2="170" y2="150" class="graph-stroke" />
+
+    <!-- Diagonals -->
+    <line x1="30" y1="30" x2="100" y2="90" class="graph-stroke" />
+    <line x1="30" y1="90" x2="100" y2="30" class="graph-stroke" />
+    <line x1="30" y1="90" x2="100" y2="150" class="graph-stroke" />
+    <line x1="30" y1="150" x2="100" y2="90" class="graph-stroke" />
+
+    <line x1="100" y1="30" x2="170" y2="90" class="graph-stroke" />
+    <line x1="100" y1="90" x2="170" y2="30" class="graph-stroke" />
+    <line x1="100" y1="90" x2="170" y2="150" class="graph-stroke" />
+    <line x1="100" y1="150" x2="170" y2="90" class="graph-stroke" />
+
+    <!-- Vertices (Ellipses with letters) -->
+    <!-- Row 1: a, b, c -->
+    <g transform="translate(30, 30)">
+      <ellipse cx="0" cy="0" rx="16" ry="12" class="node-circle" />
+      <text x="0" y="0" class="node-text">a</text>
+    </g>
+    <g transform="translate(100, 30)">
+      <ellipse cx="0" cy="0" rx="16" ry="12" class="node-circle" />
+      <text x="0" y="0" class="node-text">b</text>
+    </g>
+    <g transform="translate(170, 30)">
+      <ellipse cx="0" cy="0" rx="16" ry="12" class="node-circle" />
+      <text x="0" y="0" class="node-text">c</text>
+    </g>
+
+    <!-- Row 2: d, e, f -->
+    <g transform="translate(30, 90)">
+      <ellipse cx="0" cy="0" rx="16" ry="12" class="node-circle" />
+      <text x="0" y="0" class="node-text">d</text>
+    </g>
+    <g transform="translate(100, 90)">
+      <ellipse cx="0" cy="0" rx="16" ry="12" class="node-circle" />
+      <text x="0" y="0" class="node-text">e</text>
+    </g>
+    <g transform="translate(170, 90)">
+      <ellipse cx="0" cy="0" rx="16" ry="12" class="node-circle" />
+      <text x="0" y="0" class="node-text">f</text>
+    </g>
+
+    <!-- Row 3: g, h, i -->
+    <g transform="translate(30, 150)">
+      <ellipse cx="0" cy="0" rx="16" ry="12" class="node-circle" />
+      <text x="0" y="0" class="node-text">g</text>
+    </g>
+    <g transform="translate(100, 150)">
+      <ellipse cx="0" cy="0" rx="16" ry="12" class="node-circle" />
+      <text x="0" y="0" class="node-text">h</text>
+    </g>
+    <g transform="translate(170, 150)">
+      <ellipse cx="0" cy="0" rx="16" ry="12" class="node-circle" />
+      <text x="0" y="0" class="node-text">i</text>
+    </g>
+  </g>
+
+  <!-- BOTTOM SECTION: Question a) -->
+  <text x="20" y="550" class="bold-text" font-style="italic">a)</text>
+  <text x="60" y="550" class="label-text">Apply Kruskal’s algorithm to construct a spanning tree for the given weighted graph</text>
+  <text x="655" y="550" class="label-text">[7]</text>
+
+  <!-- Graph a (Kruskal's Weighted Graph) -->
+  <g transform="translate(170, 580)">
+    <!-- Vertex Positions:
+         a: (30, 30)
+         b: (150, 30)
+         c: (270, 30)
+         d: (30, 140)
+         e: (270, 140)
+         f: (110, 200)
+         g: (210, 200)
+    -->
+
+    <!-- Edges -->
+    <!-- a - b -->
+    <line x1="30" y1="30" x2="150" y2="30" class="graph-stroke" />
+    <!-- a - d -->
+    <line x1="30" y1="30" x2="30" y2="140" class="graph-stroke" />
+    <!-- b - c -->
+    <line x1="150" y1="30" x2="270" y2="30" class="graph-stroke" />
+    <!-- b - d -->
+    <line x1="150" y1="30" x2="30" y2="140" class="graph-stroke" />
+    <!-- b - e -->
+    <line x1="150" y1="30" x2="270" y2="140" class="graph-stroke" />
+    <!-- c - e -->
+    <line x1="270" y1="30" x2="270" y2="140" class="graph-stroke" />
+    <!-- d - e -->
+    <line x1="30" y1="140" x2="270" y2="140" class="graph-stroke" />
+    <!-- d - f -->
+    <line x1="30" y1="140" x2="110" y2="200" class="graph-stroke" />
+    <!-- e - f -->
+    <line x1="270" y1="140" x2="110" y2="200" class="graph-stroke" />
+    <!-- e - g -->
+    <line x1="270" y1="140" x2="210" y2="200" class="graph-stroke" />
+    <!-- f - g (double/curved edge) -->
+    <path d="M 110,200 Q 160,185 210,200" class="graph-stroke" />
+    <path d="M 110,200 Q 160,215 210,200" class="graph-stroke" />
+
+    <!-- Edge Weights -->
+    <!-- a-d: 5 -->
+    <ellipse cx="27" cy="85" rx="8" ry="10" fill="#fff" />
+    <text x="27" y="85" class="weight-text">5</text>
+
+    <!-- a-b: 7 -->
+    <text x="90" y="45" class="weight-text">7</text>
+
+    <!-- b-d: 9 -->
+    <text x="95" y="100" class="weight-text">9</text>
+
+    <!-- b-c: 8 -->
+    <text x="210" y="40" class="weight-text">8</text>
+    <text x="200" y="45" class="italic-text" font-size="12">S</text>
+
+    <!-- b-e: 7 -->
+    <text x="215" y="90" class="weight-text">7</text>
+
+    <!-- c-e: 5 -->
+    <text x="263" y="85" class="weight-text">5</text>
+
+    <!-- d-e: 15 -->
+    <text x="150" y="128" class="weight-text">15</text>
+
+    <!-- d-f: 6 -->
+    <text x="63" y="183" class="weight-text">6</text>
+
+    <!-- e-f: 8 -->
+    <text x="195" y="165" class="weight-text">8</text>
+
+    <!-- e-g: 9 -->
+    <text x="250" y="180" class="weight-text">9</text>
+
+    <!-- f-g bottom: 1 -->
+    <ellipse cx="160" cy="210" rx="9" ry="9" fill="#fff" />
+    <text x="160" y="210" class="weight-text">1</text>
+
+    <!-- Nodes -->
+    <!-- Node a -->
+    <g transform="translate(30, 30)">
+      <ellipse cx="0" cy="0" rx="22" ry="16" class="node-circle" />
+      <text x="0" y="0" class="node-text">a</text>
+    </g>
+    <!-- Node b -->
+    <g transform="translate(150, 30)">
+      <ellipse cx="0" cy="0" rx="22" ry="16" class="node-circle" />
+      <text x="0" y="0" class="node-text">b</text>
+    </g>
+    <!-- Node c -->
+    <g transform="translate(270, 30)">
+      <ellipse cx="0" cy="0" rx="22" ry="16" class="node-circle" />
+      <text x="0" y="0" class="node-text">c</text>
+    </g>
+    <!-- Node d -->
+    <g transform="translate(30, 140)">
+      <ellipse cx="0" cy="0" rx="22" ry="16" class="node-circle" />
+      <text x="0" y="0" class="node-text">d</text>
+    </g>
+    <!-- Node e -->
+    <g transform="translate(270, 140)">
+      <ellipse cx="0" cy="0" rx="22" ry="16" class="node-circle" />
+      <text x="0" y="0" class="node-text">e</text>
+    </g>
+    <!-- Node f -->
+    <g transform="translate(110, 200)">
+      <ellipse cx="0" cy="0" rx="22" ry="16" class="node-circle" />
+      <text x="0" y="0" class="node-text">f</text>
+    </g>
+    <!-- Node g -->
+    <g transform="translate(210, 200)">
+      <ellipse cx="0" cy="0" rx="22" ry="16" class="node-circle" />
+      <text x="0" y="0" class="node-text">g</text>
+    </g>
+  </g>
+
+  <!-- Page Footer -->
+  <text x="350" y="930" class="label-text" text-anchor="middle" font-size="18">Page 1 of 2</text>
+</svg>

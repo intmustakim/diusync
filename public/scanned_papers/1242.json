@@ -1,0 +1,67 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Fall-2025",
+    "courseCode": "SE 235",
+    "courseTitle": "Desktop and Web Programming",
+    "sectionsAndTeachers": "Sections & Teachers:42 (A, B, C, D, E, F, G, H, I, J) (MHN, PAS, AG, IJC, ZNM)",
+    "time": "1:30 Hours",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "While making a registration form for the members of the computer club, Samin was facing difficulty to properly align all the elements of the form. Then Medha suggested him to use a table to structure the form. Structure an HTML registration form for computer club members using a table layout. The form should include: a) Name b) Phone number c) Date of birth d) Gender (radio buttons) e) Department (dropdown) f) Self-introduction (textarea) g) Areas of interest (checkboxes) h) Submit button.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Elaborate specificity and cascading in CSS with necessary example in context of responsive layout.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "You are developing a small web tool for Matrix agents to verify secret codes. Each agent enters a code — for example: \"neoTheOne\". Interpret a JavaScript program that: I. Takes the agent's code as input. II. Checks the length of the code. III. Displays a message in the console: \n- If the code is less than 5 characters, show: \"Code too short\"\n- If the code is 5 to 10 characters, show: \"Code accepted\"\n- If the code is more than 10 characters, show: \"Code too long\"\nExample Output:\nInput: \"neo\"\nOutput: \"Code too short\"\nInput: \"neoTheOne\"\nOutput: \"Code accepted\"\nInput: \"NeoTheOne123\"\nOutput: \"Code too long\"",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Given the following HTML code:\n<body>\n<h2>The Matrix Fan Registration</h2>\n<form>\n<label for=\"name\">Name:</label>\n<input type=\"text\" id=\"name\" name=\"name\"><br><br>\n<label for=\"quote\">Favorite Quote:</label>\n<input type=\"text\" id=\"highlight\" name=\"quote\"><br><br>\n<label for=\"email\">Email:</label>\n<input type=\"email\" id=\"email\" name=\"email\"><br><br>\n<button type=\"submit\">Enter the Matrix</button>\n</form>\n<p class=\"creator\">Created by The Wachowskis</p>\n</body>\nBlueprint the web page that meets following design criteria:\nI. Apply a dark background and light text to the entire page.\nII. Give the \"Favorite Quote\" input field a glowing green border.\nIII. Style the \"Created by\" text in light blue and italic.\nIV. When hovering over the submit button, change its background to bright green and text to black.\nV. The first letter of the heading larger and neon green.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CLO-2 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

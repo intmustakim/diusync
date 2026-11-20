@@ -1,0 +1,152 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Nutrition and Food Engineering",
+    "examTitle": "Midterm Examination Summer 2026",
+    "courseCode": "0812-2103",
+    "courseTitle": "Technology of Fruits and Vegetables",
+    "sectionsAndTeachers": "Level: L-2, T-1, Section: 252 All, Course Teacher Initials: DSA, DFC",
+    "time": "1 hour 30 minutes",
+    "marks": "25",
+    "answerAll": "Maintaining the order of the questions is highly appreciated",
+    "instructions": "Maintaining the order of the questions is highly appreciated"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "List the types of flavors.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CLO1,PLO1,C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Why are fruit crops important to the economy?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1,PLO1,C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Compare climacteric and non-climacteric fruits with suitable examples.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1,PLO1,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Why do green-colored vegetables change to olive green during cooking?",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CLO1,PLO1,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Mention three steps involved in banana softening during ripening",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1,PLO1,C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "How can cooking loss be minimized during cooking?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1,PLO1,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Write down the medium of hydrocooling and force air cooling with example.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CLO2,PLO4,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Why is pre-cooling needed after harvesting living organs?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2,PLO4,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "List the benefits of sorting and grading of fruits and vegetables after harvest.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2,PLO4,C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Apply appropriate storage principles to extend the shelf life of fruits.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2,PLO4,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "How does modified atmospheric packaging work for storage of fresh produce?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2,PLO4,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Write down the principal of Zero Energy Cool Chamber for fresh fruits and vegetables.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2,PLO4,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Differentiate between vacuum storage and hypobaric storage?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2,PLO4,C4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

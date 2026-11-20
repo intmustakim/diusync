@@ -1,0 +1,152 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Nutrition and Food Engineering",
+    "examTitle": "Final Examination-Spring' 25",
+    "courseCode": "0711-2101",
+    "courseTitle": "Food Chemistry",
+    "sectionsAndTeachers": "Level: L-2, T-1 Section: 241 All Course Teacher Initials: DNS, ZF, MS",
+    "time": "2 hours",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": "Splitting any answer is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "How are disaccharides formed? Provide examples using sucrose and lactose.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1,PLO1,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Illustrate any two possible epimers of D-glucose.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1,PLO1,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Potato or rice becomes soft after boiling but tends to harden again after cooling (aging). Explain this phenomenon based on the structure of carbohydrates.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO1,PLO1,C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Describe the role of emulsifying and thickening agents in food manufacturing with suitable examples.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO2,PLO2,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "State the purpose of adding food additives in product formulation and list the potential health concerns associated with their use.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO2,PLO2,C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "What are the functional roles of Sodium, Potassium, Aluminum, and Iron in food processing?",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO2,PLO2,C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Briefly explain the stability and degradation of Vitamin A, D, E & K during food processing.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO2,PLO2,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Analyze the key stages of the Maillard reaction and summarize its overall reaction scheme with simplified interpretation.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO3,PLO2,C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Choose some strategies to inhibit non-enzymatic browning.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO3,PLO2,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Classify minerals based on the necessity of the human body.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2,PLO2,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Define E codes and ADI in the context of food additives.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2,PLO2,C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "c",
+          "text": "Explain how stabilizing agents work in food systems.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2,PLO2,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "d",
+          "text": "A food company reports lump formation in its powdered drink mix during storage. Suggest suitable additives to solve this issue and explain their functions.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2,PLO1,C4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

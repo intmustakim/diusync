@@ -1,0 +1,89 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Midterm Examination, Fall 2026",
+    "courseCode": "CSE316",
+    "courseTitle": "Artificial Intelligence",
+    "sectionsAndTeachers": "Level: 4 Term: 1 Batch: 66",
+    "time": "01:30 Hrs",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "text": "A university wants to develop an intelligent autonomous delivery robot to deliver books, documents, and other items across its campus. The robot receives delivery requests, identifies pickup and destination locations, monitors traffic congestion and weather conditions, checks its battery level, and avoids obstacles while moving. It must deliver packages to the correct destinations on time while minimizing travel distance, energy consumption, and delivery costs. Sometimes, the robot must choose between a shorter but congested route and a longer but faster route.",
+          "subQuestions": [
+            {
+              "subNum": "a",
+              "text": "Identify and explain the four major components of the intelligent campus delivery agent, and discuss how the concept of a rational agent applies to this scenario.",
+              "marks": "3",
+              "clo": "CO1"
+            },
+            {
+              "subNum": "b",
+              "text": "Illustrate the working architecture of a utility-based agent for this scenario and explain how it evaluates alternative actions and selects the most appropriate action to achieve its objectives.",
+              "marks": "3",
+              "clo": "CO1"
+            }
+          ]
+        },
+        {
+          "mainNum": "2",
+          "text": "Consider the nodes \"A-R\" and construct a search tree where the branching factor at Level 0 is 3, Level 1 is 2 and the branching factor at all subsequent levels is 1. Assume that the goal node is \"L\" and all node expansions follow a left-to-right order. Apply Breadth-First Search (BFS), Depth-First Search (DFS), Depth-Limited Search (DLS, limit = 2), and Iterative Deepening Search (IDS) to find the goal node L, showing the node traversal order for each algorithm.",
+          "marks": "4",
+          "clo": "CO1"
+        },
+        {
+          "mainNum": "3",
+          "text": "A bank wants to develop an intelligent loan advisory system that evaluates applicants' income, employment history, credit records, existing debts, and banking policies. Using predefined expert rules and financial knowledge, the system analyzes each application, determines whether the applicant meets the eligibility criteria, and provides a recommendation with an explanation. Draw and label the complete working architecture of an Expert System, showing its major components and the flow of information between them with brief explanation.",
+          "marks": "4",
+          "clo": "CO2"
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "4",
+          "text": "Consider the undirected weighted graph shown below, where S is the start node and G is the goal node. The number on each edge is its step cost, and h is the heuristic value of each node.",
+          "hasFigure": true,
+          "figureDescription": "A graph with nodes S, A, B, C, D, G. S connects to A (cost 1, h=9), B (cost 4, h=6). A connects to B (cost 2), C (cost 5), D (cost 12). B connects to C (cost 2). C connects to D (cost 3), G (cost 8). D connects to G (cost 3). Node heuristics: S(h=9), A(h=8), B(h=6), C(h=5), D(h=2), G(h=0).",
+          "subQuestions": [
+            {
+              "subNum": "a",
+              "text": "Apply A* search from S to G. Show $g(n)$, $h(n)$ and $f(n)=g(n)+h(n)$ for the nodes in the open list at each step, and write the order of node expansion and the optimal path found with its total cost.",
+              "marks": "4",
+              "clo": "CO2"
+            },
+            {
+              "subNum": "b",
+              "text": "Determine whether the given heuristic is admissible, and state whether Greedy Best-First Search would find the same path.",
+              "marks": "2",
+              "clo": "CO2"
+            }
+          ]
+        },
+        {
+          "mainNum": "5",
+          "text": "Solve the 8-queens problem using a genetic algorithm. Each state is an 8-digit string where the i-th digit is the row of the queen in the i-th column. Fitness = number of non-attacking pairs of queens (a solution has fitness 28). The initial population is: P1 = 32743215 (fitness 18); P2 = 25314728 (fitness 24); P3 = 41357268 (fitness 26); P4 = 63825147 (fitness 25).",
+          "subQuestions": [
+            {
+              "subNum": "a",
+              "text": "Calculate the selection probability of each individual using fitness-proportional selection, and determine the offspring generated by single-point crossover after the 3rd digit for the pair (P1, P2) and after the 5th digit for the pair (P3, P4). Lastly apply mutation to the 5th digit of the first offspring by changing it to 2.",
+              "marks": "5",
+              "clo": "CO2"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

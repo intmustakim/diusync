@@ -1,0 +1,97 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Information Technology & Management",
+    "examTitle": "Final Examination, Fall 2025",
+    "courseCode": "ITM 221",
+    "courseTitle": "Database Managemnt Systems",
+    "sectionsAndTeachers": "Sections & Teachers: NJ(A)",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Imagine you want to make a payment using your credit card at a point-of-sale (POS) terminal or an online payment gateway. You provide all the required details, such as card number, expiry date, CVV, and OTP (if required). The system then asks for payment confirmation. You confirm the transaction, but during processing, an error occurs (for example, network failure or insufficient credit limit), and the transaction does not complete.\n\nIdentify the different states of the credit card transaction by drawing a state diagram.\n\nExplain how the system maintains transaction consistency and prevents incorrect charges or data corruption in this failure scenario.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-5 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Apply the concepts of insert, update, and delete anomalies to justify the need for normalization for the Project Billing Receipt.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO-4 Level-4",
+          "hasFigure": true,
+          "figureDescription": "Project Billing Receipt table containing Project No, Project Name, Dept No, Dept Location, Bill No, Bill Date, Dept Name, EmployeeNo, Name, Responsibility, Phone, Salary, ManagerId, Manager name, Manageremail"
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "List the normalization rules sequentially",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-4 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Normalize the table from 1NF up to 3NF; examining every step of the process with proper explanation.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO-4 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Draw ERD from the result of Normalization that you solve in Q.2.c.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-4 Level-3",
+          "hasFigure": true,
+          "figureDescription": "Tables: Student (studentID, studentName, dept, batch) and BookBorrow (borrowID, studentID, bookName, borrowDate, Borrow_charge)"
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Show the results of inner join, full outer join for the schema Student and BookBorrow.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "Solve those problem for the schema Student and BookBorrow\na) List all students from ITM department.\nb) Delete the borrowing record of \"Web Technologies\".\nc) Find student name whose name starts with T.\nd) Find the number of student in each department.\ne) Find those student name whose borrowed charge greater than Arefin's borrowed charge.\nf) Find the average charged amount of CSE department students.\ng) Find the student name who borrowed at 22/10/2022.\nh) Find student list of batch 46.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

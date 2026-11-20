@@ -1,0 +1,107 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Information Technology & Management",
+    "examTitle": "Final Examination, Fall 2025",
+    "courseCode": "ITM 123",
+    "courseTitle": "Software Requirement Analysis",
+    "sectionsAndTeachers": "Sections & Teachers: A, NJ",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Draw a Use Case Diagram for the DIU Event Booking System, identifying actors and major use cases.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Write a Use Case Description for the \"Book Event Seat\" functionality.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Develop a Software Requirements Specification (SRS) for the Event Cancellation feature of the DIU Event Booking System.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO-4 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Design a prototype for the Event Selection and Booking screen, including:\n• Event list with availability status\n• Event details (venue, date, time)\n• Seat category selection\n• Booking confirmation option",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO-4 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "List some prioritization parameters",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-4 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Explain how Requirement Prioritization helps in developing the DIU Event Booking System under limited budget constraints. Mention any one prioritization technique. (MoSCoW)",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-4 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Develop a detailed scenario (paragraph form) describing how a student manages an event cancellation using the DIU Event Booking System.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-4 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "6",
+          "subNum": "b",
+          "text": "Create a Requirements Traceability Matrix (RTM) for the Event Room Booking System. Your traceability matrix should map the functional requirements to their corresponding use cases and test cases. Include the following columns in your RTM:\n1. Requirement ID: A unique identifier for each functional requirement.\n2. Requirement Description: A brief description of the requirement.\n3. Use Case ID: Reference to the use case(s) addressing this requirement.\n4. Test Case ID: Reference to the test case(s) ensuring the requirement is fulfilled.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO-4 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

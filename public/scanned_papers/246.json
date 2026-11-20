@@ -1,0 +1,147 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computing and Information System",
+    "examTitle": "Final Examination: Spring Semester-2025",
+    "courseCode": "CIS 414",
+    "courseTitle": "Information System Management",
+    "sectionsAndTeachers": "Program: B.Sc. in CIS",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Read carefully Answer all the followings questions",
+    "instructions": "Scenario: DSS Implementation in a Retail Chain (SmartMart Ltd.) Company Background: SmartMart Ltd. is a fast-growing retail chain operating across multiple cities. The company sells a wide range of consumer products and groceries, both online and in-store. Recently, it faced challenges related to inventory management, customer satisfaction, and pricing strategies due to rapid expansion and increasing market competition. To overcome these challenges, SmartMart decided to implement a Decision Support System (DSS) integrated into their Enterprise Resource Planning (ERP) system. The goal is to improve decision-making across departments—inventory, marketing, finance, and customer service—by providing timely, data-driven insights."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "You can define DSS and say how SmartMart uses it to analyze historical sales data and forecast demand.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-1 Level-1.5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Compare DSS with MIS by explaining how MIS provides routine sales reports while DSS allows complex analysis like predicting stockouts or testing discount strategies.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-1 Level-4,6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Show how management science techniques (like optimization or forecasting models) help SmartMart design effective DSS dashboards for supply chain and logistics.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-1 Level-4,6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Describe the DSS components (Database, Model Base, User Interface, etc.) with reference to SmartMart's system.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-2 Level-5.1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Main players: Inventory Managers, Marketing Analysts, IT Support, and Executives—all using DSS to make different types of decisions.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-2 Level-5.1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Discuss how communication between marketing analysts and inventory teams via DSS improves product stocking and promotional planning.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-2 Level-5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Explain the role of predictive modeling in a DSS. Provide a specific example of how SmartMart could use a demand forecasting model to predict which products will experience high demand during the upcoming Eid season.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-3 Level-5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Describe the following two analysis techniques and how SmartMart could use them to improve decision-making: How could SmartMart simulate the impact of a 15% discount on home appliances and how might SmartMart analyze the relationship between monthly digital ad spending and online sales volume?",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-3 Level-5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Explain expert systems using SmartMart's customer service bot, which gives advice based on previous return policies (rules). A knowledge-based system, on the other hand, might continuously learn from new feedback.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-4 Level-6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Knowledge acquisition: Collecting sales trends, customer feedback, and staff expertise to improve the recommendation engine.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-4 Level-6",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Identify and explain two decision support technologies that SmartMart uses to enhance its data-driven decision-making. Provide examples of: OLAP (Online Analytical Processing) for generating multidimensional sales reports. Data Mining Tools for discovering buying patterns and customer preferences.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-5 Level-3,2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Compare the different types of Management Information Systems (MIS) at SmartMart. Provide examples of how each type serves a unique function in the company: TPS (Transaction Processing Systems): Captures daily sales and transaction data. DSS (Decision Support System): Analyzes data to help decide which products to promote and plan strategies. EIS (Executive Information System): Provides high-level summaries and key performance indicators (KPIs) to senior management for strategic decision-making.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-5 Level-3,2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

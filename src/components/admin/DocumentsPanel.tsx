@@ -1,4 +1,6 @@
-import { useEffect, useRef, useState } from "react";
+"use client";
+
+import { useEffect, useRef, useState, useMemo } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ref as storageRef, uploadBytesResumable, getDownloadURL } from "firebase/storage";
@@ -6,22 +8,21 @@ import { ref as dbRef, set } from "firebase/database";
 import { toast } from "sonner";
 import {
   UploadCloud,
-  FileText,
-  CheckCircle2,
+  ChevronDown,
+  Search,
+  Trash2,
+  Check,
   Loader2,
+  X,
   AlertTriangle,
-  XCircle,
 } from "lucide-react";
 import type { User } from "firebase/auth";
-import { db, storage } from "@/lib/firebase";
+import { auth, db, storage } from "@/lib/firebase";
 import { dbWrite, useDbValue, useDepartments, useDocuments } from "@/lib/db";
 import { findDepartment, formatDeptName } from "@/lib/departments";
-import { parseDocument } from "@/lib/parse-document";
-import { extractRoutineChunk, type AiExtractionResult } from "@/lib/ai.functions";
-import { buildDraft, type Draft } from "@/lib/routine-build";
-import { auditDraftClasses } from "@/lib/grid-audit";
+import type { Draft } from "@/lib/routine-build";
 import type { ExamTerm, RoutineType, UploadedDocument } from "@/lib/types";
-import { AdminButton, Card, Panel } from "./ui";
+import type { AdminRole } from "@/lib/auth";
 
 async function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
   let timer: ReturnType<typeof setTimeout>;
@@ -36,10 +37,10 @@ async function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
 /** Turns technical failures into plain wording for the admin. */
 function friendlyMessage(error: unknown): string {
   const raw = error instanceof Error ? error.message : String(error ?? "");
-  
+
   try {
-     const parsed = JSON.parse(raw);
-     if (parsed.error) return parsed.error;
+    const parsed = JSON.parse(raw);
+    if (parsed.error) return parsed.error;
   } catch (e) {}
 
   if (/No AI API key/i.test(raw))
@@ -68,30 +69,20 @@ const STEPS = [
   "Ready",
 ];
 
-/** How many blocks are read at the same time. */
-const CONCURRENCY = 4;
+const TIMELINE_STEPS = [
+  "File uploaded",
+  "AI reading document",
+  "Classes extracted",
+  "Published as routine",
+];
 
-/**
- * A reading job stored in the database. Because progress is saved after every
- * block, closing the page does not lose work: the job is picked up and
- * finished the next time the control room is open.
- */
-interface ReadingJob {
-  documentId: string;
-  filename: string;
-  department: string;
-  routineType: RoutineType;
-  examTerm: ExamTerm | null;
-  chunks: string[];
-  results?: Record<string, AiExtractionResult>;
-  total: number;
-  pages: number;
-  method: string;
-  status: "running" | "failed";
-  updatedAt: number;
+function getFileExtMeta(filename: string): { label: string; color: string } {
+  const ext = (filename.split(".").pop() || "").toLowerCase();
+  if (ext === "pdf") return { label: "PDF", color: "#e5484d" };
+  if (ext === "xls" || ext === "xlsx") return { label: "XLS", color: "#16a34a" };
+  if (ext === "doc" || ext === "docx") return { label: "DOC", color: "#2563eb" };
+  return { label: ext.toUpperCase() || "FILE", color: "#8a8982" };
 }
-
-import type { AdminRole } from "@/lib/auth";
 
 export function DocumentsPanel({
   user,
@@ -104,49 +95,40 @@ export function DocumentsPanel({
 }) {
   const router = useRouter();
   const { documents } = useDocuments();
-  const { data: jobs } = useDbValue<Record<string, ReadingJob>>("jobs");
   const { departments: allDepartments } = useDepartments();
-  const departments = allDepartments.filter(d => role.fullControl || role.departments?.includes(d.id));
-  const [departmentId, setDepartmentId] = useState<string | null>(null);
-  
-  // Try to default to a department the user has access to
-  const initialDepartmentId = departments.find(d => d.id === departmentId) ? departmentId : (departments.length > 0 ? departments[0].id : null);
-  const department = findDepartment(departments, initialDepartmentId);
+  const departments = allDepartments.filter(
+    (d) => role.fullControl || role.departments?.includes(d.id)
+  );
+
+  const [departmentId, setDepartmentId] = useState<string>("");
   const [routineType, setRoutineType] = useState<RoutineType>("class");
   const [examTerm, setExamTerm] = useState<ExamTerm>("mid");
+
   const [step, setStep] = useState(-1);
   const [detail, setDetail] = useState("");
   const [progress, setProgress] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const [dragging, setDragging] = useState(false);
-  const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [stagedFile, setStagedFile] = useState<File | null>(null);
-  const selectedDoc = documents.find((document) => document.id === selectedId);
-  const inputRef = useRef<HTMLInputElement>(null);
-  const running = useRef(new Set<string>());
+  const [searchQuery, setSearchQuery] = useState("");
+  const [openDocId, setOpenDocId] = useState<string | null>(null);
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
+  const [deleteTimer, setDeleteTimer] = useState<NodeJS.Timeout | null>(null);
 
-  const runJob = async (job: ReadingJob) => {
-    // This function is deprecated. We process synchronously in Python API now.
-    // However, if we need background processing, we would poll the backend.
-    return;
-  };
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
+  const department = findDepartment(departments, departmentId || null);
 
-
-  // Pick up any reading that was left unfinished when the page was closed.
-  useEffect(() => {
-    const pending = Object.values(jobs ?? {}).find(
-      (job) =>
-        job?.status === "running" &&
-        Array.isArray(job.chunks) &&
-        job.chunks.length > 0 &&
-        !running.current.has(job.documentId),
-    );
-    if (!pending) return;
-    toast.info(`Resuming ${pending.filename}...`);
-    void runJob(pending);
-     
-  }, [jobs]);
+  // Filtered documents list
+  const filteredDocs = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return documents;
+    return documents.filter((doc) => {
+      const matchName = doc.filename.toLowerCase().includes(q);
+      const matchDept = (doc.department || "").toLowerCase().includes(q);
+      const matchType = (doc.routineType || "").toLowerCase().includes(q);
+      return matchName || matchDept || matchType;
+    });
+  }, [documents, searchQuery]);
 
   const run = async (file: File) => {
     setError(null);
@@ -168,15 +150,15 @@ export function DocumentsPanel({
                 "state_changed",
                 (snapshot) =>
                   setProgress(
-                    Math.round((snapshot.bytesTransferred / snapshot.totalBytes) * 100),
+                    Math.round((snapshot.bytesTransferred / snapshot.totalBytes) * 100)
                   ),
                 reject,
-                () => resolve(),
+                () => resolve()
               );
             });
             return getDownloadURL(task.snapshot.ref);
           })(),
-          15000,
+          15000
         );
         stored = true;
         setProgress(100);
@@ -204,7 +186,7 @@ export function DocumentsPanel({
 
       const formData = new FormData();
       formData.append("file", file);
-      
+
       const deptNameStr = departmentId ? department.id : "Auto Detect";
       formData.append("department", deptNameStr);
       formData.append("routineType", routineType);
@@ -212,8 +194,12 @@ export function DocumentsPanel({
         formData.append("examTerm", examTerm);
       }
 
+      const token = await auth.currentUser?.getIdToken();
       const response = await fetch("/api/process", {
         method: "POST",
+        headers: {
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        },
         body: formData,
       });
 
@@ -222,52 +208,52 @@ export function DocumentsPanel({
       }
 
       const result = await response.json();
-      
+
       setStep(2);
       setDetail(`Matched ${result.parser_recommended} (${result.match_confidence}% confidence)`);
 
-      // 6 is validation step
+      // Validation step
       setStep(6);
-      
+
       const validationReport = {
-         sourceRecords: result.records_extracted,
-         extractedRecords: result.records_extracted,
-         missing: 0,
-         extra: 0,
-         conflicts: result.conflicts,
-         unresolved: 0,
-         lostData: 0
+        sourceRecords: result.records_extracted,
+        extractedRecords: result.records_extracted,
+        missing: 0,
+        extra: 0,
+        conflicts: result.conflicts,
+        unresolved: 0,
+        lostData: 0,
       };
-      
+
       if (validationReport.missing > 0) {
-         throw new Error(`${validationReport.missing} source records could not be safely extracted. PUBLICATION BLOCKED.`);
+        throw new Error(
+          `${validationReport.missing} source records could not be safely extracted. PUBLICATION BLOCKED.`
+        );
       }
 
       setStep(7);
       setDetail("Saving extracted routine data");
 
-      // Build classes from V2 parser preview_data
-      // SWE V2 field mapping:
-      //   c.room         → room (raw Class column value, preserved exactly)
-      //   c.facultyCode  → teacherInitials / facultyCode (raw Teacher column value)
-      //   c.courseCode   → courseCode
-      //   c.batch        → batch
-      //   c.section      → section
-      //   c.labSection   → labSection
       const draftClasses = result.preview_data.map((c: any, i: number) => {
-        // Normalize status to the three DraftClass states (approved/pending/rejected)
-        // V2 parser emits: PARSED, UNPARSED, MISSING_FACULTY, MISSING_ROOM, MISSING_TIME
-        const rawStatus: string = c.status ?? 'PARSED';
-        const draftStatus: 'approved' | 'pending' | 'rejected' =
-          rawStatus === 'PARSED'           ? 'pending'  :
-          rawStatus === 'UNPARSED'         ? 'pending'  : // admin can review
-          rawStatus === 'MISSING_FACULTY'  ? 'pending'  :
-          rawStatus === 'MISSING_ROOM'     ? 'pending'  :
-          rawStatus === 'MISSING_TIME'     ? 'pending'  :
-          rawStatus === 'pending'          ? 'pending'  :
-          rawStatus === 'approved'         ? 'approved' :
-          rawStatus === 'rejected'         ? 'rejected' :
-          'pending';
+        const rawStatus: string = c.status ?? "PARSED";
+        const draftStatus: "approved" | "pending" | "rejected" =
+          rawStatus === "PARSED"
+            ? "pending"
+            : rawStatus === "UNPARSED"
+            ? "pending"
+            : rawStatus === "MISSING_FACULTY"
+            ? "pending"
+            : rawStatus === "MISSING_ROOM"
+            ? "pending"
+            : rawStatus === "MISSING_TIME"
+            ? "pending"
+            : rawStatus === "pending"
+            ? "pending"
+            : rawStatus === "approved"
+            ? "approved"
+            : rawStatus === "rejected"
+            ? "rejected"
+            : "pending";
 
         return {
           id: c.id || String(i),
@@ -275,19 +261,17 @@ export function DocumentsPanel({
           startTime: c.startTime ?? null,
           endTime: c.endTime ?? null,
           courseCode: c.courseCode ?? null,
-          courseName: c.courseName ?? null,                      // from parser or resolved later from course DB
+          courseName: c.courseName ?? null,
           major: c.major ?? null,
-          teacher: null,                          // resolved from faculty DB, never from parser
-          teacherInitials: c.facultyCode ?? null, // raw Teacher cell
-          facultyCode: c.facultyCode ?? null,     // explicit alias
-          room: c.room ?? null,                   // raw Class cell — preserved exactly
+          teacher: null,
+          teacherInitials: c.facultyCode ?? null,
+          facultyCode: c.facultyCode ?? null,
+          room: c.room ?? null,
           rawRoom: c.raw?.class ?? c.room ?? null,
-          batch: c.batch ?? 'UNKNOWN',
-          section: c.section ?? 'UNKNOWN',
+          batch: c.batch ?? "UNKNOWN",
+          section: c.section ?? "UNKNOWN",
           labSection: c.labSection ?? null,
           date: c.date ?? null,
-          // V2 parser is deterministic — confidence is always 1.0 (100%)
-          // NaN would crash the ReviewPanel badge display
           confidence: 1,
           status: draftStatus,
           source: c.source ?? null,
@@ -299,9 +283,9 @@ export function DocumentsPanel({
       const draft: Draft = {
         classes: draftClasses as any,
         missingCodes: [],
-        departmentId: result.department === 'Auto Detect' ? 'SWE' : result.department,
+        departmentId: result.department === "Auto Detect" ? "SWE" : result.department,
         routineType,
-        examTerm: routineType === 'exam' ? examTerm : null,
+        examTerm: routineType === "exam" ? examTerm : null,
         parseReport: result.parse_report ?? null,
       };
 
@@ -311,23 +295,19 @@ export function DocumentsPanel({
           status: "extracted",
           pages: 1,
           method: "Python Engine",
-          parseReport: validationReport as any
+          parseReport: validationReport as any,
         } as any)
         .catch(() => undefined);
-        
+
       setStep(8);
       setDetail(`${draft.classes.length} classes saved — ready for review`);
-      setStep(STEPS.length);
       toast.success("Extraction complete. Validation passed. Ready for review.");
-      
+
       onDraft(draft, documentId);
 
-      // Clear staged file to show the document list and navigate to review panel
       setTimeout(() => {
-        setStagedFile(null);
-        router.push('/main/system/review');
-      }, 1500);
-      
+        router.push("/main/system/review");
+      }, 1200);
     } catch (caught) {
       const message = friendlyMessage(caught);
       setError(message);
@@ -338,25 +318,60 @@ export function DocumentsPanel({
     }
   };
 
+  const handleFileSelect = (file: File) => {
+    setError(null);
+    const ext = (file.name.split(".").pop() || "").toLowerCase();
+    if (!["pdf", "xls", "xlsx", "doc", "docx"].includes(ext)) {
+      setError("Only PDF, Excel or Word documents are allowed.");
+      return;
+    }
+    if (file.size > 25 * 1024 * 1024) {
+      setError("That file is larger than 25 MB.");
+      return;
+    }
+    void run(file);
+  };
+
+  const handleDeleteClick = (e: React.MouseEvent, docId: string) => {
+    e.stopPropagation();
+    if (confirmDeleteId !== docId) {
+      setConfirmDeleteId(docId);
+      if (deleteTimer) clearTimeout(deleteTimer);
+      const timer = setTimeout(() => {
+        setConfirmDeleteId((current) => (current === docId ? null : current));
+      }, 3000);
+      setDeleteTimer(timer);
+      return;
+    }
+
+    // Confirmed delete
+    if (deleteTimer) clearTimeout(deleteTimer);
+    setConfirmDeleteId(null);
+    if (openDocId === docId) setOpenDocId(null);
+    void dbWrite.deleteItem("documents", docId);
+    void dbWrite.deleteJob(docId);
+    toast.success("Document deleted");
+  };
+
+  const isUploading = step >= 0 && step < STEPS.length && !error;
+
   return (
-    <Panel
-      title="Documents"
-      description="Choose the department and routine type, then upload the official document. Batches, sections, courses, teachers and rooms are detected automatically."
-    >
-      <Card className="space-y-4">
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-          <div className="flex flex-col gap-2">
-            <label htmlFor="document-department" className="text-sm font-medium">
-              Department for this document
-            </label>
-            {departments.length === 0 ? (
-              <p className="text-sm text-muted-foreground">You don't have access to any departments.</p>
-            ) : (
+    <>
+      <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight">Documents</h1>
+      <p className="diu-doc-lead">
+        Choose the department and routine type, then upload the official document. Batches, sections, courses, teachers and rooms are detected automatically.
+      </p>
+
+      {/* Upload Card (1:1 Reference) */}
+      <section className="diu-card" style={{ marginTop: 28 }}>
+        <div className="diu-doc-fr">
+          <div className="diu-doc-fg">
+            <label htmlFor="dp">Department for this document</label>
+            <div className="diu-doc-sel">
               <select
-                id="document-department"
-                value={departmentId || ""}
-                onChange={(event) => setDepartmentId(event.target.value)}
-                className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
+                id="dp"
+                value={departmentId}
+                onChange={(e) => setDepartmentId(e.target.value)}
               >
                 <option value="">Auto Detect (Recommended)</option>
                 {departments.map((item) => (
@@ -365,356 +380,383 @@ export function DocumentsPanel({
                   </option>
                 ))}
               </select>
-            )}
-          </div>
-
-          <div className="flex flex-col gap-2">
-            <label htmlFor="document-type" className="text-sm font-medium">
-              Routine type
-            </label>
-            <select
-              id="document-type"
-              value={routineType}
-              onChange={(event) => setRoutineType(event.target.value as RoutineType)}
-              className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
-            >
-              <option value="class">Class routine</option>
-              <option value="exam">Exam routine</option>
-            </select>
-          </div>
-
-          {routineType === "exam" ? (
-            <div className="flex flex-col gap-2">
-              <label htmlFor="document-exam-term" className="text-sm font-medium">
-                Exam
-              </label>
-              <select
-                id="document-exam-term"
-                value={examTerm}
-                onChange={(event) => setExamTerm(event.target.value as ExamTerm)}
-                className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
-              >
-                <option value="mid">Mid exam</option>
-                <option value="final">Final exam</option>
-              </select>
+              <ChevronDown className="diu-admin-i" />
             </div>
-          ) : null}
-        </div>
-        <p className="text-xs text-muted-foreground">
-          {routineType === "exam"
-            ? "Exam routines take over the site until the last exam finishes, then the class routine comes back automatically."
-            : "The extracted routine will be published under this department only."}
-        </p>
-      </Card>
+          </div>
 
-      <Card>
+          <div className="diu-doc-fg">
+            <label htmlFor="rtp">Routine type</label>
+            <div className="diu-doc-sel">
+              <select
+                id="rtp"
+                value={routineType}
+                onChange={(e) => setRoutineType(e.target.value as RoutineType)}
+              >
+                <option value="class">Class routine</option>
+                <option value="exam">Exam routine</option>
+              </select>
+              <ChevronDown className="diu-admin-i" />
+            </div>
+          </div>
+
+          {routineType === "exam" && (
+            <div className="diu-doc-fg" style={{ gridColumn: "1 / -1" }}>
+              <label htmlFor="exm">Exam term</label>
+              <div className="diu-doc-sel">
+                <select
+                  id="exm"
+                  value={examTerm}
+                  onChange={(e) => setExamTerm(e.target.value as ExamTerm)}
+                >
+                  <option value="mid">Mid exam</option>
+                  <option value="final">Final exam</option>
+                </select>
+                <ChevronDown className="diu-admin-i" />
+              </div>
+            </div>
+          )}
+        </div>
+
+        <p className="diu-doc-hn">
+          {routineType === "exam"
+            ? "Exam routines take over the site until the last exam finishes, then the class routine returns automatically."
+            : departmentId
+            ? "The extracted routine will be published under this department only."
+            : "The department is detected automatically from the document header."}
+        </p>
+
+        {/* Dropzone */}
         <div
-          onDragOver={(event) => {
-            event.preventDefault();
+          className={`diu-doc-dz ${dragging ? "on" : ""}`}
+          tabIndex={0}
+          role="button"
+          aria-label="Upload a document"
+          onClick={() => !isUploading && fileInputRef.current?.click()}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              !isUploading && fileInputRef.current?.click();
+            }
+          }}
+          onDragOver={(e) => {
+            e.preventDefault();
             setDragging(true);
           }}
           onDragLeave={() => setDragging(false)}
-          onDrop={(event) => {
-            event.preventDefault();
+          onDrop={(e) => {
+            e.preventDefault();
             setDragging(false);
-            const file = event.dataTransfer.files?.[0];
-            if (file) setStagedFile(file);
+            const file = e.dataTransfer.files?.[0];
+            if (file) handleFileSelect(file);
           }}
-          onClick={() => inputRef.current?.click()}
-          className={`flex cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed p-12 text-center transition-colors ${
-            dragging ? "border-primary bg-accent/40" : "border-border"
-          }`}
         >
-          <UploadCloud className="h-8 w-8 text-primary" />
-          <p className="mt-3 text-base font-semibold">
-            Upload official {routineType === "exam" ? "exam" : "class"} routine
-          </p>
-          <p className="text-sm text-muted-foreground">PDF, Excel or Word documents</p>
+          <span className="diu-doc-ic">
+            {isUploading ? (
+              <Loader2 className="diu-admin-i animate-spin text-primary" />
+            ) : (
+              <UploadCloud className="diu-admin-i" />
+            )}
+          </span>
+          <b>
+            {isUploading
+              ? `Processing document (${progress}%)...`
+              : `Upload official ${routineType === "exam" ? (examTerm === "final" ? "final exam" : "mid exam") : "class"} routine`}
+          </b>
+          <small>PDF, Excel or Word documents, up to 25 MB</small>
+
           <input
-            ref={inputRef}
+            ref={fileInputRef}
             type="file"
-            accept=".pdf,.xlsx,.xls,.docx"
-            className="hidden"
-            onChange={(event) => {
-              const file = event.target.files?.[0];
-              if (file) setStagedFile(file);
-              event.target.value = "";
+            accept=".pdf,.xls,.xlsx,.doc,.docx"
+            hidden
+            onChange={(e) => {
+              const file = e.target.files?.[0];
+              if (file) handleFileSelect(file);
+              e.target.value = "";
             }}
           />
         </div>
 
-        {stagedFile && step < 0 ? (
-          <div className="mt-6 rounded-xl border border-border bg-secondary/20 p-4">
-            <h3 className="font-semibold text-sm">Review Upload</h3>
-            <div className="mt-2 text-sm">
-              <p><span className="text-muted-foreground">File:</span> {stagedFile.name} ({(stagedFile.size / 1024 / 1024).toFixed(2)} MB)</p>
-              <p><span className="text-muted-foreground">Department:</span> {departmentId || "Auto Detect"}</p>
-              <p><span className="text-muted-foreground">Type:</span> {routineType === "exam" ? "Exam Routine" : "Class Routine"}</p>
-            </div>
-            <div className="mt-4 flex gap-3">
-              <AdminButton variant="ghost" onClick={() => setStagedFile(null)}>
-                Remove
-              </AdminButton>
-              <AdminButton onClick={() => run(stagedFile)}>
-                Confirm & Process
-              </AdminButton>
-            </div>
+        {/* Active Processing Steps */}
+        {step >= 0 && (
+          <div className="mt-5 p-4 rounded-2xl bg-[var(--sub)] border border-[var(--bd)]">
+            <h4 className="text-sm font-bold tracking-tight mb-3">Processing Progress</h4>
+            <ol className="space-y-2">
+              {STEPS.map((label, index) => {
+                const isDone = index < step;
+                const isCurrent = index === step;
+                return (
+                  <li key={label} className="flex items-center gap-3 text-sm">
+                    {isDone ? (
+                      <span className="w-5 h-5 rounded-full bg-[var(--ok)] text-white flex items-center justify-center shrink-0">
+                        <Check className="w-3.5 h-3.5 stroke-[3]" />
+                      </span>
+                    ) : isCurrent ? (
+                      error ? (
+                        <span className="w-5 h-5 rounded-full bg-[#d1242f] text-white flex items-center justify-center shrink-0">
+                          <X className="w-3.5 h-3.5 stroke-[3]" />
+                        </span>
+                      ) : (
+                        <span className="w-5 h-5 rounded-full border-2 border-[var(--fg)] border-r-transparent animate-spin shrink-0" />
+                      )
+                    ) : (
+                      <span className="w-5 h-5 rounded-full border border-[var(--bd)] shrink-0" />
+                    )}
+                    <span
+                      className={
+                        isDone || isCurrent
+                          ? "font-semibold text-[var(--fg)]"
+                          : "text-[var(--mut)]"
+                      }
+                    >
+                      Step {index + 1} — {label}
+                      {((index === 0 && step === 0) || (index === 3 && step === 3)) && progress > 0
+                        ? ` (${progress}%)`
+                        : ""}
+                    </span>
+                  </li>
+                );
+              })}
+            </ol>
+            {detail && <p className="mt-3 text-xs text-[var(--mut)] font-mono">{detail}</p>}
           </div>
-        ) : null}
-
-        {step >= 0 ? (
-          <ol className="mt-6 space-y-2">
-            {STEPS.map((label, index) => (
-              <li key={label} className="flex items-center gap-3 text-sm">
-                {index < step ? (
-                  <CheckCircle2 className="h-4 w-4 text-success" />
-                ) : index === step ? (
-                  error ? (
-                    <AlertTriangle className="h-4 w-4 text-destructive" />
-                  ) : (
-                    <Loader2 className="h-4 w-4 animate-spin text-primary" />
-                  )
-                ) : (
-                  <span className="h-4 w-4 rounded-full border border-border" />
-                )}
-                <span
-                  className={index <= step ? "font-medium" : "text-muted-foreground"}
-                >
-                  Step {index + 1} — {label}
-                  {(index === 0 && step === 0) || (index === 3 && step === 3)
-                    ? ` (${progress}%)`
-                    : ""}
-                </span>
-              </li>
-            ))}
-          </ol>
-        ) : null}
-
-        {detail ? <p className="mt-3 text-xs text-muted-foreground">{detail}</p> : null}
-        {error ? (
-          <p className="mt-3 rounded-lg bg-destructive/10 p-3 text-sm text-destructive">
-            {error}
-          </p>
-        ) : null}
-      </Card>
-
-      <Card>
-        <h2 className="text-sm font-semibold">Uploaded documents</h2>
-        {documents.length === 0 ? (
-          <p className="mt-3 text-sm text-muted-foreground">Nothing uploaded yet.</p>
-        ) : (
-          <ul className="mt-3 divide-y divide-border">
-            {documents.map((document) => {
-              const isSelected = selectedId === document.id;
-              return (
-                <li
-                  key={document.id}
-                  onClick={() => setSelectedId(isSelected ? null : document.id)}
-                  className={`flex cursor-pointer items-center gap-3 rounded-lg px-2 py-3 text-sm transition-colors ${
-                    isSelected ? "bg-primary/10" : "hover:bg-secondary/40"
-                  }`}
-                >
-                  <FileText className="h-4 w-4 shrink-0 text-muted-foreground" />
-                  <span className="min-w-0 flex-1">
-                    <span className="block truncate font-medium">{document.filename}</span>
-                    <span className="block truncate text-xs text-muted-foreground">
-                      {(document.size / 1024 / 1024).toFixed(2)} MB ·{" "}
-                      {new Date(document.uploadedAt).toLocaleString()} ·{" "}
-                      {document.uploadedBy}
-                    </span>
-                  </span>
-                  {document.routineType === "exam" ? (
-                    <span className="hidden rounded-md bg-warning/15 px-2 py-1 text-xs font-semibold text-warning sm:inline">
-                      {document.examTerm === "final" ? "Final exam" : "Mid exam"}
-                    </span>
-                  ) : null}
-                  <span
-                    className={`rounded-md px-2 py-1 text-xs font-semibold capitalize ${
-                      document.status === "failed"
-                        ? "bg-destructive/15 text-destructive"
-                        : document.status === "published"
-                          ? "bg-success/15 text-success"
-                          : document.status === "extracted"
-                            ? "bg-primary/15 text-primary"
-                            : "bg-secondary"
-                    }`}
-                  >
-                    {document.status}
-                  </span>
-                  <span
-                    onClick={(event) => {
-                      event.stopPropagation();
-                      void dbWrite.deleteItem("documents", document.id);
-                      void dbWrite.deleteJob(document.id);
-                    }}
-                  >
-                    <AdminButton variant="danger">Delete</AdminButton>
-                  </span>
-                </li>
-              );
-            })}
-          </ul>
         )}
 
-        {selectedDoc ? (
-          <DocumentDetail document={selectedDoc} onClose={() => setSelectedId(null)} onDraft={onDraft} />
-        ) : null}
-      </Card>
-    </Panel>
-  );
-}
+        {/* Error notification */}
+        {error && <p className="diu-doc-er">{error}</p>}
+      </section>
 
-function DocumentDetail({
-  document,
-  onClose,
-  onDraft,
-}: {
-  document: UploadedDocument;
-  onClose: () => void;
-  onDraft?: (draft: Draft, documentId: string) => void;
-}) {
-  const router = useRouter();
-  const status = document.status;
-  const failed = status === "failed";
-
-  const steps = [
-    { key: "uploaded", label: "File uploaded" },
-    { key: "processing", label: "AI reading document" },
-    { key: "extracted", label: "Classes extracted" },
-    { key: "published", label: "Published as routine" },
-  ] as const;
-
-  const timeline = steps.map((step) => {
-    const done =
-      status === "published" ||
-      (status === "extracted" && step.key !== "published") ||
-      (status === "processing" && step.key === "uploaded") ||
-      (status === "uploaded" && step.key === "uploaded");
-    const current =
-      (status === "processing" && step.key === "processing") ||
-      (status === "extracted" && step.key === "extracted") ||
-      (status === "published" && step.key === "published") ||
-      (status === "uploaded" && step.key === "uploaded");
-    return { ...step, done, current };
-  });
-
-  return (
-    <Card className="mt-5 space-y-4">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="min-w-0">
-          <h3 className="truncate text-base font-semibold">{document.filename}</h3>
-          <p className="mt-0.5 text-xs text-muted-foreground">
-            {document.fileType.toUpperCase()} · {(document.size / 1024 / 1024).toFixed(2)} MB ·{" "}
-            Uploaded {new Date(document.uploadedAt).toLocaleString()}
-          </p>
+      {/* Uploaded Documents List Card (1:1 Reference) */}
+      <section className="diu-card">
+        <div className="diu-doc-lh">
+          <h2>
+            Uploaded documents <span>({filteredDocs.length})</span>
+          </h2>
+          <label className="diu-doc-sf">
+            <Search className="diu-admin-i text-[var(--mut)]" />
+            <input
+              type="search"
+              placeholder="Search documents"
+              aria-label="Search documents"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+            />
+          </label>
         </div>
-        <AdminButton variant="ghost" onClick={onClose}>
-          Close
-        </AdminButton>
-      </div>
 
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-xl border border-border bg-secondary/40 p-3">
-          <p className="text-xs text-muted-foreground">Status</p>
-          <p
-            className={`mt-1 text-sm font-semibold capitalize ${
-              failed ? "text-destructive" : "text-primary"
-            }`}
-          >
-            {document.status}
-          </p>
-        </div>
-        <div className="rounded-xl border border-border bg-secondary/40 p-3">
-          <p className="text-xs text-muted-foreground">Department</p>
-          <p className="mt-1 text-sm font-semibold">{document.department || "—"}</p>
-        </div>
-        <div className="rounded-xl border border-border bg-secondary/40 p-3">
-          <p className="text-xs text-muted-foreground">Pages / sheets</p>
-          <p className="mt-1 text-sm font-semibold">{document.pages ?? "—"}</p>
-        </div>
-        <div className="rounded-xl border border-border bg-secondary/40 p-3">
-          <p className="text-xs text-muted-foreground">Method</p>
-          <p className="mt-1 text-sm font-semibold">{document.method ?? "—"}</p>
-        </div>
-      </div>
+        <div className="diu-doc-dl2">
+          {filteredDocs.length === 0 ? (
+            <div className="diu-doc-em">
+              <b>No documents found</b>
+              {searchQuery
+                ? "Try a different search."
+                : "Upload your first official routine above."}
+            </div>
+          ) : (
+            filteredDocs.map((doc) => {
+              const ext = getFileExtMeta(doc.filename);
+              const isOpen = openDocId === doc.id;
+              const isConfirming = confirmDeleteId === doc.id;
 
-      <div>
-        <h4 className="text-sm font-semibold">Processing timeline</h4>
-        <ol className="mt-3 space-y-2">
-          {timeline.map((step) => (
-            <li key={step.key} className="flex items-center gap-3 text-sm">
-              {failed && step.current ? (
-                <XCircle className="h-4 w-4 text-destructive" />
-              ) : step.done ? (
-                <CheckCircle2 className="h-4 w-4 text-success" />
-              ) : step.current ? (
-                <Loader2 className="h-4 w-4 animate-spin text-primary" />
-              ) : (
-                <span className="h-4 w-4 rounded-full border border-border" />
-              )}
-              <span
-                className={
-                  step.done || step.current ? "font-medium" : "text-muted-foreground"
-                }
-              >
-                {step.label}
-              </span>
-            </li>
-          ))}
-          {failed ? (
-            <li className="flex items-center gap-3 text-sm">
-              <XCircle className="h-4 w-4 text-destructive" />
-              <span className="font-medium text-destructive">Failed</span>
-            </li>
-          ) : null}
-        </ol>
-      </div>
+              const statusBadge =
+                doc.status === "published" ? (
+                  <span className="diu-doc-pl ok">Published</span>
+                ) : doc.status === "failed" ? (
+                  <span className="diu-doc-pl bd">Failed</span>
+                ) : doc.status === "extracted" ? (
+                  <span className="diu-doc-pl ok">Extracted</span>
+                ) : (
+                  <span className="diu-doc-pl wn">
+                    <i className="diu-doc-sp" />
+                    Processing
+                  </span>
+                );
 
-      {document.error ? (
-        <div className="rounded-lg bg-destructive/10 p-3 text-sm text-destructive">
-          <p className="font-semibold">Error</p>
-          <p className="mt-1">{document.error}</p>
-        </div>
-      ) : null}
+              const formattedSize = doc.size
+                ? `${(doc.size / 1024 / 1024).toFixed(2)} MB`
+                : "—";
+              const formattedDate = doc.uploadedAt
+                ? new Date(doc.uploadedAt).toLocaleString()
+                : "—";
 
-      {status === "published" && document.routineVersionId ? (
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs text-muted-foreground">
-            Routine version: <span className="font-mono">{document.routineVersionId}</span>
-          </span>
-          <Link
-            href="/main/system/versions"
-            className="ml-auto inline-flex items-center gap-2 rounded-lg border border-border bg-card px-3.5 py-2 text-sm font-semibold transition-colors hover:bg-secondary"
-          >
-            Open versions
-          </Link>
-        </div>
-      ) : null}
+              const typeBadge =
+                doc.routineType === "exam"
+                  ? doc.examTerm === "final"
+                    ? "Final exam"
+                    : "Mid exam"
+                  : "Class routine";
 
-      {status === "extracted" && onDraft ? (
-        <div className="flex flex-col gap-2 pt-2 mt-4 border-t border-border">
-          <div className="flex justify-between items-center">
-            <span className="text-sm font-medium text-muted-foreground">This document has been extracted and is pending formal review.</span>
-            <AdminButton 
-              onClick={async () => {
-                try {
-                  const data = await dbWrite.readOnce<{ draft: Draft }>(`drafts/${document.id}`);
-                  if (data && data.draft) {
-                    onDraft(data.draft, document.id);
-                    router.push('/main/system/review');
-                  } else {
-                    toast.error("Draft not found. You may need to re-extract.");
-                  }
-                } catch (err) {
-                  toast.error("Failed to load draft");
-                }
-              }}
-            >
-              Review & Approve Routine
-            </AdminButton>
-          </div>
+              // Timeline calculation for detail view
+              const timelineDoneIndex =
+                doc.status === "published"
+                  ? 4
+                  : doc.status === "extracted"
+                  ? 3
+                  : doc.status === "failed"
+                  ? 1
+                  : 2;
+
+              return (
+                <div key={doc.id}>
+                  <div
+                    className="diu-doc-dr"
+                    role="button"
+                    tabIndex={0}
+                    aria-expanded={isOpen}
+                    onClick={() => setOpenDocId(isOpen ? null : doc.id)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        setOpenDocId(isOpen ? null : doc.id);
+                      }
+                    }}
+                  >
+                    <span
+                      className="diu-doc-ft"
+                      style={{ ["--k" as any]: ext.color }}
+                    >
+                      {ext.label}
+                    </span>
+
+                    <div className="diu-doc-tx">
+                      <b>{doc.filename}</b>
+                      <small>
+                        {formattedSize} · {formattedDate} · {doc.uploadedBy}
+                      </small>
+                    </div>
+
+                    <div className="diu-doc-rt">
+                      <span className="diu-doc-pl">{typeBadge}</span>
+                      {statusBadge}
+                      <button
+                        className={`diu-doc-dx ${isConfirming ? "cf" : ""}`}
+                        aria-label={`Delete ${doc.filename}`}
+                        onClick={(e) => handleDeleteClick(e, doc.id)}
+                      >
+                        <Trash2 className="diu-admin-i" />
+                        {isConfirming && "Confirm delete"}
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Expanded Detail View (1:1 Accordion) */}
+                  {isOpen && (
+                    <div className="diu-doc-dt">
+                      <div className="diu-doc-dth">
+                        <div>
+                          <h3>{doc.filename}</h3>
+                          <p>
+                            {ext.label} · {formattedSize} · Uploaded {formattedDate}
+                          </p>
+                        </div>
+                        <button
+                          className="diu-bt"
+                          onClick={() => setOpenDocId(null)}
+                        >
+                          Close
+                        </button>
+                      </div>
+
+                      <div className="diu-doc-fa4">
+                        <div className="diu-doc-fa">
+                          <small>Status</small>
+                          <b className="capitalize">{doc.status}</b>
+                        </div>
+                        <div className="diu-doc-fa">
+                          <small>Department</small>
+                          <b>{doc.department || "Auto Detect"}</b>
+                        </div>
+                        <div className="diu-doc-fa">
+                          <small>Pages / sheets</small>
+                          <b>{doc.pages ?? "1"}</b>
+                        </div>
+                        <div className="diu-doc-fa">
+                          <small>Method</small>
+                          <b>{doc.method ?? "Python Engine"}</b>
+                        </div>
+                      </div>
+
+                      <h4 style={{ marginTop: 22, fontSize: 15, fontWeight: 700 }}>
+                        Processing timeline
+                      </h4>
+                      <ul className="diu-doc-tl">
+                        {TIMELINE_STEPS.map((stepLabel, idx) => {
+                          const isDone = idx < timelineDoneIndex;
+                          return (
+                            <li key={stepLabel} className={isDone ? "d" : ""}>
+                              <span className="c">
+                                <Check className="diu-admin-i" />
+                              </span>
+                              {stepLabel}
+                            </li>
+                          );
+                        })}
+                      </ul>
+
+                      {doc.error && (
+                        <div className="mt-4 p-3 rounded-xl bg-destructive/10 text-destructive text-sm font-medium">
+                          Error: {doc.error}
+                        </div>
+                      )}
+
+                      <div className="diu-doc-dtf">
+                        <span>
+                          {doc.routineVersionId ? (
+                            <>
+                              Routine version
+                              <code>{doc.routineVersionId}</code>
+                            </>
+                          ) : doc.status === "extracted" ? (
+                            "Extracted and ready for review"
+                          ) : (
+                            "No routine version yet"
+                          )}
+                        </span>
+
+                        <div className="flex gap-2">
+                          {doc.status === "extracted" && (
+                            <button
+                              className="diu-bt p"
+                              onClick={async () => {
+                                try {
+                                  const data = await dbWrite.readOnce<{ draft: Draft }>(
+                                    `drafts/${doc.id}`
+                                  );
+                                  if (data && data.draft) {
+                                    onDraft(data.draft, doc.id);
+                                    router.push("/main/system/review");
+                                  } else {
+                                    toast.error(
+                                      "Draft not found. You may need to re-upload the file."
+                                    );
+                                  }
+                                } catch (err) {
+                                  toast.error("Failed to load draft");
+                                }
+                              }}
+                            >
+                              Review &amp; Approve Routine
+                            </button>
+                          )}
+
+                          {doc.routineVersionId && (
+                            <Link
+                              href="/main/system/versions"
+                              className="diu-bt p"
+                            >
+                              Open versions
+                            </Link>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              );
+            })
+          )}
         </div>
-      ) : null}
-    </Card>
+      </section>
+    </>
   );
 }

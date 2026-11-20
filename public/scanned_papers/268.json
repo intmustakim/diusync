@@ -1,0 +1,207 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Examination, Spring 2024",
+    "courseCode": "CSE315",
+    "courseTitle": "Introduction to Data Science",
+    "sectionsAndTeachers": "Level 3 Term 1",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "On a multiple-choice test, where each question has 4 possible options but only 1 correct answer, let's explore how likely it is for a student who guesses the answers to get a specific number of questions correct out of a total of 10. First, describe the essential properties of the binomial distribution that govern such scenarios. Then, determine the probability that a student, purely guessing, will answer exactly 3 questions correctly out of the 10. Understanding this helps us measure the chances of guessing accurately on a series of questions, a common situation in various assessments.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "In a certain population, adult male heights follow a normal distribution, with an average of 70 inches and a standard deviation of 3 inches. What is the probability of randomly selecting an adult male whose height falls between 65 and 75 inches? Also, briefly explain the difference between discrete and continuous distributions. Understanding this distinction is key to grasping probability concepts in real-world contexts.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Suppose you conducted a study to investigate the relationship between the number of hours spent studying (x) and the scores obtained in a standardized test (y). After collecting data from 8 students, you have to perform linear regression analysis.\n\n| Hours of Study (x) | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |\n| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n| Test Scores (y) | 76 | 80 | 85 | 88 | 92 | 94 | 97 | 99 |",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Find the regression model for the given data. Plot the scatter plot of the data points, where the X-axis represents hours of study and the Y-axis represents test scores.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Plot the fitted regression line on the same graph.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Calculate the predicted test score for a student who studies for 7 hours.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "d",
+          "text": "Interpret the intercept and slope coefficients in the context of this study.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Below is a histogram representing the distribution of ages of participants in a survey conducted on a social media platform. Analyze the graph and answer the following questions:",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "Histogram titled 'Age Distribution' showing frequency on Y-axis and Age in Months on X-axis."
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Describe the shape of the histogram.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Identify the central tendency measure that best represents the data and explain your choice.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "Discuss any outliers or unusual features observed in the histogram and their potential implications.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "d",
+          "text": "Identify the cumulative frequency for age 38.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "A dataset that has the following features: age, gender, BMI, children, smoker, region, and charges. Write the Python code for the following questions:\n\n| age | gender | BMI | children | smoker | region | charges |\n| :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n| 19 | female | 27.9 | 0 | yes | NaN | 16884.92 |\n| 18 | male | 33.77 | 1 | no | southeast | 1725.552 |\n| 28 | male | 33 | 3 | no | NaN | 4449.462 |\n| 33 | male | NaN | 0 | no | northwest | 21984.47 |\n| 37 | female | 27.74 | 3 | no | NaN | 7281.506 |\n| 31 | female | 25.74 | 0 | no | southeast | 3756.622 |\n| 46 | female | NaN | 1 | no | NaN | 8240.59 |\n| 37 | female | 27.74 | 3 | no | NaN | 7281.506 |\n| 37 | male | 29.83 | 2 | no | northeast | 6406.411 |",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Define the types of data in each column in the dataset. Find the average age of individuals.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "There is some missing data present in the dataset. Explain your course of action to handle the missing information for BMI and region attributes.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "c",
+          "text": "Encode the gender attribute using customized encoding techniques such as female=1 and male=2 and encode the smoker attribute using dummy attributes.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "d",
+          "text": "What is the distribution of charges among smokers and non-smokers?",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "e",
+          "text": "How to handle duplicate values in this dataset and change the data permanently in the dataset.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

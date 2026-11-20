@@ -1,0 +1,52 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Midterm Examination, Fall – 2025",
+    "courseCode": "0542 221",
+    "courseTitle": "Probability and Statistics",
+    "sectionsAndTeachers": "Section: A,B,C | Level-Term: L2-T2 | Teacher's Initial: JA",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": "Answer the Following questions sequentially.",
+    "instructions": "[The figures in the right-hand margin indicate marks allocated for that question.] [COs represent learning outcomes of the course.] [All the symbols carry their usual meaning.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1.",
+          "subNum": null,
+          "text": "Compare between descriptive and inferential statistics with example. An electrical engineering lab wants to measure the efficiency of 100 transformers used in a small power grid. They select 20 transformers randomly for testing. For each transformer, they record: i) Temperature rise (°C) ii) Input voltage (Volts) iii) Load type. From the scenario above, identify population, sample, and variable (with types).",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-1, C(2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2.",
+          "subNum": null,
+          "text": "An Electrical Engineering student is monitoring the resistance (in ohms) of 18 resistors collected from a laboratory batch. The measured resistances are: 25, 33, 41, 18, 55, 62, 11, 48, 29, 36, 70, 84, 50, 40, 66, 72, 22, 58. i) Construct a frequency distribution table using an appropriate class interval. ii) Illustrate two appropriate graphs for the above data. iii) Calculate the percentage of resistors have voltage less than or equal to 50 V.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CO-3, C(3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3.",
+          "subNum": null,
+          "text": "Two types of voltage regulators are tested to check their performance in maintaining stable voltage (V) across sensitive circuits over one week. The recorded voltage drops are: \nRegulator A: 48, 50, 49, 51, 47\nRegulator B: 55, 60, 58, 57, 62\ni) Identify which regulator provides more consistent voltage regulation by applying the most appropriate statistical method. ii) Determine the coefficient of skewness for each regulator and interpret the results. iii) Illustrate the approximate shape of the distribution based on your interpretation of skewness.",
+          "displayMath": null,
+          "marks": "12",
+          "clo": "CO-3, C(3)",
+          "hasFigure": true,
+          "figureDescription": "Table showing voltage drops for Regulator A and Regulator B"
+        }
+      ]
+    }
+  ]
+}

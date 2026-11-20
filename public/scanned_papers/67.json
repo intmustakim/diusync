@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Final Examination, Summer 2026",
+    "courseCode": "0512-2103",
+    "courseTitle": "Cytology",
+    "sectionsAndTeachers": "Level: L-2, T-1, Section: 252 (A+B), Course Teacher Initials: HKC",
+    "time": "2 hours",
+    "marks": "40",
+    "answerAll": "Answer the following questions:",
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define plasma membrane. How would you describe marigold plants cellular outer layer functions?",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO1, PLO2, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Illustrate the molecular functions of the cellular post office.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO1, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "How would you elaborate the balanced chromosomal re-arrangements?",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO1, PLO2, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Simplify the cancer development cycle with the BFB model.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO1, PLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Construct an illustration of the chromosomal polyploidy.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO1, PLO2, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Briefly explain the effects of chromosomal duplication.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO1, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "What is cell division? Briefly discuss the mitosis cell division process.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO1, PLO2, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Explain the meiosis cell division with a proper figure.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO1, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Recommend the immunological and molecular techniques for the cell biology study.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO1, PLO2, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Discuss the limitations of sc-sequencing.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO1, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

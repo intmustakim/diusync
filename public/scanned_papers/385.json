@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health & Life Sciences",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Final Examination, Fall 2025",
+    "courseCode": "0812-1203",
+    "courseTitle": "Horticulture-I (Fundamentals of Horticulture)",
+    "sectionsAndTeachers": "Section: 253 (A, B &C), 242 (D, E) Course Teacher Initials: DMM, MHH",
+    "time": "2 hours",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": "Split answering is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define horticulture.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Distinguish the criteria used for classifying horticultural plants with examples.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO1, PLO1, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Apply your understanding of heterostyly and dichogamy to analyze causes of unfruitfulness in a flowering plant.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO4, PLO5, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Discover practical steps to improve fruit set in unfruitful plants.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO4, PLO5, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Define fruit drop. Explain the reasons behind fruit drop in plants.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO4, PLO5, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Choose and prescribe the PGRs with doses to control fruit drop of mango, citrus and litchi",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO4, PLO5, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Explain rejuvenation and why it is important in horticulture?",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO4, PLO5, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Develop a sketch diagram of step to step activities for rejuvenating old mango orchard.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO4, PLO5, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Define and briefly discuss the following terms\ni) Polyembryony\nii) Parthenocarpy\niii) Incompatibility",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO5, PLO3, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Discuss the advantages and disadvantages of polyembryony and parthenocarpy in fruit variety development.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO5, PLO3, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

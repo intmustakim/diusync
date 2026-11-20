@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 480" width="100%" height="100%">
+  <style>
+    .text-regular { font-family: 'Times New Roman', serif; font-size: 15px; fill: #000000; }
+    .text-italic { font-family: 'Times New Roman', serif; font-style: italic; font-size: 15px; fill: #000000; }
+    .text-bold { font-family: 'Times New Roman', serif; font-weight: bold; font-size: 15px; fill: #000000; }
+    .text-marks { font-family: 'Times New Roman', serif; font-weight: bold; font-size: 15px; fill: #000000; }
+    .line-divider { stroke: #000000; stroke-width: 0.8; }
+  </style>
+
+  <!-- Vertical border line for marks section -->
+  <line x1="680" y1="0" x2="680" y2="420" class="line-divider" />
+
+  <!-- Horizontal divider line above part c -->
+  <line x1="0" y1="305" x2="750" y2="305" class="line-divider" />
+
+  <!-- Horizontal divider line above part d -->
+  <line x1="0" y1="335" x2="750" y2="335" class="line-divider" />
+
+  <!-- Question (a) / Statement continuation -->
+  <g transform="translate(0, 20)">
+    <text x="0" y="0" class="text-bold">Express</text>
+    <text x="53" y="0" class="text-regular">the following statement in formal logic using predicates and quantifiers.</text>
+    <text x="688" y="0" class="text-marks">[3]</text>
+
+    <text x="0" y="22" class="text-italic">“Every even integer greater than 2 can be expressed as the sum of two prime integers.”</text>
+  </g>
+
+  <!-- Question (b) / Main problem body -->
+  <g transform="translate(0, 68)">
+    <text x="0" y="0" class="text-regular">During the annual Classic Comedy Festival at the University of Florida, the</text>
+    <text x="688" y="0" class="text-marks">[5]</text>
+
+    <text x="0" y="20" class="text-regular">Department of Film Studies discovered that a large number of participants admired</text>
+    <text x="0" y="40" class="text-regular">more than one Stooge. While 51 participants expressed admiration for Moe, 49</text>
+    <text x="0" y="60" class="text-regular">admired Larry, and 60 favored Curly, many of them shared their admiration across</text>
+    <text x="0" y="80" class="text-regular">different combinations. Specifically, 34 participants admired both Moe and Larry, 32</text>
+    <text x="0" y="100" class="text-regular">admired both Larry and Curly, and 36 admired both Moe and Curly. Furthermore, 24</text>
+    <text x="0" y="120" class="text-regular">enthusiastic fans admired all three comedians. Interestingly, only one participant stated</text>
+    <text x="0" y="140" class="text-regular">that they did not admire any of the Three Stooges.</text>
+
+    <text x="0" y="180" class="text-bold">Calculate <tspan class="text-regular">the following from the information given above.</tspan></text>
+    
+    <text x="22" y="202" class="text-regular">(i) How many admire Curly, but not Larry nor Moe?</text>
+    <text x="22" y="224" class="text-regular">(ii) How many admire exactly one of the Stooges?</text>
+  </g>
+
+  <!-- Question (c) -->
+  <g transform="translate(0, 324)">
+    <text x="0" y="0" class="text-regular">If |<tspan class="text-italic">A</tspan>| = <tspan class="text-italic">n</tspan>, then find the cardinality of |<tspan class="text-italic">P</tspan>(<tspan class="text-italic">P</tspan>(<tspan class="text-italic">P</tspan>(<tspan class="text-italic">A</tspan>)))| − |<tspan class="text-italic">P</tspan>(<tspan class="text-italic">P</tspan>(<tspan class="text-italic">A</tspan>)×<tspan class="text-italic">P</tspan>(<tspan class="text-italic">A</tspan>))|</text>
+    <text x="688" y="0" class="text-marks">[2]</text>
+  </g>
+
+  <!-- Question (d) -->
+  <g transform="translate(0, 355)">
+    <text x="0" y="0" class="text-regular">Also consider the function <tspan class="text-italic">f</tspan> : ℝ → ℝ defined by <tspan class="text-italic">f</tspan>(<tspan class="text-italic">x</tspan>) = <tspan class="text-italic">x</tspan><tspan font-size="70%" dy="-6">2</tspan><tspan dy="6"> - 4</tspan></text>
+    <text x="688" y="0" class="text-marks">[3]</text>
+
+    <text x="0" y="22" class="text-bold">Determine <tspan class="text-regular">if the function </tspan><tspan class="text-italic">f</tspan><tspan class="text-regular"> is invertible. Also, find out the inverse function </tspan><tspan class="text-italic">f</tspan><tspan font-size="70%" dy="-6">−1</tspan><tspan dy="6">(<tspan class="text-italic">x</tspan>) if</tspan></text>
+    <text x="0" y="44" class="text-regular">it exists.</text>
+  </g>
+
+  <!-- Page footer -->
+  <text x="315" y="465" class="text-regular">Page 1 of 1</text>
+</svg>

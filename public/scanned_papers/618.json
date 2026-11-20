@@ -1,0 +1,87 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Term Examination, Spring 2026",
+    "courseCode": "SE 311",
+    "courseTitle": "Design Pattern",
+    "sectionsAndTeachers": "Sections & Teachers: A-D(MHN), E-H(MRN), I(ZH), J(AZ)",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "A software company is developing a Smart Home Control System. In this system, there are several sub-systems such as: LightSystem, ACSystem, CameraSystem. To improve usability, the company wants to provide a single simplified interface where the user can activate a \"LeaveHome\" system, and this system should internally control or take actions on the sub-systems. Apply the appropriate design pattern and write a Java code to develop the system mentioned above.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "An E-commerce company 'Online Dokan' is developing an Online Payment System. The client system currently supports a standard interface called Payment Gateway, which defines a method: pay(amount). Now, the company wants to integrate two third-party payment services: BkashAPI, RocketAPI. To connect these two API's with the client, the system need two connectors. Draw the UML class diagram of the appropriate Design Pattern for the above scenario.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "In DIU employee management system, when a faculty member applies for leave, the leave request must go through several processing stages in sequence:\n• First, the 'Head' recommends() the leave and forwards to the next.\n• Next, the 'Dean' approves() the leave and forwards to the next.\n• Finally, the 'HR' processes() the leave in the system.\nThe leave request flow starts from the Main Class.\nConstruct a Java code implementing the appropriate design pattern to develop the system mentioned above.",
+          "displayMath": null,
+          "marks": "9",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "A software company is developing a Text Editor Application. The editor allows users to format the basic text initially. Later, users can apply additional edit options such as: Bold, Italic. The Bold and Italic edit option classes should have a Parent class. There should be a common interface for both the basic and edited text. Apply the appropriate design pattern for the above scenario and write a Java code for it.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "At DIU, the Registrar Office frequently sends important notices (e.g., exam schedules, holidays, policy updates) via email. The Registrar Office can add, remove, and notify two different groups: Students, Employees. These three groups can receive the notices from the Registrar Office.\ni. Design a UML class diagram for the above system.\nii. Construct a Java code with the appropriate design pattern to develop this system.",
+          "displayMath": null,
+          "marks": "3+6",
+          "clo": "CLO-4 Level-6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "A developer is building a University Management System. The class UniManager stores student data, calculates fees, sends email notifications, and manages course registration. The system has a base class called User with methods such as submitAssignment(), gradeStudent(), and admitStudent(). Classes like Student, Faculty, and Admin 'inherit' from it, although some of them do not need all these methods. For notifications, the developer creates emailnotification() method directly inside the UniManager class. When smsnotification() method is later required, the same class is modified again to add the new feature. Categorize the above development principle violations, in terms of SOLID Principles with reasoning.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

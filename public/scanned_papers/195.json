@@ -1,0 +1,52 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Class Test: 1",
+    "courseCode": "CSE 315",
+    "courseTitle": "Software Engineering",
+    "sectionsAndTeachers": "Section: 65_J",
+    "time": "1 Hr",
+    "marks": "10",
+    "answerAll": "Read the scenario and answer the following questions:",
+    "instructions": "A National Smart Healthcare Emergency Response System (SHERS) is proposed to support emergency healthcare services during large-scale public health incidents and natural disasters. The system collects real-time data from hospital information systems, IoT-enabled medical devices, ambulance tracking systems, and national health surveillance platforms. Advanced analytics are used to predict patient influx, resource shortages, and critical risk zones. The platform supports rapid decision-making by enabling dynamic allocation of medical staff, hospital beds, and emergency supplies, while coordinating actions among hospitals, emergency responders, and government health authorities. System outputs must be continuously verified as new data arrives, since delayed or incorrect decisions may directly affect patient safety and survival. The system operates under strict healthcare regulations, must ensure high data security and reliability, and integrates with multiple external government and third-party systems."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Identify the most suitable software development model for developing the Smart Healthcare Emergency Response System and justify your choice based on system characteristics.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Draw a Use Case Diagram for the Smart Healthcare Emergency Response System showing key actors and system functionalities.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Briefly describe two non-functional requirements that are critical for the effective operation of this system.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

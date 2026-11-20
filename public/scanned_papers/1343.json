@@ -1,0 +1,72 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Spring-2026",
+    "courseCode": "BNS 101",
+    "courseTitle": "Bangladesh Studies",
+    "sectionsAndTeachers": "Level: 1, Term: 1; Sections and Teachers: 47_A-D (DEH); 47 E-G (DMR)",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Examine the causes of the liberation war of Bangladesh in the light of Lord Acton's theory of power.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO-3 L-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Interpret the key strengths and weaknesses in the Software industry of Bangladesh and suggest some recommendations to address the weaknesses.",
+          "displayMath": null,
+          "marks": "4+4= 8",
+          "clo": "CLO-4 L-5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Explore the current challenges of Bangladesh's economy and propose some strategies to address these challenges.",
+          "displayMath": null,
+          "marks": "4+4= 8",
+          "clo": "CLO-3 L-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Illustrate the political and administrative causes for environmental degradation in Bangladesh.",
+          "displayMath": null,
+          "marks": "4+4= 8",
+          "clo": "CLO-5 L-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "Assess the challenges that Bangladesh is facing in achieving Zero emission and zero hunger under the Sustainable Development Goals (SDGs).",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO-4 L-5",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

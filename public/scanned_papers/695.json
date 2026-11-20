@@ -1,0 +1,152 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Final Examination Spring 2026",
+    "courseCode": "0512-1307",
+    "courseTitle": "Enzymology",
+    "sectionsAndTeachers": "Level: L1, T3, Section: 252 (A+B), Course Teacher Initials: DNH & MAR",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "What is meant by enzyme inhibition. What are the differences between reversible and irreversible enzyme inhibition.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Briefly describe non-competitive inhibition with its enzyme kinetics and suitable examples.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO2, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Discuss the importance and applications of enzyme inhibition in biological systems.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Define enzyme specificity. Explain absolute specificity and linkage specificity with suitable examples.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO1, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Describe how enzymes distinguish between stereoisomers with suitable examples and diagram.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Analyze the importance of enzyme specificity in biological systems.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Define an allosteric enzyme. State the key properties of allosteric enzymes.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "What is effector molecule? Describe the Monod-Wyman-Changeux (MWC) model of enzyme cooperativity.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO2, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Explain covalent modification of enzymes using the Pyruvate Dehydrogenase (PDH) complex as an example.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "What is chymotrypsin? Briefly describe its catalytic mechanism. Write the applications of a chymotrypsin.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO2, PLO1, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Explain the mode of action of RNase A in catalyzing RNA cleavage.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO2, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "State the biological significance of RNase A in cellular RNA turnover and host defense.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO3, PLO3, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "c",
+          "text": "Discuss the applications of lysozyme in various industries.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

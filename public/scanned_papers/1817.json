@@ -1,0 +1,77 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Fall 2026",
+    "courseCode": "SE 442/ SWE 412",
+    "courseTitle": "Management Information System",
+    "sectionsAndTeachers": "Level: 4 Term: 2 Section: A, B, C, D, E, F, G, H, I, J, K, L, M Instructor: IM, AF, MMN, RRB, MH",
+    "time": "1:30 Hrs",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Illustrate an ERRC Grid for Uber app.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO 1 Level 3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Construct the Business Model Canvas for Uber.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO 1 Level 3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Layout a Digital Dashboard (Bar, Line, Waterfall, Treemap, Funnel, Gauge) with the relevant data from Uber.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO 2 Level 4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Illustrate a Decision Matrix to improve the logo of Uber for five directors.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "Analyze the usability of the Uber app using the System Usability Scale. Response scale (5-point Likert scale): \n\nScore | Response\n1 | Strongly Disagree\n2 | Disagree\n3 | Neutral\n4 | Agree\n5 | Strongly Agree\n\nPlease indicate how much you agree or disagree with each statement based on your experience using the Uber app.\n\n1. I think that I would like to use the Uber app frequently.\n2. I found the Uber app unnecessarily complex.\n3. I thought the Uber app was easy to use.\n4. I think that I would need the support of a technical person to be able to use the Uber app.\n5. I found the various functions of the Uber app were well integrated.\n6. I thought there was too much inconsistency in the Uber app.\n7. I would imagine that most people would learn to use the Uber app very quickly.\n8. I found the Uber app very cumbersome to use.\n9. I felt very confident using the Uber app.\n10. I needed to learn a lot of things before I could get going with the Uber app.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

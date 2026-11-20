@@ -1,0 +1,67 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Information Technology & Management",
+    "examTitle": "Final Examination, Summer 2025",
+    "courseCode": "ITM214",
+    "courseTitle": "Object Oriented Concepts",
+    "sectionsAndTeachers": "Sections & Teachers: A, MA",
+    "time": null,
+    "marks": null,
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Base Class: Vehicle",
+          "subNum": null,
+          "text": "Attributes:\n- license_plate (protected)\n- vehicle_type (public)\n- base_rate (private)\n\nConstructor: Initialize all attributes.\n\nMethods:\n- displayDetails(): Prints license plate, vehicle type, base rate.\n- calculateRentalCost(): (Method Overloading):\n  - If only days is provided -> total = days * base_rate.\n  - If both days and discount are provided -> total = (days * base_rate) - discount%.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Derived Class: LuxuryVehicle (inherits from Vehicle)",
+          "subNum": null,
+          "text": "Additional Attributes:\n- has_chauffeur (boolean)\n- luxury_features (list, e.g., \"Leather Seats\", \"Premium Audio\")",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": null,
+          "subNum": null,
+          "text": "- Constructor: Use constructor chaining for initialization.\n- Method Overriding:\n  - displayDetails(): Show vehicle details + chauffeur info + luxury features.\n  - calculateRentalCost(days, discount=0): Before applying calculation, add an extra 20% luxury fee to base_rate, then proceed with the overloaded logic.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Task for Students:",
+          "subNum": null,
+          "text": "1. Create a LuxuryVehicle object with: License Plate: DHA-2025, Base Rate: $80/day, Chauffeur: Yes, Features: [\"Leather Seats\", \"Premium Audio\"].\n2. Call displayDetails() to print details.\n3. Call calculateRentalCost(5, 10) to compute cost for 5 days with 10% discount.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

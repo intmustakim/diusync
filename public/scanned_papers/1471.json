@@ -1,0 +1,152 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Nutrition and Food Engineering",
+    "examTitle": "Final Examination Fall 2025",
+    "courseCode": "0511-3103",
+    "courseTitle": "Assessment of Nutritional Status",
+    "sectionsAndTeachers": "Level and Term: L-3- T-1, Section: 232 All, Course Teacher Initials: AIC, LRM",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Splitting any answer is strictly prohibited",
+    "instructions": "The figures in the right margin indicate the full marks and corresponding course outcomes."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define Clinical Nutrition. What are the signs associated with malnutrition of the lips and gums?",
+          "displayMath": null,
+          "marks": "1+2",
+          "clo": "CLO2,PLO2,C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Identify the reasons and signs of conjunctival xerosis.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2,PLO2,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Which vitamin deficiency causes bow legs, and what are the signs?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2,PLO2,C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Outline the process of vitamin A assessment by RDR, along with the criteria of vitamin A status.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2,PLO2,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Identify two disorders and their signs, which may occur due to the deficiency of cobalamin. Interpret the deficient values of cobalamin.",
+          "displayMath": null,
+          "marks": "2+1",
+          "clo": "CLO2,PLO2,C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Demonstrate the factors that affect the serum 25-hydroxyvitamin D.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2,PLO2,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Categorize the dietary assessment methods. List the uses of data that are derived from the 24-hour recall method.",
+          "displayMath": null,
+          "marks": "2+2",
+          "clo": "CLO3,PLO6,C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Develop a sample of estimated food record methods.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO3,PLO6,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Suppose you had consumed the following meal yesterday with your family. Calculate the WDDS based on the following meal information and categorize it. Table: Breakfast (Boiled Oats with milk, honey, and mango), Lunch (Boiled rice, Chicken curry (Chicken, potato, spices, papaya), Lentil sautéed, cauliflower soup), Snacks (Milk, tea with bread), Dinner (Fried rice (carrots, rice, eggs), Mixed vegetables (Papaya, onion, carrot), Fried chicken).",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO3,PLO6,C4",
+          "hasFigure": true,
+          "figureDescription": "Table containing meal information for WDDS calculation"
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "The following table describes the last 7 days' dietary history of an individual who lives in Bangladesh. Calculate FCS of the following individuals and categorize it. Table: Day 1 (Tortilla, mixed veggies, Lentil soup, chicken), Day 2 (Porota, Egg curry, rice, beef, lentil, yogurt), Day 3 (Cake, rice, kidney beans, beef), Day 4 (Fish fry, rice, beef, nuts, milk), Day 5 (Rice, porota, veggies, egg fry, potato curry, lentils), Day 6 (Cabbage, carrots, rice, chicken curry, payesh (milk, rice, sugar)), Day 7 (Mashed potato, rice, beef masala, lentils, eggplant fry, raw chickpea).",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO3,PLO6,C5",
+          "hasFigure": true,
+          "figureDescription": "Table containing 7 days' dietary history for FCS calculation"
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Construct a curve on the attached GMP card, and interpret the nutritional status of the following child. Age: 6, 8, 10; and weight: 7kg, 8kg, 7kg, respectively.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3,PLO6,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "'Every child should have a growth chart that tracks his or her growth.' Justify the statement.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3,PLO6,C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "c",
+          "text": "Divide foods into groups according to MDD-IYCF.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO3,PLO6,C4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,247 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Spring 2022",
+    "courseCode": "SE223 (CC+DSC)",
+    "courseTitle": "Database Systems",
+    "sectionsAndTeachers": "Level: 2 Term: 2 Section: A, PC-B Course Teacher: NJ",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer All the Questions",
+    "instructions": "Date: Monday, 18 April, 2022 Time: 11:45 AM - 01:45 PM"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "01",
+          "subNum": null,
+          "text": "Student Table and Competition Table provided.",
+          "displayMath": null,
+          "marks": "15",
+          "clo": "CLO-3, Level-3",
+          "hasFigure": true,
+          "figureDescription": "Tables showing Student details (StudentId, Name, Age, Address) and Competition details (RegistrationDate, StudentId, RegistrationFee, CompetitionType)"
+        },
+        {
+          "mainNum": "01",
+          "subNum": "a",
+          "text": "Write sql statement to find the number of students who did register in 15th February 2022.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "01",
+          "subNum": "b",
+          "text": "Write sql statement to find student name of those students whose age more than the highest age. (using sub query)",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "01",
+          "subNum": "c",
+          "text": "Write sql statement to find the number of students who have done their registration \"Mobile app\" competition.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "01",
+          "subNum": "d",
+          "text": "Write sql statement to find the total registration fee collected for each competition.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "01",
+          "subNum": "e",
+          "text": "Write sql statement to find ID of those students who participated in competition.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "01",
+          "subNum": "f",
+          "text": "Write sql statement to find the student ID whose name starts with 'N'.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "01",
+          "subNum": "g",
+          "text": "Write sql statement to find those students information who lives in Mirpur but age should be less than 22.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "01",
+          "subNum": "i",
+          "text": "Write sql statement to find those student name whose age is greater than any age of the student who lives in Mirpur. (using subquery)",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "01",
+          "subNum": "j",
+          "text": "Write sql statement to delete information of those students who lives in Ashulia.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "01",
+          "subNum": "k",
+          "text": "Write output of the following SQL command: Select * from student where age>23",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "01",
+          "subNum": "l",
+          "text": "Write output of the following SQL command: Select Distinct(StudentId) from competition",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "01",
+          "subNum": "m",
+          "text": "Write output of the following SQL command: Select student.StudentID from student inner join competition on student.studentID=competition.studentID",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "01",
+          "subNum": "n",
+          "text": "Write output of the following SQL command: Alter table student add column Phone int.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "01",
+          "subNum": "o",
+          "text": "Write output of the following SQL command: Select * from student order by age",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "02",
+          "subNum": null,
+          "text": "Consider the Billing Receipt for Project Development Form given below.",
+          "displayMath": null,
+          "marks": "25",
+          "clo": "CLO2, Level 4",
+          "hasFigure": true,
+          "figureDescription": "Billing Receipt table containing Project No, Bill No, Dept No, Dept Name, Dept Location, and Employee details (EmployeeNo, Name, Responsibility, Rate/Hour, Chargeable Hour, Total)"
+        },
+        {
+          "mainNum": "02",
+          "subNum": "a",
+          "text": "Normalize the table up to Third Normal Form (3NF); explaining every steps of the process.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "02",
+          "subNum": "b",
+          "text": "Describe composite key based on the question given in a.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "02",
+          "subNum": "c",
+          "text": "List the rules of normalization and explain why we need normalization to design database.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "02",
+          "subNum": "d",
+          "text": "Explain anomalies for the question b.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "02",
+          "subNum": "e",
+          "text": "Online Retail Application: A customer can register to purchase an item. The customer will provide the bank account number and bank name (can have multiple account numbers). After registration, each customer will have a unique customer, user id, and password. A customer can purchase one or more items in different quantities. The items can have different classes based on their prices. Based on the quantity, the price of the item, and discount (if any) on the purchased items, the bill will be generated. A bank account is required to settle the bill. The items can be ordered from one or more suppliers. Draw an Entity relationship diagram based on the project you get from the above link (minimum 4-6 entity) with appropriate attribute type, cardinality, and relationship.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "02",
+          "subNum": "f",
+          "text": "Differentiate between multi valued attribute and derived attribute with appropriate example.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

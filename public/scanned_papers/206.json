@@ -1,0 +1,62 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Mid Term Examination, Summer-2026",
+    "courseCode": "BNS 101",
+    "courseTitle": "Bangladesh Studies",
+    "sectionsAndTeachers": "Batch: 48, Teachers: DEH (E-H), DMR (A-D), DSI (I-L), MI (M-N)",
+    "time": "1.30 Hours",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Explore the impacts of globalization on Bangladeshi culture.\nOr\nExamine how Bangladesh can transform its demographic dividend into sustainable economic development.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-1 L-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Illustrate the challenges of the separation of powers among the three organs of the Bangladesh government.\nOr\nEmploy SWOT techniques to analyze strengths, weaknesses, opportunities and threats of Bangladesh's geographical location.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-1 L-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Explain how Bangladesh's foreign policy evolved under the administrations of Sheikh Mujibur Rahman and Ziaur Rahman.",
+          "displayMath": null,
+          "marks": "5+5=10",
+          "clo": "CLO-2 L-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Explore the key features of the constitution of Bangladesh.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-1 L-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

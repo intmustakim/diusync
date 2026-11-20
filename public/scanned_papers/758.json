@@ -1,0 +1,112 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Midterm Examination Spring 2026",
+    "courseCode": "0512-2101",
+    "courseTitle": "Molecular Biology",
+    "sectionsAndTeachers": "Section: 251 (A+B), Course Teacher Initials: SBN & AR",
+    "time": "1 Hour 30 Minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define nitrogenous base. Illustrate the structure of one purine and one pyrimidine base.",
+          "displayMath": null,
+          "marks": "3.0",
+          "clo": "CLO1, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Explain Chargaff's rule of base pairing.",
+          "displayMath": null,
+          "marks": "2.0",
+          "clo": "CLO1, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Describe the double helix model of DNA with key structural features.",
+          "displayMath": null,
+          "marks": "3.0",
+          "clo": "CLO2, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Differentiate between nucleoside and nucleotide.",
+          "displayMath": null,
+          "marks": "2.0",
+          "clo": "CLO1, PLO1, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Discuss the roles of enzymes involved in DNA replication.",
+          "displayMath": null,
+          "marks": "3.0",
+          "clo": "CLO1, PLO1, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Evaluate the significance of DNA replication in biotechnology applications.",
+          "displayMath": null,
+          "marks": "2.0",
+          "clo": "CLO2, PLO2, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Define transcription and identify its requirements.",
+          "displayMath": null,
+          "marks": "2.0",
+          "clo": "CLO1, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Explain the process of mRNA splicing.",
+          "displayMath": null,
+          "marks": "3.0",
+          "clo": "CLO2, PLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Describe the complete process of transcription with labeled steps.",
+          "displayMath": null,
+          "marks": "5.0",
+          "clo": "CLO2, PLO2, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

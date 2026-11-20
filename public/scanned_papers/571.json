@@ -1,0 +1,107 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science and Engineering",
+    "examTitle": "Mid Semester Examination, Fall-2025",
+    "courseCode": "CSE335",
+    "courseTitle": "Computer Organization & Architecture",
+    "sectionsAndTeachers": "Level:2 Term:1",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions [Optional]",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Modern computer organization uses three design levels: processor level, register level, and gate level. Explain how a simple ADD instruction is represented differently at each of these three levels, providing specific examples of components and operations at each level.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "A RISC processor uses fixed-length 32-bit instructions, while a CISC processor uses variable-length instructions (1 to 6 bytes). Evaluate the advantages and disadvantages of each approach in terms of: (i) Memory usage, (ii) Instruction decoding complexity, (iii) Instruction prefetching efficiency. Provide a specific example for each point.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Distinguish Between analysis & synthesis in the context of computer system design. Illustrate your answer with a suitable example from digital logic design.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "The binary number $(11010110)_2$ is stored in memory. Determine what this represents in: (i) Unsigned decimal, (ii) Signed decimal using 2's complement, (iii) Hexadecimal, (iv) Octal.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Modern CPUs employ various addressing modes. Given the following: Register R1 contains 0x3000, Memory location 0x3000 contains 0x4050, Memory location 0x4050 contains 0x1234. Determine what data is accessed using: (i) Register addressing: R1, (ii) Register indirect: M[R1], (iii) Immediate: #0x3000, (iv) Direct: M[0x3000], (v) Indirect: M[M[0x3000]].",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "An instruction ADD R1, R2, R3 is to be executed where R1=0x0A, R2=0x15, R3=0x20. Apply this instruction using: (i) Three-operand format and (ii) Two-operand format,. Show register contents after execution in each case.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "The system bus connects CPU, memory, and I/O devices using three types of buses: control bus, data bus, and address bus. Analyze the role of each bus type during a memory read operation, explaining the sequence of signals and data flow. Construct a diagram showing the interaction between these buses.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "A 32-bit system stores the hexadecimal value 0x1A2B3C4D starting at address 0x1000 in little-endian format. Show the exact byte-by-byte memory layout from address 0x1000 to 0x1003. Then explain and show what would change if the same data were stored in big-endian format.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

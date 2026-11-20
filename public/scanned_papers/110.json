@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Agriculture Sciences",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Final Examination, Summer- 2026",
+    "courseCode": "0815-1105",
+    "courseTitle": "Biochemistry I (General Biochemistry)",
+    "sectionsAndTeachers": "Section: 261 All, Level-Term: L1-T2, Teacher's Initial: MSA",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": "Split answering is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Apply the rules of Fischer projection to draw the structures of $\\alpha$-D-Glucopyranose and $\\beta$-L-Glucopyranose.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "PLO1 CLO2 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Apply the rules of Haworth projection to draw the structures of $\\beta$-D-Glucopyranose and $\\alpha$-L-Glucopyranose.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "PLO3 CLO2 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Describe optical isomers, racemic mixtures, and epimers.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "PLO1 CLO3 C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Briefly explain about chiral carbon.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "PLO3 CLO3 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Evaluate the details of rancidity and saponification value in lipids.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO2 CLO3 C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Develop two ideas about the industrial applications of lipids with brief explanations.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO4 CLO3 C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Analyze the sequence of reactions involved in the glycolysis pathway.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO4 CLO4 C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Define metabolism. Enlist the major pathways of carbohydrate metabolism.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO4 CLO4 C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Define enzyme. Discuss the major factors affecting enzyme activity and analyze their impact using suitable graphs.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO4 CLO5 C1 C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Create a graphical model of the lock and key hypothesis and explain enzyme-substrate interaction.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO5 CLO5 C6",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

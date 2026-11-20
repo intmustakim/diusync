@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 550 480" width="100%" height="100%">
+  <defs>
+    <!-- Arrow marker for axes -->
+    <marker id="axis-arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#000000"/>
+    </marker>
+
+    <!-- Arrow marker for path segments -->
+    <marker id="path-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#000000"/>
+    </marker>
+  </defs>
+
+  <style>
+    .axis { stroke: #000000; stroke-width: 1.5; fill: none; }
+    .dashed { stroke: #000000; stroke-width: 1.2; stroke-dasharray: 4,4; fill: none; }
+    .solid-path { stroke: #000000; stroke-width: 2; fill: none; }
+    .text-var { font-family: 'Times New Roman', serif; font-style: italic; font-size: 22px; fill: #000000; }
+    .text-math { font-family: 'Times New Roman', serif; font-size: 20px; fill: #000000; }
+    .text-num { font-family: 'Times New Roman', serif; font-size: 20px; fill: #000000; }
+    .text-fig { font-family: 'Times New Roman', serif; font-size: 22px; fill: #000000; }
+    .dot { fill: #000000; }
+  </style>
+
+  <!-- 
+    Coordinate System Setup:
+    Origin O = (150, 310)
+    Scale: 
+      R = 2 -> 90 px
+      R = 5 -> 225 px
+    Angles (mathematical, CCW from +x):
+      30 deg -> screen angle -30 deg
+      60 deg -> screen angle -60 deg
+      90 deg -> y-axis (upwards)
+      0 deg -> x-axis (rightwards)
+  -->
+
+  <g id="axes">
+    <!-- X-axis -->
+    <line x1="150" y1="310" x2="440" y2="310" class="axis" marker-end="url(#axis-arrow)"/>
+    <text x="450" y="315" class="text-var">x</text>
+
+    <!-- Y-axis -->
+    <line x1="150" y1="310" x2="150" y2="20" class="axis" marker-end="url(#axis-arrow)"/>
+    <text x="145" y="15" class="text-var" text-anchor="end">y</text>
+
+    <!-- Origin label '0' -->
+    <text x="135" y="315" class="text-num">0</text>
+  </g>
+
+  <g id="dashed-arcs-and-lines">
+    <!-- Inner dashed arc R=2 (90 deg to 0 deg) -->
+    <!-- Arc from (150, 220) to (240, 310) -->
+    <path d="M 150 220 A 90 90 0 0 1 240 310" class="dashed"/>
+
+    <!-- Outer dashed arc R=5 (90 deg to 0 deg) -->
+    <!-- Arc from (150, 85) to (375, 310) -->
+    <path d="M 150 85 A 225 225 0 0 1 375 310" class="dashed"/>
+
+    <!-- Dashed radial line at 60 deg from origin to inner arc 'a' -->
+    <line x1="150" y1="310" x2="195" y2="232.06" class="dashed"/>
+
+    <!-- Dashed radial line at 30 deg from origin to inner arc 'b' -->
+    <line x1="150" y1="310" x2="227.94" y2="265" class="dashed"/>
+  </g>
+
+  <g id="angles-and-arcs">
+    <!-- Angle 30 deg arc -->
+    <!-- Arc at r=45 from 0 to 30 deg -->
+    <path d="M 195 310 A 45 45 0 0 0 188.97 287.5" fill="none" stroke="#000000" stroke-width="1"/>
+    <text x="192" y="298" class="text-math">30°</text>
+
+    <!-- Angle 60 deg arc -->
+    <!-- Arc at r=65 from 0 to 60 deg -->
+    <path d="M 215 310 A 65 65 0 0 0 182.5 253.7" fill="none" stroke="#000000" stroke-width="1"/>
+    <text x="175" y="265" class="text-math">60°</text>
+  </g>
+
+  <g id="closed-contour">
+    <!-- 
+      Points:
+      a: R=2, 60 deg -> (150 + 90*cos(60), 310 - 90*sin(60)) = (195, 232.06)
+      b: R=2, 30 deg -> (150 + 90*cos(30), 310 - 90*sin(30)) = (227.94, 265)
+      c: R=5, 30 deg -> (150 + 225*cos(30), 310 - 225*sin(30)) = (344.86, 197.5)
+      d: R=5, 60 deg -> (150 + 225*cos(60), 310 - 225*sin(60)) = (262.5, 115.14)
+    -->
+
+    <!-- Inner Arc a -> b (Clockwise, R=90) -->
+    <path d="M 195 232.06 A 90 90 0 0 1 227.94 265" class="solid-path"/>
+
+    <!-- Segment b -> c (Radial line at 30 deg, from R=2 to R=5) -->
+    <line x1="227.94" y1="265" x2="344.86" y2="197.5" class="solid-path"/>
+
+    <!-- Outer Arc c -> d (Counter-clockwise, R=225) -->
+    <path d="M 344.86 197.5 A 225 225 0 0 0 262.5 115.14" class="solid-path"/>
+
+    <!-- Segment d -> a (Radial line at 60 deg, from R=5 to R=2) -->
+    <line x1="262.5" y1="115.14" x2="195" y2="232.06" class="solid-path"/>
+
+    <!-- Arrow midpoints for direction indicator -->
+    <!-- Arc a->b midpoint (45 deg, R=90) -> (213.6, 246.4) -->
+    <path d="M 210 242.8 L 217.2 250" fill="none" stroke="#000000" stroke-width="2" marker-end="url(#path-arrow)"/>
+    
+    <!-- Line b->c midpoint -> (286.4, 231.25) -->
+    <path d="M 275 237.8 L 297.8 224.6" fill="none" stroke="#000000" stroke-width="2" marker-end="url(#path-arrow)"/>
+
+    <!-- Arc c->d midpoint (45 deg, R=225) -> (309.1, 150.9) -->
+    <path d="M 314 146 L 304.2 155.8" fill="none" stroke="#000000" stroke-width="2" marker-end="url(#path-arrow)"/>
+
+    <!-- Line d->a midpoint -> (228.75, 173.6) -->
+    <path d="M 235.5 161.9 L 222 185.3" fill="none" stroke="#000000" stroke-width="2" marker-end="url(#path-arrow)"/>
+  </g>
+
+  <g id="nodes-and-labels">
+    <!-- Point a -->
+    <circle cx="195" cy="232.06" r="3" class="dot"/>
+    <text x="183" y="225" class="text-var">a</text>
+
+    <!-- Point b -->
+    <circle cx="227.94" cy="265" r="3" class="dot"/>
+    <text x="235" y="275" class="text-var">b</text>
+
+    <!-- Point c -->
+    <circle cx="344.86" cy="197.5" r="3" class="dot"/>
+    <text x="353" y="195" class="text-var">c</text>
+
+    <!-- Point d -->
+    <circle cx="262.5" cy="115.14" r="3" class="dot"/>
+    <text x="260" y="102" class="text-var">d</text>
+
+    <!-- Curve Label L -->
+    <text x="310" y="128" class="text-var">L</text>
+
+    <!-- Axis tick values -->
+    <!-- Y-axis 2 -->
+    <text x="140" y="225" class="text-num" text-anchor="end">2</text>
+    <!-- Y-axis 5 -->
+    <text x="140" y="90" class="text-num" text-anchor="end">5</text>
+
+    <!-- X-axis 2 -->
+    <text x="240" y="332" class="text-num" text-anchor="middle">2</text>
+    <!-- X-axis 5 -->
+    <text x="375" y="332" class="text-num" text-anchor="middle">5</text>
+  </g>
+
+  <g id="figure-caption">
+    <text x="265" y="400" class="text-fig" text-anchor="middle">Fig. 1</text>
+  </g>
+</svg>

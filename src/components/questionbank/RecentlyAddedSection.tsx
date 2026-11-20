@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Clock, FileText, ArrowUpRight } from "lucide-react";
+import { Clock, FileText } from "lucide-react";
 import { QuestionSummary } from "@/lib/questionbank";
 
 interface RecentlyAddedSectionProps {
@@ -23,14 +23,14 @@ export function RecentlyAddedSection({
       <div className="flex items-center justify-between mb-4 sm:mb-6">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="p-1 rounded-md bg-blue-500/10 text-blue-500">
-              <Clock className="w-4 h-4" />
+            <span className="p-1 rounded-[6px] bg-muted border border-border text-foreground">
+              <Clock className="w-3.5 h-3.5" />
             </span>
-            <span className="text-xs font-bold text-blue-600 dark:text-blue-400 uppercase tracking-wider">
+            <span className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider">
               Latest Additions
             </span>
           </div>
-          <h2 className="text-xl sm:text-2xl font-black tracking-tight text-foreground">
+          <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground font-display">
             Recently Archived Question Papers
           </h2>
         </div>
@@ -38,7 +38,7 @@ export function RecentlyAddedSection({
         {onSeeAll && (
           <button
             onClick={onSeeAll}
-            className="text-xs sm:text-sm font-semibold text-primary hover:underline"
+            className="text-xs sm:text-sm font-semibold text-foreground hover:underline"
           >
             See all
           </button>
@@ -60,34 +60,33 @@ export function RecentlyAddedSection({
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: index * 0.04 }}
-              whileHover={{ y: -3 }}
               onClick={() => onSelectQuestion(q)}
-              className="cursor-pointer group flex items-center justify-between p-4 rounded-2xl border border-border/80 bg-card/60 hover:bg-card hover:border-primary/40 shadow-xs hover:shadow-md transition-all duration-200"
+              className="cursor-pointer group flex items-center justify-between p-4 rounded-[18px] border border-border bg-card hover:border-foreground/30 transition-all"
             >
               {/* Left Side: Avatar Badge + Title & Meta */}
               <div className="flex items-center gap-3.5 min-w-0">
                 {/* Styled Badge */}
-                <div className="flex items-center justify-center w-11 h-11 rounded-2xl bg-gradient-to-br from-primary/15 to-indigo-500/10 text-primary font-black text-base shrink-0 shadow-xs border border-primary/20 group-hover:scale-105 transition-transform">
+                <div className="flex items-center justify-center w-10 h-10 rounded-[8px] bg-muted border border-border text-foreground font-bold text-sm shrink-0">
                   {initial}
                 </div>
 
                 {/* Details */}
                 <div className="min-w-0 pr-2">
-                  <h4 className="text-sm font-bold text-foreground group-hover:text-primary transition-colors truncate">
+                  <h4 className="text-xs sm:text-sm font-semibold text-foreground group-hover:text-foreground transition-colors truncate">
                     {q.course?.name}
                   </h4>
-                  <div className="flex items-center gap-1.5 text-xs text-muted-foreground mt-0.5 truncate font-medium">
-                    <span className="font-semibold text-foreground/80">{dept}</span>
+                  <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground mt-0.5 truncate font-medium">
+                    <span className="font-semibold text-foreground">{dept}</span>
                     <span>·</span>
                     <span>{exam}</span>
                     <span>·</span>
-                    <span className="text-primary/90 font-medium">{sem}</span>
+                    <span>{sem}</span>
                   </div>
                 </div>
               </div>
 
               {/* Right Side: Paper Count */}
-              <div className="flex items-center gap-1.5 shrink-0 pl-2 text-xs font-semibold px-2.5 py-1 rounded-xl bg-muted/60 text-muted-foreground group-hover:text-primary group-hover:bg-primary/10 transition-colors">
+              <div className="flex items-center gap-1.5 shrink-0 pl-2 text-xs font-medium px-2.5 py-1 rounded-[8px] bg-muted border border-border text-muted-foreground">
                 <FileText className="w-3.5 h-3.5" />
                 <span>{papersCount} {papersCount === 1 ? "copy" : "copies"}</span>
               </div>

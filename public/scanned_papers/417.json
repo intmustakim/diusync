@@ -1,0 +1,87 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Spring 2024",
+    "courseCode": "SE 214",
+    "courseTitle": "Algorithm Design and Analysis",
+    "sectionsAndTeachers": "Sections & Teachers: FE (L-2, T-2: A, B & C), MHS (L-2, T-2: D)",
+    "time": "1:30 Hrs",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "void generate_primes(int n) {\n  printf(\"Prime numbers up to %d:\\n\", n);\n  for (int num = 2; num <= n; num++) {\n    if (is_prime(num))\n      printf(\"%d \", num);\n  }\n  printf(\"\\n\");\n}\nHow does the time complexity of the provided code change as the input value (n) increases? Translate your answer by analyzing the number of operations performed in relation to the input size and determine the dominant factor affecting the overall time complexity.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "void bubble_sort(int arr[], int size) {\n  for (int i = 0; i < size - 1; i++) {\n    for (int j = 0; j < size - i - 1; j++) {\n      if (arr[j] > arr[j + 1]) {\n        int temp = arr[j];\n        arr[j] = arr[j + 1];\n        arr[j + 1] = temp;\n      }\n    }\n  }\n}\nHow does the time complexity of the provided code change as the input value (n) increases? Translate your answer by analyzing the number of operations performed in relation to the input size.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Convert the array [170, 45, 75, 90, 802, 24, 2, 66] in ascending order using Radix Sort. Explain the intermediary steps, including the distribution of elements into buckets and their recombination, for each digit position during the sorting process.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO2, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "When dealing with a dataset that is nearly sorted, with only a few elements out of place, which algorithm would exhibit better performance: Insertion Sort or selection sort? Explain your reasoning behind your choice, taking into account the characteristics and efficiency of each algorithm.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Compare the time complexity of Quick Sort and Merge Sort in the worst-case scenario. Which algorithm demonstrates better performance in terms of time complexity, and what factors contribute to this difference?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "As a software developer tasked with optimizing logistics for a delivery company. Analyze to scenario and explain how you would utilize the greedy fractional knapsack algorithm to allocate packages to trucks for optimal delivery. Elaborate on the key steps involved in implementing this algorithm to maximize the total value of deliveries while ensuring that each truck does not exceed its weight capacity.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3, PO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

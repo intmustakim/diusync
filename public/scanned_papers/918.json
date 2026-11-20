@@ -1,0 +1,57 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science and Engineering",
+    "examTitle": "Final Examination, Fall-2022",
+    "courseCode": "ACT 211",
+    "courseTitle": "Financial & Managerial Accounting",
+    "sectionsAndTeachers": "Level: 2 Term: 1 Batch: 60",
+    "time": "02:00 Hours",
+    "marks": "40",
+    "answerAll": "Answer All Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1",
+          "subNum": null,
+          "text": "Mr. Smith has started a new business on July 1, 2022. During the first month of the operation of his business, the following events and transactions occurred:\nJuly 1: Invested Tk. 28,000 cash & Tk. 12,000 equipment in the business.\nJuly 5: Purchased office supplies on account from Trixie Company for Tk. 800 and paid cash Tk. 1,200.\nJuly 7: Withdrew Tk. 1,800 cash for personal use.\nJuly 9: Service performed for cash Tk. 28,000 and billed to the customer for Tk. 17,000.\nJuly 15: Purchased office furniture for cash Tk. 17,000 and received a bill for Tk. 5,000.\nJuly 23: Paid Tk. 700 due in transaction (5).\nJuly 28: Monthly expenses on account: advertising expense Tk. 2,500 & Utilities bills Tk. 800.\nJuly 31: Received full amount from Mrs. Rehana due in transaction (9).\nInstructions: Develop the above transactions by journalizing them.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "Q2",
+          "subNum": null,
+          "text": "On December-2021 the Trial balance of Toha Consulting Firm as follows:\nToha Consulting Firm\nTrial Balance\nDecember 31, 2021\n(Table containing: Number, Particulars, Debit (Tk.), Credit (Tk.))\n1. Cash: 44,600\n2. Supplies: 3,300\n3. Prepaid Insurance: 12,000\n4. Land: 1,25,000\n5. Furniture: 26,000\n6. Account Payable: 12,500\n7. Unearned Revenue: 7,400\n8. Mortgage Payable: 80,000\n9. Owner's Capital: 100,000\n10. Owner's Drawing: 5,000\n11. Service Revenue: 80,000\n12. Repair Expense: 3,600\n13. Salaries Expense: 51,000\n14. Utility Expense: 9,400\nTotal: 279,900 (Debit) | 279,900 (Credit)\nThe following adjustments are pertaining of the Toha Consulting Firm:\n(a) Supplies on hand at December-31, 2021 of Tk. 800\n(b) Insurance Premium expired during the period of Tk. 400.\n(c) Depreciation of furniture Tk. 1,950 per month.\n(d) Revenues earned but not recorded at December-31, of Tk. 1,000\n(e) Unearned revenue shows Tk. 6,000 as unearned on December-31.\nInstructions: Construct a worksheet on December 31, 2021.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CLO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": null,
+          "text": "The following information has been taken from the records of Sutopa Company in a year:\n(Table containing: Inventories, January 1, 2021, December 31, 2021)\nFinished Goods: 40,000 | 23,000\nWork in process: 80,000 | 25,000\nRaw materials: 65,000 | 28,000\nSales: Tk. 22,00,000\nPurchase returns and allowances: 25,000\nDepreciation-factory machinery: 1,40,000\nFactory insurance: 30,000\nDepreciation on office equipment: 8,000",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CLO4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

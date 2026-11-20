@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Final Examination Summer 2026",
+    "courseCode": "0512-1301",
+    "courseTitle": "Basic Biochemistry",
+    "sectionsAndTeachers": "Level and Term: L1, T3; Section: 253 (A+B); Course Teacher Initials: DMI & AR",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer the Following Questions:",
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define an essential amino acid. Provide the structures of three essential and three non-essential amino acids.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO2, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Elaborate the physical and chemical properties of amino acids. Explain how a peptide bond is formed between two amino acids with a suitable chemical reaction.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO2, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Define and classify proteins based on their structure. Illustrate the major structural levels of protein with suitable diagram.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO2, PLO2, C4",
+          "hasFigure": true,
+          "figureDescription": "Diagram of protein structural levels"
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Describe denaturation and renaturation. Explain the major functions of proteins.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO2, PLO1, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Define nucleoside and nucleotide. Illustrate the structural features of a nucleotide with a suitable figure.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO2, PLO1, C5",
+          "hasFigure": true,
+          "figureDescription": "Figure of nucleotide structure"
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "What is DNA? Analyze the major features of the Watson-Crick double-helix model of DNA with a suitable diagram.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO2, PLO2, C3",
+          "hasFigure": true,
+          "figureDescription": "Diagram of Watson-Crick double-helix model"
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "What is a nitrogenous base? Classify nitrogenous base and explain complementary base pairing according to Chargaff's rules.",
+          "displayMath": null,
+          "marks": "4.5",
+          "clo": "CLO3, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Define and classify RNA. Analyze the functions of major types of RNA that contribute to protein synthesis.",
+          "displayMath": null,
+          "marks": "3.5",
+          "clo": "CLO3, PLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Define and classify hormones based on their chemical nature, and state their major functions.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO4, PLO2, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "What is vitamin? Classify vitamins based on solubility. Evaluate the importance of vitamins in maintaining normal body functions.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO4, PLO2, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

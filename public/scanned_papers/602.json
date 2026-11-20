@@ -1,0 +1,139 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computing and Information System",
+    "examTitle": "Final Examination, Spring-2026",
+    "courseCode": "CIS324",
+    "courseTitle": "Web Engineering",
+    "sectionsAndTeachers": "Level: 3 Term: 3",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "text": "The Department of Computing and Information System (CIS) is organizing the annual \"AI Fest.\" As the lead developer, you are tasked with building a secure registration page. The frontend HTML form must collect a participant's Name, Event Date, Student ID, Academic Email, Project Code, and Mobile Number. This data must be securely submitted and saved into the aifest_students table within the diu_db database.",
+          "marks": null,
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Explain how you would securely capture these six fields using an HTML form. Subsequently, describe the exact PHP backend steps required to establish a secure database connection and safely insert this data.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Since direct user input poses security risks, demonstrate how you would use PHP Regular Expressions for strict data validation by explaining the pattern for each of the following rules:\ni. Name: Alphabetic characters and spaces only.\nii. Event Date: YYYY-MM-DD format.\niii. Student ID: Exactly 9 numeric digits.\niv. Academic Email: Standard prefix rules, strictly ending with @diu.edu.bd.\nv. Project Code: The exact string \"CIS\" immediately followed by 3 digits.\nvi. Mobile: Exactly 11 digits, strictly beginning with '0'.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "text": "A newly established IT company has deployed a PHP-based API for an online food ordering system. The API connects to a MySQL database and utilizes HTTP GET requests to fetch menus and HTTP POST requests to submit new orders. However, a critical issue has emerged: users are clicking the \"Place Order\" button multiple times, or network delays are causing the identical request to be transmitted twice. This results in duplicate orders being saved in the database, disrupting operations.",
+          "marks": null,
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Apply your understanding of web APIs to explain the benefits of using an API in this system and describe its working principle in handling GET and POST requests.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Apply an appropriate design strategy to prevent duplicate order submissions. Illustrate your solution with a clear diagram and explain how it ensures that identical POST requests are safely detected and rejected.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "text": "A university is in the process of developing a secure web-based student portal that requires user authentication to access personalized academic resources. The system incorporates a \"Remember Me\" functionality to enable persistent login across browser sessions, as well as user interface customization options such as Light Mode and Dark Mode. The university places a strong emphasis on maintaining both robust security and a seamless user experience, while mitigating risks including unauthorized access and session hijacking.",
+          "marks": null,
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Analyze how state management mechanisms interact to implement this \"Remember Me\" functionality across multiple sessions. Illustrate your explanation with a clear diagram.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Examine why relying exclusively on cookies for user authentication compromises the portal's security. Detail the specific vulnerabilities associated with this approach in your analysis.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "text": "An e-commerce company recently launched an online retail platform but bypassed a structured Web Development Life Cycle (WDLC) to meet a tight deadline. Consequently, the system is difficult to maintain because the PHP database logic is heavily mixed with the HTML/CSS presentation layers. The company now plans to build a mobile application that fetches existing user data in JSON format, but developers estimate they must rewrite the backend entirely due to the poor code structure.",
+          "marks": null,
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Evaluate the negative impacts of skipping a structured Web Development Life Cycle (WDLC) in this scenario, and justify how applying it could have improved the overall development process of the website.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Assess the structural flaws caused by mixing database logic directly with HTML presentation. Defend how adopting the Model-View-Controller (MVC) architectural pattern would resolve these issues and facilitate the development of the new mobile app.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

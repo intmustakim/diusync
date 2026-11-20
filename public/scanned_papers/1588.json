@@ -1,0 +1,92 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Midterm Examination, Summer-2026",
+    "courseCode": "0541-111",
+    "courseTitle": "Differential and Integral Calculus",
+    "sectionsAndTeachers": "Section: A, B, C, D, E, F; Level-Term: L1-T1; by- TanviR",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": "[Answer all the following questions sequentially]",
+    "instructions": "[The second right-most column indicates the COs with the respective Bloom's level] [The right-most column indicates the assigned marks]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1.",
+          "subNum": "a",
+          "text": "Define continuity.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1.",
+          "subNum": "b",
+          "text": "If $u = \\tan^{-1} \\left( \\frac{y}{x} \\right)$ then find $\\frac{\\partial^2 u}{\\partial x^2}$, $\\frac{\\partial^2 u}{\\partial y^2}$ and $\\frac{\\partial^2 u}{\\partial y \\partial x}$",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "C(1)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2.",
+          "subNum": null,
+          "text": "A function is defined as follows\n\nDiscuss the continuity at $x = \\frac{\\pi}{2}$ and differentiability at $x = 0$.",
+          "displayMath": "f(x) = \\begin{cases} 1, & x < 0 \\\\ 1 + \\sin x, & 0 \\le x < \\pi/2 \\\\ 2 + \\left(x - \\frac{\\pi}{2}\\right)^2, & x \\ge \\pi/2 \\end{cases}",
+          "marks": "3",
+          "clo": "CO-1 C(2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3.",
+          "subNum": "a",
+          "text": "Determine the values of $c$ that satisfy the mean value theorem for $f(x) = x^3 - x^2 + x + 8$ on $[-3, 4]$ and explain the geometrical meaning of that point.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-2 C(3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3.",
+          "subNum": "b",
+          "text": "For $y = (x + \\sqrt{1 + x^2})^m$, show that $(1 + x^2)y_{n+2} + (2n + 1)xy_{n+1} + (n^2 - m^2)y_n = 0$ using the Leibnitz theorem.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-2 C(3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4.",
+          "subNum": "a",
+          "text": "In a signal processing application, the instantaneous voltage of an AC signal is given by\n\nwhere $V_m = 10\\text{ V}$ and $\\omega = 100\\text{ rad/s}$.\n(i) Construct a fifth-order Maclaurin polynomial.\n(ii) Calculate $v(t)$ at $t = 0.01\\text{s}$ with error.\n(iii) Calculate the upper bound of the error using Lagrange's form of remainder.",
+          "displayMath": "v(t) = V_m \\sin(\\omega t)",
+          "marks": "5",
+          "clo": "CO-3 C(3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4.",
+          "subNum": "b",
+          "text": "The power developed in a resistor $R$ by a battery of emf $E$ and internal resistance $r$ is given by $P(R) = \\frac{E^2 R}{(R+r)^2}$. Calculate the maximum power developed in the resistor.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-3 C(3)",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

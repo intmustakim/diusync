@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Summer 2025",
+    "courseCode": "MAT101",
+    "courseTitle": "Mathematics I",
+    "sectionsAndTeachers": "Batch: 44; Section: A-L; Teachers Initial: MMH, DMMK, MIA, GRS",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Explain the following terms geometrically",
+          "displayMath": "a. \\text{Saddle point}\nb. \\text{Inflection point}",
+          "marks": "2 x 2 = 4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "An open box is to be made from a 16-inch by 30-inch piece of cardboard by cutting out squares of equal size from the four corners and bending up the sides. Compute the size of the squares to obtain a box with the largest volume.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-1 L-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Compute the intervals on which $y$ is increasing and decreasing $y = 3x^4 + 4x^3 - 12x^2 - 2$. Also compute the inflection points, if any, of the above function.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO-1 L-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Calculate the followings: $\\int \\frac{(1+x)e^x}{\\cos^2(xe^x)} dx$",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-2 L-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Calculate the followings: $\\int \\frac{\\sin 2x}{a \\sin^2 x + b \\cos^2 x} dx$",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-2 L-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "Calculate the followings: $\\int_{0}^{\\pi} e^{ax} \\cos bx dx$",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-2 L-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "d",
+          "text": "Calculate the followings: $\\int_{0}^{2} \\int_{0}^{z} \\int_{0}^{x\\sqrt{3}} \\frac{px}{x^2+y^2} dy dx dz$",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-2 L-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "e",
+          "text": "Calculate the followings: $\\int_{0}^{\\infty} \\frac{x^3}{(1+x^2)^{\\frac{9}{2}}} dx$",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-2 L-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Identify the area of the ellipse $b^2x^2 + a^2y^2 = a^2b^2$",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3 L-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Identify the area of the region enclosed between the parabola $y = \\frac{3x^2}{4}$ and the line $3x - 2y + 12 = 0$.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3 L-4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

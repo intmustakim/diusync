@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Final Examination Spring 2026",
+    "courseCode": "0512-1301",
+    "courseTitle": "Basic Biochemistry",
+    "sectionsAndTeachers": "Level and Term: L-1, T-3; Section: 252 (A+B); Course Teacher Initials: DMI & DEH",
+    "time": "02 Hours",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Classify amino acids. Illustrate the structures of three acidic and three basic amino acids, highlighting their distinguishing functional groups.",
+          "displayMath": null,
+          "marks": "5.0",
+          "clo": "CLO2, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Briefly discuss the main chemical properties of amino acids, including their ionization and functional groups.",
+          "displayMath": null,
+          "marks": "3.0",
+          "clo": "CLO2, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Classify proteins based on composition and solubility. Discuss the biological function of proteins.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO2, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "State the isoelectric pH. Briefly discuss the primary, secondary, tertiary, and quaternary structures of proteins.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO2, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Explain the general structure of nucleoside and nucleotide. Write down the base pair rule of DNA.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO2, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Discuss the Watson and Crick model of the DNA double helix with a diagram.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO2, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Classify vitamins. Explain the functions of vitamins and their importance in maintaining normal physiological processes in our body.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO4, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Classify hormones based on chemical structure. Describe the mechanism of hormones in the human body.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO4, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Explain the different types of RNA. Discuss the physiochemical properties of nucleic acids.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO2, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Discuss the functions of RNA. What is meant by the denaturation and renaturation of DNA.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO2, PLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

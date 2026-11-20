@@ -1,0 +1,32 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Quiz 1",
+    "courseCode": "Not specified",
+    "courseTitle": "Smart Online Food Delivery System",
+    "sectionsAndTeachers": "ourdiu.com | Shared by Md. Ferdous Foysal Hridoy",
+    "time": "Not specified",
+    "marks": "Not specified",
+    "answerAll": "Not specified",
+    "instructions": "Not specified"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "A Smart Online Food Delivery System is designed to manage customers, restaurants, delivery partners, orders, and payments on a single platform.\n\nWhen a customer registers on the platform, the system assigns a unique customer ID. For each customer, the system stores full name, email address, date of birth, and gender. Every customer must have at least one contact number, but some customers may have more than one. The system also stores the customer's delivery address, including house number, street name, city, and postal code.\n\nThe platform partners with restaurants. Each restaurant has a unique restaurant ID. For each restaurant, the system stores restaurant name, location, contact number, and food category. A restaurant may be registered on the platform even if it has no active orders.\n\nRestaurants offer food items. Each food item has a unique item code and belongs to exactly one restaurant. For each food item, the system stores item name, price, and availability status. A food item cannot exist without a restaurant.\n\nCustomers place orders. Each order has a unique order ID and order date. A customer may place many orders, but each order belongs to exactly one customer. An order must include at least one food item. For each ordered item, the system stores quantity and item price at the time of order.\n\nThe platform employs delivery partners. Each delivery partner has a unique partner ID. For each partner, the system stores full name, phone number, vehicle type, and license number. A delivery partner may deliver many orders, but an order is delivered by only one delivery partner.\n\nSome orders may be cancelled, while others are successfully delivered. For each order, the system stores order status, delivery time, and customer rating, if provided.\n\nThe system handles payments. Each payment has a unique payment ID. For each payment, the system stores payment date, amount, and payment method. A payment cannot exist unless the related order exists. Some orders may be placed but not yet paid.\n\nCustomers can also leave reviews for restaurants. Each review has a unique review ID, review date, rating, and comments. A review cannot exist unless both the customer and the restaurant exist. A customer may review a restaurant multiple times on different dates.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

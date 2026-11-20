@@ -1,0 +1,52 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Dept. of Electrical and Electronic Engineering",
+    "examTitle": "Quiz: 1",
+    "courseCode": "0541-113",
+    "courseTitle": "Linear Algebra and Complex Variable",
+    "sectionsAndTeachers": "Section: E, Set-1",
+    "time": "30 minutes",
+    "marks": "15",
+    "answerAll": null,
+    "instructions": "SUMMER 26"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Express $A$ as the sum of a symmetric and skew-symmetric matrices.",
+          "displayMath": "A = \\begin{pmatrix} -19 & -22 & 13 \\\\ 54 & 79 & 12 \\\\ -5 & 3 & -49 \\end{pmatrix}",
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Find the Rank, Echelon Form ,RREF of the following Matrix:",
+          "displayMath": "B = \\begin{pmatrix} 5 & 0 & 7 & 2 \\\\ 0 & 0 & 3 & 1 \\\\ 0 & 5 & 4 & 8 \\\\ 1 & 2 & 3 & 1 \\end{pmatrix}",
+          "marks": "8",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Find the Inverse of the matrix $A = $",
+          "displayMath": "\\begin{pmatrix} -1 & 0 & 3 \\\\ 0 & 2 & 2 \\\\ 0 & 0 & -1 \\end{pmatrix}",
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

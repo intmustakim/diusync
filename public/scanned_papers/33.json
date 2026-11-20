@@ -1,0 +1,197 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computing and Information System",
+    "examTitle": "Final Examination, Summer-2026",
+    "courseCode": "CIS121",
+    "courseTitle": "Introduction to Industry 4.0",
+    "sectionsAndTeachers": "Level: 1 Term: 1",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "State two features of Artificial Intelligence (AI) in Industry 4.0.",
+          "displayMath": null,
+          "marks": "2x5=10",
+          "clo": "CLO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Mention two major benefits of Industry 4.0 in modern industries.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Name three types of Cloud Computing used in Industry 4.0.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "Briefly describe the role of Big Data in modern industries.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "e",
+          "text": "Identify any two essential components of an IoT system.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "\"Green Field Agro Farm\" is developing a smart agricultural monitoring system to improve crop management and reduce water wastage. The farm uses IoT sensors installed across the farmland to continuously collect information such as soil moisture, temperature, humidity, and water levels. The collected data is transmitted through a wireless network to a cloud-based technology, where it is stored and processed. Farmers can access the information through a mobile application and monitor field conditions remotely. The system can also generate alerts when soil moisture falls below a certain level. Based on the received information, farmers can take timely actions such as starting or stopping irrigation.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Name two types of IoT sensors that can be used in the above-mentioned system.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Explain how IoT and Cloud Computing work together in the above-mentioned system.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Describe the benefits of using IoT and Cloud Computing in the agricultural farm.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "\"Sheba Healthcare\" is developing an intelligent healthcare system to improve patient care and hospital management. The system collects large amounts of data from electronic health records, medical reports, diagnostic images, laboratory results, wearable devices, and patient monitoring systems. The collected data is stored and analyzed to identify health patterns and support hospital management. The system can also analyze patient information to predict potential health risks, assist in disease diagnosis, and provide recommendations to doctors.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Identify the two appropriate technologies for the above-mentioned system.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Explain how a large volume of healthcare data is generated from various healthcare sources.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "Describe how the system can support disease prediction and diagnosis.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "\"Electro Mart BD\" wants to develop an automated system to manage customer purchases and calculate discounts. The store records customer details, purchase information, and the quantity of items purchased. The discount is determined according to the following policy:\n- Purchase amount 10,000 BDT or more → 15% discount\n- Purchase amount 5,000-9,999 BDT → 10% discount\n- Purchase amount below 5,000 BDT → 5% discount\n\nThe store has recorded the following purchase information:\n\n| Customer | Product | Quantity | Purchase Amount (BDT) |\n| :--- | :--- | :--- | :--- |\n| Hasib | Laptop | 1 | 25000 |\n| Shihab | Headphone | 4 | 8000 |\n| Nabila | Keyboard | 3 | 4000 |\n| Rakib | Monitor | 1 | 10500 |",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO3",
+          "hasFigure": true,
+          "figureDescription": "Table containing customer purchase data"
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Use Pandas library to create and display the given customer purchase information.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Construct a Python function to calculate the final payable amount using the purchase amount and discount rate.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Utilize the Matplotlib library to visualize the purchase amount, discount amount.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

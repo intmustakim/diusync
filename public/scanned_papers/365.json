@@ -1,0 +1,97 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Spring 2026",
+    "courseCode": "SE234",
+    "courseTitle": "Theory of Computing",
+    "sectionsAndTeachers": "Sections & Teachers: FJT(A-D), TM(E), FBR (F-J)",
+    "time": "1 Hour 30 Mins",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Draw both a DFA and an NFA for the given language $L = \\{ w \\in \\{0,1\\} | w \\text{ contains substring } \"10\" \\}$ and Illustrate how non determinism in an NFA can reduce the number of states compared to an equivalent DFA by constructing both machines for a simple language.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-1 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Construct state diagram of Deterministic finite Automata for language i) $L = \\{w | w \\text{ starts with 'a' and contains substring \"bb\" where input is } \\{a,b\\}\\}$ ii) $L = \\{w \\in \\{0,1\\} | \\text{number of 0's is divisible by 3\\}}$",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Demonstrate and identify the following Finite Automata and show epsilon acceptation and 0110101 string acceptance.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "A state diagram showing states q0, q1, q2, q3 with transitions for 0 and 1."
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Illustrate the advantages and disadvantages of Deterministic Finite Automata (DFA) and Non-Deterministic Finite Automata (NFA) in terms of implementation, design, state complexity, memory usage.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Apply subset construction method to convert the following Non-Deterministic Finite Automata (NFA) to Deterministic Finite Automata (DFA)-",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "A state diagram with states q0, q1, q2 and transitions labeled a, b."
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Construct a Non deterministic finite automata where $L = \\{w | w \\text{ strings having } 3^{rd} \\text{ symbol 'a' from right end where } \\Sigma = \\{a,b,c\\}\\}$",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Express Regular Expression for the following Language: $L = \\{w | w \\text{ where each string should have three consecutive b's for input } \\{b,c\\}\\}$ How regular expressions represent patterns in formal languages and evaluate their effectiveness by constructing one example and explaining how it captures the structure of the language?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science and Engineering",
+    "examTitle": "Mid-term Examination, Summer-2026",
+    "courseCode": "ENG 102",
+    "courseTitle": "Writing and Comprehension",
+    "sectionsAndTeachers": "Level: 1 Term: 2 Batch: 71",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Reading",
+          "displayMath": null,
+          "marks": "15",
+          "clo": "CO1",
+          "hasFigure": true,
+          "figureDescription": "Reading Passage 1: Does education fuel economic growth?"
+        }
+      ]
+    },
+    {
+      "pageNumber": 3,
+      "questions": [
+        {
+          "mainNum": "A",
+          "subNum": "1-4",
+          "text": "Reading Passage 1 has six sections, A-F. Which section contains the following information? Choose the correct letter, A-F.\n1. an explanation of the need for research to focus on individuals with a fairly consistent income.\n2. examples of the sources the database has been compiled from\n3. an account of one individual's refusal to obey an order\n4. a reference to a region being particularly suited to research into the link between education and economic growth",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "B",
+          "subNum": "5-8",
+          "text": "Complete the summary below. Write ONE WORD ONLY from the passage in each gap.\nDemographic reconstruction of two German communities\nThe database that Ogilvie and her team has compiled sheds light on the lives of a range of individuals, as well as those of their (5) ________, over a 300-year period. For example, Ana Regina and Magdalena Riethmüllerin were reprimanded for reading while they should have been paying attention to a (6) ________. There was also Juliana Schweickherdt, who came to the notice of the weavers' guild in the year 1752 for breaking guild rules. As a punishment, she was later given a (7) ________. Cases like this illustrate how the guilds could prevent (8) ________ and stop skilled people from working.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": null,
+          "subNum": null,
+          "text": "Reading Passage 2: Timur Gareyev - blindfold chess champion",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Reading Passage 2 text"
+        }
+      ]
+    }
+  ]
+}

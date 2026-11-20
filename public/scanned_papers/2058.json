@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Fall 2026",
+    "courseCode": "STA 101",
+    "courseTitle": "Statistics I",
+    "sectionsAndTeachers": "Sections & Teachers: A, B, C, D (MST), E, F, G, H (MAUA), I, J (DSA)",
+    "time": "1 Hour 30 Mins",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "A university is conducting a study to investigate the average amount of time students spend studying each day. A sample of 10 students was selected randomly from the university, and their daily study times (in hours) were recorded as follows: 2, 3, 1, 4, 2, 5, 3, 2, 4, and 3. The researchers want to estimate the average daily study time of all students at the university. Identify the following terms in this scenario: Population, Sample, Parameter, Statistic, Variable, and Data.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Indicate the correct data type (qualitative or quantitative) and the correct levels of measurements.\ni. The number of phone calls one receives in a day\nii. The rank one holds in Scouts",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "The daily wages (taka) of 30 workers are given below:\n204, 108, 101, 129, 119, 149, 210, 103, 104, 146,\n127, 123, 108, 149, 136, 187, 102, 191, 148, 163,\n172, 118, 104, 132, 131, 142, 183, 105, 195, 144",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Construct a frequency distribution with cumulative and percentage frequencies.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Compute the 5th Decile and 60th Percentile and comment on the findings.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "The daily coding output (in hundreds of lines) of two software development teams over six days is given below:\nTeam Alpha: 60, 75, 95, 100, 55, 85 (S = 18.34)\nTeam Beta: 80, 125, 90, 150, 82, 95 (S = 27.90)",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Investigate the mean and variance of both the teams.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Using the coefficient of variation (C.V.), determine which team has more consistent coding productivity. (CV = 23.44%, CV = 26.91%)",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "The number of bugs detected in 12 software testing sessions is given below:\n25, 30, 35, 40, 42, 45, 48, 50, 55, 60, 65, 105\nDetect if there is any outlier(s) in the above dataset. Also Sketch a Box-Whisker plot. [Given, Q1 = 37.5, Q2 = 46.5, Q3 = 57.5, IQR = 20]",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Determine the shape characteristics of the distribution of software debugging time using the coefficients of skewness and kurtosis. [Given, \\mu_2 = 100, \\mu_3 = 800, \\mu_4 = 27000]",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

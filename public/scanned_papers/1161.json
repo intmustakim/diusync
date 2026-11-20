@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Final Examination Fall 2025",
+    "courseCode": "0512-1205",
+    "courseTitle": "Animal Reproduction and Embryology",
+    "sectionsAndTeachers": "Level and Term: L-1, T-2, Section: 252 (A+B), Course Teacher Initials: KMH + DMI",
+    "time": "02 Hours",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": "Splitting any answer is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Classify the major reproductive hormones with their major functions.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO3, PLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "List the types of hormone assays and briefly discuss them.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO3, PLO2, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Explain the relationship between genetics and endocrinology.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO5, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Illustrate the stages of oogenesis and highlight its key features.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO2, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Discuss the stages of spermatogenesis with suitable diagram.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO2, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Explain the phases of the estrous cycle in cows and discuss the characteristic behavioral changes observed during the estrus phase.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO4, PLO2, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Outline the mechanism of fertilization, highlighting species-specific differences in farm animals.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO2, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Discuss the mechanisms of sperm transport in the male and female reproductive tracts of farm animals.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO2, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Explain the acrosome reaction, sperm-zona pellucida interaction, and the mechanism of gamete fusion.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO3, PLO2, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "List the important placental and synthetic hormones and explain their functions and medical applications.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO3, PLO2, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

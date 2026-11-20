@@ -1,0 +1,132 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Class Test",
+    "courseCode": "CIS 235",
+    "courseTitle": "Software Engineering",
+    "sectionsAndTeachers": "Shared by MD. GOLAM MUSTAKIM NAEEM",
+    "time": "45 Mins",
+    "marks": "15",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "The examination consists of three separate class tests (CT-1, CT-2, CT-3)."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Distinguish between Functional Requirements (FRs) and Non-Functional Requirements (NFRs). Provide one clear example of an FR and one example of an NFR to support your answer.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "A client struggles to articulate their exact daily workflows during standard interviews, often omitting crucial domain knowledge. Recommend two advanced elicitation techniques that can resolve this issue, and justify how they effectively uncover hidden or unstated requirements.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Define the MoSCoW prioritization matrix used during the requirements negotiation phase. What specific action must an engineering team take if a requested feature is classified under the \"Won't Have\" (W) category?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "1a",
+          "subNum": null,
+          "text": "Briefly explain the difference between \"Top-Down Integration\" and \"Bottom-Up Integration\". What is a \"Stub\" in this context?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1b",
+          "subNum": null,
+          "text": "Developer A builds the high-level main menu first and uses temporary \"Stubs\" for the missing parts. Developer B builds the low-level database first and uses temporary \"Drivers\" to test it. Identify which developer is using \"Top-Down Integration\" and which is using \"Bottom-Up Integration\".",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "A university website expects a maximum of 5,000 students to log in at the same time during course registration. Explain how a QA engineer would perform a \"Load Test\" and a \"Stress Test\" on this website. What specific behavior is the engineer looking for during the Stress Test?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 3,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Differentiate between the Problem Space and the Solution Space within the context of the software design process.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "During a system architecture audit using the Architecture Tradeoff Analysis Method (ATAM), how do engineers identify and distinguish a Sensitivity Point from a Trade-off Point? Provide a concrete quality attribute example of each.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "State the core mandate of the Liskov Substitution Principle (LSP) formulated by Barbara Liskov.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Deconstruct the classic geometric dilemma where a Square subclass inherits from a Rectangle superclass. Explain why forcing a square into this hierarchy breaks behavioral conformance, violates LSP, and fails client expectations.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

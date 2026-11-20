@@ -18,7 +18,7 @@ export function TaskDetailsModal({ isOpen, onClose, task, renderFormattedText }:
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center sm:p-4 pointer-events-none">
+        <div className="fixed inset-0 z-[70] flex items-center justify-center p-3 sm:p-4 pointer-events-none">
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -27,11 +27,11 @@ export function TaskDetailsModal({ isOpen, onClose, task, renderFormattedText }:
             className="absolute inset-0 bg-background/80 backdrop-blur-md pointer-events-auto"
           />
           <motion.div
-            initial={{ opacity: 0, y: "100%" }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: "100%" }}
-            transition={{ type: "spring", stiffness: 300, damping: 30 }}
-            className="relative z-10 w-full sm:max-w-lg h-auto max-h-[90vh] bg-background flex flex-col overflow-hidden rounded-t-3xl sm:rounded-3xl border-t sm:border border-border/50 pointer-events-auto shadow-2xl pb-safe"
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.95 }}
+            transition={{ type: "spring", stiffness: 300, damping: 28 }}
+            className="relative z-10 w-full max-w-lg h-auto max-h-[90vh] bg-background flex flex-col overflow-hidden rounded-3xl border border-border/50 pointer-events-auto shadow-2xl"
           >
             {/* Header */}
             <div className="flex items-center justify-between p-4 sm:p-5 border-b border-border/50 bg-card/50 backdrop-blur-xl sticky top-0 z-20">

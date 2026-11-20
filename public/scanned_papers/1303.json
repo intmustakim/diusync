@@ -1,0 +1,112 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Summer 2025",
+    "courseCode": "PHY 101",
+    "courseTitle": "Physics-I",
+    "sectionsAndTeachers": "Sections & Teachers: (A-D)SH, (E-H, L)AEE, (I,J)MAM, (K)JB",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Recall Coherent light source and types of interference.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Review Brewster's law and specific rotation of light.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Recall Satellite positioning and Einstein's two theories of relativity.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "In today's world, traditional telecommunications systems are being rapidly replaced by optical fiber technology due to its numerous advantages. With the help of a diagram, explain how optical fibers, as a dielectric medium, make secure long-distance communication possible.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2, C2",
+          "hasFigure": true,
+          "figureDescription": "Diagram of optical fiber"
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "When sunlight passes through two tiny holes or gaps, we see light and dark lines on the wall. Estimate the intensity of the bright and dark fringes formed, and compute how changing the distance between the slits affects the spacing between the fringes in Young's double-slit experiment.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "How can you interpret the principles of the photoelectric effect, using relevant equations and diagrams, to explain its role in demonstrating the particle nature of light and its real-world applications, such as in solar panels, while highlighting its significance in the development of modern physics?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2, C2",
+          "hasFigure": true,
+          "figureDescription": "Diagram of photoelectric effect"
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "In Young's double-slit experiment, the distance between the centers of two consecutive bright fringes is $50\\text{ mm}$. The screen is placed at $40\\text{ cm}$ from the slits. The frequency of the light used is $4.0 \\times 10^{14}\\text{ Hz}$.\ni. Find out the separation between the slit.\nii. Calculate the width of dark fringes.\niii. Calculate the distance of $5^{\\text{th}}$ bright and dark fringes respectively from the central bright fringe?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "A light beam of wavelength $450\\text{ nm}$ is incident on a metallic plate of Sodium. The stopping potential is found to be $2.8\\text{ V}$.\ni. Calculate the maximum velocity of photo electron.\nii. Find the energy of incident light in $\\text{keV}$.\niii. Calculate the value of work function and threshold frequency.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "A telecommunications engineer is installing a fiber-optic link for a smart-city network. The optical fiber has a refractive index of $1.6$, while air has a refractive index of $1.0$. To ensure reliable transmission, she needs to know how the light will behave at the fiber entrance.\ni. A light ray enters the fiber at an incident angle of $45^{\\circ}$ relative to the normal. Calculate the angle of refraction inside the fiber.\nii. Calculate the velocity of light inside the optical fiber.\niii. Based on the refraction result, calculate the incident angle to the core clad boundary and decide whether the light will propagate through the fiber core or risk significant loss at the interface. Justify your answer.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

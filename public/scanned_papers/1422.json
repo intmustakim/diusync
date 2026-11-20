@@ -1,0 +1,72 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computing and Information Systems",
+    "examTitle": "Comprehensive Solution Guide: Quiz 03 — Spring 2026",
+    "courseCode": "CIS324",
+    "courseTitle": "Web Engineering",
+    "sectionsAndTeachers": "Shared by Rafsan Bin Habib",
+    "time": "N/A",
+    "marks": "N/A",
+    "answerAll": "N/A",
+    "instructions": "N/A"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1",
+          "subNum": null,
+          "text": "Cookies vs. Sessions and Overcoming \"Web Amnesia\" [7 Marks]",
+          "displayMath": null,
+          "marks": "7",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Figure 1: How Sessions & Cookies Work Together."
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "Q2",
+          "subNum": null,
+          "text": "Database Connectivity Steps and PHP Script [8 Marks]",
+          "displayMath": null,
+          "marks": "8",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 3,
+      "questions": [
+        {
+          "mainNum": "Q1",
+          "subNum": null,
+          "text": "Session Hijacking and the \"Remember Me\" Mechanism [7 Marks]",
+          "displayMath": null,
+          "marks": "7",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Figure 2: Working of HTTPS."
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": null,
+          "text": "MySQLi vs. PDO and Cookie Error Handling [8 Marks]",
+          "displayMath": null,
+          "marks": "8",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

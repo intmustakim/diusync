@@ -1,0 +1,172 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Information Technology and Management",
+    "examTitle": "Midterm Examination, Spring 2025",
+    "courseCode": "ITM- 103",
+    "courseTitle": "Principles of Marketing",
+    "sectionsAndTeachers": null,
+    "time": "1:30 Hrs.",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": "Instructions You may answer the questions (1,2 or 3) randomly, but the sections (a, b and c) should be answered sequentially"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Marketing concepts. [Marks -8]",
+          "displayMath": null,
+          "marks": "8",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define Customer satisfaction",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CLO 2 L 5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Explain Product concept , production concept , Selling concept and Marketing concept",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Explain any 3 types of demands and add 1 example each",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "Plot :Microsoft is confused with the users of Microsoft Office application in PCs, Are they Strangers or Butterflies or True friends or Barnacles ?\nRequirement:\nDiagnose and Figure out what type of customer are Microsoft Office users ?\nRecommend How will you deal/ manage them to make a profit?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Market and Marketer View Point. [Marks -8]",
+          "displayMath": null,
+          "marks": "8",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Define Strategic Planning",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CLO 1 L 5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Draw Product/market expansion grid",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Plot: Suppose you got a job at Apple. Co. marketing team, you want to use BCG growth matrix .Here are some products list you will place in BCG growth matrix.\ni) Apple Phone ii) Apple Vision pro iii) Apple Ear buds\nx) Apple Newton MessagePad (Shown in Solution)\n\nSosution guideline : x) Apple Newton MessagePad is dog category. So, It can divest the SBU by selling it or phasing it out and using the resources elsewhere.\n\nRequirement:\nDiagnose and Figure out place in BCG Matrix.\nRecommend Strategic use of BCG Growth-Share matrix",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "d",
+          "text": "Explain: Any 3 (three)\ni Market segment ii Physical Evidence (Marketing Mix)\niii Threat (SWOT) iv Business portfolio",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Understating Cunsumer [Marks -9]",
+          "displayMath": null,
+          "marks": "9",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "List down the Stages of Buyer Decistion process",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Explain 4 Types of buying Behavior with example",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "Explain: Any 3 (three)\ni Word of moth influencer, ii Late main stream,\niii Relative advantage, iv post purcher behavior",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO 3 L 5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "d",
+          "text": "Summarize how Buyer behavior is unpredictable",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Business and Entrepreneurship",
+    "department": "Department of Business Administration",
+    "examTitle": "Final Examination",
+    "courseCode": "0311-212",
+    "courseTitle": "Microeconomics",
+    "sectionsAndTeachers": "Teachers' Initial: DAMI, DSMR, SKH",
+    "time": "120 minutes",
+    "marks": "40",
+    "answerAll": "Answer all the following questions:",
+    "instructions": "Semester: Fall-2025"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Justify why price elasticity of demand is important for business decision-making. Identify the factors determine whether a product is price elastic or inelastic?",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO 3, Level 4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Monir purchases 95 liters oil per month. But price of oil rises from $25 to $28 that reduces consumption to 75 liters. Estimate the price elasticity of demand for Monir for this price change and Interpret your result?",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO 3, Level 4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Explain, with the help of a diagram, how a consumer reaches equilibrium using a budget line and indifference curve.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO 3, Level 4",
+          "hasFigure": true,
+          "figureDescription": "Diagram of consumer equilibrium using budget line and indifference curve"
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "A consumer spends their entire income on two goods: tea and biscuits. Price of tea increases while the price of biscuits remains unchanged. Explain how the budget line changes.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO 3, Level 4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Analyze different features of Monopoly market with examples.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO 2, Level 3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Explain why a Monopolist has the power to set prices but a perfectly competitive firm does not.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO 2, Level 3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Write short notes on the following concepts (Any two): a) Normal goods & Inferior goods. b) Types of Elasticity. c) Features of Oligopoly.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CLO 1, Level 2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

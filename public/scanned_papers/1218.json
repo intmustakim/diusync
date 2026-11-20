@@ -1,0 +1,97 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Midterm Examination, Summer 2026",
+    "courseCode": "CSE112",
+    "courseTitle": "Computer Fundamentals",
+    "sectionsAndTeachers": "Level: 1 Term: 1 Batch: 72",
+    "time": "01:30 Hrs",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Indicate the differences between system and application softwares.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Draw the basic structure of a computer system",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Convert $(23230.3)_6$ to Base-6.",
+          "displayMath": null,
+          "marks": "2.5+2.5",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "Divide $(201543)_6$ by $(143)_6$",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "e",
+          "text": "Draw the circuit diagram of the following function using NAND gates only. $F (A,B,C) = (A'BC + A)'$. You cannot simplify the function. Just implement whatever is given in the question.",
+          "displayMath": "F (A,B,C) = (A'BC + A)'",
+          "marks": "4",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "A global tech company is launching an AI-powered recruitment tool to screen job applications.\n- Part A: During testing, the company discovers the AI is automatically rejecting highly qualified female candidates because the historical data used to train it mostly featured men.\n- Part B: The tool is also found to be accessing the private, unencrypted personal messages of applicants on their phones to \"better understand their personality\" without their knowledge.\n- Part C: To address these concerns, the company decides to follow a set of formal principles and conduct frequent checks on the AI's data and results.\n\ni) Identify the two specific ethical issues illustrated in Part A and Part B.\nii) Name two \"Best Practices\" or \"Guidelines\" that the company can use to mitigate these ethical risks.",
+          "displayMath": null,
+          "marks": "1+2",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "A healthcare company is working on two machine learning projects for medical data analysis.\nIn the first project, the company has a large dataset containing patient records where each record is labeled as either \"Diabetic\" or \"Non-Diabetic.\" The goal is to train a model that can predict whether a new patient has diabetes based on features such as age, weight, blood pressure, and glucose level.\nIn the second project, the company has a large collection of patient records without any labels. The company wants to discover hidden patterns and group patients with similar health characteristics to identify potential risk categories.\nTo achieve these goals, the company uses machine learning techniques.\ni) Classify the main types of machine learning.\nii) Identify the most suitable type of machine learning for the first project where patient records are labeled. Justify your answer.\niii) Name one appropriate algorithm that can be used for the first project.\niv) Identify the most suitable type of machine learning for the second project where patient records are unlabeled. Justify your answer.\nv) Name one appropriate algorithm that can be used for the second project.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

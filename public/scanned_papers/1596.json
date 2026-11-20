@@ -1,0 +1,102 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science and Engineering",
+    "examTitle": "Mid-term Examination, Semester: Summer 2022",
+    "courseCode": "CSE 411",
+    "courseTitle": "Computer Architecture and Organization",
+    "sectionsAndTeachers": "Course Teacher: IK, Section: PC-B",
+    "time": "1.30 hours",
+    "marks": "25",
+    "answerAll": "Answer all of the following four questions.",
+    "instructions": "Figures in the right-hand margin indicate full marks."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Difference between human brain and computer?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Find out the unsigned integer, real, binary, octal, hexadecimal and 2's complement values of 689 denary number?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "What is ripple carry adder? Draw a ripple carry adder which could use to add two 5-bits binary numbers.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Write down the difference between 1st and 2nd generation computer system?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Draw a full adder circuit using two half adder with the help of truth table and logical expression",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Do the following number system conversion: a) $(10101001)_2 = (?) _{10} (?) _{16}$ b) $(345)_6 = (?) _9$",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Explain your answer using a single sentence. i) What is abacus? ii) What is HDL? iii) Define the terms: ASCII & VLSI iv) Write down the name of three design levels of computer? v) What is Flip-Flops?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "What is interrupt? Write down the name of different types of interrupts?",
+          "displayMath": null,
+          "marks": "9",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

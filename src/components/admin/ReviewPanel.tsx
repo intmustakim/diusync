@@ -1,24 +1,37 @@
+"use client";
+
 import { useMemo, useState } from "react";
 import { ref as dbRef, set } from "firebase/database";
 import { toast } from "sonner";
-import { AlertTriangle, Check, X } from "lucide-react";
+import {
+  Check,
+  X,
+  ChevronDown,
+  RotateCcw,
+} from "lucide-react";
 import { db } from "@/lib/firebase";
 import { dbWrite, useDepartments } from "@/lib/db";
 import { getFriendlyErrorMessage } from "@/lib/friendly-errors";
 import { findDepartment, formatDeptName } from "@/lib/departments";
 import {
   computeExamEndsAt,
-  confidenceLabel,
   detectConflicts,
   draftToVersionPayload,
   toDateTimeLocal,
   type Draft,
   type DraftClass,
 } from "@/lib/routine-build";
-import { formatTime } from "@/lib/normalize";
-import type { ClassEntry, ExamTerm, ParseReport, RoutineType } from "@/lib/types";
-import { RoutineGrid } from "@/components/RoutineGrid";
-import { AdminButton, Card, Field, Panel } from "./ui";
+import type { ExamTerm, ParseReport, RoutineType } from "@/lib/types";
+
+const DAYS = [
+  "Saturday",
+  "Sunday",
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+];
 
 export function ReviewPanel({
   draft,
@@ -34,94 +47,160 @@ export function ReviewPanel({
   onDiscard: () => void;
 }) {
   const [classes, setClasses] = useState<DraftClass[]>(draft?.classes ?? []);
-  const [semester, setSemester] = useState(draft?.semester ?? "");
-  const [academicYear, setAcademicYear] = useState(draft?.academicYear ?? "");
+  const [semester, setSemester] = useState(draft?.semester ?? "Fall 2026");
+  const [academicYear, setAcademicYear] = useState(draft?.academicYear ?? "2026");
   const [effectiveFrom, setEffectiveFrom] = useState(draft?.effectiveFrom ?? "");
   const { departments } = useDepartments();
   const [departmentId, setDepartmentId] = useState<string | null>(
-    draft?.departmentId ?? null,
+    draft?.departmentId ?? null
   );
   const department = findDepartment(departments, departmentId);
   const [routineType, setRoutineType] = useState<RoutineType>(
-    draft?.routineType ?? "class",
+    draft?.routineType ?? "class"
   );
   const [examTerm, setExamTerm] = useState<ExamTerm>(draft?.examTerm ?? "mid");
   const [examEndsAt, setExamEndsAt] = useState(() =>
-    toDateTimeLocal(computeExamEndsAt(draft?.classes ?? [])),
+    toDateTimeLocal(computeExamEndsAt(draft?.classes ?? []))
   );
   const [activate, setActivate] = useState(true);
   const [busy, setBusy] = useState(false);
-  const [filter, setFilter] = useState<"all" | "pending" | "approved" | "rejected">(
-    "all",
-  );
-  const [batchFilter, setBatchFilter] = useState("all");
-  const [sectionFilter, setSectionFilter] = useState("all");
-  const [showPreview, setShowPreview] = useState(true);
 
-  const conflicts = useMemo(
-    () => detectConflicts(classes, routineType),
-    [classes, routineType],
+  // Tab filter: 'all' | 'review' | 'approved' | 'rejected'
+  const [tabFilter, setTabFilter] = useState<"all" | "review" | "approved" | "rejected">(
+    "all"
   );
+  const [batchFilter, setBatchFilter] = useState("");
+  const [sectionFilter, setSectionFilter] = useState("");
+  const [shownCount, setShownCount] = useState(20);
 
-  const batchOptions = useMemo(
-    () =>
-      [...new Set(classes.map((entry) => String(entry.batch ?? "")).filter(Boolean))].sort(
-        (a, b) => Number(a) - Number(b),
-      ),
-    [classes],
-  );
-  const sectionOptions = useMemo(
-    () =>
-      [
-        ...new Set(
-          classes
-            .filter((entry) => batchFilter === "all" || String(entry.batch) === batchFilter)
-            .map((entry) => String(entry.section ?? ""))
-            .filter(Boolean),
-        ),
-      ].sort(),
-    [classes, batchFilter],
-  );
+  // Discard confirmation state
+  const [confirmDiscard, setConfirmDiscard] = useState(false);
+  const [discardTimer, setDiscardTimer] = useState<NodeJS.Timeout | null>(null);
 
-  const inFilter = (entry: DraftClass) =>
-    (batchFilter === "all" || String(entry.batch) === batchFilter) &&
-    (sectionFilter === "all" || String(entry.section) === sectionFilter);
+  // Conflict detection
+  const conflictsMap = useMemo(() => {
+    const conflicts = detectConflicts(classes, routineType);
+    const map: Record<string, boolean> = {};
+    for (const c of conflicts) {
+      if (c.a?.id) map[c.a.id] = true;
+      if (c.b?.id) map[c.b.id] = true;
+    }
+    return map;
+  }, [classes, routineType]);
 
-  const visible = classes.filter(
-    (entry) => (filter === "all" ? true : entry.status === filter) && inFilter(entry),
-  );
+  // Derived batches & sections
+  const batchOptions = useMemo(() => {
+    const list: (string | number)[] = [];
+    classes.forEach((c) => {
+      if (c.batch && !list.includes(c.batch)) list.push(c.batch);
+    });
+    return list.sort((a, b) => Number(a) - Number(b));
+  }, [classes]);
 
-  /** What this batch+section looks like to a student, minus rejected rows. */
-  const previewClasses: ClassEntry[] = classes
-    .filter((entry) => inFilter(entry) && entry.status !== "rejected")
-    .map((entry) => ({ ...entry, day: entry.day as ClassEntry["day"] }));
+  const sectionOptions = useMemo(() => {
+    const list: string[] = [];
+    classes.forEach((c) => {
+      if (
+        (!batchFilter || String(c.batch) === batchFilter) &&
+        c.section &&
+        !list.includes(c.section)
+      ) {
+        list.push(c.section);
+      }
+    });
+    return list.sort();
+  }, [classes, batchFilter]);
+
+  // Filtered rows
+  const visibleClasses = useMemo(() => {
+    return classes.filter((r) => {
+      const st = r.status === "pending" ? "review" : r.status;
+      const matchTab = tabFilter === "all" || st === tabFilter;
+      const matchBatch = !batchFilter || String(r.batch) === batchFilter;
+      const matchSection = !sectionFilter || String(r.section) === sectionFilter;
+      return matchTab && matchBatch && matchSection;
+    });
+  }, [classes, tabFilter, batchFilter, sectionFilter]);
 
   if (!draft) {
     return (
-      <Panel title="AI Review" description="Extraction results appear here after an upload.">
-        <Card>
-          <p className="text-sm text-muted-foreground">
-            No extraction is waiting for review. Upload a routine document to start.
-          </p>
-        </Card>
-      </Panel>
+      <>
+        <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight">Routine review</h1>
+        <p className="diu-doc-lead">Extraction results appear here after an upload.</p>
+        <section className="diu-card" style={{ marginTop: 28 }}>
+          <div className="diu-doc-em">
+            <b>No routine waiting for review</b>
+            Upload an official routine document from the Documents panel to start.
+          </div>
+        </section>
+      </>
     );
   }
 
-  const update = (id: string, patch: Partial<DraftClass>) =>
+  // Statistics
+  const totalClasses = classes.length;
+  const approvedCount = classes.filter((r) => r.status === "approved").length;
+  const rejectedCount = classes.filter((r) => r.status === "rejected").length;
+  const needsReviewCount = totalClasses - approvedCount - rejectedCount;
+  const reviewedCount = approvedCount + rejectedCount;
+
+  // Source coverage metrics
+  const parseReport = draft.parseReport as ParseReport | null | undefined;
+  const unparsedCount = classes.filter(
+    (r) => !(r.courseCode && r.day && r.startTime && r.endTime)
+  ).length;
+  const parsedCount = totalClasses - unparsedCount;
+  const noFacultyCount = classes.filter((r) => !r.facultyCode && !r.teacherInitials).length;
+  const noRoomCount = classes.filter((r) => !r.room).length;
+  const noTimeCount = classes.filter((r) => !r.startTime || !r.endTime).length;
+  const conflictsCount = Object.keys(conflictsMap).length;
+
+  const coveragePct =
+    parseReport?.source_coverage != null
+      ? parseReport.source_coverage
+      : totalClasses > 0
+      ? Math.round((parsedCount / totalClasses) * 100)
+      : 100;
+
+  // Ring stroke dash offset (circumference = 276.5)
+  const ringDashoffset = 276.5 * (1 - coveragePct / 100);
+
+  const approvedPct = totalClasses > 0 ? (approvedCount / totalClasses) * 100 : 0;
+  const rejectedPct = totalClasses > 0 ? (rejectedCount / totalClasses) * 100 : 0;
+
+  const update = (id: string, patch: Partial<DraftClass>) => {
     setClasses((prev) =>
-      prev.map((entry) => (entry.id === id ? { ...entry, ...patch } : entry)),
+      prev.map((entry) => (entry.id === id ? { ...entry, ...patch } : entry))
     );
+  };
+
+  const handleDiscardClick = () => {
+    if (!confirmDiscard) {
+      setConfirmDiscard(true);
+      if (discardTimer) clearTimeout(discardTimer);
+      const timer = setTimeout(() => {
+        setConfirmDiscard(false);
+      }, 3000);
+      setDiscardTimer(timer);
+      return;
+    }
+
+    if (discardTimer) clearTimeout(discardTimer);
+    setConfirmDiscard(false);
+    onDiscard();
+  };
 
   const publish = async () => {
-    const approved = classes.filter((entry) => entry.status !== "rejected");
+    const approved = classes.filter((entry) => entry.status === "approved");
     if (approved.length === 0) {
-      toast.error("Nothing to publish — every class was rejected.");
+      toast.error("Nothing to publish — approve at least one class.");
       return;
     }
     setBusy(true);
     try {
-      const slug = `${(semester || "routine").toLowerCase().replace(/[^a-z0-9_-]/g, "-")}-${Date.now().toString(36)}`;
+      const slug = `${(semester || "routine")
+        .toLowerCase()
+        .replace(/[^a-z0-9_-]/g, "-")}-${Date.now().toString(36)}`;
       const endsAt = examEndsAt ? new Date(examEndsAt).getTime() : null;
       const safeEndsAt = endsAt && !isNaN(endsAt) ? endsAt : null;
       const deptId = department?.id || departmentId || "swe";
@@ -162,6 +241,7 @@ export function ReviewPanel({
           await dbWrite.setActiveVersion(slug, deptId);
         }
       }
+
       if (documentId) {
         await dbWrite.saveDocument(documentId, {
           status: "published",
@@ -169,440 +249,616 @@ export function ReviewPanel({
         });
         await dbWrite.deleteDraft(documentId).catch(() => undefined);
       }
+
       toast.success(
-        `Published ${approved.length} classes as a new routine version${activate ? " and made it live" : ""}.`,
+        `Published ${approved.length} classes as a new routine version${
+          activate ? " and made it live" : ""
+        }.`
       );
       onPublished();
     } catch (error: any) {
       console.error("Save routine version error:", error);
       toast.error(
-        error?.message || getFriendlyErrorMessage(error, "Could not save the routine version. Please try again.")
+        error?.message ||
+          getFriendlyErrorMessage(
+            error,
+            "Could not save the routine version. Please try again."
+          )
       );
     } finally {
       setBusy(false);
     }
   };
 
-  const parseReport = draft.parseReport as ParseReport | null | undefined;
-  const coverageOk = !parseReport || parseReport.source_coverage >= 95;
-
   return (
-    <Panel
-      title="Routine Review"
-      description={`${classes.length} classes extracted. Nothing is saved until you publish.`}
-      actions={
-        <div className="flex gap-2">
-          <AdminButton variant="ghost" onClick={onDiscard}>
-            Discard
-          </AdminButton>
-          <AdminButton onClick={() => void publish()} disabled={busy}>
-            {busy ? "Publishing..." : "Publish as new version"}
-          </AdminButton>
-        </div>
-      }
-    >
-      {/* ── Validation Dashboard ─────────────────────────────────────────── */}
-      {parseReport && (
-        <Card className="space-y-3">
-          <div className="flex flex-wrap items-center gap-2">
-            <h2 className="text-sm font-semibold">Source Coverage</h2>
-            <span
-              className={`ml-auto rounded-full px-3 py-0.5 text-xs font-bold ${
-                parseReport.source_coverage >= 95
-                  ? "bg-success/15 text-success"
-                  : "bg-destructive/15 text-destructive"
-              }`}
-            >
-              {parseReport.source_coverage}%
-            </span>
-          </div>
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 xl:grid-cols-7">
-            {[
-              { label: "Total cells", value: parseReport.total_course_cells, tone: "" },
-              { label: "Parsed", value: parseReport.parsed, tone: "text-success" },
-              { label: "Unparsed", value: parseReport.unparsed, tone: parseReport.unparsed > 0 ? "text-warning" : "" },
-              { label: "No faculty", value: parseReport.missing_faculty, tone: parseReport.missing_faculty > 0 ? "text-warning" : "" },
-              { label: "No room", value: parseReport.missing_room, tone: parseReport.missing_room > 0 ? "text-warning" : "" },
-              { label: "No time", value: parseReport.missing_time, tone: parseReport.missing_time > 0 ? "text-warning" : "" },
-              { label: "Conflicts", value: parseReport.conflicts, tone: parseReport.conflicts > 0 ? "text-destructive" : "" },
-            ].map((item) => (
-              <div key={item.label} className="rounded-xl border border-border bg-secondary/40 p-2 text-center">
-                <p className="text-[10px] text-muted-foreground">{item.label}</p>
-                <p className={`mt-0.5 text-base font-bold ${item.tone}`}>{item.value}</p>
-              </div>
-            ))}
-          </div>
-          {!coverageOk && (
-            <p className="rounded-lg bg-destructive/10 p-2 text-xs font-semibold text-destructive">
-              ⚠ Source coverage is below 95%. Review unparsed records before publishing.
-              Publishing is blocked until coverage improves or you manually approve the records below.
-            </p>
-          )}
-        </Card>
-      )}
-
-      <Card className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <label className="block text-sm">
-          <span className="font-medium">Department</span>
-          <select
-            value={department.id}
-            onChange={(event) => setDepartmentId(event.target.value)}
-            className="mt-1.5 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
-          >
-            {departments.map((item) => (
-              <option key={item.id} value={item.id}>
-                {formatDeptName(item)}
-              </option>
-            ))}
-          </select>
-        </label>
-        <Field label="Semester" value={semester} onChange={setSemester} placeholder="Fall 2026" />
-        <Field
-          label="Academic year"
-          value={academicYear}
-          onChange={setAcademicYear}
-          placeholder="2026"
-        />
-        <Field
-          label="Effective from"
-          value={effectiveFrom}
-          onChange={setEffectiveFrom}
-          placeholder="9 September 2026"
-        />
-        <label className="block text-sm">
-          <span className="font-medium">Routine type</span>
-          <select
-            value={routineType}
-            onChange={(event) => setRoutineType(event.target.value as RoutineType)}
-            className="mt-1.5 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
-          >
-            <option value="class">Class routine</option>
-            <option value="exam">Exam routine</option>
-          </select>
-        </label>
-        {routineType === "exam" ? (
-          <>
-            <label className="block text-sm">
-              <span className="font-medium">Exam</span>
-              <select
-                value={examTerm}
-                onChange={(event) => setExamTerm(event.target.value as ExamTerm)}
-                className="mt-1.5 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
-              >
-                <option value="mid">Mid exam</option>
-                <option value="final">Final exam</option>
-              </select>
-            </label>
-            <label className="block text-sm">
-              <span className="font-medium">Last exam ends</span>
-              <input
-                type="datetime-local"
-                value={examEndsAt}
-                onChange={(event) => setExamEndsAt(event.target.value)}
-                className="mt-1.5 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
-              />
-              <span className="mt-1 block text-xs text-muted-foreground">
-                The class routine returns automatically after this moment.
-              </span>
-            </label>
-          </>
-        ) : null}
-        <label className="flex items-end gap-2 text-sm">
-
-          <input
-            type="checkbox"
-            checked={activate}
-            onChange={(event) => setActivate(event.target.checked)}
-            className="mb-2.5 h-4 w-4"
-          />
-          <span className="mb-2 font-medium">Make this version live</span>
-        </label>
-      </Card>
-
-      {conflicts.length > 0 ? (
-        <Card className="border-warning/60 bg-warning/10">
-          <h2 className="flex items-center gap-2 text-sm font-semibold">
-            <AlertTriangle className="h-4 w-4 text-warning" />
-            Schedule conflict detected ({conflicts.length})
-          </h2>
-          <ul className="mt-2 space-y-1 text-xs text-muted-foreground">
-            {conflicts.slice(0, 12).map((conflict, index) => (
-              <li key={index}>
-                <span className="font-medium text-foreground">{conflict.reason}</span> —{" "}
-                {conflict.label}: {formatTime(conflict.a.startTime)}–
-                {conflict.a.endTime ? formatTime(conflict.a.endTime) : "+1h 30m"} {conflict.a.courseCode} overlaps{" "}
-                {formatTime(conflict.b.startTime)}–{conflict.b.endTime ? formatTime(conflict.b.endTime) : "+1h 30m"}{" "}
-                {conflict.b.courseCode}
-              </li>
-            ))}
-          </ul>
-          <p className="mt-2 text-xs text-muted-foreground">
-            Classes without an end time are cross-checked as 1 hour 30 minute slots.
+    <>
+      <div className="diu-rev-rh">
+        <div>
+          <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight">Routine review</h1>
+          <p className="diu-doc-lead">
+            {totalClasses} classes extracted. Nothing is saved until you publish.
           </p>
-        </Card>
-      ) : null}
-
-      {draft.missingCodes && draft.missingCodes.length > 0 ? (
-        <Card className="border-warning/60 bg-warning/10">
-          <h2 className="flex items-center gap-2 text-sm font-semibold">
-            <AlertTriangle className="h-4 w-4 text-warning" />
-            Courses printed in the document but not in the routine (
-            {draft.missingCodes.length})
-          </h2>
-          <p className="mt-2 text-xs text-muted-foreground">
-            {draft.missingCodes.slice(0, 40).join(", ")}
-          </p>
-          <p className="mt-2 text-xs text-muted-foreground">
-            Check these against the file — they may belong to another department or
-            may need to be added by hand.
-          </p>
-        </Card>
-      ) : null}
-
-      <Card className="space-y-4">
-        <div className="flex flex-wrap gap-2">
-          {(["all", "pending", "approved", "rejected"] as const).map((option) => {
-            const count =
-              option === "all"
-                ? classes.length
-                : classes.filter((item) => item.status === option).length;
-            const labels = {
-              all: "All",
-              pending: "Needs review",
-              approved: "Approved",
-              rejected: "Rejected",
-            } as const;
-            return (
-              <AdminButton
-                key={option}
-                variant={filter === option ? "primary" : "ghost"}
-                onClick={() => setFilter(option)}
-              >
-                {labels[option]} ({count})
-              </AdminButton>
-            );
-          })}
         </div>
-
-        <div className="grid gap-3 sm:grid-cols-2 lg:max-w-xl">
-          <div className="flex flex-col gap-2">
-            <label htmlFor="review-batch" className="text-sm font-medium">
-              Batch
-            </label>
-            <select
-              id="review-batch"
-              value={batchFilter}
-              onChange={(event) => {
-                setBatchFilter(event.target.value);
-                setSectionFilter("all");
-              }}
-              className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
-            >
-              <option value="all">All batches</option>
-              {batchOptions.map((item) => (
-                <option key={item} value={item}>
-                  Batch {item}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div className="flex flex-col gap-2">
-            <label htmlFor="review-section" className="text-sm font-medium">
-              Section
-            </label>
-            <select
-              id="review-section"
-              value={sectionFilter}
-              onChange={(event) => setSectionFilter(event.target.value)}
-              className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
-            >
-              <option value="all">All sections</option>
-              {sectionOptions.map((item) => (
-                <option key={item} value={item}>
-                  Section {item}
-                </option>
-              ))}
-            </select>
-          </div>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2">
-          <AdminButton
-            variant="ghost"
-            onClick={() =>
-              setClasses((prev) =>
-                prev.map((entry) =>
-                  visible.some((item) => item.id === entry.id)
-                    ? { ...entry, status: "approved" }
-                    : entry,
-                ),
-              )
-            }
-          >
-            <Check className="h-4 w-4" /> Approve all shown
-          </AdminButton>
-          <AdminButton
-            variant="ghost"
-            onClick={() =>
-              setClasses((prev) =>
-                prev.map((entry) =>
-                  visible.some((item) => item.id === entry.id)
-                    ? { ...entry, status: "pending" }
-                    : entry,
-                ),
-              )
-            }
-          >
-            Reset shown to review
-          </AdminButton>
-        </div>
-
-        <p className="text-xs text-muted-foreground">
-          Showing {visible.length} of {classes.length} classes.
-        </p>
-      </Card>
-
-      <div className="space-y-3">
-        {visible.map((entry) => {
-          // Guard: confidence may be undefined (old drafts) or NaN
-          const conf = typeof entry.confidence === 'number' && !isNaN(entry.confidence)
-            ? entry.confidence
-            : 1;
-          const badge = confidenceLabel(conf);
-          // For V2 deterministic parser records (confidence=1) skip the badge — not meaningful
-          const showBadge = conf < 1;
-          return (
-            <Card
-              key={entry.id}
-              className={
-                entry.status === "rejected"
-                  ? "border-destructive/50 opacity-70"
-                  : entry.status === "approved"
-                    ? "border-success/50"
-                    : ""
-              }
-            >
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-sm font-semibold">
-                  Batch {entry.batch} &mdash; Section {entry.section}
-                  {entry.labSection ? ` (lab ${entry.section}${entry.labSection})` : ""}
-                </span>
-                <span
-                  className={`rounded-md px-2 py-1 text-xs font-semibold ${
-                    entry.status === "approved"
-                      ? "bg-success/15 text-success"
-                      : entry.status === "rejected"
-                        ? "bg-destructive/15 text-destructive"
-                        : "bg-warning/20 text-warning-foreground"
-                  }`}
-                >
-                  {entry.status === "approved"
-                    ? "Approved"
-                    : entry.status === "rejected"
-                      ? "Rejected"
-                      : "Needs review"}
-                </span>
-                {showBadge && (
-                  <span
-                    className={`rounded-md px-2 py-1 text-xs font-semibold ${
-                      badge.tone === "success"
-                        ? "bg-success/15 text-success"
-                        : badge.tone === "warning"
-                          ? "bg-warning/20 text-warning-foreground"
-                          : "bg-destructive/15 text-destructive"
-                    }`}
-                  >
-                    {badge.label} \u00b7 {Math.round(conf * 100)}%
-                  </span>
-                )}
-              </div>
-
-              <div className="mt-3 grid gap-3 sm:grid-cols-3 lg:grid-cols-4">
-                <Field label="Day" value={String(entry.day ?? "")} onChange={(v) => update(entry.id, { day: v })} />
-                <Field label="Start time" value={entry.startTime ?? ""} onChange={(v) => update(entry.id, { startTime: v })} />
-                <Field label="End time" value={entry.endTime ?? ""} onChange={(v) => update(entry.id, { endTime: v })} />
-                <Field label="Room (Class col.)" value={entry.room ?? ""} onChange={(v) => update(entry.id, { room: v })} />
-                <Field label="Course code" value={entry.courseCode ?? ""} onChange={(v) => update(entry.id, { courseCode: v })} />
-                <Field label="Course name" value={entry.courseName ?? ""} onChange={(v) => update(entry.id, { courseName: v })} />
-                <Field
-                  label="Faculty code (Teacher col.)"
-                  value={(entry as DraftClass & { facultyCode?: string }).facultyCode ?? entry.teacherInitials ?? entry.teacher ?? ""}
-                  onChange={(v) => update(entry.id, { teacher: null, teacherInitials: v, facultyCode: v } as Partial<DraftClass & { facultyCode?: string }>)}
-                />
-                <Field
-                  label="Lab section"
-                  value={entry.labSection ?? ""}
-                  onChange={(v) =>
-                    update(entry.id, {
-                      labSection: v.trim().toUpperCase() || null,
-                    })
-                  }
-                />
-              </div>
-
-              {/* Source debug — raw Excel values → parsed */}
-              {(entry as DraftClass & { raw?: { class?: string; course?: string; teacher?: string } }).raw && (
-                <details className="mt-3">
-                  <summary className="cursor-pointer text-xs font-semibold text-muted-foreground hover:text-foreground">
-                    Source debug (raw → parsed)
-                  </summary>
-                  <div className="mt-2 grid gap-3 rounded-lg bg-secondary/30 p-3 text-xs sm:grid-cols-3">
-                    <div>
-                      <p className="font-semibold text-muted-foreground uppercase tracking-widest mb-1">SOURCE (Excel)</p>
-                      <p><span className="text-muted-foreground">Class:</span> <span className="font-mono">{(entry as DraftClass & { raw?: any }).raw?.class ?? '—'}</span></p>
-                      <p><span className="text-muted-foreground">Course:</span> <span className="font-mono">{(entry as DraftClass & { raw?: any }).raw?.course ?? '—'}</span></p>
-                      <p><span className="text-muted-foreground">Teacher:</span> <span className="font-mono">{(entry as DraftClass & { raw?: any }).raw?.teacher ?? '—'}</span></p>
-                    </div>
-                    <div>
-                      <p className="font-semibold text-muted-foreground uppercase tracking-widest mb-1">PARSED</p>
-                      <p><span className="text-muted-foreground">Room:</span> <span className="font-mono">{entry.room ?? '—'}</span></p>
-                      <p><span className="text-muted-foreground">Course:</span> <span className="font-mono">{entry.courseCode ?? '—'}</span></p>
-                      <p><span className="text-muted-foreground">Batch:</span> <span className="font-mono">{entry.batch}</span></p>
-                      <p><span className="text-muted-foreground">Major:</span> <span className="font-mono">{entry.major ?? '—'}</span></p>
-                      <p><span className="text-muted-foreground">Section:</span> <span className="font-mono">{entry.section}</span></p>
-                      {entry.labSection && <p><span className="text-muted-foreground">Lab:</span> <span className="font-mono">{entry.labSection}</span></p>}
-                      <p><span className="text-muted-foreground">Faculty code:</span> <span className="font-mono">{(entry as DraftClass & { facultyCode?: string }).facultyCode ?? entry.teacherInitials ?? '—'}</span></p>
-                    </div>
-                    <div>
-                      <p className="font-semibold text-muted-foreground uppercase tracking-widest mb-1">CELLS</p>
-                      {[(entry as DraftClass & { source?: any }).source?.classCell, (entry as DraftClass & { source?: any }).source?.courseCell, (entry as DraftClass & { source?: any }).source?.teacherCell, (entry as DraftClass & { source?: any }).source?.timeHeaderCell]
-                        .filter(Boolean)
-                        .map((cell: string) => (
-                          <p key={cell} className="font-mono">{cell}</p>
-                        ))}
-                    </div>
-                  </div>
-                </details>
-              )}
-
-              <div className="mt-3 flex flex-wrap gap-2">
-                <AdminButton
-                  variant={entry.status === "approved" ? "primary" : "ghost"}
-                  onClick={() =>
-                    update(entry.id, {
-                      status: entry.status === "approved" ? "pending" : "approved",
-                    })
-                  }
-                >
-                  <Check className="h-4 w-4" />{" "}
-                  {entry.status === "approved" ? "Approved" : "Approve"}
-                </AdminButton>
-                <AdminButton
-                  variant={entry.status === "rejected" ? "danger" : "ghost"}
-                  onClick={() =>
-                    update(entry.id, {
-                      status: entry.status === "rejected" ? "pending" : "rejected",
-                    })
-                  }
-                >
-                  <X className="h-4 w-4" />{" "}
-                  {entry.status === "rejected" ? "Rejected" : "Reject"}
-                </AdminButton>
-              </div>
-            </Card>
-          );
-        })}
       </div>
-    </Panel>
+
+      {/* Sticky Action Bar (1:1 Reference) */}
+      <div className="diu-rev-ab">
+        <div className="diu-rev-pr">
+          <small>
+            <span>
+              <b>{reviewedCount}</b> of <b>{totalClasses}</b> reviewed
+            </span>
+            <span>
+              {approvedCount} approved
+              {rejectedCount > 0 ? ` · ${rejectedCount} rejected` : ""}
+            </span>
+          </small>
+          <div className="diu-rev-pb">
+            <i className="a" style={{ width: `${approvedPct}%` }} />
+            <i className="r" style={{ width: `${rejectedPct}%` }} />
+          </div>
+        </div>
+
+        <div className="diu-rev-abtn">
+          <button
+            className={`diu-bt ${confirmDiscard ? "cf" : ""}`}
+            onClick={handleDiscardClick}
+          >
+            {confirmDiscard ? "Discard everything?" : "Discard"}
+          </button>
+          <button
+            className="diu-bt p"
+            disabled={busy || approvedCount === 0}
+            onClick={() => void publish()}
+          >
+            {busy
+              ? "Publishing…"
+              : approvedCount > 0
+              ? `Publish ${approvedCount} class${approvedCount > 1 ? "es" : ""}`
+              : "Publish"}
+          </button>
+        </div>
+      </div>
+
+      {/* Source Coverage Card (1:1 Reference) */}
+      <section className="diu-card">
+        <div className="diu-rev-cov">
+          <div className="diu-rev-cvh">
+            <div className="diu-rev-ring">
+              <svg viewBox="0 0 100 100">
+                <circle className="t" cx="50" cy="50" r="44" />
+                <circle
+                  className="v"
+                  cx="50"
+                  cy="50"
+                  r="44"
+                  style={{ strokeDashoffset: ringDashoffset }}
+                />
+              </svg>
+              <b>{coveragePct}%</b>
+            </div>
+            <div>
+              <h2>Source coverage</h2>
+              <p>How much of the document was read cleanly.</p>
+            </div>
+          </div>
+
+          <div className="diu-rev-tiles">
+            <div className="diu-rev-tl2">
+              <b>{totalClasses}</b>
+              <small>Total cells</small>
+            </div>
+            <div className="diu-rev-tl2">
+              <b>{parsedCount}</b>
+              <small>Parsed</small>
+            </div>
+            <div className={`diu-rev-tl2 ${unparsedCount > 0 ? "bad" : ""}`}>
+              <b>{unparsedCount}</b>
+              <small>Unparsed</small>
+            </div>
+            <div className={`diu-rev-tl2 ${noFacultyCount > 0 ? "bad" : ""}`}>
+              <b>{noFacultyCount}</b>
+              <small>No faculty</small>
+            </div>
+            <div className={`diu-rev-tl2 ${noRoomCount > 0 ? "bad" : ""}`}>
+              <b>{noRoomCount}</b>
+              <small>No room</small>
+            </div>
+            <div className={`diu-rev-tl2 ${noTimeCount > 0 ? "bad" : ""}`}>
+              <b>{noTimeCount}</b>
+              <small>No time</small>
+            </div>
+            <div className={`diu-rev-tl2 ${conflictsCount > 0 ? "bad" : ""}`}>
+              <b>{conflictsCount}</b>
+              <small>Conflicts</small>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Metadata Form Card (1:1 Reference) */}
+      <section className="diu-card">
+        <div className="diu-rev-mf">
+          <div className="diu-rev-fg">
+            <label htmlFor="rev-dp">Department</label>
+            <div className="diu-rev-sw">
+              <select
+                className="diu-rev-sl"
+                id="rev-dp"
+                value={department.id}
+                onChange={(e) => setDepartmentId(e.target.value)}
+              >
+                {departments.map((d) => (
+                  <option key={d.id} value={d.id}>
+                    {formatDeptName(d)}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown className="diu-admin-i" />
+            </div>
+          </div>
+
+          <div className="diu-rev-fg">
+            <label htmlFor="rev-sem">Semester</label>
+            <input
+              className="diu-rev-in"
+              id="rev-sem"
+              value={semester}
+              onChange={(e) => setSemester(e.target.value)}
+              placeholder="Fall 2026"
+            />
+          </div>
+
+          <div className="diu-rev-fg">
+            <label htmlFor="rev-yr">Academic year</label>
+            <input
+              className="diu-rev-in"
+              id="rev-yr"
+              inputMode="numeric"
+              value={academicYear}
+              onChange={(e) => setAcademicYear(e.target.value)}
+              placeholder="2026"
+            />
+          </div>
+
+          <div className="diu-rev-fg">
+            <label htmlFor="rev-ef">Effective from</label>
+            <input
+              className="diu-rev-in"
+              id="rev-ef"
+              value={effectiveFrom}
+              onChange={(e) => setEffectiveFrom(e.target.value)}
+              placeholder="9 September 2026"
+            />
+          </div>
+
+          <div className="diu-rev-fg">
+            <label htmlFor="rev-rt">Routine type</label>
+            <div className="diu-rev-sw">
+              <select
+                className="diu-rev-sl"
+                id="rev-rt"
+                value={routineType}
+                onChange={(e) => setRoutineType(e.target.value as RoutineType)}
+              >
+                <option value="class">Class routine</option>
+                <option value="exam">Exam routine</option>
+              </select>
+              <ChevronDown className="diu-admin-i" />
+            </div>
+          </div>
+
+          {routineType === "exam" ? (
+            <>
+              <div className="diu-rev-fg">
+                <label htmlFor="rev-exm">Exam term</label>
+                <div className="diu-rev-sw">
+                  <select
+                    className="diu-rev-sl"
+                    id="rev-exm"
+                    value={examTerm}
+                    onChange={(e) => setExamTerm(e.target.value as ExamTerm)}
+                  >
+                    <option value="mid">Mid exam</option>
+                    <option value="final">Final exam</option>
+                  </select>
+                  <ChevronDown className="diu-admin-i" />
+                </div>
+              </div>
+
+              <div className="diu-rev-fg">
+                <label htmlFor="rev-ends">Last exam ends</label>
+                <input
+                  type="datetime-local"
+                  className="diu-rev-in"
+                  id="rev-ends"
+                  value={examEndsAt}
+                  onChange={(e) => setExamEndsAt(e.target.value)}
+                />
+              </div>
+            </>
+          ) : (
+            <div className="diu-rev-fg" style={{ gridColumn: "span 2" }}>
+              <label>&nbsp;</label>
+              <label className="diu-rev-tg">
+                <input
+                  type="checkbox"
+                  checked={activate}
+                  onChange={(e) => setActivate(e.target.checked)}
+                />
+                <i />
+                Make this version live
+              </label>
+            </div>
+          )}
+
+          {routineType === "exam" && (
+            <div className="diu-rev-fg">
+              <label>&nbsp;</label>
+              <label className="diu-rev-tg">
+                <input
+                  type="checkbox"
+                  checked={activate}
+                  onChange={(e) => setActivate(e.target.checked)}
+                />
+                <i />
+                Make this version live
+              </label>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* Filter Tabs & Quick Actions Card (1:1 Reference) */}
+      <section className="diu-card">
+        <div className="diu-rev-tabs" role="group" aria-label="Review status">
+          <button
+            aria-pressed={tabFilter === "all"}
+            onClick={() => {
+              setTabFilter("all");
+              setShownCount(20);
+            }}
+          >
+            All<em>{totalClasses}</em>
+          </button>
+          <button
+            aria-pressed={tabFilter === "review"}
+            onClick={() => {
+              setTabFilter("review");
+              setShownCount(20);
+            }}
+          >
+            Needs review<em>{needsReviewCount}</em>
+          </button>
+          <button
+            aria-pressed={tabFilter === "approved"}
+            onClick={() => {
+              setTabFilter("approved");
+              setShownCount(20);
+            }}
+          >
+            Approved<em>{approvedCount}</em>
+          </button>
+          <button
+            aria-pressed={tabFilter === "rejected"}
+            onClick={() => {
+              setTabFilter("rejected");
+              setShownCount(20);
+            }}
+          >
+            Rejected<em>{rejectedCount}</em>
+          </button>
+        </div>
+
+        <div className="diu-rev-fl2">
+          <div className="diu-rev-fg">
+            <label htmlFor="rev-fb">Batch</label>
+            <div className="diu-rev-sw">
+              <select
+                className="diu-rev-sl"
+                id="rev-fb"
+                value={batchFilter}
+                onChange={(e) => {
+                  setBatchFilter(e.target.value);
+                  setSectionFilter("");
+                  setShownCount(20);
+                }}
+              >
+                <option value="">All batches</option>
+                {batchOptions.map((b) => (
+                  <option key={b} value={String(b)}>
+                    Batch {b}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown className="diu-admin-i" />
+            </div>
+          </div>
+
+          <div className="diu-rev-fg">
+            <label htmlFor="rev-fs">Section</label>
+            <div className="diu-rev-sw">
+              <select
+                className="diu-rev-sl"
+                id="rev-fs"
+                value={sectionFilter}
+                onChange={(e) => {
+                  setSectionFilter(e.target.value);
+                  setShownCount(20);
+                }}
+              >
+                <option value="">All sections</option>
+                {sectionOptions.map((s) => (
+                  <option key={s} value={s}>
+                    Section {s}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown className="diu-admin-i" />
+            </div>
+          </div>
+        </div>
+
+        <div className="diu-rev-bar2">
+          <button
+            className="diu-bt"
+            onClick={() => {
+              setClasses((prev) =>
+                prev.map((entry) =>
+                  visibleClasses.some((item) => item.id === entry.id)
+                    ? { ...entry, status: "approved" }
+                    : entry
+                )
+              );
+              toast.success(`${visibleClasses.length} classes approved`);
+            }}
+          >
+            <Check className="diu-admin-i" /> Approve all shown
+          </button>
+
+          <button
+            className="diu-bt"
+            onClick={() => {
+              setClasses((prev) =>
+                prev.map((entry) =>
+                  visibleClasses.some((item) => item.id === entry.id)
+                    ? { ...entry, status: "pending" }
+                    : entry
+                )
+              );
+              toast.success(`${visibleClasses.length} classes reset to review`);
+            }}
+          >
+            <RotateCcw className="diu-admin-i" /> Reset shown to review
+          </button>
+
+          <small>
+            Showing {Math.min(shownCount, visibleClasses.length)} of {visibleClasses.length} classes.
+          </small>
+        </div>
+      </section>
+
+      {/* Class Cards List (1:1 Reference) */}
+      <div id="list">
+        {visibleClasses.length === 0 ? (
+          <div className="diu-card">
+            <div className="diu-doc-em">
+              <b>Nothing here</b>
+              No classes match these filters.
+            </div>
+          </div>
+        ) : (
+          visibleClasses.slice(0, shownCount).map((entry) => {
+            const isApproved = entry.status === "approved";
+            const isRejected = entry.status === "rejected";
+            const isConflict = conflictsMap[entry.id];
+
+            const cardClass = isApproved
+              ? "diu-rev-cc ap"
+              : isRejected
+              ? "diu-rev-cc rj"
+              : "diu-rev-cc";
+
+            const statusPill = isApproved ? (
+              <span className="diu-doc-pl ok">Approved</span>
+            ) : isRejected ? (
+              <span className="diu-doc-pl bd">Rejected</span>
+            ) : (
+              <span className="diu-doc-pl">Needs review</span>
+            );
+
+            const facultyVal =
+              (entry as any).facultyCode ?? entry.teacherInitials ?? entry.teacher ?? "";
+
+            return (
+              <article key={entry.id} className={cardClass}>
+                <div className="diu-rev-chd">
+                  <h3>
+                    Batch {entry.batch} — Section {entry.section}
+                    {entry.labSection ? ` (lab ${entry.section}${entry.labSection})` : ""}
+                  </h3>
+                  <span className="sm">
+                    {entry.day || "no day"} ·{" "}
+                    {entry.startTime && entry.endTime
+                      ? `${entry.startTime}–${entry.endTime}`
+                      : "no time"}{" "}
+                    · {entry.room || "no room"}
+                  </span>
+
+                  {/* Warning Flags */}
+                  {!facultyVal && <span className="diu-doc-pl wn">No faculty</span>}
+                  {!entry.room && <span className="diu-doc-pl wn">No room</span>}
+                  {(!entry.startTime || !entry.endTime) && (
+                    <span className="diu-doc-pl wn">No time</span>
+                  )}
+                  {isConflict && <span className="diu-doc-pl bd">Conflict</span>}
+
+                  {statusPill}
+                </div>
+
+                {/* Edit Form Grid */}
+                <div className="diu-rev-ff">
+                  <div>
+                    <label>Day</label>
+                    <select
+                      className="diu-rev-in"
+                      value={String(entry.day ?? "Saturday")}
+                      onChange={(e) => update(entry.id, { day: e.target.value })}
+                    >
+                      {DAYS.map((d) => (
+                        <option key={d} value={d}>
+                          {d}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label>Start time</label>
+                    <input
+                      className={`diu-rev-in ${!entry.startTime ? "mi" : ""}`}
+                      type="time"
+                      value={entry.startTime ?? ""}
+                      onChange={(e) => update(entry.id, { startTime: e.target.value })}
+                    />
+                  </div>
+
+                  <div>
+                    <label>End time</label>
+                    <input
+                      className={`diu-rev-in ${!entry.endTime ? "mi" : ""}`}
+                      type="time"
+                      value={entry.endTime ?? ""}
+                      onChange={(e) => update(entry.id, { endTime: e.target.value })}
+                    />
+                  </div>
+
+                  <div>
+                    <label>Room (class col.)</label>
+                    <input
+                      className={`diu-rev-in ${!entry.room ? "mi" : ""}`}
+                      type="text"
+                      value={entry.room ?? ""}
+                      onChange={(e) => update(entry.id, { room: e.target.value })}
+                    />
+                  </div>
+
+                  <div>
+                    <label>Course code</label>
+                    <input
+                      className={`diu-rev-in ${!entry.courseCode ? "mi" : ""}`}
+                      type="text"
+                      value={entry.courseCode ?? ""}
+                      onChange={(e) => update(entry.id, { courseCode: e.target.value })}
+                    />
+                  </div>
+
+                  <div>
+                    <label>Course name</label>
+                    <input
+                      className="diu-rev-in"
+                      type="text"
+                      value={entry.courseName ?? ""}
+                      onChange={(e) => update(entry.id, { courseName: e.target.value })}
+                    />
+                  </div>
+
+                  <div>
+                    <label>Faculty code (teacher col.)</label>
+                    <input
+                      className={`diu-rev-in ${!facultyVal ? "mi" : ""}`}
+                      type="text"
+                      value={facultyVal}
+                      onChange={(e) =>
+                        update(entry.id, {
+                          teacher: null,
+                          teacherInitials: e.target.value,
+                          facultyCode: e.target.value,
+                        } as any)
+                      }
+                    />
+                  </div>
+
+                  <div>
+                    <label>Lab section</label>
+                    <input
+                      className="diu-rev-in"
+                      type="text"
+                      value={entry.labSection ?? ""}
+                      onChange={(e) =>
+                        update(entry.id, {
+                          labSection: e.target.value.trim().toUpperCase() || null,
+                        })
+                      }
+                    />
+                  </div>
+                </div>
+
+                {/* Source debug expandable view */}
+                {(entry as any).raw && (
+                  <details className="diu-rev-dbg">
+                    <summary>Source debug (raw → parsed)</summary>
+                    <pre>
+                      {(entry as any).raw?.course || (entry as any).raw?.class || (entry as any).raw?.teacher
+                        ? `Class: ${(entry as any).raw?.class ?? "—"} | Course: ${(entry as any).raw?.course ?? "—"} | Teacher: ${(entry as any).raw?.teacher ?? "—"}`
+                        : typeof (entry as any).raw === "string"
+                        ? (entry as any).raw
+                        : JSON.stringify((entry as any).raw)}
+                      {"\n"}→{" "}
+                      {[
+                        entry.courseCode,
+                        facultyVal,
+                        entry.room,
+                        entry.day,
+                        `${entry.startTime}-${entry.endTime}`,
+                      ].join(" | ")}
+                    </pre>
+                  </details>
+                )}
+
+                {/* Decision Buttons */}
+                <div className="diu-rev-dec">
+                  <button
+                    className="a"
+                    aria-pressed={isApproved}
+                    onClick={() =>
+                      update(entry.id, {
+                        status: isApproved ? "pending" : "approved",
+                      })
+                    }
+                  >
+                    <Check className="diu-admin-i" />
+                    Approve
+                  </button>
+
+                  <button
+                    className="r"
+                    aria-pressed={isRejected}
+                    onClick={() =>
+                      update(entry.id, {
+                        status: isRejected ? "pending" : "rejected",
+                      })
+                    }
+                  >
+                    <X className="diu-admin-i" />
+                    Reject
+                  </button>
+                </div>
+              </article>
+            );
+          })
+        )}
+      </div>
+
+      {/* Show more button if pagination exceeds */}
+      {visibleClasses.length > shownCount && (
+        <button
+          className="diu-bt diu-rev-mr"
+          onClick={() => setShownCount((prev) => prev + 20)}
+        >
+          Show {Math.min(20, visibleClasses.length - shownCount)} more
+        </button>
+      )}
+    </>
   );
 }

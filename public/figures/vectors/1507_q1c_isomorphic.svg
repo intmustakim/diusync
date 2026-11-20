@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 250" width="100%" height="100%">
+  <defs>
+    <style>
+      .edge { stroke: #000000; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+      .node-dot { fill: #000000; }
+      .lbl { font-family: "Times New Roman", Times, serif; font-style: italic; font-size: 19px; text-anchor: middle; dominant-baseline: central; fill: #000000; }
+      .caption { font-family: "Times New Roman", Times, serif; font-weight: bold; font-size: 20px; text-anchor: middle; fill: #000000; }
+    </style>
+  </defs>
+
+  <!-- GRAPH G (LEFT) -->
+  <g id="graph-g">
+    <line x1="80" y1="55" x2="190" y2="55" class="edge" />
+    <line x1="190" y1="55" x2="300" y2="55" class="edge" />
+    <line x1="80" y1="165" x2="190" y2="165" class="edge" />
+    <line x1="190" y1="165" x2="300" y2="165" class="edge" />
+    <line x1="190" y1="55" x2="190" y2="165" class="edge" />
+    <line x1="80" y1="55" x2="190" y2="165" class="edge" />
+    <line x1="190" y1="55" x2="300" y2="165" class="edge" />
+    <line x1="80" y1="165" x2="300" y2="55" class="edge" />
+    <line x1="190" y1="165" x2="300" y2="55" class="edge" />
+
+    <circle cx="80" cy="55" r="4.5" class="node-dot" />
+    <circle cx="190" cy="55" r="4.5" class="node-dot" />
+    <circle cx="300" cy="55" r="4.5" class="node-dot" />
+    <circle cx="80" cy="165" r="4.5" class="node-dot" />
+    <circle cx="190" cy="165" r="4.5" class="node-dot" />
+    <circle cx="300" cy="165" r="4.5" class="node-dot" />
+
+    <text x="63" y="45" class="lbl">1</text>
+    <text x="190" y="37" class="lbl">2</text>
+    <text x="317" y="45" class="lbl">3</text>
+    <text x="63" y="175" class="lbl">6</text>
+    <text x="190" y="185" class="lbl">5</text>
+    <text x="317" y="175" class="lbl">4</text>
+
+    <text x="190" y="225" class="caption">G</text>
+  </g>
+
+  <!-- GRAPH H (RIGHT) -->
+  <g id="graph-h">
+    <line x1="430" y1="45" x2="430" y2="110" class="edge" />
+    <line x1="430" y1="110" x2="430" y2="175" class="edge" />
+    <line x1="430" y1="110" x2="600" y2="110" class="edge" />
+    <line x1="430" y1="45" x2="525" y2="175" class="edge" />
+    <line x1="430" y1="110" x2="525" y2="45" class="edge" />
+    <line x1="430" y1="110" x2="525" y2="175" class="edge" />
+    <line x1="525" y1="45" x2="600" y2="110" class="edge" />
+    <line x1="600" y1="110" x2="430" y2="175" class="edge" />
+    <line x1="600" y1="110" x2="525" y2="175" class="edge" />
+
+    <circle cx="430" cy="45" r="4.5" class="node-dot" />
+    <circle cx="430" cy="110" r="4.5" class="node-dot" />
+    <circle cx="430" cy="175" r="4.5" class="node-dot" />
+    <circle cx="525" cy="45" r="4.5" class="node-dot" />
+    <circle cx="600" cy="110" r="4.5" class="node-dot" />
+    <circle cx="525" cy="175" r="4.5" class="node-dot" />
+
+    <text x="413" y="42" class="lbl">d</text>
+    <text x="413" y="110" class="lbl">a</text>
+    <text x="413" y="182" class="lbl">c</text>
+    <text x="533" y="32" class="lbl">e</text>
+    <text x="617" y="110" class="lbl">f</text>
+    <text x="533" y="192" class="lbl">b</text>
+
+    <text x="515" y="225" class="caption">H</text>
+  </g>
+</svg>

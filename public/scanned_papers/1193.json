@@ -1,0 +1,52 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Quiz_2 (SE222_Computer Architecture) _43 I (Fall-2025)",
+    "courseCode": "SE222",
+    "courseTitle": "Computer Architecture",
+    "sectionsAndTeachers": "ID: 242-35-XXX",
+    "time": "Not specified",
+    "marks": "15",
+    "answerAll": "Not specified",
+    "instructions": "The figures in the right margin indicate the full marks and corresponding course outcomes."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Illustrate the top level components of GP processor with Diagrams.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Demonstrate the instruction cycle state diagram without and with interrupt.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Find the Hypothetical Processor Instructions from the following generated figure.",
+          "displayMath": "Table content: \nAddress | Value | Instruction Mapping\n201 | 3806 | 0011 -> load AC from memory\n202 | 6807 | 0100 -> store AC to memory\n203 | 7808 | 0110 -> Subtract to AC from memory\n204 | 4809 | \n806 | 0007 | \n807 | 0005 | \n808 | 0003 | \n809 | 0008 |",
+          "marks": "6",
+          "clo": "CLO2",
+          "hasFigure": true,
+          "figureDescription": "A table showing memory addresses (201-204, 806-809) and their corresponding values, along with a legend for instruction opcodes."
+        }
+      ]
+    }
+  ]
+}

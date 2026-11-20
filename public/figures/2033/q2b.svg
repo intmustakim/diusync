@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 480" width="100%" height="100%">
+  <defs>
+    <style>
+      .text-base { font-family: 'Times New Roman', Times, serif; font-size: 20px; fill: #000; }
+      .text-italic { font-style: italic; }
+      .text-bold { font-weight: bold; }
+      .stroke-main { stroke: #000; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+      .arrow-head { fill: #000; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" class="arrow-head" />
+    </marker>
+    <marker id="mesh-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 2 1 L 8 5 L 2 9 z" class="arrow-head" />
+    </marker>
+  </defs>
+
+  <!-- Question Text -->
+  <text x="15" y="35" class="text-base">
+    Apply mesh analysis to determine the current <tspan class="text-italic">i</tspan><tspan font-size="70%" dy="4">0</tspan><tspan dy="-4"> and the voltage </tspan><tspan class="text-italic">v</tspan><tspan font-size="70%" dy="4">ab</tspan><tspan dy="-4"> in the following</tspan>
+  </text>
+  <text x="15" y="65" class="text-base">circuit :</text>
+
+  <!-- Circuit Elements -->
+  
+  <!-- Outer Frame & Wires -->
+  <!-- Left Vertical Line segments -->
+  <line x1="210" y1="120" x2="210" y2="160" class="stroke-main" />
+  <line x1="210" y1="220" x2="210" y2="300" class="stroke-main" />
+  <line x1="210" y1="360" x2="210" y2="440" class="stroke-main" />
+
+  <!-- Horizontal Top Wire -->
+  <line x1="210" y1="120" x2="330" y2="120" class="stroke-main" />
+  <line x1="420" y1="120" x2="560" y2="120" class="stroke-main" />
+
+  <!-- Horizontal Bottom Wire -->
+  <line x1="210" y1="440" x2="330" y2="440" class="stroke-main" />
+  <line x1="420" y1="440" x2="560" y2="440" class="stroke-main" />
+
+  <!-- Right Vertical Wire & Resistor -->
+  <line x1="560" y1="120" x2="560" y2="210" class="stroke-main" />
+  <!-- Resistor 30 Ohm (vertical) -->
+  <path d="M 560,210 L 560,215 L 568,220 L 552,230 L 568,240 L 552,250 L 568,260 L 552,270 L 568,280 L 556,285 L 560,290" class="stroke-main" />
+  <line x1="560" y1="290" x2="560" y2="440" class="stroke-main" />
+
+  <!-- Middle Horizontal Wire & Resistor -->
+  <line x1="210" y1="280" x2="290" y2="280" class="stroke-main" />
+  <!-- Resistor 20 Ohm (middle horizontal) -->
+  <path d="M 290,280 L 295,280 L 300,272 L 310,288 L 320,272 L 330,288 L 340,272 L 350,288 L 360,272 L 365,280 L 370,280" class="stroke-main" />
+  <line x1="370" y1="280" x2="390" y2="280" class="stroke-main" />
+
+  <!-- Top Horizontal Resistor 20 Ohm -->
+  <path d="M 330,120 L 335,120 L 340,112 L 350,128 L 360,112 L 370,128 L 380,112 L 390,128 L 400,112 L 405,120 L 410,120" class="stroke-main" />
+  <line x1="410" y1="120" x2="420" y2="120" class="stroke-main" />
+
+  <!-- Bottom Horizontal Resistor 20 Ohm -->
+  <path d="M 330,440 L 335,440 L 340,432 L 350,448 L 360,432 L 370,448 L 380,432 L 390,448 L 400,432 L 405,440 L 410,440" class="stroke-main" />
+  <line x1="410" y1="440" x2="420" y2="440" class="stroke-main" />
+
+  <!-- Diagonal Resistor Top-Right (30 Ohm) -->
+  <line x1="390" y1="280" x2="435" y2="244" class="stroke-main" />
+  <path d="M 435,244 L 438,241.6 L 437.2,231.7 L 451.6,239.7 L 445.2,221.7 L 459.6,229.7 L 453.2,211.7 L 467.6,219.7 L 461.2,201.7 L 467.6,201.9 L 471" y1="198.8" class="stroke-main" transform="rotate(0)" />
+  <!-- Using straightforward angled zigzag path for top diagonal resistor -->
+  <g transform="translate(390, 280) rotate(-43.31)">
+    <line x1="0" y1="0" x2="60" y2="0" class="stroke-main" />
+    <path d="M 60,0 L 63,0 L 68,-8 L 78,8 L 88,-8 L 98,8 L 108,-8 L 118,8 L 128,-8 L 133,0 L 138,0" class="stroke-main" />
+    <line x1="138" y1="0" x2="233" y2="0" class="stroke-main" />
+  </g>
+
+  <!-- Diagonal Resistor Bottom-Right (30 Ohm) -->
+  <g transform="translate(390, 280) rotate(43.31)">
+    <line x1="0" y1="0" x2="60" y2="0" class="stroke-main" />
+    <path d="M 60,0 L 63,0 L 68,-8 L 78,8 L 88,-8 L 98,8 L 108,-8 L 118,8 L 128,-8 L 133,0 L 138,0" class="stroke-main" />
+    <line x1="138" y1="0" x2="233" y2="0" class="stroke-main" />
+  </g>
+
+  <!-- Voltage Sources (Independent) -->
+  <!-- Top 80V Source -->
+  <circle cx="210" cy="190" r="20" class="stroke-main" fill="#fff" />
+  <text x="210" y="183" class="text-base" text-anchor="middle" font-weight="bold">+</text>
+  <text x="210" y="202" class="text-base" text-anchor="middle" font-weight="bold">_</text>
+
+  <!-- Bottom 80V Source -->
+  <circle cx="210" cy="330" r="20" class="stroke-main" fill="#fff" />
+  <text x="210" y="323" class="text-base" text-anchor="middle" font-weight="bold">+</text>
+  <text x="210" y="342" class="text-base" text-anchor="middle" font-weight="bold">_</text>
+
+  <!-- Labels -->
+  <!-- Source Voltage Labels -->
+  <text x="130" y="196" class="text-base">80 V</text>
+  <text x="130" y="336" class="text-base">80 V</text>
+
+  <!-- Resistor Value Labels -->
+  <text x="375" y="95" class="text-base">20 Ω</text>
+  <text x="325" y="255" class="text-base">20 Ω</text>
+  <text x="375" y="475" class="text-base">20 Ω</text>
+
+  <text x="445" y="190" class="text-base">30 Ω</text>
+  <text x="515" y="295" class="text-base">30 Ω</text>
+  <text x="440" y="420" class="text-base">30 Ω</text>
+
+  <!-- Current i0 Arrow and Label -->
+  <line x1="575" y1="135" x2="575" y2="185" class="stroke-main" marker-end="url(#arrow)" />
+  <text x="585" y="165" class="text-base"><tspan class="text-italic">i</tspan><tspan font-size="70%" dy="4">0</tspan></text>
+
+  <!-- Voltage vab Polarity and Label -->
+  <text x="580" y="240" class="text-base" font-weight="bold">+</text>
+  <text x="590" y="290" class="text-base"><tspan class="text-italic">v</tspan><tspan font-size="70%" dy="4">ab</tspan></text>
+  <text x="582" y="315" class="text-base" font-weight="bold">_</text>
+
+  <!-- Mesh Currents i1, i2, i3 Loops -->
+  <!-- Mesh 1 Loop -->
+  <path d="M 335,210 A 25,25 0 1,1 305,200" class="stroke-main" marker-end="url(#mesh-arrow)" />
+  <text x="325" y="195" class="text-base"><tspan class="text-italic">i</tspan><tspan font-size="70%" dy="4">1</tspan></text>
+
+  <!-- Mesh 2 Loop -->
+  <path d="M 335,350 A 25,25 0 1,1 305,340" class="stroke-main" marker-end="url(#mesh-arrow)" />
+  <text x="325" y="340" class="text-base"><tspan class="text-italic">i</tspan><tspan font-size="70%" dy="4">2</tspan></text>
+
+  <!-- Mesh 3 Loop -->
+  <path d="M 480,290 A 22,22 0 1,1 460,275" class="stroke-main" marker-end="url(#mesh-arrow)" />
+  <text x="475" y="280" class="text-base"><tspan class="text-italic">i</tspan><tspan font-size="70%" dy="4">3</tspan></text>
+
+</svg>

@@ -1,0 +1,157 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Examination, Fall-2025",
+    "courseCode": "ACT327",
+    "courseTitle": "Financial and Managerial Accounting",
+    "sectionsAndTeachers": "Level: 3 Term: 1 Batch: 65",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "In making a short-term production decision, why is it important to distinguish between fixed and variable costs, and how do opportunity costs and sunk costs influence rational decision-making in this context?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Give an example of a transaction that would be recorded in the accrual basis but ignored in the cash basis at the same time. Why?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "'The Collins Limq' was started on October 1 by Collins. The following events and transactions occurred during the month of October:\nOctober 1 Collins invested Tk. 2,50,000 in cash and Equipment worth Tk. 1,00,000 in the business.\n4 Purchased Land for Tk. 50,000 in cash and Tk. 20,000 on account\n8 Incurred Rent expenses of Tk. 5,000 on account.\n11 Service performed for Tk. 90,000 & billed the customer for Tk. 7,000.\n12 Hired a Park manager at a salary of Tk. 40,000 per month, effective from November 1.\n17 Drawn Tk. 3,000 cash for personal use.\n30 Paid Tk. 1,500 for Rent incurred on October 8.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Demonstrate the above transactions by journalizing them.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Show the ledger account for Accounts Payable.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "At the end of its first month of operations, Maisha Answering Service has the following unadjusted trial balance.\nMAISHA ANSWERING SERVICE\nMay 31, 2025\nTrial Balance\nDebit (TK.) Credit (TK.)\nCash 50,000\nPrepaid Insurance 3,800\nAccount Receivable 7,500\nSupplies 14,000\nAccumulated Depreciation- Equipment 2,200\nEquipment 45,000\nUnearned Service Revenue 5,800\nAccount Payable 2,500\nMortgage Payable 45,000\nRent Expense 10,000\nOwner's Capital 66,000\nOwner's Drawings 4,000\nService Revenue 17,800\nSalaries and Wages Expense 3,500\nMiscellaneous Expense 1,500\nTotal 1,39,300 1,39,300\nOther Data:\n1. Equipment has 2-year life time with no salvage value.\n2. Supplies TK.5000 is on hand at the end of the month.\n3. Tk. 2,000 of unearned service revenue has been earned at the end of the month.\n4. The insurance policy is for 30 months.\n5. Rent expense accrued Tk. 2,000 but not paid yet.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Neptune Company manufactures basketballs. The company has a ball that sells for $25. At present, the ball is manufactured in a small plant that relies heavily on direct labor workers. Thus, variable expenses are high, totaling $15 per ball, of which 60% is direct labor cost. Last year, the company sold 30,000 of these balls, with the following results:\nSales (30,000 balls) $750,000\nVariable expenses 450,000\nContribution margin 300,000\nFixed expenses 210,000\nNet operating income $90,000",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Compute last year's break-even point in balls, Margin of Safety, and degree of operating leverage.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Due to an increase in labor rates, the company estimates that next year's variable expenses will increase by $3 per ball. If this change takes place and the selling price per ball remains constant at $25, what will be next year's CM ratio and the break-even point in balls?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "c",
+          "text": "Refer to the data in (b) above. If the expected change in variable expenses takes place, how many balls will have to be sold next year to earn the same net operating income, $90,000, as last year?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "d",
+          "text": "Refer to the original data. The company is discussing the construction of a new, automated manufacturing plant. The new plant would slash variable expenses per ball by 40%, but it would cause fixed expenses per year to double. If the new plant is built, what would be the company's New Contribution Margin Format Income Statement?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "The following selected account balances for the year ended December 31 are provided for ABC Company:\nSales TK 20,00,000\nFreight in 2,000\nFreight out 2,500\nPurchase discounts 10,000\nSales discounts 15,000\nPurchase returns & allowances 6,000\nSales returns & allowances 17,000\nClearing supplies (factory) 8,000\nDepreciation (factory equipment) 1,20,000\nPlant Managers' Salaries 40,000\nAdministrative salaries 45,000\nMaintenance factory 74,000\nDirect labor 8,40,000\nPurchases of raw materials 2,60,000\nDepreciation (office- 80%, Sales-20%) 50,000\nAdvertising expense 20,000\nInsurance, factory equipment 8,000\nRent expense (factory-75%) 90,000\nUtilities expense (Administrative-30%) 52,000\nSales commissions 35,000\nInventory balances at the beginning and end of the year were as follows:\nJanuary 1, 2023 December 31, 2023\nRaw materials Tk. 80,000 Tk. 20,000\nWork in process 30,000 20,000\nFinished goods 20,000 15,000",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "Build a schedule of cost of goods sold and an income statement for the year ended.",
+          "displayMath": null,
+          "marks": "7+3",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

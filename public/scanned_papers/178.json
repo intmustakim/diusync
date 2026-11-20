@@ -1,0 +1,62 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": null,
+    "examTitle": "Class Test",
+    "courseCode": "MAT101",
+    "courseTitle": "Mathematics I",
+    "sectionsAndTeachers": "Program: sm, Section: 69-A, Semester: Summer- 2025",
+    "time": "30 minutes",
+    "marks": null,
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1",
+          "subNum": "i",
+          "text": "If $R = \\{(1,2), (2,3), (1,3)\\}$, $S = \\{(4,7), (4,8), (5,9), (7,11)\\}$, $T = \\{(3,10), (-3,10), (5,26), (6,37)\\}$. Which relation is a function and why?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1",
+          "subNum": "ii",
+          "text": "Which Relation is an Injective, Surjective, and Bijective Function and why: a) Mapping from {2, -2, 3} to {1, 4, 5}, b) Mapping from {3, 4, 6} to {5, 6, 8}, c) Mapping from {4, 5, 7} to {2, 7, 8, 6}",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Three mapping diagrams showing relations between sets A and B."
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": null,
+          "text": "State the factor theorem .Find the roots of the equation $x^4 - 16x^3 + 86x^2 - 176x + 105 = 0$ By using remainder theorem.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": null,
+          "text": "Examine the Differentiability of the following function at the point $x = \\frac{\\pi}{2}$",
+          "displayMath": "f(x) = \\begin{cases} 1; x < 0 \\\\ 1 + \\sin x; 0 \\leq x < \\frac{\\pi}{2} \\\\ 2 + \\left(x - \\frac{\\pi}{2}\\right)^2; x \\geq \\frac{\\pi}{2} \\end{cases}",
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

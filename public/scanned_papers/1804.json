@@ -1,0 +1,217 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": null,
+    "examTitle": "Quiz 1, Fall-26",
+    "courseCode": "ENG 101",
+    "courseTitle": "Basic Functional English & English Spoken",
+    "sectionsAndTeachers": "Teacher: Abir Saha",
+    "time": null,
+    "marks": "15",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Part 1",
+          "subNum": null,
+          "text": "Fill in the Blanks",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "The names of the students are ______ and ______ ______.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "The student needs to double check ____________________ referencing style.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "One of the students wanted to ask the professor about ____________________ section.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Part 2",
+          "subNum": null,
+          "text": "Multiple Choice Questions Choose the correct letters: A, B, or C.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "What should be firstly included in the reflective journal? A. Topics he is going to talk about. B. Study aims for the module. C. Suggestions from others.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "The woman has got A. a lot of friends to help her. B. several books that may be useful. C. sufficient resources showing that she is a good technology user.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "6",
+          "subNum": null,
+          "text": "What was the man's biggest achievement in the past? A. He worked as a waiter in a restaurant. B. He got an offer to lead a team. C. He became a chairman of the Students Union.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Part 3",
+          "subNum": null,
+          "text": "Matching. Choose FOUR answers from the box. Box: A. define a problem, B. independent learning, C. develop study skills, D. gain confidence, E. find it difficult",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "7",
+          "subNum": null,
+          "text": "Writing an ____________________ essay:",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "8",
+          "subNum": null,
+          "text": "Taking exams: ____________________",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "9",
+          "subNum": null,
+          "text": "Taking ____________________ presentation notes:",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "Part 4",
+          "subNum": null,
+          "text": "Short Answer Questions",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "10",
+          "subNum": null,
+          "text": "Which section did she forget to ask the professor about?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "11",
+          "subNum": null,
+          "text": "What is the way for identifying and resolving the problem?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "12",
+          "subNum": "a",
+          "text": "In an assessment for a CSE course, CO2 is evaluated using three components: a Midterm Question 12, a Lab Task 18 and an Assignment 10 marks. If a student secures 5 marks in the Midterm question, 11 marks in the Lab Task, and 6 marks in the Assignment, calculate the student's overall attainment percentage for CO2. State whether CO2 is considered attained by this student according to standard OBE criteria.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "12",
+          "subNum": "b",
+          "text": "In a section of 40 students, 26 students achieved >50% in CO2. Calculate the course-level attainment percentage for CO2 and determine if the course meets the target threshold.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "13",
+          "subNum": null,
+          "text": "According to BAETE accreditation guidelines, a theory course requires a minimum of 750 minutes of formalized classroom instruction per credit per semester. If an academic department schedules each lecture session for 75 minutes, what is the absolute minimum number of classes required to conduct a 3 credit theory course? A) 25 classes B) 30 classes C) 33 classes D) 20 classes",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "14",
+          "subNum": null,
+          "text": "In Outcome-Based Education, an engineering faculty designs an assessment item to evaluate a student's commitment to professional ethics and adherence to data security guidelines during collaborative software development. Which level of the Affective Domain is primarily being targeted when a student consistently integrates these ethical values into their decision-making and acts according to them with mature professional integrity? A) Responding B) Valuing C) Organization D) Characterization",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

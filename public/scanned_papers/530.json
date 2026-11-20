@@ -1,0 +1,112 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Agricultural Sciences",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Midterm Examination-Summer 2026",
+    "courseCode": "0821-1201",
+    "courseTitle": "Principles of Agroforestry",
+    "sectionsAndTeachers": "Level and Term: 1-2, Section: A,B,C, Course Teacher Initials: DMM, MSJ, GJH",
+    "time": "1 hour and 30 minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": "Splitting any answer is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Briefly describe the concept of agroforestry with five (5) important benefits.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO1 C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "List down the characteristics of evergreen and deciduous forest in including their location in Bangladesh.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO1 C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Explain the 'sustainability' and 'adaptability' attributes in agroforestry system.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO1 C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "What is allelopathy and allelochemicals? How can you manage the effect of allelopathy in agroforestry systems?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO2 C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Classify agroforestry system based on 'nature of composition' and 'temporal sequence'. Explain which agroforestry system is much productive over the other system.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO1, PLO2 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Define alley cropping. Describe the benefits of alley cropping.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO2 C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Describe social forestry and conventional forestry. Write down the benefits of social forestry.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO2 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Write short notes on shelterbelt mentioning benefits of shelterbelts",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO2 C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "List down some important tree and crops species suitable for drought-prone, marshy and degraded lands, justifying your selection based on species compatibility.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO2 C2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

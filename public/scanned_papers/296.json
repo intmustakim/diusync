@@ -1,0 +1,147 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Final Examination Fall 2025",
+    "courseCode": "0231-111",
+    "courseTitle": "Communicative English",
+    "sectionsAndTeachers": "Level and Term: L-1, T-1; Section: 253 (A+B); Course Teacher Initials: MRS",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": "Splitting any answer is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Make use of the following idioms to make meaningful sentences.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO2, PLO10, C3",
+          "hasFigure": false,
+          "figureDescription": null,
+          "subQuestions": [
+            "i. Walk on eggshells",
+            "ii. Cut corners",
+            "iii. Leave no stone unturned",
+            "iv. Hit the nail on the head",
+            "v. Curiosity killed the cat"
+          ]
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "For each of the following words choose the correct synonym and antonym from the word bank. Word Bank: Scarce, Obscure, Antiquated, Kindness, Evident, Tender, Grudge, Excessive, Prejudiced, Unbiased",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO2, PLO10, C5",
+          "hasFigure": false,
+          "figureDescription": null,
+          "subQuestions": [
+            "i. Impartial",
+            "ii. Juvenile",
+            "iii. Lavish",
+            "iv. Malice",
+            "v. Obvious"
+          ]
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Transform the sentences as instructed based on function and degree.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO1, PLO10, C5",
+          "hasFigure": false,
+          "figureDescription": null,
+          "subQuestions": [
+            "i. The researcher discovered a new species of butterfly. (Change into an interrogative sentence)",
+            "ii. What an extraordinary achievement this is! (Change into a declarative sentence)",
+            "iii. This mountain is high. (Change into comparative degree)",
+            "iv. She is more diligent than most of her classmates. (Change into positive degree)",
+            "v. Mount Everest is the highest peak in the world. (Change into positive degree)"
+          ]
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Transform the sentences as instructed based on structure.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO1, PLO10, C5",
+          "hasFigure": false,
+          "figureDescription": null,
+          "subQuestions": [
+            "i. She studied hard and she passed the exam. (Change into a complex sentence)"
+          ]
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Transform the sentences as instructed based on structure (continued).",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null,
+          "subQuestions": [
+            "ii. Unless you hurry, you will miss the train. (Change into a compound sentence)",
+            "iii. The man who is standing at the gate is my uncle. (Change into a simple sentence)",
+            "iv. He was ill, but he attended the meeting. (Change into a complex sentence)",
+            "v. The teacher entered the class, and the students stood up. (Change into a simple sentence)"
+          ]
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Summarize the following passage: World peace has long been considered the ultimate goal of international relations, yet achieving it remains complex. Wars and conflicts often arise from competition over resources, ideological differences, and political power struggles. At the same time, globalization has created opportunities for cooperation through trade, cultural exchange, and shared institutions such as the United Nations. Efforts to promote peace include diplomacy, disarmament, and education that fosters tolerance and mutual respect. However, challenges such as terrorism, inequality, and climate change continue to threaten stability. Scholars argue that lasting peace requires not only the absence of war but also the presence of justice, equity, and sustainable development across nations.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO3, PLO12, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Paraphrase the following extract: \"Education is often described as the cornerstone of social progress. By equipping individuals with knowledge and skills, it empowers them to participate fully in civic life and the economy. However, unequal access to quality education continues to widen the gap between privileged and marginalized groups. Experts argue that inclusive policies and investment in public schooling are essential to ensure that education fulfills its role as a driver of equity and development\" (Global Education Report, 2024).",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO3, PLO12, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Define speaking. How to improve speaking skill?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO2, PLO10, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Develop a description of the picture with details.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO2, PLO10, C6",
+          "hasFigure": true,
+          "figureDescription": "A line drawing showing children playing in a park with trees, a slide, and a swing."
+        }
+      ]
+    }
+  ]
+}

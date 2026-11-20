@@ -1,0 +1,112 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Mid-Term Examination, Fall-2026",
+    "courseCode": "0533-111",
+    "courseTitle": "Physics",
+    "sectionsAndTeachers": "Section: A, B, C, D, R | Level-Term: L1-T1 | Teacher's Initial: MMR",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": "Answer all of them.",
+    "instructions": "Note: There are three sets of questions in total. Answer all of them. [The second rightmost column indicates the course outcomes (COs) with respective Bloom's level and the rightmost column indicates the allocated marks.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Describe how interference fringes are produced using biprism.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO-1 (C2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Explain seebeck effect.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO-1 (C2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Show that the difference between the two molar specific heats of a gas is equal to the molar gas constant.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-2 (C2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Illustrate the arrangement of a total radiation pyrometer and explain the function of each part.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-2 (C2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Estimate the phase difference of the interfering light waves at a point x units away from the center of the screen in Young's double-slit experiment.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-2 (C2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "An electronic device is specified to operate safely between $35^{\\circ}\\text{C}$ and $110^{\\circ}\\text{C}$. Its temperature-monitoring circuit displays temperature in Fahrenheit. Calculate the corresponding operating range in $^{\\circ}\\text{F}$. If the over-temperature alarm is set at $221^{\\circ}\\text{F}$, calculate the corresponding Celsius temperature and state whether the alarm threshold lies within the specified operating range.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-2 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "A photodetector array is placed on a screen in a Young's double-slit experiment. The wavelength of light is $600\\text{ nm}$, the slit separation is $0.30\\text{ mm}$, and the screen distance is $2.0\\text{ m}$. Calculate the number of complete bright fringes that can occur between $y = -25\\text{ mm}$ and $y = +25\\text{ mm}$, including the central bright fringe.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-2 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "In Newton's rings experiment, a lens with a radius of curvature $R = 0.95\\text{ m}$ and an unknown wavelength is used. The $8^{\\text{th}}$ dark ring has a radius of $2.25\\text{ mm}$. Calculate the wavelength of light. Also, if the diameter of the $6^{\\text{th}}$ bright ring is $3.40\\text{ mm}$, verify whether the calculated wavelength is consistent with this measurement.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-2 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "d",
+          "text": "A thermal conditioning system in a semiconductor laboratory is supplied with $0.65\\text{ kg}$ of ice at $-20^{\\circ}\\text{C}$. The ice is heated to saturated steam at $100^{\\circ}\\text{C}$. Calculate (i) the total heat required and (ii) the total entropy change during the complete process. ($S_{\\text{ice}} = 2.1\\text{ kJkg}^{-1}\\text{K}^{-1}$; $S_{\\text{w}} = 4.2\\text{ kJkg}^{-1}\\text{K}^{-1}$; $L_{\\text{f}} = 334\\text{ kJkg}^{-1}$; $L_{\\text{v}} = 2260\\text{ kJkg}^{-1}$)",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-2 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

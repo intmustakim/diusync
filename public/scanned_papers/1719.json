@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science and Engineering",
+    "examTitle": "Quiz-2, Fall 2026",
+    "courseCode": "ENG 102",
+    "courseTitle": "Writing and Comprehension",
+    "sectionsAndTeachers": "Level: 1 Term: 2 Batch: 72_K",
+    "time": "30 minutes",
+    "marks": "15",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Read the following sentences and identity if they are Simple, Complex, Compound or Compound-Complex.",
+          "displayMath": null,
+          "marks": "1 x 8 = 08",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "After the long meeting ended, the project manager sent out the minutes, but several team members had already left the building.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "The high-performance workstation with a dual-processor setup and 128 gigabytes of RAM handled the complex 3D rendering without any lag.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "If the user fails to provide the correct multi-factor authentication code, the account will be locked for thirty minutes.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "While the band played their final song, the crowd cheered loudly, and the lead singer threw his guitar pick into the audience.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "e",
+          "text": "While the autonomous vehicle was navigating the crowded city streets, the onboard sensors detected a pedestrian in the crosswalk.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "f",
+          "text": "Although the book on the dusty shelf looked boring at first glance, it held a story that changed the boy's life forever.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "g",
+          "text": "Neither the storm nor the power surge damaged the sensitive laboratory equipment in the basement.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "h",
+          "text": "Despite having an exam the very next day, they still decided to go to the concert.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Suppose you are the Head of the CSE Department of a private University. Write a memorandum to all the faculty members to call a meeting regarding the upcoming midterm exam.",
+          "displayMath": null,
+          "marks": "07",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

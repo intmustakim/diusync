@@ -1,0 +1,73 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Business & Entrepreneurship",
+    "department": "Department of Business Administration",
+    "examTitle": "Midterm Examination",
+    "semester": "Summer 2026",
+    "courseCode": "0411-115",
+    "courseTitle": "Principles of Accounting",
+    "sectionsAndTeachers": "Section: 72 (A, B, C, D, E, F, G, H); Teacher: DMSH/DMR/SK/RM",
+    "time": "1 Hour 30 minutes",
+    "marks": "25",
+    "answerAll": "Answer all the questions",
+    "instructions": "Question Set-A"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Explain the internal users of accounting data and interpret how accounting provides relevant data to these users.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CLO-1, L-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Can a business enter into a transaction in which only the left side of the basic accounting equation is affected? If so, illustrate with an example.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-1, L-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Interpret the importance of Going Concern Assumption in preparing financial statements and explain the consequences if this assumption is not valid.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-1, L-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Mr. Beta commenced business under the name Beta Trading on 1 May 2026. The following transactions occurred during the month of May 2026:\n\n| Date | Transactions |\n| :--- | :--- |\n| May 1 | Invested Tk. 1,500,000 cash in the business. |\n| May 5 | Opened a bank account in the name of the business and deposited Tk. 1,000,000. |\n| May 10 | Purchased inventory on credit from Karim Suppliers for Tk. 300,000. |\n| May 15 | Sold goods on account to Rafi Enterprise for Tk. 180,000. |\n| May 20 | Received Tk. 100,000 from Rafi Enterprise as partial settlement of the account. |\n| May 25 | Owner withdrew Tk. 40,000 cash for personal use. |\n| May 30 | Received Tk. 60,000 in advance from a customer for products to be provided next month. |\n\nRequirement: Apply the principles of double-entry accounting to\na) Prepare the necessary journal entries for all transactions of Beta Trading for the month of May 2026;\nb) Post the journal entries to the appropriate ledger accounts; and\nc) Prepare a Trial Balance as at May 31, 2026.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CLO-2, L-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Trix started his own consulting firm, Matrix Consulting, on April 1, 2026. On April 30, the balance sheet showed Cash Tk. 500,000, Accounts Receivable Tk. 1,500, Supplies Tk. 500, Equipment Tk. 6,000, Accounts Payable Tk. 4,000, and Owner's equity Tk. 504,000. During May, the following transactions occurred.\n\n| Date | Transactions |\n| :--- | :--- |\n| May-1 | Additional invested Tk. 1,000,000 cash in the business. |\n| May-5 | Purchased equipment costing Tk. 250,000; paid Tk. 100,000 cash and signed a note payable for the balance. |\n| May-7 | Performed services worth Tk. 10,000: Tk. 3,000 cash is received from clients, and the balance of Tk. 7,000 is billed to clients on account. |\n| May-9 | Paid rent for 12 months in advance Tk. 60,000. |\n| May-13 | Performed service for cash Tk. 180,000 |\n| May-15 | Made service on account Tk. 200,000. |\n| May-17 | Collected Tk. 120,000 from clients. |\n| May-19 | Received a bank loan of Tk. 400,000. |\n| May-23 | Received Tk. 90,000 in advance from clients for future services. |\n| May-29 | Collected Tk. 1,200 of accounts receivable. |\n\nRequirement: Analyze the effects of business transactions on the accounting equation.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CLO-3, L-4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

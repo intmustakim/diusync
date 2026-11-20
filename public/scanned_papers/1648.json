@@ -1,0 +1,82 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Information Technology & Management",
+    "examTitle": "Midterm Examination, Spring-2026",
+    "courseCode": "ITM202",
+    "courseTitle": "Human Resources Management",
+    "sectionsAndTeachers": "Level: , Term: , Section: A, Instructor: DAR",
+    "time": "1.30 Hours",
+    "marks": "25",
+    "answerAll": "Answer all the Questions.",
+    "instructions": "A) Answer all the Questions. [at right side the allocated marks and corresponding course outcomes are indicated] B) During the exam you are not allowed to leave the exam hall to have water or restroom, but if you finish early, you may leave the hall submitting the script. C) Do not keep your mobile phone or digital watch in your bag during the exam and keep all your belongings in a secure place. D) Be respectful to the Exam ethics. Use own Stationary."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "What is Human Resource Management and why is it important for organizations?",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO-1 L-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "What defines knowledge workers in an organization, and what makes them pivotal contributors to the organization's success and competitiveness?",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO-1 L-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Explain how can fostering workforce diversity enhance organizational innovation, productivity, and adaptability in today's global business environment?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3 L-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "\"Grameenphone\" customer service team reports high turnover due to monotonous tasks (e.g., processing transactions, routine queries). Surveys reveal employees feel undervalued and disengaged. The HR Director wants to implement job enrichment but worries about increased training costs and resistance to change. Question: a) Plan a job enrichment process for the customer service team using Herzberg's Two-Factor Theory.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2 L-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "\"A retail company is expanding quickly, but their job descriptions for store managers are outdated. Managers now handle tasks like online order systems and social media promotions, which were not part of their original roles. Employees are confused about their responsibilities.\" Question: a. Why might traditional job analysis methods (like written questionnaires) not work well here? b. Choose two simple ways HR could update job descriptions to keep up with changing tasks. Explain your ideas.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2 L-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "\"YELLOW\"- a popular clothing retailer, experiences drastic seasonal demand fluctuations. During festival seasons (e.g., Eid, Puja, Pahela Baishak), sales triple, requiring 50% more staff in stores and warehouses. However, during off-peak months, labor costs strain profits due to overstaffing.\" Question: a. In this situation how they will be managed to control the labour supply. Please explain in light of HRM practice.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2 L-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

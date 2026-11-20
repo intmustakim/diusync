@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Midterm Examination Fall 2025",
+    "courseCode": "0512-1205",
+    "courseTitle": "Animal Reproduction and Embryology",
+    "sectionsAndTeachers": "Level: L-1, T-2 | Section - 252 (A+B) | Course Teacher Initials: KMH & DMI",
+    "time": "1 Hour 30 Minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": "Splitting any answer is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define animal reproduction and embryology. Explain the relationship of animal reproduction with genetics.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Demonstrate the types of reproduction in various species of animals.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Explain the key stages of embryonic development. Elucidate the factors influencing animal reproduction.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO2, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Elaborate the adaptive mechanism for reproductive success in animals.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO1, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Briefly discuss the male reproductive system of cattle.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO1, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Explain the female reproductive system of cattle with diagram.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO1, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": "Requires diagram"
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Discuss the male reproductive system of sheep.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO1, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Elaborate the female reproductive system of goat with diagram.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO1, PLO2, C5",
+          "hasFigure": false,
+          "figureDescription": "Requires diagram"
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Elucidate the male reproductive system of goat.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO1, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Discuss the role of Biotechnology in animal reproduction.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO2, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

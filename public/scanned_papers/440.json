@@ -1,0 +1,117 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science and Engineering",
+    "examTitle": "Final Examination, Summer 2025",
+    "courseCode": "CSE333",
+    "courseTitle": "Software Engineering",
+    "sectionsAndTeachers": "Level: 3, Term: 3",
+    "time": "2:00 Hrs.",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Construct the Class Diagram for the Smart Home Automation System (SHAS). The diagram should include classes for User, Device (which can be a Sensor or an Actuator), CentralHub, Routine, and Alert. Clearly show the attributes for each class and the relationships between them.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Construct a Business Process Model (BPM) for a User setting up an automated routine in the Smart Home Automation System (SHAS). The BPM should depict the step-by-step flow from the user opening the app, selecting a trigger (e.g., time, sensor value), choosing an action (e.g., turn on a light), and saving the routine. Use appropriate BPMN elements such as events, gateways, and tasks to illustrate the process clearly.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "A company has a social media management tool that is facing multiple issues. First, users are reporting a bug where scheduled posts fail to publish at the correct time. Second, the company needs to integrate with a new social media platform that was not available when the tool was first developed (Adaptive). Third, the user interface feels outdated and cumbersome to use, prompting a desire for a redesign. Finally, the team wants to standardize the code to prevent future errors and make it easier for new developers to understand. Select a comprehensive maintenance plan that addresses all four of these issues. Prioritize the tasks and explain the rationale behind the prioritization.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Using Boundary Value Analysis (BVA), identify the minimum set of test cases to validate the rental duration.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Using Boundary Value Analysis (BVA), determine the critical test cases for the customer's age eligibility.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "Using Equivalence Partitioning (EP), classify the valid and invalid partitions for the rental duration discount.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "d",
+          "text": "Test Cases for Driver's License What are the edge cases using Boundary Value Analysis (BVA) if the system checks the expiration date of a driver's license, considering that the license is valid up to and including the expiration date?",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "A software firm is developing a new mobile banking application. The project size is 200 KLOC. The firm has two potential modes for the project: Organic or Embedded. (i) Calculate the Effort (in person-months) for both modes. (ii) Compare why the estimated Effort differs between these two modes.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "A financial software company is launching an AI-based credit scoring system. Internal testing reveals that the system may exhibit bias, disproportionately denying loans to certain demographic groups. The management team decides to proceed with the product launch, arguing that the system is more accurate on average than the existing manual process. (i) As an SQA lead, what testing strategies would you implement to ensure fairness and ethical standards in the AI model? (ii) As a software engineer, what strategies would you implement to ensure the software is transparent and accountable, especially in critical decision-making processes like loan approvals?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

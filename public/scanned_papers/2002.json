@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Midterm Examination, Fall-2026",
+    "courseCode": "0531-121",
+    "courseTitle": "Chemistry",
+    "sectionsAndTeachers": "Section: A, B, C, D, E, F | Level-Term: L1-T2 | Teacher's Initial: AAA, SRA",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": "Answer all the questions. Please do not split answers.",
+    "instructions": "The figures in the right margin indicate the full marks and corresponding course outcomes."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1",
+          "subNum": null,
+          "text": "Define ionization energy. Discuss the exemption from regular pattern regarding the periodic changes in ionization energy of Mg & Al, P & S.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-1, C(2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1",
+          "subNum": "Or",
+          "text": "Define electron affinity and electronegativity. Discuss the basic differences between these two and similarities in their periodical changes.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "a",
+          "text": "Derive the Rhydberg's equation.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-1, C(1)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "b",
+          "text": "Define Isotope and Isobar with examples.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO-1, C(3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": "a",
+          "text": "The maximum wavelength of a spectral series of H atom is $6563 \\text{ \\AA}$. Determine the series does the spectral line belong to?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO-2, C(3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": "b",
+          "text": "Calculate the number of photons will be required to obtain $1.0 \\text{ J}$ energy from a radiation of $400 \\text{ nm}$ wavelength.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-2, C(3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4",
+          "subNum": null,
+          "text": "Define the metallic bond. Explain the properties of metal.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-3, C(2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4",
+          "subNum": "Or",
+          "text": "Define covalent bond. State some of its examples. Discuss the differences between sigma bond & pi bond.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q5",
+          "subNum": "a",
+          "text": "Define Ionic Bond. Name the bonds a water molecule can have.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO-3, C(1)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q5",
+          "subNum": "b",
+          "text": "Given, there are two isomers of an organic compound having different H-bonds. Explain the H-bonds present in O-nitrophenol & P-nitrophenol.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-3, C(2)",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

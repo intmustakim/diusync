@@ -1,0 +1,107 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Examination, Summer 2026",
+    "courseCode": "CSE 315",
+    "courseTitle": "Software Engineering",
+    "sectionsAndTeachers": "Level: 3 Term: 1 Batch: 66",
+    "time": "02:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "A university online course registration system validates a student's registration request based on the following rules:\n• A student can register only if the completed credit hours are between 40 and 140 credits.\n• A student can register for maximum 6 courses and minimum 2 courses in a semester.\n• If any input violates these conditions, the system rejects the registration request.\nBased on the scenario answer the following:\nAnalyze the given registration requirements and design an appropriate set of Boundary Value Analysis (BVA) test cases. Identify the boundary values for each input and determine whether each test case should be accepted or rejected.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Consider the following program:\nvoid loanApproval(int income, int credit_score, int existing_loan)\n{\n  if (income >= 50000)\n  {\n    if (credit_score >= 700)\n    {\n      if (existing_loan == 0)\n        status = \"Loan Approved\";\n      else\n        status = \"Manual Review\";\n    }\n    else\n    {\n      status = \"Manual Review\";\n    }\n  }\n  else\n  {\n    if (credit_score >= 750 && existing_loan == 0)\n      status = \"Manual Review\";\n    else\n      status = \"Loan Rejected\";\n  }\n}\nAnalyze the control flow of the given program and design a White Box test suite that achieves complete path coverage. Determine suitable input values and explain which execution path is covered by each test case.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "NVIDIA develops and supplies high-performance GPUs for AI research and enterprise computing. Customers such as universities, research laboratories, and technology companies can place GPU order through NVIDIA's ordering system. The order consists of an order id and customer_id and approval status, shipment status. After an order is received, a Sales Manager reviews the request and verifies product availability. If the requested GPUs are available, the order is approved and sent to the deployment team. The deployment team prepares the GPUs for shipment and configures the required software drivers before delivery. Then the deployment team marks the order as ready for shipment. To inform customers about important updates, the system uses a Notification interface. Instead of the Order class sending notifications directly, it interacts with the Notification interface. Different notification methods such as EmailNotification and SMSNotification implement this interface, allowing NVIDIA to notify customers through different communication channels without changing the order management system. Based on the scenario answer the following:\nApply UML class diagram principles to construct a class diagram for the given scenario.\n• Identify appropriate classes, relationships, and multiplicities\n• Define suitable attributes for each class.\n• Include relevant methods where necessary.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Apply BPMN modeling concepts to develop a BPMN diagram for the given scenario. Demonstrate how the whole process interacts with every participant in a systematic manner.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "A university has been using a Library Management System for the last 10 years. The system requires major upgrades, including RFID-based book tracking, cloud migration, and integration with a national digital library. The existing software is poorly documented, and significant modifications are required before implementing these new features.\nThe software company is considering two development approaches for this project:\nProject A: Upgrade the existing system by modifying 20 KLOC of code. The project will be handled by an experienced team, and the requirements are well understood.\nProject B: Redevelop the system as a 90 KLOC cloud-based solution integrated with embedded RFID used in self-service kiosks. The project involves strict hardware constraints, high reliability, and complex integration.\nBased on the scenario answer the following:\nDetermine the most appropriate software maintenance process model for the upgrade of the existing system. Justify your answers.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Select the appropriate COCOMO development mode for Project A and Project B based on the given project characteristics. Explain the factors influencing your selection. Then calculate the estimated development effort for both projects using the Basic COCOMO model.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Describe why the QA team should independently evaluate the EyeVision system before its public release.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Briefly describe some ethical concerns that may arise from collecting users' eye images in the EyeVision application.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

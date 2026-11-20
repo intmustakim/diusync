@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Mid Term Examination-Spring 2026",
+    "courseCode": "08192103",
+    "courseTitle": "Fundamental of Plant Pathology",
+    "sectionsAndTeachers": "Level and Term: 2-1, Section: A&B, Course Teacher Initials: MMA & TTR",
+    "time": "1 hour and 30 minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": "Give diagram where necessary; Splitting any answer is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define plant pathology and plant disease?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Classify plant disease based on spread.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Define Fungi.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Outline the characteristics of fungi.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "State the Major Characteristics of Ascomycotina fungi.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Draw, lebel and describe the development process of ascus and ascospore.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "State the Major Characteristics of Zygomycotina fungi.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO1, PLO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Stare the Economic importance of Zygomycotina fungi.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO1, PLO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Define Pathogen.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CLO1, PLO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Define Koch's postulates and describe the events of Koch's postulates.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO2, PLO2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

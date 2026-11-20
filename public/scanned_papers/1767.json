@@ -1,0 +1,82 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": "Department of Computer Science",
+    "examTitle": "Lab Evaluation 02",
+    "courseCode": null,
+    "courseTitle": "Data Structure and Algorithm lab",
+    "sectionsAndTeachers": null,
+    "time": null,
+    "marks": "10",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Program Title:",
+          "subNum": null,
+          "text": "Project ID Maintenance System",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Scenario:",
+          "subNum": null,
+          "text": "The Department of Computer Science maintains a dynamic list of active project IDs assigned to students for their final-year research projects. These project IDs are stored using a singly linked list, as the number of projects may frequently change throughout the semester. Sometimes, projects get cancelled, merged, or reassigned, so the department needs a program that can delete a project ID from the list based on its position.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Task:",
+          "subNum": null,
+          "text": "Write a program that performs the following operations using python",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Instructions:",
+          "subNum": null,
+          "text": "1. Accepts the number of currently assigned project IDs.\n2. Accepts each project ID from the user and stores them in a singly linked list.\n3. Accepts the position (1-based index) of the project ID that needs to be removed.\n4. Deletes the project ID at the specified position from the list.\n5. Displays the updated list of project IDs after deletion.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Sample Input",
+          "subNum": null,
+          "text": "Enter the number of active project IDs: 5\nEnter project ID 1: P101\nEnter project ID 2: P205\nEnter project ID 3: P309\nEnter project ID 4: P412\nEnter project ID 5: P518\nEnter the position of the project ID to delete: 3",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Sample Output",
+          "subNum": null,
+          "text": "Updated list of project IDs:\nP101 -> P205 -> P412 -> P518",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

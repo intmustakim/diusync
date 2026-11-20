@@ -1,0 +1,123 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computing and Information System (CIS)",
+    "examTitle": "Final Examination, Spring-2025",
+    "courseCode": "AOL101",
+    "courseTitle": "Art of Living",
+    "sectionsAndTeachers": "Level: 3 Term: 1",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "text": "You joined a tech firm where new hires are unclear about the company's values and struggle with digital tools. Miscommunication often leads to delays and frustration among departments.",
+          "subQuestions": [
+            {
+              "subNum": "a",
+              "text": "What are three key components of a strong organizational culture that you would introduce to guide new employees?",
+              "marks": "3",
+              "clo": "CO1"
+            },
+            {
+              "subNum": "b",
+              "text": "How can digital literacy training help reduce miscommunication in the workplace?",
+              "marks": "3",
+              "clo": "CO1"
+            },
+            {
+              "subNum": "c",
+              "text": "Propose two initiatives to foster a culture that supports both values and digital media competence.",
+              "marks": "4",
+              "clo": "CO1"
+            }
+          ]
+        },
+        {
+          "mainNum": "2",
+          "text": "A few junior employees at your company have been experimenting with social media campaigns. One post, although creative, revealed sensitive project information. Meanwhile, other employees feel discouraged to share their innovative ideas.",
+          "subQuestions": [
+            {
+              "subNum": "a",
+              "text": "What are two ethical concerns raised by the social media incident, and how would you address them?",
+              "marks": "3",
+              "clo": "CO2"
+            },
+            {
+              "subNum": "b",
+              "text": "Define social entrepreneurship and explain how it can be applied within a tech organization.",
+              "marks": "3",
+              "clo": "CO2"
+            },
+            {
+              "subNum": "c",
+              "text": "How would you create a safe space for encouraging innovation while ensuring digital ethics are maintained?",
+              "marks": "4",
+              "clo": "CO2"
+            }
+          ]
+        },
+        {
+          "mainNum": "3",
+          "text": "You're preparing a virtual presentation on a new project management tool that will replace the current system. Most employees are resistant to change and skeptical of the new platform.",
+          "subQuestions": [
+            {
+              "subNum": "a",
+              "text": "List three key presentation techniques you would use to win employee trust during the virtual session.",
+              "marks": "3",
+              "clo": "CO3"
+            },
+            {
+              "subNum": "b",
+              "text": "How does understanding neuroplasticity help you lead employees through change?",
+              "marks": "3",
+              "clo": "CO3"
+            },
+            {
+              "subNum": "c",
+              "text": "Suggest two strategies to support staff in adapting to new technologies over time.",
+              "marks": "4",
+              "clo": "CO3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "4",
+          "text": "Tensions have risen between software developers and support staff due to workload imbalance and data sharing issues. An employee was also found using customer data for personal projects.",
+          "subQuestions": [
+            {
+              "subNum": "a",
+              "text": "Identify two interpersonal communication techniques you would use to mediate the team conflict.",
+              "marks": "3",
+              "clo": "CO4"
+            },
+            {
+              "subNum": "b",
+              "text": "What ethical principles are violated when using client data unethically?",
+              "marks": "3",
+              "clo": "CO4"
+            },
+            {
+              "subNum": "c",
+              "text": "Propose a long-term ethical policy to protect customer data and promote teamwork across departments.",
+              "marks": "4",
+              "clo": "CO4"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

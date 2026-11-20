@@ -1,0 +1,47 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Quiz-1",
+    "courseCode": "CSE121",
+    "courseTitle": "Electrical Circuit",
+    "sectionsAndTeachers": "Section: 70_M",
+    "time": "Not specified",
+    "marks": "Not specified",
+    "answerAll": "Not specified",
+    "instructions": "Not specified"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Find the equivalent resistance at terminals a-b",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "A circuit diagram showing a network of resistors: 10 Ω, 40 Ω, 20 Ω, 30 Ω, 5 Ω, and 50 Ω connected between terminals a and b."
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "In the circuit obtain v1, v2, v3.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "A circuit diagram showing voltage sources and nodes with labels 40 V, -50 V, +20 V, 30 V, v1, v2, and v3."
+        }
+      ]
+    }
+  ]
+}

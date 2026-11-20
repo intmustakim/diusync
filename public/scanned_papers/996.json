@@ -1,0 +1,72 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Fall 2025",
+    "courseCode": "SE 232",
+    "courseTitle": "Operating System & System Program",
+    "sectionsAndTeachers": "Sections & Teachers: 42, IS(A-C), FJT(D,E,K), SBM(F,G), RBG(H,I), PS(J)",
+    "time": "1 Hour 30 Mins",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Describe the system structure and the mechanism type of the above operating system mentioning the scenarios.",
+          "displayMath": null,
+          "marks": "3+3",
+          "clo": "CLO-1 Level-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "State the scheduling queues of the process.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-1 Level-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Demonstrate the concept of a model where the multiple user thread mapped to fewer kernel threads.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Apply the Round Robin algorithm to find the average waiting time where quantum value, Q=2. The table is as follows: | PID | Arrival Time | Burst Time | |---|---|---| | P1 | 0 | 4 | | P2 | 3 | 1 | | P3 | 2 | 2 | | P4 | 1 | 5 | | P5 | 6 | 3 | | P6 | 4 | 6 |",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": true,
+          "figureDescription": "A table containing PID, Arrival Time, and Burst Time for processes P1 through P6."
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Suppose the quantum value Q is set very large, Apply the scheduling algorithm to find the average waiting time which it begins to resemble under this condition mentioning its effect on the short processes. Compare the performance of these two algorithms.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Business & Entrepreneurship",
+    "department": "Department of Accounting",
+    "examTitle": "Final term",
+    "courseCode": "0413-102",
+    "courseTitle": "Principles of Management",
+    "sectionsAndTeachers": "Section: 5A, Teacher's Name: Md. Ahmadul Kabir Akon",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": "Trimester: Summer-2026"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Explain how goal-setting theory works. How is goal setting different form simply asking a worker to \"do your best\"?",
+          "displayMath": null,
+          "marks": "5+5",
+          "clo": "CLO 1 level 2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Evaluate Alderfer's ERG Theory of Motivation by examining the three types of needs. and assess how each need influences employee motivation.",
+          "displayMath": null,
+          "marks": "5+5",
+          "clo": "CLO 3 Level 5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "A company is facing strong competition and declining sales. Which strategic analysis tool would you use to assess the situation? Evaluate the differences between programmed and nonprogrammed decisions to determine their appropriate application in this situation.",
+          "displayMath": null,
+          "marks": "2+3",
+          "clo": "CLO: 3 Level: 5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Answer to the following short questions.",
+          "displayMath": null,
+          "marks": "5X3=15",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "A",
+          "text": "Articulate the basic elements of organizing of a company according to R.W. Griffin. How do establishing reporting relationships in an organization?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2, Level 4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "B",
+          "text": "A company is experiencing decision-making delays because all decisions are centralized with the manager. Evaluate the role of delegation of authority in improving organizational efficiency and justify three actions the manager should take to distribute authority effectively.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2, Level 5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "C",
+          "text": "A manager is unwilling to delegate his authority because of lack of trust in employees and fear of losing control. Evaluate the barriers to effective Delegation of Authority (DoA) and justify appropriate measures the manager can take to overcome them.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2, Level 5",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

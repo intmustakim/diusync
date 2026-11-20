@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Final Examination Summer 2026",
+    "courseCode": "0512-1205",
+    "courseTitle": "Animal Reproduction and Embryology",
+    "sectionsAndTeachers": "Level and Term: L1, T2; Section: 261-A; Course Teacher Initials: AR",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer the Following Questions:",
+    "instructions": "The figures in the right margin indicate the full marks and corresponding course outcomes."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "What are the indicators of puberty in male and female farm animals? Explain how factors such as age, nutrition, breed, and environment can affect the onset of puberty.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO1, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Explain the phases of the estrous cycle. Analyze why accurate estrus detection is important in an artificial breeding program.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO1, PLO1, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "What is the breeding season? Discuss how hormones such as testosterone, estrogen, and progesterone influence sexual behavior in farm animals.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO3, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Identify the structure of sperm with a suitable figure. Analyze the major differences between estrous and menstrual cycles.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO1, PLO1, C3",
+          "hasFigure": true,
+          "figureDescription": "Structure of sperm"
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "What is fertilization? Elaborate on the major events that occur when a sperm fuses with an ovum to form a zygote.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO3, PLO1, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Analyze how polyspermy is prevented in animals and explain why this mechanism is essential for normal embryonic development.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO3, PLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "What is reproductive disease? Describe the causes, signs, transmission, and prevention of Leptospirosis and Brucellosis in farm animals.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO3, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "What is reproductive failure? Evaluate the recommended practices that can be adopted to improve fertility in the herd.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO3, PLO2, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "What is reproductive efficiency? Explain how reproductive efficiency can be measured using important reproductive parameters in farm animals.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO2, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Analyze the factors responsible for efficient reproduction and evaluate the economic importance of reproductive efficiency.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO2, PLO2, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

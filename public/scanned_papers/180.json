@@ -1,0 +1,84 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": null,
+    "examTitle": null,
+    "courseCode": null,
+    "courseTitle": null,
+    "sectionsAndTeachers": null,
+    "time": null,
+    "marks": null,
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "The university administrator wants to generate a report that lists the names of all students enrolled in a course called \"Database Systems.\" Which abstraction level and approach would they use?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null,
+          "options": [
+            "a. View Level: The report involves querying multiple tables to fetch and display student names, which happens at the view level.",
+            "b. Logical Level: Define the relationships between the tables and check for the schema design.",
+            "c. Physical Level: Access the file system where the course data is stored directly.",
+            "d. Logical Level: Write SQL queries to update the Students table for each enrollment."
+          ]
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "The database administrator wants create a table course where he has to define attribute, data types, constraints and give a relationship with other tables. Which abstraction level and approach would they use?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "A company is developing a ticket booking system for a theater. The system should handle user interactions, business logic (e.g., availability checks, pricing), and database operations efficiently. Which statement best describes the advantages of using a three-tier architecture over a two-tier architecture for this system?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null,
+          "options": [
+            "a) In a three-tier architecture, the application logic is embedded in the database, making it faster for small-scale applications.",
+            "b) In a three-tier architecture, the business logic is separated into an application layer, improving scalability and enabling support for multiple clients.",
+            "c) In a two-tier architecture, the presentation and database layers are separated, allowing more modular development.",
+            "d) In a three-tier architecture, users directly access the database, eliminating the need for an application server."
+          ]
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Differentiate between file processing system and database management system based on consistency, redundancy and atomicity problems with examples.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "Define relational database with examples.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

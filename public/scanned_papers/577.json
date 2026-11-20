@@ -1,0 +1,117 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computing and Information System",
+    "examTitle": "Final Examination, Spring-2026",
+    "courseCode": "CIS122",
+    "courseTitle": "Data Structure",
+    "sectionsAndTeachers": "Level: 1 Term: 2",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Construct a flowchart to demonstrate the process of merging two sorted arrays into a single sorted array.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Explain the conditions of stack overflow and stack underflow, and demonstrate how these conditions can be handled in a program.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Design a flowchart to illustrate the DEQUEUE operation in a queue.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "Apply the binary search algorithm to determine whether the value $x = 35$ exists in the sorted array $A[9] = \\{122, 112, 102, 84, 79, 57, 30, 21, 18\\}$, and show the step-by-step process.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "e",
+          "text": "Develop pseudocode to insert the value 150 immediately after the node containing 76 in the given linked list (refer to Figure 01).",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO2",
+          "hasFigure": true,
+          "figureDescription": "Figure 01: One way single linked list showing nodes with values 08, 15, 23, 76, 44"
+        },
+        {
+          "mainNum": "1",
+          "subNum": "f",
+          "text": "Explain the following terms with reference to Figure 02: I. Branching Factor, II. Sibling, III. Ancestor, IV. Height of a tree",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO2",
+          "hasFigure": true,
+          "figureDescription": "Figure 02: Tree structure with nodes labeled 1 through 8"
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "\"Six distinct positive integers, represented by the symbols L, I, A, P, D, and E, are randomly selected from the range 15 to 100 (inclusive). The values of the first, second, fifth, and sixth symbols are 18, 87, 47, and 29, respectively. Note that only four of the numbers are less than 50.\" Based on this information, apply the Huffman coding algorithm to construct the Huffman tree for the given symbols and determine the Huffman codes for the message 'APPLIED AI'.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Calculate the minimum travel cost among the historical places shown in Figure 03 and analyze the process of determining the minimum travel cost.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "Figure 03: Different historical places with their corresponding traveling costs."
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "From Figure 03, prove that the sum of all the vertex degrees is equal to twice the number of edges.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "Figure 03: Different historical places with their corresponding traveling costs."
+        }
+      ]
+    }
+  ]
+}

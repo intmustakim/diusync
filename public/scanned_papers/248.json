@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Agricultural Sciences",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Final Examination, Spring 2026",
+    "courseCode": "0814-1205",
+    "courseTitle": "Agricultural Chemistry I (Fertilizers, Agro Chemicals and Environmental Chemistry)",
+    "sectionsAndTeachers": "Section: 252 All, Level-Term: L1-T2, Teacher's Initial: MSA",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": "Split answering is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define waste. Analyze the different types of waste based on their classification and explain how proper waste management practices can be applied in your environment.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "PLO1 CLO6 C1 C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "List and briefly explain the main sources of hazardous waste.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "PLO2 CLO6 C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Analyze the full process of biogas production. Highlight its composition, the role of microorganisms, and the steps involved in processing biogas.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO1 CLO6 C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Define bioenergy. Explain the biomass-to-bioenergy conversion process.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO3 CLO6 C1 C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Define environment and environmental chemistry. Explain the four segments of the environment.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO2 CLO5 C1 C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "What are pollutants? Explain their types in simple words.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO4 CLO5 C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Define air pollution. Discuss the greenhouse effect.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO4 CLO5 C1 C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Imagine the water you use at home is dirty and full of waste. You need to clean it so your family can use it safely. Describe step by step how you would treat this domestic water to remove solids, organic matter, phosphates, and harmful germs.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO4 CLO5 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Draw and label the schematic diagrams of a spectrophotometer, flame emission spectrometer, and atomic absorption spectrophotometer.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "PLO4 CLO4 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Imagine you have a biogas plant at home. How would you safely and usefully use the leftover effluent?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "PLO5 CLO6 C6",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

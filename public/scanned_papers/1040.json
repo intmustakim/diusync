@@ -1,0 +1,107 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Final Examination, Fall - 2025",
+    "courseCode": "0715-121",
+    "courseTitle": "Basic Mechanical Engineering",
+    "sectionsAndTeachers": "Section: A, B, C, D, E, F | Level-Term: L1-T2 | Teacher's Initial: RT",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "All questions are compulsory",
+    "instructions": "[Notes: All questions are compulsory]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Differentiate the benefits and drawbacks of window type and split type air conditioning system with the help of schematic diagram",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO-3 (C4)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "On a certain day, the dry and wet bulb temperatures are measured $35^{\\circ}C$ and $25^{\\circ}C$ respectively. Using Psychrometric Chart, Determine: i. The relative humidity ii. The humidity ratio iii. The dew point temperature of air",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-3 (C2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Compare 4 stroke SI & CI engine with the help of (i) the Actual Indicator Diagram and (ii) TS Diagram.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO-1 (C2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "A six cylinder two stroke engine with a compression ratio $r = 10$ produces a torque of $1200\\text{ Nm}$ at a speed of $1500\\text{ rpm}$. It has a bore (d) of $150\\text{ mm}$ and stroke (L) of $180\\text{ mm}$. Determine: i. The displacement volume and clearance volume of one cylinder ii. The engine brake work (Power), and mean piston speed",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-1 (C2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Discuss the working principle of an engine cooling system with a schematic diagram",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-1 (C1)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "In a Diesel cycle, Compression begins at $0.15\\text{ MPa}$, $35^{\\circ}C$. The heat added is $1.95\\text{ MJ/kg}$ and the compression ratio is $18$. Determine: i. The maximum temperature in the cycle ii. Work done per kg of air iii. The cycle efficiency iv. The temperature at the end of the isentropic expansion v. The cut-off ratio vi. The MEP of the cycle ($C_p$ and $C_v$ of air are $1.005$ and $0.718\\text{ kJ/kg.K}$ repectively, and the Gas Constant of air, $R = 287\\text{ J/kg.K}$)",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO-1 (C2)",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Draw (i) the schematic diagram, and (ii) T-S diagram of an ideal vapor compression refrigeration system with proper identification and thermodynamic processes",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO-3 (C2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "A simple vapor compression refrigeration cycle uses refrigerant- 134a as the working fluid and operates between $0.2\\text{ MPa}$ and $1.2\\text{ MPa}$. If the mass flow rate of the refrigerant is $0.06\\text{ kg/s}$, Compute: i. The rate of heat removal from the refrigerated space ii. The power input to the compressor iii. The rate of heat rejection to the environment, and iv. The COP of the refrigerant",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-3 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Spring 2026",
+    "courseCode": "SE-225",
+    "courseTitle": "Data Communication and Computer Networking",
+    "sectionsAndTeachers": "Sections & Teachers: (A-J) KBB, RT, AMR, MH, HBM",
+    "time": "1 Hour 30 Mins",
+    "marks": "25",
+    "answerAll": "Answer ALL Question",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Investigate the scenario to identify the most suitable network topology for this setup & justify your choice by explaining how this topology meets the agency's needs.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-1 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "If the agency decides to add 20 more minor outposts to this network with a limited budget, apply your knowledge to modify the topology to balance the new cost constraints while maintaining high reliability for the original 6 centers.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-1 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Calculate the attenuation per kilometer (in dB/km) of the fiber link",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-2 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "Compute the total latency (in seconds) for transmitting that frame",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-2 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "As the network engineer, discuss which type of guided transmission medium should be used for each of the departments mentioned in the scenario.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO-2 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "The London branch needs a high-speed backup link to a Disaster Recovery Center located on another skyscraper 5 km away. Laying a physical cable through the busy city streets is impossible. Explain which transmission media helps to meet this requirement & discuss advantages and disadvantages of this medium compared to wired methods.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-2 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Determine the specific framing mechanism required to ensure the receiver can correctly distinguish the data from the frame delimiters & identify the final transmitted bit pattern of the following bit stream: 00111111011111001",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "If a Fixed-Sized Framing method were used instead (e.g., every frame is exactly 40 bits), and the payload was only 23 bits, determine how many bits of padding would be required?",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "When a frame 1011001 is sent across the link, it is received as 1110011 at the destination. Capture the type of error that occurred and identify an appropriate error correction method that can be used to detect and correct this error.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

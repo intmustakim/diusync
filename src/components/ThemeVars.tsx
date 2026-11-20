@@ -1,11 +1,16 @@
 "use client";
 
 import { useSiteConfig } from "@/lib/db";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 /** Applies the admin-managed theme values from Firebase as CSS variables. */
 export function ThemeVars() {
   const { config } = useSiteConfig();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     const href = config.branding.faviconUrl;
@@ -19,25 +24,41 @@ export function ThemeVars() {
     link.href = href;
   }, [config.branding.faviconUrl]);
 
-  if (!config.theme || !config.theme.light || !config.theme.dark) return null;
+  if (!mounted || !config.theme || !config.theme.light || !config.theme.dark) return null;
 
   const { light, dark, radius } = config.theme;
 
-  const buildVars = (modeObj: Record<string, string>) => {
+  const isLegacy = (v: string) => {
+    return !v || !v.trim() || v.includes("oklch");
+  };
+
+  const buildVars = (modeObj: Record<string, string>, isDark: boolean) => {
     if (!modeObj) return "";
-    return Object.entries(modeObj)
-      .filter(([_, v]) => v && v.trim())
-      .map(([k, v]) => `--${k}: ${v.trim()};`)
-      .join("\n      ");
+    const vars: string[] = [];
+    Object.entries(modeObj).forEach(([k, v]) => {
+      if (v && v.trim() && !isLegacy(v)) {
+        vars.push(`--${k}: ${v.trim()};`);
+        if (k === "primary") {
+          vars.push(`--pri: ${v.trim()};`);
+          vars.push(`--on-primary: ${isDark ? "#0e0e0d" : "#ffffff"};`);
+          vars.push(`--onpri: ${isDark ? "#0e0e0d" : "#ffffff"};`);
+        } else if (k === "background") {
+          vars.push(`--bg: ${v.trim()};`);
+        } else if (k === "foreground") {
+          vars.push(`--fg: ${v.trim()};`);
+        }
+      }
+    });
+    return vars.join("\n      ");
   };
 
   const css = `
     :root {
-      ${buildVars(light)}
-      ${radius ? `--radius: ${radius.trim()};` : ""}
+      ${buildVars(light, false)}
+      ${radius && !isLegacy(radius) ? `--radius: ${radius.trim()};` : ""}
     }
     .dark {
-      ${buildVars(dark)}
+      ${buildVars(dark, true)}
     }
   `;
 

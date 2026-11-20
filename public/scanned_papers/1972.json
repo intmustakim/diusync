@@ -1,0 +1,87 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "B. Sc. in Civil Engineering",
+    "department": "Department of Civil Engineering",
+    "examTitle": "Midterm Examination, Summer - 2026",
+    "courseCode": "CE 401",
+    "courseTitle": "Project Planning and Construction Management",
+    "sectionsAndTeachers": "Section: A, B | Level-Term: 4-2 | Teacher's Initial: SAB",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": "Answer all of them",
+    "instructions": "Note: There are four sets of questions in total. Right hand margin indicates full marks. Assume any reasonable missing value."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Explain the basic principle of the following construction contracts: i) Lump sum contract, ii) Unit price contract, iii) Cost plus contract",
+          "displayMath": null,
+          "marks": "03",
+          "clo": "CO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Explain the basic principle of the following project delivery methods: i) Design-bid-build, ii) Design-build, iii) Construction Management at Risk",
+          "displayMath": null,
+          "marks": "03",
+          "clo": "CO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Construct the Bar Chart for the following table: Table:1 Finalizations of Designs and work order for a Building project. The activity breakdown for the project is as follows: A and B can be started together; C cannot start until A is completed; D can only start after both A and B are completed; E cannot start until both C and D are completed; F succeeds E; G starts after the completion of F.",
+          "displayMath": "Table:1\n\\begin{array}{|c|l|c|}\n\\hline\n\\textbf{Activity} & \\multicolumn{1}{|c|}{\\textbf{Description}} & \\textbf{Duration (weeks)} \\\\ \\hline\n A & Site Selection and Survey & 4 \\\\ \\hline\n B & Design & 6 \\\\ \\hline\n C & Preparation of Drawings & 3 \\\\ \\hline\n D & Preparation of Specifications and Tender Documents & 2 \\\\ \\hline\n E & Tendering Process & 4 \\\\ \\hline\n F & Selection of Contractor & 1 \\\\ \\hline\n G & Award of Work Order & 1 \\\\ \\hline\n\\end{array}",
+          "marks": "03",
+          "clo": "CO2, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "The following figure shows the network for a construction project, with expected time estimate of each activity marked. Using PERT method, compute- i) Critical path and its standard deviation, ii) Probability of completion of project in 52 days, iii) Time duration that will provide 78% probability of its completion in time",
+          "displayMath": null,
+          "marks": "06",
+          "clo": "CO3, C3",
+          "hasFigure": true,
+          "figureDescription": "Network diagram with nodes 1 through 10 and activity durations."
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "The following figure shows the network for a construction project, with expected time estimate of each activity marked. Using CPM method, compute- i) The event time of each activity, ii) Activity time (EST, EFT, LFT, LST), iii) Total float of each activity and critical path",
+          "displayMath": null,
+          "marks": "06",
+          "clo": "CO3, C3",
+          "hasFigure": true,
+          "figureDescription": "Network diagram with nodes 1 through 10 and activity durations."
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Describe the following shortcomings/limitations of bar charts and their remedial measures with diagrams. i) Lack of degree of details, ii) Review of project progress",
+          "displayMath": null,
+          "marks": "04",
+          "clo": "CO5, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Nutrition and Food Engineering",
+    "examTitle": "Final Examination: Summer-2026",
+    "courseCode": "0711-1101",
+    "courseTitle": "Introduction to Food Science and Technology",
+    "sectionsAndTeachers": "Level and Term: L-1, T-1 Section: 262 All Course Teacher Initials: DMR/MHR/JR/DAI/DSAM/RH/GMS",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": "Maintaining the order of the questions is highly encouraged"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Describe the role of bacteria in food processing.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2, PLO1, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Discuss the phase of food fortification. fermentation",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2, PLO1, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Define of food microbiology and microorganism.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Mention relevant time-temperature conditions for LTLT, HTST, or UHT methods of pasteurization with example.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3, PLO1, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Analyze the advantages and limitations of modified atmosphere packaging (MAP) for preserving foods.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3, PLO1, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "State two benefits of blanching foods before processing or preservation.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO3, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Classify milk according to its fat content.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Draw a well-labelled diagram of the anatomy of an egg, indicating its major structural components.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "State the characteristic color of milk.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO3, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Application of fats and oil in food industry.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO3, PLO1, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Classify vegetables with examples.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO3, PLO1, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Define food safety, food security and food hygiene.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO4, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "What are food additives? Describe their major benefits and potential risks associated with their use.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO4, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "c",
+          "text": "Define food hazard and classify the major types of food hazards with suitable example.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO4, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

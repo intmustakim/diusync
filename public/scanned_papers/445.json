@@ -1,0 +1,127 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Examination, Summer 2025",
+    "courseCode": "CSE233",
+    "courseTitle": "Embedded System and IoT",
+    "sectionsAndTeachers": "Level: 4 Term: 2 Batch: 61",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer all the following Three questions",
+    "instructions": "[All portions of each question must be answered sequentially]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Explain any two communication modules used in IoT.",
+          "displayMath": null,
+          "marks": "5x2=10",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Explain the features that make ESP32 suitable for IoT applications.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Interpret the IoT architecture by drawing and labeling its major layers.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "What does the acronym 'CIA' stand for in IoT Security?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "e",
+          "text": "Identify the meaning of an IoT attack.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Develop an Arduino sketch to interface a Bluetooth module using software serial. The code should enable two-way communication between the Bluetooth module and the Arduino Serial Monitor through serial data exchange. Provide the complete Arduino code and a clearly labeled circuit diagram showing all necessary connections.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Circuit diagram for Bluetooth module interface"
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "A remote agricultural facility needs a wireless communication solution to connect sensor nodes spread several kilometers apart without using GSM or Wi-Fi. Develop a wireless transmitter node and a central receiver node setup using a low-power, long-range RF communication module operating in sub-GHz frequencies suitable for rural environments to send and receive simple text messages. Provide the complete Arduino code for both transmitting and receiving nodes, along with clearly labeled circuit diagrams showing all necessary connections.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Circuit diagram for transmitter and receiver nodes"
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Daffodil Smart City plans to deploy IoT-enabled waste bins that send fill-level data to a central system and issue real-time alerts when bins are full. Evaluate and justify the selection of communication and messaging protocols to ensure efficient, low-power, and reliable operation. Also evaluate the most appropriate security measures to safeguard the system and transmitted data.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Design an ESP32-based Factory Intrusion Alert System to safeguard restricted zones during non-operational hours. The prototype should: \n- Detect when a person enters a restricted area using a sensor that senses human presence without physical contact. \n- Provide an instant visual warning to alert nearby personnel emitting a loud audible signal at the same time to deter intruders. \n- Automatically reset to standby mode after the event, enabling continuous monitoring throughout off-hours. \nIn your answer, provide: \n1. Selection of components with justification. \n2. Explanation of the entire system operation along with a clearly labeled circuit diagram showing all necessary connections. \n3. The complete Arduino code to operate the system.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Circuit diagram for Factory Intrusion Alert System"
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Design an STM32 and ESP32-based smart traffic control system inspired by real-world urban congestion challenges in Dhaka City. The prototype should dynamically adjust traffic signals based on real-time traffic flow and environmental conditions. The system must prioritize emergency vehicles and provide clear visual feedback indicating traffic status levels—such as heavy, medium, or low. It should also include a mechanism to capture visual data from intersections to support emergency vehicle detection and continuous traffic monitoring. Explain the system's purpose, system requirements, and the components used. Provide a complete block diagram illustrating the system architecture. Additionally, describe how cloud services are used for data processing and remote monitoring, and explain how users (e.g., traffic authorities or citizens) can interact with the system.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Block diagram for smart traffic control system"
+        }
+      ]
+    }
+  ]
+}

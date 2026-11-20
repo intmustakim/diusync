@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 550 350" width="550" height="350">
+  <style>
+    .label {
+      font-family: "Times New Roman", Times, serif;
+      font-style: italic;
+      font-size: 26px;
+      text-anchor: middle;
+      dominant-baseline: central;
+    }
+    .text-label {
+      font-family: "Times New Roman", Times, serif;
+      font-size: 24px;
+      dominant-baseline: central;
+    }
+    .edge {
+      stroke: #000000;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .vertex {
+      fill: #000000;
+    }
+  </style>
+
+  <!-- Left side text fragments visible in cropped diagram -->
+  <text x="30" y="45" class="text-label" font-size="24">en graph</text>
+  <text x="30" y="80" class="text-label" font-size="24">and path</text>
+  <text x="30" y="115" class="text-label" font-size="24">path if it</text>
+  
+  <text x="30" y="245" class="text-label" font-size="24">Graph: A</text>
+
+  <!-- Edges of the central complete graph K4 (a, b, c, d) -->
+  <line x1="280" y1="90" x2="420" y2="90" class="edge" /> <!-- a-b -->
+  <line x1="280" y1="260" x2="420" y2="260" class="edge" /> <!-- c-d -->
+  <line x1="280" y1="90" x2="280" y2="260" class="edge" /> <!-- a-c -->
+  <line x1="420" y1="90" x2="420" y2="260" class="edge" /> <!-- b-d -->
+  <line x1="280" y1="90" x2="420" y2="260" class="edge" /> <!-- a-d -->
+  <line x1="280" y1="260" x2="420" y2="90" class="edge" /> <!-- c-b -->
+
+  <!-- Outer pendent edges (e-c, b-g, d-f) -->
+  <line x1="190" y1="260" x2="280" y2="260" class="edge" /> <!-- e-c -->
+  <line x1="420" y1="90" x2="510" y2="90" class="edge" />  <!-- b-g -->
+  <line x1="420" y1="260" x2="510" y2="260" class="edge" /> <!-- d-f -->
+
+  <!-- Vertices -->
+  <circle cx="280" cy="90" r="5" class="vertex" /> <!-- a -->
+  <circle cx="420" cy="90" r="5" class="vertex" /> <!-- b -->
+  <circle cx="510" cy="90" r="5" class="vertex" /> <!-- g -->
+  <circle cx="190" cy="260" r="5" class="vertex" /> <!-- e -->
+  <circle cx="280" cy="260" r="5" class="vertex" /> <!-- c -->
+  <circle cx="420" cy="260" r="5" class="vertex" /> <!-- d -->
+  <circle cx="510" cy="260" r="5" class="vertex" /> <!-- f -->
+
+  <!-- Vertex Labels -->
+  <text x="280" y="65" class="label">a</text>
+  <text x="420" y="65" class="label">b</text>
+  <text x="510" y="65" class="label">g</text>
+  <text x="190" y="285" class="label">e</text>
+  <text x="280" y="285" class="label">c</text>
+  <text x="420" y="285" class="label">d</text>
+  <text x="510" y="285" class="label">f</text>
+
+</svg>

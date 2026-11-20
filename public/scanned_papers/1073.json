@@ -1,0 +1,147 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Examination, Fall 2025",
+    "courseCode": "CSE 225",
+    "courseTitle": "Data Communication",
+    "sectionsAndTeachers": "Level: 2 Term: 2 Batch: 66",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Illustrate the constellation diagram for the following cases. Find the peak amplitude value for each case and define the type of modulation technique. The numbers in parentheses define the values of I and Q respectively.\nA. Two points at $(3, 0)$ and $(2, 0)$\nB. Two points at $(2, 0)$ and $(-2, 0)$\nC. Four points at $(4, 4)$, $(-4, 4)$, $(-4, -4)$, and $(4, -4)$\nD. Two points at $(0, 4)$ and $(0, -4)$",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Among ASK, FSK, and PSK modulation techniques, which one provides the best overall performance? Analyze each technique with figures and discuss their advantages, disadvantages, and typical applications to support your justification.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Illustrate the constellation diagram for 16-QAM for the following cases:\nA. 2 amplitude levels and 8 phase angles, and\nB. 4 amplitude levels and 4 phase angles.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Analyze FDM (MUX and DEMUX) with a diagram, considering a system with three voice channels, each occupying 4 kHz of bandwidth and including a 1 kHz guard band.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "Diagram of FDM (MUX and DEMUX)"
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "We need to use synchronous TDM and combine 20 digital sources, each of 100 Kbps. Each output slot carries 2 bits from each digital source, but one extra bit is added to each frame for synchronization. Solve the following questions:\nA. What is the size of an output frame in bits?\nB. What is the output frame rate?\nC. What is the duration of an output frame?\nD. What is the output data rate?",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Which modulation technique is used in optical fiber communication, and what is the reason for using it?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Given an 8-bit Hamming codeword: 10101011,\nA. Determine the original transmitted message (i.e., extract the data bits after identifying the parity bits).\nB. If the 5th bit of the transmitted message becomes corrupted during transmission, use the Hamming error-detection process to determine the error position detected by the code.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Suppose a sender transmits the following data words (in decimal): 5, 2, 8, 11, and 7. Apply the checksum at the sender side and verify it at the receiver side.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "Apply the concept of even parity to the following message bits: 1110010, 1010101, 1010001 determine your transmitted bits if you use 2-D (even) parity.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Compare between Poll and Select with appropriate figures.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO4",
+          "hasFigure": true,
+          "figureDescription": "Figures for Poll and Select"
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Which of the CSMA (CSMA/CD or CSMA/CA) is used in traditional ethernet? Analyze that with proper figures.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Figures for CSMA analysis"
+        },
+        {
+          "mainNum": "4",
+          "subNum": "c",
+          "text": "Compare persistent and non-persistent CSMA. Which technique is better, and what is the reason for its improved performance?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

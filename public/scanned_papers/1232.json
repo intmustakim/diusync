@@ -1,0 +1,242 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": null,
+    "examTitle": "Midterm Examination",
+    "courseCode": null,
+    "courseTitle": "Rural Sociology",
+    "sectionsAndTeachers": "Semester: Fall 2025",
+    "time": "30 Minutes",
+    "marks": "15",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Part A",
+          "subNum": null,
+          "text": "Fill in the Blanks (04 Marks). Instructions: Fill in the blanks with the correct word or phrase. Each question is worth 0.5 mark.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "According to Robert Redfield, peasant culture represents the \"__________\" tradition in relation to a wider \"great tradition.\"",
+          "displayMath": null,
+          "marks": "0.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "__________ are rules or expectations that guide behavior in particular social situations.",
+          "displayMath": null,
+          "marks": "0.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Norms with strong moral significance are called __________.",
+          "displayMath": null,
+          "marks": "0.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "When material culture changes faster than non-material culture, it creates __________.",
+          "displayMath": null,
+          "marks": "0.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "Culture is __________, meaning it is passed from one generation to the next.",
+          "displayMath": null,
+          "marks": "0.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "6",
+          "subNum": null,
+          "text": "Understanding another culture without judgment is called cultural __________.",
+          "displayMath": null,
+          "marks": "0.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "7",
+          "subNum": null,
+          "text": "Judging another culture based on one's own cultural standards is known as __________.",
+          "displayMath": null,
+          "marks": "0.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "8",
+          "subNum": null,
+          "text": "The blending of different cultural elements to create new forms is called __________.",
+          "displayMath": null,
+          "marks": "0.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Part B",
+          "subNum": null,
+          "text": "True or False (04 Marks). Instructions: State whether the following statements are true or false. Each question is worth 0.5 mark.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Culture is biologically inherited.",
+          "displayMath": null,
+          "marks": "0.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Rural culture emphasizes strong community ties and traditional practices.",
+          "displayMath": null,
+          "marks": "0.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Symbols carry shared meanings within a culture.",
+          "displayMath": null,
+          "marks": "0.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Cultural relativism means judging other cultures based on your own standards.",
+          "displayMath": null,
+          "marks": "0.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "Rural culture in Bangladesh often includes regional dialects and traditional festivals.",
+          "displayMath": null,
+          "marks": "0.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "6",
+          "subNum": null,
+          "text": "Mores are everyday informal norms with little moral significance.",
+          "displayMath": null,
+          "marks": "0.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "7",
+          "subNum": null,
+          "text": "Culture is static and never changes.",
+          "displayMath": null,
+          "marks": "0.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "8",
+          "subNum": null,
+          "text": "Diffusion refers to the spread of cultural elements from one society to another.",
+          "displayMath": null,
+          "marks": "0.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Part C",
+          "subNum": null,
+          "text": "Short Question (2 + 2 + 3 = 7 Marks)",
+          "displayMath": null,
+          "marks": "7",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "a",
+          "subNum": null,
+          "text": "What is rural or peasant culture? Give one example from Bangladesh.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "b",
+          "subNum": null,
+          "text": "Explain ethnocentrism with an example.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "c",
+          "subNum": null,
+          "text": "Briefly discuss about elements of culture and characteristics of culture.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

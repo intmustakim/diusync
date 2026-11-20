@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { SiteHeader } from "./SiteHeader";
+import { MenuSheet } from "./MenuSheet";
 
 export function GlobalHeader() {
   const pathname = usePathname();

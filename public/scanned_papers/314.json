@@ -1,0 +1,117 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Summer 2025",
+    "courseCode": "SE234",
+    "courseTitle": "Theory of Computing",
+    "sectionsAndTeachers": "Sections & Teachers: FBR (A-D), FJT (E-H), NJN (I-J), ZNM (K-L), MMN (M), AMR (N)",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Construct a Parse Tree (showing LMD) for the string abbababa using the CFG: $S \\rightarrow aSb | bSa | ab$.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Apply state elimination method to discover the Regular expression from the following DFA To remove follow the order q0, q2, qf.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "DFA diagram with states q0, q2, qf"
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "L1: Construct the regular expression for the language over {0,1} such that no two 1's occur consecutively. L2: Construct a regular expression for the language consisting of one or more 0's followed by zero or more 1's followed by one or more 0's.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "Illustrate a Non deterministic finite automata for the following regular expression by using the Lemma method. $(ab^* + ba^*)^*a$.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "e",
+          "text": "i) Construct a Context Free Grammar (CFG) for the language: {w | w contains equal number of 0's and 1's}. ii) Construct a CFG for the language: $L(G) = \\{a^n b^{2n} c^m d^k | n \\geq 1, m > 1, k \\geq 0\\}$.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "f",
+          "text": "Apply the concept of grammar ambiguity to determine whether the given grammar is ambiguous or not. $S \\rightarrow A | B$, $A \\rightarrow aAb | ab$, $B \\rightarrow abB | \\epsilon$.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "g",
+          "text": "Construct a Push down Automata for the following language: $L = \\{a^n b^n c^m | n, m \\geq 1\\}$.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "h",
+          "text": "Demonstrate the following Push down automata and illustrate the acceptance (or rejection) of the string abaaba.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "PDA state transition diagram"
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Compare the expressive power of Finite State Machine (FSM), Context Free Language (CFL), and Turing Machine (TM) with suitable examples for each. Also Show a Turing Machine over binary alphabet for L = {w|w ends with 101}.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-4 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

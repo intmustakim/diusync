@@ -1,0 +1,167 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Final Examination, Fall 2025",
+    "courseCode": "0713-121",
+    "courseTitle": "Electrical Circuits II",
+    "sectionsAndTeachers": "Section: A, B, C, D | Level-Term: L1-T2 | Teacher's Initial: MSA, SZE",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Questions No. 1 and 2 are COMPULSORY. Answer any 3 (THREE) from the rest of the Questions",
+    "instructions": "The figures in the right margin indicate the full marks and corresponding course outcomes."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Distinguish between the frequency response of a BPF and BSF circuit, labeling the graphs properly.",
+          "displayMath": null,
+          "marks": "04+04",
+          "clo": "CO-3 C(4)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Explain mathematically what type of filter the circuit in Figure 1(b) works as. Illustrate the actual and ideal frequency response of the corresponding filter.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Circuit diagram showing VIN connected to a capacitor C1 in series, followed by a parallel combination of an inductor L1 and resistor R1, with output voltage V1."
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Deduce the relation of half-power frequencies with circuit elements (R, L, C) of an RLC series resonance circuit.",
+          "displayMath": null,
+          "marks": "04+04",
+          "clo": "CO-3 C(4)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "The Quality factor of a band-pass filter circuit is 50. If the resonant frequency of the circuit is $5 \\text{ krads}^{-1}$, calculate the Bandwidth of the circuit. Also, illustrate the circuit with appropriate values of R and C if L = 0.1 H.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Show that in a balanced Y-Y circuit, $I_n = 0$.",
+          "displayMath": null,
+          "marks": "02+02",
+          "clo": "CO-2 C(3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Illustrate the phasor diagram of the Line and Phase voltages of a Y-connected source.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "Calculate $V_x$ of the circuit in Figure 3(b) using nodal analysis.",
+          "displayMath": null,
+          "marks": "+04=08",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Circuit with a $40\\angle 30^\\circ \\text{ V}$ source, a $-j2 \\Omega$ capacitor, an $8 \\Omega$ resistor, a $j6 \\Omega$ inductor, a $3 \\Omega$ resistor, a $10 \\Omega$ resistor, and a $5\\angle 0^\\circ \\text{ A}$ current source."
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Calculate the line currents of the load of the 3-phase unbalanced circuit given in Figure 4. The circuit is operating in abc sequence $V_{an} = 120\\angle 45^\\circ \\text{ V}$. Show that the total complex power supplied by the source equals the total complex power of the load.",
+          "displayMath": null,
+          "marks": "05+03=08",
+          "clo": "CO-2 C(3)",
+          "hasFigure": true,
+          "figureDescription": "3-phase circuit with source voltages $V_a, V_b, V_c$ and load impedances $j8 \\Omega, j10 \\Omega, 10 \\Omega$."
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Explain your understanding of Kirchhoff's Voltage Law (KVL) with a suitable example.",
+          "displayMath": null,
+          "marks": "02+06=08",
+          "clo": "CO-2 C(3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Compute $i_o$ of the circuit in Figure 5(b).",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Circuit containing a $10 \\sin(t - 30^\\circ) \\text{ V}$ source, $1 \\Omega$ resistor, $1/6 \\text{ F}$ capacitor, $24 \\text{ V}$ source, $2 \\Omega$ resistor, $2 \\text{ H}$ inductor, $4 \\Omega$ resistor, and a $2 \\cos 3t \\text{ A}$ current source."
+        },
+        {
+          "mainNum": "6",
+          "subNum": "a",
+          "text": "In a balanced $\\Delta$-Y circuit, $V_{ab} = 110 \\text{ V}$. The per-phase impedance, $Z_Y = (10 + j5) \\Omega$. Compute the line voltages, line currents, total power, and power factor of the system if the circuit operates in acb sequence.",
+          "displayMath": null,
+          "marks": "04+04=08",
+          "clo": "CO-2 C(3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "6",
+          "subNum": "b",
+          "text": "A three-phase wye-connected motor takes $10 \\text{ kVA}$ at $0.8$ power factor lagging from a source of $120 \\text{ V}$. It is in parallel with a balanced delta load having $12 - j8 \\Omega$ impedance per phase. Calculate the equivalent impedance per phase, line currents, and power factor of the combination.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "7",
+          "subNum": "a",
+          "text": "A 5-horsepower, 220V, three-phase motor has an efficiency of 70 percent and operates with a line current of $15 \\text{ A}$. Compute the power factor at which the motor is operated.",
+          "displayMath": null,
+          "marks": "02+06=08",
+          "clo": "CO-2 C(3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "7",
+          "subNum": "b",
+          "text": "Use Mesh Analysis to compute the current $I_o$ flowing in the circuit in Figure 7.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Circuit with multiple loops, resistors, current sources, and a $10\\angle 90^\\circ \\text{ V}$ voltage source."
+        }
+      ]
+    }
+  ]
+}

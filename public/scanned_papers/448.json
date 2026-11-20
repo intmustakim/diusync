@@ -1,0 +1,257 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Final Examination, Fall – 2025",
+    "courseCode": "0542 221",
+    "courseTitle": "Probability and Statistics",
+    "sectionsAndTeachers": "Section: A,B,C | Level-Term: L2-T2 | Teacher's Initial: JA",
+    "time": "2.00 Hours",
+    "marks": "40",
+    "answerAll": "Answer all of the following questions sequentially.",
+    "instructions": "[The figures in the right-hand margin indicate marks allocated for that question.] [COs represent learning outcomes of the course.] [All the symbols carry their usual meaning.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1",
+          "subNum": null,
+          "text": "While characterizing an LED, students measure forward voltage at different heats to study thermal effects.",
+          "displayMath": "\\begin{array}{|l|c|c|c|c|c|c|} \\hline \\text{Temperature (°C)} & 20 & 30 & 40 & 50 & 60 & 70 \\\\ \\hline \\text{Forward voltage (V)} & 2.10 & 2.06 & 2.02 & 1.98 & 1.94 & 1.90 \\\\ \\hline \\end{array}",
+          "marks": "7",
+          "clo": "CO-3 C(3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1",
+          "subNum": "i",
+          "text": "Calculate the correlation coefficient and interpret the result.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1",
+          "subNum": "ii",
+          "text": "Interpret the meaning of $r^2=96.7\\%$ in this study.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": null,
+          "text": "An Electrical Engineering student measures the core temperature of an induction motor at different supply voltages.",
+          "displayMath": "\\begin{array}{|l|c|c|c|c|c|} \\hline \\text{Voltage(V)} & 20 & 35 & 50 & 65 & 80 \\\\ \\hline \\text{Temperature (°C)} & 30 & 43 & 56 & 69 & 82 \\\\ \\hline \\end{array}",
+          "marks": "8",
+          "clo": "CO-2 C(4)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "i",
+          "text": "Illustrate the scatter plot.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "ii",
+          "text": "Calculate the estimated regression model.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "iii",
+          "text": "Explain the value $\\beta_0$ and $\\beta_1$.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "iv",
+          "text": "Conclude the motor temperature at 90 V.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3.a",
+          "subNum": null,
+          "text": "In a power electronics lab, the failure of voltage regulators occurs randomly. On average, 2 voltage regulators fail per week during testing. Apply an appropriate probability distribution, find the probability that:",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-3 C(3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3.a",
+          "subNum": "i",
+          "text": "No voltage regulator fails in a given week.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3.a",
+          "subNum": "ii",
+          "text": "More than 2 voltage regulators fail in a given week.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3.a",
+          "subNum": "iii",
+          "text": "At most 1 voltage regulator fails in a week.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3.a",
+          "subNum": "iv",
+          "text": "The expected number of voltage regulators that fail in a week.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "b",
+          "subNum": null,
+          "text": "An EEE student is testing microcontrollers used in an embedded system project. Each microcontroller has a 15% chance of being defective during the initial quality test. The student tests 10 microcontrollers. Apply an appropriate probability distribution, find the probability that:",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-3 C(3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "b",
+          "subNum": "i",
+          "text": "At least 8 microcontrollers are non-defective.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "b",
+          "subNum": "ii",
+          "text": "At most 1 microcontroller are non-defective.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "b",
+          "subNum": "iii",
+          "text": "Determine the expected number of microcontrollers that are non-defective.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4",
+          "subNum": null,
+          "text": "An EEE engineer is testing a power supply unit under extreme conditions. The circuit can experience: Event C: Overvoltage and Event D: Overcurrent. The probability of overvoltage is 0.30. The probability of overcurrent is 0.40. The probability of overvoltage given that overcurrent occurs is 0.5.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CO-3 C(3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4",
+          "subNum": "i",
+          "text": "Solve the joint probability $P(C \\cap D)$.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4",
+          "subNum": "ii",
+          "text": "Identify the probability that at least one of the events occurs.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4",
+          "subNum": "iii",
+          "text": "Identify the probability that an overcurrent occurs given that overvoltage has occurred.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4",
+          "subNum": "iv",
+          "text": "Discover whether C and D are independent.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q5",
+          "subNum": null,
+          "text": "An EEE student measures the resistance of 12 identical resistors produced in a lab. The resistances (in ohms) are: 98, 102, 100, 101, 99, 97, 103, 100, 101, 99, 98, 102. The manufacturer claims that the average resistance should be 101 ohms. Apply an appropriate test at 5% significance level, determine whether the resistors produced in the lab meet the manufacturer's claim.",
+          "displayMath": "t_{0.025, 11} = 2.20",
+          "marks": "8",
+          "clo": "CO-3 C(3)",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

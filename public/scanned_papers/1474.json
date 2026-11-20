@@ -1,0 +1,102 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Spring 2026",
+    "courseCode": "SE 222",
+    "courseTitle": "Computer Architecture",
+    "sectionsAndTeachers": "Batch & Sections: 44 (A to K); Course Teachers: AS, HKN, HT, AJE",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Compare the effectiveness of direct mapping and associate mapping in terms of hit ratio and searching time.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-2, Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Consider a direct mapped cache that has a physical address of 32 bits. Memory block size is 128 bytes and cache memory is 512 KB. Examine the main memory size, number of cache lines in cache memory and cache directory size.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO-2, Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Illustrate the steps of Booth's algorithm for 2's complement multiplication for the following values: Multiplicand: $(B)_{16}$, Multiplier: $(-2)_{16}$",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO-3, Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Explain branch instructions, skip instructions and procedure instructions with example.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO-3, Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Describe the purpose of Overflow bit, Supervisor bit and Interrupt bits in flag register.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-3, Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "d",
+          "text": "Transform the following IEEE754 single precision floating point binary number into decimal: $1 \\quad 01111001 \\quad 11101110100000000000000$",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3, Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Visualize a Five-stage pipelining process for the following instruction set table and discuss types of Potential Hazard occurring here? (Note: division needs two clock cycles for instruction execution)",
+          "displayMath": "Table: \\begin{array}{|l|l|l|l|} \\hline \\text{Instruction Sets} & & & \\\\ \\hline \\text{INT Add} & R1 & R2 & R3 \\\\ \\hline \\text{INT Subtract} & R4 & R1 & R6 \\\\ \\hline \\text{INT Division} & R6 & R3 & R5 \\\\ \\hline \\text{INT Multiply} & R7 & R4 & R5 \\\\ \\hline \\end{array}",
+          "marks": "5",
+          "clo": "CLO-4, Level-31",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Show the Effective Address (EA) calculation process of Stack and Displacement addressing technique with figure. Investigate the two address machine instruction for the given equation: $Y = A * D - B / C$",
+          "displayMath": null,
+          "marks": "2+3",
+          "clo": "CLO-4, Level-31",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

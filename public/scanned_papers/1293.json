@@ -1,0 +1,124 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Spring 2026",
+    "courseCode": "PHY 101",
+    "courseTitle": "Physics-I",
+    "sectionsAndTeachers": "Sections & Teachers: A-D(SH), E-H(SKS), I-L(RH), M-P(MHB)",
+    "time": "2 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Describe the following terms:",
+          "displayMath": null,
+          "marks": "5+2+3",
+          "clo": "CLO-1 Level-1",
+          "hasFigure": false,
+          "figureDescription": null,
+          "subQuestions": [
+            {
+              "subNum": "i",
+              "text": "LASER"
+            },
+            {
+              "subNum": "ii",
+              "text": "Total internal reflection."
+            },
+            {
+              "subNum": "iii",
+              "text": "Satellite navigation systems."
+            }
+          ]
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Interpret the principles of the photoelectric effect, using relevant equations and diagrams to explain its role in demonstrating the particle nature of light, such as in solar panels.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "When sunlight passes through two tiny holes or gaps, we see light and dark lines on the wall. Estimate the intensity of the bright and dark fringes formed in Young's double-slit experiment.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Describe with a supporting diagram how Brewster's angle, Malus's law, and specific rotation relate to light behavior, and compare how their applications differ from the light control mechanisms used in polaroid sunglasses.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "The distance between the centers of two consecutive bright fringes in Young's experiment is $0.60\\text{ mm}$. The distance of the screen from the slit is $70\\text{ cm}$. The frequency of the light is $6\\times10^{14}\\text{ Hz}$.",
+          "displayMath": null,
+          "marks": "7.5",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null,
+          "subQuestions": [
+            {
+              "subNum": "i",
+              "text": "Calculate the separation between the slit."
+            },
+            {
+              "subNum": "ii",
+              "text": "Estimate the distance of $7^{\\text{th}}$ bright and dark fringes respectively from the central bright fringe?"
+            },
+            {
+              "subNum": "iii",
+              "text": "At $21\\text{ mm}$ distance from the central bright fringe, predict the nature of interference? Constructive or destructive?"
+            }
+          ]
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "A light beam of $3.5\\times10^{-7}\\text{ m}$ wavelength is incident on a metallic plate of Nickel. The value of stopping potential found $3.8\\text{ V}$.",
+          "displayMath": null,
+          "marks": "7.5",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null,
+          "subQuestions": [
+            {
+              "subNum": "i",
+              "text": "Calculate the maximum velocity of photo electron."
+            },
+            {
+              "subNum": "ii",
+              "text": "Calculate the value of work function and threshold frequency."
+            },
+            {
+              "subNum": "iii",
+              "text": "Examine whether red light can generate photoelectric current on that surface or not? (wavelength of red light is $730\\text{ nm}$)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

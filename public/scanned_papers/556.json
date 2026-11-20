@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Agriculture",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Final Examination-Sping 2026",
+    "courseCode": "0821-1201",
+    "courseTitle": "Principles of agroforestry",
+    "sectionsAndTeachers": "Section: A, B & C; Course Teacher Initials: DMM, MSJ, MHH; Level and Term: 1-2",
+    "time": "2 hours",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": "Splitting any answer is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Describe the Shifting cultivation. Write down the major benefits of Shifting cultivation.",
+          "displayMath": null,
+          "marks": "2+2",
+          "clo": "CLO3, PLO1 C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Explain the Taungya practice and its suitability in agroforestry system. Show the difference between Shifting cultivation and Taungya practice.",
+          "displayMath": null,
+          "marks": "2+2",
+          "clo": "CLO3, PLO1 C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "List both positive and negative effects involve in Tree - crop interface (TCI) and Tree - animal interface (TAI).",
+          "displayMath": null,
+          "marks": "2+2",
+          "clo": "CLO3, PLO1 C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Apply the principles of 'nutrient cycling' in TCI and 'shade effect' in TAI that maximizes crop yield with examples.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO3, PLO1 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Explain SALT, Coppicing, Pollarding practice for agroforestry system management.",
+          "displayMath": null,
+          "marks": "2+1+1",
+          "clo": "CLO4, PLO1 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Build a note with describing the techniques, advantages and limitation of artificial tree regeneration (ATR) used in Agroforestry system.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO4, PLO1 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Discover the concept of Cropland agroforestry and discuss the traditional cropland agroforestry practices in Bangladesh.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO5, PLO1 C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Define homestead agroforestry. Explain the importance and stratum of homestead agroforestry with suitable example.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO5, PLO1 C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "List the common timber and non-timber forest products (NTFPs) found in agroforestry systems and outline the basic steps involved in their harvesting and processing.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO6, PLO1 C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Construct a cropping plan for a 1-hectare plot using an agroforestry system that aims for an LER of 1.5. Specify the tree and crop species you would select and justify how their complementary resource use leads to this increased efficiency.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO5, PLO1 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Not specified",
+    "examTitle": "Final Examination, Spring 2025",
+    "courseCode": "0533-111",
+    "courseTitle": "Physics",
+    "sectionsAndTeachers": "Section: A,B,C,D,E | Level-Term: L1-T1 | Teacher's Initial: SAT",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer all of them",
+    "instructions": "[Note: There are three sets of questions in total. Answer all of them. Right hand margin indicates full marks.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1",
+          "subNum": "a",
+          "text": "Explain the formation of Newton's rings.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO-1 (C2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1",
+          "subNum": "b",
+          "text": "Explain Quality factor and sharpness of resonance.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO-1 (C2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "a",
+          "text": "In newton's ring experiment the diameter of 12th dark ring is 1.8 cm and it is changed by 0.43 cm when a liquid is introduced between lens and the plate. Calculate the difference between diameters of 15th dark ring for air and liquid.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-2 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "b",
+          "text": "For the damped oscillator $m = 250 \\text{ g}$, $k = 85 \\text{ Nm}^{-1}$, and $b = 70 \\text{ gs}^{-1}$. Calculate after how many periods will the mechanical energy be half of the initial energy?",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-2 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "c",
+          "text": "A block has mass $m = 2.72 \\times 10^5 \\text{ kg}$ and is designed to oscillate at frequency $f = 10.0 \\text{ Hz}$ and with amplitude $x_m = 20.0 \\text{ cm}$. Calculate the block's speed as it passes through the point 7cm away from the equilibrium position and also compute the kinetic energy and potential energy of the system at that point.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-2 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "d",
+          "text": "Light containing two wavelengths $\\lambda_1$ and $\\lambda_2$ fall normally on the convex lens of radius of curvature R, resting on a glass plate. Now nth dark ring of $\\lambda_1$ coincides with $(n+1)$ th dark ring of $\\lambda_2$. Then prove that radius of nth dark ring due to $\\lambda_2$ is $\\sqrt{\\frac{\\lambda_2 R}{\\lambda_1-\\lambda_2}}$.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-2 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "e",
+          "text": "Explain the occurrence of damped oscillations in an LCR circuit and support your explanation with the appropriate differential equation.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-2 (C2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "f",
+          "text": "Describe the shape of the Lissajous figure formed when the frequency ratio of the two oscillations is 1:1. Explain how the phase difference between the two oscillations affects the shape.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-2 (C2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "g",
+          "text": "Show that for Simple harmonic motion average potential energy and kinetic energy are half of the total mechanical energy.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-2 (C2)",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "Q3",
+          "subNum": "a",
+          "text": "When a simple harmonic wave is propagated through a medium, the displacement of a particle (in m) at any instant of time is given by $y(x,t) = 0.08\\sin(120\\pi t - 4\\pi x)$. Calculate the amplitude of the vibrating particle, wave velocity, wavelength, frequency, angular frequency and time period.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-3 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": "b",
+          "text": "Show that the distance between two successive nodes and antinodes are same in a standing wave formed on a string.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-3 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Examination, Spring 2026",
+    "courseCode": "CSE115",
+    "courseTitle": "Introduction to Biology & Chemistry for Computation",
+    "sectionsAndTeachers": "Level: 1 Term: 1 Batch: 71",
+    "time": "02:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "text": "A research team is comparing genes involved in oxygen transport across different species. They find that a hemoglobin gene in humans is very similar to a gene found in chimpanzees. However, within humans, they also observe two similar genes: one responsible for adult hemoglobin and another for fetal hemoglobin, which arose due to gene duplication. The team also isolates a specific DNA fragment related to oxygen transport and inserts it into a fast-growing microorganism to amplify the gene. During sequencing, they observed that the process uses modified nucleotides that terminate chain elongation, helping determine the DNA sequence.",
+          "marks": null,
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Identify which genes are orthologs and which are paralogs in this scenario. Justify your answer.",
+          "marks": "4",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "List the four types of dideoxynucleotides (ddNTPs) used in the Sanger sequencing method. For each ddNTP, briefly explain its role/importance in DNA sequencing.",
+          "marks": "6",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "text": "A bioinformatics team receives a transformed DNA sequence from a compressed genome database. However, the original sequence is missing, and only the Burrows-Wheeler Transform BWT(T) output is available: BWT(T): ACTGA$TA",
+          "marks": null,
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Using the given BWT(T) string, apply the LF-mapping technique step-by-step to reconstruct the original DNA sequence.",
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "After reconstructing the sequence, generate the Burrows Wheeler Matrix (BWM) and identify the Suffix Array (SA) corresponding to the original sequence.",
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "text": "During a flu outbreak, 50 students were tested with a rapid flu test. Later, PCR tests showed that 20 students were actually infected. Among these 20 infected students, 15 were correctly identified as positive by the rapid test. At the same time, a part of a viral protein was sequenced: Query Sequence: FLABBERGASTED, Target Sequence: LASTFLAG",
+          "marks": null,
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Calculate the sensitivity of the rapid test. What does the value of sensitivity mean?",
+          "marks": "4",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Illustrate an algorithm that will find the match between query sequence and target sequence where k=1 and show the regions of similarity.",
+          "marks": "6",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "text": "Draw a phylogenetic tree showing the following relationships:\n• A and B are closely related.\n• C and D share a common ancestor.\n• E diverged earlier than the others.\n• The common ancestor of A & B is more closely related to C & D than to E.",
+          "marks": null,
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Write the corresponding Newick format for your phylogenetic tree.",
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "If the branch lengths are as follows, include them in the Newick notation and draw the tree.\n• Branch between A and B = 0.1\n• Branch between C and D = 0.2\n• Branch connecting (A,B) to (C,D) = 0.3\n• Branch connecting E to the rest = 0.5",
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

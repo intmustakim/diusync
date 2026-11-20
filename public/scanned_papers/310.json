@@ -1,0 +1,112 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health & Life Sciences",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Mid-term Examination, Spring 2026",
+    "courseCode": "0816-1207",
+    "courseTitle": "Agricultural Extension -I (Fundamentals of Agricultural Extension Education)",
+    "sectionsAndTeachers": "Section: All, Level-1, Term-3, Teacher's Initial: MRR",
+    "time": "1 Hour 30 Minutes",
+    "marks": "25",
+    "answerAll": "Split answering is strictly prohibited",
+    "instructions": "The figures in the right margin indicate the full marks and corresponding course outcomes."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Find out the main objectives of Agricultural Extension Education and how they help farmers in standard of rural life and resource utilization.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "PLO1, CLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Illustrate the application of classical conditioning theory of Learning in agriculture with suitable examples.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO1, CLO3, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "List down the major scopes of Agricultural Extension Education.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO1, CLO2, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Summarize how these scopes contribute to farmers' socio-economic development.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "PLO3, CLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Define education. Comparison between classroom teaching and extension teaching.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO2, CLO4, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Contrast the THREE law of learning with its impact points and illustrate their implications in agricultural extension education.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO4, CLO1, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Construct a model for \"Learning is a continuous process of overcoming obstacles through effort to achieve a goal.\"",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO2, CLO3, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Analyze the major challenges faced by Andragogy. Suggest strategies to minimize these challenges in adult education and training programs.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO4, CLO3, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Choose the philosophies of Agricultural Extension Education. How do these philosophies guide extension work in rural areas?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO3, CLO3, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

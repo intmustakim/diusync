@@ -1,0 +1,92 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Mid Examination, Summer 2025",
+    "courseCode": "MAT101",
+    "courseTitle": "Mathematics I",
+    "sectionsAndTeachers": "Level: L1 Term: T1 Batch: 69",
+    "time": "01:30 Hrs",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Classify the Relation is an Injective, Surjective, and Bijective Function and why:",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO1",
+          "hasFigure": true,
+          "figureDescription": "Three mapping diagrams labeled i), ii), and iii) showing relations between sets A and B."
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Demonstrate the Differentiability of the following function at the point $x = 2$",
+          "displayMath": "f(x) = \\begin{cases} \\ln x; 0 < x \\le 1 \\\\ 0; 1 < x \\le 2 \\\\ 1 + x^2; x > 2 \\end{cases}",
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Find the solution of the inequality $\\frac{x^2 - 2x - 15}{x^2 - 14x + 49} \\ge 0$ using sign table.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Apply the Factor Theorem to solve the following polynomial equation $x^4 - 6x^2 - 7x - 6 = 0$",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Inspect the rate of change of y with respect to x, or $\\frac{dy}{dx}$ of the function $(\\cos x)^y = xy$.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "A bike rider riding a bike on a hill road, if the equation of path is $y = \\sin^{-1}\\left(\\frac{1-x^2}{1+x^2}\\right) + (\\cos x)^{e^{\\ln x}}$ then, Inspect the slope of the path at $x = 0.5$",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "c",
+          "text": "If $y = e^{\\ln(\\cos^{-1}(\\cos(10^x)))}$ and $z = x + \\sqrt{x^2 + 1}$ then, Inspect the rate of change of z with respect to y, or $\\frac{dz}{dy}$.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

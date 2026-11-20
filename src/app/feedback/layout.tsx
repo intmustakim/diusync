@@ -1,7 +1,7 @@
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Student Feedback, Help Desk & Feature Requests | DIU Sync',
+  title: 'Support & Feedback | DIU Sync',
   description: 'Submit feedback, report routine bugs, request new academic features, or contact the DIU Sync team for help and improvements.',
   keywords: [
     'DIU Feedback', 'DIU Sync Help Desk', 'DIU Routine Bug Report',
@@ -11,17 +11,17 @@ export const metadata: Metadata = {
     canonical: 'https://diusync.com/feedback',
   },
   openGraph: {
-    title: 'Student Feedback & Help Desk | DIU Sync',
+    title: 'Support & Feedback | DIU Sync',
     description: 'Share your feedback, report issues, and request features for DIU Sync.',
     url: 'https://diusync.com/feedback',
     siteName: 'DIU Sync',
-    images: ['https://diusync.com/logo.png'],
+    images: ['https://diusync.com/opengraph-image'],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Student Feedback & Help Desk | DIU Sync',
+    title: 'Support & Feedback | DIU Sync',
     description: 'Share your feedback, report issues, and request features for DIU Sync.',
-    images: ['https://diusync.com/logo.png'],
+    images: ['https://diusync.com/opengraph-image'],
   },
 };
 

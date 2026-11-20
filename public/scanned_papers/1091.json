@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Examination, Fall 2022",
+    "courseCode": "CSE423",
+    "courseTitle": "Information Security",
+    "sectionsAndTeachers": "Sections & Teachers: All Sections (Batch- 53).",
+    "time": "2:00 hours",
+    "marks": "40",
+    "answerAll": "Answer all the questions",
+    "instructions": "[Read the given scenario below and answer all the questions. The cells in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "How IDS detect Intrusion? Differentiate between Antivirus and Firewall.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Analyze the roles and objectives of Honeypot and identify the suitable placement in the system of E-corporation with the help of diagram.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO2",
+          "hasFigure": true,
+          "figureDescription": "Diagram of Honeypot placement"
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Why do you think Vulnerability Assessment is necessary for any organization like E-corporation? Evaluate its significance and highlight the components of the vulnerability assessment report.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Relating to the unknown vulnerabilities explain zero-day exploit and zero-day attack.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Footprinting is the technique used for gathering information about computer systems and the entities they belong to. What is active Footprinting? Highlight useful active Footprinting techniques.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "If you play the role of a hacker then what are the standard steps you would follow for a successful hacking event. Give proper explanation for each of the steps.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Demonstrate your understanding about Hashing in the field of Cryptography and point out why and in which case you are required to use Hashing mechanism.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Why would you choose to use Asymmetric Encryption keeping aside another easiest encryption technique? List and Explain your point for making such choice.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "c",
+          "text": "Cybersecurity experts use cryptography to design algorithms, ciphers, and other security measures that codify and protect company and customer data. What do you understand by Public Key Cryptography? Provide a comparative analysis of the characteristics of DES and AES Algorithm.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Shanto, a 26-year-old successful software engineer was arrested for a list of serious accusation made by the lawyer of the company he was working for the last 4 years. The lawyer stated \"This employee deleted one of the directories from the company's cloud based private storage which was used to store source code of deliverable software projects and it is causing us to face a loss of at least 3million Taka.\". Moreover, the next day one of his female colleagues filled another case saying the accused person broke her phone while she was trying to convince him for not sending any adultery contents link via messenger. What kind of offences he has made in the light of Bangladesh Digital Security Act-2018? Apply your knowledge to create a list of the offences and mention the laws, sections and corresponding punishment for each of them.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

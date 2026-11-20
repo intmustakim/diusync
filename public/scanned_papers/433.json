@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Nutrition and Food Engineering",
+    "examTitle": "Final Examination Fall 2025",
+    "courseCode": "0511-1105",
+    "courseTitle": "Basic Human Nutrition",
+    "sectionsAndTeachers": "Section: 253 All | Course Teacher Initials: FA, MMS, TA",
+    "time": "2 hours",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": "Splitting any answer is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Why some $\\omega$-3 (EPA, DHA) fatty acids are considered conditionally essential fatty acids and find out the metabolic pathways involved in their conversion.",
+          "displayMath": null,
+          "marks": "2+2",
+          "clo": "CLO3,PLO1,C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Explain the progressive changes with consequences in the arteries that lead to artery narrowing and impaired blood flow.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO3,PLO1,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "A 6-year-old child and a 16-year-old teenager both weigh 40 kg. Using the DRI protein recommendations, which person needs more grams of protein per day, and by how much?",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO3,PLO1,C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Why is mutual supplementation of protein important for certain groups of people? Use two examples to explain this.",
+          "displayMath": null,
+          "marks": "2+2",
+          "clo": "CLO3,PLO1,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Explain the role of retinol in the visual cycle and illustrate the process with a labeled diagram.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO4,PLO1,C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Describe how calciferol deficiency leads to skeletal deformities in the upper extremities.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO4,PLO1,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Interpret how niacin deficiency leads to the 4 Ds and evaluate the impact of this disease on human health.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO4,PLO1,C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Describe sources of folic acid and the impact of folate deficiency on a pregnant woman.",
+          "displayMath": null,
+          "marks": "2+2",
+          "clo": "CLO4,PLO1,C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Write the functions of iodine in body with its deficiency symptoms.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO4,PLO1,C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Mention the functions of calcium and phosphorus apart from their roles in bone and teeth formation.",
+          "displayMath": null,
+          "marks": "2+2",
+          "clo": "CLO4,PLO1,C4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health & Life Sciences",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Final Examination, Semester: Fall 2025",
+    "courseCode": "0815-1105",
+    "courseTitle": "Biochemistry-I (General Biochemistry)",
+    "sectionsAndTeachers": "Section: A, B, C | Course Teacher: DFB, DRH | Level & Term: L-1, T-2",
+    "time": "2 Hrs",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": "Split answering is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1",
+          "subNum": null,
+          "text": "Mention the major area of study of biochemistry and importance of biochemistry.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "a",
+          "text": "Define primary metabolites with examples.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "b",
+          "text": "Evaluate the difference between primary and secondary metabolites. Discuss the role of secondary metabolites.",
+          "displayMath": null,
+          "marks": "2+4",
+          "clo": "CLO2, C2 + C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "c",
+          "text": "Illustrate the functions of alkaloids.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": "a",
+          "text": "Mention the four steps of the enzyme mechanism.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO3, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": "b",
+          "text": "Describe the industrial applications of enzymes.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO3, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": "c",
+          "text": "Describe the lock and key mechanism of enzymes with diagram.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4",
+          "subNum": "a",
+          "text": "Define saturated fatty acids. Mention the classification of fatty acid.",
+          "displayMath": null,
+          "marks": "1+3",
+          "clo": "CLO4, C1 + C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4",
+          "subNum": "b",
+          "text": "Describe the biological function of lipid. Classify the lipid.",
+          "displayMath": null,
+          "marks": "3+3",
+          "clo": "CLO4, C3 + C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4",
+          "subNum": "c",
+          "text": "Discuss the industrial application of lipids in the production of soaps and detergents.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO4, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

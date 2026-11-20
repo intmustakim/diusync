@@ -1,0 +1,242 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Spring 2024",
+    "courseCode": "DS411",
+    "courseTitle": "Statistical Data Analysis",
+    "sectionsAndTeachers": "Sections & Teachers: A (MHS)",
+    "time": "2:00 Hours",
+    "marks": "40",
+    "answerAll": "Answer All Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "The height (sidewalk to roof) of notable tall buildings in America is compared to the number of stories of the building (beginning at street level).",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CLO-1 Level-3",
+          "hasFigure": true,
+          "figureDescription": "A table containing two columns of data: Height (Feet) and Stories. The data points are: (1050, 57), (428, 28), (362, 26), (529, 40), (1127, 100), (790, 60), (401, 22), (380, 38), (1454, 110), (700, 46)."
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a.1",
+          "text": "Using \"stories\" as the independent variable and \"height\" as the dependent variable, make a scatter plot of the data.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a.2",
+          "text": "Does it appear from inspection that there is a relationship between the variables?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a.3",
+          "text": "Calculate the least squares line. Put the equation in the form of: $\\hat{y} = a + bx$",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a.4",
+          "text": "Calculate the correlation coefficient. Is it significant?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a.5",
+          "text": "Calculate the estimated heights for 32 stories and for 94 stories.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a.6",
+          "text": "Based on the data, is there a linear relationship between the number of stories in tall buildings and the height of the buildings?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a.7",
+          "text": "Are there any outliers in the data? If so, which point(s)?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a.8",
+          "text": "Calculate the estimated height of a building with six stories? Does the least squares line give an accurate estimate of height? Explain why or why not.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a.9",
+          "text": "Based on the least squares line, adding an extra story is predicted to add about how many feet to a building?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a.10",
+          "text": "Calculate the slope of the least squares (best-fit) line? Interpret the slope.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Suppose that you take a random sample of 10,000 Americans and find that 1,111 are left-handed. You perform a test of significance to assess whether the sample data provide evidence that more than 10% of all Americans are left-handed, and you calculate a test statistic of 3.70 and a p-value of .0001. Furthermore, you calculate a 99% confidence interval for the proportion of left-handers in America to be (.103, .119). Consider the following statements: 1. The sample provides strong evidence that more than 10% of all Americans are left-handed. 2. The sample provides evidence that the proportion of left-handers in America is much larger than 10%. Investigate the statistical results and figure out which of these two statements is the more appropriate conclusion to draw? Explain your answer based on the results of the significance test and confidence interval.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "A university is investigating the proportion of students who have participated in extracurricular activities. A random sample of 2,000 students is taken, and 640 of them are found to have participated in at least one extracurricular activity. You perform a test of significance to assess whether the sample data provide evidence that more than 30% of all students participate in extracurricular activities, and you calculate a test statistic of 4.50 with a p-value of 0.00001. Additionally, you calculate a 95% confidence interval for the proportion of students participating in extracurricular activities, yielding the range (0.31, 0.35). Based on these results, which of the following conclusions is more appropriate? 1. The sample provides strong evidence that more than 30% of all students participate in extracurricular activities. 2. The sample provides evidence that the proportion of students participating in extracurricular activities is much higher than 30%. Investigate the statistical results and figure out which of these two statements is the more appropriate conclusion to draw? Explain your answer based on the results of the significance test and confidence interval.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "As the person in charge of transportation, you research new transportation techniques for Daffodil International University and find that there is a low cost alternative to the Rajanigandha buses. Unfortunately, there are some troubling safety issues related to this alternative but you find several other universities that have implemented this new technique. You ask each university for data on the safety numbers of the new technique. You analyze the data and realize that if you eliminate one of the universities there is no difference in the safety of the old vs. new techniques. And, your budget will be balanced if you implement the new technique. Assess the situation and recommend a course of action according to the American Statistical Association Ethical Guidelines.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3 Level-5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "How does sleep deprivation affect your ability to drive? A recent study measured the effects on 19 professional drivers. Each driver participated in two experimental sessions: one after normal sleep and one after 27 hours of total sleep deprivation. The treatments were assigned in random order. In each session, performance was measured on a variety of tasks including a driving simulation. Assess the design of this experiment.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 3,
+      "questions": [
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "A recent study examined the impact of different types of physical exercise on cognitive function in older adults. The study involved 200 participants aged 65-80, split into four groups: aerobic exercise, strength training, combined aerobic and strength training, and a control group that did not engage in any structured exercise. Over a period of 12 months, participants completed a variety of cognitive tests to assess memory, attention, and processing speed. The results showed that participants in the combined aerobic and strength training group demonstrated significant improvements in memory and attention compared to the control group. Additionally, the aerobic exercise group showed notable gains in processing speed. The strength training group also showed some improvement, but it was not statistically significant. The findings suggest that combining aerobic and strength training may be the most effective way to enhance cognitive function in older adults. Analyze the given abstract to answer the following questions:",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CLO-4 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "1",
+          "text": "Research Design and Methodology: What type of research design does this study likely use, and why do you think this design was chosen for this research? Can you identify any flaw in the methodology?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "2",
+          "text": "Variable Identification: Identify the independent variables and the dependent variables in this study.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "3",
+          "text": "Results Interpretation: What do the results indicate about the effectiveness of different types of exercise on cognitive function? Which group(s) showed statistically significant improvements, and in which areas?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "4",
+          "text": "Implications and Further Research: Based on the abstract, suggest one implication for further research or practical application.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "5",
+          "text": "How can you extend this study? What might be the next step in exploring this topic further, or how could these findings be used in a real-world context?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

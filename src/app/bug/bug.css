@@ -1,0 +1,452 @@
+/* ============================================================== */
+/* DIU Sync – Report a Problem / Bug Dedicated Scoped Styles      */
+/* Hubuhu replica of design-reference/report-problem.html          */
+/* ============================================================== */
+
+.bug-page {
+  font-family: "Geist", "Noto Sans Bengali", system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  width: 100%;
+}
+
+.bug-page svg.i {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+
+.bug-page .w {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 20px;
+  width: 100%;
+}
+
+.bug-page .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 8px;
+  border: 1px solid var(--bd);
+  background: var(--card);
+  font-weight: 500;
+  white-space: nowrap;
+  font-size: 14.5px;
+  color: var(--fg);
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+
+.bug-page .btn:hover {
+  border-color: var(--mut);
+}
+
+.bug-page .btn.p {
+  background: var(--pri);
+  border-color: var(--pri);
+  color: var(--onpri);
+}
+
+.bug-page .btn.ic {
+  width: 40px;
+  padding: 0;
+}
+
+/* report page */
+.bug-page .rh,
+.bug-page .report-header {
+  display: block !important;
+  text-align: center !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 15px 0 0 !important;
+  margin: 0 auto !important;
+  max-width: 800px !important;
+}
+.bug-page .rh .pill,
+.bug-page .report-header .pill {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 14px;
+  border: 1px solid var(--bd);
+  border-radius: 999px;
+  background: var(--sub);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin: 0 auto;
+}
+.bug-page .rh h1,
+.bug-page .report-header h1 {
+  font: 800 clamp(38px, 8vw, 72px) / 1 "Bricolage Grotesque", Geist, sans-serif !important;
+  letter-spacing: -0.05em !important;
+  margin-top: 20px !important;
+  text-align: center !important;
+  max-width: none !important;
+}
+.bug-page .rh p,
+.bug-page .report-header p {
+  max-width: 560px !important;
+  margin: 16px auto 0 !important;
+  color: var(--mut);
+  font-size: 17px;
+  line-height: 1.5;
+  text-align: center !important;
+}
+.bug-page .lay2 {
+  display: grid;
+  gap: 16px;
+  margin-top: 36px;
+  align-items: start;
+}
+.bug-page .fc {
+  background: var(--card);
+  border: 1px solid var(--bd);
+  border-radius: 24px;
+  padding: 22px;
+}
+.bug-page .fc h2 {
+  font: 800 26px / 1.1 "Bricolage Grotesque", Geist, sans-serif;
+  letter-spacing: -0.04em;
+}
+.bug-page .fc .rsub {
+  color: var(--mut);
+  font-size: 14.5px;
+  margin-top: 6px;
+}
+.bug-page .rg {
+  margin-top: 22px;
+}
+.bug-page .rg label,
+.bug-page .rg .lb {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.bug-page .rg label b {
+  color: #e5484d;
+}
+.bug-page .rg label span {
+  font-weight: 500;
+  color: var(--mut);
+  margin-left: 6px;
+  font-size: 13px;
+}
+.bug-page .in {
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid var(--bd);
+  border-radius: 12px;
+  background: var(--sub);
+  padding: 0 14px;
+  color: var(--fg);
+  font: inherit;
+  font-size: 15px;
+  transition: border-color 0.15s;
+}
+.bug-page .in::placeholder {
+  color: var(--mut);
+}
+.bug-page .in:focus {
+  outline: none;
+  border-color: var(--fg);
+}
+.bug-page .in[aria-invalid="true"] {
+  border-color: #e5484d;
+}
+.bug-page textarea.in {
+  padding: 12px 14px;
+  resize: vertical;
+  min-height: 140px;
+  line-height: 1.5;
+}
+.bug-page .sel {
+  position: relative;
+}
+.bug-page .sel select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 44px;
+  cursor: pointer;
+}
+.bug-page .sel svg {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  margin-top: -9px;
+  pointer-events: none;
+  color: var(--mut);
+}
+.bug-page .two {
+  display: grid;
+  gap: 0 16px;
+}
+.bug-page .ty {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.bug-page .ty button {
+  height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--bd);
+  border-radius: 999px;
+  background: none;
+  color: var(--fg);
+  font: 600 14px Geist, system-ui, sans-serif;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.bug-page .ty button:hover {
+  background: var(--sub);
+}
+.bug-page .ty button[aria-checked="true"] {
+  background: var(--pri);
+  color: var(--onpri);
+  border-color: var(--pri);
+}
+.bug-page .er {
+  color: #e5484d;
+  font-size: 13px;
+  margin-top: 7px;
+}
+.bug-page .fm {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.bug-page .fm small {
+  color: var(--mut);
+  font-size: 12.5px;
+  margin-top: 7px;
+  margin-left: auto;
+}
+.bug-page .dz {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+  padding: 28px 16px;
+  border: 2px dashed var(--bd);
+  border-radius: 16px;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.bug-page .dz:hover,
+.bug-page .dz:focus-visible,
+.bug-page .dz.on {
+  border-color: var(--fg);
+  background: var(--sub);
+  outline: none;
+}
+.bug-page .dz .ib {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--sub);
+  border: 1px solid var(--bd);
+  display: grid;
+  place-items: center;
+  margin-bottom: 6px;
+}
+.bug-page .dz b {
+  font-size: 15px;
+}
+.bug-page .dz small {
+  color: var(--mut);
+  font-size: 13px;
+}
+.bug-page .th {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+  display: grid;
+  gap: 8px;
+}
+.bug-page .th li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  border: 1px solid var(--bd);
+  border-radius: 14px;
+}
+.bug-page .th img {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  object-fit: cover;
+  background: var(--sub);
+}
+.bug-page .th div {
+  flex: 1;
+  min-width: 0;
+}
+.bug-page .th b {
+  display: block;
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.bug-page .th small {
+  color: var(--mut);
+  font-size: 12.5px;
+}
+.bug-page .th .btn {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+}
+.bug-page .sb {
+  width: 100%;
+  height: 52px;
+  margin-top: 26px;
+  font-size: 16px;
+  font-weight: 700;
+}
+.bug-page .sb[disabled] {
+  opacity: 0.6;
+  cursor: wait;
+}
+.bug-page .done {
+  text-align: center;
+  padding: 36px 8px;
+}
+.bug-page .done .ck {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--pri);
+  color: var(--onpri);
+  display: grid;
+  place-items: center;
+  margin: 0 auto 18px;
+}
+.bug-page .done .ck svg {
+  width: 30px;
+  height: 30px;
+}
+.bug-page .done h2 {
+  margin-bottom: 8px;
+}
+.bug-page .done p {
+  color: var(--mut);
+  max-width: 380px;
+  margin: 0 auto 22px;
+}
+.bug-page .sd2 .fc {
+  margin-bottom: 16px;
+}
+.bug-page .sd2 h3 {
+  font: 800 20px / 1.1 "Bricolage Grotesque", Geist, sans-serif;
+  letter-spacing: -0.035em;
+  margin-bottom: 14px;
+}
+.bug-page .tp {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+}
+.bug-page .tp li {
+  display: flex;
+  gap: 14px;
+}
+.bug-page .tp .n {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--sub);
+  border: 1px solid var(--bd);
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  flex: none;
+}
+.bug-page .tp b {
+  display: block;
+  font-size: 15px;
+}
+.bug-page .tp span {
+  color: var(--mut);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.bug-page .ct2 {
+  display: grid;
+  gap: 8px;
+}
+.bug-page .ct2 a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--sub);
+  font-weight: 600;
+  font-size: 14.5px;
+  transition: background 0.15s;
+}
+.bug-page .ct2 a:hover {
+  background: var(--bd);
+}
+.bug-page .ct2 small {
+  color: var(--mut);
+  font-weight: 500;
+}
+
+@media (min-width: 700px) {
+  .bug-page .fc {
+    padding: 32px;
+  }
+  .bug-page .two {
+    grid-template-columns: 1fr 1fr;
+  }
+  .bug-page .rh,
+  .bug-page .report-header {
+    display: block !important;
+    text-align: center !important;
+    padding-top: 15px !important;
+  }
+}
+@media (min-width: 900px) {
+  .bug-page .rh,
+  .bug-page .report-header {
+    display: block !important;
+    text-align: center !important;
+    grid-template-columns: none !important;
+    padding-top: 15px !important;
+  }
+}
+@media (min-width: 960px) {
+  .bug-page .lay2 {
+    grid-template-columns: minmax(0, 1fr) 360px;
+  }
+  .bug-page .sd2 {
+    position: sticky;
+    top: 76px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bug-page * {
+    transition: none !important;
+  }
+}

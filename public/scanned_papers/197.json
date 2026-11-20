@@ -1,0 +1,47 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Class Test-3",
+    "courseCode": "CSE-323 (65_K)",
+    "courseTitle": "Operating Systems",
+    "sectionsAndTeachers": null,
+    "time": "30 min",
+    "marks": "14+1 [Attendance]",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "A company's software system manages four resource types—A (3 instances), B(14), C(12) and D(12)—across five processes. Each process has specific resource allocations and maximum demands as shown below. Find the safe state for these processes (if possible) else discuss the way how we could have prevented it from occurring deadlock.",
+          "displayMath": "\\begin{array}{|c|c|c|c|c|c|c|c|c|} \\hline \\text{P No.} & \\multicolumn{4}{c|}{\\text{Allocation}} & \\multicolumn{4}{c|}{\\text{Max}} \\\\ \\hline & \\text{A} & \\text{B} & \\text{C} & \\text{D} & \\text{A} & \\text{B} & \\text{C} & \\text{D} \\\\ \\hline \\text{P0} & 0 & 0 & 1 & 2 & 0 & 0 & 1 & 2 \\\\ \\hline \\text{P1} & 1 & 0 & 0 & 0 & 1 & 7 & 5 & 0 \\\\ \\hline \\text{P2} & 1 & 3 & 5 & 4 & 2 & 3 & 5 & 6 \\\\ \\hline \\text{P3} & 0 & 6 & 3 & 2 & 0 & 6 & 5 & 2 \\\\ \\hline \\text{P4} & 0 & 0 & 1 & 4 & 0 & 6 & 5 & 6 \\\\ \\hline \\end{array}",
+          "marks": "8",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "A table showing Allocation and Max resources for processes P0 to P4."
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "A manufacturing company uses an automated system to allocate resources to production processes p1, p2, p3, p4 and p5. The resources, represented as r1, r2, r3 and r4 include various machines and tools. The current allocation and requests are shown in the resource allocation graph. Now, Apply the Banker's deadlock detection algorithm and either indicate why the system is deadlocked, or specify a safe allocation sequence",
+          "displayMath": null,
+          "marks": "6",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "A resource allocation graph showing processes p1, p2, p3, p4, p5 and resources r1, r2, r3, r4 with directed edges representing allocation and requests."
+        }
+      ]
+    }
+  ]
+}

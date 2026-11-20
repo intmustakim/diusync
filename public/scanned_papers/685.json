@@ -1,0 +1,172 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Nutrition and Food Engineering",
+    "examTitle": "Final Examination Spring 2026",
+    "courseCode": "0732-3101",
+    "courseTitle": "Food Plant and Machine Design",
+    "sectionsAndTeachers": "Level and Term: L-3, T-1 | Section: 241-All | Course Teacher Initials: DSAM/MNR",
+    "time": "2 hours",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": "Maintaining the order of the question is highly appreciated"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Explain why all types of cleaning and sanitizing agents cannot be used interchangeably in a CIP system.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO3,PLO7,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Distinguish between single-use and multiple-use CIP infrastructure.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO3,PLO7,C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Interpret the details of the devices used in a CIP system design.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO3,PLO7,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Define turbidity and pressure. Apply these concepts to explain their role in monitoring CIP system performance.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO3,PLO7,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Describe the primary, secondary, and tertiary stages of an industrial wastewater treatment process and explain how each stage removes specific contaminants.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3,PLO7,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Design a basic waste handling system for food processing unit by applying the stages of solid waste management.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3,PLO7,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Analyze the roles of preliminary and primary treatment in wastewater treatment and compare their effectiveness in removing different types of pollutants.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3,PLO7,C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "A food industry has to pump a liquid (milk) $425 \\text{ m}^3/\\text{s}$ available at $25^\\circ\\text{C}$ and atmospheric pressure from a storage tank. The tank is $21\\text{m}$ below the pump position. Assume the mechanical efficiency of the pump to be $85\\%$ and the motor efficiency to be $90\\%$. If head loss due to friction is $4.7\\text{m}$ and delivery head $14\\text{m}$. Identify the shaft power and motor power requirement in horse power.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3,PLO7,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "List and briefly describe the four R's concept for the management of solid waste.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO3,PLO7,C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Define BEP and critically analyze the break-even chart with explanation.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO4,PLO11,C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "A food company manufactures cake. The fixed costs of production are $29450/-$ per year. The variable cost per cake includes $2.4/-$ for materials, $4.7/-$ for labor, and $0.8/-$ for overhead. Each cake is sold for $13.15/-$. Determine the number of cakes company must sell in a year to break even.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO4,PLO11,C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "c",
+          "text": "What are the common cost and risk factors in industrial operations.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO4,PLO11,C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Show the relationship between productivity, profit and cost with explanation.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO4,PLO11,C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Write the mathematical expressions for productivity and profit. Evaluate and justify the conditions under which film should accept zero profit or continue at a loss, using these expressions as the basis.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO4,PLO11,C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "c",
+          "text": "Compare between accounting profit and social profit.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO4,PLO11,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

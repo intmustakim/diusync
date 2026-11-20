@@ -1,0 +1,112 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Final Examination, Fall – 2024",
+    "courseCode": "0541-211",
+    "courseTitle": "Coordinate Geometry and vector analysis",
+    "sectionsAndTeachers": "Section: A, B, C, D, E, F; Level-Term: L1-T1; Teacher's Initial: IJM",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer all the Questions",
+    "instructions": "[Notes: Answer all the Questions]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1.",
+          "subNum": "a",
+          "text": "Interview about cross product of two vectors.",
+          "displayMath": null,
+          "marks": "02",
+          "clo": "CO-3 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1.",
+          "subNum": "b",
+          "text": "Applying cross product, Recognize a unit vector perpendicular to the plane of $A=2i-6j-3k$ and $B=4i+3j-k$.",
+          "displayMath": null,
+          "marks": "03",
+          "clo": "CO-3 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2.",
+          "subNum": "a",
+          "text": "Select the direction in which directional derivative is maximum from the point $(2,-1,3)$ and show the directional derivative of $\\psi(x, y, z) = x^2 + y^2 + xz$ at the point $(2, -1, 3)$ in the direction of $A = i + 2j + k$.",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "CO-3 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2.",
+          "subNum": "b",
+          "text": "Evaluate the constant $a$ so that the following vector is a solenoidal $V=(3x-2y+3z)i+(-2x-3y+5z)j+(4x+3y+az)k$.",
+          "displayMath": null,
+          "marks": "03",
+          "clo": "CO-3 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3.",
+          "subNum": "a",
+          "text": "Identify the equation of the plane passing through the intersection of the planes $x + 2y + 3z + 4 = 0$ and $4x + 3y + 2z = 1$ through the point $(1, 2, 3)$.",
+          "displayMath": null,
+          "marks": "06",
+          "clo": "CO-2 (C2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3.",
+          "subNum": "b",
+          "text": "Identify the equation of the plane which is parallel to the plane $4x-4y+7z-3=0$ and distance of 4 units from the points $(3, 1, -2)$.",
+          "displayMath": null,
+          "marks": "06",
+          "clo": "CO-2 (C2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4.",
+          "subNum": null,
+          "text": "Plane is drawn through the line of intersection of the planes $x+2y+2z=1$, $x+y-z+1=0$ and is at distance of unit from the point $(4,-2, 1)$. Demonstrate that there are two such planes and find their equations.",
+          "displayMath": null,
+          "marks": "07",
+          "clo": "CO-2 (C2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q5.",
+          "subNum": "a",
+          "text": "Compute the value of the constants $\\alpha$, $\\beta$ and $\\gamma$ so that $V = (-4x - 3y + az)i + (\\beta x + 3y + 5z)j + (4x + \\gamma y + 3z)k$ is irrotational.",
+          "displayMath": null,
+          "marks": "04",
+          "clo": "CO-3 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q5.",
+          "subNum": "b",
+          "text": "Suppose $A = i - 2j - 3k$, $B = 2i + j - k$, $C = i + 3j - 2k$. Calculate the volume of the parallelepiped whose sides are denoted by the three vectors $A$, $B$ and $C$.",
+          "displayMath": null,
+          "marks": "04",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

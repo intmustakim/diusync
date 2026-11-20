@@ -1,0 +1,52 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Quiz 1, Spring-2026",
+    "courseCode": "CSE313",
+    "courseTitle": "Compiler design",
+    "sectionsAndTeachers": "Section: 66_K",
+    "time": "45 minutes",
+    "marks": "15",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1.",
+          "subNum": null,
+          "text": "Draw a transition state diagram that accepts those strings in the language, L={-12, +25, -12.34, +0.45, -0.45, -2.45E12, +2.45E12, +66.78E+21, -66.78e+21, -0.45E+10, +0.45E+10, -34E5, +45E-10}.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2.",
+          "subNum": null,
+          "text": "Identify the errors in the code and classify them\n#include <stdio.h>\nint main() {\nint 2value = 10;\nprintf(\"Hello World!\");\nint a = 5;\nfloat b = \"3.14\";\nint sum = 0;\nfor (int i = 1; i <= 5; i++) {\nsum = sum + i;\n}\nprintf(\"Sum = %d\\n\", sum);\nreturn 0;\n}",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3.",
+          "subNum": null,
+          "text": "Describe the working mechanism of six phases of the compiler for the statement: a=b+c*d/5;",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

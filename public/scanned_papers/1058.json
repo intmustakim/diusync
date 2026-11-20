@@ -1,0 +1,247 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Final Examination, Spring – 2025",
+    "courseCode": "0542 221",
+    "courseTitle": "Probability and Statistics",
+    "sectionsAndTeachers": "Section: A, B, C, D | Level-Term: L2-T2 | Teacher's Initial: MAR, JA",
+    "time": "2.00 Hours",
+    "marks": "40",
+    "answerAll": "Answer all of the following questions sequentially.",
+    "instructions": "[The figures in the right-hand margin indicate marks allocated for that question.] [COs represent learning outcomes of the course.] [All the symbols carry their usual meaning.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1",
+          "subNum": null,
+          "text": "An Electrical and Electronic Engineering (EEE) student records the temperature of a transformer winding (in °C) at different load currents (in Amperes):",
+          "displayMath": "\\begin{array}{|c|c|c|c|c|c|} \\hline \\text{Load Current (A)} & 10 & 20 & 30 & 40 & 50 \\\\ \\hline \\text{Temperature (°C)} & 45 & 55 & 65 & 75 & 85 \\\\ \\hline \\end{array}",
+          "marks": "10",
+          "clo": "CO-2 C(4)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1",
+          "subNum": "i",
+          "text": "Analyze the correlation by drawing the scatter plot.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1",
+          "subNum": "ii",
+          "text": "Calculate the estimated regression model.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1",
+          "subNum": "iii",
+          "text": "Explain the value $\\beta_0$ and $\\beta_1$.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1",
+          "subNum": "iv",
+          "text": "Conclude the transformer temperature when the load current is 60 A.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2.a",
+          "subNum": null,
+          "text": "In an electronic experiment, the resistance (R) in a circuit is modeled with a mean $50 \\ \\Omega$ and a variance $4 \\ \\Omega$. For reliable operation, the resistance must stay between $47 \\ \\Omega$ and $53 \\ \\Omega$. Using the normal distribution, Calculate:",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-3 C(3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2.a",
+          "subNum": "i",
+          "text": "The probability that resistance exceeds $53 \\ \\Omega$.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2.a",
+          "subNum": "ii",
+          "text": "The percentage of readings within the acceptable range $47 \\ \\Omega \\le R \\le 53 \\ \\Omega$.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2.a",
+          "subNum": "iii",
+          "text": "If 800 measurements are taken, how many are expected to be unreliable?",
+          "displayMath": "\\begin{array}{|c|} \\hline \\text{Using the standard normal table,} \\\\ P(Z < 1.5) = 0.9332 \\\\ P(Z < -1.5) = 0.0668 \\\\ \\hline \\end{array}",
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2.b",
+          "subNum": null,
+          "text": "An EEE student is testing signal amplifiers used in communication systems. Each amplifier has a 10% chance of failure during the initial test phase. The student tests 12 amplifiers. Apply an appropriate distribution to find the probability that,",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-3 C(3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2.b",
+          "subNum": "i",
+          "text": "All 12 amplifiers pass the test successfully?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2.b",
+          "subNum": "ii",
+          "text": "At least 10 amplifiers pass successfully?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2.b",
+          "subNum": "iii",
+          "text": "At most 2 amplifiers pass successfully?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2.b",
+          "subNum": "iv",
+          "text": "What is the expected number of amplifiers that pass?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "Q3",
+          "subNum": null,
+          "text": "An Electrical and Electronic Engineering (EEE) researcher is investigating the power efficiency of two newly developed microcontroller units (MCUs) under identical operating conditions. The researcher records the current consumption (in mA) of both MCUs when running the same fixed task. The collected sample data is as follows:\n> MCU Model X: {13.8, 14.1, 14.0, 13.9, 14.2, 14.0, 14.1, 14.3, 14.2}\n> MCU Model Y: {13.4, 13.6, 13.7, 13.5, 13.6, 13.4, 13.5, 13.6, 13.5, 13.7, 13.6}\nApply two-sample t-test (Assuming equal variances) at $\\alpha = 0.05$ to determine whether there is a statistically significant difference in the average current draw between Model X and Model Y.",
+          "displayMath": "\\begin{array}{|c|} \\hline \\text{Using t-table,} \\\\ t_{0.025, 18} = 2.12 \\\\ \\hline \\end{array}",
+          "marks": "10",
+          "clo": "CO-3 C(3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4",
+          "subNum": null,
+          "text": "A survey was conducted among 120 Electrical Engineering students regarding their preferences for Solar Photovoltaic (PV) Systems and Solar Thermal Systems. The students are from three specialization groups:",
+          "displayMath": "\\begin{array}{|c|c|c|} \\hline \\text{Group} & \\text{Solar PV System} & \\text{Solar Thermal System} \\\\ \\hline \\text{Renewable Energy} & 30 & 15 \\\\ \\hline \\text{Power System} & 20 & 25 \\\\ \\hline \\text{Smart Grid} & 10 & 20 \\\\ \\hline \\end{array}",
+          "marks": "10",
+          "clo": "CO-3 C(3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4",
+          "subNum": "i",
+          "text": "Solve the probability that a randomly selected student prefers Solar PV System?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4",
+          "subNum": "ii",
+          "text": "Calculate the probability that a student is from the Smart Grid group?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4",
+          "subNum": "iii",
+          "text": "Identify the probability that a student is from the Power System group and prefers Solar Thermal System?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4",
+          "subNum": "iv",
+          "text": "Compute the probability that a student is from the Renewable Energy group, given that they prefer Solar PV System?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4",
+          "subNum": "v",
+          "text": "Identify the probability that a student is either from the Renewable Energy group or prefers Solar Thermal System?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4",
+          "subNum": "vi",
+          "text": "Identify whether the preference for Solar PV System and Solar Thermal System are independent events.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

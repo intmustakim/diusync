@@ -1,0 +1,147 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computing and Information System",
+    "examTitle": "Final Examination, Spring-2026",
+    "courseCode": "CIS132",
+    "courseTitle": "Course Title: Algorithms",
+    "sectionsAndTeachers": "Level: 1 Term: 3",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define the concept of an algorithm and classify the various types of algorithms with relevant examples.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Analyze the given code to find out the time complexity.\nint cube(int n)\nint count = 0;\nfor (int i = 0; i < n; i++)\nfor (int j = 0; j < n; j++)\nfor (int k = 0; k < n; k++)\ncount += 1;\nreturn count;",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Given the recurrence relation,\n$T(n) = 2T(n/2) + n$\nSolve it using an appropriate method and determine its asymptotic time complexity.",
+          "displayMath": "T(n) = 2T(n/2) + n",
+          "marks": "4",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "During a flood, a relief camp receives 9 trucks carrying different types of items and people. Each item is assigned a priority weight (1 = highest priority, 9 = lowest priority) based on urgency.\n[Table provided with items: Medicine boxes (1), Bottled water (2), Food packets (3), Life jackets (4), Rescue Team (5), Reconstruction Members (6), Fund Team (7), Journalists (8), Member of Parliament (9)]\nHowever, the trucks arrive in a random (unsorted) order:\nBottled water -> Member of Parliament -> Food packets -> Journalists -> Life jackets -> Rescue Team -> Medicine boxes -> Fund Team -> Reconstruction Members",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO2",
+          "hasFigure": true,
+          "figureDescription": "Table of items and their priority weights, and the sequence of arrival."
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Apply Insertion Sort and Quick Sort to organize the given relief items according to priority. Show major steps of execution.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Analyze the number of comparisons and swaps required in Quick Sort and Insertion Sort for this dataset.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "Perform Depth-First Search (DFS) starting from node 0 and write the traversal order.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "Graph diagram with nodes 0-8 and weighted edges."
+        },
+        {
+          "mainNum": "3",
+          "subNum": "d",
+          "text": "Apply Prim's Algorithm (starting from node 0) to construct the Minimum Spanning Tree (MST). Show the selected edges step by step.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "e",
+          "text": "Apply Kruskal's Algorithm to construct the MST. Show edge sorting and selection process.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "f",
+          "text": "Compare the results of Prim's and Kruskal's algorithms. Are the MSTs the same? Justify your answer briefly.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "You have an unlimited supply of 2-taka, 3-taka, 4-taka, and 6-taka notes. Using the dynamic programming approach, determine the minimum number of notes required to make a total of 15 taka. Show the necessary steps of your solution.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "A gym worker is organizing weights by stacking them on shelves. The weights (in kilograms) are given below:\n12, 16, 18, 8, 16, 12, 10, 4, 6, 10, 12, 16, 20, 10, 24\nEach shelf has a load capacity of 40 kg.\nUsing the Bin Packing algorithm concepts, solve the following:\ni. Determine the Lower Bound (LB) for the minimum number of shelves required.\nii. Apply the First-Fit (FF) algorithm to pack the weights and show the arrangement of items in each shelf.\niii. Apply the First-Fit Decreasing (FFD) algorithm and show the final arrangement after sorting.\niv. Find the optimal bin packing solution (minimum possible number of shelves) and compare it with FF and FFD results.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

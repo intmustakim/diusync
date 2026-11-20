@@ -1,0 +1,102 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science and Information Technology",
+    "department": "Department of Information Technology & Management",
+    "examTitle": "Mid-Term Examination, Fall 2026",
+    "courseCode": "ITM 211",
+    "courseTitle": "HCI and User Experience",
+    "sectionsAndTeachers": "Sections & Teachers: A (AR)",
+    "time": "1:30 Hours",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define HCI and UX, and identify the criteria used to measure the success of an interactive platform with a relevant example.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Illustrate the Ponzo and Müller-Lyer Illusion with proper diagrams and briefly summarize their effects on user perception in app/web interface design.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Ponzo and Müller-Lyer Illusion diagrams"
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Differentiate between deduction, induction, and abduction in reasoning with suitable examples from HCI.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "A touchscreen banking app provides two designs for a \"Confirm Payment\" button. Design A has a target distance of 8 cm and a button width of 2 cm, while Design B has a target distance of 6 cm and a button width of 3 cm. Apply Fitts's Law to calculate the movement time for both designs and justify which design provides better interaction efficiency. [a=2; b=3]",
+          "displayMath": "MT = a + b \\log_2 \\left( \\frac{D}{W} + 1 \\right)",
+          "marks": "3",
+          "clo": "CLO-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "e",
+          "text": "Analyze the practical implications of Moore's Law for the development and usability of everyday computing devices.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "The bKash mobile app allows users to send money, make payments, recharge mobile phones and check transaction history. During usability testing, some users accidentally select Cash Out instead of Send Money because the options appear similar, while others believe a payment has been completed after receiving a confirmation prompt without checking final transaction status. Although the app uses icons, menus, confirmation messages and transaction notifications, some users still struggle to identify the correct actions and understand the system's responses.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Design the interaction framework for the above bKash app and interpret the concepts of the Gulf of Execution and Gulf of Evaluation using relevant examples from the scenario.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Demonstrate all stages of Donald Norman's model in the context of the scenario. Identify which user errors are slips and which are mistakes.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

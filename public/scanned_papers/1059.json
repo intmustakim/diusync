@@ -1,0 +1,172 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Semester Examination, Spring 2025",
+    "courseCode": "PHY102",
+    "courseTitle": "Physics II",
+    "sectionsAndTeachers": "Level: 1 Term: 2 Batch: 67",
+    "time": "2:00 Hrs.",
+    "marks": "40",
+    "answerAll": "Answer ALL the Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Which atomic model introduced quantized energy levels?",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Because of which force do neutrons and protons not separate?",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "List the types of particles emitted during alpha, beta, and gamma radioactive decay.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "State the postulates of the special theory of relativity.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "e",
+          "text": "Define isotope, isotone and isobar with examples.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "f",
+          "text": "Label the key components of the Compton Effect using a diagram.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Interpret Einstein's photo electric equation.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Explain the key observations and limitations of Rutherford's atomic model.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "How does Einstein's theory relate mass to energy?",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "d",
+          "text": "Show that the half-life of a radioactive element is inversely proportional to the decay constant of that element. What will be the mean lifetime of a radioactive substance if its half-life is 67 days?",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Find the frequency and wavelength of the photon emitted by the hydrogen atom when it comes from $-15 \\text{ eV}$ energy state to $-3.4 \\text{ eV}$ state.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "A man aged 40, left in a spacecraft moving with velocity $0.95c$ for a trip to space, leaving behind his 15-year-old son on Earth. According to his own time, he returned to Earth after spending 25 years in space. After returning, what are the ages of both?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "Find the binding energy and binding energy per nucleon of the $^{238}_{92}\\text{U}$ nucleus in both $\\text{MeV}$ and joule units, given that the atomic mass of hydrogen is $1.007825 \\text{ u}$, the mass of a neutron is $1.008665 \\text{ u}$, and the atomic mass of $^{238}\\text{U}$ is $238.05078 \\text{ u}$.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "d",
+          "text": "The decay constants of two radioactive elements A and B are $0.181 \\text{ d}^{-1}$ and $0.257 \\text{ d}^{-1}$, respectively. (a) Find the half-life of element B. (b) Will the required time to decay 75% of both elements be the same?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "e",
+          "text": "When an X-ray with a wavelength of $0.2400 \\text{ nm}$ is incident on an electron, it is scattered at an angle of $60^\\circ$. Find the wavelength of the scattered X-ray.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

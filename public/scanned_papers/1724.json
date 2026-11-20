@@ -1,0 +1,107 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Examination, Summer 2026",
+    "courseCode": "CSE442",
+    "courseTitle": "Software Quality Assurance",
+    "sectionsAndTeachers": "Level: 4 Term: 2 Batch: 64",
+    "time": "02:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Consider the following Python function designed to calculate parking fees for an \"QuickPark\" Automated Garage System:\ndef calculate_parking_fee(duration_minutes, is_registered_member):\n    if duration_minutes <= 15:\n        fee = 0\n    elif duration_minutes <= 60:\n        if is_registered_member:\n            fee = 0\n        else:\n            fee = 5\n    else:\n        fee = 20\n    return fee\ni. Build the Control Flow Graph (CFG) for the code segment above. Number each decision node clearly.\nii. Determine the Cyclomatic Complexity V(G). List all linearly independent Test Paths along with specific input values (duration_minutes, is_registered_member) required to execute each path.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Consider the \"QuickPark\" Automated Garage Access Module with the following lifecycle:\nWhen a driver approaches the gate and requests entry, the system enters the REQUESTED state. When the system verifies a valid account and credit card, it transitions to GRANTED. From GRANTED, if the vehicle backs away before entering the garage, it moves to ABANDONED (a final state). Once the vehicle crosses the sensor and enters the garage, it transitions to PARKED. When the vehicle approaches the exit gate and payment is successfully processed, it transitions to EXITED (a final state).\ni. Build the Finite State Machine (FSM) diagram showing all States, Transition Events, and resulting Actions.\nii. Determine the corresponding State Transition Table detailing: Current State, Input Event, Next State, and Output Action.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Client Requirement Notes of \"QuickPark\" Automated Garage System.:\n\"Drivers must have a registered account and a valid credit card on file to enter the garage. Standard parking costs $5.00 per hour, but the first 15 minutes are always free. Additionally, garage administrators need an 'Emergency Gate Override' button on their control dashboard, but clicking it must display a secondary confirmation modal requiring an admin PIN before opening the gate.\"\nDevelop FOUR (4) distinct, formal, numbered requirements (REQ-01 to REQ-04) from the client notes above.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Construct FOUR (4) high-level Test Scenarios (TS-01 through TS-04) covering all extracted requirements. Then construct a Requirements Traceability Matrix (RTM) table.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Select REQ-01 (Account & Card Validation) and REQ-02 ($5/hr Rate & 15-Min Free Rule). List TWO (2) standard, detailed Test Cases (1 Positive Path and 1 Negative Path for each).",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "d",
+          "text": "Distinguish each of the following 4 independent software bugs logged during testing into its correct Severity and Priority level combination. Provide a 1-sentence justification for each choice.\nBug 1: The company logo on the printed garage exit receipt appears blurry and low-resolution.\nBug 2: The primary 'Pay & Exit' button text is misspelled as \"Pya & Exit\" on the main driver kiosk screen seen by all customers.\nBug 3: The system crashes and corrupts database logs when an administrator enters a 255-character special character string in the search bar at 11:59 PM.\nBug 4: The payment gateway freezes during processing and charges double the parking fee on all credit card transactions across the system.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "As a QA engineer, you receive this JSON response when an administrator triggers a manual override in the garage system:\n{\n\"garageId\": \"GRG-772\",\n\"gateId\": \"GATE-04\",\n\"action\": \"EMERGENCY_OVERRIDE\",\n\"requestedAt\": \"2026-07-28T10:20:00Z\",\n\"adminEmail\": \"admin@admin.com\",\n\"tariffRulesApplied\": null\n}\nAnalyze the payload and list four distinct structural or formatting checks a tester must perform to verify this response matches its API contract.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "A driver wants to enter the garage but does not have a valid credit card saved on their profile.\nDevelop a Playwright test script in Python that navigates to the garage access page, attempts to click the entry button, and verifies that the system blocks entry and prompts them to add a payment method.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

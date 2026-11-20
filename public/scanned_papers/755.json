@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Midterm Examination Spring 2026",
+    "courseCode": "0512- 1301",
+    "courseTitle": "Basic Biochemistry",
+    "sectionsAndTeachers": "Level: L-1, T-3, Section: 252 (A+B), Course Teacher Initials: DMI & DEH",
+    "time": "1 Hour 30 Minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Explain the scope of Biochemistry.",
+          "displayMath": null,
+          "marks": "2.0",
+          "clo": "CLO1, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Discuss the relationship between biochemistry with biology, medicine, and agriculture.",
+          "displayMath": null,
+          "marks": "3.0",
+          "clo": "CLO1, PLO1, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Draw the linear structure of glucose and ring structure of lactose and sucrose.",
+          "displayMath": null,
+          "marks": "3.0",
+          "clo": "CLO2, PLO2, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Discuss the chemical characteristics of carbohydrates.",
+          "displayMath": null,
+          "marks": "2.0",
+          "clo": "CLO2, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Differentiate among starch, glycogen, and cellulose.",
+          "displayMath": null,
+          "marks": "3.0",
+          "clo": "CLO2, PLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Classify carbohydrates with suitable examples.",
+          "displayMath": null,
+          "marks": "2.0",
+          "clo": "CLO2, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Elaborate the Henderson-Heschel equation to estimate the pH of a buffer solution.",
+          "displayMath": null,
+          "marks": "3.5",
+          "clo": "CLO2, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Demonstrate the application of Henderson-Heschel equation.",
+          "displayMath": null,
+          "marks": "1.5",
+          "clo": "CLO2, PLO2, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Discuss the physical and chemical properties of water.",
+          "displayMath": null,
+          "marks": "3.0",
+          "clo": "CLO2, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Explain the importance of lipids.",
+          "displayMath": null,
+          "marks": "2.0",
+          "clo": "CLO2, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

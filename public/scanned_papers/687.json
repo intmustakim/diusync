@@ -1,0 +1,67 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Spring 2026",
+    "courseCode": "SE 111",
+    "courseTitle": "Computer Fundamentals",
+    "sectionsAndTeachers": "Sections & Teachers: SI (A,B), MKH (C,D,E), FC (F), AG (G), AAS (H)",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "A courier company uses an automated system to calculate delivery charges based on a product's weight and the distance to the delivery location. If the product weights 5 kg or less then no extra charge is applied. For weights above 5 kg an additional 10 taka is charged for each kilogram beyond the first 5 kg. Similarly, if the delivery distance is within 5 km, no extra charge is added. For distances greater than 5 km an extra 20 taka is charged for each kilometer beyond the first 5 km. The total delivery charge is the sum of the weight-based and distance-based charges. i. Construct an algorithm to find the total delivery charge. ii. Draw a flowchart based on your algorithm.",
+          "displayMath": null,
+          "marks": "10+10",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Solve errors in the following C code, update it after correcting the errors and then write down the corrected version. Also, trace the exact expected output.\n1. #include <studio.h>\n2. inl main()\n3. int m = 20 n = 10 o = 1;\n4. m = m / 2;\n5. n = n + 3;\n6. m = m * 4;\n7. n = n - 5;\n8. o = o + m - n;\n9. print(\"Updated values: m = %d, n = %d, o = %d, x, y, z\");\n10. retorn 0",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "c",
+          "subNum": null,
+          "text": "Employee_Info (Primary_Table):\nEmp_ID | Emp_Name | Emp_Address | Emp_phone\nEMP01 | Mbappe | Mirpur | 01731002100, 01731025121\nEMP02 | Neymar | Savar | 01821254458, 01521549115\nEMP03 | Haaland | Dhanmondi | 01723457155, 01721007457\nEMP04 | Vini jr. | Savar | 01929957555, 01823545571\nDetermine the problem occurred in the Employee_Info table and illustrate how these issues can be resolved through proper database design.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Table showing Employee_Info with multi-valued attributes in the Emp_phone column."
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "A fan-based web application dedicated to Lionel Messi that allows users to submit comments and upload short scripts to customize their profile pages. The system processes user inputs directly without proper validation or filtering. An attacker exploits this weakness by submitting a malicious code disguised as a harmless customization. When the application executes the input, the code runs on the server and alters stored data such as changing Lionel Messi's match statistics and accessing sensitive user information. Detect the type of vulnerability mentioned in the above scenario briefly and explain the steps (at least 5) that website administrators should follow to prevent such vulnerabilities.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CLO-4 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

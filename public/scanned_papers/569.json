@@ -1,0 +1,61 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computing and Information System",
+    "examTitle": "Mid-Term Examination, Summer 2026",
+    "courseCode": "ENG 102",
+    "courseTitle": "English Language II",
+    "sectionsAndTeachers": "Level: 1 Term: 2",
+    "time": "1.30 Hours",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions [Optional]",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Reading",
+          "displayMath": null,
+          "marks": "15x1=15",
+          "clo": "CO1",
+          "hasFigure": true,
+          "figureDescription": "Reading Passage 1: The steam car"
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Questions 1-6\nReading Passage 1 has SIX paragraphs, A-F. Choose the correct heading for each paragraph from the list of headings below.\n\nList of Headings\ni A period in cold conditions before the technology is assessed\nii Marketing issues lead to failure\niii Good and bad aspects of steam technology are passed on\niv A possible solution to the issues of today\nv Further improvements lead to commercial orders\nvi Positive publicity at last for this quiet, clean, fast vehicle\nvii A disappointing outcome for customers\nviii A better option than the steam car arises\n\n1 Paragraph A\n2 Paragraph B\n3 Paragraph C\n4 Paragraph D\n5 Paragraph E\n6 Paragraph F",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": null,
+          "subNum": null,
+          "text": "Reading Passage 2: Read the following passage and answer the following questions\n\nThe return of the huarango",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Reading Passage 2: The return of the huarango"
+        }
+      ]
+    },
+    {
+      "pageNumber": 3,
+      "questions": []
+    }
+  ]
+}

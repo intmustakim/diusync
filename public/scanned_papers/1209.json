@@ -1,0 +1,112 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health & Life Sciences",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Mid-term Examination, Fall 2025",
+    "courseCode": "0811-1101",
+    "courseTitle": "Agronomy-I (Principles of Agronomy)",
+    "sectionsAndTeachers": "Section: 253 All, Level-Term: L-1, T-1, Teacher's Initial: MTA, SB",
+    "time": "1 Hour 30 Minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": "Split answering is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define Agriculture and Agronomy. Explain the Principles of Agronomy.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "PLO1, CLO1, C1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Identify the Agricultural Revolution affected the development of agriculture.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "PLO1, CLO2, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "What is Crop? Classify crops based on the Economic uses, season and life cycle with examples.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO1, CLO2, C1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Define AEZs. List down the 5 AEZs name with location.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "PLO2, CLO1, C1, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Identify the constraints for crop production of this AEZs.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "PLO2, CLO1, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "What is crop growth? List down the different physiological stages of crops.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO3, CLO4, C1, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Identify the basic factors affecting the crop production.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "PLO3, CLO3, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Shelling, Ginning",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "PLO4, CLO2, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Cropping Pattern and Crop Rotation",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "PLO4, CLO3, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

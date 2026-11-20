@@ -1,0 +1,62 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Class Test",
+    "courseCode": "CSE328",
+    "courseTitle": "Introduction to Data Science",
+    "sectionsAndTeachers": "Semester: Spring, Year: 2026, Section: 65_J",
+    "time": "Not specified",
+    "marks": "15",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "The figures in the right margin indicate the full marks."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1",
+          "subNum": null,
+          "text": "Consider the daily income distribution of rickshaw pullers in Dhaka. On a regular day, most pullers earn between 500 and 700 BDT, with very few earning significantly less or significantly more. The data is symmetrical around the average. During a festive season like Eid, a small number of pullers get extremely high tips and fares (e.g., 2000+ BDT), while the majority still earn the standard rate. This creates a \"long tail\" that extends towards higher income values. In the Eid season, would the distribution curve be Positively Skewed or Negatively Skewed? Explain your answer by describing where the \"tail\" of the curve would point and how the extreme high incomes affect the shape of the distribution.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "Q2",
+          "subNum": null,
+          "text": "A popular tea brand in Sylhet claims that its automated packaging machine fills exactly 500 grams of tea leaves per packet on average. However, a quality control officer suspects that due to a recent voltage fluctuation, the machine might be under-filling the packets. From historical factory data, it is known that the filling process follows a normal distribution with a known population standard deviation of 10 grams. The officer randomly selects 40 packets from the production line and finds that the sample mean weight is 496 grams. Conduct a hypothesis test at a 5% significance level to determine if there is sufficient evidence to support the officer's suspicion that the average weight is less than 500 grams.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 3,
+      "questions": [
+        {
+          "mainNum": "Reference",
+          "subNum": null,
+          "text": "Standard Normal Cumulative Probabilities Table",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "A table showing z-scores from 0.0 to 3.4 and their corresponding cumulative probabilities."
+        }
+      ]
+    }
+  ]
+}

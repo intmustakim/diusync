@@ -1,0 +1,72 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science and Engineering",
+    "examTitle": "Quiz-01",
+    "courseCode": "CSE113",
+    "courseTitle": "Programming and Problem solving",
+    "sectionsAndTeachers": "Time: 30 minutes",
+    "time": "30 minutes",
+    "marks": "15",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Find the operator and their types below given code.\n1. #include <stdio.h>\n2. int main() {\n3. int x = 15;\n4. int y = 5;\n5. int output;\n6. printf(\"Initializes x to %d and y to %d\\n\", x, y);\n7. output = x - y;\n8. printf(\"%d - %d = %d\\n\", x, y, output);\n9. if (y < x) {\n10. printf(\" %d is less than %d (True)\\n\", y, x);\n11. }\n12. if (x < 10 || y > 0) {\n13. printf(\" At least one condition is true\\n\");\n14. }\n15. printf(\" x before decrement: %d\\n\", x);\n16. x--;\n17. printf(\" x after decrement: %d\\n\", x);\n18. int bo = x | y;\n19. printf(\" %d | %d = %d\\n\", x, y, bo);\n20. int min = (x < y) ? x : y;\n21. printf(\" Min value between %d and %d is %d\\n\", x, y, min);\n22. return 0;\n23. }",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Find the output of the program.\n1. #include <stdio.h>\n2. int main() {\n3. int x = 5;\n4. int y = 2;\n5. switch (x - y * 2) {\n6. default:\n7. printf(\"Yellow \");\n8. case 0:\n9. printf(\"Red \");\n10. break;\n11. case 1:\n12. printf(\"Green \");\n13. break;\n14. case 2:\n15. printf(\"Blue \");\n16. }\n17. return 0;\n18. }",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Write a C program that optimizes water management by reading three inputs—soil moisture percentage (float), ambient temperature in °C (float), and rain sensor status (1 for raining, 0 for dry)—to print the final operational state of an irrigation network. If the rain sensor is active (1), the system must immediately stop and print \"IRRIGATION DISABLED\" regardless of other values; however, if it is dry (0), the program checks soil moisture such that if moisture falls below 30.0% with temperatures above 35.0°C, it prints \"MAXIMUM FLOW ACTIVE\", whereas if moisture is below 30.0% but the temperature is 35.0°C or lower, it prints \"MODERATE FLOW ACTIVE\", and for any moisture level between 30.0% and 60.0% inclusive, it checks if the temperature exceeds 30.0°C to print \"ECO MODE ACTIVE\" or otherwise prints \"SYSTEM IDLE STANDBY\" for all other safe moisture configurations above 30.0%.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Table containing Sample Input (32.5, 34.0, 0) and Sample Output (ECO MODE ACTIVE)"
+        }
+      ]
+    },
+    {
+      "pageNumber": 3,
+      "questions": [
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Write a C program for a vending machine that reads an integer choice (1 for Tea, 2 for Coffee, 3 for Juice) and prints the correct price using a switch-case statement. If the user types 1, the program prints \"Tea selected: Price is 20 BDT\"; if the user types 2, it prints \"Coffee selected: Price is 40 BDT\"; if the user types 3, it prints \"Juice selected: Price is 50 BDT\"; if the user types any other number, the default case must trigger and print \"Error: Item Out of Stock\".",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Table containing Sample Input (2) and Sample Output (Coffee selected: Price is 40 BDT)"
+        }
+      ]
+    }
+  ]
+}

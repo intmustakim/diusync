@@ -1,0 +1,117 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Department of Computing and Information System (CIS)",
+    "department": "Department of Computing and Information System (CIS)",
+    "examTitle": "Final Examination: Spring Semester-2025",
+    "courseCode": "CIS 311",
+    "courseTitle": "Network Security and Cryptography",
+    "sectionsAndTeachers": "Total Time: 2 hours",
+    "time": "2 hours",
+    "marks": "40",
+    "answerAll": "Answer all the following questions",
+    "instructions": "[The figures in the right margin indicate full marks for the respective questions]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Draw a network diagram that shows the main components of the network along with security device of the network.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-3",
+          "hasFigure": true,
+          "figureDescription": "Contextual scenario provided in the question text regarding BRAC Bank PLC network infrastructure."
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "The authority of the bank is very much concern about security of the data. Now you are asked to deploy the server of \"BRAC Bank PLC\" duel firewall architecture. Select one suitable technology and also justify your answer with relevant example.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO-4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "How would you setup a secure head office and branch office network of \"BRAC Bank PLC\" and also ensure the secure connection between the local and head office networks? Justify your answer with mentioning the protocols and technology has been used there.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO-1 and CLO-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "You are asked to conduct a vulnerability assessment for \"BRAC Bank PLC\" where you need to mention the parameters of the assessment. Justify the reasons why you have chosen these parameters.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Describe the working steps of AES algorithm assuming the key length of 192 and how AES algorithm is used in the technology selected for \"BRAC Bank PLC\" network.",
+          "displayMath": null,
+          "marks": "5+2",
+          "clo": "CLO-1 and CLO-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "What is the difference between Symmetric Encryption and Asymmetric Encryption? Provide some practical application of the both technology.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Implement an access control list for \"BRAC bank PLC\" where only network administrator will have access to configure the firewall and router. You may consider the ip address of the server is 203.190.9.82. You are asked to write down the configuration of the access control list.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Discuss the handshake process in SSL/TLS (Transport Layer Security) and its significance in establishing a real world secure connection between a client and a server.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "c",
+          "text": "Do you think is it required to use VPN in BRAC Bank PLC network? If so mention the protocols used in the VPN technology.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

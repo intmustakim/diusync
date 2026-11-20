@@ -1,0 +1,117 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Information Technology & Management",
+    "examTitle": "Final Examination, Fall 2024",
+    "courseCode": "ITM 123",
+    "courseTitle": "Software Requirement Analysis",
+    "sectionsAndTeachers": "Sections & Teachers: A, NJ",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Using the scenario provided for the library table booking system, draw a use case diagram",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO-3 Level-5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Write a use case description for the 'Book a Table' functionality in the Library Table Booking System.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-3 Level-5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Develop Software Requirements Specification (SRS) document for the Library Table Booking System based on the provided scenario",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-4 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Design a prototype for the 'Table Availability and Booking' screen in the library app. Your prototype should:\n- Display a library floor plan with tables marked by availability (e.g., green for available, yellow for reserved, red for occupied).\n- Allow students to select a specific table by tapping on it.\n- Include a way to specify the desired time slot for the booking.\n- Show a confirmation option after the time slot is selected.\nProvide annotations or notes explaining your design choices and how they make the interface intuitive and user-friendly.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO-4 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "List some prioritization parameters",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-4 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Apply a prioritization technique to categorize and prioritize the functional requirements of the Library Table Booking System",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-4 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Write a detailed scenario for the 'Modify Reservation' requirement in the Library Table Booking System.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-4 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "6",
+          "subNum": "b",
+          "text": "Create a Requirements Traceability Matrix (RTM) for the Library Table Booking System. Your traceability matrix should map the functional requirements to their corresponding use cases and test cases. Include the following columns in your RTM:\n1. Requirement ID: A unique identifier for each functional requirement.\n2. Requirement Description: A brief description of the requirement.\n3. Use Case ID: Reference to the use case(s) addressing this requirement.\n4. Test Case ID: Reference to the test case(s) ensuring the requirement is fulfilled.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-4 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "7",
+          "subNum": "a",
+          "text": "List some requirement validation techniques",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-2 Level-1",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

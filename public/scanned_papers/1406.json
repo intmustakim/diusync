@@ -1,0 +1,107 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science and Engineering",
+    "examTitle": "Final Examination, Spring-2026",
+    "courseCode": "CSE-316",
+    "courseTitle": "Artificial Intelligence",
+    "sectionsAndTeachers": "Level: 3 Term: 3 Batch: 65",
+    "time": "02:00 Hours",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "State the equation used in A* search strategy. In the state space graph shown in Figure 1(a), 'A' is the start state and 'G' is the goal state. The costs for each edge are shown on the graph. Each edge can be traversed in both directions. Prove that the shortest path is $S = \\{A \\to B \\to C \\to D \\to F \\to G\\}$, by applying A* search strategy. The corresponding heuristic table is presented in Table 1(a).",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "Figure 1(a): An example state space graph and Table 1(a): Heuristic value table"
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Define Genetic Algorithm. Describe the pipeline (steps) of Genetic Algorithm strategy with an appropriate example.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "For the adversarial search tree given in Figure 2(a), identify the optimal strategy from Max's perspective using Alpha-Beta pruning algorithm. Values of 'v' at each node should be mentioned clearly, also the branches that are pruned should be marked clearly.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Figure 2(a): Adversarial search tree example"
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Consider a sentence, $\\phi = (\\neg p \\lor q) \\land (q \\to \\neg r \\land \\neg p) \\land (p \\lor r)$. Apply first order logic to identify that $\\phi$ is satisfiable.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "A doctor knows that tuberculosis causes a persistent cough in 80% of cases. The prior probability that a patient has tuberculosis is 2 out of 400 patient, and the probability that any patient has a cough is 10%. Solve the probability that a patient has tuberculosis given that they have a cough.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "For the following primary dataset shown in Table 3(b), apply the Bag of Words (BoW) concept of Natural Language Processing to prepare a clean dataset for AI system training.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Table 3(b): Primary dataset of emotion classification"
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Consider a system with four inputs and a single output. Design a single-neuron architecture for this system, including the necessary mathematical formulation. Clarify the process of determining the initial weight matrix and explain two suitable activation functions, along with their appropriateness for the problem.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "For the above design (Q4(a)), consider the updated weight vector after some iteration is $W = [0.8 \\quad -0.6 \\quad 0 \\quad 0.3]^T$. Apply and analyze the 3 (three) iterations of the Perceptron Learning rule for the designed system. Consider the following inputs, desired outputs, and learning rate as $\\eta = 0.1$.",
+          "displayMath": "Table 4(b): Inputs and desired outputs",
+          "marks": "5",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Table 4(b): Inputs and desired outputs"
+        }
+      ]
+    }
+  ]
+}

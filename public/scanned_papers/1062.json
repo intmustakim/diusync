@@ -1,0 +1,182 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science and Information Technology",
+    "department": "Department of Computer Science and Engineering",
+    "examTitle": "Final Examination, Semester: Summer- 2019",
+    "courseCode": "ACT-301",
+    "courseTitle": "Financial and Managerial Accounting",
+    "sectionsAndTeachers": "Level & Term: L3T3, Section: all, Course Teacher (with Initial): All",
+    "time": "2 hours",
+    "marks": "40",
+    "answerAll": "Answer any Two questions (Part-A), Must Answer Question No. 1 (Part-B), Answer any THREE questions (Part-B)",
+    "instructions": "The figures in the right margin indicate the full marks."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Part - A",
+          "subNum": null,
+          "text": "(Answer any Two questions) [2*2=4]",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Describe the Accounting equation with the changes of owner's equity.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Write Down the differences between Cash Basis Accounting and Accrual Basis Accounting.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Write down about Monetary unit assumption and Revenue recognition principle.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Write short note: Direct Cost, Indirect Cost and Opportunity Cost.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Part - B",
+          "subNum": null,
+          "text": "(Must Answer Question No. 1)",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Max Management Services began business on January 1, 2019, with a capital investment of Tk. 150,000. The trial balance and adjusted trial balance columns of the worksheet at the end of the first year are as follows. [Table provided in image]",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Worksheet table for Max Management Services"
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "Instructions",
+          "text": "(a) Prepare a complete worksheet. (b) Prepare a classified balance sheet. (Note: Tk. 30,000 of the mortgage note payable is due for payment next year.) (c) Journalize the closing entries.",
+          "displayMath": null,
+          "marks": "9+4+2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "XYZ Company manufactures and sells a specialized cordless telephone for high electromagnetic radiation environments. The company's contribution format income statement for the most recent year is given below: [Table provided in image]",
+          "displayMath": null,
+          "marks": "21",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Contribution format income statement table"
+        },
+        {
+          "mainNum": "2",
+          "subNum": "Required",
+          "text": "1. Compute the company's CM ratio and variable expense ratio. 2. Compute the company's break-even point in units and sales dollars. 3. Assume that sales increase by Tk. 450,000 next year. If cost behavior patterns remain unchanged, by how much will the company's net operating income increase? Use the CM ratio to compute your answer. 4. Refer to the original data. Assume that next year management wants the company to earn a profit of at least Tk. 80,000. How many units will have to be sold to meet this target profit? 5. Refer to the original data. Compute the company's margin of safety in both dollar and percentage form. 6. a. Compute the company's degree of operating leverage at the present level of sales. b. Assume that through a more intense effort by the sales staff, the company's sales increase by 9% next year. By what percentage would you expect net operating income to increase? Use the degree of operating leverage to obtain your answer. c. Verify your answer to (b) by preparing a new contribution format income statement showing an 10% increase in sales.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "The Heritex Park was started on May 1 by Jessy. The following events and transactions occurred during the May: [List of transactions provided]",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 3,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "Requirement",
+          "text": "a. Journalize the transactions for May. b. Post the journal entries to ledger [Control Ledger Account Cash]",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Jacob Krause started her own consulting firm, Krause Consulting, on May 1, 2019. The trial balance at July 31 is as follows. [Table provided in image]",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Trial balance table for Krause Consulting"
+        },
+        {
+          "mainNum": "4",
+          "subNum": "Other data",
+          "text": "1. Tk.800 of supplies have been used during the month. 2. Utilities expense incurred but not paid on July 31, 2019, Tk.550. 4. Tk.600 of the balance in the unearned service revenue account remains unearned at the end of the month. 5. July 31 is a Wednesday, and employees are paid on Fridays. Krause Consulting has two employees, who are paid Tk.820 each for a 5-day work week. 6. The office furniture has a 5-year life with no salvage value. It is being depreciated at Tk.290 per month for 60 months. 7. Invoices representing Tk.1, 500 of services performed during the month have not been recorded as of July 31.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "Instructions",
+          "text": "(a) Prepare the adjusting entries for the month of July.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

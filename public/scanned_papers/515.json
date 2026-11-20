@@ -1,0 +1,127 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computing and Information System (CIS)",
+    "examTitle": "Final Exam, Fall-2025",
+    "courseCode": "CIS 133",
+    "courseTitle": "Website Development Essentials",
+    "sectionsAndTeachers": "Batch 21: Section A, B",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "You need to answer all of the following questions",
+    "instructions": "(The figure of the right margin indicates the marks)"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Build the given login form using HTML, CSS, and JavaScript with proper validation for the email and password fields. USER LOGIN VALIDATION Email: [ ] Password: [ ] [ ] I am not a robot [SUBMIT] [CANCEL]",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CLO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Construct the following output using appropriate HTML list tags. Definition List CSE Computer Science & Engineering ECE Electronics & Communication Engineering IT Information Technology EEE Electrical & Electronics Engineering CE Civil Engineering",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Explain the different types of CSS Selectors with necessary code examples.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Explain the structure of an HTML element and differentiate between void elements, block-level elements, and inline elements with suitable examples",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Using the onClick event in JavaScript, write the code so that when a button is clicked, it calls a function and displays an alert message to the user.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Explain the key differences between Domain Name System (DNS) and IP addresses.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Demonstrate responsive design by writing a CSS @media query that turns the box blue on (600px) mobile screen and green on larger screens. The final output should reflect these color changes when the screen is resized.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "A black square box"
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "c",
+          "subNum": null,
+          "text": "Generate the following output using HTML and CSS. Home Work Computing and Information System [Image of Pineapple] [Lorem ipsum text block]. [N.B. border color: red, image name: pineapple.png]",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "A layout containing a heading, sub-heading, an image of a pineapple, and a paragraph of lorem ipsum text inside a red border."
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Determine the following table by using HTML and internal CSS. Timetable of III CSE [Table containing days MON-SAT and periods I-VII with a TEA BREAK and LUNCH BREAK column]",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO2",
+          "hasFigure": true,
+          "figureDescription": "A complex HTML table structure with merged cells for breaks."
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Design the following shape using CSS properties. [Shapes: Hemisphere, Round Rectangle, Bullet, Leaf]",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Four distinct geometric shapes labeled Hemisphere, Round Rectangle, Bullet, and Leaf."
+        }
+      ]
+    }
+  ]
+}

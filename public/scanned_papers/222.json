@@ -1,0 +1,82 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Business & Entrepreneurship",
+    "department": "Department of Accounting",
+    "examTitle": "Mid-term Examination",
+    "courseCode": "0411-101",
+    "courseTitle": "Principles of Accounting",
+    "sectionsAndTeachers": "Semester: Spring 2026, Section: 5A, Teacher: MAH",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define Accounting? Describe the three activities of Accounting?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO 1, Level 2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Describe the following short notes: (i) Journal (ii) External Users (iii) Monetary Unit Assumption",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO 1, Level 2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Warner opened her travel agency on January 1, 2025. During the first month of operations, the following transactions took place: Jan 1: Warner invested $12,000 cash and $4,000 of Equipment in the business. Jan 4: Purchased Supplies of $14,000 of which 50% paid in cash. Jan 12: Performed services to the clients for cash $2,500. Jan 14: Receive a bill of $300 for advertising on daily newspaper. Jan 17: Borrowed $1,200 cash from a bank on a note payable. Jan 22: Provide ticketing services on account $3,000. Jan 27: Warner withdrew $800 cash for personal use. Jan 28: $4,000 of the accounts payable is paid for credit purchase of furniture on January 4. Jan 29: Receipt of $2,000 for service provided on July 22. Jan 30: Paid monthly expenses for salaries $900, utilities $300, and Rent $400. Instruction: a) Examine the above transactions in preparing a tabular summary.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CLO 3, Level 4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "By using the information of tabular summary construct Income Statement, Owner's Equity statement and Balance Sheet.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO 2, Level 3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Mr. Manik is the owner of Manik Consultancy Firm started their operation on 1st June 2025. The following information is related with the operations of June, 2025: June 1: Manik invested Tk 250,000 cash, and Equipment of Tk 100,000 in the business. June 3: Purchase Furniture of Tk 5,000 from Smile Company and 60% paid in cash. June 12: Cash Tk 40,000 received in advance from Electra Ltd. for providing consultancy service. June 15: Paid two year rental of Tk 24,000 in advance. June 18: Provided consultancy services and billed Manufacturing company Tk. 35,000. June 22: Utility bill unpaid tk. 500. June 25: Paid Smile Company for accounts payable due. June 27: Performed services for cash Tk. 15000. June 28: Monthly salary paid of Tk. 20,000. June 30: Received Tk. 25000 from Manufacturing company. Requirements: a. Use the transactions in preparing the journal entries.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO 2, Level 3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Use the journal entries in preparing the following ledger accounts: i. Cash ii. Service Revenue",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO 2, Level 3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

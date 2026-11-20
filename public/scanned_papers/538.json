@@ -1,0 +1,177 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science and Engineering",
+    "examTitle": "Final Examination, Spring-2026",
+    "courseCode": "PHY102",
+    "courseTitle": "Physics-II",
+    "sectionsAndTeachers": "Level: 01 Term: 03 Batch: 69",
+    "time": "2 Hour",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "State the concept of the De Broglie hypothesis and write its expression.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CO-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "State what is meant by an inertial frame of reference and give any example.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CO-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Define binding energy. Then, sketch and explain the curve of binding energy per nucleon as a function of mass number.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "What type of reaction occurs in a nuclear reactor? Briefly explain the process.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "e",
+          "text": "State the limitations of Galilean Transformation.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "f",
+          "text": "Differentiate between the Photoelectric Effect and the Compton Effect.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Summarize the key postulates of the Bohr atomic model. How does it modify the limitations of the Rutherford atomic model?",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Following the radioactive decay process, (i) Derive the radioactive decay law and (ii) Obtain the expression for half-life.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Describe the concept of length contraction and derive the relation between proper length and contracted length using the postulates of the Special Theory of Relativity.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "d",
+          "text": "A high-energy photon collides with a free electron initially at rest. After the interaction, the photon is scattered at an angle with a longer wavelength. a) Explain the phenomenon of Compton Effect. b) Using conservation of energy and momentum, obtain the expression for the wavelength shift of the photon.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Find the binding energy and binding energy per nucleon of $_{92}^{238}\\text{U}$ nucleus in MeV unit. Given: proton mass = 1.007276 u, neutron mass = 1.008665 u, and nuclear mass = 238.05078 u.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Two elements \"X\" and \"Y\" have half-lives of 6 days and 9 days respectively. Evaluate the time required for each to reduce to 10% of its initial amount.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "A woman aged 28 travels in a spacecraft at a speed of 0.95c, leaving her 6-year old daughter on Earth. She spends 20 years in space. After returning, find the ages of both the mother and the daughter.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "d",
+          "text": "An electron moves with velocity of $v = 0.8c$. Using the concept of relativistic mass, calculate: a) The relativistic mass of the electron. b) The percentage increase in its mass compared to its rest mass.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "e",
+          "text": "Using uncertainty principle, determine the minimum velocity of an electron needs to have to be inside a nucleus.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

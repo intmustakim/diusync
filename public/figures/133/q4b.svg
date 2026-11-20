@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 220" width="350" height="220">
+  <!-- Styles for mathematical typography -->
+  <style>
+    .math-italic {
+      font-family: 'Times New Roman', Times, serif;
+      font-style: italic;
+      font-size: 22px;
+    }
+    .math-text {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 19px;
+    }
+    .matrix-num {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 20px;
+      text-anchor: middle;
+      dominant-baseline: central;
+    }
+  </style>
+
+  <g id="diagram">
+    <!-- Top partial text line: "n G that is represented by the following weight" -->
+    <text x="5" y="22" class="math-text">
+      <tspan font-style="italic">G</tspan> that is represented by the following weight
+    </text>
+
+    <!-- Matrix Equation: A = (...) -->
+    <!-- Variable A and Equals sign -->
+    <text x="35" y="125" class="math-italic" text-anchor="end">A</text>
+    <text x="55" y="124" class="math-text" text-anchor="middle">=</text>
+
+    <!-- Left Large Parenthesis -->
+    <path d="M 80 55 C 70 85, 70 145, 80 175" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- Right Large Parenthesis -->
+    <path d="M 290 55 C 300 85, 300 145, 290 175" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- Matrix Entries Grid (5 rows, 6 columns) -->
+    <!-- Column X positions: ~98, ~133, ~172, ~210, ~245, ~278 -->
+    <!-- Row Y positions: 63, 89, 115, 141, 167 -->
+
+    <!-- Row 1: 0, 10, 0, 9, 5, 0 -->
+    <text x="98" y="63" class="matrix-num">0</text>
+    <text x="133" y="63" class="matrix-num">10</text>
+    <text x="172" y="63" class="matrix-num">0</text>
+    <text x="210" y="63" class="matrix-num">9</text>
+    <text x="245" y="63" class="matrix-num">5</text>
+    <text x="278" y="63" class="matrix-num">0</text>
+
+    <!-- Row 2: 0, 0, 15, 0, 0, 0 -->
+    <text x="98" y="89" class="matrix-num">0</text>
+    <text x="133" y="89" class="matrix-num">0</text>
+    <text x="172" y="89" class="matrix-num">15</text>
+    <text x="210" y="89" class="matrix-num">0</text>
+    <text x="245" y="89" class="matrix-num">0</text>
+    <text x="278" y="89" class="matrix-num">0</text>
+
+    <!-- Row 3: 0, 0, 7, 12, 0, 0 -->
+    <text x="98" y="115" class="matrix-num">0</text>
+    <text x="133" y="115" class="matrix-num">0</text>
+    <text x="172" y="115" class="matrix-num">7</text>
+    <text x="210" y="115" class="matrix-num">12</text>
+    <text x="245" y="115" class="matrix-num">0</text>
+    <text x="278" y="115" class="matrix-num">0</text>
+
+    <!-- Row 4: 20, 0, 0, 9, 8, 0 -->
+    <text x="98" y="141" class="matrix-num">20</text>
+    <text x="133" y="141" class="matrix-num">0</text>
+    <text x="172" y="141" class="matrix-num">0</text>
+    <text x="210" y="141" class="matrix-num">9</text>
+    <text x="245" y="141" class="matrix-num">8</text>
+    <text x="278" y="141" class="matrix-num">0</text>
+
+    <!-- Row 5: 0, 6, 0, 0, 0, 0 -->
+    <text x="98" y="167" class="matrix-num">0</text>
+    <text x="133" y="167" class="matrix-num">6</text>
+    <text x="172" y="167" class="matrix-num">0</text>
+    <text x="210" y="167" class="matrix-num">0</text>
+    <text x="245" y="167" class="matrix-num">0</text>
+    <text x="278" y="167" class="matrix-num">0</text>
+  </g>
+</svg>

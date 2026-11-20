@@ -1,0 +1,117 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science and Engineering",
+    "examTitle": "Midterm Examination, Summer 2025",
+    "courseCode": "CSE411",
+    "courseTitle": "Artificial Intelligence",
+    "sectionsAndTeachers": "Level: 4 Term: 1 Batch: 63",
+    "time": "01:30 Minutes",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Imagine a scenario where an agent is trying to eat all the food in a maze that contains obstacles, but he has the help of his friends now! An agent cannot occupy a square that has an obstacle. There are initially k pieces of food (represented by dots), at positions (f1, ..., fk). There are also n agents at positions (p1, ..., pn). Initially, all agents start at random locations in the maze. consider a search problem in which all agents move simultaneously; that is, in each step each agent moves into some adjacent position (Direction: N, S, E, or W, or STOP). Note that any number of agents may occupy the same position. Figure 1 represents the problem space overall.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO1",
+          "hasFigure": true,
+          "figureDescription": "A grid maze containing obstacles, food dots, and agent icons."
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Explain the problem for Figure 1.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Consider a state space where the start state is number 1 and each state k has two successors: numbers 2k and 2k + 1.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Construct the portion of the state space for states 1 to 15.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Suppose the goal state is 11. Now Develop the List the order in which nodes will be visited for breadth first search, depth-limited search with limit 3, and iterative deepening search.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Illustrate how to eliminate Local Optima in Hill Climbing Algorithm.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "d",
+          "text": "Consider the following graph. Develop solution the optimum path from source node to goal node using A* algorithm for this graph. Is it possible to apply uniform cost search (UCS) on it? Compare the results.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "A directed graph with nodes S, A, B, C, D, E, G and associated heuristic table."
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Construct solution for the following initial population, perform the three major operations of the genetic algorithm and maximize the output.\n\n0 1 1 0 0\n1 0 1 0 1\n0 0 1 1 1\n1 1 1 0 0\n1 0 0 1 0\n0 0 0 1 1",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "A modern e-commerce company is developing an automated warehouse management system using intelligent agents. The system aims to efficiently sort, store, and retrieve packages within a large warehouse. Each package needs to be placed in an optimal storage location, and retrieved promptly when an order comes in. The warehouse environment includes conveyor belts, robotic arms, and a network of sensors providing real-time data on package location, available storage space, and order status. Illustrate an expert system where package-sorting robot tools can provide better service.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

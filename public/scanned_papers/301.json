@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Midterm Examination Spring 2026",
+    "courseCode": "0512-1201",
+    "courseTitle": "Principles of Genetics",
+    "sectionsAndTeachers": "Level: L1, Term: T2, Section: 253 (A+B), Course Teacher Initials: AR",
+    "time": "1 Hour 30 Minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define cross, dominance, gene and epigenetics.",
+          "displayMath": null,
+          "marks": "2.0",
+          "clo": "CLO1, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Explain why codominance deviates from the classical Mendelian phenotypic ratio.",
+          "displayMath": null,
+          "marks": "3.0",
+          "clo": "CLO3, PLO7, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Compare between gene and allele.",
+          "displayMath": null,
+          "marks": "2.0",
+          "clo": "CLO1, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Analyze the effect of lethal alleles development in mice.",
+          "displayMath": null,
+          "marks": "3.0",
+          "clo": "CLO3, PLO7, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Define multiple allelism and summarize its key features.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO3, PLO7, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Apply the principles of multiple allelism to explain the inheritance pattern of human ABO blood groups.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO2, PLO2, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Define epistasis and analyze how complementary gene interaction modifies the typical Mendelian ratio.",
+          "displayMath": null,
+          "marks": "3.0",
+          "clo": "CLO3, PLO7, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Discuss pleiotropism with its characteristics.",
+          "displayMath": null,
+          "marks": "2.0",
+          "clo": "CLO1, PLO1, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "State and interpret Mendel's Law of Segregation using appropriate inheritance ratios.",
+          "displayMath": null,
+          "marks": "3.0",
+          "clo": "CLO3, PLO7, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Evaluate the concept of dominance hierarchy in multiple allelism with a suitable example.",
+          "displayMath": null,
+          "marks": "2.0",
+          "clo": "CLO1, PLO1, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

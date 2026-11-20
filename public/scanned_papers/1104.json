@@ -1,0 +1,92 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science and Engineering",
+    "examTitle": "Final Examination, Spring 2024",
+    "courseCode": "MAT211",
+    "courseTitle": "Engineering Mathematics",
+    "sectionsAndTeachers": "Level: L2 Term: T1 Batch: 64",
+    "time": "2 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Solve $x^3 \\frac{d^3y}{dx^3} + 3x^2 \\frac{d^2y}{dx^2} + x \\frac{dy}{dx} + y = x \\ln x$.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Identify $y_p$ for the ODE $D^3y - 2Dy + 4y = e^x \\cos x$.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Evaluate $\\mathcal{L} \\{ 4 \\cos^2 t + 3 \\sin^2 t \\}$.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Evaluate $\\mathcal{L} \\{ e^{2t} \\sin 2t \\cos 2t \\}$.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Determine the value of $\\mathcal{L}^{-1} \\left\\{ \\frac{1}{s^2 - 4s + 3} \\right\\}$ using convolution theorem.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Determine $f_s(n) + f_c(n)$ for $F(x) = e^{-2x} + e^{4x}, 0 < x < \\infty$.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Solve $Y''(t) + 4Y(t) = \\cos t, Y(0) = Y'(0) = 0$.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

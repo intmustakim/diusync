@@ -1,0 +1,112 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Agriculture Sciences",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Final Examination, Summer 2026",
+    "courseCode": "0814-1205",
+    "courseTitle": "Agricultural Chemistry -I (Fertilizers, Agro Chemicals & Environmental Chemistry)",
+    "sectionsAndTeachers": "Section: 253 All, Level-Term: L-1, T-3, Teacher's Initial: MSA",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": "Split answering is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Analyze the different types of biological control methods with suitable examples.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "PLO1,CLO3,C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "What is a pesticide? Write any one classification of pesticides.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "PLO1,CLO3,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "A farmer wants to reduce pesticide use without reducing crop yield. Create an Integrated Pest Management (IPM) plan that combines different pest control methods. Explain why your plan would be effective.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO1,CLO3,C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Compare attractants and repellents with suitable examples.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO1,CLO3,C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Define the following terms: decantation, diluent, LD50, surfactant, and wetting agent.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO1,CLO3,C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "A solid pesticide is mixed with water before spraying. It forms a suspension and requires constant agitation before and during application. Identify the pesticide formulation and describe it.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO2,CLO3,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "An industry releases untreated wastewater into a river. Evaluate this practice and justify why wastewater should be treated before discharge.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO2,CLO4,C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Compare any three effects of air pollution and water pollution on the environment.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO2,CLO4,C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "Suppose your city is facing increasing air pollution. Explain how this may contribute to acid rain and the greenhouse effect, and suggest ways to reduce these problems.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "PLO2,CLO4,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

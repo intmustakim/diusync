@@ -1,0 +1,77 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science and Engineering",
+    "examTitle": "Mid-term Examination, Spring-2026",
+    "courseCode": "CSE316",
+    "courseTitle": "Artificial Intelligence",
+    "sectionsAndTeachers": "Level: 3 Term: 3 Batch: 65",
+    "time": "01:30 Hours",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "The playground of DIU is covered by beautiful green grasses. Growth rate of the grasses are very high, and it needs to be cut every week to keep the field clean and usable. It becomes very difficult for DIU to apply manual process to keep the field clean. In this situation, CSE department of DIU has assigned you to design an autonomous agent to solve the problem. Define intelligent Agent. For the above scenario, describe strategy, planning, and type of the designed intelligent Agent. Justify your answer.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Classify the task environment and describe the problem solving steps for an intelligent system solving the maze given below.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": true,
+          "figureDescription": "Figure 2(a): Example puzzle game board"
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Figure 2(b) shows a grid based environment where an Agent needs to move from source 'S' to Goal 'G'. The cost of each move (dot to dot) ($g(n_1)$) is uniformed as 1. The agent needs to modify the grid with diagonal motion before applying any algorithm to find its shortest route.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": true,
+          "figureDescription": "Figure 2(b): Example environment for robot navigation"
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Illustrate two types of heuristic cost ($h(n)$) estimation methods with examples for the modified grid environment as shown in Figure 2(b) and discuss the appropriateness.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "A conventional Chat-bot answers basic customer queries and routine requests with scanned responses. But these bots cannot recognize more nuanced questions. Nowadays, support bots are equipped with artificial intelligence and machine learning technologies to overcome these limitations. In addition to understanding and comparing user inputs, they can generate answers to questions on their own without pre-written responses. By examining the above case study, classify the described system with appropriate characteristics, limitations, components, and participants in developing such expert agent.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

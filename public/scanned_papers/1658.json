@@ -1,0 +1,52 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Midterm Examination",
+    "courseCode": "MAT102",
+    "courseTitle": "Mathematics II",
+    "sectionsAndTeachers": "Level: 1 Term: 2",
+    "time": "1:30 Hrs",
+    "marks": "15",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1",
+          "subNum": null,
+          "text": "Do you know your program outcomes (POs)? State them all.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": null,
+          "text": "Apply the Gamma & Beta functions to calculate:",
+          "displayMath": "a) \\int_{0}^{\\infty} e^{-x} x^{\\frac{7}{2}} dx, \\quad b) \\int_{0}^{\\frac{\\pi}{2}} \\tan^{\\frac{5}{2}} x dx",
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": null,
+          "text": "Apply the Fubini's theorem to calculate:",
+          "displayMath": "\\int_{0}^{2} \\int_{0}^{1} (x - y)^{\\frac{5}{2}} dy dx",
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

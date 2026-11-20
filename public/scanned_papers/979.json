@@ -1,0 +1,42 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Class Test-01, Summer'2026",
+    "courseCode": "SE 532",
+    "courseTitle": "Introduction to Robotics",
+    "sectionsAndTeachers": null,
+    "time": null,
+    "marks": null,
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1",
+          "subNum": null,
+          "text": "A family buys a home-assistant robot to carry groceries from the car to the kitchen. One day, the father orders the robot to carry a heavy glass jar of pickles up a steep, wet staircase as fast as possible because dinner guests are arriving soon. The robot's balance sensors detect that it will likely slip on the wet steps and drop the jar right where the mother and her young child are standing at the bottom. Which of Asimov's Laws of Robotics applies most strongly in this situation? Should the robot obey the order? Defend your answer using the laws.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO1-Level-",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": null,
+          "text": "A farmer wants to prepare a smart monitoring system for his firm. To achieve this, he started with two sensors. One is to collect the temperature and humidity of the air for the crop field and another is to measure the moisture of the soil so that he can monitor the water level, fertilizer etc. automatically. Recommend the sensors that are required for this job. What equipments are needed to construct this system and what should be the pin connection with the arduino?",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CLO1-Level-5",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

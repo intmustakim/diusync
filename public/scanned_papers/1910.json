@@ -1,0 +1,72 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Textile Engineering",
+    "examTitle": "Midterm Examination, Semester: Fall-2026",
+    "courseCode": "0723-315",
+    "courseTitle": "Apparel Manufacturing II",
+    "sectionsAndTeachers": "Level & Term: L3T2, Section: F1, F2 & F3, Course Teacher: Tasphia Zaman, Lecturer and Taofir Ibne Tas Shuvo, Lecturer",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": "Answer all the questions:",
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Briefly explain how the mechanical parts in the stitch forming system controls uniform stitching.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-1, PO-1, C/L-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Explain the type of seam class that could be applied to join the outseams and make belt loops of a pair of jeans with proper diagram.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-3, PO-2, C/L-2",
+          "hasFigure": true,
+          "figureDescription": "Diagram of seam class"
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "For the same jeans, unique topstitching is used. Interpret the mechanism of the stitch class used for topstitching with proper diagram.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-3, PO-2, C/L-2",
+          "hasFigure": true,
+          "figureDescription": "Diagram of stitch class"
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Choose the suitable needles for sewing thick woven and leather products with appropriate explanation.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-4, PO-2, C/L-5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "For an overlock sewing machine, needle diameter is found to be 0.075cm. Measure the needle size suitable for the machine in Singer System and mention the type of fabric you can sew with the needle. Also evaluate the problems associated with wrong needle with possible solutions.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-4, PO-2, C/L-5",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

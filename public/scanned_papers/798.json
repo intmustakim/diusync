@@ -1,0 +1,117 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Fall 2023",
+    "courseCode": "SE234",
+    "courseTitle": "Theory of Computing",
+    "sectionsAndTeachers": "Sections & Teachers: All & FBR",
+    "time": "1 Hour 30 Mins",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Identify the system in the following case. Are they finite or context free?\na) Automated ticket booking system\nb) Automated Door\nc) Self driving Car\nd) ChatGPT",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-1 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Let $\\Sigma = \\{a, b\\}$ and let $L = \\{ w \\in \\Sigma^* \\mid w \\neq \\epsilon \\text{ and the first and last character of w are the same} \\}$. Design a DFA for L.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-1 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Find out the Language for the following finite automata and make it minimal DFA.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-1 Level-4",
+          "hasFigure": true,
+          "figureDescription": "A state diagram showing states A, B, C, D, E, F with transitions labeled 'a,b'."
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "Explain why not all NFAs are DFAs yet all DFAs are NFA.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-1 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Outline the benefits and drawbacks of DFA and NFA in terms of implementation and design.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-2 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Apply “Subset construction” method to convert the following Non-Deterministic Finite Automata (NFA) to Deterministic Finite Automata (DFA)- Q= {q0, q1, q2. q3, q4}",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-2 Level-4",
+          "hasFigure": true,
+          "figureDescription": "State diagram with states q0, q1, q2, q3, q4 and transitions labeled 0 and 1."
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Construct an NFA with $\\Sigma = \\{0, 1\\}$ in which contain double '1' is followed by double '0'.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-2 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Explain Regular Expression for “Password Validation”.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Construct Regular Expression for the language of all strings over {a, b} such that the as and bs are strictly alternating.\nExamples of strings in the language: $\\epsilon$, a, b, ab, ba, aba, bab, abab, baba\nExamples of strings not in the language: bb, aa, abba",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

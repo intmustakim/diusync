@@ -1,0 +1,71 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Summer 2026",
+    "courseCode": "ENG 101",
+    "courseTitle": "English-1",
+    "sectionsAndTeachers": "Sections & Teachers: (A-N), MA, JR, JC & MS.",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": []
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Select the most suitable headings for the given paragraphs from the list of ten headings below. Write the appropriate number I-X with paragraph list 1-5 in your script. There are more headings than the number of paragraphs, so you will not use them all. For example: Paragraph G= IV. List of headings: i) Government funding for scientific research, ii) The first room-sized electronic machines, iii) A tiny component sparks a revolution, iv) Computing power reaches ordinary homes, v) The early dream of a calculating machine, vi) The environmental cost of old technology, vii) Programming languages and their history, viii) Many parts on a single chip, ix) The lasting legacy and future of computing, x) The role of gaming in computer sales. 1. Paragraph A, 2. Paragraph C, 3. Paragraph D, 4. Paragraph E, 5. Paragraph F",
+          "displayMath": null,
+          "marks": "5x1=5",
+          "clo": "CLO-3 Level-C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Identify the correct information from the passage to complete the summary below. Choose NO MORE THAN TWO WORDS from the passage for each answer. Before electricity, calculating tools such as the (i) __________ allowed merchants to add and subtract quickly. In the 1830s, the Englishman Charles Babbage designed the (ii) __________, a machine intended to be programmed using punched cards. During the 1940s, a room-sized machine known as (iii) __________ relied on thousands of glowing vacuum tubes. This fragility was overcome in 1947, when scientists at Bell Laboratories invented the (iv) __________, a device that used far less space and power. By 1971, the Intel company introduced the (v) __________, a complete computer contained on a single chip.",
+          "displayMath": null,
+          "marks": "5x1=5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 3,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Trace the answer to the following questions. Choose NO MORE THAN THREE WORDS from the passage for each answer. i. Name the poem by Wordsworth mentioned in the passage. ii. According to critics, what can supply any answer in an instant? iii. Name the psychologist who defends the value of \"background knowledge\". iv. Which group of pupils performs worst on tests of factual recall? v. What does the teacher ask the class to memorize every year?",
+          "displayMath": null,
+          "marks": "5x1=5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Write the correct form of the verbs in the brackets to complete the following conditional sentences as directed. i) If Nadia __________ (not miss) the bus this morning, she __________ (not arrive) late for the exam. (Third Conditional) ii) If it __________ (rain) this afternoon, the coach __________ (cancel) the football practice. (First Conditional) iii) If you __________ (heat) water to a hundred degrees, it always __________ (boil). (Zero Conditional) iv) If Rafi __________ (charge) his laptop last night, it __________ (not shut) down during his presentation. (Third Conditional) v) If I __________ (have) my own spaceship, I __________ (visit) the moon every weekend. (Second Conditional)",
+          "displayMath": null,
+          "marks": "5x1=5",
+          "clo": "CLO-1 Level-C1",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Lab Assessment, Summer 2026",
+    "courseCode": "SE215",
+    "courseTitle": "Algorithm Design & Analysis Lab",
+    "sectionsAndTeachers": "Sections & Teachers: 44I2 (AF)",
+    "time": "35 Minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Question 1: Student Record Search System\nA university maintains the student IDs of a laboratory section in random order. Since Binary Search only works on sorted data, you must first sort the IDs and then search for a specific student.\n\nInput\n- An integer N representing the number of student IDs.\n- N integer student IDs.\n- A student ID to search.\n\nTasks\n1. Sort the student IDs in ascending order using Quick Sort.\n2. Display the sorted array.\n3. Search the given student ID using Binary Search.\n4. Display the index (0-based) if found; otherwise print \"Student ID Not Found\".\n\nSample Input\n8\n3021 1056 4123 2089 3001 1125 4090 2005\n3001\n\nSample Output\nSorted IDs:\n1056 1125 2005 2089 3001 3021 4090 4123\n\nStudent ID found at index 4.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Question 2: Employee Salary Management\nA company stores employee salaries in an array. The HR department wants to arrange the salaries and check whether a particular salary exists.\n\nInput\n- Number of employees N\n- N salaries\n- User choice\n  - 1 -> Ascending\n  - 2 -> Descending\n- Salary to search\n\nTasks\n1. If the user chooses\n  - 1, sort the salaries in ascending order using Insertion Sort.\n  - 2, sort the salaries in descending order using Insertion Sort.\n2. Display the sorted salaries.\n3. Search the target salary using Linear Search.\n4. Print its position (1-based) if found; otherwise print \"Salary Not Found\".\n\nSample Input\n7\n42000 38000 50000 47000 35000 52000 40000\n2\n47000\n\nSample Output\nSorted Salaries:\n52000 50000 47000 42000 40000 38000 35000\n\nSalary found at position 3.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science and Engineering",
+    "examTitle": "Mid Semester Examination, Fall-2024",
+    "courseCode": "CSE112",
+    "courseTitle": "Computer Fundamentals",
+    "sectionsAndTeachers": "Level: 1 Term: 1 Batch: 67",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": "Answer ALL the Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Describe the role and operation of the following components in a basic computer system:\ni. Control Unit\nii. Arithmetic Logic Unit (ALU)\niii. Memory Unit\nUse a block diagram of basic computer organization to illustrate your explanation on how these components work together to execute a simple instruction.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO1",
+          "hasFigure": true,
+          "figureDescription": "Block diagram of basic computer organization"
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "What are the primary properties for considering anything as a system? Provide proper example.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Demonstrate the step by step process of data processing activity.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Compare the impact and non-impact printers.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Compare the Fixed word length and Variable word length memory.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Perform the following conversions:\ni. $(48752)_8 = (?)_{16}$\nii. $(4DF9C)_{16} = (?)_{10}$\niii. $(132)_4 = (?)_{6}$",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Perform the following binary operations and show all steps:\ni. $10110101 + 01110101 = ?$\nii. $10000010 - 01010111 = ?$",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

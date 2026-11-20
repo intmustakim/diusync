@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 480" width="100%" height="100%">
+  <defs>
+    <!-- Arrowhead definition -->
+    <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
+    </marker>
+    <!-- Arrowhead for mid-edge positioning -->
+    <marker id="mid-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
+    </marker>
+  </defs>
+
+  <style>
+    .vertex-circle { fill: #ffffff; stroke: #000000; stroke-width: 1.5; }
+    .vertex-text { font-family: "Times New Roman", Times, serif; font-size: 19px; text-anchor: middle; dominant-baseline: central; }
+    .edge { stroke: #000000; stroke-width: 1.5; fill: none; }
+    .caption { font-family: "Times New Roman", Times, serif; font-size: 20px; text-anchor: middle; }
+    .question-text { font-family: "Times New Roman", Times, serif; font-size: 18px; }
+  </style>
+
+  <!-- Vertices Coordinates:
+       1: (280, 100)
+       2: (400, 100)
+       3: (400, 290)
+       4: (280, 290)
+       5: (160, 290)
+       6: (100, 195)
+  -->
+
+  <!-- EDGES -->
+
+  <!-- 1 -> 2 (Horizontal top edge) -->
+  <line x1="302" y1="100" x2="378" y2="100" class="edge" marker-end="url(#arrow)" />
+
+  <!-- 6 -> 1 -->
+  <line x1="117" y1="178" x2="263" y2="114" class="edge" marker-end="url(#arrow)" />
+
+  <!-- 5 -> 6 -->
+  <line x1="147" y1="273" x2="113" y2="217" class="edge" marker-end="url(#arrow)" />
+
+  <!-- 5 -> 1 (Diagonal up-right) -->
+  <line x1="175" y1="269" x2="265" y2="121" class="edge" stroke-dasharray="6,4" marker-end="url(#arrow)" />
+
+  <!-- 4 -> 1 (Diagonal up-left) -->
+  <line x1="280" y1="268" x2="280" y2="122" class="edge" marker-end="url(#arrow)" />
+
+  <!-- 3 -> 1 (Diagonal up-left from 3 to 1) -->
+  <line x1="385" y1="270" x2="295" y2="120" class="edge" marker-end="url(#arrow)" />
+
+  <!-- 2 -> 4 (Diagonal down-left) -->
+  <line x1="386" y1="116" x2="294" y2="274" class="edge" marker-end="url(#arrow)" />
+
+  <!-- 2 -> 3 (Vertical right edge) -->
+  <line x1="400" y1="122" x2="400" y2="268" class="edge" marker-end="url(#arrow)" />
+
+  <!-- Parallel horizontal edges between 5 and 4 -->
+  <!-- Upper: 4 -> 5 -->
+  <path d="M 258 283 L 182 283" class="edge" marker-end="url(#arrow)" />
+  <!-- Lower: 5 -> 4 -->
+  <path d="M 182 297 L 258 297" class="edge" marker-end="url(#arrow)" />
+
+  <!-- Parallel horizontal edges between 4 and 3 -->
+  <!-- Upper: 3 -> 4 -->
+  <path d="M 378 283 L 302 283" class="edge" marker-end="url(#arrow)" />
+  <!-- Lower: 4 -> 3 -->
+  <path d="M 302 297 L 378 297" class="edge" marker-end="url(#arrow)" />
+
+  <!-- VERTICES (Circles with Numbers) -->
+  
+  <!-- Vertex 1 -->
+  <circle cx="280" cy="100" r="22" class="vertex-circle" />
+  <text x="280" y="100" class="vertex-text">1</text>
+
+  <!-- Vertex 2 -->
+  <circle cx="400" cy="100" r="22" class="vertex-circle" />
+  <text x="400" y="100" class="vertex-text">2</text>
+
+  <!-- Vertex 3 -->
+  <circle cx="400" cy="290" r="22" class="vertex-circle" />
+  <text x="400" y="290" class="vertex-text">3</text>
+
+  <!-- Vertex 4 -->
+  <circle cx="280" cy="290" r="22" class="vertex-circle" />
+  <text x="280" y="290" class="vertex-text">4</text>
+
+  <!-- Vertex 5 -->
+  <circle cx="160" cy="290" r="22" class="vertex-circle" />
+  <text x="160" y="290" class="vertex-text">5</text>
+
+  <!-- Vertex 6 -->
+  <circle cx="100" cy="195" r="22" class="vertex-circle" />
+  <text x="100" y="195" class="vertex-text">6</text>
+
+  <!-- CAPTION -->
+  <text x="280" y="360" class="caption">Fig 02</text>
+
+</svg>

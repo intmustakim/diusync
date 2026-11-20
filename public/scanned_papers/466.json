@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Spring-2025",
+    "courseCode": "MAT 102",
+    "courseTitle": "Mathematics II",
+    "sectionsAndTeachers": "Sections: A-Q & Teachers: MMH, MIA, NA, MNM",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "i",
+          "text": "Explain Modulus & Argument geometrically.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "ii",
+          "text": "Describe the Analytic function with example.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "iii",
+          "text": "Extend the idea of the Harmonic function with example.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "iv",
+          "text": "Describe the nature of a of Fourier series if the function is even.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Determine $z^3$ by applying the De Moiver's theorem and, plot it in the complex plane alone with $z$, where $z$ is:",
+          "displayMath": "z = i^4 + \\sqrt{3}i^3",
+          "marks": "4+1=5",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Calculate the Fourier series of the following function:",
+          "displayMath": "F(x) = x^2 \\cos(nx) , \\quad -\\pi \\leq x \\leq \\pi",
+          "marks": "5",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Examine whether the following function $u$ is harmonic or not; if it is harmonic, then Construct the conjugate harmonic function $v$. Complete the complex variable $f(z) = u + iv$",
+          "displayMath": "u(x, y) = 2x + 12xy - x^3 + 3xy^2 + p",
+          "marks": "3+4+1=8",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Determine whether the following function $f(z)$ is analytic or not; if it is analytic, then Calculate $f'(z)$",
+          "displayMath": "f(z) = e^{z^4} ; \\quad z = x + iy",
+          "marks": "4",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Identify the Fourier cosine transform of the following function:",
+          "displayMath": "F(x) = \\sin(kx), \\quad 0 < x < \\pi",
+          "marks": "4",
+          "clo": "CLO-4 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "The following diagram describes the traffic flow of a congested area of a city on some day. Construct the system of linear equations from this scenario. Then, Identify the solution of the system for the unknown flow rates.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO-4 Level-4",
+          "hasFigure": true,
+          "figureDescription": "A traffic flow network diagram with nodes A, B, C, D and various flow rates labeled with variables like 2z, 9y, 3x, 3y, z, 2y, 5z, 400, 900, 500."
+        }
+      ]
+    }
+  ]
+}

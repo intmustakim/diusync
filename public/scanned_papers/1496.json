@@ -1,0 +1,82 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Mid-Term Examination, Fall - 2025",
+    "courseCode": "0714-311",
+    "courseTitle": "Communication Engineering",
+    "sectionsAndTeachers": "Section: A, B, C | Level-Term: L2-T2 | Teacher's Initial: DTF",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": "Answer all the following questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1",
+          "subNum": null,
+          "text": "What do you mean by SQNR? Prove that for digital transmission is the signal to noise quantization ratio is $(SQNR)_{dB} = 1.76 + b \\times 6.02$ where b indicates the bit.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-1 (C2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": null,
+          "text": "Define modulation index for frequency modulation. Derive the final equation of phase modulation.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-2 (C4)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": null,
+          "text": "What is Nyquist rate? What causes aliasing effect? How to combat this aliasing effect?",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-1 (C2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4",
+          "subNum": null,
+          "text": "In an FM system, the frequency deviation is 6 kHz when the audio modulating frequency is 400 Hz and the audio modulating voltage is 3 V. Compute the modulation index. Also, compute the frequency deviation and the modulation index if (i) AF voltage is increased to 6.5 V keeping the modulation frequency unaltered (ii) AF voltage is increased to 8 V while the modulation frequency is reduced to 220 Hz.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-2 (C4)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q5",
+          "subNum": null,
+          "text": "A sinusoidal carrier voltage of frequency 1 MHz is amplitude modulated by a sinusoidal voltage of frequency 10 kHz resulting in maximum and minimum modulated carrier amplitudes of 85 and 75 volts respectively. Calculate (a) the unmodulated carrier amplitude (b) modulation index and (c) amplitude of each sideband.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-2 (C4)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q6",
+          "subNum": null,
+          "text": "The rms value of a radio frequency voltage is 80 volts. After amplitude modulation by a sinusoidal audio voltage, the rms value of the RF voltage becomes 88 volts. Compute the modulation index.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-2 (C4)",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

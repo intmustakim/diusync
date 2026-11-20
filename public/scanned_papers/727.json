@@ -1,0 +1,42 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Midterm Examination",
+    "courseCode": "N/A",
+    "courseTitle": "Data Structure",
+    "sectionsAndTeachers": "N/A",
+    "time": "N/A",
+    "marks": "N/A",
+    "answerAll": "N/A",
+    "instructions": "N/A"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "01",
+          "subNum": null,
+          "text": "You are working as a game developer for an online multiplayer battle royale game. The game maintains an \\textbf{unsorted leaderboard} of player scores. So, you can sort it using the Bubble Sort algorithm. Now write the \\textbf{Bubble Sort algorithm and its time complexity}.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "02",
+          "subNum": null,
+          "text": "(Related to Question 01) The game now maintains a \\textbf{sorted leaderboard} of player scores, where higher scores indicate better performance. A new player finishes a match and earns a score. For example, scores = [2000, 1800, 1700, 1600, 1500] playerScore = 1650. Now, your task is to determine \\textbf{their rank} on the leaderboard using \\textbf{an efficient searching technique}. Show the step-by-step process of how this searching technique can determine the rank (The score 1650 would be ranked 4th).",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

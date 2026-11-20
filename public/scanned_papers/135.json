@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Final Examination Summer 2026",
+    "courseCode": "0512-1103",
+    "courseTitle": "Introduction to Animal Sciences",
+    "sectionsAndTeachers": "Level: L-1, T-1, Section: 262 A, Course Teacher's Initial: KMH",
+    "time": "02 Hours",
+    "marks": "40",
+    "answerAll": "Answer the following questions:",
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Draw and label the diagram of a female reproductive tract of a cow and briefly explain its anatomical features.",
+          "displayMath": null,
+          "marks": "5.0",
+          "clo": "CLO1, PLO2, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Illustrate estrous cycle in farm animals. Present in tabular form the gestation period of major farm animals including the age at onset of puberty, age at first service, length of the estrous cycle, duration of estrus, and gestation period.",
+          "displayMath": null,
+          "marks": "3.0",
+          "clo": "CLO1, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Classify the digestive systems of domesticated animals, providing suitable examples and stating the key characteristics of each type. State the major functions of the different compartments of the ruminant stomach.",
+          "displayMath": null,
+          "marks": "3.0",
+          "clo": "CLO5, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Briefly discuss the habitat, distribution, economic importance and biotechnological significance of Macrobrachium rosenbergii (giant freshwater prawn).",
+          "displayMath": null,
+          "marks": "5.0",
+          "clo": "CLO5, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "List and discuss the types of animals commonly used in laboratories for practical and research purposes, and explain their major implications.",
+          "displayMath": null,
+          "marks": "5.0",
+          "clo": "CLO1, PLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "List the major protozoan and helminth diseases of dairy animals and select one representative disease from each category and discuss its causal agents, aetiology, pathogenesis, clinical symptoms, diagnosis, treatment & control measures.",
+          "displayMath": null,
+          "marks": "3.0",
+          "clo": "CLO1, PLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Define apiculture and sericulture, and explain their technical and commercial aspects.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO5, PLO2, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Discuss the major technical and commercial aspects of dairy and poultry farming.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO5, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "List the major viral, bacterial, and fungal diseases of dairy animals. Select one representative disease from each category and discuss its causal agents, aetiology, pathogenesis, clinical symptoms, diagnosis, treatment & control measures.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO1, PLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "List the major viral, bacterial, and fungal diseases of poultry and select one representative disease from each category and discuss its causal agents, aetiology, pathogenesis, clinical symptoms, diagnosis, treatment & control measures.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO1, PLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

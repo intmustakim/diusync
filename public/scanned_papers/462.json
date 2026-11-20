@@ -1,0 +1,52 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "QUIZ-1, Summer 2026",
+    "courseCode": "SE314",
+    "courseTitle": "Computer Algorithm Design & Analysis",
+    "sectionsAndTeachers": "Sections: 44B & Teacher: AS",
+    "time": "30 Minutes",
+    "marks": "15",
+    "answerAll": null,
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Analyze the essential characteristics that define a good algorithm and Calculate the time complexity and space complexity of the given algorithm-\nint sum(int A[], int n)\n{\nint sum = 0, i;\nfor(i = 0; i < n; i++)\nsum = sum + A[i];\nreturn sum;\n}",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Differentiate between Big Oh (O) and Big Omega (\\Omega) notation. An algorithm has a running time function:\n$f(n) = 5n + 3$\nDetermine the asymptotic upper bound of the function using Big-O notation. Justify your answer.",
+          "displayMath": "f(n) = 5n + 3",
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "An e-commerce platform stores the prices (in BDT) of newly added products:\n1250, 850, 1999, 450, 750, 2200, 1500, 999\nTo improve search efficiency, the system first breaks the collection into smaller sections, organizes each section, and then combines them to create one fully ordered list. Illustrate the complete sorting process and provide the final ordered prices.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

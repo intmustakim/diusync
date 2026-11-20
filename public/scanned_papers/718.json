@@ -1,0 +1,102 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Midterm Examination, Spring-2026",
+    "courseCode": "0714-323",
+    "courseTitle": "Digital Electronics",
+    "sectionsAndTeachers": "Section: A, B, C | Level-Term: L3-T1 | Teacher's Initial: DAS, BS",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": "Answer all the questions.",
+    "instructions": "[Notes: The number on the rightmost side of the question indicates the marks.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1",
+          "subNum": "a",
+          "text": "Perform the following subtraction operation using both r's and (r - 1)'s complement: $7B4C_{16} - A9F_{16}$",
+          "displayMath": null,
+          "marks": "3+3+3",
+          "clo": "CO1 (C2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1",
+          "subNum": "b",
+          "text": "Simplify the following Boolean function to a minimum number of literals using the laws of Boolean algebra: $F(A, B, C, D) = A + (B + C'D)' + A'BC + A(A' + D) + 0$",
+          "displayMath": null,
+          "marks": "3+3+3",
+          "clo": "CO1 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1",
+          "subNum": "c",
+          "text": "Implement the half-subtractor circuit using: i) NAND gates, ii) NOR gates",
+          "displayMath": null,
+          "marks": "3+3+3",
+          "clo": "CO3 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "a",
+          "text": "Express the Boolean function, $F(A, B, C) = C'$ in sum of minterms and product of maxterms.",
+          "displayMath": null,
+          "marks": "4+4",
+          "clo": "CO1 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "b",
+          "text": "Using K-map find the simplest form in SOP and POS for the following Boolean function: $F(w, x, y, z) = \\Sigma(0, 2, 3, 6, 7)$ with the don't care conditions given by: $d(w, x, y, z) = \\Sigma(8, 10, 11, 15)$",
+          "displayMath": null,
+          "marks": "4+4",
+          "clo": "CO1 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": "a",
+          "text": "Define the following performance parameters of digital ICs: i) Noise Margin, ii) Propagation Delay",
+          "displayMath": null,
+          "marks": "2+3",
+          "clo": "CO2 (C1)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": "b",
+          "text": "Draw neat and properly labeled circuit diagrams of the following: i) CMOS NOR, NAND gates, ii) Modified DTL NAND gate",
+          "displayMath": null,
+          "marks": "2+3",
+          "clo": "CO2 (C2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4",
+          "subNum": null,
+          "text": "Suppose you are asked to design an 84-2-1 to 2421 code converter circuit. Are there any don't-care states in this design? If so, identify them.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO3 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

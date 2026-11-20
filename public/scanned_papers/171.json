@@ -1,0 +1,72 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": null,
+    "examTitle": "Discrete Mathematics Examination",
+    "courseCode": null,
+    "courseTitle": "Discrete Mathematics",
+    "sectionsAndTeachers": "Shared by Md Alif Rabbi",
+    "time": null,
+    "marks": null,
+    "answerAll": null,
+    "instructions": "Rewrite the statements and solve the logical expressions."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Rewrite the statement by finding its converse, inverse, and contrapositive: \"A plant grows whenever there is sunlight.\"",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Express the following statements using predicates and quantifiers (Domains are all animals):\ni) All animals in the zoo are well-fed.\nii) There is an animal in the zoo that is not nocturnal.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Let $X, Y, \\text{and } Z$ be the propositions:\n- $X$: You pass the midterm exam.\n- $Y$: You complete all the assignments.\n- $Z$: You pass the course.\n\nWrite these propositions using $x, y, \\text{and } z$ and logical connectives (including negations):\na. You pass the course, but you do not complete all the assignments.\nb. You pass the midterm, you complete all the assignments, and you pass the course.\nc. To pass the course, it is necessary for you to pass the midterm exam.\nd. You pass the midterm, but you don't complete all the assignments; nevertheless, you pass the course.\ne. Passing the midterm and completing all assignments is sufficient for passing the course.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Find the DNF of following expression $p \\lor (q \\rightarrow \\neg r)$",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "Show that $p \\lor (q \\land r)$ and $(p \\lor q) \\land (p \\lor r)$ are logically equivalent.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

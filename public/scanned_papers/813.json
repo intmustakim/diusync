@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Nutrition and Food Engineering",
+    "examTitle": "Midterm Examination Spring 2026",
+    "courseCode": "0511-3103",
+    "courseTitle": "Assessment of Nutritional Status",
+    "sectionsAndTeachers": "Level and Term: L-3, T-1; Section: 241 All; Course Teacher Initials: NS, AIC, MMS",
+    "time": "1 hour 30 minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": "Maintaining the order of the questions is highly appreciated"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Identify the anthropometric indicators used for assessing under five child malnutrition.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1,PLO2,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "How can you differentiate between nutritional survey and surveillance?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1,PLO2,C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "State the relationship between serum ferritin levels and body iron stores.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1,PLO2,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Describe the stages iron deficiency anemia.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1,PLO2,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Describe the factors that may confound the interpretation of state biochemical tests.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2,PLO1,C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "How can you distinguish different stages of anemia using multiple biomarkers?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2,PLO1,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Explain the differences between height and length measurements in children.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2,PLO1,C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "A 25-year-old male underwent body composition assessment, his biceps: 6 mm, triceps: 12 mm, subscapular: 14 mm, suprailiac: 10 mm. Calculate the body fat percentage; where $D = 1.1631 - (0.0632 \\times L)$.",
+          "displayMath": "D = 1.1631 - (0.0632 \\times L)",
+          "marks": "3",
+          "clo": "CLO2,PLO1,C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "How can you differentiate Type-1, Type-2 and Gestational diabetes?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2,PLO1,C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Ms. Ayesha, a 50 years-old woman, has a total cholesterol of 230 mg/dL, HDL of 48 mg/dL and triglycerides of 160 mg/dL. Calculate the LDL using the Friedewald formula and critically analyze her cardiovascular risk status based on the lipid profile findings.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2,PLO2,C4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

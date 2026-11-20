@@ -1,0 +1,107 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Examination, Spring 2026",
+    "courseCode": "CSE313",
+    "courseTitle": "Compiler Design",
+    "sectionsAndTeachers": "Level: 3 Term: 1 Batch: 66",
+    "time": "02:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Consider the following grammar to produce LR(0) parser and canonical table and identify any shift-reduce conflicts, if present.\n$S \\rightarrow X + Y Z$\n$Y \\rightarrow W n | n | W$\n$X \\rightarrow p | q$\n$W \\rightarrow r | s | t$\n$Z \\rightarrow u | v$",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Consider the following code segment:\nsum = 0;\nfor (i = 0; i < n; i++) {\nx = a * b;\ny = i * 2;\nsum = sum + x + y;\n}\nApply appropriate code optimization techniques to optimize the given code and rewrite the optimized code using suitable methods and justify the applied techniques.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Given the grammar below, apply predictive parsing techniques to determine the FIRST and FOLLOW sets of each nonterminal. Then, use these sets to build the LL(1) parsing table.\n$P \\rightarrow S Q$\n$S \\rightarrow S a | b T | \\epsilon$\n$T \\rightarrow c T | d$\n$Q \\rightarrow f Q | g$",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Given the grammar below, eliminate left factoring and produce an equivalent left-factored grammar:\n$S \\rightarrow stmt | stmt \\; block ; stmt | stmt \\; block , stmt$\n$stmt \\rightarrow while \\; expr \\; do \\; stmt | while \\; expr \\; do \\; stmt \\; block$",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Consider the following arithmetic expression:\n$(a + b) * (c - d) + (a + b) / (-e) + (f - d)$\nApply intermediate code generation techniques to evaluate the expression.\ni. Apply your knowledge to write the Three Address Code (TAC) for the expression.\nii. Generate the corresponding Quadruples representation.\niii. Analyze the structure and produce the Indirect Triples representation where you have 25, 27, 29, 31, 33, 35 and 41 available memory in STACK.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Consider the following Three Address Code:\n1. $t1 = a + b$\n2. $t3 = c + d$\n3. $t4 = t1 + t3$\n4. $t5 = a + b$\n5. $t6 = c + d$\n6. $t7 = t5 + t6$\n7. $t8 = t4 - t7$\ni. Construct the Syntax Tree for the Three Address Code.\nii. Construct a Directed Acyclic Graph (DAG) for the Three Address Code.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Hand-drawn syntax tree/DAG sketch"
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Consider the following Three Address Code:\n1. $i = 0$ | 15. $t6 = 4 * i$ | 29. $t12 = 4 * j$\n2. $j = n$ | 16. $y = a[t6]$ | 30. $p = a[t12]$\n3. $k = m$ | 17. $t7 = 4 * j$ | 31. If $p == x$ goto (34)\n4. $t1 = 4 * i$ | 18. $t8 = a[t7]$ | 32. $q = p + x$\n5. $x = a[t1]$ | 19. $a[t6] = t8$ | 33. goto (36)\n6. $i = i + 1$ | 20. $a[t7] = y$ | 34. $q = p - x$\n7. $t2 = 4 * i$ | 21. $k = k - 1$ | 35. $r = q * 2$\n8. $t3 = a[t2]$ | 22. If $k > 0$ goto (6) | 36. $s = r + 1$\n9. If $t3 < x$ goto (6) | 23. $t9 = 4 * i$ | 37. If $s < 100$ goto (21)\n10. $j = j - 1$ | 24. $z = a[t9]$ | 38. $t13 = 4 * k$\n11. $t4 = 4 * j$ | 25. $t10 = 4 * n$ | 39. $a[t13] = s$\n12. $t5 = a[t4]$ | 26. $t11 = a[t10]$ | 40. end\n13. If $t5 > x$ goto (10) | 27. $a[t9] = t11$ |\n14. If $i >= j$ goto (25) | 28. $a[t10] = z$ |\nAnswer the following question:\ni. Which lines in the given three-address code are identified as leaders?\nii. Is / Are there any instruction(s) designated as leaders using both Rule 2 and Rule 3?\niii. What is the total number of basic blocks identified in the code?\niv. Draw the flow graph for the above-mentioned instructions.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Explain Dead Code Elimination and Loop Invariants. Provide examples to show how each optimization works.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

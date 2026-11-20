@@ -1,0 +1,112 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Spring 2026",
+    "courseCode": "MAT102",
+    "courseTitle": "Mathematics II",
+    "sectionsAndTeachers": "Sections: 44 (A-K), Teachers Initial: MMH, ZT, DMMK, RAR, MSIM",
+    "time": "1 Hour 30 Minutes",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Explain Scaler, Symmetric, Hermitian, Involuntary and Permutation matrix with an example.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-1 L-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Analyze the difference between identity and diagonal matrix.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-2 L-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Point out the maximum possible rank of the matrix $A_{m \\times n}$.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-2 L-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Explain when a matrix becomes invertible.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-2 L-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Given matrices $A$ and $B$:",
+          "displayMath": "A = \\begin{pmatrix} -2 & 1 & 1 & 1 \\\\ 0 & 8 & -4 & 0 \\\\ 0 & 0 & 0 & 0 \\\\ 3 & 2 & -5 & 0 \\end{pmatrix}, \\quad B = \\begin{pmatrix} 2 & -1 & 1 \\\\ -1 & 2 & -1 \\\\ 1 & -1 & 2 \\end{pmatrix}",
+          "marks": null,
+          "clo": "CLO-3 L-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Derive the normal form of matrix $A$ and comment about it's rank from the normal form.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-3 L-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Examine the validity of the Cayley-Hamilton theorem for the matrix $B$ and also compute $B^{-1}$.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-3 L-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "Determine Eigen vector related to the largest Eigen value of the matrix $B$ and also determine the spectrum of $B^{-3}$.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-3 L-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Identify the solution of the following system",
+          "displayMath": "\\begin{cases} x + y + z = 0 \\\\ -x + y - z = 9 \\\\ 4x - 7y + 9z = 1 \\end{cases}",
+          "marks": "5",
+          "clo": "CLO-4 L-4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

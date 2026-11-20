@@ -1,0 +1,97 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Mid Examination, Summer 2025",
+    "courseCode": "CSE227",
+    "courseTitle": "System Analysis and Design",
+    "sectionsAndTeachers": "Level: 2 Term: 3 Batch: 65",
+    "time": "01:30 Hrs",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Identify the different types of information of the above healthcare system and describe how does Strategic and Tactical information help to fast growth of an Organization.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Describe two information-gathering techniques you would use to understand the needs of doctors, patients, and administrators. How would you handle their conflicting requirements?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "According to the above scenario (Question 1), draw a context diagram and a level 1 DFD to represent the automation of the telemedicine platform of RAY. Indicate: External entities, Processes, Data flows, Data stores.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Draw a decision tree to represent the logic for booking a consultation.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Create a decision table from the logic built in the decision tree constructed in (a).",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Calculate the payback period (PBP) — the time required to recover the initial investment.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Calculate the Net Present Value (NPV) of the project over 5 years. Use the given 10% discount rate. Show your formula and steps.",
+          "displayMath": "NPV = \\sum_{t=1}^{n} \\frac{R_t}{(1+i)^t} - \\text{Initial Investment}",
+          "marks": "2.5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

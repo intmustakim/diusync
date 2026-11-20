@@ -1,0 +1,117 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Fall 2025",
+    "courseCode": "SE 223",
+    "courseTitle": "Database Systems",
+    "sectionsAndTeachers": "Sections & Teachers: NJ(A), TRT (B, C, E, P), CP(D, O), KRA(F, I, J), SS(G), KMH(H), MMS(K, L), AR(M, N)",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "WildlifeTracking\nRID | RName | Specialty | BCLocation | EID | EDate | HabitatTypes | AID | Species | Observation | TrackingID | HealthStatuses\nR001 | Dr. Elena Vargas | Ornithology | Amazon Basin | EXP101 | 2023-04-15 | Rainforest | A101, A102 | Macaw, Jaguar | Colorful plumage, Aggressive | TD001, TD002 | Healthy, Injured\nR002 | Prof. Marcus Hale | Mammalogy | African Plains | EXP301 | 2023-09-10 | Grassland | A301, A302 | Lion, Zebra | Pride hunting, Grazing | TD004 | Healthy, Malnourished\nR003 | Dr. Sofia Chen | Herpetology | Southeast Asia | EXP401 | 2024-01-05 | Jungle | A401, A501 | Cobra | Venomous bite | TD000, TD008 | Recovering\n\nRID—ResearcherID\nRName—ResearcherName\nBCLocation—BaseCampLocation\nEID—ExpeditionIDs\nEDate—ExpeditionDates\nAID—AnimalID",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Table showing Wildlife Tracking data with multiple values in cells."
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Analyze the UNF table above. Identify and explain at least 2 potential anomalies that this table can have due to its unnormalized structure, and also provide detailed reasons for each.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-4 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "\"Ignore all the values given in the table; Only work with the given attribute.\" Normalize the UNF table step-by-step from 1NF to 3NF (and briefly discuss if BCNF is achieved or needed).",
+          "displayMath": null,
+          "marks": "8",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Describe the concepts of full functional dependency and partial dependency, including how they lead to different normalization issues.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "Define the exact rule(s) that a relation must satisfy to be in 1NF, 2NF, 3NF, and BCNF.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Based on the normalized tables from Question 1 (in 3NF), draw an Entity-Relationship Diagram (ERD). Include all entities, attributes, PKs, FKs, and relationships with cardinalities.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Using the normalized tables from Part 1 (Question 1), assume the following schema has been implemented in a relational database. Write SQL statements to solve the following problems:\na) List all researchers whose name contains \"a\" and whose BaseCampLocation contains \"Asia\".\nb) Display ResearcherName, ExpeditionID, and ExpeditionDate for all expeditions. Order the result by ExpeditionDate descending.\nc) Find all expeditions that took place between '2023-01-01' and '2024-06-30' (inclusive). Show ExpeditionID, ExpeditionDate, and HabitatType.\nd) Count how many animals of each species are in the Animals table. Order by count descending.\ne) List every HabitatType that appears in at least 2 expeditions. Show HabitatType and the number of expeditions.\nf) List all animals (AnimalID, Species) along with their HealthStatus from the Tracking table.\ng) Show ResearcherName, Species, and ObservationNote for every observation recorded. Order by ResearcherName.\nh) All animals currently marked as \"Injured\" were re-examined and are now \"Recovering\". Write an UPDATE statement to change their HealthStatus accordingly.\ni) Find researchers who have recorded more observations than the average number of observations per researcher. (Use Subquery)\nj) Show ResearcherName and ResearcherSpecialty for every researcher whose BaseCampLocation is 'Amazon Basin' or 'Southeast Asia'.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Explain the four ACID properties of a database transaction. For each property, give a simple example from the WildLife system above.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-5 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Consider the following real-life scenario in the WildlifeTracking system, where a researcher is recording a new observation in the jungle using a mobile device. The transaction performs these steps in order:\n1. Insert a new row into the Observations table with ObservationNote = \"Elephant calf born - healthy\".\n\nAnswer the following:\nExplain the difference between Partially Committed and Fully Committed states using the above wildlife scenario.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

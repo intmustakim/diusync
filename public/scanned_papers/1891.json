@@ -1,0 +1,82 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Midterm Examination, Fall-2026",
+    "courseCode": "0541-121",
+    "courseTitle": "Ordinary and Partial Differential Equation",
+    "sectionsAndTeachers": "Section: A, B, C, D, E, F | Level-Term: L1-T2 | Teacher's Initial: IJM,SS",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": "Answer all the following questions",
+    "instructions": "[The second right-most column indicates the COs with the respective Bloom's level] [The right-most column indicates the assigned marks]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Explain Homogeneous differential equation.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CO-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Identify the order, degree, and linearity or nonlinearity of the following differential equation with justification:",
+          "displayMath": "i. \\frac{d^3y}{dx^3} = \\sqrt{\\left(\\frac{dy}{dx}\\right)^5 + 5\\frac{dy}{dx} + y} \\\\ ii. y''' . y''' + \\sin y = x^5y",
+          "marks": "3",
+          "clo": "CO-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Express $y = e^x(A \\cos x + B \\sin x)$ in the form of an ODE.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Solve the following differential equations:",
+          "displayMath": "i. \\frac{dy}{dx} = \\frac{y}{x} + \\cos \\frac{y}{x} \\\\ ii. \\frac{dy}{dx} = \\frac{6x-10y+3}{3x-5y+5} \\\\ iii. \\cos x \\, dy + (y \\sin x - 1) \\, dx = 0; \\quad y(0) = 1",
+          "marks": "12",
+          "clo": "CO-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "The variation of resistance, $R$ ohms, of an aluminium conductor with temperature $^\\circ C$ is given by $\\frac{dR}{d\\theta} = \\alpha R$, where $\\alpha$ is the temperature coefficient of resistance of aluminium. If $R = R_0$ when $\\theta = 0^\\circ C$, compute the equation for $R$.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "An RC circuit has an emf of $300 \\cos 2t \\, V$, a resistance of $150 \\, \\Omega$, a capacitance of $\\frac{1}{6} \\times 10^{-2} F$, and an initial charge on the capacitor of $5 \\, C$. Determine:",
+          "displayMath": "i. \\text{ the charge on the capacitor at any time } t \\\\ ii. \\text{ the steady-state current and} \\\\ iii. \\text{ the transient current.}",
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

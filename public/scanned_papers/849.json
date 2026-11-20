@@ -1,0 +1,82 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Midterm Examination, Spring-2026",
+    "courseCode": "0541-123",
+    "courseTitle": "Ordinary and Partial Differential Equation",
+    "sectionsAndTeachers": "Section: A, B, C, D, E, F, G | Level-Term: L1-T2 | Teacher's Initial: SDN, TRS, IJM",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": "Answer all the following questions sequentially",
+    "instructions": "[The second right-most column indicates the COs with the respective Bloom's level] [The right-most column indicates the assigned marks]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Explain the general solution and the particular solution of differential equation.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-1 C(2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Identify the order, degree, and linearity or nonlinearity of the following differential equation with justification.",
+          "displayMath": "(i) 3\\frac{d^2y}{dx^2} + 5\\frac{dy}{dx} - 3y = \\cos y \\quad (ii) \\sqrt{1 + \\frac{d^2y}{dx^2}} = x\\frac{dy}{dx}",
+          "marks": "3",
+          "clo": "CO-1 C(2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Express $xy = Ae^{2x} + Be^{-2x}$ in the form of an ordinary differential equation.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO-1 C(2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Solve the following differential equation.",
+          "displayMath": "(i) \\frac{dy}{dx} = \\sin(x - y + 5) \\quad (ii) \\frac{dy}{dx} = \\frac{x+2y}{2x+y} \\quad (iii) \\sec^2 x \\cot y \\, dx = \\csc^2 y \\tan x \\, dy",
+          "marks": "9",
+          "clo": "CO-2 C(3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "The potential difference $V$, between the plates of a capacitor $C$ charged by a steady voltage $E$ through the resistor $R$ is given by the equation $CR\\frac{dV}{dt} + V = E$. (i) Build the solution of the equation for $V$, given that at $t = 0, V = 0$. (ii) Compute $V$, when $E = 25 \\text{ V}, C = 20 \\times 10^{-6} \\text{ F}, R = 200 \\times 10^3 \\, \\Omega \\text{ and } t = 3 \\text{ s}$.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-3 C(3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "An RL circuit has an emf given by $3\\sin 2t$ volts, a resistance of $10 \\, \\Omega$, an inductance of $0.5$ henry, and an initial current of $6$ amperes. Compute the current in the circuit at any time $t$.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-3 C(3)",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

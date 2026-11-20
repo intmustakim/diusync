@@ -1,0 +1,62 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Summer 2026",
+    "courseCode": "SE212",
+    "courseTitle": "Software Requirements Specification & Analysis",
+    "sectionsAndTeachers": "Sections & Teachers: RMS(A-C), NML(D), KBB(E-F), MSS(G)",
+    "time": "1 Hour 30 Mins",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Analyze the given scenario and articulate the functional requirements for the system, explaining how they support its intended functionalities and user experience.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Describe the user profile of Sara and illustrate her smooth interaction with the WorldCup Connect platform.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Identify the relevant three feasibility types — technical, economic, and operational — involved in developing the FIFA World Cup 2026 Fan Engagement Platform. Then, explain how each selected feasibility study helps assess the success of this proposed system and why these feasibility assessments are necessary before implementation.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Rafiq, a young entrepreneur, owns GoalZone Store, an online football merchandise platform that sells FIFA World Cup 2026 jerseys, scarves, flags, and accessories for international football fans. The platform is especially popular among supporters of teams like Brazil, Argentina, France, and other World Cup nations. Rafiq manages product collections, customer orders, and promotional campaigns through the system. He frequently uses technology for inventory management, customer communication, and online sales monitoring.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO-2 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

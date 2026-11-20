@@ -1,0 +1,102 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science and Engineering",
+    "examTitle": "Final Examination, Fall 2024",
+    "courseCode": "MAT211",
+    "courseTitle": "Engineering Mathematics",
+    "sectionsAndTeachers": "Level: 2 Term: 1 Batch: 65",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Solve the ODE $x^3 \\frac{d^3y}{dx^3} + 3x^2 \\frac{d^2y}{dx^2} + x \\frac{dy}{dx} - y = x$.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Solve the ODE $x^2 \\frac{d^2y}{dx^2} + 4x \\frac{dy}{dx} + 2y = \\sin(\\ln x^2)$.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Simplify the function $\\mathcal{L} \\{ e^{-t} (t^3 - 3 \\sin^2 t) \\}$.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Simplify the function $\\mathcal{L} \\{ t^2 \\cos 2t \\}$.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Examine $\\mathcal{L}^{-1} \\left\\{ \\frac{e^{-3s}}{s^2 + 4s - 12} \\right\\}$.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Examine $\\mathcal{L}^{-1} \\left\\{ \\frac{2s}{s^2 - 6s + 13} \\right\\}$.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Solve $Y''(t) - Y(t) = \\cos t$, $Y(0) = Y'(0) = 0$.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Develop the Fourier series of the given function $F(x) = x^3, -\\pi < x < \\pi$.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Final Examination, Summer-2026",
+    "courseCode": "0713-227",
+    "courseTitle": "Transmission and Distribution of Electrical Power",
+    "sectionsAndTeachers": "Section: A, B, C, D, E | Level-Term: L3-T1 | Teacher's Initial: SHS, SMP, AJA",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "There are 5 questions. Answer all of them.",
+    "instructions": "COs on the right side indicate course learning outcomes"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Explain the advantage of 3-wire DC distribution system over 2-wire DC distribution system.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-1, C(2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Discuss the basic differences between overhead and underground transmission systems.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-1, C(2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "The self capacitance of each unit in a string of three suspension insulators is $C$. The shunting capacitance of the connecting metal work of each insulator to earth is $0.15C$ while for line it is $0.1C$. Calculate (i) the voltage across each insulator as a percentage of the line voltage to earth and (ii) string efficiency.",
+          "displayMath": null,
+          "marks": "6+2",
+          "clo": "CO-3, C(3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "A 2-wire d.c. distributor AB is fed from both ends. At feeding point A, the voltage is maintained at $230\\text{ V}$ and at B $235\\text{ V}$. The total length of the distributor is $200\\text{ meters}$ and loads are tapped off as under : $25\\text{ A}$ at $50\\text{ meters}$ from A ; $50\\text{ A}$ at $75\\text{ meters}$ from A ; $30\\text{ A}$ at $100\\text{ meters}$ from A ; $40\\text{ A}$ at $150\\text{ meters}$ from A The total resistance per kilometer of the distributor line is $0.3\\text{ }\\Omega$. Calculate : (i) currents in various sections of the distributor (ii) minimum voltage and the point at which it occurs",
+          "displayMath": null,
+          "marks": "5+3",
+          "clo": "CO-2, C(4)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "A $250\\text{ m}$, 2-wire d.c. distributor fed from one end is loaded uniformly at the rate of $1.6\\text{ A/meter}$. The resistance of each conductor is $0.0002\\text{ }\\Omega$ per meter. Calculate the voltage necessary at feed point to maintain $250\\text{ V}$ (i) at the far end (ii) at the mid-point of the distributor.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "A 3-phase, $50\\text{ Hz}$, $400\\text{ V}$ motor develops $100\\text{ H.P.}$ ($74.6\\text{ kW}$) at power factor of $0.75\\text{ lagging}$. The motor efficiency is $93\\%$. A bank of capacitors is connected in delta across the supply terminals and power factor raised to $0.95\\text{ lagging}$. Each of the capacitance units is built of $4\\text{ similar } 100\\text{ V}$ capacitors. Determine the capacitance of each capacitor.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CO-3, C(3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Write short notes on any two of the following: (i) Smart Grid, (ii) HVDC, (iii) SCADA",
+          "displayMath": null,
+          "marks": "4+4",
+          "clo": "CO-1, C(2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Discuss the different ways of insulator failure.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

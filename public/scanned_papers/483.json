@@ -1,0 +1,162 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Final Examination Fall 2025",
+    "courseCode": "0611-1209",
+    "courseTitle": "Computer Fundamentals and Computational Biology",
+    "sectionsAndTeachers": "Level: L-1, T-2 | Section: 252 (A+B) | Course Teacher Initials: DNH",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": "Splitting any answer is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "List three key features of Microsoft Excel and briefly explain one of them.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2, PLO1, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Discuss the IF function in Excel. Write the syntax and give a biological example of its use.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2, PLO1, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "What is a PivotTable in Excel? State one advantage of using it in data analysis.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Explain the $\\Delta\\Delta Ct$ method for analyzing qPCR data in Excel.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "List the components of the PowerPoint interface.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO3, PLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Describe the steps to create a new presentation and apply a design theme.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3, PLO1, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "What is Microsoft PowerPoint? Explain the design tips for creating effective PowerPoint slides in an academic presentation.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3, PLO2, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Differentiate between Transitions and Animations in PowerPoint. Write the common keyboard shortcuts used in PowerPoint and their functions.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO3, PLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "What is genomics? Write the major computational applications in genomics.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "What is Whole-Cell Modeling? Write the computational applications of systems biology.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3, PLO2, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "c",
+          "text": "Explain the computational applications in the field of clinical and medical sectors.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO3, PLO1, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Why computational toolkits are essential in the field of biological science.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO3, PLO2, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "What is NCBI? Describe the major databases of NCBI.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO1, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "c",
+          "text": "What are the components of a FASTA & FASTQ formatting?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

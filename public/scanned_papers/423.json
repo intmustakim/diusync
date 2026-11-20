@@ -1,0 +1,107 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Examination, Summer 2025",
+    "courseCode": "CSE 323",
+    "courseTitle": "Operating Systems",
+    "sectionsAndTeachers": "Level: 3 Term: 3 Batch: 62",
+    "time": "02:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions [Optional]",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "You are designing a ticket booking system where multiple agents can book tickets from the same pool concurrently. Design the system using semaphores to ensure that no overbooking occurs.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Given the resources a cloud computing platform: A = 3, B = 14, C = 12, D = 12 and the allocations are,",
+          "displayMath": "\\begin{array}{|c|c|c|} \\hline \\text{Process} & \\text{Allocation} & \\text{Max} \\\\ \\hline & A B C D & A B C D \\\\ \\hline P0 & 0 0 1 2 & 0 0 1 2 \\\\ \\hline P1 & 1 0 0 0 & 1 7 5 0 \\\\ \\hline P2 & 1 3 5 4 & 2 3 5 6 \\\\ \\hline P3 & 0 6 3 2 & 0 6 5 2 \\\\ \\hline P4 & 0 0 1 4 & 0 6 5 6 \\\\ \\hline \\end{array}",
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "Table showing Allocation and Max resources for processes P0 to P4."
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "A system uses fixed partitioning to allocate memory to jobs. The memory blocks and job sizes are listed below. Apply Best-Fit method to determine the memory allocation.",
+          "displayMath": "\\begin{array}{|lll|ll|} \\hline \\text{Job} & \\text{Size (kB)} & \\text{Turnaround Time (ms)} & \\text{Memory Block} & \\text{Size (kB)} \\\\ \\hline \\text{Job 1} & 90 & 4 & \\text{Block 1} & 40 \\\\ \\text{Job 2} & 20 & 2 & \\text{Block 2} & 100 \\\\ \\text{Job 3} & 50 & 3 & \\text{Block 3} & 60 \\\\ \\text{Job 4} & 15 & 1 & \\text{Block 4} & 120 \\\\ \\text{Job 5} & 75 & 3 & & \\\\ \\text{Job 6} & 25 & 2 & & \\\\ \\text{Job 7} & 60 & 3 & & \\\\ \\hline \\end{array}",
+          "marks": "6",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "Table listing Job sizes, Turnaround times, and Memory block sizes."
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "A program references the following pages with 3 available frames: 7, 2, 3, 1, 2; 7, 2, 4, 3, 1, 2, 1. Apply the optimal page replacement algorithm and calculate the hit and miss ratio.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Apply FIFO and LRU algorithms to the given pages and compare the number of page faults with the optimal one.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "c",
+          "text": "A system has TLB access time = 30ns, memory access time = 100ns, and TLB hit ratio = 80%. Calculate the Effective Access Time (EAT). If the page is not found in the TLB, what happens next in the address translation process.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Disk queue with requests for I/O to blocks on 20, 135, 35, 70, 100, 10, 85, 140, 5, 160, 55, 180, 75, 30, 120 tracks, where each movement takes 0.25 ms. The available tracks are 200 and the initial head position is at 50. Compute total head movement and R/W time using C-LOOK (Increasing order).",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "SSTF or C-LOOK, which scheduling algorithm is better in minimizing the R/W time for this scenario? Justify your answer.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

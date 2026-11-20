@@ -1,0 +1,127 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final term Examination, Summer 2025",
+    "courseCode": "CSE321",
+    "courseTitle": "Computer Networks",
+    "sectionsAndTeachers": "Level: 3 Term: 1 Batch: 65",
+    "time": "02:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Given the following IPv6 address: fd00:0000:0000:2000:0000:0e00:9400:0800. Is it possible to simplify this address? If yes, apply the rules and demonstrate the process.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Bangladesh is currently following IPV4 addresses and planning to implement IPV6 in near future. Apply your understanding to highlight the possible steps can Bangladesh integrates into its policies to make the transition from IPV4 to IPV6?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Two devices are communicating with each other within a single Local Area Network (LAN) using a link-layer switch. Therefore, identify what kind of data the switch stores in its switching table. Based on your analysis, draw a sample switching table showing the example data that would be created during this communication.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "What are the possible limitations of these link layer switches? Which type of switch do you prefer to implement in your network to mitigate the problems of link layer switch and justify your choices?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Given, P =5, Q=11 and M =7. Find out the values of n, φ, e, d, E(M) and D(M) using RSA algorithm",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Two friends want to communicate securely over a network. To ensure their communication is protected from unauthorized access, they have decided to build a secured network model. Apply your understanding of secure communication to suggest and explain the key components that can be integrated into their network model.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Suppose you are planning to include a new reliable application that will initiate a connection (virtual path) before communication. Determine which transport layer protocol is most suitable for your application and justify your selection by explaining the features of the chosen transport layer protocol meet the needs of your application's reliability and connection requirements.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Suppose your transport layer protocol is heavyweight and suffers from frequent congestion due to excessive overhead, retransmissions, or high traffic load. Propose a set of prevention policies or strategies that could effectively reduce congestion in your protocol design.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "How can you divide or categorize wireless networks based on their network infrastructure? Briefly explain each category with at least one real-world example for each.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "What could be the possible application of IEEE 802.11? Apply your understanding of wireless communication to briefly explain the architecture of IEEE 802.11, including key components",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

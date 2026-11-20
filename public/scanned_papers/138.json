@@ -1,0 +1,107 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Summer 2026",
+    "courseCode": "SE 223",
+    "courseTitle": "Database System",
+    "sectionsAndTeachers": "Sections & Teachers: A,C,H(NJN),B,D,G(TRT),E(KRA),F,I,J(MKH),K(ZNM),L(FT)",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Table 1: Participants\n| participant_id | participant_name | email | city | registration_date |\n|---|---|---|---|---|\n| 101 | Alice Johnson | alice@gmail.com | New York | 2025-07-01 |\n| 102 | Brian Smith | brian@gmail.com | Chicago | 2025-07-03 |\n| 103 | Catherine Lee | catherine@gmail.com | Boston | 2025-07-05 |\n| 104 | David Wilson | david@gmail.com | Seattle | 2025-07-08 |\n| 105 | Emma Brown | emma@gmail.com | Miami | 2025-07-10 |\n\nTable 2: Event_Registration\n| registration_id | participant_id | event_name | registration_fee | payment_status |\n|---|---|---|---|---|\n| 201 | 101 | AI Conference | 150.00 | Paid |\n| 202 | 102 | Cyber Security Workshop | 100.00 | Pending |\n| 203 | 103 | Data Science Summit | 200.00 | Paid |\n| 204 | 104 | Cloud Computing Expo | 180.00 | Paid |\n| 205 | 105 | Web Development Bootcamp | 120.00 | Pending |\n\nSolve SQL queries for the given question:\na. Find all participants who live in New York.\nb. Find all participants whose names start with the letter 'A'.\nc. Find all event registrations where the registration fee is between 100 and 180.\nd. Display participant names and their event names for participants who have Paid their registration fee.\ne. Find the names of participants who registered for an event with a fee greater than 150. (Subquery)\nf. Display participant name, city, event name, and payment status by joining both tables.\ng. Find the total number of participants registered for each event where the number of participants is more than 1.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": true,
+          "figureDescription": "Two tables: Participants and Event_Registration"
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "h, i, j",
+          "text": "h. Calculate the maximum registration fee for each payment status where the maximum fee is greater than 150.\ni. Find the participants who paid more than the average registration fee. (Subquery)\nj. Find the participant details who registered for the \"AI Conference\" event using a subquery.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Consider the following tables: Topic: Hospital Appointment System\n[Table provided with columns: Patient_ID, Patient_Name, Phone, Doctor_ID, Doctor_Name, Specialty, Appointment_Date, Tests, Test_Result]\nAnalyze the given table and normalize it from 1NF to 3NF, examining every step for the tables given in question 2, with a proper explanation.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CLO-4 Level-4",
+          "hasFigure": true,
+          "figureDescription": "Hospital Appointment System table"
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Using the given Hospital Appointment System database, explain and differentiate between partial dependency and transitive dependency with suitable examples from the tables.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-4 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Identify anomalies that may exist in the unnormalized table and explain with proper justification based on Question 2.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-4 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Illustrate an Entity-Relationship (ER) Diagram for the normalized hospital appointment system from Question 2. with appropriate attribute types, cardinality constraints, and relationships between entities.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Transaction #9749521 was transferring $500 from Account \"Alice\" to \"Bob\". Due to a system crash, the transaction did not complete. Describe the current state of the transaction and explain which action the system should take after recovery.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-5 Level-2",
+          "hasFigure": true,
+          "figureDescription": "Transaction Log table"
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Describe which ACID properties is violated in the given scenario, and explain how to solve the issue.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-5 Level-2",
+          "hasFigure": true,
+          "figureDescription": "Diagram showing A (Before $30, Debit $10, Available $20) and B (Before $100, Credit $10, Available $100) with a failed transfer process."
+        }
+      ]
+    }
+  ]
+}

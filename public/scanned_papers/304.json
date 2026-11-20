@@ -1,0 +1,102 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Information Technology & Management",
+    "examTitle": "Mid-Term Examination, Spring 2026",
+    "courseCode": "ITM121",
+    "courseTitle": "Structured Programming",
+    "sectionsAndTeachers": "Sections & Teachers: A, MA",
+    "time": "1:30 Hrs",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define variables and constants in your own words. Write down the syntax to declare and initialize a variable in C.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Explain the rules for naming variables in C.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Explain the 4 main parts of a loop. Differentiate between entry-controlled and exit-controlled loops.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "Differentiate between int, float.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CO-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "The ITM department system needs to check student usernames. Implement a C program using switch to determine whether an input character is a vowel or a consonant.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "The ITM department system needs to validate username characters. Implement a C program to check whether an input character is a capital letter, small letter, digit, or special symbol and display the result.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Implement a C program to print the above pattern:\n1\n22\n333\n4444\n55555",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "d",
+          "text": "The ITM department records student attendance for a lab session. The system scans student IDs one by one. If a student ID 0 is entered, it indicates that all remaining students are absent, and the scanning should stop immediately. Implement a C program that:\n1. Continuously takes student IDs as input.\n2. Prints each ID as present.\n3. Stops scanning when the ID 0 is entered using a break statement.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Examination, Summer 2026",
+    "courseCode": "MAT101",
+    "courseTitle": "Mathematics I",
+    "sectionsAndTeachers": "Level: 1 Term: 1 Batch: 72",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Construct the following rational fraction into the partial fraction",
+          "displayMath": "\\frac{x}{(x^2 - 4)(x^2 + 3)(x + 4)}",
+          "marks": "6",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Construct the following rational fraction into the partial fraction",
+          "displayMath": "\\frac{-4x^4}{x^3 + x^2 - 56x}",
+          "marks": "4",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "A laptop manufacturer in Dhaka launches a new laptop model. The profit function, measured in thousands of dollars, gives the profit from selling x units.:\n\n(i) List the critical points of the profit function.\n(ii) Examine the maximum and minimum profit values using the derivative tests.",
+          "displayMath": "f(x) = 3x^5 - 15x^4 + 20x^3 + 5",
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Simplify the following integrals\n\n(i) $\\int \\frac{x}{x^3 - 2x^2 - 3x} dx$\n\n(ii) $\\int \\frac{1}{(1+x^2)\\sqrt{1-x^2}} dx$",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Let the function\n\nrepresent a rate of thermal exchange along a thin rod.\n\nInspect the total accumulated exchange from $x = 0$ to $x = \\frac{\\pi}{2}$",
+          "displayMath": "f(x) = \\frac{\\sin^2 x}{\\sin x + \\cos x}",
+          "marks": "5",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "Consider the parabola given by the equation $x^2 = y$ and the line $y = x + 2$. Examine the area of the region bounded by the parabola and the line.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Assume $\\varphi = x^4 yz i + y^3 z^3 x j + x^3 k$ then inspect the value of $\\nabla \\cdot (\\nabla \\times \\varphi) = 0$.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

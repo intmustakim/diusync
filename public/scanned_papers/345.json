@@ -1,0 +1,112 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Mid term Examination-Spring 2026",
+    "courseCode": "0821-1201",
+    "courseTitle": "Principles of agroforestry",
+    "sectionsAndTeachers": "Level-1, Term-2, Section: AH, Course Teacher Initials: DMM, DSJ, MHH",
+    "time": "1 hour and 30 minutes",
+    "marks": "25",
+    "answerAll": "Splitting any answer is strictly prohibited",
+    "instructions": "The figures in the right margin indicate the full marks and corresponding course outcomes."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Draw a concept of agroforestry in your own way.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO1 C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "List down the benefits of agroforestry system commonly practiced in Bangladesh. Point out the suitable characteristics of tree used in agroforestry system.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO1 C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Shortly explain the sustainability and acceptability attribute of agroforestry with an example.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO1 C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Distinguish between conventional forestry, social forestry and agroforestry in context of Bangladesh.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO1 C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Develop a note on how agroforestry systems are classified based on the arrangement of the components. Justify your classifications by explaining how each system prioritizes one component over the others.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO1, PLO2 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "'Improved and diverse productivity can be achieved by alley cropping system'-narrate the term.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO2 C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Develop a short note on windbreak and shelterbelt? How does shelterbelt help to protect the coastal community?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO2 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Briefly describe 'allelopathy' in tree-crop combined agroforestry system.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO2 C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Demonstrate the suitability of different agroforestry species for drought-prone, marshy, and government khash land in Bangladesh.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO2 C2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

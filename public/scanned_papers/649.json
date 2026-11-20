@@ -1,0 +1,62 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Final Examination, Spring – 2025",
+    "courseCode": "0541-123",
+    "courseTitle": "Ordinary & Partial Differential Equations",
+    "sectionsAndTeachers": "Section: A,B,C,D,E,F | Level-Term: L1-T2 | Teacher's Initial: TRS",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer all the following questions",
+    "instructions": "[Notes: Answer all the following questions. CO's represent one of the learning outcomes of the course. Figures on the right hand side indicate marks allocated for the questions.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1",
+          "subNum": null,
+          "text": "Solve the following differential equations using the appropriate method:",
+          "displayMath": "i) D^3y + 3D^2y + 3Dy + y = 0 \\\\ ii) D^2y + 4Dy + 3y = e^{-3x}",
+          "marks": "6",
+          "clo": "CO-2 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": null,
+          "text": "Compute the general solutions of the following differential equations",
+          "displayMath": "i) (D^2 + 1)^2y = \\sin 2x \\\\ ii) \\frac{d^2y}{dx^2} - 2\\frac{dy}{dx} + 3y = e^x \\sin x \\\\ iii) x^2 \\frac{d^2y}{dx^2} - 2x \\frac{dy}{dx} + 4y = x^3",
+          "marks": "12",
+          "clo": "CO-2 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": null,
+          "text": "Solve the following partial differential equations",
+          "displayMath": "i) p \\tan x + q \\tan y = \\tan z \\\\ ii) (y^2 + z^2 - x^2)p - 2xyq + 2xz = 0 \\\\ iii) (D^3 - 3DD'^2 + 2D'^3)z = \\sin(2x + y)",
+          "marks": "15",
+          "clo": "CO-2 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4",
+          "subNum": null,
+          "text": "Illustrate the particular solutions of the differential equation from the following Initial Value Problem:",
+          "displayMath": "2y'' - 11y' + 12y = 0, y(0) = 5, y'(0) = 15",
+          "marks": "7",
+          "clo": "CO-3 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

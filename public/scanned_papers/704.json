@@ -1,0 +1,72 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health & Life Sciences",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Final Examination, Spring 2026",
+    "courseCode": "0232-111",
+    "courseTitle": "Bangla Language & Literature",
+    "sectionsAndTeachers": "Section: A, Level-Term: L1,T1, Teacher's Initial: HMH",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "সকল প্রশ্নের উত্তর দাও। ডান পাশের সংখ্যা পূর্ণমান জ্ঞাপক",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "১",
+          "subNum": null,
+          "text": "বানানগুলো শুদ্ধ করে অনুচ্ছেদটি লেখ\n\nদরিদ্র্য, ঘনবসতি, নগরজীবনের নানা অনিশ্চয়তা আর জলবায়ুর পরিবর্তনের ভেতর বাংলাদেশের সম্ভাবনা ও টিকে থাকার মূল জায়গাটি হচ্ছে ভূমি ও কৃষক সম্প্রদায়। আমি কৃষি ও কৃষককেই আমাদের উন্নয়ন ও অস্তিত্বের প্রধান নিয়ামক ভাবতে চাই। নদীমাতৃক ও কৃষিপ্রধান অঞ্চল হিসেবে প্রাচীনকাল থেকে এই ভূমির রয়েছে আলাদা এক গুরুত্ব। বিট্রিস ঔপনিবেশিক সময় থেকেই এই বাংলাকে শাষককুল ভেবেছে এক শস্যভান্ডার হিসেবে। হাজার বছরের ঐতিহ্যে লালিত বাঙালিও নদী, বিল, হাওর লালিত প্রকৃতির খুব কাছাকাছি থেকে জীবনযাপন কিংবা ক্ষুধা নিবারণের চিন্তায় কখনো ব্যাকুল হতে হয়নি। শাষকদের শত রকমের শোষণের ভেতরও তারা প্রকৃতির দিকে তাকিয়েই টিকে থাকার নিশ্চয়তা পেয়ে গেছেন। প্রকৃতিই তাকে শক্তি ও সন্তি দুই-ই দান করেছে। সময়ের বিবর্তনে আমরা স্বাধীন সত্তায় উজ্জ্বল হয়ে উঠেছি। স্বাধীনতা সময়কালের ৭ কোটি জনগোষ্ঠীর নিজস্ব উৎপাদন ব্যবস্থার ভেতরে টিকে থাকা নিয়ে কোনো প্রশ্ন ছিল না। খেয়ে পরে বেঁচে নিজস্ব ভূখন্ডে নিজেদের মতো এগিয়ে যাওয়ার বিষয়টি ছিল সুনিশ্চিত। নদীমাতৃক উর্বর ভূমির এই দেশে কখনোই খাদ্য সংকট আসবে এই চিন্তা ছিল না কারোই। নতুন দেশের কৃষিসহ সার্বিক উৎপাদন কাঠামো এগিয়ে নেয়ারও ছিল কার্যকর নানা পদক্ষেপ। স্বাধীনতা পরবর্তী সময়ের পদক্ষেপগুলো এ জাতির টিকে থাকার ক্ষেত্রে এক বড় আশীর্বাদ হয়ে আছে এখনো।",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO1,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "২",
+          "subNum": null,
+          "text": "পৃথিবীতে কতো মৃত্যু আছে, কতো বিচ্ছেদ আছে, ফিরিয়া ফল কি, এই পৃথিবীতে কে কাহার - পোস্টমাস্টার গল্প আলোকে বিশ্লেষণ করো।",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO2,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "৩",
+          "subNum": null,
+          "text": "জীবনানন্দ দাশের রূপসী বাংলা কাব্যগ্রন্থে প্রতিফলিত পূর্ব বাংলার প্রাকৃতিক সৌন্দর্যের ধারণা দাও।",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO2,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "৪",
+          "subNum": null,
+          "text": "ড্যাফোডিল ক্যাম্পাসে উদযাপিত পহেলা বৈশাখ অথবা বইমেলাকে মুখ্য উপজীব্য করে পত্রিকায় প্রকাশ উপযোগী একটি সাধারণ প্রতিবেদন লেখ।",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO3,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "৫",
+          "subNum": null,
+          "text": "কবর নাটকের জাতীয় চেতনার মধ্যেই লুকায়িত আছে জুলাই আন্দোলনের বীজ উক্তিটির যথার্থতা ব্যাখ্যা কর।",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO2,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

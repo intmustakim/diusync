@@ -1,0 +1,112 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Final Examination, Fall – 2025",
+    "courseCode": "0541-211",
+    "courseTitle": "Coordinate Geometry and vector analysis",
+    "sectionsAndTeachers": "Section: A, B, C, D, E, F, G, H; Level-Term: L1-T1; Teacher's Initial: IJM, SS",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer all questions",
+    "instructions": "[The second right most column indicates the Cos with respective Bloom's Level. The right most column indicates the assigned marks]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1.",
+          "subNum": "a",
+          "text": "Demonstrate Directional derivative of a scalar field.",
+          "displayMath": null,
+          "marks": "02",
+          "clo": "CO-2 (C2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1.",
+          "subNum": "b",
+          "text": "Using the cross product, Recognize a unit vector perpendicular to the plane of $\\mathbf{A}=2\\mathbf{i}-6\\mathbf{j}-3\\mathbf{k}$ and $\\mathbf{B}=4\\mathbf{i}+3\\mathbf{j}-\\mathbf{k}$.",
+          "displayMath": null,
+          "marks": "03",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2.",
+          "subNum": "a",
+          "text": "Recognize the direction in which the directional derivative of $\\phi = x^2z+xy+y^2\\ln(1+z)$ is a maximum from the point $(2, 0, 1)$. And identify the magnitude of the maximum.",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "CO-2 (C2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2.",
+          "subNum": "b",
+          "text": "Identify the constant 'a' so that the following vector field is solenoidal",
+          "displayMath": "\\mathbf{V} = (2x-y+4z)\\mathbf{i} + (-x+3y-2z)\\mathbf{j} + (5x+2y+az)\\mathbf{k}",
+          "marks": "03",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3.",
+          "subNum": "a",
+          "text": "A Particle moves along a curve whose parametric equations are $x=20t$, $y=21\\cos(t^2)$, $z=21\\sin(t^2)$, where 't' is the time. Determine its velocity and acceleration at any time t. Also find the magnitude of velocity and acceleration at t=1",
+          "displayMath": null,
+          "marks": "06",
+          "clo": "CO-3 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3.",
+          "subNum": "b",
+          "text": "Calculate the work done by the external force on moving $120C$ charge from point $A(4, 3, 2)$ to $B(3, 2, 1)$ in the electric field given by $\\mathbf{E} = 4\\mathbf{i}-3\\mathbf{j}+2\\mathbf{k}$",
+          "displayMath": null,
+          "marks": "06",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4.",
+          "subNum": null,
+          "text": "The acceleration of a particle at any time $t \\ge 0$ is given by $\\mathbf{a} = 12\\cos 2t \\mathbf{i} - 8\\sin 2t \\mathbf{j} + 16t \\mathbf{k}$. If the velocity $\\mathbf{v}$ and displacement $\\mathbf{r}$ are zero at $t=0$, Interpret $\\mathbf{v}$ and $\\mathbf{r}$ at any time.",
+          "displayMath": null,
+          "marks": "07",
+          "clo": "CO-3 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q5.",
+          "subNum": "a",
+          "text": "Compute the value of the constant 'a' so that $\\mathbf{V} = (axy-z^3)\\mathbf{i} + (a-2)x^2\\mathbf{j} + (1-a)xz^2\\mathbf{k}$ is irrotational.",
+          "displayMath": null,
+          "marks": "04",
+          "clo": "CO-3 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q5.",
+          "subNum": "b",
+          "text": "Suppose $\\mathbf{A} = \\mathbf{i} + 2\\mathbf{j} + 3\\mathbf{k}$, $\\mathbf{B} = 3\\mathbf{i} - \\mathbf{j} + 2\\mathbf{k}$, $\\mathbf{C} = 2\\mathbf{i} + 4\\mathbf{j} - \\mathbf{k}$. Calculate the volume of the parallelepiped whose sides are denoted by the three vectors $\\mathbf{A}$, $\\mathbf{B}$ and $\\mathbf{C}$.",
+          "displayMath": null,
+          "marks": "04",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

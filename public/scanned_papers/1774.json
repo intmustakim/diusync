@@ -1,0 +1,102 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Information Technology & Management",
+    "examTitle": "Final Examination, Spring 2025",
+    "courseCode": "ITM121",
+    "courseTitle": "Structured Programming",
+    "sectionsAndTeachers": "Sections & Teachers: All",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Write a program for addition of two matrices of any order in C. The two matrices must be taken input from the user.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "What is an array and how to declare an array in C? Provide some example scenarios where the concept of array can be used.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-3 Level-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "SALPPPBARIPPKAPPDHAPPP. Consider the given string. Two prominent districts of Bangladesh are hidden in the string. Your task is to retrieve any one of the district names from the string. Additionally you have to check if the length of your extracted district is greater than 6 or not using appropriate string manipulation function.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Write a program in C to print individual characters of a string in reverse order.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Maintain a record of 200 books in a library with fields like BookID, Title, Author, Price, and Availability. Create your own structure, initialize the records in runtime and print the records.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-4 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Explain two different operations that are frequently performed on arrays. Demonstrate how strcat() and strcmp() function work in C?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-4 Level-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Write a c program to implement and call a user-defined function that will take one number as input and check whether the given number is divisible by 5 or not. If divisible by 5, print \"Penta\" otherwise print \"Regret\". (hints: function with arguments but no return).",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-4 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "What is the difference between user-defined function and library function? What is the need for a user-defined function.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-4 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

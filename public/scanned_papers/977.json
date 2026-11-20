@@ -1,0 +1,97 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science and Engineering",
+    "examTitle": "Midterm Examination, Fall 2023",
+    "courseCode": "SE222",
+    "courseTitle": "Computer Architecture",
+    "sectionsAndTeachers": "Sections & Teachers: KBB, JNM",
+    "time": "1:30 Hrs",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Consider two different machines with two different instruction sets. Using two compilers, run a program with the following distribution of instructions. Utilize the effective CPI, MIPS rate, and execution time for this program.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-1 Level-3",
+          "hasFigure": true,
+          "figureDescription": "A table showing Instruction Type (ARITHMETIC, LOAD, BRANCH, STORE) with Instruction Count in Millions and CPI for Machine-A (250MHz) and Machine-B (300MHz)."
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Consider the following information of CPU and Memory. Opcode with action: 0011 -> load AC from memory, 0100 -> store AC to memory, 0110 -> Subtract to AC from memory, 0111 -> Multiply to AC from memory. Construct a Hypothetical Processor for the provided block.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "A table showing Memory addresses 101-104 and 606-609 with corresponding data values, and a CPU Register block."
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Assume that your processor is working with 6 I/O devices which are a keyboard, a portable disk, a pen drive, a headphone, a mouse, an audio system and a DVD - ROM with the priorities of 1, 2, 3, 4, 5, 6 and 7 in sequence. Identify multiple interrupt handling with proper diagram using the following cases: Cases: i. Processor first received a signal from pen drive at time t=13 unit ii. Then received another signal from the headphone at time t=14 unit iii. After that received the 3rd signal from the mouse at time t= 15 unit. iv. Next Processor received the 4th signal from the portable disk at time t= 16 unit. v. After processor received the 5th signal from the audio at time = 17 unit. vi. Next processor received the 6th signal from the keyboard at time = 19 unit vii. Finally, processor received the last signal from the DVD - ROM at time = 21 unit. NB: Each task is continuous and can only be finished after handling the interrupts according to their respective priorities.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "Illustrate the General-purpose processor with proper allocation units.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Build the direct memory mapping (DMA) architecture using figure inspection.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Identify the cache memory structure and draw the Cache read operation flowchart with details operation and explanation.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Choose the difference in between logical and physical cache address.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

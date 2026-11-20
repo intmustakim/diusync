@@ -1,0 +1,117 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Summer 2025",
+    "courseCode": "STA 101",
+    "courseTitle": "Statistics I",
+    "sectionsAndTeachers": "Sections & Teachers: TBN (42_A-42_D,42_J); AS (42_E-42_H); TK (42_I)",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "The following table contains the information on the amount of time (hours) that each 10 students spend each day on social networks and their GPA.\n\n| Time | 4.4 | 6.2 | 4.2 | 1.6 | 4.7 | 5.4 | 1.3 | 2.1 | 6.1 | 3.3 |\n| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n| GPA | 3.22 | 2.21 | 3.13 | 3.69 | 2.7 | 2.2 | 3.69 | 3.25 | 2.66 | 2.89 |",
+          "displayMath": null,
+          "marks": "Marks",
+          "clo": "CLOs",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Construct a scatter diagram for these data. Analyze the scatter diagram to determine whether a linear relationship exists between social-networking time and GPA.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Compute the least square estimates and construct the estimated regression equation and interpret your findings.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "In a city, the temperature is normally distributed with mean of $98.6^{\\circ}F$ and standard deviation of $0.73^{\\circ}F$.\ni. Determine the probability for a daily temperature of $102.9^{\\circ}F$.\nii. Calculate the following probability: $P(\\text{between } 98^{\\circ}F \\text{ and } 99^{\\circ}F)$",
+          "displayMath": null,
+          "marks": "2+3=5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "A software company claims that their new debugging tool reduces the average number of bugs per 1000 lines of code to less than 8. Historically, the bug rate was stable with a population standard deviation of 2.4 bugs. A random sample of 45 software modules developed using the new tool shows a mean of 7.3 bugs per 1000 lines.\n\nInvestigate whether the new debugging tool significantly reduces the bug rate using the Z-test at the 0.05 level of significance.\n\n(Use the appropriate statistical procedure to: Formulate the hypotheses, Calculate the test statistic, compare it with the critical value, Interpret the result in context)",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "A project manager believes that a new agile training program improves team productivity, such that the average number of user stories completed in a sprint exceeds 25 stories. A sample of 12 teams trained under the program completed an average of 27.1 stories, with a sample standard deviation of 3.2.\n\nInvestigate whether the manager's belief is true at the 0.05 significance level applying the t-test procedure.\n\n(Use the appropriate statistical procedure to: Formulate the hypotheses, Calculate the test statistic, compare it with the critical value, Interpret the result in context)",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "A software company tracked 80 bugs in a month, categorized by severity and module.\n\n| Severity / Module | Frontend | Backend | Total |\n| :--- | :--- | :--- | :--- |\n| Critical | 12 | 18 | 30 |\n| Minor | 28 | 22 | 50 |\n| Total | 40 | 40 | 80 |\n\nUsing the contingency table of bug reports:\ni. Identify the probability that a bug is critical.\nii. Identify the probability that a bug is from the backend and critical.\niii. Identify the probability that a bug is critical or it is from the frontend.\niv. Identify the probability that a bug is minor given that it is from the frontend.\nv. Figure out whether the events \"bug is critical\" and \"bug is minor\" independent?",
+          "displayMath": null,
+          "marks": "10",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "A hospital researcher is interested in the number of times the average post-op patient will ring the nurse during a 12-hour shift. The following table lists the frequency distribution of a random sample of 50 patients.\n\n| X | 0 | 1 | 2 | 3 | 4 | 5 |\n| :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n| f | 4 | 8 | 16 | 14 | 6 | 2 |\n\ni. Explore a probability distribution function (PDF) for X and calculate the Mean and Standard deviation of X.\nii. Identify the following probabilities: $P(X \\geq 3)$, $P(2 \\leq X \\leq 4)$",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-4 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "A software development team is testing a newly developed module. Based on historical data, they know that the probability of a test case passing is 0.9. They plan to run 10 independent test cases to assess the module's reliability.\n\ni. Identify the Probability of Exactly 8 Passing Test Cases.\nii. Explore the Mean and Variance of Passing Test Cases.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

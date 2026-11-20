@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Midterm Examination Summer 2026",
+    "courseCode": "0512-1103",
+    "courseTitle": "Introduction to Animal Sciences",
+    "sectionsAndTeachers": "Level: L-1, T-1, Section: 262-A, Course Teacher's Initial: KMH",
+    "time": "01 Hour 30 minutes",
+    "marks": "25",
+    "answerAll": "Answer the following questions:",
+    "instructions": "The figures in the right margin indicate the full marks and corresponding course outcomes."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Explain the term animal science and discuss its applications.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO1, PLO1, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Classify the major phyla of the Animal Kingdom and state their key characteristics.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO2, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Compile the contributions of livestock to farming systems, food products, environmental and economic issues.",
+          "displayMath": null,
+          "marks": "2.0",
+          "clo": "CLO1, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "List and categorize the major livestock products and by-products available in the world market.",
+          "displayMath": null,
+          "marks": "3.0",
+          "clo": "CLO1, PLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Demonstrate the functions of the human skeletal system and classify bones with examples.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO2, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Illustrate labeled diagram of the respiratory system of human.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO2, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Appraise the anatomy of the human male reproductive system stating the functions of each organ.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO2, PLO2, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Elaborate the anatomy of the human female reproductive system mentioning the functions of its organs.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO2, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Draw and label the digestive system of human.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO1, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Demonstrate circulatory system of human.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO2, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Midterm Examination, FALL-2023",
+    "courseCode": "CSE231",
+    "courseTitle": "Microprocessor, Embedded Systems and IoT",
+    "sectionsAndTeachers": "Level: 3 Term: 1 Batch: 60",
+    "time": "1 Hour and 30 Minutes",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "For the memory location whose physical address is specified by 1256Ah, give the address in segment:offset form for segments 1256h and 1240h.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "A memory location has a physical address of A3E7Bh. In what segment does it have an offset of 5D2Fh?",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "For each of the cases below, determine the value of SF, ZF, PF, CF and OF and justify the values with proper reason. ADD AX,BX Where AX Contain 7FFFh and BX Contain 001h",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "SUB AX,BX where AX contains 8000h and BX contains 0001h",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Apply the assembly code of the loop using LOOP instruction to get the output even numbers between 0 and 10.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Suppose you're a developer for designing the traffic light control sequence as described the step below :\n1. In that, first the Lane 1 gets its Green light turned. Hence, in all the other Lanes, their corresponding Red lights are turned on. After a time delay of predefined time say 5 seconds, the Green light in Lane 3 must be turned on and the Green light in Lane 1 must be turned off.\n2. As a warning indicator, the Yellow light in Lane 1 is turned on indicating that the red light is about to light up. Similarly, the yellow light in Lane 3 is also turned as an indication that the green light is about to be turned on.\n3. The yellow lights in Lanes 1 and 3 are turned for a small duration say 2 seconds after with the red light in Lane 1 is turned on and the green light in Lane 3 is also turned on.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "4",
+          "subNum": "cont.",
+          "text": "4. The green light in Lane 3 is also turned on for a predefined time and the process moves forward to Lane 4 and finally Lane 2.\n5. The system then loops back to Lane 1 where the process mentioned above will be repeated all over again.\nHow would you program the Arduino to handle this specific traffic pattern, including the timing of green, red, and yellow lights, to efficiently manage traffic at a busy intersection of 4 way lanes with proper diagram?",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

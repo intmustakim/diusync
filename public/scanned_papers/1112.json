@@ -1,0 +1,77 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Summer 2026",
+    "courseCode": "AOL101",
+    "courseTitle": "Art of Living",
+    "sectionsAndTeachers": "Sections & Teachers: FRR(A), RMS(B), DDK(C), MJM(D), MSP(E,F,G,H), SAM(I,J,K)",
+    "time": "1 Hour 30 Mins",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Moni grew up in a sheltered environment. As a result, she is very shy and often remains socially isolated. Her lack of social skills affects her ability to express herself, even though she is academically excellent. Now, as a university student, she still faces many difficulties interacting with teachers and peers. Explain and identify the characteristics reflected in Moni's behavior. Write the steps she should take to come out of her comfort zone and increase personal and professional growth?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Babu spends most of his weekends with friends and rarely joins family gatherings. When his parents try to spend time with him, he often says he is too busy. Gradually, his parents feel disconnected from their son, and family communication becomes weaker. Summarize the responsibilities of babu has towards his parents. Explain how maintaining regular communication and spending quality time with family can strengthen family relationships.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Pranto worked hard for his midterm examination but did not achieve the expected result. He became disappointed and started believing that he was not capable of succeeding. Explain the full meaning of 'FAILURE' with examples. Explain how Pranto should view failure as an opportunity for growth rather than a permanent setback.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Joynal Abedin spends most of his time playing online games, sleeps late at night, and often skips breakfast. Recently, he feels tired and struggles to concentrate in class. Investigate the unhealthy lifestyle habits in Joynal's daily routine. Discuss the importance of maintaining a healthy lifestyle and suggest ways to improve his physical and mental well-being.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Interpret all the basic etiquettes with examples. Mention the classroom etiquette and its importance.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3 Level-5",
+          "hasFigure": true,
+          "figureDescription": "A word cloud graphic containing words related to etiquette and a drawing of a student standing by a chalkboard labeled 'Importance of Student Etiquette'."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Fall 2025",
+    "courseCode": "GE324",
+    "courseTitle": "Business Analysis and Communication",
+    "sectionsAndTeachers": "Sections & Teachers: 42 (A, B, F - SJ), (C, D - FAA), (E, I - MAB), (G, H - HMB), (J - DDK)",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "A team member is consistently missing deadlines, causing frustration among colleagues. Using concepts from Organizational Behavior, evaluate the possible factors (motivation, leadership, communication, or group dynamics) contributing to this issue. Recommend strategies a team leader should use to resolve the conflict effectively.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CLO 3 Level 5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "A well-known consumer electronics company, BrightWave Electronics, is planning to launch its smart home appliance line across Bangladesh. The company is noticing shifts in consumer purchasing power, new regulatory requirements, growing competition from local brands, rapid digital adoption, and rising concerns about energy efficiency. Using a full PESTLE analysis, justify whether BrightWave should expand its operations in Bangladesh.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "A company is planning a recruitment drive and must decide whether to use structured, unstructured, or semi-structured interviews to assess candidates for various roles. Justify the use of semi-structured interviews for recruiting senior management candidates. Outline their key advantages and possible challenges in assessing high-level roles.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO 4 Level 6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "You are pitching a mobile health-monitoring app for senior citizens. Design a professional business proposal using the standard Structure of a Business Proposal, including at least ten key components with clear explanations. Then, propose an effective strategy for presenting the problem, solution, and market potential to healthcare investors.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "A fitness startup is developing a mobile app to help users track their health and wellness. Proposed features include:\n1) Social feed to share achievements with friends\n2) Daily step and calorie tracking\n3) In-app guided meditation and yoga sessions\n4) Integration with wearable devices\nAs the Business Analyst, categorize each feature using the MoSCoW technique. Explain your reasoning for each assignment. Discuss the potential risks if the features are misprioritized and how it could affect the app's success.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": "Department of Software Engineering",
+    "examTitle": "Class Test 1 (Sec-I)",
+    "courseCode": "BNS 101",
+    "courseTitle": "Bangladesh Studies",
+    "sectionsAndTeachers": "Summer 2026",
+    "time": "60 Minutes (1 Hour)",
+    "marks": "15 (7.5 x 2)",
+    "answerAll": "Answer any two questions.",
+    "instructions": "Read the questions carefully."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Culture is the 'way of life' of groups of people, and Bangladesh has a rich, diverse culture. What are the elements of culture, and discuss different types of cultural festivals and celebrations (religious, ethnic, and national) in Bangladesh?",
+          "displayMath": null,
+          "marks": "7.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Society can be defined as a group of people who share a common economic, social, and industrial infrastructure. However, every society has divisions. What is social stratification, and discuss the social stratification in Bangladesh?",
+          "displayMath": null,
+          "marks": "7.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Bangladesh is surrounded by India on three sides and shares a border with Myanmar. Conduct a SWOT analysis of Bangladesh's unique geographical location with the integration of economic, cultural, and political perspectives.",
+          "displayMath": null,
+          "marks": "7.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

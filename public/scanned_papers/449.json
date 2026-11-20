@@ -1,0 +1,52 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Quiz 01, Summer 2026",
+    "courseCode": "AOL101",
+    "courseTitle": "Art Of Living",
+    "sectionsAndTeachers": "Teacher : DDK",
+    "time": "45 minutes",
+    "marks": "15",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "A",
+          "subNum": null,
+          "text": "Rafi is a talented student who spends most of his time studying alone and avoids participating in group activities. Since childhood, he was encouraged to focus only on academics and had very few opportunities to interact with others. Now, in university, he struggles to communicate during presentations, teamwork, and networking events despite having strong academic knowledge. Identify and explain the characteristics reflected in Rafi's behavior. What steps should he take to overcome his hesitation, improve social confidence, and develop personally and professionally?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "B",
+          "subNum": null,
+          "text": "Nila recently started her first job and became extremely focused on her career. She often ignores phone calls from her family and rarely visits them because she believes work responsibilities are more important. Over time, her family members feel emotionally distant, and their relationship starts becoming weaker. Discuss the responsibilities Nila has towards her family members. Explain how regular communication, emotional support, and spending meaningful time together can help maintain strong family relationships.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "C",
+          "subNum": null,
+          "text": "Sohan participated in a programming competition after preparing for several weeks, but he failed to achieve a good position. He felt frustrated and started thinking that he was not talented enough to become successful in his career. Explain the full meaning of the word 'FAILURE' with suitable examples. Discuss how Sohan can transform failure into a learning experience and use it as a step toward future success.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

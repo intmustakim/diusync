@@ -1,0 +1,82 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science and Engineering",
+    "examTitle": "Final Examination, Summer 2026",
+    "courseCode": "MAT211",
+    "courseTitle": "Engineering Mathematics",
+    "sectionsAndTeachers": "Level: L2 Term: T1 Batch: 69",
+    "time": "2 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1.",
+          "subNum": null,
+          "text": "Solve",
+          "displayMath": "x^3 \\frac{d^3y}{dx^3} - x^2 \\frac{d^2y}{dx^2} + 2x \\frac{dy}{dx} - 2y = x^5",
+          "marks": "6",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2.",
+          "subNum": "a)",
+          "text": "Simplify (i) $\\mathcal{L} \\left\\{ \\sinh 7t - 2t^4 + 3 \\cos \\frac{t}{8} - 20 \\right\\}$ (ii) $\\mathcal{L} \\{ e^{-t} (\\sin^2 4t - 5) \\}$",
+          "displayMath": null,
+          "marks": "[4] [4]",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2.",
+          "subNum": "b)",
+          "text": "Inspect the result of (i) $\\mathcal{L}^{-1} \\left\\{ \\frac{e^{-2s}(3s-1)}{s^2+6s+8} \\right\\}$ (ii) $\\mathcal{L}^{-1} \\left\\{ \\frac{s}{(s+1)(s^2+9)} \\right\\}$ using Convolution theorem.",
+          "displayMath": null,
+          "marks": "[5] [5]",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3.",
+          "subNum": "a)",
+          "text": "Solve $Y''(t) + 6Y'(t) + 8Y = e^t, Y(0) = 1, Y'(0) = 0$ using Laplace transform",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3.",
+          "subNum": "b)",
+          "text": "(i) Construct the definition of Fourier Sine and Cosine Transform. (ii) Construct $f_s(n)$ for $F(x) = 3x^2, 0 < x < \\pi$",
+          "displayMath": null,
+          "marks": "[2] [3]",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3.",
+          "subNum": "c)",
+          "text": "Develop the Fourier series of $F(x) = \\cos mx, -\\pi < x < \\pi$",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": null,
+    "examTitle": "ACT - Quiz: 03 64_M",
+    "courseCode": null,
+    "courseTitle": "Hossain Accounting Firm",
+    "sectionsAndTeachers": null,
+    "time": null,
+    "marks": null,
+    "answerAll": null,
+    "instructions": "Mr. Sabbir Hossain started his Accounting Firm, Hossain Accounting Firm, on December 1, 2024. The trial balance at 31st December, 2024 is as follows:"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Trial Balance",
+          "subNum": null,
+          "text": "Trial Balance as of 31st December 2024",
+          "displayMath": "\\begin{array}{|l|l|l|} \\hline \\text{Details} & \\text{Debit (Tk.)} & \\text{Credit (Tk.)} \\\\ \\hline \\text{Cash} & 10,000 & \\\\ \\text{Accounts Receivable} & 20,000 & \\\\ \\text{Prepaid Insurance} & 24,000 & \\\\ \\text{Supplies} & 5,000 & \\\\ \\text{Office furniture} & 90,000 & \\\\ \\text{Accounts Payable} & & 18,000 \\\\ \\text{Unearned Service Revenue} & & 22,000 \\\\ \\text{Owner's Capital} & & 46,000 \\\\ \\text{Notes Payable} & & 30,000 \\\\ \\text{Service Revenue} & & 40,000 \\\\ \\text{Salaries expense} & 3,000 & \\\\ \\text{Rent Expense} & 4,000 & \\\\ \\hline & 156,000 & 156,000 \\\\ \\hline \\end{array}",
+          "marks": null,
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Trial Balance table"
+        },
+        {
+          "mainNum": "Other data",
+          "subNum": null,
+          "text": "1. Supplies of Tk. 4,000 have been remain unused at December 31. 2. Insurance policy is purchased for 3 years. 3. Tk. 5,000 of service revenue has been earned at December 31. 4. The office furniture has 8 years life with no salvage value. 5. Tk. 500 salary is accrued during the month. 6. The note payable interest rate is 8%.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Requirements",
+          "subNum": null,
+          "text": "Prepare a Worksheet on December 31, 2024.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

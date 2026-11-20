@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Midterm Examination Fall 2026",
+    "courseCode": "0512-1301",
+    "courseTitle": "Basic Biochemistry",
+    "sectionsAndTeachers": "Level and Term: L-1, T-3 | Section: 261 A | Course Teacher Initials: DMI",
+    "time": "1 Hour 30 Minutes",
+    "marks": "25",
+    "answerAll": "Answer the following questions:",
+    "instructions": "The figures in the right margin indicate the full marks and corresponding course outcomes."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Illustrate the chemical structures of milk sugar and cane sugar.",
+          "displayMath": null,
+          "marks": "2.0",
+          "clo": "CLO2, PLO2, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Classify carbohydrates with suitable examples. Explain the formation of a glycosidic bond with a chemical structure.",
+          "displayMath": null,
+          "marks": "3.0",
+          "clo": "CLO2, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Define pH and buffer solution. Describe the physical and chemical properties of water.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO1, PLO1, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Define the Henderson-Hasselbalch equation. A buffer contains $0.15\\text{ M NH}_3$ and $0.30\\text{ M NH}_4^+$. The measured pOH is $4.45$. Calculate $pK_b$.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO1, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Distinguish among the three polysaccharides: starch, glycogen, and cellulose.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO2, PLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Describe the major dietary sources of carbohydrates and briefly explain their biological functions.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO2, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Define triglyceride and draw its general chemical structure. Classify lipids with a suitable example for each class.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO2, PLO2, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "What are lipids? Briefly discuss the importance of lipids in living organisms.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO2, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "State the term Biochemistry. Briefly discuss the scope of Biochemistry in Biotechnology.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO1, PLO1, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Explain the role of biochemistry in the development of medicines and improvement of agriculture.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO1, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

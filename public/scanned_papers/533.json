@@ -1,0 +1,62 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science and Engineering",
+    "examTitle": "Mid-Semester Examination, Summer-2026",
+    "courseCode": "BNS101",
+    "courseTitle": "Bangladesh Studies",
+    "sectionsAndTeachers": "Level: 2 Term: 1 Batch: 69",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Bangladesh has a large and youthful workforce, but unemployment and skill mismatch remain major challenges for economic development. Effective utilization of this demographic dividend is crucial for sustainable growth. Cultural values also shape how people participate in the labor market. Illustrate the challenges Bangladesh faces in fully harnessing its demographic dividend through effective utilization of its workforce, and propose well-reasoned strategies to enhance productivity and maximize its economic contribution. Interpret briefly in what ways Hofstede's six cultural dimensions may influence employment practices, skill development, and overall workplace efficiency in Bangladesh.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "During an international summit, Bangladesh proposes a framework for peaceful dispute resolution and greater adherence to international rules among developing countries. Some countries support the initiative, while others view it as impractical. Apply the fundamental principles of Bangladesh's foreign policy to assess the opportunities of promoting peaceful dispute resolution and adherence to international rules and regulations.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "The Ministry of Cultural Affairs of Bangladesh is organizing an international exhibition titled \"The Journey of Bangla Language and Identity.\" The organizing committee is assigned to prepare a report explaining how Bangla developed over time and how different races and communities contributed to its growth. Summarize a visual representation illustrating the evolution of the Bangla language and assess how the contributions of various scholars have shaped its linguistic diversity and reflected the multicultural heritage of Bangladesh.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "The constitution of Bangladesh supports democratic governance. It requires an evaluation of its key strengths such as the protection of fundamental rights, the rule of law, and representative government. Its merits and shortcomings are related to the electoral integrity, institutional accountability, and the balance of power among the institutions of the state. Assume your idea on assessing the merits and shortcomings of the Constitution of Bangladesh in promoting democratic governance within the present constitutional framework of Bangladesh",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

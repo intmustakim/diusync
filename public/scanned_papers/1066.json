@@ -1,0 +1,92 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Fall 2024",
+    "courseCode": "MAT 101",
+    "courseTitle": "Mathematics I",
+    "sectionsAndTeachers": "Sections & Teachers: All",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Describe inflection point with example.",
+          "displayMath": null,
+          "marks": "01",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Classify the maxima-minima of the function:",
+          "displayMath": "f(x) = \\frac{1}{6}x^6 - 12x^5 + 36x^4 + 6",
+          "marks": "06",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "If $u = \\ln\\sqrt{(x^2 + y^2 + z^2)}$, then express",
+          "displayMath": "(x^2 + y^2 + z^2)\\left(\\frac{\\partial^2 u}{\\partial x^2} + \\frac{\\partial^2 u}{\\partial y^2} + \\frac{\\partial^2 u}{\\partial z^2}\\right) = 1.",
+          "marks": "04",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Explain Euler's theorem. Also using it express $x\\frac{\\partial u}{\\partial x} + y\\frac{\\partial u}{\\partial y} = \\frac{1}{4}\\sin 2u$, when $u = \\tan^{-1}\\left(\\frac{x+y}{\\sqrt{x}+\\sqrt{y}}\\right)$.",
+          "displayMath": null,
+          "marks": "04",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Solve the following integrals:",
+          "displayMath": "i. \\int \\cos x \\cos 4x \\cos 5x \\, dx \\\\ ii. \\int \\frac{\\tan x \\sec^2 x}{a^2 + b^2 \\tan^2 x} \\, dx \\\\ iii. \\int (\\sin^{-1} x)^2 \\, dx \\\\ iv. \\int_0^\\pi \\frac{dx}{2 + \\cos x}",
+          "marks": "2.5x4=10",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Examine the area of the circle: $x^2 + y^2 = 16$.",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Using Gamma-Beta function analyze the followings:",
+          "displayMath": "i. \\int_0^1 x^5 (1 - x)^3 \\, dx \\\\ ii. \\int_0^\\pi \\sin^2 x \\cos^6 x \\, dx",
+          "marks": "2x5=10",
+          "clo": "CLO-3 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

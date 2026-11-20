@@ -1,0 +1,72 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Agriculture Sciences",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Midterm Examination-Fall 2026",
+    "courseCode": "0851-1103",
+    "courseTitle": "Farm Power and Machinery",
+    "sectionsAndTeachers": "Level and Term: L1, T2 | Section: A, B, C, D | Course Teacher Initials: DWA-KI",
+    "time": "1 hour 30 Mins",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": "Splitting any answer is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "List the major farm machinery and implements used at each stage of rice production, along with the major challenges of farm mechanization in Bangladesh and their potential solutions.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO1, PLO1 C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Describe the importance of a flywheel. Illustrate the working principle of a tractor engine.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO2, PLO2 C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "A double-cylinder, four-stroke engine operates a combine harvester for rice harvesting. The cylinder bore is $16\\text{ cm}$, the stroke-to-bore ratio is $1.1:1$, the crankshaft speed is $1,000\\text{ rpm}$, and the clearance volume is $220\\text{ cc}$. Calculate the engine displacement volume, piston speed, compression ratio, and firing interval. Does this engine have a spark plug? If yes or no, why?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO2, PLO2 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Apply appropriate troubleshooting and maintenance procedures to address the tractor engine's overheating, excessive fuel consumption, black smoke emission, and starting difficulties.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO2, PLO2 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "Analyze why multicylinder engines require a smaller flywheel. Differentiate between petrol and diesel engines.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO2, PLO2 C4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

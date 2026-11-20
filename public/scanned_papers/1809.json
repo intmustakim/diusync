@@ -1,0 +1,62 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Class test: 02",
+    "courseCode": "Circuit II",
+    "courseTitle": "Electrical and Electronics Engineering",
+    "sectionsAndTeachers": "L1T2 (Sec: A, B, C, D, E & F)",
+    "time": "N/A",
+    "marks": "N/A",
+    "answerAll": "N/A",
+    "instructions": "Date: 25.10.26"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1",
+          "subNum": null,
+          "text": "For the following circuit: $V_R = 90V$, $V_L = 220V$ and $V_C = 120V$, verify the KVL.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Circuit diagram showing a voltage source 100∠0° connected in series with a resistor (Vx), inductor (Vl), and capacitor (Vc)."
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "a",
+          "text": "Find $V_1$ using voltage divider rule",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Circuit diagram with a voltage source V=100∠0° in series with a resistor (2+j8) and a parallel combination of (6-j8) and (4+j3)."
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "b",
+          "text": "Find $I_o$ using current divider rule.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Circuit diagram with a voltage source V=100∠0° in series with a resistor (2+j8) and a parallel combination of (6-j8) and (4+j3)."
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": null,
+          "text": "For the following circuit: Find $I_1$, if $I_o = 0$.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Bridge circuit diagram with a voltage source V=20∠0° and branches containing impedances j4, -j3, 5+j5, 5-j4, and 4."
+        }
+      ]
+    }
+  ]
+}

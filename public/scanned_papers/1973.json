@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Agriculture Sciences",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Midterm Examination-Fall 2026",
+    "courseCode": "0813-2103",
+    "courseTitle": "Soil Science-I (Introductory Soil Science)",
+    "sectionsAndTeachers": "Level: L2, T1; Section: 253 (A, B & C); Course Teacher Initials: IHJ & DMI",
+    "time": "1 Hour 30 Minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": "Splitting any answer is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define soil and soil science.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "PLO1, CLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Enlist the major components of soil and briefly describe the components.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO1, CLO1, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Classify sedimentary rocks on the basis of nature of chief agents of transportation.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "PLO1, CLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Illustrate the rock cycle with a neat, labelled schematic diagram.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO1, CLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Define soil temperature with its importance.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "PLO1, CLO2, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Write briefly the factors affecting soil temperature.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO2, CLO2, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Enlist the name of 12 textural classes of soil.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "PLO1, CLO2, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Illustrate genesis of soil structure with significance.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO4, CLO2, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Develop a concept that shows the differences between particle and bulk density.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "PLO1, CLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "\"P.D. = 2B.D. when porosity value is 50%\" - explain with its importance.",
+          "displayMath": "$P.D. = 2B.D. \\text{ when porosity value is } 50\\%$",
+          "marks": "3",
+          "clo": "PLO2, CLO2, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

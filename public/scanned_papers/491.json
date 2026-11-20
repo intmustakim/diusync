@@ -1,0 +1,62 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Mid Term Examination, Fall-2025",
+    "courseCode": "BNS 101",
+    "courseTitle": "Bangladesh Studies",
+    "sectionsAndTeachers": "Batch: 46, Teachers: DEH, DMR, MAA, MSI",
+    "time": "1.30 Hours",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Explore the advantages and disadvantages of Bangladesh's geographical location considering the current geopolitical challenges in South Asia.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-1 L-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Anthropologists argue that \"Bangladeshi culture is in the face of extinction in the era of globalization\". Demonstrate your opinions on this argument.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-1 L-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Explain the challenges of Bangladesh foreign policy. What would you like to suggest to resolve the Rohingya crisis in this region?",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CLO-2 L-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Explore the various categories of fundamental rights mentioned in the constitution of Bangladesh.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-1 L-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

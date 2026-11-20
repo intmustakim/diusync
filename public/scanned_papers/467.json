@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Final Examination Summer 2025",
+    "courseCode": "GEB 0512-1205",
+    "courseTitle": "Animal Reproduction and Embryology",
+    "sectionsAndTeachers": "Section: 251 (A+B), Course Teacher Initial: KMH, Level and Term: L-1, T-2",
+    "time": "02 Hours",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": "Splitting any answer is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Discuss anestrus and cystic ovarian disease including their etiology, clinical signs, diagnosis and treatment.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO3, PLO1, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "State endometritis and metritis and mention their etiology, clinical signs, diagnosis and treatment.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO1, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Elaborate the reproductive disorders in male farm animals.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO3, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Show in tabular form the key measures of reproductive efficiency in farm animals.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO1, PLO2, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Define developmental biology and write its stages and applications.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO1, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Discuss the major areas within developmental biology including different techniques being used.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO5, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Explain the fundamental concepts of gene expression regulation during embryonic development.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO4, PLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Describe the process of cleavage, blastocyst formation and implantation.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO3, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Show in tabular form the seasonal reproduction patterns in farm animals.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO1, PLO2, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Discuss on spermatogenesis, oogenesis and the mechanism of fertilization in farm animals.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

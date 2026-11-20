@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Midterm Examination Spring 2026",
+    "courseCode": "0512-2105",
+    "courseTitle": "Animal Breeding",
+    "sectionsAndTeachers": "Level: L-2, T-1, Section: 251 (A+B), Course Teacher Initials: KMH, SBN",
+    "time": "1 Hour 30 Minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define animal breeding and discuss its application.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Why does domestication matter? Elaborate on the biological mechanisms involved and the impacts of domestication on animals.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO1, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Discuss the core functions and mechanisms of breed association. State the organizational structures of breed association worldwide.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Enlist the various selection methods used in farm animals and present a comparison.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO4, PLO1, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Define the terms inbreeding, outbreeding, crossbreeding, and grading up, and discuss their effects in animal breeding.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "What do you mean by breed? Explain the breed structure of Bangladeshi indigenous cattle and describe global breed patterns.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO6, PLO1, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Explain the chromosomal mechanisms of sex determination in farm animals.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Elaborate the concepts of sex-linked and sex-influenced traits in farm animals.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO1, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Demonstrate the guidelines for using biotechnology in the development of breeding programs, with reference to reproductive biotechnologies, gene editing & genetic modification, and associated ethical principles.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO6, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Illustrate the following short notes: (i) Freemartin (ii) Super-Sexes",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computing and Information System (CIS)",
+    "examTitle": "Final Exam, Spring-2025",
+    "courseCode": "CIS 133",
+    "courseTitle": "Website Development Essential",
+    "sectionsAndTeachers": "Batch 20: Section A, B",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "You need to answer all of the following question",
+    "instructions": "(The figure of the right margin indicates the marks)"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Construct the following form by using HTML and CSS.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO3",
+          "hasFigure": true,
+          "figureDescription": "A basic HTML form containing text inputs for Name (First Name, Last Name), radio buttons for 'Choose a drink', checkboxes for 'What ice cream do you like?', a dropdown for 'Select a school', a textarea for 'Please provide comments', and a submit button."
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Show the following output using HTML text formatting markup.\ni. My favorite book is \"The Great Gatsby\" by F. Scott Fitzgerald.\nii. The copyright notice appears as © 2025 All rights reserved.\niii. He said he would arrive at 10PM 9 PM instead.\niv. Warning: Do not turn off the system during the update.\nI really love learning web development!\nv. The chemical formula of an Acid is H$_2$SO$_4$.\nAlbert Einstein's famous equation is E = mc$^2$.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Explain the different types of CSS Selectors with necessary code examples.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Demonstrate the various methods of applying CSS to an HTML document. For each method, provide appropriate code examples.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Design the following output using the CSS position property.\nThe position Property\nThis heading is moved right according to its normal position",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Show the below output to use HTML markup\n1. Ordered list\nf. RAM\ng. ROM\nh. CPU\ni. Mouse\n2. Unordered list\no RAM\no ROM\no CPU\no Mouse",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Briefly explain WWW and web server.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Construct the following table by using HTML and internal CSS.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO4",
+          "hasFigure": true,
+          "figureDescription": "A table showing Purchased Equipment with columns for Item No., Item Image, Description, and Price/Shipping/Expanse."
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Design the following shape using CSS property.\n[NB: Border color: red, background color: cyan, border width: 2px]",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Four shapes: Hemisphere, Round Rectangle, Bullet, and Leaf."
+        },
+        {
+          "mainNum": "4",
+          "subNum": "c",
+          "text": "Build the layout using Bootstrap Grid System. Test for the responsiveness of the layout.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "A diagram showing Bootstrap Responsive Layout with three equal columns, 1:4:1 ratio columns, and unevenly divided columns."
+        }
+      ]
+    }
+  ]
+}

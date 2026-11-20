@@ -1,0 +1,137 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computing and Information System",
+    "examTitle": "Final Examination, Spring-2026",
+    "courseCode": "CIS115",
+    "courseTitle": "Structured Programming",
+    "sectionsAndTeachers": "Level: 1 Term: 1",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Explain the different types of data types in C with examples.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Outline the defining characteristics of low-level, middle-level, and high-level programming languages.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Define a C token and state all the fundamental types of tokens recognized by the compiler.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "Explain the difference between a keyword and an identifier with examples.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "e",
+          "text": "Compare the advantages of using an algorithm over a flowchart.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Write a C program utilizing a user-defined function to calculate and print the sum of all even digits of a positive integer entered by the user. for example, if the user inputs 4526, the program should calculate 4 + 2 + 6 and output 12.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Develop a C program that calculates the median of three integers entered by the user. Your program should produce output in the following format:\nSAMPLE OUTPUTS:\nEnter three numbers: 45 27 39\nMedian of 45, 27, and 39 is 39\nEnter three numbers: 67 145 44\nMedian of 67, 145, and 44 is 67\nEnter three numbers: 15 25 35\nMedian of 15, 25, and 35 is 25",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Trace the execution to determine how the variable m changes during each of the following independent C code fragments, and calculate its final integer value.\ni. int j = 2, k = 6, m = ++j + k--;\nii. int j = 2, k = 3, m = j + (1 > k - j);\niii. int i = 1, j = 1, m = ++i && --j;\niv. int j = 1, k = 6, m = --j ? --k : ++k;\nv. int i = 1, j = 3, m = (i < j) % j;",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Trace the following C programs and compute their exact final outputs.\n#include <stdio.h>\nint main() {\nint n = 10;\nint j = 10;\nfor (n = 7; n >= 1; n = n - 2) {\nfor (j = 0; j < n; j++)\nprintf(\"%d\", n - 1);\nprintf(\" C\\n\");\n}\nreturn 0;\n}\n\n#include <stdio.h>\nint main() {\nint x = 1, y = 2;\nswitch(x) {\ncase 1:\ny++;\ncase 2:\nif (y == 3) {\nx += 2;\nbreak;\n}\ncase 3:\ny += x;\n}\nprintf(\"x=%d, y=%d\", x, y);\nreturn 0;\n}",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Modify the following program to correctly find the maximum value in an array by fixing all of its errors. In your answer, you must identify the types of errors, write the corrected C code, and construct a flowchart representing your corrected logic.\n#include <stdio.h>\nint main() {\nint arr(4) = {10, 50, 20, 40};\nint max = 0;\nfor(int i = 1; i <= 4; i++) {\nif(arr[i] > max) {\nmax = arr[i];\n}\n}\nprintf(\"The max is %f\", max);\nreturn 0;\n}",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Construct a C program implementing a nested loop structure to produce the following number pattern.\n1 2 3 4 5\n1 2 3 4\n1 2 3\n1 2\n1",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

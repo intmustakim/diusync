@@ -1,0 +1,127 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Examination, Fall 2022",
+    "courseCode": "CSE313",
+    "courseTitle": "Computer Networks",
+    "sectionsAndTeachers": "N/A",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Distinguish between router & switch on the basis of how they send a packet to the desired receiver.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Analyze the effect of window size in Go-Back-N pipeline protocol.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Inspect with proper diagram if someone send datagram from A to B via R (Routing to another LAN).",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "\"ABC Computers\" has granted the block 19.12.180.0/12. The administrator wants to create 16 subnets. Identify the custom subnet mask, number of host addresses in each subnet, network and broadcast address of subnet 12.",
+          "displayMath": null,
+          "marks": "5.5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Suppose DIU CSE has four labs. Lab1 has 120 computers, Lab2 has 50 computers, Lab3 has 26 and lastly Lab4 has 48 computers. If the administrator has IP 192.168.11.0/21, Identify the Network Address, Broadcast Address, Usable IP range and subnet mask.",
+          "displayMath": null,
+          "marks": "7.5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Demonstrate with figure the passive and active scanning procedure based on 802.11 LAN architecture",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "File Transfer Protocol (FTP) is used for transforming a file to/from remote host in a client-server mode through port number 21 using TCP. Illustrate the server operation when receiving a client transfer command and what happens after transferring one file.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Formulate a new polygon by applying clipping operation using Weiler-Atherton Algorithm. Show the whole procedure using anticlockwise direction only in Figure 3 where ABCDEFGHIJ is subject polygon.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "Figure 3: A star-shaped polygon labeled ABCDEFGHIJ intersecting with a larger polygon."
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "Construct the transformed polygon from the following Figure 4.\n- Rotate the points (*) degree along Y-axis.\n- Shear the points $Sh_x = (**)$ units.\n* Last two digit of your ID (Ex. 181-15-2534, then it will be 34 degree)\n** Second last digit from your ID's last portion (Ex. 172-15-2534, then it will be (-3) units)",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CO2",
+          "hasFigure": true,
+          "figureDescription": "Figure 4: A triangle labeled ABC on a Cartesian grid."
+        },
+        {
+          "mainNum": "6",
+          "subNum": null,
+          "text": "Construct a circle by using Mid-Point Circle Algorithm where radius is 16 and center is (2nd last digit of your ID, last digit of your ID).",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

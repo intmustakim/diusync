@@ -1,0 +1,77 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination - Summer 2025",
+    "courseCode": "SE 121",
+    "courseTitle": "Structured Programming",
+    "sectionsAndTeachers": "Sections & Teachers: All (MAK, ZNM, MR, JIC, SCS, AHZ, KFH, AF)",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Interpret the output of the program and explain the change of values in each steps.\n#include <stdio.h>\nint main() {\nint a=10, b=5,c,d;\nc = a++;\nd = --b;\nb = --c;\nprintf(\"%d\\n\", a);\nprintf(\"%d\\n\", b);\nprintf(\"%d\\n\", c);\nprintf(\"%d\\n\", d);\nreturn 0;\n}",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Rewrite both programs in a correct and compilable form.\ni)\n#include<stdio.h>\nInclude <math.h>\nint main {}(\nDOUBLE X;\nX = 8.5;\nY = pow(x);\nprintf(\"%f %f\\n\",X,Y);\nreturn 0;\n)\nii)\n#include <stdio.h>\n#define PI 3.14\nint main(){\nint length=10, width = = 5;\nfloat area;\narea = length x width;\nprintf(\"The area of rectangle is: %c\\n\", area);\nreturn 0;\n}",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Suppose you are a passionate developer and you have told to design a simple restaurant recommendation system that suggests dishes based on the time of day as follows:\n• If the time is between 6 AM and 11 AM - Recommendation is \"Pancakes and Coffee\"\n• If the time is between 12 PM and 3 PM - Recommendation is \"Chicken Salad\"\n• If the time is between 4 PM and 6 PM - Recommendation is \"Samosa and Chai\"\n• If the time is between 7 PM and 10 PM - Recommendation is \"Grilled Steak\"\nSolve this logic by writing a program using the C programming language.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Suppose you are tasked to construct a C program that uses a switch-case to calculate the area of a shape based on user choice: 1 = Circle, 2 = Square, 3 = Rectangle. The program should input the required dimensions and display the area. Handle invalid choices properly.\nSample Input: Enter Choice: 1, Enter Radius: 4; Enter Choice: 2, Enter One Side: 4; Enter Choice: 3, Enter Length: 4, Enter Width: 3\nSample Output: Area of Circle: 50.265; Area of Square: 16; Area of Rectangle: 12",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "You're helping a friend build a quirky mobile app called \"Number Mirror\" that shows how numbers would look if they were reflected in a magical mirror. As the backend developer, your task is to write a program that takes any positive integer as input and reverses its digits using only a loop. This reversed version is what the mirror would display. Construct a C program for the logic of the app.\nSample Input: Enter a number: 7081\nSample Output: Mirror image: 1807",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

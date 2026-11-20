@@ -1,0 +1,87 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Spring 2024",
+    "courseCode": "SE222",
+    "courseTitle": "Computer Architecture",
+    "sectionsAndTeachers": "Sections & Teachers: FBR, KBB, NJM, SS, SUP",
+    "time": "1 Hour 30 Mins",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "A 400-MHz processor was used to execute a benchmark program with the following instruction mix and clock cycle counts. Identify the effective CPI, MIPS rate from the table to execute program delivery.",
+          "displayMath": "\\begin{array}{|l|c|c|} \\hline \\text{Instruction Type} & \\text{CPI} & \\text{Instruction Mix} \\\\ \\hline \\text{Arithmetic and Logic} & 1 & 60\\% \\\\ \\hline \\text{Load/Store with cache hit} & 2 & 18\\% \\\\ \\hline \\text{Branch} & 4 & 12\\% \\\\ \\hline \\text{Memory reference with the cache miss} & 8 & 10\\% \\\\ \\hline \\end{array}",
+          "marks": "5",
+          "clo": "CLO-1 Level-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Assume that your processor is working with 6 I/O devices which are a keyboard, a portable disk, a pen drive, a headphone, a mouse, an audio system and a DVD - ROM with the priorities of 1, 2, 3, 4, 5, 6 and 7 in sequence. Label the multiple interrupt handling with proper diagrams using the following cases. NB: Each task is continuous and can only be finished after handling the interrupts according to their respective priorities. Cases: i. Processor first received a signal from pen drive at time t=13 unit ii. Then received another signal from the headphone at time t=14 unit iii. After that received the 3rd signal from the mouse at time t= 15 units. iv. Next Processor received the 4th signal from the portable disk at time t= 16 units. v. After the processor received the 5th signal from the audio at time = 17 units. vi. Next processor received the 6th signal from the keyboard at time = 19 unit vii. Finally, processor received the last signal from the DVD - ROM at time = 21 unit",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-1 Level-1",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Find the Hypothetical Processor Instructions from the generated figure.",
+          "displayMath": "\\begin{array}{|l|l|} \\hline \\text{Memory} & \\\\ \\hline 400 & 13501 \\\\ \\hline 401 & 23502 \\\\ \\hline 402 & 63503 \\\\ \\hline 403 & 53503 \\\\ \\hline 404 & 43503 \\\\ \\hline & \\\\ \\hline 3501 & 005 \\\\ \\hline 3502 & 003 \\\\ \\hline 3503 & 002 \\\\ \\hline \\end{array} \\quad \\begin{aligned} &\\text{Here,} \\\\ &0001 = \\text{Load AC from memory} \\\\ &0010 = \\text{Add to AC from memory} \\\\ &0100 = \\text{Multiply to AC from memory} \\\\ &0101 = \\text{Store AC to memory} \\\\ &0110 = \\text{Divide to AC from memory} \\end{aligned}",
+          "marks": "5",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Classify and briefly derive the main structural components of a GP processor",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Demonstrate the logical and physical cache diagram with explanations.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Show the diagram of a typical Cache Read Operation.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

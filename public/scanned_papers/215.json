@@ -1,0 +1,62 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": "Department of Accounting",
+    "examTitle": "Final Exam, Spring 2026",
+    "courseCode": "0413-101",
+    "courseTitle": "Introduction to Business",
+    "sectionsAndTeachers": "Section: 05-A, Teachers' Initial: MY",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer all of the following questions.",
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Define business by incorporating different scholarly perspectives and explain its essential characteristics in detail. Discuss how business activities contribute to the standard of living of a country.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO-1, Level-1 & 6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "A multinational company operating in a highly competitive market has recently faced criticism for environmental pollution, unfair employee treatment, and misleading product information. As competition increases, the company is under pressure to maintain profitability while addressing these concerns. In this context, explain the concept of Corporate Social Responsibility (CSR). Apply it to analyze the responsibilities of businesses toward customers, employees, and the environment in today's competitive business environment.",
+          "displayMath": null,
+          "marks": "12",
+          "clo": "CLO 2, Level 2, 3 & 4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Analyze different leadership styles, including autocratic, democratic, and free-rein leadership. Explain why managers must adapt their leadership style based on the situation, employee experience, and organizational needs.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CLO 3, Level 2, 4 & 5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Analyze the differences between social business and traditional business in terms of objectives, profit distribution, and performance measurement. Support your answer with relevant examples.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CLO 3, Level 2, 4 & 5",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

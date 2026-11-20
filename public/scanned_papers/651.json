@@ -1,0 +1,32 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Quiz 2, Summer 2026 (Set C)",
+    "courseCode": "SE333",
+    "courseTitle": "Artificial Intelligence",
+    "sectionsAndTeachers": "Section: 41, Instructor: TBH",
+    "time": "35 Minutes",
+    "marks": "15",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Apply A* search and Greedy Best First Search on the given graph to find the optimal path and the cost of the optimal path. The values around the nodes represent the heuristic values for each node.",
+          "displayMath": null,
+          "marks": "15",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "A graph showing nodes S1, S2, S3, S4, S5, S6, W1, W2, W3, W4, W5, E1, E2, E3, E4, E5, E6 with edge weights and heuristic values in brackets."
+        }
+      ]
+    }
+  ]
+}

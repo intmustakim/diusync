@@ -1,0 +1,137 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Spring 2024",
+    "courseCode": "GE 235",
+    "courseTitle": "Principles of Accounting, Business & Economics",
+    "sectionsAndTeachers": "Sections & Teachers: All",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Mishel Company started operation at April 1, 2017. The trial balance columns of the work sheet of the company are as under: [Table: Mishel Company Work Sheet, June 30, 2017. Trial Balance: A/c No. 101 Cash (Dr 9,000), 102 Owner's capital (Cr 11,500), 103 Equipment (Dr 7,000), 104 Supplies (Dr 2,000), 105 Accounts payable (Cr 3,000), 106 Prepaid Insurance (Dr 1,200), 107 Service revenues (Cr 7,500), 108 Salary expense (Dr 1,500), 109 Accounts Receivable (Dr 2,500), 110 Gasoline expense (Dr 200), 111 Owner's drawing (Dr 1,100), 112 Unearned service revenues (Cr 2,500). Total (Dr 24,500, Cr 24,500)]. Other data to be considered: i. Services performed but unbilled Taka 500. ii. Depreciation on Equipment is Taka 300 per month. iii. One-third of the pre-paid insurance expired during the period. iv. An inventory count shows Taka 250 of unused supplies at June 30. v. Accrued but unpaid employee salaries were Taka 600 at June 30. Required: Analyze the given data and complete the work sheet.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CLO-2 Level-4,2",
+          "hasFigure": true,
+          "figureDescription": "Trial balance table for Mishel Company"
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Explain the classification of adjusting journal entries.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Mr. Tapan started his own delivery service, Tapan Deliveries on June 1, 2016. Following transactions occurred in his business during the month of June 2016: June 1: Mr. Tapan invested Tk. 100,000 cash in the business. June 2: Purchased a used van for deliveries for Tk. 12,000. Paid Tk. 2,000 cash and signed a note payable for the remaining balance. June 3: Paid Tk. 500 for office rent of the month. June 5: Performed Tk. 4,400 of services on account. June 9: Withdrew Tk. 200 cash for personal use. June 12: Purchased supplies for Tk. 150 on account. June 15: Received a cash payment of Tk. 1,250 for services provided on June 5. June 30: Made cash payment Tk. 500 on the note payable. Instruction: Analyze the effect of the above transactions on the accounting equation.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO-1 Level-4,3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Prepare an Income Statement for the month to interpret the performance of the organization.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Mr. Ahmed opened his service business \"Ahmed Servicing\" on First January 2017. During January, the following transactions were completed in his business: Jan 1: Mr. Ahmed invested $10,000 cash in the business. Jan 3: Purchased equipment for $6,000, paying $3,000 cash and balance on account. Jan 7: Paid $1,200 cash for a one year insurance policy effective from January 1. Jan 10: Services provided for $12,000. One-third received cash now and remaining on account. Jan 15: Paid $2,000 for the equipment purchased on January 3, 2017. Jan 20: A cash payment of $2,500 was made for employee salaries. Jan 25: Received $1,000 from customer billed on January 10. Jan 30: Withdrew $600 for personal purpose. Instruction: Identify the transactions from the above statements and journalize the transactions in the general journal.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-1 Level-4,2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "The balances of some selected accounts of Hasina Trading include Cash 25,000; Supplies 4,800; Prepaid Insurance 7,200; Land 1,10,000; Building 75,000; Unearned Revenues 10,000; Note payable 50,000; Accounts Payable 40,000; Capital 90,000; Owner's drawings 5,000; Service revenue 70,000; Rent expense 5,600; Prepaid Salaries 20,000 and Utility expense 7,400. Instruction: Classify the debit and credit of the balances and prepare a trial balance on 31 December 2023.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "How would you like to define business? Briefly explain the life cycle of a business organization.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-3 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Discuss the main disadvantages of a partnership firm.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "What do you mean by macroeconomics and microeconomics? Explain the factors of production.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-4 Level-2,4,2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Define law of demand. Identify the factors cause the demand curve to shift.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "c",
+          "text": "How would you explain the market equilibrium? Briefly explain any three factors that determine the market supply of different commodities.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

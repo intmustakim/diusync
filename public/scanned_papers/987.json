@@ -1,0 +1,297 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science and Information Technology (FSIT)",
+    "department": "Department of Computer Science and Engineering",
+    "examTitle": "Final Examination, Semester: Summer-2019",
+    "courseCode": "STA133",
+    "courseTitle": "Statistics and Probability",
+    "sectionsAndTeachers": "Course Teacher: ALL",
+    "time": "90 minutes",
+    "marks": "40",
+    "answerAll": "Answer any three (03) of the following questions including question #1",
+    "instructions": "The figures in the right margin indicate the full marks."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "The success of a shopping center can be represented as a function of the distance (in miles) from the center of the population and the number of clients (in hundreds of people) who will visit. The data is given in the table below:",
+          "displayMath": "\\begin{array}{|l|c|c|c|c|c|c|} \\hline \\text{No. of Customer} & 8 & 7 & 6 & 4 & 2 & 1 \\\\ \\hline \\text{Distance} & 15 & 19 & 25 & 23 & 34 & 40 \\\\ \\hline \\end{array}",
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a.i",
+          "text": "Determine coefficient of determination and interpret the result.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a.ii",
+          "text": "Construct the estimated regression model and explain the regression parameters.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a.iii",
+          "text": "Calculate expected no. of customer when distance is 23.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a.iv",
+          "text": "Draw and explain scatter diagram as well as regression line based on above data.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "From a survey involving 1000 people in a certain city, it was found that 500 people had tried a certain brand of diet cola, 600 had tried a certain brand of regular cola, and 100 had NOT tried any types of cola. (i) Draw venn diagram. If a resident of the city is selected at random. What is the probability that the resident has tried (ii) Diet cola but not regular cola? (iii) Only one cola? (iv) At least one type of cola?",
+          "displayMath": null,
+          "marks": "1x4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b.v",
+          "text": "It is known that the resident has tried diet cola, what is the probability that the resident has tried regular cola?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Advertising expenses are a significant component of the cost of goods sold. Listed below is a frequency distribution showing the advertising expenditures 74 software manufacturing companies located in the USA. Calculate coefficient of skewness and interpret it",
+          "displayMath": "\\begin{array}{|l|c|c|c|c|c|c|c|c|} \\hline \\text{Number of Companies} & 5 & 4 & 14 & 17 & 9 & 6 & 12 & 7 \\\\ \\hline \\end{array}",
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "The index number of prices of cotton and coal shares in 2019 were under-",
+          "displayMath": "\\begin{array}{|l|c|c|c|c|} \\hline \\text{Cotton} & 88 & 78 & 73 & 64 \\\\ \\hline \\text{Coal} & 31 & 30 & 30 & 29 \\\\ \\hline \\end{array} \\text{Which of the share you consider more consistent?}",
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "The total automobile sales (millions of dollars) in the United States for the last 10 years are listed below. 7, 17, 22, 12, 25, 30, 19, 10, 28, 23. Compute the $3^{rd}$ quartile ($Q_3$), $2^{nd}$ deciles ($D_2$) and $89^{th}$ percentiles ($P_{89}$).",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "The speed with which utility companies can resolve problems is very important. GTC, the Georgetown Telephone Company, reports it can resolve customer problems the same day they are reported in 70 percent of the cases. Suppose the 15 cases reported today are representative of all complaints.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b.i",
+          "text": "How many of the problems would you expect to be resolved today? What is the standard deviation?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b.ii",
+          "text": "What is the probability 10 of the problems can be resolved today?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b.iii",
+          "text": "What is the probability 10 or 11 of the problems can be resolved today?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "b.iv",
+          "text": "What is the probability more than 10 of the problems can be resolved today?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "A study by the National Park Service revealed that 50 percent of vacationers going to the Rocky Mountain region visit Yellowstone Park, 40 percent visit the Tetons, and 35 percent visit both.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a.i",
+          "text": "Are the events mutually exclusive or not? Explain.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a.ii",
+          "text": "What is the probability a vacationer will visit at least one of these attractions?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b.i",
+          "text": "What are the difference between correlation and regression?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b.ii",
+          "text": "What are the relation between correlation and regression?",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b.iii",
+          "text": "Explain the laws of probability.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Define sample space. A coin throws four times. Write down the sample space.",
+          "displayMath": null,
+          "marks": "1+2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "An internal study by the Technology Services department at Lahey Electronics revealed Company employees receive an average of two emails per hour. Assume the arrival of these emails is approximated by the Poisson distribution.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b.i",
+          "text": "What is the probability Linda Lahey, company president, received exactly 1 email between 4 P.M. and 5 P.M. yesterday?",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b.ii",
+          "text": "What is the probability she received at least 1, email during the period?",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b.iii",
+          "text": "What is the probability she did not receive any emails during the period?",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b.iv",
+          "text": "What is the probability she received 5 or more emails during the period?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

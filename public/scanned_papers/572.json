@@ -1,0 +1,127 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computing and Information System",
+    "examTitle": "Final Examination, Spring-2026",
+    "courseCode": "CIS-216",
+    "courseTitle": "OBJECT ORIENTED PROGRAMMING",
+    "sectionsAndTeachers": "Level: 2 Term: 1",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "The CEO asks, \"Why should we spend money shifting from procedural to OOP?\" Explain the evolution of modular programming into OOP. Give two specific reasons why OOP is vastly superior for managing a massive E-Commerce platform.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "L2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "To prove your point, explain how you will use the four pillars of OOP (Encapsulation, Inheritance, Polymorphism, Abstraction) in the new system. Provide one brief example of how each pillar will be applied to the E-Commerce platform (e.g., What data will be encapsulated? Who inherits from whom?).",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "L3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "You need to establish the blueprint for these payments. Differentiate between an Interface and an Abstract Class. Explain to your junior developers what \"100% abstraction\" means in Java, and state the rules regarding constructors for both Interfaces and Abstract Classes.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "L3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Write a brief Java code snippet demonstrating Polymorphism (Method Overriding) for this feature. Create an interface named Payment with an abstract method processPayment(), and implement it in a PayPal subclass.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "L3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "To fix the speed issue, you decide to implement Threads. Explain what a Thread is and outline its Life Cycle. Why will using threads help NextGen Tech survive the Black Friday traffic?",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "L4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "To fix the crashing issue, write a Java code snippet using the Collection Framework (e.g., an ArrayList) to store incoming OrderIDs. Wrap your collection logic in an Exception Handling block (try, catch, finally) to safely catch a potential IndexOutOfBoundsException caused by corrupted data. In the comments of your code, briefly explain the difference between the throw and throws keywords.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "L4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Explain the purpose of a UML Diagram. Why is it a necessary step before typing code?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "L2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Draw a Class Diagram for this new delivery feature. You must include at least three interacting classes. For each class, list at least two properties (variables) and two methods, and indicate the relationships between the classes.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "L5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Spring Boot requires a strict layered architecture to keep the code organized. Describe the specific roles of the Model class, Repository layer, Service class, and Controller layer in managing the new \"Seller Product Data.\"",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "L4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Explain how the Controller handles incoming network requests. Differentiate between the @GetMapping and @PostMapping annotations. Provide a simple 2-line code example showing how to use one of these annotations to fetch or save a product in your controller.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "L4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

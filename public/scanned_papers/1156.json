@@ -1,0 +1,147 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Examination, Fall 2025",
+    "courseCode": "CSE 445",
+    "courseTitle": "Natural Language Processing",
+    "sectionsAndTeachers": "Level: 3 Term: 2 Batch: 63",
+    "time": "02:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "A company wants to build an AI model that analyzes a sequence of daily customer interactions to predict whether a customer will remain satisfied by the end of the week. Each day's interaction affects the next. Earlier negative or positive events continue to influence the customer's mood even after several days. The company initially used a simple neural network (treating each day independently), but it failed because it couldn't remember past interactions.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "i",
+          "text": "Identify what type of model should be used for such sequential, memory-dependent data. Explain the complete computational flow of a sequence-processing neural architecture that maintains hidden internal states across multiple time steps. Describe how information is propagated through time and how weight sharing enables consistent processing of sequential inputs.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "ii",
+          "text": "For the same architecture, predict why earlier designs struggle with capturing long-term dependencies? Give a clear explanation of the gradient behavior that leads to this difficulty during training.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Given values for that network:\n$X1 = 0.6$\n$X2 = 0.3$\n$X1H1 = W1 = 0.5$\n$X1H2 = W2 = 0.4$\n$X2H2 = W3 = 0.3$\n$X2H3 = W4 = 0.6$\n$H1H4 = W5 = 0.7$\n$H2H4 = W6 = 0.5$\n$H3H4 = W7 = 0.4$\n$H4Y = W8 = 0.9$\nTarget value = 1\n$\\eta = 0.1$\nSample size = 3",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO4",
+          "hasFigure": true,
+          "figureDescription": "Fig. 01: Neural Network"
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Illustrate the network with weights and apply forward pass to the network.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Calculate the total error and show how to improve the gap between predicted value and target value with sufficient proof.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Student X is studying Teacher Y's behavior. Each day, Teacher Y either brings a drink (D) or no drink (N). The actual weather (Cold or Hot) is hidden. Student X builds the following Hidden Markov Model:\nInitial state distribution: $(Cold \\quad Hot) = (0.45 \\quad 0.55)$\nRow = current state and Column = next state",
+          "displayMath": "Table 1: Transition matrix\n\\begin{tabular}{|c|c|c|}\n\\hline\n& Cold & Hot \\\\\n\\hline\nCold & 0.70 & 0.30 \\\\\n\\hline\nHot & 0.25 & 0.75 \\\\\n\\hline\n\\end{tabular}\n\nTable 2: Emission matrix\n\\begin{tabular}{|c|c|c|}\n\\hline\n& N & D \\\\\n\\hline\nCold & 0.80 & 0.20 \\\\\n\\hline\nHot & 0.30 & 0.70 \\\\\n\\hline\n\\end{tabular}",
+          "marks": null,
+          "clo": "CO5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "i",
+          "text": "Using the initial state, what is the probability that the first day was hot?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "ii",
+          "text": "Using the emission matrix, what is the probability that Teacher Y shows up without a drink on a hot day, and the probability that Teacher Y shows up with a drink on a cold day, which of these two probabilities is higher?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "iii",
+          "text": "For toal 11 observations $[\\pi Cold = 5/11 \\text{ and } \\pi HOT = 5/11]$, compute the probability of observing N on day 1 and transitioning from Cold on day 1 to Hot on day 2.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "i. Discuss LLMs by describing their definition, core architectural components with a neat diagram, and discuss the roles of attention mechanisms, and give two clear examples to support your explanation.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "ii",
+          "text": "What is self-attention in a Transformer model, and why is it important for understanding relationships between words in a sentence?",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

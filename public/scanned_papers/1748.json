@@ -1,0 +1,42 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Midterm Examination",
+    "courseCode": "CSE221",
+    "courseTitle": "Desktop and Web Programming",
+    "sectionsAndTeachers": "Level: 2 Term: 1",
+    "time": "1:30 Hrs",
+    "marks": "15",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Novell Services Login\nUsername: [ ]\nPassword: [ ]\nCity of Employment: [ ]\nWeb server: [ Choose a server v ]\n\nPlease specify your role:\n( ) Admin\n( ) Engineer\n( ) Manager\n( ) Guest\n\nSingle Sign-on to the following:\n[ ] Mail\n[ ] Payroll\n[ ] Self-service\n\n[ Login ] [ Reset ]\n\nWrite down the HTML code for this form.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "A form titled 'Novell Services Login' containing text inputs, a dropdown, radio buttons, checkboxes, and two buttons."
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "New Employers working Experience\n| Name | Job | Working Experience |\n| --- | --- | --- |\n| John | Software Engineer | 5 Years |\n| Ale | Senior Web developer | 2 Year |\n| Kanti | Web Designer | 2 years |\n| Jack | Junior Tech Writer | 6 Months |",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "A table titled 'New Employers working Experience' with four rows of data."
+        }
+      ]
+    }
+  ]
+}

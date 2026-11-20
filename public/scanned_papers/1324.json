@@ -1,0 +1,57 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": null,
+    "examTitle": "Quiz 2",
+    "courseCode": "CSE315",
+    "courseTitle": "Software Engineering",
+    "sectionsAndTeachers": "Fall 2025",
+    "time": "30 minutes",
+    "marks": null,
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Scenario",
+          "subNum": null,
+          "text": "The company AmarGari operates an online platform for booking rental cars. Users create accounts containing personal details and login credentials; some users act as customers who request bookings, while others are employees who review and approve or decline them. Cars are kept in fleets belonging to different branches across the city and are relocated between branches depending on seasonal demand, although these transfers are handled outside the booking system itself. Each booking is made by a single customer for one car within a specified date range, and only approved bookings can proceed to payment. Customers may receive promotional emails or mobile notifications reminding them of upcoming bookings, but these communications are sent by an external marketing service not modelled by the system. Once payment is successful, the system automatically generates an invoice for the booking and sends it to the customer.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Draw a BPMN diagram for the process of handling a booking from customer request to invoice generation based on the scenario above.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Draw a UML class diagram for the system described above.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

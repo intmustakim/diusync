@@ -1,0 +1,177 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Examination, Spring 2026",
+    "courseCode": "CSE 311",
+    "courseTitle": "Database Management System",
+    "sectionsAndTeachers": "Level: 3 Term: 1 Batch: 66",
+    "time": "02:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Apply the principles of database normalization and transform the following relation to 3NF systematically showing the functional dependencies in each subsequent conversion step.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO1",
+          "hasFigure": true,
+          "figureDescription": "Table 1: Pet Hospital Data"
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "A hospital has branches in different cities and wants doctors in each branch to access patient records quickly, even if one server becomes unavailable. Explain why a distributed database would be more suitable than a centralized database in this case. In your answer, distinguish how fragmentation and replication would help the hospital, and mention one possible challenge of using such a system.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "You are designing a payroll system with the following schemas:\n- Employees(emp_id, name, dept_id, salary),\n- Departments(dept_id, dept_name, budget),\n- SalaryAudit(log_id, emp_id, old_salary, new_salary, updated_at).\nBased on this schema construct the following Stored Procedure and Trigger.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "A stored procedure UpdateDepartmentsSalaries(dept_id, percentage) that increases the salary of all employees in a given department by the specified percentage.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "An appropriate trigger on Employees such that, when the procedure is executed, the old and new salary values are logged in the SalaryAudit table along with other entries as mentioned in the schema.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Consider the following schema to construct the queries below. Primary keys are boldfaced and foreign keys are italicised.\n- Users(user_id (PK), user_name, email)\n- Genres(genre_id (PK), genre_name)\n- Movies(movie_id (PK), movie_title, release_year, genre_id (FK -> Genres.genre_id))\n- Subscriptions(subscription_id (PK), plan_name, start_date, end_date, user_id (FK -> Users.user_id))\n- WatchHistory(user_id (PK, FK -> Users.user_id), movie_id (PK, FK -> Movies.movie_id), watch_date, watch_time)\n- Ratings(user_id (PK, FK -> Users.user_id), movie_id (PK, FK -> Movies.movie_id), rating)",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Write an SQL query to display movie titles along with their genre names.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Write an SQL query to display user names along with their subscription plan names, including users who do not have any subscription.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "Write an SQL query to display user names, movie titles, and ratings given by users, including users who have not rated any movie.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "d",
+          "text": "Write an SQL query to find users who have watched ALL movies of the 'Action' genre.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "e",
+          "text": "Write an SQL query to find the movie(s) with the highest average rating, considering only movies that have at least 5 ratings.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Consider a University database with five tables:\n- Students (student id, name, email, phone, address, dept id),\n- Instructors (instructor id, name, dept id),\n- Courses (course id, course name, instructor id, dept id, credits),\n- Enrollments (enrollment id, student id, course id, semester), and\n- Grades (grade id, enrollment id, letter grade, numeric grade).",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Analyze how database views and access control mechanisms can be used to support different user roles (student, instructor, and department head) while protecting sensitive information.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Examine how improper privilege assignment on base tables could lead to security risks, and suggest how GRANT/REVOKE or role-based access control can mitigate these issues.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "c",
+          "text": "Analyze a transaction scenario where a student is enrolled in two courses with corresponding grade entries. Discuss how the use of transactions and savepoints can handle partial failures while maintaining data consistency, and explain the implications for both reliability and security.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Fall 2026",
+    "courseCode": "SE 235",
+    "courseTitle": "Desktop and Web Programming",
+    "sectionsAndTeachers": "Sections & Teachers: 44 { A,B,C(AK), D,E(TT), F,G( PS), H,I(ZNM), J(AHR)}",
+    "time": "1 Hour 30 Mins",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "The Data Science Club is organizing Data Summit 2027 and wants to develop an online registration system. Add a webpage that fulfills the following requirements:\n• Add a registration form with name, email and phone fields using suitable input types, placeholders and mandatory validation.\n• Use fieldset and legend to separately group personal details (name, email, phone) and registration choices (participant type, interests, session).\n• Include radio buttons for participant type, checkboxes for areas of interest and a dropdown menu for session selection.\n• Add a summit banner image, and a promotional video with playback controls.\n• Include a registration submit button and a reset button.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-01 Level-02",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Now the club wants to improve the appearance of the Data Summit 2027 registration webpage. Express the following styling requirements using CSS code.\n• Set the webpage background color to light blue and the default font to Arial.\n• Style all fieldset elements with a solid blue border, 10px padding and 15px margin.\n• Style the submit button with a green background, white text and rounded corners.\n• Change the submit button's background color to green when the mouse pointer hovers over it.\n• Style all input fields with 8px padding, a 1px solid gray border, and a width of 250px",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-01 Level-02",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "The Data Science Club is adding a dynamic announcement section to the Data Summit 2027 webpage. The page contains the following HTML:\n<h1 id=\"heading\">Welcome to Data Summit 2027</h1>\n<p class=\"description\">Join the Data Science Club </p>\n<button id=\"changeTextButton\">Show Latest Update</button>\n<div class=\"container\">\n<h2 class=\"title\">Event Highlights</h2>\n<p>Keynote talks by industry experts</p>\n<h2 class=\"title\">Session Schedule</h2>\n<p>Workshops run from 10:00 AM to 4:00 PM.</p>\n<a href=\"https://datasummit2027.com\">Visit Summit Website</a>\n</div>",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO-2 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Explain the difference between an HTTP GET request and an HTTP POST request.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Clarify what the DOM is and describe how EventListener() allows the Data Summit 2027 page to update itself when a participant clicks the \"Show Latest Update\" button without reloading the page.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Translate the following requirements into JavaScript code. When the \"Show Latest Update\" button is clicked, the first heading should change to \"Data Summit 2027 Registration Open!\". The second heading should change to \"Updated Session Schedule\" and the link's href should change to https://datasummit2027.com/register.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

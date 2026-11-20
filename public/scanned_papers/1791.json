@@ -1,0 +1,207 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Information Technology & Management",
+    "examTitle": "Mid-Term Examination, Spring 2024",
+    "courseCode": "STA 101",
+    "courseTitle": "Statistics I",
+    "sectionsAndTeachers": "Sections & Teachers: All",
+    "time": "2.0 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Explain the difference between marginal probability, joint probability, and conditional probability using a real-life example, such as student performance and attendance.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Compare the mean, median, and mode of the following data 10, 18, 12, 11, 12, 14, 13.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Discuss simple and multiple regression with example. Also write the model of the simple and multiple regression.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-2 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Illustrate how measures of dispersion—such as range, variance, and standard deviation—help in understanding the spread of the following data set: 10, 18, 12, 11, 12, 14, 13.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-2 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "A fitness coach gathered data on the number of weekly workout sessions and the weight loss in kg after one month for 7 clients:\n| SL | 1 | 2 | 3 | 4 | 5 | 6 | 7 |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| Workout Sessions | 1 | 2 | 2 | 3 | 4 | 5 | 5 |\n| Weight Loss (kg) | 0.5 | 1 | 1.3 | 1.8 | 1.7 | 2 | 2.2 |",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Classify dependent and independent variable of the data with explanation.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Demonstrate scatter diagram with explanation",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "Calculate the correlation coefficient between workout sessions and weight loss.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "d",
+          "text": "Determine the regression equation and interpret the coefficient",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "e",
+          "text": "Predict and interpret the expected weight loss for a client who works out 6 times a week using the regression model",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "f",
+          "text": "Compute residual for the client who works out 4 times a week.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "g",
+          "text": "Demonstrate the regression equation.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "In a survey of 135 people, 78 like Coffee, 55 like Tea, and 30 do not like both Coffee and Tea.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO-4 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Draw a venn diagram to present the data",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO-4 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Find the probability that a person selected at random likes only Coffee.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO-4 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "4",
+          "subNum": "c",
+          "text": "What is the probability that a person selected at random likes either Coffee or Tea, but not both?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "d",
+          "text": "What is the probability that a person selected at random likes Coffee, given that the person does not like Tea.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Formula",
+          "subNum": null,
+          "text": "Formula Sheet",
+          "displayMath": "Mean(\\mu) = \\frac{\\sum x_i}{n} \\quad \\sigma^2 = \\frac{1}{N} \\sum_{i=1}^{n} (x_i - \\mu)^2 \\quad s^2 = \\frac{1}{n-1} \\sum_{i=1}^{n} (x_i - \\bar{x})^2 \\quad r = \\frac{\\sum xy - \\frac{(\\sum x)(\\sum y)}{n}}{\\sqrt{[\\sum x^2 - \\frac{(\\sum x)^2}{n}][\\sum y^2 - \\frac{(\\sum y)^2}{n}]}} \\quad \\alpha = \\bar{y} - \\beta\\bar{x} \\quad \\beta_{yx} = \\frac{\\sum(xy) - \\frac{(\\sum x)(\\sum y)}{n}}{\\sum x^2 - \\frac{(\\sum x)^2}{n}} \\quad P(A) = \\frac{\\text{Favourable case}}{\\text{Total case}} \\quad P(A|B) = \\frac{P(A \\cap B)}{P(B)}",
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

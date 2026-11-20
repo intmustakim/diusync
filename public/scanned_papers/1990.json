@@ -1,0 +1,82 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Multimedia and Creative Technology (MCT)",
+    "examTitle": "Mid Term Examination, Fall - 2026",
+    "courseCode": "0541-121",
+    "courseTitle": "Mathematics-2",
+    "sectionsAndTeachers": "Course Teacher's Initial: AG",
+    "time": "1:30 Hrs",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "The figures in the right margin indicate the full marks and corresponding course outcomes."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Construct an augmented matrix based on the system of linear equations stated in question number 4.",
+          "displayMath": null,
+          "marks": "1+1+1+1=4",
+          "clo": "CLO 1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "In a hypothetical scenario you are provided with two matrices. The first matrix has a dimension of 3 by 10 and the second matrix has a dimension of 10 by 33. Can these two matrices be multiplied following the matrix multiplication process? Start writing your answer with a \"Yes\" or \"No\". Later justify your answer briefly.",
+          "displayMath": null,
+          "marks": "1+1+1+1=4",
+          "clo": "CLO 1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Exemplify the following types of matrices without any definition or explanation.\ni. Identity Matrix\nii. Upper Triangular Matrix",
+          "displayMath": null,
+          "marks": "1+1+1+1=4",
+          "clo": "CLO 1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "By applying the calculation process of Digital Differential Analyzer, calculate and draw lines for the following cases-\nCase 1: (5, 4) to (11, 4)\nCase 2: (5, 4) to (5, 12)\nCase 3: (5, 3) to (10, 6)\nCase 4: (5, 5) to (10, 10)\nCase 5: (11, 8) to (16, 13)\nNote that all lines must be drawn in a single graph paper and proper labeling is critically important.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CLO 2, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Calculate the determinant, cofactors, ad-joint and inverse matrix for the given system of linear equations and figure out the value of x, y & z.\n$10x + 2y + 3z = 51$\n$6x + 3y + 2z = 41$\n$8x + y + 4z = 49$",
+          "displayMath": "\\begin{pmatrix} 10 & 2 & 3 \\\\ 6 & 3 & 2 \\\\ 8 & 1 & 4 \\end{pmatrix}",
+          "marks": "7",
+          "clo": "CLO 1, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Apply Cramer's rule in the following system of linear equations and figure out the value of x, y & z.\n$8x + 2y + 3z = 68$\n$5x + 3y + 2z = 54$\n$7x + y + 4z = 66$",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CLO 1, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

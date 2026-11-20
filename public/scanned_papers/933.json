@@ -1,0 +1,107 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computing and Information System",
+    "examTitle": "Final Examination, Fall-2025",
+    "courseCode": "CIS222",
+    "courseTitle": "Database Management System",
+    "sectionsAndTeachers": "Level: 2 Term: 2",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "What is a tuple in a relational database?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1 L-1,2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Briefly explain the comparative analysis of PRIMARY KEY, FOREIGN KEY, UNIQUE and NOT NULL constraints in DDL.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO1 L-1,2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Why are Keys required in DBMS? Identify the possible super keys, candidate keys, primary key, and alternate keys for the following schema: Library_books(BookID, ISBN, Title, Author, Publisher)",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO1 L-1,2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "In the Fall 2025 semester, the course coordinator of the CIS department is offering a variety of courses for students. From the course list, the following students have selected the courses mentioned, as detailed in Table 01. Now, display the result of each step in the normalization process (up to 3NF)",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CO3 L-1,2,4",
+          "hasFigure": true,
+          "figureDescription": "Table 01: Course_Registration"
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Why are JOIN operations required in DBMS? Write down the differences between NATURAL JOIN and INNER JOIN.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO3 L-1,2,4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "In the last year, 1,500 students were admitted to the Faculty of Science and Information Technology (FSIT) at DIU. The admissions office has recorded the required information for all students, and the details of the first seven are presented in the following table. Write the SQL queries for the following tasks based on Table 02: I. Find the Second Highest Admission Fee II. Show the top 3 students with the lowest merit position III. Increase AdmissionFee by 5000 for all CIS students IV. Departments having more than 1 student V. Show students from CSE and CIS only VI. Add a new column \"ContactNumber\"",
+          "displayMath": null,
+          "marks": "9",
+          "clo": "CO3 L-3,5",
+          "hasFigure": true,
+          "figureDescription": "Table 02: DIU_Admission"
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Please carefully read the following scenario: Mr. Abir transfers 7,000 Taka from his account to Rifad's account using a mobile banking app. The amount is deducted from Abir's account, but due to a system crash, it is not added to Rifad's account. Which transaction property is violated? Explain your answer.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO2 L-2,3,4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Mr. Fahim, a student of the CIS department, wants to develop a database for the Online Shopping System. Before implementing the database, he needs to design an ER diagram based on the following scenario. An online shop manages customers, orders, and products. A customer can place multiple orders. Each order can contain multiple products, and each product can appear in many orders. Quantity is stored for each product in an order. Now, visualize an ER diagram that is designed by Mr. Fahim. Make sure to capture the constraints on the relationships involved, and designate appropriate primary keys for the entities.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2 L-2,3,4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Examination, Summer 2025",
+    "courseCode": "CSE 213",
+    "courseTitle": "Algorithms",
+    "sectionsAndTeachers": "Level: 1 Term: 3 Batch: 67",
+    "time": "02:00 Hrs",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "A charity organization is collecting donations in specific denominations of coins: {1, 3, 6, 7}. You are given an amount A = 8, and your task is to help the organizer determine the minimum number of coins required to make exactly 8 using any number of coins from the given denominations, by applying the Dynamic Programming coin change technique.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "You are developing a tool similar to Google Docs or Git that tracks changes between two versions of a file. To achieve this, your tool needs to find the common parts (subsequence) that remains unchanged. You are given two versions of a document as strings:\n• Old version: \"ACDFGLM\"\n• New version: \"AEDFLM\"\nNow Find the length of the Longest Common Subsequence (LCS).",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "s is in a large building with many interconnected rooms. She wants to explore all of them. She starts from her current room, visits all the rooms directly connected to it first, then moves on to the rooms connected to those, and continues in this way— step by step, level by level. Apply the appropriate graph searching algorithm to explore the rooms and write down the order of traversal for the given graph",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": true,
+          "figureDescription": "A graph with nodes s, e, r, t, q, g, p."
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "a has just joined a social network. She starts exploring her friend circle by checking her direct friends, then her friends' friends, and so on. She continues to go deeper into each connection before coming back and checking others. Apply the appropriate graph searching algorithm to explore her friend circle and write down the order of traversal for the given graph.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": true,
+          "figureDescription": "A directed graph with nodes a, b, c, d, e, f, g, h."
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Z is organizing a series of workshops. Some workshops must be completed before others. For example:\n• Workshop \"0\" must be done before workshop \"3\"\n• Workshop \"4\" and \"2\" must be done before Workshop \"1\"\nShe wants to determine a proper order to arrange all the workshops so that each workshop is scheduled after all its prerequisites have been completed. From the given graph, find one valid order in which Z can arrange the workshops.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "A directed acyclic graph with nodes 0, 1, 2, 3, 4, 5."
+        }
+      ]
+    },
+    {
+      "pageNumber": 3,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "X is an engineer building a network of roads to connect all the villages in a region. Every village is already connected to some others by possible road paths, and each path has a construction cost. She wants to connect all villages so that the total construction cost is as low as possible. She starts building roads from one village(A) and keeps adding the cheapest possible connection to a village that hasn't been connected yet. Find the Minimum Spanning Tree of the given graph.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "A weighted undirected graph with nodes A, B, C, D, E, F, G, H, I."
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "A works in a courier company. She wants to calculate the minimum delivery cost from the main office to all other branches. Each delivery route has a cost, but some branches offer discounts that reduce the total cost when packages pass through them. To make sure she's getting the lowest cost, she checks all routes again and again, updating the cost if she finds a cheaper way through another branch. From source A, find the shortest path to all other nodes using the proper algorithm.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "A weighted directed graph with nodes A, B, C, D, E, F."
+        }
+      ]
+    }
+  ]
+}

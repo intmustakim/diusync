@@ -1,0 +1,152 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "N/A",
+    "department": "N/A",
+    "examTitle": "IBI Quiz Questions",
+    "courseCode": "N/A",
+    "courseTitle": "Introduction to Business Intelligence",
+    "sectionsAndTeachers": "N/A",
+    "time": "N/A",
+    "marks": "N/A",
+    "answerAll": "N/A",
+    "instructions": "N/A"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Quiz 1",
+          "subNum": "1",
+          "text": "What is Net Profit Margin? What is Gross Margin? For both, write the Formula and give examples.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Quiz 1",
+          "subNum": "2",
+          "text": "What is Break-even Point? What is EBITDA? For both, write the Formula and give examples.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Quiz 1",
+          "subNum": "3",
+          "text": "What is CAC? What is CLV (CLTV)? For both, write the Formula and give examples.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Quiz 1",
+          "subNum": "4",
+          "text": "What is the Bounce Rate? What is the Customer Churn Rate? For both, write the Formula and give examples.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Quiz 1",
+          "subNum": "5",
+          "text": "What is NPS? What is CSAT? Why does it matter? For both, write the Formula and give examples.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Quiz 2",
+          "subNum": "1",
+          "text": "Ques 1: a. What is a Data Warehouse? b. What are KPI's? c. Give one example of BI tools.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Quiz 2",
+          "subNum": "2",
+          "text": "Ques 2: a. Discuss user adaption in BI implementation. b. Describe data quality in BI systems.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Quiz 2",
+          "subNum": "3",
+          "text": "Ques 3: a. Describe the difference between BI and Advanced Analytics. b. Describe the evolution of BI.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Quiz 2",
+          "subNum": "4",
+          "text": "Ques 4: a. Explain the ELT process with steps. b. Differentiate between OLTP and OLAP systems",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Quiz 2",
+          "subNum": "5",
+          "text": "Ques 5: a. Explain the BI architecture flow. b. Discuss best practices for successful BI implementation.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "Quiz 3",
+          "subNum": "1-20",
+          "text": "1. Explain Looker Studio and ways on how it differs from Google Analytics. 2. Describe the Data Source schema in Looker Studio. 3. What is the theme in Looker Studio? 4. Explain ThoughtSpot. Explain the concept of Search-Driven Analytics. 5. Describe AI-driven insights in Thoughtspot. 6. What is SpotApps in Thoughtspot? 7. How to build forecasting for manufacturing demand in Thoughtspot? 8. Describe custom visualizations in LookerStudio. Explain advanced date range options. 9. What are table relationships in Thoughtspot? Explain synonyms and indexed search? 10. Describe ways to add multiple Pages in Looker Studio. Also describe ways to change the “Title” of any Chart. 11. What is Decision Theory in Business Intelligence? 12. What is the Decision Under Risk? 13. What is Rational Decision-making? 14. Define Structured, Unstructured and Semi-structured decisions.. 15. What is the “Intelligence phase” in the Simon’s model? 16. What is the role of BI in decision-making? 17. Define the Decision Support System (DSS). 18. What is Big Data? Define any four “5Vs” of Big Data. 19. What is Batch Processing? What is Real-time Processing? 20. What is KPI in Business Intelligence?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 3,
+      "questions": [
+        {
+          "mainNum": "Lab Final Theory",
+          "subNum": "1-10",
+          "text": "1. Give 2 previous names for Google Data Studio. 2. What is the difference between a Report and Dashboard? 3. What is the difference between embedded and reusable data sources? 4. What is data freshness in Looker Studio? What happens if a data source is deleted? 5. Write 10 chart names available in Looker Studio. 6. What is a geo map used for? How can you customize chart styles? What is chart filtering? 7. What is the difference between SUM and COUNT? 8. What is a parameter in Looker Studio? What is data blending used for? What is a date range control? 9. How do you share a Looker Studio report? What permission levels are available? What is viewer vs editor access? How do you duplicate a report? 10. What is Version History in Looker Studio?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": null,
+    "examTitle": "Class Test (3) Examination: Summer-2026",
+    "courseCode": "CIS 132",
+    "courseTitle": "Algorithms",
+    "sectionsAndTeachers": "Section: 23_B",
+    "time": "30 Minutes",
+    "marks": "15",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Consider the following graph:",
+          "displayMath": null,
+          "marks": "10",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "A graph with nodes A, B, C, D, E, F, G, J, K and weighted edges: (A,B)=18, (A,G)=10, (B,C)=3, (C,E)=11, (E,K)=5, (E,G)=18, (G,J)=20, (J,F)=5, (J,D)=3, (D,K)=15, (D,L)=3 (Note: L appears to be a typo for I or similar, but transcribed as L based on visual)."
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Perform Depth-First Search (DFS) starting from node A and write the traversal order.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Apply Kruskal's Algorithm to construct the MST. Show edge sorting and selection process.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "An e-commerce warehouse needs to deliver customer orders using delivery vans. Each van has a maximum carrying capacity of 100 kg. The warehouse receives the following packages: Weights (kg): 60, 45, 40, 30, 25",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Calculate the Lower Bound (LB) on the minimum number of delivery vans required.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Apply the First Fit (FF) algorithm to allocate the packages into delivery vans. Show each allocation step.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Apply the First Fit Decreasing (FFD) algorithm to allocate the packages into delivery vans. Show the sorting process and each allocation step.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "d",
+          "text": "Compare the results obtained from Lower Bound, First Fit, and First Fit Decreasing. Which algorithm provides the better solution for this scenario?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

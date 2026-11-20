@@ -1,0 +1,97 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Spring 2025",
+    "courseCode": "SE532",
+    "courseTitle": "Introduction to Robotics",
+    "sectionsAndTeachers": "Sections & Teachers: 41(A,B,C,K,L)-MT; 41(D,E,F,M,N)-HI; 41(G,H,I,J)- MBM",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "In the given robotic manipulator, there are two servo motors labelled as servo 1 and servo 2. Initially, the manipulator's servo 1 is at an angle of 60 degrees, and servo 2 is at 90 degrees. After performing a certain action, servo 1 moves to 120 degrees, while servo 2 moves to 45 degrees. Draw the circuit and write the arduino code for this servo motor action.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": true,
+          "figureDescription": "A diagram showing a robotic arm with two joints labeled Servo 1 and Servo 2, with angles marked as <a and <b."
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "You are tasked with controlling a DC motor using an L298N motor driver and an Arduino microcontroller. The motor should perform the following sequence of actions when the program is run:\na. Start the motor and run it in the forward direction at full speed for 5 seconds,\nb. Stop the motor for 2 seconds,\nc. Run the motor in the reverse direction at half speed for 3 seconds,\nd. Stop the motor.\nDraw the circuit and write the arduino code for this motor action.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Explore the concept of ADC and Pulse Width Modulation (PWM). Describe how varying the duty cycle affects the output voltage and the behavior of a connected device, such as a motor in PWM.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "i. A vector is described as $P=5i+2j-9k$. Compute its matrix form if it were to describe a direction as a unit vector.\nii. A frame, F is positioned in a 3D coordinate system.\n$F_{old} = \\begin{bmatrix} 0 & -1 & 0 & 2 \\\\ 1 & 0 & 0 & -3 \\\\ 0 & 0 & 1 & 1 \\\\ 0 & 0 & 0 & 1 \\end{bmatrix}$\nThe frame undergoes the following sequence of transformations: The frame is first rotated by $90^{\\circ}$ about the z-axis. Then, the resulting frame is rotated by $90^{\\circ}$ by y-axis. Finally, the frame is translated by $[4,0,-2]$, shifting its position in the space.\nDetermine the final coordinates of the frame after applying all these transformations.",
+          "displayMath": "F_{old} = \\begin{bmatrix} 0 & -1 & 0 & 2 \\\\ 1 & 0 & 0 & -3 \\\\ 0 & 0 & 1 & 1 \\\\ 0 & 0 & 0 & 1 \\end{bmatrix}",
+          "marks": "10",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "You are tasked to design and implement an \"Automated Delivery Robot\" for an indoor environment, such as an office or factory floor. The robot should be able to follow a predefined line path to deliver items between different stations. Along the path, if any obstacle appears (such as a person or object), the robot must detect it and either stop or navigate around it safely before continuing to follow the line to complete its delivery task. Decide the answers to the following questions in order to design this robot:\ni. List the components required to design this robot.\nii. Draw and label the circuit diagram for this robot.\niii. Describe the programming logic or code needed to make the robot avoid obstacles.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CLO-3 Level-5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Explain your design choices, sensor integration, challenges faced while designing this robot.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "To make this robot navigate in a smarter way using mapping and 3D visualization, we can use Gazebo in combination with ROS (Robot Operating System) to simulate and design a robot that navigates using mapping techniques. Explain the functions of Gazebo simulator.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

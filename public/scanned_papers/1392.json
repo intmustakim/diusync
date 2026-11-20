@@ -1,0 +1,97 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Examination, Spring 2026",
+    "courseCode": "CSE227",
+    "courseTitle": "System Analysis and Design",
+    "sectionsAndTeachers": "Level: 2 Term: 2 Batch: 67",
+    "time": "02:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Explain how users of the proposed system may become victims of a phishing attack.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Explain the impact of Denial of Service (DoS) and spyware attacks on system's availability, user data security, and overall customer trust. Also, suggest suitable security measures to prevent these threats.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Design the main browsing page with category filters, sorting options, cart functionality of the system interface. Include a sample invoice layout showing discounts, shipping charges, loyalty points, and promotions.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Design comprehensive test cases for the payment modules. Include positive, negative and boundary test cases. Explain how these tests ensure reliability, security, and user satisfaction.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "The following table shows the time and dependency of the different activities for the above system. Based on this:\nI. Construct a Gantt chart for the project.\nII. Draw the complete network diagram, clearly showing all dependencies. Label all nodes and activities properly.\nIII. Determine the Critical Path and calculate the total project duration. Show all necessary calculations.\nIV. The client unexpectedly requests a change that adds 3 extra weeks to Activity B and 1 extra weeks to C. Evaluate its impact on the Critical path, Total project duration, Slack distribution of affected tasks, whether project delay is avoidable or not. Analyze this and show calculation and reasoning.",
+          "displayMath": null,
+          "marks": "15",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "Table containing tasks A through K with descriptions, dependencies, and durations in weeks."
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Calculate the Payback Period (PBP), the time required to recover the initial investment.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Using a 6.5% discount rate, calculate the Net Present Value (NPV) of the project over six years.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

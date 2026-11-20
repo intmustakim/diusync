@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science and Information Technology",
+    "department": "Department of CSE",
+    "examTitle": "Mid-Term Examination, Semester: Spring 2022",
+    "courseCode": "CSE 411 (Day)",
+    "courseTitle": "Computer Architecture & Organization",
+    "sectionsAndTeachers": "Section: All",
+    "time": "01:30H",
+    "marks": "25",
+    "answerAll": "Answer all the Questions. Obtain marks in the right side",
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "What is Batch Processing System? What are the limitations of the First-Generation Computer?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1, CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Third Generation came up with IC component. One of the outcomes of this components is IBM360. Try to express your understanding on IBM360 with a proper diagram.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO1, CO2",
+          "hasFigure": true,
+          "figureDescription": "Diagram of IBM360"
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Define the term \"Instruction Cycle\".",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CO1, CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "There are 3 design levels and each design level there are many types of components. Can you classify the following components according to their design level? Projector, NAND gate, Adder, Pen drive, counter, Cache Memory",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1, CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "e",
+          "text": "Imagine you are an engineer of Tesia Incorporation. You are designing a system of Gate level. In the system there are several logical and arithmetic functions. You are required to implement a function of Exclusive-NOR and represent it as a system. As an engiucer you have to thoroughly represent it in a general from the Block diagram and have to justify with a truth table. As a brilliant engineer how would you solve this problem? Explain it.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO1, CO2",
+          "hasFigure": true,
+          "figureDescription": "Block diagram and truth table for Exclusive-NOR"
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Suppose a word of three characters \"TN6\". Now convert the second letter into octal, first one into hexadecimal.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO2, CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Write down the nost immediate number of the followings: i. 10F (Hexadecimal) ii. 127 (Octal) iii. 01111111 (Binary)",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO2, CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Write down the negative number of 96 (base 10) into binary?",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CO2, CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "d",
+          "text": "Suppose you have 10 instructions to execute. Now execute these instructions in normal manner as well as with Instruction pipelining, and elaborate which way works better and how?",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO2, CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "e",
+          "text": "Suppose you have following instruction to be execute: Store 56781234H, ABCDEAH. Now perform an operation to store the data 56781234H in address ABCDEAH using both, Big Endian Mode and Little Endian Mode",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO2, CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

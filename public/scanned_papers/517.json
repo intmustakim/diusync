@@ -1,0 +1,132 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Final Examination Spring 2026",
+    "courseCode": "0512-1105",
+    "courseTitle": "Basic Plant Science",
+    "sectionsAndTeachers": "Section: 261A, Course Teacher Initials: SBN",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": "Level and Term: L1, T1"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "What is the significance of embryology in plant science?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2, PLO2, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Explain the process of fertilization in plants.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO2, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Justify, why medicines derived from plants are better than synthetic pharmaceuticals?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO4, PLO1, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "What is mycorrhiza?",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CLO1, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Make a list of major phytochemicals and their functions in treating health issues.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO4, PLO1, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Compare the key anatomical features between root and stems.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO1, PLO1, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Construct the internal structure of a seed and state its typical features.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO1, PLO1, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "c",
+          "text": "What do you mean by Seed dispersal? Enlist the types of seed dispersal.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Define plant disease and classify Plant diseases with examples.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO5, PLO1, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Discuss the advantage and disadvantage of cross pollination in plants.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO2, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "c",
+          "text": "Apply your knowledge on controlling measures of plant diseases.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO5, PLO1, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Fall 2026",
+    "courseCode": "SE 113",
+    "courseTitle": "Introduction to Software Engineering",
+    "sectionsAndTeachers": "Sections & Teachers: A, B, C, D (RHH), E, F, G, H (MBH)",
+    "time": "1 Hour 30 Mins",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Scenario A: A student uses a program to create documents, format text, insert images, and prepare assignments for university courses.\nScenario B: A computer starts and uses a program that manages the CPU, memory, keyboard, mouse, and other hardware so that other programs can run properly.\nScenario C: A computer user runs a program to remove unnecessary files, free up disk space, and improve the computer's storage management.\nDetermine the software types based on the scenarios and demonstrate these software types with examples.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-1 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "A software company is developing a large healthcare management system, but frequent requirement changes cause rework. The team faces tight deadlines, limited budgets, rapidly changing technologies, and a shortage of experienced engineers while trying to maintain software quality and security.\nDemonstrate the major challenges of Software Engineering presented in the scenario.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "A bank is developing a new online banking system. The project manager wants the team to plan testing activities alongside development and ensure that each development phase has a corresponding testing phase before the software is released.\nDecide which SDLC model is described in the scenario. Draw the model and provide a detailed explanation of the SDLC model.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "A software company follows two different SDLC approaches. In the first approach, the development team continuously adapts to changing customer requirements and delivers working software frequently. In the second approach, the team works in short, fixed-length development cycles, holds daily meetings, and reviews progress at the end of each cycle.\nDifferentiate between the two SDLC models described in the scenario.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2 C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Are the Daily Scrum meeting and Sprint Review mandatory events in the Scrum process? Express your opinion with proper explanation.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2 C2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,162 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": "Department of Computing and Information System",
+    "examTitle": "Quiz 02",
+    "courseCode": "ENG 102",
+    "courseTitle": null,
+    "sectionsAndTeachers": "Section: 24A Set: B",
+    "time": null,
+    "marks": "10",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Routine maintenance work will be carried out in the computer laboratories of the Department of Computing and Information System (CIS). As the Head of the Department, write a memo to all students informing them about the temporary closure of the laboratories and advise them accordingly.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Identify & correct the Run-on sentences. Write \"correct\" underneath if the sentence is not a Run-on.",
+          "displayMath": null,
+          "marks": "05",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2.1",
+          "subNum": null,
+          "text": "I was too tired to go to the store the guys shopped for three hours.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2.2",
+          "subNum": null,
+          "text": "I will watch the office you do your homework.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2.3",
+          "subNum": null,
+          "text": "There's one good thing about egotists, they don't talk about other people.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2.4",
+          "subNum": null,
+          "text": "Light travels faster than sound. That's why some people appear bright until you hear them speak.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2.5",
+          "subNum": null,
+          "text": "You can collect as many signatures as you like, the reservoir is still going to be built.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 3,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Identify & correct the Run-on sentences. Write \"correct\" underneath if the sentence is not a Run-on.",
+          "displayMath": null,
+          "marks": "05",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2.1",
+          "subNum": null,
+          "text": "Helen cooked dinner, therefore Ralph will wash the dishes.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2.2",
+          "subNum": null,
+          "text": "She decided not to contribute to the project anymore, she had done her share of the work.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2.3",
+          "subNum": null,
+          "text": "I got up late this morning, I missed my interview. I was having a terrible day!",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2.4",
+          "subNum": null,
+          "text": "I am going out of town tomorrow because I need to visit my grandmother.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2.5",
+          "subNum": null,
+          "text": "Our team completed the group project, so we haven't submitted it yet.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

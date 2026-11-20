@@ -1,0 +1,72 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Agriculture Sciences",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Midterm Examination-Summer 2026",
+    "courseCode": "0231-111",
+    "courseTitle": "Basic English",
+    "sectionsAndTeachers": "Level: 1-1, Section: A, B, C, D, Course Teacher Initials: AA, BMA",
+    "time": "Total Marks: 25",
+    "marks": "25",
+    "answerAll": "Splitting any answer is strictly prohibited",
+    "instructions": "Interpret the following passage and answer the questions (1x10=10)[PLO3][CLO1][Level-2]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "A",
+          "text": "True/False/Not Given (Write answers only)\n1. The allocation for agriculture and food security in the FY2026-27 budget is lower than the revised allocation of the previous fiscal year.\n2. Agriculture's share of total government spending in FY2026-27 is the lowest it has been in at least ten years.\n3. The proposed budget includes plans to introduce agricultural insurance and improve cold storage facilities.\n4. The proposed FY2026-27 budget allocates a specific fund for training young farmers in digital agriculture technologies.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "B",
+          "text": "Complete the sentences using words or phrases from the passage.\n5. The government aims to develop a self-reliant, climate-resilient, and __________ agricultural sector.\n6. To reduce production costs, the proposed budget includes tax exemptions on fertilisers and __________.\n7. Agricultural specialists have recommended greater public-private cooperation to encourage __________ and adaptation to environmental challenges.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "C",
+          "text": "Flow Chart Completion\nChallenges Facing Bangladesh's Agricultural Sector\nRising production costs\n(8) ↓\n(9) ↓\nFood inflation\n(10) ↓\nReduced contribution to GDP",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Apply the correct form of the verbs in brackets to complete the following sentences. (0.5x5=2.5) [CLO1][PLO1][Level3]\n1. Not only the farmers but also the agricultural extension officer __________ (be) concerned about the declining soil fertility.\n2. The number of farmers adopting climate-smart agricultural practices __________ (increase) significantly over the last decade.\n3. One of the major challenges faced by agricultural researchers __________ (be) the unpredictable effects of climate change.\n4. Neither the quality of the seeds nor the farming techniques __________ (appear) sufficient to ensure a high yield.\n5. A series of experiments on pest-resistant crops __________ (have) demonstrated promising results in recent years.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Apply the correct form of the verbs given in brackets. (0.5x5=2.5) [CLO1][PLO1][Level3]\n1. By the time the agricultural officer arrived, the farmers __________ already __________ (complete) the transplantation of the rice seedlings.\n2. If modern irrigation systems __________ (implement) on a larger scale, water efficiency would improve significantly.\n3. The researcher reported that the new fertilizer __________ (increase) crop yield by nearly twenty percent during the previous season.\n4. While the farmers __________ (harvest) the crops, a team of scientists was collecting data from the field.\n5. Had the government provided adequate subsidies earlier, many small-scale farmers __________ (adopt) advanced farming technologies.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO1",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

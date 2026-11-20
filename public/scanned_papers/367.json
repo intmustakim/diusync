@@ -1,0 +1,152 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Final Examination Fall 2025",
+    "courseCode": "0512-1201",
+    "courseTitle": "Principles of Genetics",
+    "sectionsAndTeachers": "Section: 252 (A+B), Course Teacher Initials: AR, Level and Term: L1, T2",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": "Splitting any answer is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define multiple allelism and discuss its features.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO3, PLO7, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Illustrate the Mendelian inheritance pattern between homozygous agouti and heterozygous Himalayan rabbits.",
+          "displayMath": null,
+          "marks": "3.5",
+          "clo": "CLO2, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Distinguish between a gene and an allele.",
+          "displayMath": null,
+          "marks": "2.0",
+          "clo": "CLO1, PLO1, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Define linkage group. Outline the factors that affect linkage strength.",
+          "displayMath": null,
+          "marks": "3.0",
+          "clo": "CLO4, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Why is recombination frequency important in chromosome mapping?",
+          "displayMath": null,
+          "marks": "2.0",
+          "clo": "CLO4, PLO2, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "List the genes and their traits in linkage maps of Drosophila chromosomes 1 and 2.",
+          "displayMath": null,
+          "marks": "3.0",
+          "clo": "CLO4, PLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Explain the process of bacterial conjugation mentioning importance.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO3, PLO7, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Discuss mtDNA and write its role regarding male sterility in plants.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO3, PLO7, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "What is sex determination? Apply the cytological basis of sex determination in humans.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO4, PLO2, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Explain different types of cytological sex-determination processes.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO4, PLO2, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "What is extrachromosomal inheritance? Classify cytoplasmic inheritance with examples.",
+          "displayMath": null,
+          "marks": "3.0",
+          "clo": "CLO3, PLO7, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Compare between cytoplasmic inheritance and nuclear inheritance.",
+          "displayMath": null,
+          "marks": "2.0",
+          "clo": "CLO3, PLO7, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "c",
+          "text": "Why do variegated branches show green, white, or variegated offspring? Justify.",
+          "displayMath": null,
+          "marks": "3.0",
+          "clo": "CLO3, PLO7, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

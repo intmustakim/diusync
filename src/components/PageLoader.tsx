@@ -1,9 +1,8 @@
-import { Loader2 } from "lucide-react";
 
 export function PageLoader() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background">
-      <Loader2 className="h-10 w-10 animate-spin text-primary" />
+    <div className="flex min-h-[60vh] items-center justify-center bg-[var(--bg)]">
+      <div className="h-7 w-7 animate-spin rounded-full border-2 border-[var(--fg)] border-t-transparent" />
     </div>
   );
 }

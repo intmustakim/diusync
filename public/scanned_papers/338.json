@@ -1,0 +1,52 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty: FSIT",
+    "department": "Department of Computer Science and Engineering",
+    "examTitle": "Quiz Exam 1, Summer 2026",
+    "courseCode": "N/A",
+    "courseTitle": "Instrumentation And Control",
+    "sectionsAndTeachers": "N/A",
+    "time": "30mins",
+    "marks": "15",
+    "answerAll": "N/A",
+    "instructions": "N/A"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "a",
+          "subNum": null,
+          "text": "Define the output of below two figure.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Two block diagrams: 1) A feedback loop with input x, summing junction, G(s), and output C(s) with feedback v. 2) A standard closed-loop control system with input R(s), summing junction, G(s), output C(s), and feedback H(s)."
+        },
+        {
+          "mainNum": "b",
+          "subNum": null,
+          "text": "Draw the block diagram for the below circuit using laplace law.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "An electrical circuit diagram consisting of a voltage source v_i, a resistor R_1 in series, and a parallel branch containing a resistor R_2 and an inductor L."
+        },
+        {
+          "mainNum": "c",
+          "subNum": null,
+          "text": "Derive the transfer function using block reduction technique.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "A complex block diagram with multiple summing junctions, blocks G_1, G_2, H_1, H_2, and H_3, with input R(s) and output C(s)."
+        }
+      ]
+    }
+  ]
+}

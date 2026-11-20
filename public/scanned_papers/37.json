@@ -1,0 +1,137 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Examination, Summer 2026",
+    "courseCode": "ACT 327",
+    "courseTitle": "Financial and Managerial Accounting",
+    "sectionsAndTeachers": "Level: 3 Term: 2 Batch: 66",
+    "time": "02:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "A company receives cash after delivering goods and pays expenses before they are consumed. Define the rules of revenue recognition and expense recognition.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "\"Financial Accounting focuses on external reporting, whereas Managerial Accounting emphasizes internal decision-making.\" State the statement.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Demonstrate those transactions preparing journal entries",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Show the ledger account of cash",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Develop a Worksheet.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO4",
+          "hasFigure": true,
+          "figureDescription": "Unadjusted trial balance table for Nitu Corporation"
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Demonstrate the closing entries.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Rangpur Manufacturing Company provides the following data for the year ended December 31, 2025:",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO4",
+          "hasFigure": true,
+          "figureDescription": "Table containing raw materials, work in process, finished goods, and various costs incurred during the year."
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Required: 1. Apply the Schedule of Cost of Goods Manufactured for the year ended December 31, 2025. 2. Construct a complete Income Statement for the year ended December 31, 2025.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Solve CM ratio, break-even point in sales amount, margin of safety and Degree of Operating leverage.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "The president expects sales to increase by 20% next year. Using the degree of operating leverage, estimate the percentage increase in net operating income and Build a new CVP (contribution format) income statement to verify your answer.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "c",
+          "text": "Due to an increase in demand, the company estimates that sales will increase by Tk. 75,000 and variable expenses will increase by Tk. 2 per unit during the next year. Given that fixed costs remain unchanged, calculate the expected increase in net operating income (or decrease in net loss).",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Fall 2025",
+    "courseCode": "SE235",
+    "courseTitle": "Desktop and Web Programming",
+    "sectionsAndTeachers": "Sections: PAS(C) MHN(A, B, F) AG(D, E) IJC(G, H) ZNM(I, J); Teachers: All",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Your development team has been assigned to redesign an outdated hospital appointment-management system using the .NET framework. The existing system suffers from poor separation of logic, making updates extremely risky and time-consuming. In this context, illustrate how the MVC (Model-View-Controller) design pattern works within the .NET framework, and describe the role and responsibilities of each component",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "<!DOCTYPE html>\n<html>\n<head>\n<title>Product Rating</title>\n</head>\n<body>\n<div class=\"item\">\n<p>Laptop Pro X200</p>\n<button class=\"rate-btn\">Rate Product</button>\n</div>\n<div class=\"item\">\n<p>Noise Cancelling Headset</p>\n<button class=\"rate-btn\">Rate Product</button>\n</div>\n<script>\n// TODO: Add JavaScript code here\n</script>\n</body>\n</html>\nDevelop a JavaScript function that attaches a click event listener to all <p> elements with the class text. When any paragraph is clicked:\nI. Change the font weight of the clicked paragraph to bold.\nII. Log the message \"Paragraph clicked!\" in the console.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3 Level-6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "b",
+          "subNum": null,
+          "text": "You are given a base JavaScript object:\nconst userProfile = {\nuserId: 101,\nusername: \"GuestUser\",\npreferences: [],\n};\nReconstruct this module to create an array allUsers containing 3 user objects, where each object must include:\n- userId (unique number)\n- username (any name)\n- preferences (array of at least 2 items such as \"darkMode\", \"compactView\", etc.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "<?php\nclass Account {\nprotected $balance;\npublic function __construct($balance = 0) {\n$this->balance = $balance;\n}\n// TODO: Implement deposit()\n}\nclass SavingsAccount extends Account {\nprivate $interestRate;\npublic function __construct($balance, $rate) {\nparent::__construct($balance);\n$this->interestRate = $rate;\n}\n// TODO: Override a method to include interest in the final balance\n}\n?>\nTasks:\n1. Implement deposit(amount) and withdraw(amount) inside Account.\n2. Override a method in SavingsAccount so that it calculates the final balance including interest.\n3. Create an object of SavingsAccount with a starting balance of 1000 and interest rate 0.05, call deposit then print the final balance.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CLO-4 Level-6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "b",
+          "subNum": null,
+          "text": "<?php\nfunction countCharacter($str) {\n// TODO: Return Odd or Even depending on the number of character\n}\n$input = \"DesktopAndWeb\";\necho countCharacterFrequency($input);\n?>\nConstruct the solution so that the function returns an associative array indicating how many times each character appears in the string.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 3,
+      "questions": [
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Below is a defective PHP + MySQL module for managing a Movie Database. It should allow an admin to add and delete movies, but contains logical issues and missing lines.\n<?php\n$connection = mysqli_connect(\"localhost\", \"root\", \"\", \"moviesdb\");\n// TODO: Missing validation & SQL handling\nif(isset($_POST['add'])) {\n$title = $_POST['title'];\n$year = $_POST['year'];\n// INSERT query missing\n}\nif(isset($_POST['delete'])) {\n$movieId = $_POST['movieId'];\n// DELETE query missing\n}\n?>\n<form method=\"POST\">\n<h3>Add Movie</h3>\n<input type=\"text\" name=\"title\" placeholder=\"Title\"><br>\n<input type=\"number\" name=\"year\" placeholder=\"Year\"><br>\n<button name=\"add\">Add Movie</button>\n<h3>Delete Movie</h3>\n<input type=\"number\" name=\"movieId\" placeholder=\"Movie ID\"><br>\n<button name=\"delete\">Delete Movie</button>\n</form>\nConstruct a correct and complete PHP application that:\n1. Performs INSERT and DELETE operations.\n2. Validates that fields are not empty.\n3. Displays meaningful success/error messages.\n4. Uses proper MySQL query execution.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

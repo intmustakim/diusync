@@ -1,0 +1,172 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Dept. of Electrical and Electronic Engineering",
+    "examTitle": "Quiz Papers",
+    "courseCode": "0541-121",
+    "courseTitle": "Linear Algebra and Complex Variable",
+    "sectionsAndTeachers": "SPRING 26",
+    "time": "30 minutes",
+    "marks": "15",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "The figures in the right margin indicate the full marks."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "$T: \\mathbb{R}^3 \\to \\mathbb{R}^3$ is given by $T(x, y, z) = (x - 2y + 4z, 2x - 4y - z, y + z)$. Check whether $T$ is a linear mapping and find $T^{-1}$ if it exists.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "In a power distribution network, voltage readings are taken from four different transmission lines. These readings are represented as vectors: $V_1 = (1, 2, 1, 1), V_2 = (2, -1, 2, 0), V_3 = (3, 1, 3, 1), V_4 = (1, 0, 1, 1)$. A new voltage reading is observed at another point in the network: $V = (7, 2, 7, 3)$. Determine whether $V$ can be expressed as a linear combination of $V_1, V_2$ and $V_3, V_4$.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Discuss about linear independence of vectors.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "If matrix $A = \\begin{bmatrix} -3 & 1 & -1 \\\\ -7 & 5 & -1 \\\\ -6 & 6 & -2 \\end{bmatrix} \\begin{bmatrix} 1 & -3 & 3 \\\\ 3 & -5 & 3 \\\\ 6 & -6 & 4 \\end{bmatrix}$",
+          "displayMath": "A = \\begin{bmatrix} -3 & 1 & -1 \\\\ -7 & 5 & -1 \\\\ -6 & 6 & -2 \\end{bmatrix} \\begin{bmatrix} 1 & -3 & 3 \\\\ 3 & -5 & 3 \\\\ 6 & -6 & 4 \\end{bmatrix}",
+          "marks": "8",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "i",
+          "text": "Find a spectrum of $A$.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "ii",
+          "text": "Find eigenvalues of $A^T, A^3, A^{-1}, A^{-3}$.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "iii",
+          "text": "Find $A^{-1}$ by using Cayley-Hamilton Theorem.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Find the fifth root of $-1 - 2i$.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Express $\\frac{(1+2i)^2}{(2+i)^2}$ to the form $A + iB$. (Note: The handwritten correction shows $\\frac{(2+i)^2}{(3-i)^2}$)",
+          "displayMath": "\\frac{(1+2i)^2}{(2+i)^2} \\text{ and } \\frac{(2+i)^2}{(3-i)^2}",
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 3,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Evaluate the following",
+          "displayMath": null,
+          "marks": "9",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "i",
+          "text": "$\\oint_C \\frac{e^{2z} \\cos z}{(z - \\frac{\\pi}{3})^3} dz$ where $C$ is the circle $|z| = 2$",
+          "displayMath": "\\oint_C \\frac{e^{2z} \\cos z}{(z - \\frac{\\pi}{3})^3} dz",
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "ii",
+          "text": "$\\oint_C \\frac{\\sin \\pi z^2 + \\cos \\pi z^2}{(z-2)(z-1)} dz$ where $C$ is the circle $|z-1| = 4$",
+          "displayMath": "\\oint_C \\frac{\\sin \\pi z^2 + \\cos \\pi z^2}{(z-2)(z-1)} dz",
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "iii",
+          "text": "$\\oint_C \\frac{e^z}{(z-2)} dz$ where $C$ is a) the circle $|z| = 3$, b) the circle $|z| = 1$",
+          "displayMath": "\\oint_C \\frac{e^z}{(z-2)} dz",
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Find all the fifth root of $\\frac{(2-i)^2(1+i)^2}{(3+i)^2(1-i)^2}$ and locate these points in a complex plane.",
+          "displayMath": "\\frac{(2-i)^2(1+i)^2}{(3+i)^2(1-i)^2}",
+          "marks": "6",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

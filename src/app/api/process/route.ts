@@ -4,14 +4,37 @@ import { promisify } from 'util';
 import path from 'path';
 import os from 'os';
 import fs from 'fs/promises';
+import fsSync from 'fs';
 import crypto from 'crypto';
+import { verifyAdminRequest } from '@/lib/server-auth';
 
 const execFileAsync = promisify(execFile);
 
 // Allow Vercel serverless function to wait up to 60 seconds (useful if Render is waking up)
 export const maxDuration = 60;
 
+/** Locate local Python venv executable if available */
+function getLocalPythonExecutable(): string | null {
+  const isWindows = process.platform === 'win32';
+  const venvPythonWin = path.join(process.cwd(), 'parser_engine', '.venv', 'Scripts', 'python.exe');
+  const venvPythonUnix = path.join(process.cwd(), 'parser_engine', '.venv', 'bin', 'python');
+
+  if (isWindows && fsSync.existsSync(venvPythonWin)) {
+    return venvPythonWin;
+  }
+  if (!isWindows && fsSync.existsSync(venvPythonUnix)) {
+    return venvPythonUnix;
+  }
+  return null;
+}
+
 export async function POST(request: Request) {
+  // 1. Enforce Admin Authentication
+  const authCheck = await verifyAdminRequest(request);
+  if (!authCheck.authorized) {
+    return authCheck.response;
+  }
+
   try {
     const formData = await request.formData();
     const file = formData.get('file') as File;
@@ -22,11 +45,25 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'No file uploaded' }, { status: 400 });
     }
 
-    // Determine environment (Local vs Production)
-    const isDevelopment = process.env.NODE_ENV === 'development';
+    // Validate file size (max 25MB)
+    if (file.size > 25 * 1024 * 1024) {
+      return NextResponse.json({ error: 'Uploaded routine document exceeds 25MB limit.' }, { status: 413 });
+    }
 
-    if (!isDevelopment) {
-      // --- PRODUCTION MODE (Calls Render API) ---
+    // Validate file extension
+    const fileName = file.name.toLowerCase();
+    const isAllowedExt = fileName.endsWith('.pdf') || fileName.endsWith('.xlsx') || fileName.endsWith('.xls') || fileName.endsWith('.docx');
+    if (!isAllowedExt) {
+      return NextResponse.json({ error: 'Invalid document format. Only PDF, Excel (.xlsx/.xls), and Word (.docx) documents are permitted.' }, { status: 400 });
+    }
+
+    // Check if local Python parser engine exists on this machine
+    const localPython = getLocalPythonExecutable();
+    const cliScript = path.join(process.cwd(), 'parser_engine', 'cli.py');
+    const hasLocalEngine = !!(localPython && fsSync.existsSync(cliScript) && process.env.FORCE_REMOTE_PARSER !== 'true');
+
+    if (!hasLocalEngine) {
+      // --- REMOTE / CLOUD PARSER MODE (Calls Render API when hosted without local Python) ---
       const API_URL = process.env.PYTHON_API_URL || 'https://diusync-api.onrender.com/parse';
       const API_SECRET = process.env.API_SECRET_KEY || 'diusync_secret_123';
 
@@ -49,7 +86,13 @@ export async function POST(request: Request) {
           try {
             const parsed = JSON.parse(errorMsg);
             errorMsg = parsed.error || errorMsg;
-          } catch(e) {}
+          } catch(e) {
+            if (response.status === 404) {
+              errorMsg = 'Parser API returned 404 Not Found. If hosted on Render, the instance may be spinning up or the secret key is invalid.';
+            } else if (response.status >= 500) {
+              errorMsg = `Parser API error (${response.status}): ${response.statusText}`;
+            }
+          }
           return NextResponse.json({ error: errorMsg }, { status: response.status });
         }
 
@@ -65,11 +108,11 @@ export async function POST(request: Request) {
         return NextResponse.json(result);
       } catch (err: any) {
         console.error('Render API fetch error:', err);
-        return NextResponse.json({ error: 'Failed to connect to Parser API. Please ensure Render API is running.' }, { status: 500 });
+        return NextResponse.json({ error: 'Failed to connect to Parser API. Please ensure Render API is running or local Python is available.' }, { status: 500 });
       }
     } 
 
-    // --- LOCAL DEVELOPMENT MODE (Runs original python cli.py) ---
+    // --- LOCAL ENGINE MODE (Fast, direct local Python execution) ---
     const buffer = Buffer.from(await file.arrayBuffer());
     const tempDir = os.tmpdir();
     const originalName = file.name || 'document.pdf';
@@ -77,15 +120,11 @@ export async function POST(request: Request) {
     const tempFilePath = path.join(tempDir, `diu_routine_${crypto.randomUUID()}${ext}`);
     
     await fs.writeFile(tempFilePath, buffer);
-
-    // Run Python parser
-    const pythonExecutable = path.join(process.cwd(), 'parser_engine', '.venv', 'Scripts', 'python.exe');
-    const cliScript = path.join(process.cwd(), 'parser_engine', 'cli.py');
     
     let stdoutData = '';
     
     try {
-      const { stdout } = await execFileAsync(pythonExecutable, [cliScript, tempFilePath, department || "Auto Detect", routineType], {
+      const { stdout } = await execFileAsync(localPython, [cliScript, tempFilePath, department || "Auto Detect", routineType], {
         maxBuffer: 1024 * 1024 * 50 // 50 MB buffer for large JSON
       });
       stdoutData = stdout;
@@ -123,6 +162,7 @@ export async function POST(request: Request) {
     if (parsedResult.department && department !== 'Auto Detect') {
       parsedResult.department = department;
     }
+    parsedResult.routineType = routineType;
 
     return NextResponse.json(parsedResult);
   } catch (err: any) {

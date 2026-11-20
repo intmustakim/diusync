@@ -1,0 +1,102 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Department of CSE",
+    "department": "Department of CSE",
+    "examTitle": "Class Test: 1 (spring: 26)",
+    "courseCode": "CSE227",
+    "courseTitle": "System Analysis & Design",
+    "sectionsAndTeachers": "N/A",
+    "time": "1 Hour",
+    "marks": "15",
+    "answerAll": "Answer the following questions:",
+    "instructions": "5 x 3 = 15"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "A supermarket collects large volumes of transaction data such as item codes, quantities sold, prices, and timestamps. Despite this, the manager finds it difficult to make decisions about stock replenishment and pricing.",
+          "displayMath": null,
+          "marks": "2x3=6",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "i",
+          "text": "Define data and information",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "ii",
+          "text": "Describe how the collected data can be processed to generate meaningful information for the manager.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "iii",
+          "text": "Identify the type of information produced (Operational / Tactical / Strategic).",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "In an organization, line managers receive detailed daily sales reports, while top executives receive summarized quarterly performance reports and growth forecasts. Recently, top executives requested access to daily transaction-level data.",
+          "displayMath": null,
+          "marks": "1.5x2=3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "i",
+          "text": "Identify the types of information normally required by line managers and top managers.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "ii",
+          "text": "Analyze whether providing detailed operational data to top management is appropriate. Give reasons",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "A university uses the following systems:\n- An online system for student course registration\n- A monthly reporting system to analyze enrollment trends\n- A simulation-based system to decide whether to open a new campus\n\nIdentify the type of information system used in each case:\ni. Business Data Processing (BDP)\nii. Management Information System (MIS)\niii. Decision Support System (DSS)",
+          "displayMath": null,
+          "marks": "2x3=6",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

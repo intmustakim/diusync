@@ -1,0 +1,107 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science and Information Technology",
+    "department": "Department of Information Technology & Management",
+    "examTitle": "Mid-Term Examination, Summer 2026",
+    "courseCode": "ITM 322",
+    "courseTitle": "Software and Web Security",
+    "sectionsAndTeachers": "Sections & Teachers: A (AR)",
+    "time": "1:30 Hours",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "State the concept of Information System Security (ISS). Differentiate between snooping and spoofing with examples.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "List the key steps in the Cyber Security Process to protect systems from potential threats. Briefly summarize the tools to attain confidentiality.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Explain how a firewall works to protect a network from unauthorized access with its working procedure.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-1 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "Describe the designing of a secure web application by applying the major phases of the Secure Software Development Life Cycle (SecSDLC).",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "e",
+          "text": "Analyze how a rootkit operates, including its common attack mechanisms, and recommend appropriate mitigation strategies to detect and prevent rootkit attacks.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "<?php\n$conn = mysqli_connect(\n\"localhost\", \"root\", \"\", \"banking\"\n);\n\n$account_no = $_GET['account_no'];\n\n$sql = \"SELECT transaction_id, account_no,\namount, transaction_type\nFROM transactions\nWHERE account_no = '$account_no'\";\n\n$result = mysqli_query($conn, $sql);\n\nwhile ($row = mysqli_fetch_assoc($result)) {\n  echo $row['transaction_id'] . \" - \"\n  . $row['amount'] . \" - \"\n  . $row['transaction_type'] . \"<br>\";\n}\n?>",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO-2 Level-6",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "a",
+          "subNum": null,
+          "text": "Identify the vulnerable line(s) in the given scenario and explain the security risks. Write 2 SQL injection payloads that could be entered into the public account_no field in an authorized testing environment. Briefly explain the intended effect of each payload.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "b",
+          "subNum": null,
+          "text": "Rewrite the vulnerable PHP code using prepared statements and parameter binding to prevent SQL injection. Describe how your revised implementation prevents user input from altering the intended SQL query.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

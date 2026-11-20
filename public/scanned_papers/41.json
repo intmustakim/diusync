@@ -1,0 +1,247 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Final Examination, Spring - 2026",
+    "courseCode": "0542 221",
+    "courseTitle": "Probability and Statistics",
+    "sectionsAndTeachers": "Section: A,B,C,D,E | Level-Term: L2-T2 | Teacher's Initial: JA",
+    "time": "2.00 Hours",
+    "marks": "40",
+    "answerAll": "Answer all the questions sequentially.",
+    "instructions": "The second right most column indicates the course outcomes(COs) with respective Bloom's level and the right most column indicates the allocated marks."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1",
+          "subNum": null,
+          "text": "An Electrical Engineering student studies how transformer efficiency changes with load:",
+          "displayMath": "\\begin{array}{|c|c|c|c|c|c|} \\hline \\text{Load (\\%)} & 20 & 40 & 60 & 80 & 100 \\\\ \\hline \\text{Efficiency (\\%)} & 70 & 78 & 85 & 90 & 93 \\\\ \\hline \\end{array}",
+          "marks": "10",
+          "clo": "CO-2 C(4)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1",
+          "subNum": "i",
+          "text": "Analyze the correlation by drawing the scatter plot.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1",
+          "subNum": "ii",
+          "text": "Calculate the estimated regression model.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1",
+          "subNum": "iii",
+          "text": "Explain the value $\\beta_0$ and $\\beta_1$.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1",
+          "subNum": "iv",
+          "text": "Conclude the transformer efficiency when the load is 110%.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": null,
+          "text": "A survey was conducted among 150 Electrical and Electronic Engineering students regarding their preference for Electric Vehicles (EV Systems) and Hybrid Systems. The students belong to three specialization groups:",
+          "displayMath": "\\begin{array}{|c|c|c|} \\hline \\text{Group} & \\text{EV Systems} & \\text{Hybrid Systems} \\\\ \\hline \\text{Power Electronics} & 35 & 15 \\\\ \\hline \\text{Control Systems} & 25 & 30 \\\\ \\hline \\text{Communication Systems} & 20 & 25 \\\\ \\hline \\end{array}",
+          "marks": "10",
+          "clo": "CO-3 C(3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "i",
+          "text": "Solve the probability that a randomly selected student prefers EV Systems.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "ii",
+          "text": "Calculate the probability that a student belongs to the Control Systems group.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "iii",
+          "text": "Identify the probability that a student is from the Communication Systems group and prefers Hybrid Systems.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "iv",
+          "text": "Compute the probability that a student is from the Power Electronics group given that they prefer EV Systems.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "v",
+          "text": "Identify the probability that a student is either from the Control Systems group or prefers Hybrid Systems.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "vi",
+          "text": "Identify whether the preference for EV Systems and Hybrid Systems are independent events.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "Q3",
+          "subNum": "a",
+          "text": "An EEE student is monitoring the failure rate of electrical components in a power distribution system. 20 components are reviewed every hour, and the probability of a component failing during inspection is 8%. Apply an appropriate distribution to find the probability that,",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-3 C(3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": "a.i",
+          "text": "No component failures occur in an hour?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": "a.ii",
+          "text": "At most 2 component failures occur in an hour?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": "a.iii",
+          "text": "More than 2 component failures occur in an hour?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": "a.iv",
+          "text": "The expected number of component failures in a 10-hour inspection period?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": "b",
+          "text": "An Electrical Engineering student is analyzing the voltage output of a regulated power supply. The voltage follows a normal distribution with average value 220V and variance 9 $V^2$. For safe operation, the voltage must remain between 215V and 225V. Using an appropriate distribution, Calculate:",
+          "displayMath": "\\text{Using the standard normal table,} \\\\ P(Z < 1.67) = 0.9525 \\\\ P(Z < -1.67) = 0.0475",
+          "marks": "5",
+          "clo": "CO-3 C(3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": "b.i",
+          "text": "The probability that voltage exceeds 225 V.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": "b.ii",
+          "text": "The percentage of readings within the range 215 V to 225 V.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": "b.iii",
+          "text": "If 1000 measurements are recorded, estimate how many are unsafe.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4",
+          "subNum": null,
+          "text": "An Electrical and Electronic Engineering (EEE) researcher is comparing the current output of two different solar panel types under identical sunlight conditions. The output current (in mA) is recorded for both panels during a fixed testing period. The collected sample data is as follows:\n> Solar Panel Type A (Monocrystalline): {5.8, 6.0, 5.9, 6.1, 6.2, 5.9, 6.0, 6.1}\n> Solar Panel Type B (Polycrystalline): {5.4, 5.5, 5.6, 5.5, 5.7, 5.4, 5.6, 5.5}\nState null and alternative hypotheses. Apply two-sample t-test (assuming equal variances) at 5% level of significance to determine whether there is a statistically significant difference in the average current output between Solar Panel Type A and Solar Panel Type B.",
+          "displayMath": "\\text{Using t-table,} \\\\ t_{0.025, 15} = 2.13",
+          "marks": "10",
+          "clo": "CO-3 C(3)",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

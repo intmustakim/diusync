@@ -1,0 +1,77 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Mid-Term Examination, Fall – 2025",
+    "courseCode": "0714-211",
+    "courseTitle": "Electronics I",
+    "sectionsAndTeachers": "Level-Term: L2-T1, Teacher's Initial: SD",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": "There are five (05) questions, answer all of them.",
+    "instructions": "[The figures in the right-hand margin indicate the allocated marks. COs represent learning outcomes of the course.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1.",
+          "subNum": null,
+          "text": "Describe the working principle of an n channel JFET with necessary diagrams. Or Explain the operation and applications of Light Emitting Diode (LED).",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-1, C(2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2.",
+          "subNum": null,
+          "text": "Describe the operation of a Center Tapped Transformer [turns ratio 1:2] Full Wave Rectifier with necessary diagrams. If the input to a center tapped transformer full wave rectifier made with Ge diode is $24 \\sin 80t \\text{ V}$, find the PIV of the diodes used in the rectifier.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-2, C(2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3.",
+          "subNum": null,
+          "text": "Determine $I_{D1}$, $I_{D2}$ and $V_O$ for the following circuit in Fig. Q3.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-2, C(3)",
+          "hasFigure": true,
+          "figureDescription": "Circuit diagram showing a bridge configuration with a 20V source, Si diode, GaAs diode, and three 2kΩ resistors."
+        },
+        {
+          "mainNum": "Q4.",
+          "subNum": null,
+          "text": "Determine and sketch the output signal of the following clipper circuit in Fig. Q4 for the given input signal.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-2, C(3)",
+          "hasFigure": true,
+          "figureDescription": "Clipper circuit with a 1kΩ resistor, a Si diode, and a 4V DC source, with an input sine wave of ±8V."
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "Q5.",
+          "subNum": null,
+          "text": "For the following circuit in Fig. Q5, determine: (i) The minimum value of $R_L$ to ensure that the Zener Diode is in the \"on\" state. (ii) The value of $R_L$ that will establish maximum power conditions for the Zener diode. (iii) The range of $I_L$ when $V_L$ is being maintained at 12V.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-2, C(3)",
+          "hasFigure": true,
+          "figureDescription": "Zener voltage regulator circuit with 20V input, 220Ω series resistor, Zener diode ($V_Z=12V, P_{Zmax}=400mW$), and load resistor $R_L$."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Summer 2026",
+    "courseCode": "DS 411",
+    "courseTitle": "Statistical Data Analysis",
+    "sectionsAndTeachers": "Sections & Teachers: A, B, C (FH), D(DB), E, F, G(FAJ)",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Daffodil International University (DIU) is organizing its annual DIU Cultural Fest. The cultural committee is responsible for selecting student leaders, forming performance teams, and preparing refreshment packs for participants. As a member of the organizing committee, you are assigned to apply the principles of counting techniques to solve the following tasks.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "The organizing committee consists of 13 members. Determine the number of ways to select a President and a Secretary from the committee members.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-1 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "The committee is forming a drama team of five performers from 8 senior students and 6 junior students. The team must include 3 seniors and 2 juniors. Calculate the number of possible ways to form the team.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-1 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "During the DIU Cultural Fest, each winning participant receives a gift box containing 6 chocolates. The organizers can choose the chocolates from 4 different flavors, and multiple chocolates of the same flavor may be included. Determine the number of different ways to prepare a gift box containing 6 chocolates.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-1 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "A courier company reports that the average parcel delivery time within a city is 45 minutes, with a population standard deviation of 12 minutes. A random sample of 64 deliveries is selected from the company's records. Illustrate the probability that the sample mean delivery time is at least 47 minutes.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Company X shipped 5 computer chips, 1 of which was defective and company Y shipped 4 computer chips, 2 of which were defective. One computer chip is to be chosen uniformly at a random from the 9 chips shipped by the companies. If the chosen chip is found to be defective, examine is the probability that the chip came from the company Y?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "A city transport authority conducted a survey to estimate the proportion of commuters in a metropolitan area who use the metro rail regularly. A random sample of 900 commuters was selected, and 522 reported using the metro rail regularly. Based on this data, the authority initially reported a 90% confidence interval of [0.55, 0.61] for the population proportion.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Evaluate and interpret the reported point estimate and the 90% confidence interval for the population proportion. Assess whether the statistical evidence is sufficient to justify the conclusion that more than 50% of commuters use the metro rail regularly.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3 Level-5",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Determine the 95% and 99% confidence intervals for the true population proportion using the given sample data (n = 900, x = 522). Compare and evaluate the three confidence intervals (90%, 95%, and 99%) in terms of their precision and reliability. Justify which confidence level you would recommend to the city transport authority for making future transportation policy decisions, and support your recommendation with statistical evidence.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "A recent peer-reviewed research article (2025) on educational technology reported that university students spend an average of 6.5 hours per week on self-study and suggested that interactive learning environments can improve student engagement. After analyzing the findings of this study, a university's e-learning cell introduced a new interactive learning module to enhance students' independent learning. To evaluate the effectiveness of the module, a random sample of 30 students who used the new module was selected. The sample showed an average weekly self-study time of 7.2 hours with a sample standard deviation of 1.6 hours.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Analyze how findings from the published research literature are used to formulate the null hypothesis ($H_0$) and the alternative hypothesis ($H_1$) and explain the significance level ($\\alpha$) and discuss it influences statistical decision-making.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-4 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Using a one-sample right-tailed t-test at the 5% significance level, examine whether the new interactive learning module significantly increases the mean weekly self-study time above the value (6.5 hours) reported in the research literature.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-4 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

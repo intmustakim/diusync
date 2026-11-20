@@ -1,0 +1,102 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Semester Examination, Spring 2026",
+    "courseCode": "CSE223",
+    "courseTitle": "Digital Logic Design",
+    "sectionsAndTeachers": "Level: 2 Term: 2 Batch: 67",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer all questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "In a simple digital processing unit, arithmetic operations are performed using basic combinational building blocks. You are assigned to design a circuit that performs binary addition of two bits along with an input carry. To simplify hardware design, only a 3-to-8 decoder is available in the system. Design a full adder using a decoder.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "The priority levels of four inputs of a 4 to 2 priority encoder are given by $W0 > W2 > W1 > W3$. Using truth table and logic equations, design the logic circuit for priority encoder.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Apply the Boolean function $F (A, B, C, D) = \\Sigma (1, 3, 5, 7, 9, 11, 12, 15)$ with a Multiplexer. Assume A, B and D are connected with selection lines.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "For the following input draw the output waveforms Q & Q' for a SR latch. Consider, Initially the latch is in reset state.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO4",
+          "hasFigure": true,
+          "figureDescription": "Waveform diagram showing S, R, and CLK inputs with time intervals labeled a through j."
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Explain the differences between synchronous and Asynchronous counters",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "A 4-bit Parallel-In Serial-Out (PISO) shift register has a control input S where $S = 1$ enables parallel loading and $S = 0$ enables shifting. The register is initially cleared. At the first clock pulse, the input $D_3D_2D_1D_0 = 1011$ is applied with $S = 1$, and for the next clock pulses $S = 0$ is maintained. Explain the operation of the PISO shift register and determine the serial output sequence for the next four clock pulses, assuming right shift with MSB shifted out first.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Design a MOD-7 synchronous up counter with proper diagrams and tables and briefly explain the counting sequence.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "Explain the working principle of a JK flip-flop with a neat diagram. Also mention how it eliminates the race condition.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

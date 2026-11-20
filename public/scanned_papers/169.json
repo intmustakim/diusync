@@ -1,0 +1,112 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Civil Engineering",
+    "examTitle": "Mid-Term Examination, Summer - 2026",
+    "courseCode": "CHE 101",
+    "courseTitle": "Chemistry",
+    "sectionsAndTeachers": "Section: A, B, C | Level-Term: 1-1 | Teacher's Initial: AAA, SRA",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": "Answer all of them",
+    "instructions": "Note: There are five sets of questions in total. Answer all of them. Right hand margin indicates full marks. Please maintain the order while answering."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Distinguish between Homogeneous and Heterogeneous Mixtures.",
+          "displayMath": null,
+          "marks": "03",
+          "clo": "CO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Explain the significance of pH in aquatic life.",
+          "displayMath": null,
+          "marks": "02",
+          "clo": "CO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Describe the industrial manufacturing process of Portland Cement along with mentioning all the raw materials of Portland Cement.",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "CO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Illustrate the applications of cement.",
+          "displayMath": null,
+          "marks": "02",
+          "clo": "CO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Compare between setting and hardening.",
+          "displayMath": null,
+          "marks": "03",
+          "clo": "CO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Calculate the mass percentage of glucose in a solution prepared by dissolving 10g of glucose into 100g of water.",
+          "displayMath": null,
+          "marks": "02",
+          "clo": "CO4, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Calculate the Molality of a solution prepared by dissolving 10g of toluene ($C_7H_8$) in 250g of Benzene ($C_6H_6$).",
+          "displayMath": null,
+          "marks": "03",
+          "clo": "CO4, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Change the concentration of 0.2M $H_2SO_4$ into percentage.",
+          "displayMath": null,
+          "marks": "02",
+          "clo": "CO4, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Calculate the amount of NaOH required to prepare 500 mL, 0.5M solution.",
+          "displayMath": null,
+          "marks": "03",
+          "clo": "CO4, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

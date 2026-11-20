@@ -1,0 +1,112 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health & Life Sciences",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Mid-term Examination, Spring 2026",
+    "courseCode": "0223-111",
+    "courseTitle": "Art of Living",
+    "sectionsAndTeachers": "Section: Spring 2026, Level-Term: L2-T1, Teacher's Initial: MA",
+    "time": "1 Hour 30 Minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": "\"Split answering is strictly prohibited\""
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Identify two common \"mental boxes\" that limit university students today (e.g., fear of judgment, background limitations, CGPA obsession, social comparison). Explain how they restrict growth.",
+          "displayMath": null,
+          "marks": "2+1",
+          "clo": "PLO1, CLO1, CLO3, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Share one assumption about yourself that may be limiting your growth.",
+          "displayMath": null,
+          "marks": "+3",
+          "clo": "PLO1, CLO1, CLO3, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Identify one personal limitation you may be creating for yourself. What measurable action will you take within the next 3 months to challenge it?",
+          "displayMath": null,
+          "marks": null,
+          "clo": "PLO1, CLO1, CLO3, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Identify one belief or behavioural habit that university students must unlearn to grow in the modern world. Explain why it damages personal or professional development.",
+          "displayMath": null,
+          "marks": "3+3",
+          "clo": "PLO1, CLO1, 2, 3, C3, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "What specific practice will you follow to replace it?",
+          "displayMath": null,
+          "marks": null,
+          "clo": "PLO1, CLO1, 2, 3, C3, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Compare the two reactions. Whose mindset reflects stronger self-esteem and growth mindset? Justify your answer analytically.",
+          "displayMath": null,
+          "marks": "3+3",
+          "clo": "PLO5, CLO2, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "When you personally experience failure, what is your usual reaction pattern? How can emotional intelligence help you respond more constructively?",
+          "displayMath": null,
+          "marks": null,
+          "clo": "PLO5, CLO2, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Critically differentiate between productive use and unethical dependence on technology. How does each impact long-term competence?",
+          "displayMath": null,
+          "marks": "3+4",
+          "clo": "PLO2, CLO4, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "As a serious university student, outline two specific strategies you will follow to prepare for an AI-driven future while maintaining human values.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "PLO2, CLO4, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

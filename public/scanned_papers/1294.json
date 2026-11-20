@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Final Examination Spring 2026",
+    "courseCode": "0512-1207",
+    "courseTitle": "Microbial Genetics",
+    "sectionsAndTeachers": "Level and Term: L-1, T-2, Section: 253 (A+B), Course Teacher Initials: DMI",
+    "time": "02 Hours",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Discuss the detail process of molecular cloning with diagram.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO7, PLO6, C6",
+          "hasFigure": true,
+          "figureDescription": "Diagram of molecular cloning"
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Explain the common types of cloning vectors. Briefly discuss the applications of bacterial plasmids in biotechnology.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO7, PLO6, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Discuss the process of cut-and-paste transposition and illustrate it with a labeled diagram.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO6, PLO4, C6",
+          "hasFigure": true,
+          "figureDescription": "Labeled diagram of cut-and-paste transposition"
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Explain the mechanism of copy-and-paste transposition with figure.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO6, PLO4, C2",
+          "hasFigure": true,
+          "figureDescription": "Figure of copy-and-paste transposition"
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "List the types of gene libraries. Elaborate the procedure for the preparation of gene libraries with a diagram.",
+          "displayMath": null,
+          "marks": "5.0",
+          "clo": "CLO7, PLO6, C6",
+          "hasFigure": true,
+          "figureDescription": "Diagram of gene library preparation"
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "What are the differences between sticky ends and blunt ends?",
+          "displayMath": null,
+          "marks": "3.0",
+          "clo": "CLO7, PLO4, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Illustrate and discuss the different stages of the T4 bacteriophage life cycle.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO6, PLO4, C2",
+          "hasFigure": true,
+          "figureDescription": "Illustration of T4 bacteriophage life cycle"
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Briefly describe the applications and significance of bacteriophages in biotechnology.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO6, PLO4, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Describe and illustrate the gene structure of prokaryotes and eukaryotes.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO5, PLO5, C6",
+          "hasFigure": true,
+          "figureDescription": "Illustration of prokaryotic and eukaryotic gene structure"
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Explain mitochondrial inheritance in yeast and contrast it with genetic inheritance mechanisms in bacteria.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO7, PLO6, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

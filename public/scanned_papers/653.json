@@ -1,0 +1,102 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Mid Term Examination, Summer – 2026",
+    "courseCode": "0531-121",
+    "courseTitle": "Chemistry",
+    "sectionsAndTeachers": "Section: A, B | Level-Term: L1-T2 | Teacher's Initial: AAA",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Explain the variation of atomic radius across a group and across a period with the definition of atomic radius.\nOr\nDiscuss the terms ionization energy and electron affinity shortly and the reason of being the $1^{st}$ ionization energy of O lower than that of N.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-1, C(2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "State the D-Broglie's wave particle duality equation. Derive the equation.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-2, C(3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Given that, frequency of a light spectrum is $5 \\times 10^{10} \\text{ sec}^{-1}$. Calculate the energy.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO-2, C(3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Define Isobar and Isotone with examples.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO-1, C(1)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Given, $R_H = 109678 \\text{ cm}^{-1}$. Determine the energy, wavelength and wave number of radiations emitted due to the electron transition from $7^{th}$ energy shell to $2^{nd}$ energy shell.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-1, C(2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Explain metallic bond and the properties of metal.\nOr\nDescribe covalent bond with some of its examples. Discuss the differences between sigma bond & pi bond.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-3, C(2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Define Hydrogen bond. Mention the bonds water can have.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO-3, C(2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Given, there are two isomers of an organic compound having different H-bonds. Explain the H-bonds present in O-nitrophenol & P-nitrophenol.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-3, C(2)",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

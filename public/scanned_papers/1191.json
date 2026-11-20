@@ -1,0 +1,102 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Final Examination, Fall – 2024",
+    "courseCode": "0541-111",
+    "courseTitle": "Differential and Integral Calculus",
+    "sectionsAndTeachers": "Section: A, B, C, D, E, F; Level-Term: L1-T1; Teacher's Initial: SDN(A+B+C+D+E), HRP(F)",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "[Answer all the following questions sequentially]",
+    "instructions": "The figures in the right margin indicate the full marks and corresponding course outcomes."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1.",
+          "subNum": "a",
+          "text": "If $u = \\ln\\sqrt{x^2 + y^2 + z^2}$ then investigate the value of $\\frac{\\partial^2 u}{\\partial x^2} + \\frac{\\partial^2 u}{\\partial y^2} + \\frac{\\partial^2 u}{\\partial z^2}$ in terms of $u$.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-2 (C4)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1.",
+          "subNum": "b",
+          "text": "Illustrate Euler’s theorem on the Homogeneous function. If $u = \\sin^{-1}\\left(\\frac{x}{y+z}\\right)$ then examine the value of $x\\frac{\\partial u}{\\partial x} + y\\frac{\\partial u}{\\partial y} + z\\frac{\\partial u}{\\partial z}$.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-2 (C4)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2.",
+          "subNum": "a",
+          "text": "Calculate the integrals i) $\\int \\cos^3 x \\, dx$ ii) $\\int e^{qx} \\sin px \\, dx$",
+          "displayMath": null,
+          "marks": "9",
+          "clo": "CO-2 (C4)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2.",
+          "subNum": "b",
+          "text": "Calculate the integrals i) $\\int_0^{\\pi/2} \\frac{\\sin x}{\\sin x + \\cos x} \\, dx$ ii) $\\int_0^a \\int_0^x \\int_0^y x^3 y^2 z \\, dz \\, dy \\, dx$",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO-2 (C4)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3.",
+          "subNum": null,
+          "text": "Compute the largest area lying above the $x$-axis and included between the circle $x^2 + y^2 = 8x$ and the parabola $y^2 = 4x$.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-3 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4.",
+          "subNum": "a",
+          "text": "Examine that Gamma function is the generalization Factorial function.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-2 (C4)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4.",
+          "subNum": "b",
+          "text": "Identify the value of $\\Gamma(-\\frac{7}{2})$.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO-2 (C4)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4.",
+          "subNum": "c",
+          "text": "Calculate the value of the definite integral i) $\\int_0^{\\pi/2} \\sin^2 x \\cos^{\\frac{5}{2}} x \\, dx$ ii) $\\int_0^1 x^4 (1 - x)^{\\frac{11}{2}} \\, dx$",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-2 (C4)",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

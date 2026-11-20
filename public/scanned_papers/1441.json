@@ -1,0 +1,147 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": "Department of Computing and Information System",
+    "examTitle": "Final Examination: Fall Semester-2025",
+    "courseCode": "CIS 323",
+    "courseTitle": "Information System Analysis and Planning",
+    "sectionsAndTeachers": "Program: B.Sc. in CIS",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer all the followings questions",
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Explain \"Software crisis\" with respect to stack holder of software development team. give example.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-1 L1,L5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Identify OOAD principles in the current design. Specifically point out of High Cohesion, and Low Coupling principles",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-1 L2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Explain NLA for defining class, object, Attribute, methods with example for given banking system.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2 L5,L1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "How do you manage different types of accounts through Inheritance and polymorphism.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Draw a class diagram for online hotel reservation system",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "What is a design pattern? Name two main benefits of using design patterns in software development.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-4 L1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "Briefly explain how the Factory Pattern works and give an example scenario where it is particularly useful.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-4 L3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "i",
+          "text": "hotel reservation system adopted Spring Boot as part of its digital transformation to modernize its retail platform and support modular, scalable development. Based on this context, answer the following: Provide a sample application.properties configuration, including: Server port, Database URL, username, password JPA & Hibernate settings",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CLO-3 L6",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "4",
+          "subNum": "ii",
+          "text": "Define model for orders model.(Ordersno, date, customername, product name, quantity, price)",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "iii",
+          "text": "Define a controller used for a key module (Orders) and explain the use of relevant annotations such as Controller, @GetMapping, @PostMapping, @Autowired",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "iv",
+          "text": "Create a basic Repository interface using Spring Data JPA.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "v",
+          "text": "Define the Service layer, including how it connects Controller and Repository",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Business and Entrepreneurship",
+    "department": "Department of Business Administration",
+    "examTitle": "Midterm Examination, Fall 2026",
+    "courseCode": "0222-114",
+    "courseTitle": "History of the Emergence of Bangladesh",
+    "sectionsAndTeachers": "Sections: 72 (A-H), Teacher Initial: SA & AS",
+    "time": "90 Minutes",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "Each question carries 5 marks. [All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Bangladesh sits on the world's largest delta, crisscrossed by rivers and shaped by the monsoon. Outline the major characteristics of Bangladesh by describing its geographical location, delta and soil, rivers, weather and coastal area.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Imagine a country in rapid transition, where a change of government, economic pressure and social strain all touch everyday life. Identify the present political, economic and social condition of Bangladesh as of 2026, giving at least one concrete fact for each.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Study the two sketches below. Sketch 1 shows a village settlement of ancient Bengal, and Sketch 2 shows an urban residential area of present-day Bangladesh. Develop the human activities in ancient Bengal with those in present-day Bangladesh by analyzing at least three areas, (for example, settlement and housing, economic activity, and transportation), and state one similarity and one dissimilarity between the two eras.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": true,
+          "figureDescription": "Two sketches: Sketch 1 depicts a rural village scene with huts, palm trees, and a boat on a river. Sketch 2 depicts a modern urban scene with multi-story apartment buildings and cars."
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "In an era of emerging sovereignty, the independent Sultans of Bengal carved out a distinct identity for the region. Discover the overall contributions of the Independent Sultani Period (1338-1538) to the political, economic, social and cultural development of Bengal.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "Once a trading company, the English East India Company became the master of Bengal after 1757. Examine the causes of the Battle of Plassey and its consequences for Bengal.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

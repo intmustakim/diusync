@@ -1,0 +1,62 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": "Department of Agricultural Science",
+    "examTitle": "Second Class Test Exam",
+    "courseCode": "08191101",
+    "courseTitle": "Farm Power and Machinery",
+    "sectionsAndTeachers": "Semester: Fall 25, Level & Term: L-1, T-1, Section: B+C, Course Teacher: MAR",
+    "time": "50 Minutes",
+    "marks": "15",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "What are the objectives of tillage? Differentiate between disc plough and disc harrow.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Define field capacity and field efficiency of a machine with mathematical expression. What are the factors affecting the field capacity and efficiency of a machine?",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "How do you determine annual cost of a combine harvester?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Calculate the effective field time in hr/ha of a 3-bottom 45 cm mould board plough when operated by a tractor at a forward speed of 6 km/hr to cultivate 8 ha land. 20% time is lost for turning and other reasons. If the tractor hiring cost with labour and implements is Tk 200 per hour, what will the cost of tillage for this land be?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+"use client";
+
+import { useState } from "react";
+import Image from "next/image";
+import {
+  Crown,
+  Building2,
+  GraduationCap,
+  Zap,
+  Layers,
+  Database,
+  Smartphone,
+  ExternalLink,
+  Send,
+} from "lucide-react";
+import type { Contributor } from "@/lib/types";
+import { GithubIcon } from "./Icons";
+
+interface LeadCardProps {
+  person: Contributor;
+}
+
+function getInitials(name: string): string {
+  const parts = name.trim().split(/\s+/);
+  if (parts.length === 0) return "";
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+}
+
+export function LeadCard({ person }: LeadCardProps) {
+  const [imageError, setImageError] = useState(false);
+  const initials = getInitials(person.name);
+
+  // Skill mapping
+  const skills = person.skills && person.skills.length > 0
+    ? person.skills
+    : [
+        { icon: "zap", label: "Routine Engine" },
+        { icon: "layers", label: "UI Architecture" },
+        { icon: "db", label: "Realtime DB" },
+        { icon: "phone", label: "Mobile PWA" },
+      ];
+
+  const renderSkillIcon = (iconName: string) => {
+    switch (iconName) {
+      case "zap":
+        return <Zap className="w-3.5 h-3.5" />;
+      case "layers":
+        return <Layers className="w-3.5 h-3.5" />;
+      case "db":
+        return <Database className="w-3.5 h-3.5" />;
+      case "phone":
+        return <Smartphone className="w-3.5 h-3.5" />;
+      default:
+        return <Zap className="w-3.5 h-3.5" />;
+    }
+  };
+
+  return (
+    <div className="lead">
+      <span className="av on">
+        {person.imageUrl && !imageError ? (
+          <Image
+            src={person.imageUrl}
+            alt={person.name}
+            fill
+            sizes="(max-width: 700px) 96px, 128px"
+            className="object-cover"
+            onError={() => setImageError(true)}
+            unoptimized={person.imageUrl.startsWith("http")}
+          />
+        ) : (
+          <span>{initials}</span>
+        )}
+      </span>
+
+      <div>
+        <h3>
+          {person.name}
+          <span className="bg2">
+            <Crown className="w-3.5 h-3.5" />
+            {person.role}
+          </span>
+        </h3>
+
+        <div className="mt2">
+          <span>
+            <Building2 className="w-3.5 h-3.5" />
+            {person.department || "SWE"}
+          </span>
+          <span>
+            <GraduationCap className="w-3.5 h-3.5" />
+            {person.batch || "Batch 48"}
+          </span>
+        </div>
+
+        <p>
+          {person.quote ||
+            person.description ||
+            "Learn the fundamentals, build with purpose, and lead with innovation."}
+        </p>
+
+        <div className="sk">
+          {skills.map((skill, idx) => (
+            <span key={idx}>
+              {renderSkillIcon(skill.icon)}
+              {skill.label}
+            </span>
+          ))}
+        </div>
+
+        <div className="ac">
+          {person.githubUrl && (
+            <a
+              className="btn"
+              href={person.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${person.name}'s GitHub`}
+            >
+              <GithubIcon className="w-4 h-4" />
+              GitHub
+            </a>
+          )}
+          {person.portfolioUrl && (
+            <a
+              className="btn"
+              href={person.portfolioUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${person.name}'s Portfolio`}
+            >
+              <ExternalLink className="w-4 h-4" />
+              Portfolio
+            </a>
+          )}
+          <a
+            className="btn gh2"
+            href={person.messageUrl || "mailto:contact@diusync.com"}
+            aria-label={`Message ${person.name}`}
+          >
+            <Send className="w-4 h-4" />
+            Message
+          </a>
+        </div>
+      </div>
+    </div>
+  );
+}

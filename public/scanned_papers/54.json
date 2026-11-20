@@ -1,0 +1,72 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "QUIZ-2(missing), Summer 2026",
+    "courseCode": "SE214",
+    "courseTitle": "Algorithm Design & Analysis",
+    "sectionsAndTeachers": "Sections: 44 & Teacher: AS",
+    "time": "30 Minutes",
+    "marks": "15",
+    "answerAll": null,
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "A cashier has an unlimited supply of coins with denominations {1, 2, 5, 10}. Using Dynamic Programming, construct the DP table to determine the minimum number of coins required to make an amount of 12.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "A thief is planning to steal items from a store. The knapsack can carry a maximum weight of 10 kg. The available items are:\n\n| Item | Weight (kg) | Profit ($) |\n| :--- | :--- | :--- |\n| 1 | 2 | 20 |\n| 2 | 3 | 30 |\n| 3 | 4 | 40 |\n| 4 | 5 | 50 |\n\nConstruct the Dynamic Programming table for the 0/1 Knapsack Problem to determine the maximum profit that can be obtained.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Consider the two sequences: S1 = \"XYZXYZ\" and S2 = \"XYZZX\"",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Construct the Dynamic Programming table to find the length of the Longest Common Subsequence (LCS).",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Trace back the table and write one LCS.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

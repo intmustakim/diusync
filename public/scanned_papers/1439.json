@@ -1,0 +1,117 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science and Information Technology (FSIT)",
+    "department": "Department of Computer Science and Engineering (CSE)",
+    "examTitle": "Final Examination, Semester: Spring'2018",
+    "courseCode": "STA133",
+    "courseTitle": "Statistics and Probability",
+    "sectionsAndTeachers": "Section: ALL, Course Teacher: ALL",
+    "time": "2.0 hrs",
+    "marks": "40",
+    "answerAll": "Answer any three of the following questions including question # 1:",
+    "instructions": "The figures in the right margin indicate the full marks."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "In an exam, students were sitting for theoretical and practical test. It is found that no student failed in both subject. 85% passed in theoretical and 70% passed in practical test. Calculate probability for a randomly chosen student (i) failed in both test; (ii) passed in both test; (iii) passed in theoretical test, it is confirmed that the student passed in practical test.",
+          "displayMath": null,
+          "marks": "1+3+4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "If average time to get a service in a Bank is 2.5 minutes, what is the probability that you will get a service in less than 2 minutes?",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "A study conducted at VP1&SU to determine if certain static arm-strength measures have an influence on the \"dynamic lift\" characteristics of an individual. 5 individuals were subjected to strength tests and then were asked to perform a weight-lifting test in which weight was dynamically lifted overhead. The data are given here: \n\n| Individual | Arm Strength | Dynamic Lift |\n|---|---|---|\n| 1 | 17 | 71 |\n| 2 | 19 | 48 |\n| 3 | 19 | 88 |\n| 4 | 19 | 75 |\n| 5 | 22 | 91 |\n\ni. Find the fitted regression equation of Dynamic Lift on Arm-strength.\nii. Calculate the coefficient of determination and also comment on it.",
+          "displayMath": null,
+          "marks": "4+3",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Table showing Individual, Arm Strength, and Dynamic Lift data."
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "A tire manufacturer wants to determine the inner diameter of a certain grade of tire. The data are as: 572, 572, 573, 568, 569, 575, and 565.\ni. Find the coefficient of variation and range.\nii. If the Coefficient of variation of two set of variables like set A is 10% and set B is 30%. Then comment on that.",
+          "displayMath": null,
+          "marks": "3+2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "The probability of a telesales representative making a sale on a customer call is 0.05. Find the probability that-\ni. No sales are made in 5 calls\nii. More than 3 sales are made in 10 calls\niii. Average sales in 7 calls",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Define Binomial probability distribution. Two balls are drawn successively without replacement from a box which contains 4 white balls and 3 red balls. Find the probability that-\ni. The first ball drawn is white and the second is red\nii. Both balls are red",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "A lot of 500 parts produced on 3 machines were inspected and classified into three grades. The results were given in the following table. If a part is selected at random from this lot, then find the following probabilities that:\n\n| Grade | Machine I | Machine II | Machine III | Total |\n|---|---|---|---|---|\n| Satisfactory | 95 | 105 | 100 | 300 |\n| Rework | 19 | 21 | 110 | 150 |\n| Scarp | 05 | 15 | 30 | 50 |\n| Total | 119 | 141 | 240 | 500 |\n\ni. It is a satisfactory part or is produced on machine II.\nii. It is produced by machine III\niii. It is scrapped given that it is produced on machine I\niv. It is a rework part and is produced on machine II.",
+          "displayMath": null,
+          "marks": "2+1+1+1",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Table showing parts classification by Grade and Machine."
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "A random sample of five drivers insured with a company and having similar auto insurance policies was selected. The following table lists their driving experiences (in years) and monthly auto insurance premiums:\n\n| Driving Experience (years) | Monthly Auto Insurance Premium |\n|---|---|\n| 5 | 64 |\n| 2 | 87 |\n| 12 | 50 |\n| 9 | 71 |\n| 15 | 84 |\n\ni. Do you expect a positive or a negative relationship between these two variables? Explain your opinion.\nii. Calculate coefficient of determination and comment on it.",
+          "displayMath": null,
+          "marks": "4+2",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Table showing Driving Experience vs Monthly Auto Insurance Premium."
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Illustrate the following terms with examples:\nCoefficient of determination, Poisson probability distribution, conditional probability, Correlation coefficient.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

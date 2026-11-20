@@ -1,0 +1,127 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Summer 2025",
+    "courseCode": "SE 312",
+    "courseTitle": "Software Quality Assurance & Testing",
+    "sectionsAndTeachers": "Teachers & Sections: MNA, KMH, CP, FF, RRB, MTM (40A - 40I)",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Code snippet:\n#include <stdio.h>\nint main() {\nint number, i = 1, sum = 0, result = 1;\nprintf(\"Enter a positive integer: \");\nscanf(\"%d\", &number);\nif (number > 0) {\nprintf(\"Input is valid.\\n\");\nwhile (i <= number) {\nprintf(\"Current number: %d\\n\", i);\nif (i % 2 == 0) {\nsum += i;\nprintf(\"Added %d to sum.\\n\", i);\n}\ni++;\n}\nprintf(\"Sum of even numbers from 1 to %d is: %d\\n\", number, sum);\n}\nelse {\nprintf(\"You entered a negative number!\\n\");\nprintf(\"......Performing a different calculation...\\n\");\nwhile (i>=number) {\nprintf(\"Current number: %d\\n\", number);\nnumber = -number;\nif (number!= 0) {\nprintf(\"Now Current Number : %d\\n\", number);\n}\nelse{\nprintf (\"You choose Zero!\");\n}\n}\n}\nprintf(\"Program ended.\\n\");\nreturn 0;\n}",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "C code snippet for question 1"
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Inspect the above code and Draw Control Flow Graph (CFG).",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Calculate Cyclomatic Complexity of the program.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Prepare the list of independent paths that are required to cover the CFG.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "Generate Test cases according to the independent paths for the above program.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "A software company is developing an online ticket booking system. During the testing phase, several defects were reported, tracked, fixed, and re-tested before final deployment. Illustrate and explain the Bug Life Cycle with a proper diagram.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-4 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Your team is currently testing a newly developed Budgeting Module, which consists of 2500 lines of code (2.5 KLOC). During the initial testing phase, your QA team identified 120 defects in the module. Over a period of 38 business days, the development team managed to resolve 100 of these defects. However, upon re-testing, 25 of the resolved defects were still found to be problematic and required further attention. Out of those, 15 defects were rejected by the testers due to improper fixes or incomplete resolution. In the second phase, over the next 22 business days, the developers resolved 20 out of the remaining defects. After re-testing in the third phase, 10 of these defects were once again found to be problematic and subsequently rejected by the testing team. Now, Calculate and present the formulas for the following:\ni. Defect Density\nii. Defect Removal Rate\niii. Turn Around Time (TAT)\niv. Defect Rejection Rate",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-4 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Code snippet:\n#include <stdio.h>\nint main() {\nint m = 23, n = 19, o = 14, s = 0;\nprintf(\"Entered numbers are: m = %d ; n = %d ; o = %d \\n\", m, n, o);\nif (m > n && n > o || m == o) {\ns = m + n - o;\nprintf(\"Sum = %d \\n\", s);\n}\nelse{\ns = m + n + o;\nprintf(\"Sum = %d \\n\", s);\n}\nreturn 0;\n}",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "C code snippet for question 4"
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Derive test cases for the above code using Condition Coverage technique and validate that it does not give a guarantee about full coverage.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-4 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Apply different Mutations for the above code segment by designing Test cases.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO-4 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Quiz - 1",
+    "courseCode": "CSE113",
+    "courseTitle": "Programming and Problem Solving",
+    "sectionsAndTeachers": "Fall 2026",
+    "time": "30 Minutes",
+    "marks": "15",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Draw the flowchart of a program that finds the number of hours, minutes, and seconds in a given number of seconds. For example, how many hours, minutes, and seconds are there in 10,000 seconds?",
+          "displayMath": null,
+          "marks": "7",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Table showing Sample Input: 10,000 and Sample Output: 2 hours, 46 minutes, 40 seconds"
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Draw a flowchart that takes a number and print all the odd divisors of that number excluding 1 and the number itself.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Table showing Sample Input: 6 and Sample Output: 3"
+        }
+      ]
+    }
+  ]
+}

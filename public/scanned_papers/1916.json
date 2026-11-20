@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Agriculture Sciences",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Mid-term Examination, Fall – 2026",
+    "courseCode": "0815-1105",
+    "courseTitle": "Biochemistry I (General Biochemistry)",
+    "sectionsAndTeachers": "Section: 262 All, Level-Term: L1-T2, Teacher's Initial: MSA",
+    "time": "1 Hour 30 Minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": "Split answering is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define a cell. Briefly explain its classification with the help of proper diagram.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "PLO1 CLO1 C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "If you see a plant cell under a microscope, what will be its picture? Draw it with a labelled diagram.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "PLO1 CLO1 C3",
+          "hasFigure": true,
+          "figureDescription": "Plant cell diagram"
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "A cell is actively producing and transporting proteins. Based on this situation, describe, with proper diagrams, how the endoplasmic reticulum and Golgi body separately contribute to the cell's activities.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "PLO1 CLO1 C3",
+          "hasFigure": true,
+          "figureDescription": "Diagrams of endoplasmic reticulum and Golgi body"
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Draw and label a diagram of cell wall.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "PLO1 CLO1 C3",
+          "hasFigure": true,
+          "figureDescription": "Diagram of cell wall"
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Using your knowledge, explain the physical properties of amino acids.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO1 CLO2 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Define a peptide bond and draw its structure.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "PLO1 CLO2 C1",
+          "hasFigure": true,
+          "figureDescription": "Structure of a peptide bond"
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Define protein with its classification.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "PLO1 CLO3 C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Enlist the elemental composition of proteins.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "PLO1 CLO3 C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Analyze the major factors affecting enzyme activity. For each factor, explain how it affects enzyme activity and draw a suitable graph showing the expected relationship.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO1 CLO3 C4",
+          "hasFigure": true,
+          "figureDescription": "Graphs showing factors affecting enzyme activity"
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Briefly analyze how an enzyme-substrate complex is formed.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "PLO1 CLO3 C4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Spring 2026",
+    "courseCode": "SE214",
+    "courseTitle": "Algorithm Design and Analysis",
+    "sectionsAndTeachers": "Sections & Teachers: SA(A,B,C), IS(D,H), FE(E,F,G), MMSI(I,J), SSI(K,L), AF(M,N), AG(O)",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Compare Greedy algorithms and Dynamic Programming in terms of how they use optimal substructure and overlapping subproblems to achieve optimal solutions.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-3 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "A research team is preparing a survival backpack for a week-long expedition into a remote rainforest. The backpack can carry a maximum weight of 7 kg. The team has identified several essential items, each with a weight and a \"survival importance score\" that reflects how useful the item is during the trip.\n\n| Item | Description | Weight (Kg) | Importance Value |\n| :--- | :--- | :--- | :--- |\n| A | Tent | 4 | 40 |\n| B | First-Aid Kit | 3 | 30 |\n| C | Food Supplies | 2 | 50 |\n| D | Water Filter | 1 | 20 |\n| E | Flashlight | 1 | 10 |\n| F | Rope | 1 | 15 |\n\ni. Select the best combination of items to include in the backpack so that (constraint is either you can select the item or not) the total importance value is maximized.\nii. Explain why the ratio approach won't give an optimal solution for this problem.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO-3 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "A bioinformatics system is comparing two short DNA-like sequences to detect conserved regions. The sequences are deliberately mutated, making the common subsequence hard to see by inspection. The sequences are:\nX = A C G T A C G\nY = G A C A G T C\ni. Identify the common subsequence with maximum possible length showing the approach and traceback path.\nii. Analyze if this problem has multiple solutions or not, if yes then explain why multiple valid LCS sequences may exist in this case.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO-3 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "Analyze how dynamic programming can be used to determine the total number of ways to form a given amount using available coin denominations, assuming each coin can be used multiple times.\nCoins = [1, 2, 3, 5]\nAmount = 6",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO-3 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Using Prim's algorithm, determine the Minimum Spanning Tree (MST) of the given graph, starting from vertex A. Show all steps and justify why the final structure satisfies the properties of an MST.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO-4 Level-5",
+          "hasFigure": true,
+          "figureDescription": "A graph with vertices A, B, C, D, E, F, G, H and weighted edges."
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "A cloud storage service provider is trying to optimize how text data is stored and transmitted between its distributed servers. Due to high bandwidth expenses, the company is charged based on the number of bits used during transmission, where each bit costs 1 Taka. To reduce this cost, the system engineer decides to apply an efficient data compression technique that assigns shorter binary codes to more frequent characters and longer codes to less frequent ones. The following data needs to be processed and transmitted:\naaaaaaaaaabbbbbbbbccccccccddddddeeeefffgg\ni. Determine the Huffman tree and generate the corresponding codes for each character.\nii. Select the appropriate codes to encode the entire data string.\niii. Measure the total transmission cost if 1 bit = 1 Taka.\niv. Estimate the original transmission cost without compression, assuming 1 character = 8 bits.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO-4 Level-5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Consider the following graph, and determine the shortest path using an appropriate algorithm.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO-4 Level-5",
+          "hasFigure": true,
+          "figureDescription": "A directed graph with vertices A, B, C, D, E and weighted edges."
+        }
+      ]
+    }
+  ]
+}

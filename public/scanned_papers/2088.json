@@ -1,0 +1,102 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Midterm Examination, Fall-26",
+    "courseCode": "0223-121",
+    "courseTitle": "Art of Living & Engineering Ethics",
+    "sectionsAndTeachers": "Section: A, B, C, D, E, F, G; Level-Term: L2-T2; Teacher's Initial: JMT, HH",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": "All questions are compulsory.",
+    "instructions": "The second rightmost column indicates the corresponding Course Outcomes (COs) along with their respective Bloom's Taxonomy levels, and the rightmost column indicates the allocated marks for each question."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1",
+          "subNum": null,
+          "text": "A newly appointed mechanical engineer works in a multidisciplinary engineering team. During project meetings, the engineer frequently interrupts colleagues, ignores alternative opinions, and communicates technical decisions without considering their effects on other team members. As a result, misunderstandings arise and cooperation within the team declines.",
+          "displayMath": null,
+          "marks": "3+3=6",
+          "clo": "CO-2 (C4)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1",
+          "subNum": "a",
+          "text": "Analyze how the engineer's lack of professional etiquette may affect teamwork, workplace relationships, and professional responsibilities.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1",
+          "subNum": "b",
+          "text": "Analyze three professional practices the engineer should adopt to improve communication, mutual respect, and collaboration within the team.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": null,
+          "text": "Apply the fundamental principles of mind mapping to show how information can be organized for effective learning.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO-1 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": null,
+          "text": "Two engineers are involved in reviewing a major engineering project when they discover a safety problem that could affect users if the project proceeds. The project is already close to completion, and stopping it would cause significant financial losses and delay the expected benefits to the public. After discussing the issue, both engineers recommend that the project should not proceed until the safety concern is addressed. Engineer A explains that the decision is necessary because engineers are expected to follow the established professional requirements and organizational rules governing safety. Engineer B agrees with the decision but considers the interests of the organization, the affected users, and other stakeholders, seeking a solution that balances the needs of all parties and minimizes harm while maintaining caring relationships.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CO-1 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": "a",
+          "text": "Apply Kohlberg's theory of moral development to classify the moral reasoning of Engineer A and Engineer B according to their respective levels of moral development.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": "b",
+          "text": "Relate Engineer B's moral reasoning to the relevant level of moral development by applying Gilligan's theory.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4",
+          "subNum": null,
+          "text": "Analyze the steps for resolving a moral dilemma and explain how each step helps an engineer fulfill their responsibility toward society in reaching an ethical decision.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO-2 (C4)",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

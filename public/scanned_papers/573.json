@@ -1,0 +1,162 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computing and Information System",
+    "examTitle": "Final Examination, Summer-2025",
+    "courseCode": "MAT101",
+    "courseTitle": "Mathematics I",
+    "sectionsAndTeachers": "Level: 1 Term: 2",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "An aerospace company is evaluating the daily operating cost of a prototype jet engine as a function of its thrust setting. Let $x$ be the thrust level in units of 10,000 lbf (pounds-force). Based on fuel burn, thermal stress on components, and maintenance scheduling, the daily cost $C(x)$ (in thousands of dollars) of running the engine at thrust $x$ is modeled by",
+          "displayMath": "C(x) = x^6 - 12x^5 + 36x^4 + 4",
+          "marks": "5",
+          "clo": "CLO3 L-1,5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "i",
+          "text": "Construct $C'(x)$ and find all the critical points.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "ii",
+          "text": "Find the maximum and minimum daily cost of running the jet engine.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Simplify $\\frac{7x - 25}{(x-3)(x-4)}$ into partial fraction.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO4 L-3,4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Apply the concept of partial fraction to evaluate $\\int \\frac{dx}{x^3+1}$",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO4 L-3,4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Solve the following integrations:",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO4 L-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "i",
+          "text": "$\\int \\frac{4x \\, dx}{\\sqrt{2x^2+1}}$",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "ii",
+          "text": "$\\int x^2 e^{3x} \\, dx$",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "iii",
+          "text": "$\\int \\frac{e^x - 1}{e^x + 1} \\, dx$",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Evaluate the integration the function $\\sec^3 \\theta$ within the interval $0$ to $\\frac{\\pi}{4}$",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO4 L-1,4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Find the area of the largest region bounded by the circle $x^2 + y^2 = 16$ and the straight line $x - 2 = 0$.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO4 L-1,4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "A warehouse worker uses a hand truck to move a heavy crate along the floor. The combined displacement of the crate can be described by the vector",
+          "displayMath": "\\vec{r} = 3\\hat{i} + 2\\hat{j} - 5\\hat{k} \\text{ (in meters)}",
+          "marks": "5",
+          "clo": "CLO4 L-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "During this move, the worker applies a steady force",
+          "displayMath": "\\vec{F} = 2\\hat{i} - \\hat{j} - \\hat{k} \\text{ (in newtons)}",
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "Demonstrate the work done (in joules) by the worker in moving the crate along the given displacement.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

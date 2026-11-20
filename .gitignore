@@ -30,9 +30,8 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
+# env files
 .env*
-!.env.example
 
 # vercel
 .vercel
@@ -57,6 +56,62 @@ __pycache__/
 .venv/
 
 /scratch/
+
+# Temporary & scratch files
+temp_*
+test_*
+verify_*
+walkthrough_*
+temp_downloads/
+*.mp3
+*.mp4
+*.zip
+diusync_screenshots/
+download_test_*/
+design-reference/
+*_ref.html
+diu-sync-notes.html
+q[0-9]*_*
+q*.pdf
+.cache/
+CHAT_TRANSCRIPT_BACKUP.jsonl
+SESSION_SUMMARY.md
+audit_*.json
+
+
+
+scripts/crop_*
+scripts/debug_*
+scripts/inspect_*
+scripts/check_*
+scripts/compare_*
+scripts/find_*
+scripts/screenshot_*
+scripts/q*.txt
+scripts/temp_*
+scripts/dump_*
+scripts/convert_*
+scripts/extract_*
+scripts/fix_*
+scripts/preview_*
+scripts/print_*
+scripts/search_*
+scripts/analyze_*
+scripts/adjust_*
+scripts/auto_*
+scripts/make_*
+scripts/scan_*
+scripts/render_*
+scripts/audit_*
+scripts/capture_*
+scripts/list_*
+scripts/process_*
+scripts/vectorize_*
+scripts/download_*
+scripts/build_walkthrough*
+
+
+
 
 
 

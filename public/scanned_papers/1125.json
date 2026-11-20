@@ -1,0 +1,92 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science and Engineering",
+    "examTitle": "Midterm Examination, Fall 2024",
+    "courseCode": "CSE421",
+    "courseTitle": "Computer Graphics",
+    "sectionsAndTeachers": "Level: 4 Term: 1 Teacher: All",
+    "time": "01:30 Hours",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "i",
+          "text": "Describe the working principle of DVST with a diagram.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "ii",
+          "text": "How do computer graphics benefit the education sector?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Mr Bresenham is trying to improve the DDA line drawing algorithm. For this reason, he derive some parameters for the line-improving DDA algorithm. Now you are Mr. Bresenham and derive the equations for the parameters, including the first parameter.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Mr. Ashik wants to create a fan like the following figure 01. The diameter is twice the radius which is 28. So please help Mr. Ashik to apply the circle Algorithm for preparing this fan in an urgent basis.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CO2",
+          "hasFigure": true,
+          "figureDescription": "A line drawing of a four-bladed fan centered at an origin."
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Discover the new points and plot of figure-02",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CO2",
+          "hasFigure": true,
+          "figureDescription": "An arrow shape plotted on a Cartesian grid."
+        },
+        {
+          "mainNum": "4",
+          "subNum": "i",
+          "text": "Reflect the object in respect of y axis.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "ii",
+          "text": "Rotate the following figure 02, \"*\" degree in y-axis direction",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": "Instruction: \"*\" is the last two digits of your ID (If your ID is 241-15-10834, then the degree will be 34)"
+        }
+      ]
+    }
+  ]
+}

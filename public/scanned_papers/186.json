@@ -1,0 +1,52 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Department of Computer Science and Engineering",
+    "department": "Department of Computer Science and Engineering",
+    "examTitle": "Midterm Examination",
+    "courseCode": "STA 101",
+    "courseTitle": "Statistics and Probability",
+    "sectionsAndTeachers": "Teacher's Initial: TKR, 64_N",
+    "time": "30 minutes",
+    "marks": "15",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "Marks: 5+5+5"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "a",
+          "subNum": null,
+          "text": "Education level of 50 workers of a garments factory is presented as follows:\n\n| Education level | Number of workers |\n| :--- | :--- |\n| Graduate | 2 |\n| Higher Secondary | 3 |\n| Secondary | 13 |\n| Primary | 7 |\n| No education | 1 |\n\nWrite the best measure of central tendency for the above table and calculate it.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "b",
+          "subNum": null,
+          "text": "Monthly screen time(hours) of 9 students are as follows:\n70, 55, 63, 69, 50, 59, 62, 56, 57.\nFind $1^{st}$ Quartile and $2^{nd}$ Quartile. Interpret your results.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "c",
+          "subNum": null,
+          "text": "Draw Box and Whisker plot and detect outliers if there is any.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

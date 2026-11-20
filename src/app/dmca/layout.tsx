@@ -1,15 +1,26 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "DMCA & Copyright Policy",
-  description: "Read the DMCA & Copyright Policy for DIUSync. Learn about academic fair use principles, intellectual property rights, and our prompt takedown procedure.",
+  title: "DMCA & Copyright Policy | DIU Sync",
+  description: "DIUSync respects intellectual property rights and adheres to the Digital Millennium Copyright Act (DMCA). Learn how copyright claims and content takedowns are handled.",
+  keywords: [
+    "DIUSync DMCA", "DIU Sync Copyright", "DIUSync Copyright Policy", "DIU Content Removal"
+  ],
   alternates: {
-    canonical: "/dmca",
+    canonical: "https://diusync.com/dmca",
   },
   openGraph: {
     title: "DMCA & Copyright Policy | DIU Sync",
     description: "Read the DMCA & Copyright Policy for DIUSync. Submit copyright notices and takedown requests directly.",
     url: "https://diusync.com/dmca",
+    siteName: "DIU Sync",
+    images: ["https://diusync.com/opengraph-image"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "DMCA & Copyright Policy | DIU Sync",
+    description: "Read the DMCA & Copyright Policy for DIUSync.",
+    images: ["https://diusync.com/opengraph-image"],
   },
 };
 
@@ -18,5 +29,5 @@ export default function DmcaLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return children;
+  return <>{children}</>;
 }

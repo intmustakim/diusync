@@ -1,0 +1,147 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computing and Information System",
+    "examTitle": "Final Examination, Fall-2025",
+    "courseCode": "CIS313",
+    "courseTitle": "Artificial Intelligence",
+    "sectionsAndTeachers": "Level: 3 Term: 3",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define Artificial Intelligence. briefly explain the difference between \"Thinking Humanly\" and \"Acting Rationally.\"",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "2,3,3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Why is Uniform Cost Search (UCS) guaranteed to find the optimal solution, whereas Depth-First Search (DFS) is not? Explain in terms of path costs.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "2,3,3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "You are given an evaluation function $f(n) = g(n) + h(n)$.\n• Explain how Greedy Best-First Search utilizes this function (i.e., which part does it ignore?).\n• Explain how $A^*$ Search utilizes this function.\n• Which of the two is complete, and why?",
+          "displayMath": "$f(n) = g(n) + h(n)$",
+          "marks": "4",
+          "clo": "2,3,3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Describe the Hill Climbing algorithm. Explain the concepts of a Plateau and a Ridge. Why are these considered problems for local search algorithms?",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "2,3,4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Briefly define Linear Regression and Logistic Regression. State the primary difference in the type of output variable (target) each model predicts.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "2,3,4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "A Data Scientist is building a model to predict the following:\n1. The price of a house (in dollars).\n2. Whether a loan application will be Approved (1) or Denied (0).\n3. The daily temperature (in Celsius).\n4. If an email is Spam or Not Spam.\nClassify which algorithm (Linear or Logistic) should be used for each case and briefly explain why.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "2,3,4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "What is vector in Machine Learning? Give a proper example. Distinguish between parameter and hyper-parameter.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "2,3,4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "What is the vanishing gradient problem? In which activation functions is it most severe, and why? Give at least two modern solutions to mitigate it.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "2,3,4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "Consider a single linear neuron: $y' = wx + b$ and MSE Loss:\nCompute $\\frac{\\partial L}{\\partial w}$ and $\\frac{\\partial L}{\\partial b}$ and write the final Batch Gradient Descent updates for $w$ and $b$ using learning rate $\\eta$.",
+          "displayMath": "$L = \\frac{1}{N} \\sum_{i=1}^{N} (y_i - (wx_i + b))^2$",
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "An input image of size $28 \\times 28 \\times 3$ is convolved with a kernel of size $5 \\times 5 \\times 3$. If stride=1 and no padding is used, calculate the exact output feature map size. Write the general formula for output dimension and explain each term.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "4,5,3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Given the following sentence \"The cat that chased the mouse that ate the cheese ... was black.\" Explain why RNN forgets the subject \"cat\" after 15-20 words. How transformer model solves this problem?",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "4,5,3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "c",
+          "text": "Prove: $AB + AB'C + A'BC = AB + AC + BC$",
+          "displayMath": "$AB + AB'C + A'BC = AB + AC + BC$",
+          "marks": "2",
+          "clo": "4,5,3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Midterm Examination, Spring 2026",
+    "courseCode": "CSE 325",
+    "courseTitle": "Instrumentation and Control",
+    "sectionsAndTeachers": "Level:4 Term:1 Batch:64",
+    "time": "1:30 Hrs",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Differentiate between active sensors and passive sensors with suitable examples.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "State meter loading effect.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Define poles and zeros of a transfer function.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "Recall the reasons why RTDs are preferred over thermocouples for precision measurement.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "e",
+          "text": "List two advantages of electronic instruments.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Explain the construction and operating principle of a Current Transformer (CT). Analyze why the secondary winding of a Current Transformer (CT) should never be left open while the primary is energized.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Solve the circuit in Figure 2(b) to find out the transfer function, $V_2(s)/V_1(s)$.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": true,
+          "figureDescription": "Circuit diagram showing a voltage source V1 connected to a series resistor R and capacitor C, with a parallel resistor R2 across the output V2."
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Design the equivalent single transfer function of the control system shown in Figure 3(a) by systematically reducing the block diagram.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "Block diagram of a control system with multiple feedback loops and feedforward paths."
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "In the circuit shown in Figure 3(b), the voltage across the resistor of value $25\\text{ k}\\Omega$ is to be measured using a voltmeter of sensitivity $2\\text{ k}\\Omega/\\text{V}$ and the range of the meter is $0-150\\text{ V}$. Determine the reading of the voltmeter in each case and the percentage error in the measurement.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "Circuit diagram showing a 250V DC source connected to two resistors R1 (20 kΩ) and R2 (25 kΩ) in series, with a voltmeter connected in parallel to R2."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": null,
+    "examTitle": "Class Test 2",
+    "courseCode": null,
+    "courseTitle": null,
+    "sectionsAndTeachers": "Section: 67_G",
+    "time": null,
+    "marks": "15",
+    "answerAll": null,
+    "instructions": "Date: 21/07/2026"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1",
+          "subNum": null,
+          "text": "Convert the following CFG into non left recursive:",
+          "displayMath": "S \\rightarrow Af \\mid b \\\\ A \\rightarrow Ac \\mid Sd \\mid Be \\\\ B \\rightarrow Ag \\mid Sh \\mid k",
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": null,
+          "text": "Convert the following CFG into left factored:",
+          "displayMath": "S \\rightarrow \\text{stmt} \\mid \\text{stmt block} ; \\text{stmt} \\mid \\text{stmt block} , \\text{stmt} \\\\ \\text{stmt} \\rightarrow \\text{while expr do stmt} \\mid \\text{while expr do stmt block}",
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": null,
+          "text": "Construct LL(1) parsing table:",
+          "displayMath": "S \\rightarrow Bb \\mid cd \\\\ B \\rightarrow aB \\mid \\epsilon \\\\ C \\rightarrow cC \\mid \\epsilon",
+          "marks": "7",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

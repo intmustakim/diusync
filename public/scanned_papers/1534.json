@@ -1,0 +1,82 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Summer 2025",
+    "courseCode": "GE-324",
+    "courseTitle": "Business Analysis & Communication",
+    "sectionsAndTeachers": "Sections & Teachers: (40-A, B, C, H, I) - (AGN); (40-D, E, F, G) - (MJH)",
+    "time": "2:00 Hrs.",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Considering the SWOT factors of the company's project management tool, evaluate which factor will have the most significant impact on the company's future competitiveness. Justify your evaluation with clear reasoning and recommend a strategic course of action the company should prioritize.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3 Level-5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Considering the PESTLE analysis of international expansion, assess which external factor will have the greatest impact on the company's success in the new market. Justify your evaluation with evidence and recommend how the company should address this factor to gain a competitive advantage.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3 Level-5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "You are applying for a managerial position in a multinational company. Justify which CV elements (skills, experience, or achievements) would be most persuasive for this role and justify your choice. Also, assess the importance of email etiquette and recommend how to structure your email to make a professional impact.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3 Level-5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "You are preparing a business proposal to secure investment for a new startup. Design a comprehensive proposal outline that incorporates at least five key components. Additionally, develop a strategy to create and deliver an effective presentation that clearly communicates your proposal, engages investors, and maximizes persuasiveness. Ensure your work is structured, professional, and ready for a real-world investor pitch.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CLO-4 Level-6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "You are starting a new business. Create a stakeholder map showing all the key stakeholders, categorize them into types (e.g., internal, external), and give an example for each. Explain how you would communicate or work with each group to help your business succeed.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO-4 Level-6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "You have been shortlisted for a senior management interview at a global firm. Develop a comprehensive interview preparation plan that integrates both technical and behavioral strategies. Include specific actions, timelines, and methods you would use to maximize performance. Additionally, create a plan for an effective presentation or case discussion you might be required to deliver during the interview.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CLO-4 Level-6",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

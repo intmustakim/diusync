@@ -1,0 +1,157 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Textile Engineering",
+    "examTitle": "Final Examination, Spring 2026",
+    "courseCode": "0413-221",
+    "courseTitle": "Industrial Management",
+    "sectionsAndTeachers": "Level & Term: L2T2, Section: F1, F2, & F3, Course Teacher: Arnob Chowdhury Mithun, Lecturer",
+    "time": "2 hours",
+    "marks": "40",
+    "answerAll": "Answer all the questions",
+    "instructions": "The figures in the right margin indicate the full marks and corresponding course outcomes."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "01",
+          "subNum": null,
+          "text": "Given the following project schedule:",
+          "displayMath": "\\begin{array}{|c|c|c|c|c|} \\hline \\text{Activity} & \\text{Immediate Predecessor} & \\text{Op. Time (a)} & \\text{Most Likely Time (m)} & \\text{P. Time (b)} \\\\ \\hline A & - & 2 & 4 & 6 \\\\ B & A & 1 & 3 & 5 \\\\ C & A & 3 & 6 & 9 \\\\ D & B & 2 & 5 & 8 \\\\ E & C & 4 & 7 & 10 \\\\ F & D, E & 3 & 8 & 13 \\\\ G & C & 1 & 3 & 5 \\\\ H & F, G & 2 & 5 & 14 \\\\ I & H & 1 & 2 & 3 \\\\ \\hline \\end{array}",
+          "marks": "1+4+6",
+          "clo": "CO-3, PO-11, C-5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "01",
+          "subNum": "a",
+          "text": "Define slack time.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "01",
+          "subNum": "b",
+          "text": "Build a network diagram for this problem.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "01",
+          "subNum": "c",
+          "text": "Evaluate the expected time, variance, and discover the critical path for this problem. And determine the possibility of finishing the project in 28 days?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "02",
+          "subNum": null,
+          "text": "A textile company, Green Textiles Ltd., is considering investing in automated weaving machines that will increase production efficiency and reduce labor costs. The initial investment cost of the machines is $750,000. The company expects to achieve savings in operational costs for the next 5 years, as outlined below. Cash Flow Estimates for the next 5 years: $140,000; $160,000; $175,000; $190,000; $210,000 with 10% Discount Rate.",
+          "displayMath": null,
+          "marks": "12",
+          "clo": "CO-3, PO-11, C-5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "02",
+          "subNum": "1",
+          "text": "Determine the Net Present Value (NPV) and IRR of this investment.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "02",
+          "subNum": "2",
+          "text": "Based on your NPV and IRR values, explain whether Green Textiles Ltd. should proceed with the investment in the automated weaving machines.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "03",
+          "subNum": null,
+          "text": "A garment factory in Dhaka operates 10-hour shifts, 6 days a week. Workers are paid below the minimum wage set by the National Minimum Wage Board. Management denies weekly holidays and provides no overtime compensation, citing high production targets. Evaluate the extent to which this factory violates the provisions of the Bangladesh Labor Act, 2006, and recommend specific corrective measures to bring the factory into compliance.",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "CO-2, PO-5, C-5",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "04",
+          "subNum": null,
+          "text": "Before establishing a new textile mill, a company must conduct a market feasibility study. Identify and briefly explain the key components of a market feasibility study, illustrating the importance in evaluating the viability of a new mill setup.",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "CO-3, PO-11, C-5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "05",
+          "subNum": null,
+          "text": "The following activities are planned for a new garment production line setup:",
+          "displayMath": "\\begin{array}{|c|c|c|} \\hline \\text{Activity} & \\text{Predecessor} & \\text{Duration (days)} \\\\ \\hline A & - & 3 \\\\ B & A & 4 \\\\ C & A & 2 \\\\ D & B & 5 \\\\ E & C & 3 \\\\ F & D, E & 2 \\\\ \\hline \\end{array}",
+          "marks": "07",
+          "clo": "CO-3, PO-11, C-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "05",
+          "subNum": "a",
+          "text": "Performing forward and backward passes to find EST, EFT, LST, and LFT for each activity.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "05",
+          "subNum": "b",
+          "text": "Determining the Total Float of each activity.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "05",
+          "subNum": "c",
+          "text": "Identifying the Critical Path and total project duration.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

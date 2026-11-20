@@ -1,0 +1,212 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Fall 2025",
+    "courseCode": "SE 131",
+    "courseTitle": "Data Structure",
+    "sectionsAndTeachers": "Level: 2 Term: 1 Section: A, B, C, D, E, F, G, H, I, J, K Instructor: AB (A, B), MAK (C, D), FA (E), DMA (F, G, H), FE (I, J, K)",
+    "time": "1:30 Hrs",
+    "marks": "25",
+    "answerAll": "Answer questions serially.",
+    "instructions": "Answer questions serially."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "A",
+          "text": "Describe the disadvantages of an Array compared to a Linked List with examples. Explain how these dis-advantages affect the performance of the data structure operations?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-1, Level-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "B",
+          "text": "Define recursion with example of a recursive function.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-1, Level-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Scenario 1: You are working as a digital archivist in an ancient secret library where each scroll is labeled with an alphabetic code that represents the order in which it was discovered. To prepare the archives for decryption, you must first sort the scrolls alphabetically, and later search for specific scrolls when decoding knowledge sequences. After cataloguing, the scroll codes you collected are: J, D, A, G, F, K, H, L, B, I. Compute the complexity of Bubble Sort and complexity Binary Search to sort and search in this array. Show both complexity calculation steps and reasoning.",
+          "displayMath": null,
+          "marks": "2+2",
+          "clo": "CLO-2, Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Scenario 2: A group of students is working on a programming project to manage the scores of players in a mini gaming competition. Initially, the scores of the first few players are recorded in an array as follows: [42, 75, 23, 56, 89, 34]. To efficiently process the data, the students plan to perform the following operations:",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO-3, Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "A",
+          "text": "To analyze performance rankings, sort the scores in ascending order using Bubble Sort. Illustrate the steps of the Bubble Sort algorithm as applied to this array.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "B",
+          "text": "A new player joins the game with a score of 50. Insert this score into the sorted array at the correct position to maintain ascending order. Show the resulting array after insertion (Show the process only).",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "C",
+          "text": "One of the players wants to check if their score 56 exists in the list. Illustrate the basic code to perform a Binary Search for this score in the sorted array.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "A",
+          "text": "Suppose the available memory addresses for Linked list nodes are: \"3000\", \"3025\", \"3050\", \"3075\", \"4000\", \"4025\", \"4050\". Now, you need to store the following passenger names in a linked list in their arrival order: \"Alice\", \"Brian\", \"Catherine\", \"David\", \"Evelyn\", \"Frank\", \"Grace\". They are currently standing in a queue of airline check-in. Perform the following operations one by one:",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO-3, Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Sketch the linked list.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Two passengers, \"Alice\" and \"Brian\", have completed check-in, Sketch the linked list.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "c",
+          "text": "Again sketch the linked list, after three new passengers, \"Hannah\", \"Jim\" and \"Ian\", arrived for check-in.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "d",
+          "text": "If you need to construct a node to store the above data, then write down the basic part of the Code, to create the structure and allocate memory for the linked list?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "B",
+          "text": "A railway-ticketing counter uses a stack to keep track of the last booked tickets. Initially, the stack (capacity = 6) contains: T1, T2, T3. Perform the following operations and illustrate the state of the stack after each one:",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-3, Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Draw the initial stack (show the top pointer and array indexes).",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Push two new tickets: T4, T5.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "c",
+          "text": "Pop one ticket.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "d",
+          "text": "Push new tickets: N1, N2, N3",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "e",
+          "text": "Pop one ticket and Push : M1, M2",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "f",
+          "text": "Pop 6 tickets to empty the stack and show the final state.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

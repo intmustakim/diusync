@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340" width="100%" height="100%">
+  <defs>
+    <style>
+      .edge {
+        stroke: #000000;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .node-circle {
+        fill: #ffffff;
+        stroke: #000000;
+        stroke-width: 2;
+      }
+      .node-text {
+        font-family: "Times New Roman", Times, serif;
+        font-style: italic;
+        font-weight: bold;
+        font-size: 22px;
+        text-anchor: middle;
+        dominant-baseline: central;
+        fill: #000000;
+      }
+      .weight-text {
+        font-family: "Times New Roman", Times, serif;
+        font-size: 19px;
+        text-anchor: middle;
+        dominant-baseline: central;
+        fill: #000000;
+      }
+    </style>
+  </defs>
+
+  <!-- EDGES -->
+  <!-- Top row: B-C, C-D -->
+  <line x1="180" y1="65" x2="340" y2="65" class="edge" />
+  <line x1="340" y1="65" x2="500" y2="65" class="edge" />
+
+  <!-- Bottom row: E-G, G-H -->
+  <line x1="180" y1="275" x2="340" y2="275" class="edge" />
+  <line x1="340" y1="275" x2="500" y2="275" class="edge" />
+
+  <!-- Verticals: B-E, D-H -->
+  <line x1="180" y1="65" x2="180" y2="275" class="edge" />
+  <line x1="500" y1="65" x2="500" y2="275" class="edge" />
+
+  <!-- Node A connections -->
+  <line x1="65" y1="170" x2="180" y2="65" class="edge" />
+  <line x1="65" y1="170" x2="180" y2="275" class="edge" />
+
+  <!-- Node F connections: E-F, C-F, F-G -->
+  <line x1="180" y1="275" x2="260" y2="170" class="edge" />
+  <line x1="340" y1="65" x2="260" y2="170" class="edge" />
+  <line x1="260" y1="170" x2="340" y2="275" class="edge" />
+
+  <!-- C-H diagonal -->
+  <line x1="340" y1="65" x2="500" y2="275" class="edge" />
+
+  <!-- Node J connections -->
+  <line x1="500" y1="65" x2="600" y2="170" class="edge" />
+  <line x1="500" y1="275" x2="600" y2="170" class="edge" />
+
+
+  <!-- WEIGHT LABELS -->
+  <text x="115" y="105" class="weight-text">4</text>
+  <text x="115" y="235" class="weight-text">8</text>
+  <text x="160" y="170" class="weight-text">11</text>
+  <text x="260" y="48" class="weight-text">8</text>
+  <text x="210" y="230" class="weight-text">7</text>
+  <text x="290" y="110" class="weight-text">2</text>
+  <text x="310" y="230" class="weight-text">6</text>
+  <text x="260" y="295" class="weight-text">1</text>
+  <text x="420" y="48" class="weight-text">7</text>
+  <text x="430" y="170" class="weight-text">4</text>
+  <text x="520" y="170" class="weight-text">14</text>
+  <text x="420" y="295" class="weight-text">2</text>
+  <text x="560" y="105" class="weight-text">9</text>
+  <text x="560" y="235" class="weight-text">10</text>
+
+
+  <!-- NODES (CIRCLES & LABELS) -->
+  <!-- Node A -->
+  <g transform="translate(65, 170)">
+    <circle r="22" class="node-circle" />
+    <text class="node-text">A</text>
+  </g>
+
+  <!-- Node B -->
+  <g transform="translate(180, 65)">
+    <circle r="22" class="node-circle" />
+    <text class="node-text">B</text>
+  </g>
+
+  <!-- Node E -->
+  <g transform="translate(180, 275)">
+    <circle r="22" class="node-circle" />
+    <text class="node-text">E</text>
+  </g>
+
+  <!-- Node F -->
+  <g transform="translate(260, 170)">
+    <circle r="22" class="node-circle" />
+    <text class="node-text">F</text>
+  </g>
+
+  <!-- Node C -->
+  <g transform="translate(340, 65)">
+    <circle r="22" class="node-circle" />
+    <text class="node-text">C</text>
+  </g>
+
+  <!-- Node G -->
+  <g transform="translate(340, 275)">
+    <circle r="22" class="node-circle" />
+    <text class="node-text">G</text>
+  </g>
+
+  <!-- Node D -->
+  <g transform="translate(500, 65)">
+    <circle r="22" class="node-circle" />
+    <text class="node-text">D</text>
+  </g>
+
+  <!-- Node H -->
+  <g transform="translate(500, 275)">
+    <circle r="22" class="node-circle" />
+    <text class="node-text">H</text>
+  </g>
+
+  <!-- Node J -->
+  <g transform="translate(600, 170)">
+    <circle r="22" class="node-circle" />
+    <text class="node-text">J</text>
+  </g>
+</svg>

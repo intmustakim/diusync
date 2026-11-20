@@ -1,0 +1,112 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Agriculture Sciences",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Mid-term Examination, Summer 2026",
+    "courseCode": "0815-1105",
+    "courseTitle": "Biochemistry I (General Biochemistry)",
+    "sectionsAndTeachers": "Section: 261 All, Level-Term: L1-T2, Teacher's Initial: MSA",
+    "time": "1 Hour 30 Minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": "Split answering is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define cell. Describe the structure and functions of the nucleus with a labeled diagram.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "PLO1 CLO1 C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Draw and label a plant cell diagram.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "PLO3 CLO2 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "The cell wall is a distinctive characteristic of plant cells and plays an important role in maintaining their shape. Describe the cell wall with a proper diagram and explain its functions.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "PLO1 CLO2 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Draw and label a diagram of a chloroplast.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "PLO3 CLO2 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Using your knowledge of proteins, briefly explain amino acids and peptide bonds.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO2 CLO2 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Define protein and mention two basic functions of it.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "PLO4 CLO2 C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Analyze the roles of terpenoids in plants and discuss their applications in the pharmaceutical and food industries.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO4 CLO5 C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Explain the role of alkaloids or phenolic compounds in the food industry.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO4 CLO2 C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Write about the structure of proteins.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "PLO5 CLO3 C2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

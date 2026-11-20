@@ -1,0 +1,102 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Midterm Examination, Summer 2025",
+    "courseCode": "CSE233",
+    "courseTitle": "Embedded System and IoT",
+    "sectionsAndTeachers": "Level: 4 Term: 2 Batch: 61",
+    "time": "1:30 Hrs",
+    "marks": "25",
+    "answerAll": "Answer all the following Three questions",
+    "instructions": "[All portions of each question must be answered sequentially]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "The Arduino board provides 5V and 3.3V outputs. Explain their purpose using Ohm's Law.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Explain how placing a capacitor with a MOSFET can increase the delay in operation of embedded systems.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Why is a Zener diode often placed across the power input of an embedded device?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "Explain how a transistor acts as a switch in embedded circuits such as LED blinking or motor control.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "e",
+          "text": "Illustrate the various components of a generalized microcontroller architecture using a block diagram.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Develop an Arduino-based automatic obstacle detection system to measure the distance using only a single sensor. Provide the full Arduino code along with a clearly labeled circuit diagram showing all connections.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Develop an Arduino-based system to control the operation of a DC motor using a regulated power supply. The system should allow the Arduino to control the DC motor through an H-bridge motor driver (such as L298N or L293D), enabling forward and reverse motion. Ensure that the DC motor draws regulated power supply from the Arduino board. Include a complete circuit diagram and Arduino code.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Design an Arduino-based automatic alarm system inspired by real-world military or defense applications, such as those potentially used in the recent Iran-Israel conflict. The prototype system should automatically open a door when a siren or buzzer sound is detected. Additionally, an LED should be used as a visual indicator to signal when the system has detected the alarm and triggered the door mechanism. Your answer should include the following sections: Problem Overview, System Requirements, Components Required, System Design with complete block diagram, Software Design and Conclusion.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

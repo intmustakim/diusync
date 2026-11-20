@@ -1,0 +1,119 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computing and Information System(CIS)",
+    "examTitle": "Midterm Examination, Spring-2025",
+    "courseCode": "AOL101",
+    "courseTitle": "Art of Living",
+    "sectionsAndTeachers": "Level: 3 Term: 1",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "text": "Ethics and values play a crucial role in shaping both individual behavior and societal norms. Values are the fundamental beliefs that guide a person's actions, such as honesty, respect, and responsibility. Ethics, on the other hand, refers to the moral principles that govern behavior in a professional or social setting. While values are personal and subjective, ethics are often influenced by societal expectations and professional standards. Ethical dilemmas arise when there is a conflict between personal values and professional responsibilities. For example, a journalist who values honesty may struggle when asked to withhold certain information to protect national security. Ethical decision-making requires critical thinking and the ability to balance personal beliefs with social and professional obligations. Leaders and professionals must follow ethical guidelines to maintain trust and integrity. Ethical behavior is essential in all fields, from business to medicine, as it ensures fairness, accountability, and long-term success.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO4 L-1,2,3,4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Suppose you are a journalist facing an ethical dilemma similar to the one described in the passage. How would you apply ethical decision-making principles to resolve the situation?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Examine the role of ethics in professional fields such as business and medicine. How does ethical behavior contribute to long-term success?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Discuss how personal values can sometimes conflict with professional ethics. Provide an example from the passage and suggest possible ways to handle such conflicts.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "text": "Abir, a university student, always excelled academically and was praised for his intelligence. However, when faced with a difficult assignment, he struggled and gave up quickly, believing that he simply wasn't good at the subject. Instead of seeking help or trying different approaches, he avoided similar challenges in the future. Over time, his confidence decreased, and he missed opportunities for growth. This scenario reflects a fixed mindset, where individuals see intelligence and abilities as unchangeable. In contrast, a growth mindset encourages perseverance, learning from failure, and continuous improvement. People with a growth mindset believe that effort and strategies can improve abilities. If Abir adopted a growth mindset, he could approach challenges with resilience, seek feedback, and develop problem-solving skills. By shifting his mindset, he would enhance not only his academic performance but also his overall personal and professional growth.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO3 L-3,4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "If you were Abir's mentor, how would you guide him to develop a growth mindset and overcome his academic struggles?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "How can adopting a growth mindset positively impact a student's academic and professional success? Discuss with real-life applications.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "text": "Parents play a crucial role in shaping a child's development, providing love, guidance, and emotional support. From birth, children rely on their parents for security, self-worth, and identity. However, as children grow older, their responsibilities towards their parents also increase. Valuing parents involves spending quality time with them, expressing gratitude, and helping them in daily tasks. Strong bonding with parents ensures a healthy relationship and emotional well-being. Additionally, self-parenting is essential for emotional growth, allowing individuals to nurture themselves with compassion and self-care, especially if they lacked emotional support in childhood. Parents also teach social values that guide interactions with peers and friends, emphasizing cooperation, commitment, and respect in relationships. Understanding the balance between personal growth and responsibility towards family and friends is key to maintaining meaningful and supportive relationships throughout life.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO2 L-3,4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Explain the importance of valuing parents and how it strengthens the parent-child relationship.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Suppose a person has had a difficult relationship with their parents. How can self-parenting help them develop emotional well-being?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

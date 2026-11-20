@@ -1,0 +1,73 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Business and Entrepreneurship",
+    "department": "Department of Business Administration",
+    "examTitle": "Final Examination",
+    "semester": "Summer 2025",
+    "courseCode": "0413-112",
+    "courseTitle": "Introduction to Business",
+    "sectionsAndTeachers": "Section: 68 (A, B, C, D); Teacher's Name: DKRT, NAM",
+    "time": "2 hours",
+    "marks": "40",
+    "answerAll": "Answer all of the following questions",
+    "instructions": "[NB: All questions of this part carry equal marks. Answer all of the following questions, Practical and appropriate examples will carry extra marks.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Explain the barriers to international trade and how they affect firms conducting international business.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO-1, Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "At Innovatech, a recent product launch faced unexpected challenges that required quick thinking, effective coordination, and clear leadership from various people in the organization. The company's success depended on how well these individuals used their unique skills and fulfilled their roles. Based on this scenario, compare and classify the different levels of management involved, and explain how the specific managerial skills and roles at each level are essential to overcoming such challenges and ensuring organizational success.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO-1, Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Apply Maslow's hierarchy of needs theory to identify the key stages of motivation in your own life, and develop a plan to meet those needs effectively.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO-2, Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Examine the types of accounting information required by government regulatory agencies and managers inside the company, and classify these requirements based on whether they are for internal or external use.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO-3, Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "TechNova X1, a new smartphone brand, has entered the Bangladesh market. It offers advanced camera features, competitive mid-range pricing, and is available in both online and retail stores. The company runs aggressive social media campaigns and has trained customer service teams, fast repair services, and modern service centers with a premium look. After three months, online sales are growing rapidly, but physical store sales remain low. Analyze how the company's current marketing strategies may be influencing the gap between online and in-store sales, and classify which specific areas require improvement to boost physical store performance.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO-3, Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

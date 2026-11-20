@@ -1,0 +1,62 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": null,
+    "examTitle": "First Quiz, Fall-2026",
+    "courseCode": "MAT211",
+    "courseTitle": "Engineering Mathematics",
+    "sectionsAndTeachers": "Set: B, Batch: 70M",
+    "time": "30 minutes",
+    "marks": "10",
+    "answerAll": null,
+    "instructions": "Date: 03-10-2026"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Define the Linear Ordinary Differential Equation with examples.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Find the differential equation of the of the solution",
+          "displayMath": "4x^2y = Pe^{3x} + Qe^{-3x} - 6x^3",
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": "where P and Q are arbitrary constants."
+        },
+        {
+          "mainNum": "3",
+          "subNum": "I",
+          "text": "Solve the following DE:",
+          "displayMath": "\\frac{dy}{dx} = \\frac{3xy}{x-1}",
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "II",
+          "text": "Solve the following DE:",
+          "displayMath": "x^2 \\frac{dy}{dx} = (5x - 3x^4 + x^3 e^{x^2}) \\cot y",
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Spring 2026",
+    "courseCode": "SE 111",
+    "courseTitle": "Computer Fundamentals",
+    "sectionsAndTeachers": "Sections & Teachers: SI (A,B), MKH (C,D,E), FC (F), AG (G), AAS (H)",
+    "time": "1 Hour 30 Mins",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "When a computer is powered on, it follows a set of built-in instructions that guide it to check hardware components and load the operating system. These instructions are permanently stored inside the system and remain available even when the power is turned off. After startup, the computer uses a fast working space to store currently running programs and open files, allowing them to be accessed quickly. To make processing even faster, the system also relies on a very small and ultra-fast memory, which is located close to the processor. This component temporarily holds the most frequently used data and instructions. This helps the processor avoid repeatedly fetching data from the main working space and improves overall speed. When the computer is turned off or power is interrupted, all temporary working and high-speed data are cleared, while the built-in startup instructions remain unchanged. Based on the scenario, explain the components briefly along with their functions in processing.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO-1 C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "i) Convert $11011_2$ to its Base 16 equivalent Number.\nii) Convert $0111101.101110_2$ to its Base 10 equivalent Number.\niii) Convert $456_{11}$ to its Base 4 equivalent Number.",
+          "displayMath": null,
+          "marks": "9",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "An engineer designs a digital circuit using only one type of logic gate to simplify hardware. By connecting its inputs, he saw that the gate acts as an inverter. By combining two gates, it produces an output only when both inputs are active. With another arrangement, he connects three gates and observes that the same gate generates an output when at least one of its inputs is active. Identify the logic gate the engineer used in the above scenario and illustrate the work using a diagram for each implementation.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-2 C4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Identify the final output for each logic gates from the given logic circuit diagram also simplify the output result and prove your simplification using truth table.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "A complex logic circuit diagram containing AND, OR, and NOT gates with inputs X, Y, and Z."
+        }
+      ]
+    }
+  ]
+}

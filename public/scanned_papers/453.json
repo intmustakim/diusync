@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Nutrition and Food Engineering",
+    "examTitle": "Midterm Examination Summer 2026",
+    "courseCode": "0511-1105",
+    "courseTitle": "Basic Human Nutrition",
+    "sectionsAndTeachers": "Level and Term: L-1, T-1 | Section: 262 All | Course Teacher Initials: AS, SIS, MS, MRH, FKS",
+    "time": "1 hour 30 minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": "Maintaining the order of the questions is highly encouraged"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "What is meant by nutrition and what are nutrients?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1,PLO1,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Illustrate the UNICEF Conceptual Framework of Malnutrition and analyze how immediate, underlying, and basic causes interact to affect child nutritional status.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO1,C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Apply the hierarchical order in human body organization along with examples for each level.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2,PLO1,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Analyze why collagen is considered both fibrous and elastic?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2,PLO1,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Compare the nutrient composition of whole grains and refined grains, and explain how refining affects their nutrient composition.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2,PLO1,C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "A snacks item contains 35 g of carbohydrates, 15 g of fats and 10 g of proteins. Calculate the total number of Kacl of the snacks.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CL23,PLO1,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Classify carbohydrates based on their structural unit.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3,PLO1,C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Differentiate between Glycemic Load and Glycemic Index.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO3,PLO1,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Examine the consequences of consuming excessive empty calorie foods.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO3,PLO1,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "A nutritionist is comparing two foods for a diabetic patient. Food A is boiled brown rice providing 45 g of available carbohydrates with a Glycemic Index (GI) of 50, while Food B is fresh watermelon providing only 10 g of available carbohydrates but with a higher GI of 72. Calculate the GL for both foods and determine which food would be a better choice for a diabetic individual. Justify your answer based on your calculations.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3, PLO1,C1",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Class Test: 01",
+    "courseCode": "DS331",
+    "courseTitle": "Introduction to Data Science, Data Analysis and Data Management",
+    "sectionsAndTeachers": "Section: ",
+    "time": null,
+    "marks": "Total Marks",
+    "answerAll": null,
+    "instructions": "A telecom company is losing many customers every month. The company has customer data such as call duration, internet usage, monthly bill, payment history, complaints, and service plan. The company wants to use data science to predict which customers may leave the service so that it can take early action."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Analyze the given scenario and develop a structured data science workflow that shows how the telecom company can transform raw customer data into a predictive system for identifying customers who are likely to leave the service.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Describe the data collection process in a data science project, and explain the concept of multimodal data with suitable examples.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

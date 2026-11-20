@@ -1,0 +1,82 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health & Life Sciences",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Midterm Examination, Semester: Summer 2025",
+    "courseCode": "0311-111",
+    "courseTitle": "Fundamentals of Agricultural Economics",
+    "sectionsAndTeachers": "Level & Term: 1/2, Section: A, B, Course Teacher: NT",
+    "time": "1 Hr 30 minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": "Split answering is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Discuss the scope of Agricultural economics.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Compare between micro economics and macro economics",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Calculate the marginal utility. The table is as follows: \n| No. of Malta consumed | Total Utility |\n|---|---|\n| 1 | 60 |\n| 2 | 80 |\n| 3 | 97 |\n| 4 | 110 |\n| 5 | 121 |\n| 6 | 128 |",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2, C3",
+          "hasFigure": true,
+          "figureDescription": "Table showing No. of Malta consumed vs Total Utility"
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Express law of diminishing marginal utility from the above table.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Determine the consumption theory and classify the main theories of consumption?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO2, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a, b, c, d, e",
+          "text": "Give the short notes on the following:\na) Modern definition of Economics\nb) Opportunity cost\nc) Positive economics\nd) Utility function\ne) Time Utility",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

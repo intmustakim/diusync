@@ -1,0 +1,92 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Textile Engineering",
+    "examTitle": "Midterm Examination, Semester: Fall-2025",
+    "courseCode": "0723-225",
+    "courseTitle": "Yarn Manufacturing-II",
+    "sectionsAndTeachers": "Name & Designation of the Examiner: Md. Mashud Raihan (MR), Assistant Professor",
+    "time": "1.5 hours",
+    "marks": "25",
+    "answerAll": "Answer all the questions",
+    "instructions": "Form number: OBE/TE/Fall-2025"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Relate the equation with increasing bobbin dia, bobbin speed will be decreases by mentioning their principles.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-1, PO-2, C/L-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Describe the purpose of using a roving frame before a ring frame and explain its importance with a suitable example.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-1, PO-2, C/L-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Summarize the recent developments in roving frame technology and explain their impact on the spinning process.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-1, PO-2, C/L-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "Demonstrate the principles of Servo Motor Drives for Drafting Rollers, and Flyers Work in a Speed Frame",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-1, PO-2, C/L-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "e",
+          "text": "Explain the working principle and procedure of Auto-Doffing System.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-1, PO-2, C/L-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "f",
+          "text": "Summarize material faults, their causes and corrective solutions for the simplex machine.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-1, PO-2, C/L-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Calculate the production in kg per day of 10 modern speed frame machines whose parameters are given below- Flyer speed 1160 rpm, no. of flyer 115, roving count 0.96 Ne, TM 1.3, and efficiency 94%.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-4, PO-2, C/L-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

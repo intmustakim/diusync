@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Midterm Examination Summer 2026",
+    "courseCode": "0512-1201",
+    "courseTitle": "Principles of Genetics",
+    "sectionsAndTeachers": "Level and Term: L1, T2; Section: 261-A; Course Teacher Initials: AR",
+    "time": "1 Hour 30 Minutes",
+    "marks": "25",
+    "answerAll": "Answer the Following Questions:",
+    "instructions": "The figures in the right margin indicate the full marks and corresponding course outcomes."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define test cross, back cross and reciprocal cross with example.",
+          "displayMath": null,
+          "marks": "3.0",
+          "clo": "CLO1, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Discuss the rediscovery of Mendel's work.",
+          "displayMath": null,
+          "marks": "2.0",
+          "clo": "CLO1, PLO1, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "State Mendel's three Laws of Inheritance.",
+          "displayMath": null,
+          "marks": "2.0",
+          "clo": "CLO2, PLO2, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Mention the exceptions of Mendelian inheritance with example.",
+          "displayMath": null,
+          "marks": "3.0",
+          "clo": "CLO3, PLO1, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Explain how lethal gene deviates Mendel's first law.",
+          "displayMath": null,
+          "marks": "2.0",
+          "clo": "CLO3, PLO1, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "What is epistasis? Illustrate the mechanism of duplicate recessive epistasis with example.",
+          "displayMath": null,
+          "marks": "3.0",
+          "clo": "CLO3, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Differentiate between gene and allele.",
+          "displayMath": null,
+          "marks": "2.0",
+          "clo": "CLO1, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "What is multiple allelism? Discuss the inheritance pattern of rabbit while crossing heterozygous Chinchilla and homozygous Himalayan rabbit.",
+          "displayMath": null,
+          "marks": "3.0",
+          "clo": "CLO3, PLO2, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Define linkage group. Construct the linkage map of chromosome 2 and 3 of Drosophila.",
+          "displayMath": null,
+          "marks": "3.0",
+          "clo": "CLO2, PLO2, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Distinguish between genome mapping and karyotyping.",
+          "displayMath": null,
+          "marks": "2.0",
+          "clo": "CLO2, PLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

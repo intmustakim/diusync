@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Midterm Examination Summer 2026",
+    "courseCode": "0512-2105",
+    "courseTitle": "Animal Breeding",
+    "sectionsAndTeachers": "Level and Term: L-2, T-1, Section: 252 (A+B), Course Teacher's Initials: KMH, SBN",
+    "time": "1 Hour 30 Minutes",
+    "marks": "25",
+    "answerAll": "Answer the following questions:",
+    "instructions": "The figures in the right margin indicate the full marks and corresponding course outcomes."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Explain the major applications of animal breeding and genetics in livestock improvement.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO2, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "What is domestication and why it matters? Discuss the core functions of breed associations, highlighting their role in genetic improvement.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO1, PLO2, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "What is breed? Classify breeding methods of farm animals and briefly discuss them.",
+          "displayMath": null,
+          "marks": "3.0",
+          "clo": "CLO2, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Explain the terms gene editing (CRISPR-Cas9), machine learning & precision livestock farming and state their key applications.",
+          "displayMath": null,
+          "marks": "2.0",
+          "clo": "CLO1, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Discuss the breed structure and its practical implications in farm animals.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO2, PLO1, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "State the mating strategies used in farm animals and explain the methods for controlling inbreeding.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO2, PLO2, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "What is sex determination? Elucidate the chromosomal mechanisms of sex determination in farm animals.",
+          "displayMath": null,
+          "marks": "2.0",
+          "clo": "CLO3, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Briefly discuss the concepts of free martin, intersexes and super-sexes in farm animals.",
+          "displayMath": null,
+          "marks": "3.0",
+          "clo": "CLO3, PLO1, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Why are sex-linked traits important in animal genetics? Describe the sex-linked traits observed in farm animals.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO3, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Discuss sex-influenced traits and sex-limited traits in farm animals.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO3, PLO1, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

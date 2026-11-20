@@ -1,0 +1,142 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Final Examination Summer 2026",
+    "courseCode": "0512-1307",
+    "courseTitle": "Enzymology",
+    "sectionsAndTeachers": "Level and Term: L1, T3 | Section: 253 (A+B) | Course Teacher Initials: DNH & MAR",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define enzyme inhibition. Briefly explain reversible and irreversible enzyme inhibition with suitable examples.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "How do competitive and non-competitive inhibitors affect enzyme kinetics? Illustrate their effects using Lineweaver-Burk plots.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Why is enzyme inhibition important? State its major applications.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "What is enzyme specificity? Discuss linkage specificity and stereospecificity with suitable examples.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO1, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Define absolute specificity and discuss the biological and industrial significance of enzyme specificity.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "What is cooperativity? Describe the Koshland-Némethy-Filmer (KNF) model of enzyme cooperativity.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO2, PLO1, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Define covalent modification of enzymes. How does covalent modification regulate the pyruvate dehydrogenase (PDH) complex?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2, PLO2, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "How does chymotrypsin recognize and select its specific substrates?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Elucidate the catalytic mechanism by which chymotrypsin facilitates protein degradation.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO2, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "c",
+          "text": "State the biological significance of lysozyme.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Briefly describe the catalytic mechanism of RNase A in RNA degradation.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO2, PLO1, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Discuss the applications of lysozyme in the medical, pharmaceutical, and food industries.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3, PLO3, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

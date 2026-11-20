@@ -1,0 +1,102 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Summer 2026",
+    "courseCode": "SE 213",
+    "courseTitle": "Digital Electronics & Logic design",
+    "sectionsAndTeachers": "Sections & Teachers: A-D(SP), E-H(NIR), I-L(SIK), M(KRY), N(MTE), O(KNA), P(FT)",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "F(I, J, K, L) = Σ (5, 6, 7, 8, 9) + Σ d(10, 11, 12, 13, 14, 15). Configure k-map simplification technique using don't-care condition to derive the most simplified version of the above expressions along with circuit.",
+          "displayMath": "F(I, J, K, L) = \\sum (5, 6, 7, 8, 9) + \\sum d(10, 11, 12, 13, 14, 15)",
+          "marks": "5",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Express the following function into Product of Sum (POS) standard canonical form and then convert it into its opposite canonical form. F(A, B, C) = (A + \\bar{B}C)(\\bar{A}B + \\bar{C})",
+          "displayMath": "F(A, B, C) = (A + \\bar{B}C)(\\bar{A}B + \\bar{C})",
+          "marks": "5",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Build a full adder logic circuit using decoders.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "An autonomous bus operates on a route from DSC to Dhanmondi with 10 locations, numbered in descending order from Stop 9 to Destination 0. Stop 9 is nearest to DSC, while Destination 0 is the final stop at Dhanmondi. A priority encoder circuit is required to control the bus stop requests. Two passengers simultaneously request to get off at Stops 8 and 5. Illustrate the priority encoder by deriving the Boolean expressions and determine which passenger's stop request is served first.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Demonstrate the following Boolean function using an appropriate multiplexer. Show all steps including Implementation table and final design. F(G, H, I, J) = Σ (0, 3, 5, 6, 8, 9, 14, 15)",
+          "displayMath": "F(G, H, I, J) = \\sum (0, 3, 5, 6, 8, 9, 14, 15)",
+          "marks": "5",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Show the difference between sequential circuit and combinational circuit.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-4 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "T flip flop is a version of the J-K flip flop. Express the following statement with an appropriate circuit diagram.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-4 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "i) In 4-bit shift register: 1001, illustrate how many clock pulses are required to change the content of shift register when all 1's (using by XOR gate for last two bit) ii) Draw and describe the block diagram of Serial Input Serial Output (SISO) Register",
+          "displayMath": null,
+          "marks": "3+4",
+          "clo": "CLO-4 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Moon, Sun, Type, Eye, RotateCcw, Copy, Search, Check, DownloadCloud, Fingerprint, BellRing } from "lucide-react";
+import { X, Moon, Sun, Type, Eye, RotateCcw, Copy, Search, Check, DownloadCloud, Fingerprint, BellRing, Sparkles } from "lucide-react";
 import { useTheme } from "next-themes";
 import { Switch } from "@/components/ui/switch";
 import { usePreferences } from "@/lib/preferences";
@@ -63,112 +63,135 @@ export function SettingsDrawer({ isOpen, onClose }: SettingsDrawerProps) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-background/80 backdrop-blur-sm z-[100]"
+            className="fixed inset-0 bg-black/60 backdrop-blur-xs z-[100]"
           />
-          {/* Responsive Wrapper */}
-          <div className="fixed inset-0 z-[101] flex items-end justify-center md:items-center pointer-events-none">
-            {/* Drawer / Modal */}
+          {/* Centered Modal Wrapper */}
+          <div className="fixed inset-0 z-[101] flex items-center justify-center pointer-events-none p-3 sm:p-4">
+            {/* Modal Container */}
             <motion.div
-              initial={{ y: "100%", opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              exit={{ y: "100%", opacity: 0 }}
-              transition={{ type: "spring", damping: 25, stiffness: 200 }}
-              className="pointer-events-auto flex w-full md:max-w-md flex-col bg-background border-t md:border border-border/50 rounded-t-3xl md:rounded-3xl shadow-2xl overflow-hidden max-h-[90vh] md:max-h-[85vh] relative"
+              initial={{ scale: 0.95, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.95, opacity: 0 }}
+              transition={{ type: "spring", damping: 25, stiffness: 260 }}
+              className="pointer-events-auto flex w-full max-w-[480px] flex-col bg-[var(--card)] border border-[var(--border)] rounded-[24px] shadow-2xl overflow-hidden max-h-[90vh] sm:max-h-[85vh] relative text-[var(--fg)]"
             >
-              {/* Handle (Mobile Only) */}
-              <div className="flex justify-center pt-3 pb-1 md:hidden">
-                <div className="h-1.5 w-12 rounded-full bg-muted-foreground/20" />
-              </div>
-
-            <div className="flex items-center justify-between px-6 py-4 border-b border-border/10">
-              <h2 className="text-xl font-bold tracking-tight">{t('settings')}</h2>
-              <div className="flex items-center">
+              {/* Modal Header */}
+              <div className="flex items-center justify-between px-6 py-5 border-b border-[var(--border)] bg-[var(--card)] shrink-0">
+                <div>
+                  <h2 className="text-lg font-bold tracking-tight text-[var(--fg)] font-display">
+                    {t('settings')}
+                  </h2>
+                  <p className="text-xs text-[var(--muted)] mt-0.5">Preferences & cloud backup</p>
+                </div>
                 <button
                   onClick={onClose}
-                  className="hidden md:flex rounded-full p-2 bg-muted/50 hover:bg-muted text-muted-foreground transition-colors"
-                >
-                  <X className="h-5 w-5" />
-                </button>
-                <button
-                  onClick={onClose}
-                  className="md:hidden rounded-full p-2 bg-muted/50 hover:bg-muted text-muted-foreground transition-colors"
+                  className="rounded-full p-2 text-[var(--muted)] hover:text-[var(--fg)] hover:bg-[var(--sub)] transition-colors cursor-pointer"
+                  aria-label="Close settings"
                 >
                   <X className="h-5 w-5" />
                 </button>
               </div>
-            </div>
 
-            <div className="flex-1 overflow-y-auto p-6 space-y-8">
-              {/* UID Settings */}
-              <div className="space-y-4">
-                <div className="flex items-center justify-between p-4 rounded-2xl bg-card border border-border/40 shadow-sm relative overflow-hidden">
-                  <div className="absolute top-0 right-0 p-4 opacity-5 pointer-events-none">
-                    <Fingerprint className="w-16 h-16" />
+              {/* Modal Scrollable Body with Clean Flex Gap */}
+              <div className="flex-1 overflow-y-auto p-5 sm:p-6 flex flex-col gap-5">
+                
+                {/* 1. Account UID Card */}
+                <div className="w-full shrink-0 p-5 rounded-[18px] bg-[var(--sub)] border border-[var(--border)] shadow-xs relative overflow-hidden flex flex-col gap-4">
+                  <div className="absolute top-0 right-0 p-3 opacity-5 pointer-events-none">
+                    <Fingerprint className="w-16 h-16 text-[var(--fg)]" />
                   </div>
-                  <div>
-                    <h3 className="font-semibold leading-none mb-1 text-sm">Account UID</h3>
-                    <p className="font-mono text-xs text-muted-foreground mt-1 tracking-widest">{uid || 'Generating...'}</p>
+                  
+                  <div className="flex items-center justify-between gap-4">
+                    <div>
+                      <div className="flex items-center gap-2 mb-1.5">
+                        <span className="p-1 rounded-[6px] bg-[var(--card)] border border-[var(--border)] text-[var(--fg)]">
+                          <Fingerprint className="w-3.5 h-3.5" />
+                        </span>
+                        <h3 className="font-bold text-xs uppercase tracking-wider text-[var(--fg)]">Account UID</h3>
+                      </div>
+                      <p className="font-mono text-xs text-[var(--muted)] tracking-wider select-all font-medium">
+                        {uid || 'Generating...'}
+                      </p>
+                    </div>
+
+                    <div className="flex gap-2 relative z-10 shrink-0">
+                      <Button 
+                        variant="outline" 
+                        size="icon" 
+                        className="h-9 w-9 rounded-[10px] border-[var(--border)] bg-[var(--card)] text-[var(--fg)] hover:bg-[var(--sub)] hover:border-[var(--muted)]" 
+                        onClick={() => {
+                          if (uid) { 
+                            navigator.clipboard.writeText(uid); 
+                            setCopied(true); 
+                            setTimeout(() => setCopied(false), 2000); 
+                          }
+                        }}
+                        title="Copy UID"
+                      >
+                        {copied ? <Check className="h-4 w-4 text-[var(--ok)]" /> : <Copy className="h-4 w-4" />}
+                      </Button>
+                      <Button 
+                        variant={showRestore ? "default" : "outline"} 
+                        size="icon" 
+                        className="h-9 w-9 rounded-[10px]" 
+                        onClick={() => setShowRestore(!showRestore)}
+                        title="Restore UID from another device"
+                      >
+                        <Search className="h-4 w-4" />
+                      </Button>
+                    </div>
                   </div>
-                  <div className="flex gap-2 relative z-10">
-                    <Button variant="outline" size="icon" className="h-8 w-8" onClick={() => {
-                      if(uid) { navigator.clipboard.writeText(uid); setCopied(true); setTimeout(() => setCopied(false), 2000); }
-                    }}>
-                      {copied ? <Check className="h-4 w-4 text-green-500" /> : <Copy className="h-4 w-4" />}
-                    </Button>
-                    <Button variant={showRestore ? "default" : "outline"} size="icon" className="h-8 w-8" onClick={() => setShowRestore(!showRestore)}>
-                      <Search className="h-4 w-4" />
-                    </Button>
-                  </div>
+
+                  <AnimatePresence>
+                    {showRestore && (
+                      <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden pt-2">
+                        <div className="p-4 rounded-[14px] bg-[var(--card)] border border-[var(--border)] flex flex-col gap-3">
+                          <p className="text-xs text-[var(--muted)] leading-relaxed">
+                            Restore your personalized routine & preferences from another device using its 16-character UID.
+                          </p>
+                          <div className="flex gap-2 items-center">
+                            <Input 
+                              placeholder="Paste UID to restore..." 
+                              value={restoreUid} 
+                              onChange={(e) => setRestoreUid(e.target.value)} 
+                              className="h-10 text-xs font-mono bg-[var(--sub)] border-[var(--border)] text-[var(--fg)] rounded-[8px] flex-1"
+                            />
+                            <Button 
+                              size="sm" 
+                              style={{ backgroundColor: "var(--fg)", color: "var(--bg)" }}
+                              className="h-10 whitespace-nowrap bg-primary text-primary-foreground font-bold text-xs rounded-[8px] px-4 cursor-pointer hover:opacity-90"
+                              onClick={async () => {
+                                if (!restoreUid || restoreUid.length < 16) return toast.error('Invalid UID');
+                                const success = await restoreFromCloud(restoreUid);
+                                if (success) {
+                                  toast.success('Settings restored successfully!');
+                                  setShowRestore(false);
+                                  setRestoreUid('');
+                                  setTimeout(() => window.location.reload(), 1500);
+                                } else {
+                                  toast.error('No backup found for this UID');
+                                }
+                              }}
+                            >
+                              <DownloadCloud className="h-4 w-4 mr-1.5" /> Restore
+                            </Button>
+                          </div>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
 
-                <AnimatePresence>
-                  {showRestore && (
-                    <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden">
-                      <div className="p-4 rounded-2xl bg-muted/30 border border-border/40 flex flex-col gap-3">
-                        <p className="text-xs text-muted-foreground">Restore your personalized settings from another device.</p>
-                        <div className="flex gap-2">
-                          <Input 
-                            placeholder="Paste UID to restore..." 
-                            value={restoreUid} 
-                            onChange={(e) => setRestoreUid(e.target.value)} 
-                            className="h-9 text-xs font-mono"
-                          />
-                          <Button 
-                            size="sm" 
-                            className="h-9 whitespace-nowrap"
-                            onClick={async () => {
-                              if (!restoreUid || restoreUid.length < 16) return toast.error('Invalid UID');
-                              const success = await restoreFromCloud(restoreUid);
-                              if (success) {
-                                toast.success('Settings restored successfully!');
-                                setShowRestore(false);
-                                setRestoreUid('');
-                                setTimeout(() => window.location.reload(), 1500); // Reload to apply all settings
-                              } else {
-                                toast.error('No backup found for this UID');
-                              }
-                            }}
-                          >
-                            <DownloadCloud className="h-4 w-4 mr-2" /> Restore
-                          </Button>
-                        </div>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-
-              {/* Push Notifications */}
-              {!isTelegramLinked && (
-                <div className="space-y-4">
-                  <div className="p-4 rounded-2xl bg-card border border-[#0088cc]/30 shadow-sm relative overflow-hidden group">
-                    <div className="flex items-center gap-3 mb-4">
-                      <div className="p-2 bg-[#0088cc]/10 rounded-xl text-[#0088cc]">
-                        <BellRing className="h-5 w-5" />
+                {/* 2. Push Notifications Card */}
+                {!isTelegramLinked && (
+                  <div className="w-full shrink-0 p-5 rounded-[18px] bg-[var(--sub)] border border-[var(--border)] shadow-xs flex flex-col gap-4">
+                    <div className="flex items-center gap-3">
+                      <div className="p-2.5 bg-[var(--card)] border border-[var(--border)] rounded-[12px] text-[var(--fg)]">
+                        <BellRing className="h-4.5 w-4.5" />
                       </div>
                       <div>
-                        <h3 className="font-semibold leading-none mb-1">Push Notifications</h3>
-                        <p className="text-xs text-muted-foreground">Get class reminders via Telegram</p>
+                        <h3 className="font-bold text-xs uppercase tracking-wider text-[var(--fg)]">Push Notifications</h3>
+                        <p className="text-xs text-[var(--muted)] mt-0.5">Get timely class & exam reminders via Telegram</p>
                       </div>
                     </div>
                     
@@ -176,159 +199,154 @@ export function SettingsDrawer({ isOpen, onClose }: SettingsDrawerProps) {
                       href="https://t.me/diusync_bot"
                       target="_blank" 
                       rel="noopener noreferrer"
+                      style={{ backgroundColor: "var(--fg)", color: "var(--bg)" }}
                       onClick={() => {
                         localStorage.setItem("diu_routine_telegram_linked", "true");
                         setIsTelegramLinked(true);
                       }}
-                      className="w-full flex h-9 items-center justify-center whitespace-nowrap rounded-md bg-[#0088cc] px-3 text-sm font-medium text-white shadow transition-colors hover:bg-[#0088cc]/90"
+                      className="w-full flex h-10 items-center justify-center gap-2 whitespace-nowrap rounded-[10px] bg-primary text-primary-foreground px-4 text-xs font-bold shadow-xs transition-opacity hover:opacity-90 cursor-pointer"
                     >
-                      Connect Telegram Bot
+                      <span>Connect Telegram Bot</span>
                     </a>
                   </div>
-                </div>
-              )}
+                )}
 
-              {/* Theme Settings */}
-              <div className="space-y-4">
-                <div className="flex items-center gap-3">
-                  <div className="p-2.5 rounded-xl bg-blue-500/10 text-blue-500">
-                    <Sun className="h-5 w-5 dark:hidden" />
-                    <Moon className="h-5 w-5 hidden dark:block" />
-                  </div>
+                {/* 3. Appearance Settings Card */}
+                <div className="w-full shrink-0 p-5 rounded-[18px] bg-[var(--sub)] border border-[var(--border)] shadow-xs flex flex-col gap-5">
+                  {/* Theme Switcher */}
                   <div>
-                    <h3 className="font-semibold leading-none mb-1">Theme</h3>
-                    <p className="text-xs text-muted-foreground">Adjust your visual experience</p>
-                  </div>
-                </div>
-                
-                <div className="grid grid-cols-3 gap-2">
-                  <Button 
-                    variant={theme === 'light' ? 'default' : 'outline'} 
-                    className="w-full text-xs h-9"
-                    onClick={() => setTheme('light')}
-                  >
-                    Light
-                  </Button>
-                  <Button 
-                    variant={theme === 'dark' ? 'default' : 'outline'} 
-                    className="w-full text-xs h-9"
-                    onClick={() => setTheme('dark')}
-                  >
-                    Dark
-                  </Button>
-                  <Button 
-                    variant={theme === 'system' ? 'default' : 'outline'} 
-                    className="w-full text-xs h-9"
-                    onClick={() => setTheme('system')}
-                  >
-                    System
-                  </Button>
-                </div>
-              </div>
-
-              {/* Eye Comfort Mode */}
-              <div className="space-y-4">
-                <div className="flex items-center justify-between p-4 rounded-2xl bg-card border border-border/40 shadow-sm">
-                  <div className="flex items-center gap-3">
-                    <div className="p-2.5 rounded-xl bg-green-500/10 text-green-500">
-                      <Eye className="h-5 w-5" />
+                    <div className="flex items-center gap-2.5 mb-3.5">
+                      <div className="p-2 rounded-[10px] bg-[var(--card)] border border-[var(--border)] text-[var(--fg)]">
+                        <Sun className="h-4 w-4 dark:hidden" />
+                        <Moon className="h-4 w-4 hidden dark:block" />
+                      </div>
+                      <div>
+                        <h3 className="font-bold text-xs uppercase tracking-wider text-[var(--fg)]">Theme</h3>
+                        <p className="text-xs text-[var(--muted)] mt-0.5">Select your visual appearance</p>
+                      </div>
                     </div>
-                    <div>
-                      <h3 className="font-semibold leading-none mb-1">Eye Comfort</h3>
-                      <p className="text-xs text-muted-foreground">Black and white mode</p>
+                    
+                    <div className="grid grid-cols-3 gap-2.5">
+                      {(['light', 'dark', 'system'] as const).map((mode) => {
+                        const isActive = theme === mode;
+                        return (
+                          <button
+                            key={mode}
+                            type="button"
+                            onClick={() => setTheme(mode)}
+                            style={isActive ? { backgroundColor: "var(--fg)", color: "var(--bg)" } : undefined}
+                            className={`w-full py-2.5 rounded-[10px] text-xs font-bold capitalize transition-all border cursor-pointer ${
+                              isActive
+                                ? "bg-primary text-primary-foreground border-transparent shadow-xs font-extrabold"
+                                : "bg-[var(--card)] text-[var(--muted)] border-[var(--border)] hover:bg-[var(--sub)] hover:text-[var(--fg)] hover:border-[var(--muted)]"
+                            }`}
+                          >
+                            {mode}
+                          </button>
+                        );
+                      })}
                     </div>
                   </div>
-                  <Switch 
-                    checked={eyeComfort} 
-                    onCheckedChange={setEyeComfort}
-                  />
-                </div>
-              </div>
 
-              {/* Minimal Mode */}
-              <div className="space-y-4">
-                <div className="flex items-center justify-between p-4 rounded-2xl bg-card border border-border/40 shadow-sm">
-                  <div className="flex items-center gap-3">
-                    <div className="p-2.5 rounded-xl bg-orange-500/10 text-orange-500">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
+                  <div className="h-px bg-[var(--border)]" />
+
+                  {/* Eye Comfort Mode */}
+                  <div className="flex items-center justify-between p-3.5 rounded-[12px] bg-[var(--card)] border border-[var(--border)] shadow-xs">
+                    <div className="flex items-center gap-3">
+                      <div className="p-2 rounded-[8px] bg-[var(--sub)] border border-[var(--border)] text-[var(--fg)]">
+                        <Eye className="h-4 w-4" />
+                      </div>
+                      <div>
+                        <h4 className="font-bold text-xs uppercase tracking-wider text-[var(--fg)]">Eye Comfort</h4>
+                        <p className="text-[11px] text-[var(--muted)] mt-0.5">Black & white low-strain mode</p>
+                      </div>
                     </div>
-                    <div>
-                      <h3 className="font-semibold leading-none mb-1">{t('minimalMode')}</h3>
-                      <p className="text-xs text-muted-foreground">{t('minimalModeDescription')}</p>
+                    <Switch 
+                      checked={eyeComfort} 
+                      onCheckedChange={setEyeComfort}
+                    />
+                  </div>
+
+                  {/* Minimal Mode */}
+                  <div className="flex items-center justify-between p-3.5 rounded-[12px] bg-[var(--card)] border border-[var(--border)] shadow-xs">
+                    <div className="flex items-center gap-3">
+                      <div className="p-2 rounded-[8px] bg-[var(--sub)] border border-[var(--border)] text-[var(--fg)]">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
+                      </div>
+                      <div>
+                        <h4 className="font-bold text-xs uppercase tracking-wider text-[var(--fg)]">{t('minimalMode')}</h4>
+                        <p className="text-[11px] text-[var(--muted)] mt-0.5">{t('minimalModeDescription')}</p>
+                      </div>
                     </div>
-                  </div>
-                  <Switch 
-                    checked={minimalMode} 
-                    onCheckedChange={setMinimalMode}
-                  />
-                </div>
-              </div>
-
-
-
-              {/* Font Size Settings */}
-              <div className="space-y-4">
-                <div className="flex items-center gap-3">
-                  <div className="p-2.5 rounded-xl bg-purple-500/10 text-purple-500">
-                    <Type className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold leading-none mb-1">Typography</h3>
-                    <p className="text-xs text-muted-foreground">Adjust text size globally</p>
+                    <Switch 
+                      checked={minimalMode} 
+                      onCheckedChange={setMinimalMode}
+                    />
                   </div>
                 </div>
 
-                <div className="p-6 rounded-2xl bg-slate-100 dark:bg-[#141620] border border-border/10 shadow-inner">
-                  <div className="flex justify-between items-center mb-6">
-                    <Label className="text-xs font-bold tracking-wider text-slate-500 dark:text-muted-foreground uppercase">Font Size</Label>
-                    <div className="px-3 py-1 bg-indigo-500/10 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 rounded-lg text-sm font-semibold">
+                {/* 4. Typography Scale Card */}
+                <div className="w-full shrink-0 p-5 rounded-[18px] bg-[var(--sub)] border border-[var(--border)] shadow-xs flex flex-col gap-4">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-2.5">
+                      <div className="p-2 rounded-[10px] bg-[var(--card)] border border-[var(--border)] text-[var(--fg)]">
+                        <Type className="h-4 w-4" />
+                      </div>
+                      <div>
+                        <h3 className="font-bold text-xs uppercase tracking-wider text-[var(--fg)]">Typography</h3>
+                        <p className="text-xs text-[var(--muted)] mt-0.5">Adjust text size globally</p>
+                      </div>
+                    </div>
+                    <div className="px-3 py-1 bg-[var(--card)] border border-[var(--border)] text-[var(--fg)] rounded-[8px] text-xs font-bold">
                       {fontScale}%
                     </div>
                   </div>
-                  
-                  <div className="px-1 relative">
+
+                  <div className="pt-2 px-1 relative">
                     <Slider 
                       defaultValue={[fontScale]} 
                       max={100} 
                       min={1} 
                       step={1}
                       onValueChange={(vals) => setFontScale(vals[0])}
-                      className="py-4 cursor-pointer [&_[role=slider]]:bg-indigo-500 [&_[role=slider]]:border-indigo-500 [&_[role=slider]]:h-5 [&_[role=slider]]:w-5 [&_[role=slider]]:shadow-[0_0_10px_rgba(99,102,241,0.5)] [&_[role=track]]:bg-slate-300 dark:[&_[role=track]]:bg-slate-800 [&_[role=track]]:h-2 [&_[data-orientation=horizontal]_>_span_>_span]:bg-indigo-500"
+                      className="py-3 cursor-pointer [&_[role=slider]]:bg-[var(--fg)] [&_[role=slider]]:border-[var(--fg)] [&_[role=slider]]:h-4.5 [&_[role=slider]]:w-4.5 [&_[role=track]]:bg-[var(--border)] [&_[role=track]]:h-2 [&_[data-orientation=horizontal]_>_span_>_span]:bg-[var(--fg)]"
                     />
                     
                     {/* Tick marks */}
-                    <div className="flex justify-between mt-2 px-[4px]">
+                    <div className="flex justify-between mt-1 px-[2px]">
                       {[1, 25, 50, 75, 100].map(tick => (
                         <div key={tick} className="flex flex-col items-center">
-                          <div className="h-2 w-[1px] bg-slate-300 dark:bg-slate-600 mb-1"></div>
-                          <span className="text-[10px] text-slate-500 dark:text-slate-400 font-medium">{tick}</span>
+                          <div className="h-1.5 w-[1px] bg-[var(--border)] mb-0.5"></div>
+                          <span className="text-[9px] text-[var(--muted)] font-semibold">{tick}</span>
                         </div>
                       ))}
                     </div>
                   </div>
                 </div>
-              </div>
 
-              {/* Clear Data */}
-              <div className="space-y-4 pt-4 border-t border-border/10">
-                <div className="flex items-center justify-between">
+                {/* 5. Clear Local Data */}
+                <div className="w-full shrink-0 p-4.5 rounded-[18px] bg-red-500/5 border border-red-500/20 flex items-center justify-between gap-4">
                   <div className="flex items-center gap-3">
-                    <div className="p-2 rounded-xl bg-red-500/10 text-red-500">
+                    <div className="p-2 rounded-[10px] bg-red-500/10 text-red-500 border border-red-500/20">
                       <RotateCcw className="h-4 w-4" />
                     </div>
                     <div>
-                      <h3 className="text-sm font-semibold leading-none mb-1">Clear Local Data</h3>
-                      <p className="text-xs text-muted-foreground">Reset all settings & saved items</p>
+                      <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--fg)]">Clear Local Data</h3>
+                      <p className="text-[11px] text-[var(--muted)] mt-0.5">Reset all settings & saved routines</p>
                     </div>
                   </div>
-                  <Button variant="destructive" size="sm" onClick={handleClearData}>
+                  <Button 
+                    variant="outline" 
+                    size="sm" 
+                    onClick={handleClearData}
+                    className="bg-red-500/10 hover:bg-red-500/20 text-red-500 border-red-500/30 font-bold text-xs h-9 px-4 rounded-[8px] cursor-pointer"
+                  >
                     Clear
                   </Button>
                 </div>
-              </div>
 
-            </div>
-          </motion.div>
+              </div>
+            </motion.div>
           </div>
         </>
       )}

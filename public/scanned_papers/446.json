@@ -1,0 +1,52 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Class Test-01",
+    "courseCode": "SE 121",
+    "courseTitle": "Structured Programming",
+    "sectionsAndTeachers": "Spring'2025",
+    "time": "Not specified",
+    "marks": "15",
+    "answerAll": "Not specified",
+    "instructions": "Not specified"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Select (✓) the appropriate variable names from the followings:",
+          "displayMath": null,
+          "marks": "05",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "A table containing the following entries: short, short_num, num_#1, 01_student, register, my name, ValolageNa, union, human223, _01Pagol, auto, Pagol_01"
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Write the change of values in each step and the output at the end.\n#include <stdio.h>\nint main() {\nint a=5, b=2,c,d,e,f,g,h;\nc = a++;\nd = --b;\ne = (a>b || b>a);\nprintf(\"%d\\n\", a);\nprintf(\"%d\\n\", b);\nprintf(\"%d\\n\", c);\nprintf(\"%d\\n\", d);\nprintf(\"%d\\n\", e);\nreturn 0;\n}",
+          "displayMath": null,
+          "marks": "06",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Write the output of the following operation with calculations.\nif a=25 and b= 15, then (a & b) && (a>b) = ?",
+          "displayMath": "$ (a \\& b) \\&\\& (a > b) = ? $",
+          "marks": "04",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

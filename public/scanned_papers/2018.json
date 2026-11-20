@@ -1,0 +1,127 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Midterm Examination Fall 2026",
+    "courseCode": "0521-2105",
+    "courseTitle": "Animal Breeding",
+    "sectionsAndTeachers": "Level and Term: L-2, T-1; Section: 253 (A+B); Course Teacher Initials: MAR",
+    "time": "1 Hour 30 Minutes",
+    "marks": "25",
+    "answerAll": "Answer the following questions:",
+    "instructions": "The figures in the right margin indicate the full marks and corresponding course outcomes."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Decide whether each group is better described as an animal population or a breed, and justify each decision with evidence from the scenario.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO1, PLO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "The officer decides to start an Animal Breeding Program (ABP) for the local cattle. List the first four steps of the ABP in the correct order and name one trait that could be set as the breeding goal.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO1, PLO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Apply a test cross to this bull. Show, with Punnett squares, the offspring genotypes and phenotypes expected from mating it with horned cows if the bull is (i) PP and (ii) Pp.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO2, PLO12",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "The bull is mated with several horned cows and produces eight calves, all polled. Analyze whether the breeder can be certain that the bull is PP, supporting your answer with the probability of this result if the bull were Pp.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO2, PLO12",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Predict the genotypes and phenotypes, including the sex, of the kittens expected from this cross by constructing a Punnett square.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2, PLO12",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Explain why tortoiseshell cats are almost always female and why their fur shows patches of orange and black, with reference to X-chromosome inactivation.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2, PLO12",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Calculate the frequencies of alleles $A$ and $a$, and the expected number of heterozygous (Aa) carrier sheep in the flock.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3, PLO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Explain what it means for the flock to be in Hardy-Weinberg equilibrium, and state two conditions that must be met.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO3, PLO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Analyze how the cyclone and the plan to mate only the survivors can change allele and genotype frequencies in the coming generations, naming the evolutionary forces involved.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO4, PLO11",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Evaluate the proposal to introduce exotic bulls by giving one benefit and one risk for the local population, and recommend, with justification, whether the project should proceed.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO4, PLO11",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

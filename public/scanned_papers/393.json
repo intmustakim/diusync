@@ -1,0 +1,77 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Fall 2025",
+    "courseCode": "SE 111",
+    "courseTitle": "Computer Fundamentals",
+    "sectionsAndTeachers": "Sections & Teachers: SI (A,B,C), MSA (D,E,M), MKH (F,N,O), AF (G), PC (H,I), AZ (J,P), RHH (K,L), MSP (Q)",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Department of Software Engineering is hosting an inter department programming contest. Department wants to build an automated judging system that evaluates each participant's overall performance. For every correct solution, the system adds 100 points, while each wrong submission it deducts 10 points. The system also applies a time penalty of 5 points for exceeding the allowed time. Participants who solve 5 or more problems will receive a bonus of 50 points.\n\nPerformance Category:\n- If problems solved is greater than or equal to 5 also total time is less than 120 minutes then category is: Excellent\n- If problems solved is between 3 and 4 then category is: Good\n- If problems solved is less than 3 then category is: Needs Improvement\n\nSo, construct an algorithm to help our department to calculate points and the performance category and then draw a flowchart based on your algorithm.",
+          "displayMath": null,
+          "marks": "15",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Solve errors in the following C code, update it after correcting the errors and then write down the corrected version. Also, trace the exact expected output.\n1. #include <math.h>\n2. int main()\n3. int X = 5 Y = 10 Z = 3;\n4. x = x + 2;\n5. y = y - 2;\n6. x = x * 2;\n7. y = y / 2;\n8. z = z + x - y;\n9. print(\"Updated values: x = %d, y = %d, z = %d, x, y, z\");\n10. return 0",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Mourinho sir is designing a lab for the students of CF Lab course. In this lab, the PCs are connected in a continuous loop so each PC communicates directly with two neighboring PCs. Students send data from one PC to another and observe how it travels through intermediate PCs, learning how information circulates efficiently across the network. In this lab they gained hands-on experience with network reliability and data flow in a controlled environment.\n\nDetermine the network topology used by Mourinho sir and its advantages-disadvantages with a proper diagram.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "Employee_Info (Primary_Table):\nEmp_ID | Emp_Name | Emp_Address | Emp_phone\nEMP01 | Mbappe | Mirpur | 017310\nEMP02 | Neymar | Savar | 018212\nEMP03 | Haaland | Dhanmondi | 017234\nEMP04 | Vini jr. | Savar | 019299\n\nCourse_Info:\nEmp_ID | Course | Batch\nEMP01 | CF | 46\nEMP02 | CF | 45\nEMP03 | English | 46\nEMP04 | SRS | 45\n\nDetermine the Relational Database and discover different type of keys from the given database table with their characteristics.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "After \"GOAT. Lionel Messi\" won the World Cup a popular sports website created a special page where fans could post congratulatory messages. While checking the page, Messi noticed that one fan's message caused unexpected pop-up behavior on the site even though he didn't click anything unusual indicating that some user-submitted content was not being handled safely. At the same time, Cristiano Ronaldo received a link on social media claiming to take him to a \"Vote for Ronaldo's Comeback\" event. By clicking the link caused an unintended change in his account settings without his permission. Both incidents showed the website administrators that they needed stronger protection to ensure that fan messages could not trigger unwanted actions.\n\nDetect the type of vulnerabilities mentioned in the above scenario briefly and explain the steps (at least 5) that website administrators should follow to prevent such vulnerabilities.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CLO-4 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

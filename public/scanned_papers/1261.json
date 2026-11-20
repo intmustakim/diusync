@@ -1,0 +1,107 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Fall 2025",
+    "courseCode": "SE 223",
+    "courseTitle": "Database System",
+    "sectionsAndTeachers": "Sections & Teachers: NJ(A), TRT (B, C, E, P), CP(D, O), KRA( F, I, J), SS(G), KMH(H), MMSI(K, L), AR(M, N)",
+    "time": "1:30 Hrs",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Using Scenario 1, Identify and describe the schema of the given tables and explain what an Entity is with an example from any one of the tables.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-1, Level-4",
+          "hasFigure": true,
+          "figureDescription": "Two tables: Order (OrderID, ItemType, Date, TotalAmount, Cid) and Customer (CID, CustomerName, City, Phone)"
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Analyze the components required to design a 'Restaurant Management System' and explain how they work together.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-1, Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Explain the three levels of data abstraction for the System.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-1, Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "Analyze which type of data independence (logical or physical) is most relevant when adding a new column, and justify your answer.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-1, Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Solve relational algebra to the following questions: a) Find the names and phone numbers of all customers located in Dhaka. b) Display customer names along with their order items. c) Find the customer name who ordered more than 5000tk or from Chittagong. d) Find all customers who have never placed any order. e) List all customers from Dhaka, and ordered Thai.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2, Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Show the results of Right Join, Full Outer Join for the given tables.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-3, Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Using question 3, Solve SQL commands to express each of the following queries: I. Create both tables with appropriate key attributes. II. Add the FavouriteFoodType column to the Order table. III. Insert the sample data provided earlier into both these tables.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-3, Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "QuickRide is a ride-sharing platform operating across major cities in Bangladesh, connecting passengers with drivers for convenient transportation. Each driver has a unique driver ID, name, phone number, email, and joining date. Drivers provide vehicle details, including registration number, model, vehicle type (Bike, Car, CNG), and can own multiple vehicles but use only one per trip. Passengers register with a passenger ID, name, phone number, email, and can save multiple locations, like home or office, with complete addresses. Each trip has a trip ID, pickup location, drop-off location, pickup time, drop-off time, distance, total fare, and payment method. After completing a trip, both passengers and drivers rate each other on a 1-5 star scale with optional comments and a timestamp. Illustrate an ERD for the QuickRide System, specifying entities, their attributes, and the relationships between them with appropriate cardinalities.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2, Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

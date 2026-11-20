@@ -1,0 +1,102 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Information Technology & Management",
+    "examTitle": "Midterm Examination, Fall 25",
+    "courseCode": "GE 215",
+    "courseTitle": "Legal Environment in Business",
+    "sectionsAndTeachers": "Instructor/Teachers: NI",
+    "time": "1:30 Hrs.",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": "Instructions: A) You may answer the question (1, 2 or 3) randomly, but the sections (a, b and c) should be sequentially."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Explain types of contract-based formations with examples",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO 3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Differentiate between Contingent and Wagering Agreement",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "L 4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Explain the Rules of the Offer",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO 2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Explain sound mind and unsound mind with examples",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "L 4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Evaluate and assess the case. [Marks 3 x 4 = 12]\nDemo case: Keanu Reeves searched and found the Missing Dog of Halle Berry without knowing that there are a reward for finding the dog. Now Halle is refusing to pay.\nDemo Solution\nWho wins the case: In the case of Keanu Reeves VS Halle Berry the Court will be in favor of Keanu Reeves / Halle Berry.\nStatus: The contract/ offer will be held valid/ invalid/ revoked / enforceable/void/illegal\nReason: As Keanu Reeves did not accept the offer so there was no agreement/contract between the parties.",
+          "displayMath": null,
+          "marks": "12",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Mr Rahat was a normal person but recently due to his family property issues he frequently loses his temper and sometimes his sanity. Once he was unstable on his family issues and doing abnormal activities so his uncle agreed to the agreement to the demand that he made about the property Rahat was claiming. then it calmed the situation and after few days rahat came to senses. Now the uncle is not giving the property. Rahat filed a case.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO 1 L 5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Mr Arun purchased Daraz 11 .11 campaign. on the campaign, It said the TV will be available in 11 taka. He ordered the TV with a credit card. During delivery bill shows a card due 55000 BDT. Then he checked the Daraz app. Everything was written during the confirmation of the offer which he did not read. Mr Arun filed a case to pay 11 tk for TV.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO 1 L 5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "Ms Nami received a Pi Brand handbag from his mother. She sold it at 2000 BDT to buy an iPhone 7. Later, she found the Pi bag price was 120000 BDT. now she want to recover the bag and want to pay back 2000 full. But the new woner do not want to give it back.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO 1 L 5",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

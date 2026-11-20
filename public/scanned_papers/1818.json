@@ -1,0 +1,87 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Midterm Examination, Fall 2026",
+    "courseCode": "CSE321",
+    "courseTitle": "Computer Networks",
+    "sectionsAndTeachers": "Level: 3 Term: 1 Batch: 67",
+    "time": "01:30 Hrs",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "A university has two computer labs connected to separate IP networks. Lab A uses a hub, causing unnecessary traffic when multiple computers communicate. The university wants to improve communication within Lab A and enable data exchange between the two labs. Apply your networking knowledge to recommend the appropriate devices for addressing both requirements. Explain how your proposed devices would improve communication within and between the labs.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "A commercial bank operates a nationwide network connecting its branches, ATMs, and central data center. During a recent link failure, several branches experienced prolonged connectivity loss, disrupting ATM transactions. The bank plans to upgrade its routing system using equipment from multiple manufacturers and subnets of varying sizes. The new system must automatically update routing information when network changes occur and quickly establish alternative routes during link failures. Analyze the network requirements and recommend the most suitable routing protocol among Static, RIPv1, RIPv2, OSPF, and EIGRP. Justify your recommendation by comparing its suitability with the alternatives.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Students at Daffodil International University (DIU) report that they cannot access the DIU Blended Learning Center (BLC) using its web address, although the platform is accessible when its IP address is entered directly. Other websites and email services are functioning normally. Demonstrate your understanding of application layer protocols by identifying the most likely service causing the problem, explaining its role in accessing DIU BLC, and suggesting two appropriate troubleshooting steps.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "In a university computer lab, a laptop configured with IP address 192.168.10.78/27 cannot communicate with a network printer configured with IP address 192.168.10.110/27, although both devices are connected to the same switch and no router is present.\n• Calculate the subnet mask, usable host capacity, network address, broadcast address, and usable host range for each device.\n• Analyze the given network configuration and explain why the two devices cannot communicate.\n• Propose a suitable solution that would enable communication between the two devices while retaining the existing prefix length. Assume any address you propose is available.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "A growing technology company has been assigned the IPv4 address block 172.16.40.0/24. The first 128 addresses are already allocated and must remain unchanged. The company plans to expand its network with three departments and two point-to-point router links, as shown in the network diagram below. Apply VLSM to design an efficient IP addressing scheme using only the remaining address space. For each LAN and router link, determine the network address, subnet mask, first and last usable host addresses, and broadcast address, ensuring sufficient host capacity and no overlapping subnets.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "Network diagram showing R1 connected to R2 (via Router Link 1) and R3 (via Router Link 2). R2 is connected to SW2 (Server Monitoring, 12 Hosts). R1 is connected to SW1 (Administration, 25 Hosts). R3 is connected to SW3 (Software Development, 55 Hosts)."
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "A technology company operates the network 192.168.44.0/23. After acquiring another company, it takes control of an additional network, 192.168.46.0/23. The network administrator wants to advertise both networks using a single supernet to reduce routing table entries. Analyze whether the two networks can be combined into one exact supernet without including any additional addresses. Determine the resulting network prefix and justify your conclusion using binary calculations.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "Network diagram showing Network A (192.168.44.0/23) and Network B (192.168.46.0/23) connected to R1 (Edge Router), which is connected to R2 (Upstream Router)."
+        }
+      ]
+    }
+  ]
+}

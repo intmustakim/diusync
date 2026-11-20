@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Final Examination, Fall – 2025",
+    "courseCode": "0541-123",
+    "courseTitle": "Ordinary & Partial Differential Equation",
+    "sectionsAndTeachers": "Section: A,B,C,D | Level-Term: L1-T2 | Teacher's Initial: TRS, IJM",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer all the following questions",
+    "instructions": "[CO's represent one of the learning outcomes of the course. Figures on the right hand side indicate marks allocated for the questions.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1",
+          "subNum": null,
+          "text": "Apply the suitable method to solve the following linear differential equations with constant coefficients:",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CO-2 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1",
+          "subNum": "i",
+          "text": "Solve $D^2(D^2 - 2D + 1)y = 0$",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1",
+          "subNum": "ii",
+          "text": "Solve $D^2y + 4Dy + 3y = e^{-2x}$",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": null,
+          "text": "Compute the general solutions of the following differential equations",
+          "displayMath": null,
+          "marks": "15",
+          "clo": "CO-2 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "i",
+          "text": "Solve $(D^2 + 4)y = \\sin 2x \\cos 4x$",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "ii",
+          "text": "Solve $\\frac{d^3y}{dx^3} - 2\\frac{d^2y}{dx^2} + 4\\frac{dy}{dx} - 8y = e^x \\sin 2x$",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "iii",
+          "text": "Solve $x^2 \\frac{d^2y}{dx^2} - 3x \\frac{dy}{dx} + 4y = x^2(\\ln x)^3$",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": null,
+          "text": "Apply the appropriate method for solving first-order partial differential equation $xz(z^2 + xy)p - yz(z^2 + xy)q = x^4$ for $z(x, y)$, where $p = \\frac{\\partial z}{\\partial x}$ and $q = \\frac{\\partial z}{\\partial y}$.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-2 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4",
+          "subNum": null,
+          "text": "Consider a series RLC circuit with resistance $R$, inductance $L$ and capacitance $C$. The charge $q(t)$ on the capacitor satisfies the homogeneous second-order differential equation: $L\\frac{d^2q}{dt^2} + R\\frac{dq}{dt} + \\frac{1}{C}q = 0$ where $L = 1H, R = 2\\Omega, C = \\frac{1}{5}F$, initial charge $q(0) = 5C$ and $q'(0) = 0$. Solve the differential equation for $q(t)$.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO-3 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q5",
+          "subNum": null,
+          "text": "Solve the initial-value problem by applying the method for linear homogeneous differential equations with constant coefficients: $y'' + 2y' + 2y = 0, \\quad y(0) = 0, \\quad y'(0) = 1$",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CO-3 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Business and Entrepreneurship",
+    "department": "Department of Accounting",
+    "examTitle": "Final Examination-Spring 2026",
+    "courseCode": "0611-101",
+    "courseTitle": "ICT in Business Application",
+    "sectionsAndTeachers": "Section: 5A, Teachers' Initial: SAF",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "The figures in the right margin indicate the full marks and corresponding course outcomes."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Identify two storage devices suitable for this business and explain how they will be used.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO2, L3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Choose two flash storage devices and show how they can help improve business operations.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2, L3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Apply your knowledge and suggest one suitable storage solution for this business.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2, L3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Analyze how data is organized in the Database Management System.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO2, L4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Analyze the role of Primary Key and Foreign Key in DBMS.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO2, L4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Examine how the DBMS helps improve decision-making and reduces errors.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2, L4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Apply the concept of networking to explain how the company can share data and resources.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2, L3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Choose appropriate network types (LAN/WAN) and show where they will be used.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2, L3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Analyze the impact of cyber-attacks on business operations and customer trust.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3, L4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Analyze the types of cyber-attacks and how they affect the company.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO3, L4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "c",
+          "text": "Examine different security measures and justify which are most effective.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3, L4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "Lab Test",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO3, L3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

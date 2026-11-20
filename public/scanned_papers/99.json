@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Department of Computing and Information System",
+    "department": "Department of Computing and Information System",
+    "examTitle": "Class Test 3, Section: 18A, Set: B",
+    "courseCode": "BI334",
+    "courseTitle": "Data Analysis and Business Model",
+    "sectionsAndTeachers": "Time: 30 minutes",
+    "time": "30 minutes",
+    "marks": "15",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "What is a linear programming? State the fundamental theorem of linear programming.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Explain two components of an LP model with suitable examples.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "What is the Simplex method? How does it solve a linear optimization problem?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "True or false: In linear programming problem, the feasible region of is formed by non-linear constraints.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "True or false: The Interior-Point Method always starts from an interior point of the feasible region.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "Consider the following linear programming problem:\nMaximize $4x_1 + 3x_2$, subject to $x_1 + x_2 \\leq 6$, $2x_1 + x_2 \\leq 8$, and $x_1, x_2 \\geq 0$",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "a",
+          "subNum": null,
+          "text": "Identify the objective function.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "b",
+          "subNum": null,
+          "text": "How many decision variables are there? Name them.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "c",
+          "subNum": null,
+          "text": "How many constraints (excluding non-negativity constraints) are there?",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "d",
+          "subNum": null,
+          "text": "Is the point $(1, 2)$ feasible? Show your calculation.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

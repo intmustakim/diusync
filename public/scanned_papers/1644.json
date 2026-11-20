@@ -1,0 +1,111 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Multimedia and Creative Technology (MCT)",
+    "examTitle": "Semester Final Examination, Spring 2026",
+    "courseCode": "0541-111",
+    "courseTitle": "Mathematics-1",
+    "sectionsAndTeachers": "Time: 2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Evaluate the following logarithmic expressions.",
+          "displayMath": "i) 10(\\log_3 243 + \\log_3 81) + \\log_4 16 + \\log_4 64 + 5 \\\\ ii) \\log_4 64 + \\log_4 16 - \\log_4 4 + 5\\log_8 8 \\\\ iii) \\log_2 64 - \\log_2 \\sqrt{4} + \\log_3 27 - 2\\log_3 3 + \\log_3 9",
+          "marks": "[3 x 3 = 9]",
+          "clo": "CLO 3, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Prove the following logical statements:",
+          "displayMath": "i) (A \\land B) \\to (A \\lor B) \\text{ is a tautology} \\\\ ii) (A \\to B) \\leftrightarrow (\\neg B \\to \\neg A) \\text{ is a tautology} \\\\ iii) \\neg ((A \\land B) \\land \\neg A) \\text{ is a tautology}",
+          "marks": "[9 + 1 = 10]",
+          "clo": "CLO 5, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Illustrate the truth tables for conditional statements.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO 5, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "By applying the concept of vector, prove that the given points are collinear. A {1, 2, 4}; B {2, 5, -1}; C {3, 8, -6}",
+          "displayMath": null,
+          "marks": "[4]",
+          "clo": "CLO 4, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "If (a, bc), (b, ca) and (c, ab) are collinear; prove that a = b = c.",
+          "displayMath": null,
+          "marks": "[3]",
+          "clo": "CLO 2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "A, B, C, D- are four points and their co-ordinates are (0, -1), (15, 2), (-1, 2), (4, -5) accordingly. Line AB divides line CD. Determine the ratio of the division.",
+          "displayMath": null,
+          "marks": "[5]",
+          "clo": "CLO 2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "6",
+          "subNum": null,
+          "text": "The ordinate of a point is 2 and the distance of it from (1, -2) point is 4\\sqrt{2} units. Determine the abscissa.",
+          "displayMath": null,
+          "marks": "[3]",
+          "clo": "CLO 2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "7",
+          "subNum": null,
+          "text": "Make a list of at least six bullet points on how a game developer can benefit from a strong mathematical foundation while performing his professional tasks.",
+          "displayMath": null,
+          "marks": "[3]",
+          "clo": "CLO 5, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "8",
+          "subNum": null,
+          "text": "Two ships are surveying around a lighthouse. Ship 1 is 50 feet north and 20 feet east of the light house. Ship 2 is 80 feet north and 60 feet east of the light house. How far is ship 1 from ship 2? Use Pythagorean theorem to solve this problem. Mathematical solution must be backed up by proper graphical representation.",
+          "displayMath": null,
+          "marks": "[3]",
+          "clo": "CLO 1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

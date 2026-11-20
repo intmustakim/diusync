@@ -1,0 +1,82 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health & Life Sciences",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Mid-term Examination, Fall 2025",
+    "courseCode": "0314-113",
+    "courseTitle": "Rural Sociology",
+    "sectionsAndTeachers": "Section: Fall 2025, Level-Term: L1-T2, Teacher's Initial: MA & MRR",
+    "time": "1 Hour 30 Minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": "Split answering is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Define Sociology. Name two (02) sociologist and briefly explain the main concept or focus of their definition.",
+          "displayMath": null,
+          "marks": "1+2",
+          "clo": "PLO1, CLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Briefly explain the importance and scope of Rural Sociology",
+          "displayMath": null,
+          "marks": "2+2",
+          "clo": "PLO1, CLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Analyze the different roles of \"rural sociologists\" and \"agriculturists\" in agricultural and rural development. How are their roles different, and how do they complement each other?",
+          "displayMath": null,
+          "marks": "3+2",
+          "clo": "PLO2, CLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Explain the following concepts considering a rural farming society\na) Key elements of a livelihood\nb) Changing socioeconomic activities",
+          "displayMath": null,
+          "marks": "1.5+1.5",
+          "clo": "PLO1, CLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "What is integrated farming system? Using the specific example of \"poultry and livestock combination\" explain how this system helps to make a rural farmer's livelihood more sustainable",
+          "displayMath": null,
+          "marks": "1+4",
+          "clo": "PLO3, CLO2, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "6",
+          "subNum": null,
+          "text": "Discuss formal and informal institutional arrangements that support rural livelihoods. Provide clear examples for each type",
+          "displayMath": null,
+          "marks": "2.5+2.5",
+          "clo": "PLO3, CLO2, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Nutrition and Food Engineering",
+    "examTitle": "Midterm Examination Summer 2026",
+    "courseCode": "0511-1207",
+    "courseTitle": "Human Physiology",
+    "sectionsAndTeachers": "Level: L-1, T-2, Section: 253 All, Course Teacher Initials: AS, SIS",
+    "time": "1 hour 30 minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": "Maintaining the order of the question is highly encouraged"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Briefly discuss different types of tissues with their functions and examples.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1,PLO1,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "\"Various organ systems work together to maintain homeostasis\"- Explain with example.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1,PLO1,C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Differentiate between Eukaryotic and Prokaryotic cells.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CLO1,PLO1,C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Write the differences between Crohn's disease and ulcerative colitis.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1,PLO1,C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Draft a management plan for a patient diagnosed with peptic ulcer.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1,PLO1,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Which digestive organ is responsible for absorbing most nutrients from food?",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CLO1,PLO1,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Explain the absorption process of fat molecules through the gastrointestinal tract by using a diagram.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2,PLO1,C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "A patient has a disorder that prevents chylomicron formation. Explain how this condition would affect the absorption and transport of dietary lipids.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2,PLO1,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "\"The original stimulus of the secretion level of hormone is reduced and enhanced by the output\"- Explain by mentioning examples.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2,PLO1,C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Define and classify hormones based on their structures.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2,PLO1,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "c",
+          "text": "Which endocrine gland plays important role in improving the immunity system of the body?",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CLO2,PLO1C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Explain the potential health risks associated with untreated pituitary apoplexy.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2,PLO1,C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Asses the main conditions by evaluating the symptoms and risk factors that affect the thyroid gland.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2,PLO1,C4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

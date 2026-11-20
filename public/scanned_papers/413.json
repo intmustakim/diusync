@@ -1,0 +1,72 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Mid term Examination-Fall 2025",
+    "courseCode": "0851-1103",
+    "courseTitle": "Farm Power and Machinery",
+    "sectionsAndTeachers": "Level and Term: 1-2, Section: 252 All, Course Teacher Initials: MJA, DAR",
+    "time": "1 hour and 30 minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": "Splitting any answer is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Define an engine. Classify the internal combustion engine. Narrate the uses of engines in crop production.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Compare between four stroke and two stroke engines on ten basis.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Write down the working principle of four stroke diesel engine with appropriate diagram.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Diagram of four stroke diesel engine"
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Why cooling is important in IC engine? Draw the flow diagram of tractor cooling system.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Flow diagram of tractor cooling system"
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "Calculate IHP, BHP, FHP and Compression ratio of 4 Stroke 4-cylinder $10 \\times 12$ cm engine, having IMP $7 \\text{kg per cm}^2$ speed of engine $2000 \\text{ rpm}$ clearance volume of cylinders $70 \\text{ cc}$ and mechanical efficiency was $65\\%$. Also find the type of fuel used by this engine.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

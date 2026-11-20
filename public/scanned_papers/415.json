@@ -1,0 +1,217 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science and Information Technology",
+    "department": "Not specified",
+    "examTitle": "Final Examination, Summer'2018",
+    "courseCode": "STA 133",
+    "courseTitle": "Statistics and Probability",
+    "sectionsAndTeachers": "Course Teacher: All",
+    "time": "2 hrs",
+    "marks": "40",
+    "answerAll": "Answer sequentially any three of the following questions including question # 1:",
+    "instructions": "[The figures in the right margin indicate the full marks.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "A sample of six data entry clerks employed in the Horry County Tax Office revised the following number of tax records last hour: 83, 73, 98, 60, 92 and 84.",
+          "displayMath": null,
+          "marks": "3+1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a.i",
+          "text": "Compute the coefficient of skewness.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a.ii",
+          "text": "What is your conclusion regarding the skewness of the data?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "The following data show the duration of experience of machine operators and their performance ratings given by the number of good parts turned out per 100 pieces.",
+          "displayMath": "\\begin{array}{|l|c|c|c|c|c|} \\hline \\text{Experience (Years)} & 14 & 12 & 18 & 10 & 12 \\\\ \\hline \\text{Performance Ratings} & 87 & 84 & 89 & 80 & 81 \\\\ \\hline \\end{array}",
+          "marks": "3+3+1+1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b.i",
+          "text": "Determine the coefficient of determination & interpret your finding.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b.ii",
+          "text": "Determine the fitted regression model for the given data.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b.iii",
+          "text": "Estimate the performance rating when an operator has 10 years' experience.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b.iv",
+          "text": "Draw the scatter plot.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c.i",
+          "text": "Suppose a family has two children and one of the children is a boy. Show sample space. What is the probability that both children are boys?",
+          "displayMath": null,
+          "marks": "4+4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c.ii",
+          "text": "In an exam, two reasoning problems are asked. 45% students solved problem 1, 25% students solved both the problems and 15% students did not solve any problems. How many students who solved the first problem will also solve the second one? What is the probability that a student solved only problem 2?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Describe different types of skewness and correlation. Interpret the values if kurtosis = 9 and -3.2.",
+          "displayMath": null,
+          "marks": "4+1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "A coin is tossed 2 times. What is the sample space of this experiment? Calculate the probabilities of the followings: i. At least 1 tail ii. Less than 2 tails, iii. Exact 2 tails.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Out of 86 inspected item, it is found that there is 3.5 percent are defected items. If you choose an item, what is probability that it will be non-defective?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Write down the difference between: i. Correlation and Regression ii. Simple and multiple regression.",
+          "displayMath": null,
+          "marks": "2+2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Mention the characteristics of correlation coefficient.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "Finishing time of two workers of given a work for 6 times is given below:",
+          "displayMath": "\\begin{array}{|l|c|c|c|c|c|c|} \\hline \\text{Worker A} & 10 & 12 & 13 & 15 & 12 & 17 \\\\ \\hline \\text{Worker B} & 13 & 10 & 12 & 14 & 13 & 17 \\\\ \\hline \\end{array}",
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c (cont.)",
+          "text": "Which worker will you chose for next assignment? Why?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "States the laws of probability. Write some short notes on: General multiplication rule, Addition rule, conditional probability and joint probability.",
+          "displayMath": null,
+          "marks": "1+4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Growth rate of production from 2011 to 2016 are as follows: 1.2%, 0.8%, 0.25%, 1.25%, 1.5% and -0.12%. Calculate arithmetic and geometric mean. Find also standard deviation and variance.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

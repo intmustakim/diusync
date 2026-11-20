@@ -1,0 +1,127 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Examination, Spring 2026",
+    "courseCode": "CSE121",
+    "courseTitle": "Electrical Circuits",
+    "sectionsAndTeachers": "Level: 1 Term: 3 Batch: 69",
+    "time": "02:00 Hrs.",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Explain the steps of Super Node analysis.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Illustrate the periodic waveform of sinusoidal voltage with peak amplitude and peak-to-peak value.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Show the high frequency responses of the ideal inductor and capacitor.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "Compare the power factors of the inductive and resistive network.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "e",
+          "text": "Define the average value and r.m.s value.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Solve for the value of voltage $V_3$ and the power absorbed by the resistor $R_3$",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": true,
+          "figureDescription": "Circuit diagram showing a voltage source E=80V, resistors R1=11Ω, R2=27Ω, R3=27Ω, and R4=27Ω."
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Develop an expression for average power in an AC system. Further, show that the average power consumed by an ideal capacitor is zero.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Utilizing the superposition theorem, determine the voltage across the $4.7\\ \\Omega$ resistor of Fig. 3(a)",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "Circuit diagram with a 3A current source, resistors R1=2.4Ω, R2=3.3Ω, R3=4.7Ω, and a 12V voltage source E."
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "For the following pairs of voltages and currents, classify whether the element involved is a capacitor, an inductor, a resistor or combination of those, and find the value of C, L, or R if sufficient data are given:\na) $v(t) = 550 \\cos(377t + 50^\\circ)$\n$i(t) = 11 \\cos(377t - 40^\\circ)$\nb) $v(t) = 36 \\cos(754t - 80^\\circ)$\n$i(t) = 4 \\cos(754t + 170^\\circ)$\nc) $v(t) = 10.5 \\cos(300t - 60^\\circ)$\n$i(t) = 1.5 \\cos(300t)$",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "Analyze the circuit in Fig. 3(c) to:\na) Find the total impedance $Z_T$\nb) Find the current I and the voltages $V_R, V_L$ and $V_C$\nc) Find the average power delivered to the circuit.\nd) Draw the phasor diagram of the voltages $E, V_R, V_L$ and $V_C$ and the current I.\ne) Draw the impedance diagram.\nf) Find the power factor of the circuit, and indicate whether it is leading or lagging.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Series RLC circuit with voltage source $e = 6 \\sin(20,000t + 60^\\circ)$, $R = 1.2\\ k\\Omega$, $L = 0.1\\ H$, and $C = 8200\\ pF$."
+        }
+      ]
+    }
+  ]
+}

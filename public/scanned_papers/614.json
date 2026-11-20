@@ -1,0 +1,142 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Examination, Summer 2025",
+    "courseCode": "CSE113",
+    "courseTitle": "Programming and Problem Solving",
+    "sectionsAndTeachers": "Level: 1 Term: 2 Batch: 68",
+    "time": "02:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Identify the errors in the following code? Explain the errors and reasons why you think they are errors.\n1. #include <stdio.h>\n2. void swap(int *a, int b) {\n3. if (*a != *b) {\n4. int temp = *a;\n5. a = *b;\n6. *b = temp;\n7. }\n8. }\n9. int max(int a, int *b) {\n10. return (*a > *b) ? *a : b;\n11. }\n12. int main() {\n13. int x, y;\n14. scanf(\"%d%d\", &x &y);\n15. swap(&x, &y);\n16. int maximum = max(&x, y);\n17. printf(\"The greater value is: %d\\n\", maximum);\n18. return 0;\n19. }",
+          "displayMath": null,
+          "marks": "03",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Rewrite the code without any errors.",
+          "displayMath": null,
+          "marks": "03",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Generate the output of given codes below (write only the output segment in a box):\n#include <stdio.h>\nvoid printPattern(int n) {\nint i, j;\nfor (i = 1; i <= n; i += 2) {\nfor (j = 1; j <= i; j++) {\nprintf(\"* \");\n}\nprintf(\"\\n\");\n}\n}\nint main() {\nprintPattern(5);\nreturn 0;\n}",
+          "displayMath": null,
+          "marks": "03",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Generate the output of given codes below (write only the output segment in a box):\n#include <stdio.h>\nvoid increase(int *x) { *x *= 2; }\nvoid decrement(int *x) { (*x)--; }\nvoid process(int *a, int *b) {\nincrease(a);\ndecrement(b);\nint temp = *a; *a = *b; *b = temp; }\nint main() {\nint m = 7, n = 3;\nprocess(&m, &n);\nprintf(\"%d\\n\", m);\nprintf(\"%d\\n\", n);\nincrease(&m);\nprintf(\"%d\\n\", m);\nreturn 0; }",
+          "displayMath": null,
+          "marks": "03",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "#include <stdio.h>\nstruct Book {\nint pages;\nfloat price;\nstruct Book *next;\n};\nvoid updateBook(struct Book *b) {\nb->pages += 50;\nb->price -= 10.5;\n}\nvoid displayBook(struct Book *b) {\nprintf(\"%d\\n%.2f\\n\", b->pages, b->price);\n}\nint main() {\nstruct Book book1 = {100, 200.0, NULL};\nstruct Book book2 = {150, 300.0, NULL};\nbook1.next = &book2;\nupdateBook(book1.next);\nbook1.pages -= 20;\nprintf(\"%d\\n%.2f\\n\", book1.pages, book1.price);\ndisplayBook(&book1);\nprintf(\"%d\\n%.2f\\n\", book1.next->pages, book1.next->price);\nreturn 0;\n}",
+          "displayMath": null,
+          "marks": "03",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Identify the problem scenarios given below and write a complete C program for each problem statement.\nYou have an array representing availability status of items in a warehouse (1 means in stock, 0 means out of stock). Write a recursive function in C programming language to count how many items are currently available.\nInput:\n- First line contains an integer n representing the number of items.\n- Second line contains n space-separated integers (each 0 or 1).\nOutput:\n- Print the total count of available items.",
+          "displayMath": null,
+          "marks": "04",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Represent the warehouse inventory as a 2D array of integers where each row contains:\n- Item ID (int) - Quantity in stock (int) - Year of manufacture (int)\nWrite a C program that will print the entire inventory and then print the details of the oldest manufactured item.\nInput:\n- First line contains an integer n representing the number of items.\n- Next n lines each contain three integers: Item ID, Quantity, Year.\nOutput:\n- Print the inventory table (one item per line).\n- Print the oldest item's details in the format: \"Oldest item: ID Quantity Year\"",
+          "displayMath": null,
+          "marks": "04",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 3,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "Given an array of product names, write a user-defined function that takes two strings as parameters, compares them, and finds and prints all product names that contain the given set of characters.\nInput:\n- First line contains a three characters string to search for.\n- Second line contains an integer n (number of product names).\n- Next n lines each contain a product name (string without spaces).\nOutput:\n- Print all product names that contain the given characters set.",
+          "displayMath": null,
+          "marks": "04",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "d",
+          "text": "Write a program that converts all lowercase letters in a given product name to uppercase and all uppercase letters in lowercase format and prints it.\nInput:\n- One line containing the product name (string).\nOutput:\n- Print the converted product name.",
+          "displayMath": null,
+          "marks": "04",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "e",
+          "text": "Write a program that define a structure Item with fields: ID (int), Name (string), Manufacturer (string), Availability (bool). Input the details of one item and display them.\nInput:\n- One line with Item ID\n- One line with Name (string without spaces)\n- One line with Manufacturer (string without spaces)\n- One line with Availability (1 for available, 0 for unavailable)\nOutput:\n- Print the item details in this format:\nID: <ID> Name: <Name> Manufacturer: <Manufacturer> Available: <Yes/No>",
+          "displayMath": null,
+          "marks": "04",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "f",
+          "text": "Write a program that input details of n items into an array of Item structures. Print the details of all available items.\nInput:\n- First line contains n, the number of items.\n- Next n blocks, each containing:\n- Item ID",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

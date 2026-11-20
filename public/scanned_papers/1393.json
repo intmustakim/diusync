@@ -1,0 +1,117 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Spring 2026",
+    "courseCode": "SE 123",
+    "courseTitle": "Discrete Mathematics",
+    "sectionsAndTeachers": "44(A-D), 44(E-F), 44(G-I), 44(J) (DSM, AR, FC & MKS)",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a) i)",
+          "text": "Suppose $f: \\mathbb{Z} \\times \\mathbb{Z} \\to \\mathbb{Z}$, $f(m, n) = m^2 + n^2$. Analyze the function and identify it with justification (the identification may come under multiple types at the same time).",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-3 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a) ii)",
+          "text": "Identify the term of the Arithmetic Sequence $4, 1, -2, \\dots$ is $-77$",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a) iii)",
+          "text": "Let $f$ and $g$ be the functions from the set of integers to the set of integers defined by $f(x) = 2x + 3$ and $g(x) = 3x + 2$. Figure out the composition of $f$ and $g$?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b) i)",
+          "text": "Analyze the following set $X$ and relation $R$ provided below:\n$X = \\{1, 2, 3, 4\\}$ and\n$R = \\{(1, 1), (1, 2), (1, 4), (2, 1), (2, 3), (3, 2), (3, 4), (4, 1), (4, 3)\\}$.\nIdentify the properties of the relation and express the relation using a tabular array",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b) ii)",
+          "text": "Analyze the following set $X$ and relation $R_1$ provided below:\n$X = \\{1, 2, 3\\}$ and\n$R_1 = \\{(1, 1), (2, 2), (3, 3), (1, 2), (2, 1)\\}$.\nIs the relation $R_1$ a Partial order relation? If yes, explain why. If not, explain which properties are not satisfied.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a) i)",
+          "text": "Evaluate the following hierarchy of Transport Management System.\nIn a transport:\n- Main system: Transportation Network\n  - Two main modes: Road Transport (R) and Rail Transport (RL)\n  - Road Transport has two sub-services: Public Buses (PB) and Private Cars (PC)\n  - Rail Transport has one sub-service: Metro Service (MS)\n  - Public Buses have two operational features: City Routes (CR) and Intercity Routes (IR)\n\na) Sketch the tree structure of transport dependencies.\nb) Justify the tree as a Full Binary tree",
+          "displayMath": null,
+          "marks": "3+2",
+          "clo": "CLO-04 Level-5",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "a) ii)",
+          "text": "Determine how Prim's algorithm would derive a minimum spanning tree from the graph shown below.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "A weighted undirected graph with nodes A, B, C, D, E, F, G, H, L and various edge weights."
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b) i)",
+          "text": "Evaluate the path considering following Graph\nSuppose you are an emergency medical supply coordinator responsible for delivering critical medicines to multiple clinics during a health crisis. You have 9 delivery locations, and all supplies must reach their destinations within 30 minutes to ensure patient safety. You are provided with a city map showing various possible routes between the supply center and each clinic. However, due to traffic conditions and time constraints, not all routes are equally efficient.\nAs a responsible coordinator, determine the shortest and fastest paths from D to F to deliver all supplies within the given time frame, ensuring that no clinic experiences a delay.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "A weighted directed graph with nodes A, B, C, D, E, F, G, H, I and various edge weights representing travel times."
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b) ii)",
+          "text": "Construct the adjacent List.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

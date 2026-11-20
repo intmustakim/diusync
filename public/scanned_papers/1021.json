@@ -1,0 +1,52 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Quiz1",
+    "courseCode": "CSE228",
+    "courseTitle": "Theory Of Computation",
+    "sectionsAndTeachers": "Section: 67_A",
+    "time": "45 Minutes",
+    "marks": "10",
+    "answerAll": null,
+    "instructions": "Spring-2026"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Design DFA for the following language: At Global Tech University, the student registration system uses a DFA to validate IDs: every valid ID must start with the fixed prefix 241-15-2 followed by a two-digit number from 01 up to 99, so when a student types something like 241-15-223 into the registration form the DFA reads each character in order and accepts the input only if it matches the exact pattern and numeric range, ensuring that entries like 241-15-200 or upper than 241-15-299 are rejected before the form can be submitted.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Design DFA for the following language: $L = \\{w \\mid w \\text{ contains a substring as } 1010\\}$",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Define the following terms: (i) Alphabet set (ii) Length of a string (iii) Language. Suppose, an alphabet set contains 4 elements to construct some strings of any language. How many strings can be generated where each string length will be 5.",
+          "displayMath": null,
+          "marks": "3+2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

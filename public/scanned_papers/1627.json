@@ -1,0 +1,72 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Summer 2026",
+    "courseCode": "BNS 101",
+    "courseTitle": "Bangladesh Studies",
+    "sectionsAndTeachers": "Level: 1, Term: 1, Batch: 48, Sections and Teachers: A-D (DMR) E-H (DEH); I-L (DSI) and M-N (MI)",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Examine the role of Ziaur Rahman as a sector commander in the 1971 Liberation War of Bangladesh.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO-3 L-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Assess Bangladesh's ICT policy 2018 and key barriers for implementation of the policy.",
+          "displayMath": null,
+          "marks": "4+4",
+          "clo": "CLO-4 L-5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Explore the challenges to achieving the Sustainable Development Goals (SDGs) in Bangladesh, and recommend the political actions required to overcome them.",
+          "displayMath": null,
+          "marks": "4+4",
+          "clo": "CLO-3 L-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Demonstrate the impacts of climate change in Bangladesh and outline the climate actions needed to address them.",
+          "displayMath": null,
+          "marks": "4+4",
+          "clo": "CLO-5 L-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "Explain the role of NGOs in rural and urban development in Bangladesh.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO-4 L-5",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

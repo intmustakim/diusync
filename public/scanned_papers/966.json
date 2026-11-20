@@ -1,0 +1,104 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Summer 2026",
+    "courseCode": "DS331",
+    "courseTitle": "Introduction to Data Science and Data Management & Analysis",
+    "sectionsAndTeachers": "Sections & Teachers: 41 & (A,B,C) MSA, (D,E) IAT, (G,H) SSI",
+    "time": "1 Hour 30 Mins",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "text": "In the modern world, almost every activity produces data. When people use smartphones, search on Google, watch videos on YouTube, buy products online, use mobile banking, visit hospitals, attend online classes, or travel using ride-sharing apps, they generate a huge amount of data. This data may include customer preferences, health records, transaction history, location information, learning patterns, product reviews, images, videos, and sensor readings. Many experts say, \"Data is the new oil.\" Oil became valuable because it powered industries, transportation, machines, and economic growth. In the same way, data has become one of the most valuable resources in the digital age. At the same time, technologies such as artificial intelligence, machine learning, automation, robotics, smart healthcare, autonomous vehicles, fraud detection systems, recommendation systems, and smart cities are growing rapidly.\n\nThese technologies do not work magically; they need large amounts of meaningful data to learn, predict, and make intelligent decisions. However, raw oil is not useful until it is refined. Similarly, raw data is not very useful unless it is prepared into meaningful knowledge. Raw data must be prepared into meaningful knowledge before it can be used by artificial intelligence and machine learning systems. During this data preparation process, categorical data such as product type, payment method, customer location, disease type, or learning platform may need to be converted into numerical form.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Based on the above scenario, explain why data science is considered a foundation for future technologies such as artificial intelligence, machine learning, and automation.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "From the given scenario, differentiate between Data Science, Data Analytics, and Data Management, highlighting their contributions to transforming raw data into meaningful knowledge for AI and machine learning systems.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "text": "A university is trying to understand how much time students spend on online learning platforms each day. The collected data is given below:\n\n| Name | Semester | Skill | Platform | Learning_Hours | Completion_% | Quiz_Score |\n| :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n| Rahim | 3 | Python | Coursera | 6 | 72 | 68 |\n| Karim | 4 | Data Science | Udemy | 8 | 85 | 78 |\n| Nila | 3 | Web Development | YouTube | 5 | 60 | 58 |\n| Sami | 5 | Machine Learning | Coursera | 5 | 90 | 88 |\n| Rafi | 4 | Python | Udemy | 7 | 78 | 74 |\n| Rafi | 4 | Python | Udemy | 7 | 78 | 174 |\n| Rahim | 3 | Python | Coursera | - | 72 | 68 |\n| Jui | 4 | Coursera | 6 | 70 | 65 | |\n| Rima | 3 | Python | YouTube | 90 | 75 | 70 |\n| Nayeem | 5 | Data Science | edX | 8 | 82 | 140 |",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Review the given students' online learning dataset and prepare it for meaningful analysis by applying necessary data cleaning techniques. After cleaning the dataset, visualise the data using suitable visualizations and briefly interpret the major patterns, relationships.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "text": "Turing Award winner Yann LeCun posted the following on X (Twitter) in September 2023:\n\n\"Auto-Regressive LLMs can't plan (and can't really reason).\"\n\n— Yann LeCun (@ylecun), 13 September 2023",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2 Level-5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Explain autoregression in the context of LLMs, then draw and label a high-level block diagram of how a LLM works in general, making autoregression explicit in your diagram.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "A plain LLM's knowledge is frozen at its training cut-off and has no access to private or organisation-specific documents. RAG addresses this by retrieving relevant content at query time rather than relying solely on what the model learned during training. Create a high-level diagram of a Retrieval-Augmented Generation (RAG) and explain the complete flow from document corpus preparation (getting your own files ready) and indexing to answering a user's question with a grounded response.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Spring 2025",
+    "courseCode": "SE 311",
+    "courseTitle": "Design Pattern",
+    "sectionsAndTeachers": "Sections: All & Teachers: AD(A, B, C, D, I), SD(E, F, G, H)",
+    "time": "1:30 Hrs",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "The Examination Controller Office of Daffodil International University has introduced a new online portal for faculty members to submit their midterm questions. Each department is required to submit the questions within a given deadline. To ensure smooth coordination, the university has strict rules: \n- Each department can only submit its set of questions through a centralized system that verifies and stores the submission. \n- Once a faculty member submits the questions, no one else from the same department can re-submit or make changes. \n- If someone tries to bypass this process and attempt another submission in an incorrect manner, the system will throw them out immediately. So, be cautious and follow the correct approach. \nApply your knowledge of design patterns to identify the appropriate pattern for this scenario, explain its intent and implement the code that correctly follows the pattern.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO-1 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Start From Here: \npublic class CoffeeMachine { \n  public static void main(String[] args) { \n    System.out.println(\"Starting coffee machine...\"); \n    try { \n      brew(); \n    } catch (Exception e) { \n      System.out.println(\"ERROR! \" + e.getMessage()); \n    } \n    System.out.println(\"Machine shutting down...\"); \n  } \n} \n\n[[NEXT BOX]] -> \n\npublic static void brew() { \n  try { \n    if (Math.random() > 0.5) throw new ArithmeticException(\"Overheated!\"); \n    System.out.println(\"Done\"); \n  } catch (ArithmeticException e) { \n    System.out.println(\"WARNING! \" + e.getMessage()); \n    throw new RuntimeException(\"System Failure!\"); \n  } finally { \n    System.out.println(\"Cleaning up\"); \n  } \n} \n\nPredict two possible outputs of the program.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "N.B: Here, \"S.O.Pln\" means System.out.println \n\nStart From Here: \nclass StRec { \n  public String nm; \n  public int s1, s2, s3, s4, s5; \n  public int ttl, avrg; \n  public StRec(String n, int sub1, int sub2, int sub3, int sub4, int sub5) { \n    nm = n; \n    s1 = sub1; \n    s2 = sub2; \n    s3 = sub3; \n    s4 = sub4; \n    s5 = sub5; \n  } \n  public void clc(int total, int avg) { \n    // This method calculates the total and average of student marks. \n    total = s1 + s2 + s3 + s4 + s5; // Summing up all marks \n    avg = total / 5; // Finding the average \n    if (avg >= 50) { \n      S.O.Pln(nm + \" Passed\"); \n    } else { \n      S.O.Pln(nm + \" Failed\"); \n    } \n  } \n  public void display() { \n    S.O.Pln(\"Student Name: \" + nm); \n    S.O.Pln(\"Subject1: \" + s1); \n    S.O.Pln(\"Subject2: \" + s2); \n    S.O.Pln(\"Subject3: \" + s3); \n    S.O.Pln(\"Subject4: \" + s4); \n    S.O.Pln(\"Subject5: \" + s5); \n    S.O.Pln(\"Total Marks: \" + ttl); \n    S.O.Pln(\"Average: \" + avrg); \n  } \n  public void unusedMethod() { \n    S.O.Pln(\"This method does nothing but still exists!\"); \n  } \n} \n\nIdentify code smells from the above scenario and Apply refactoring techniques to refactor the system and write the refactored code.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "At Daffodil International University, the classrooms have different types of projectors from various brands. Each projector comes with its own remote control, which means teachers need to carry multiple remotes to control different projectors. \nTo solve this issue, the university decided to introduce a single universal remote that can operate all projectors, regardless of their brand. However, there's a challenge: \n- Brand A projectors follow a standard interface with methods: turnOn(), turnOff(), and changeSource(). \n- Brand B projectors use different method names: powerUp(), powerDown(), and switchInput(). \n- Brand C projectors use an entirely different command system: startProjector(), stopProjector(), and setMode(). \nThe university wants to standardize all projectors under Brand A's interface so that the universal remote can control them easily. \nFigure out the Interface, Adapter, and Adaptee in this scenario.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CLO-2 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Document the code for the Adapter class that allows Brand B projectors to follow the Brand A interface.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Illustrate a class diagram for the above scenario of a Universal Remote controlling different brands of projectors.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

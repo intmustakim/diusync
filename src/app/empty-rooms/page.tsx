@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState, useEffect, Suspense } from "react";
-import { useSearchParams, useRouter } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 
 import { SiteFooter } from "@/components/SiteFooter";
 import {
@@ -14,33 +14,22 @@ import {
 } from "@/lib/db";
 import { formatDeptName } from "@/lib/departments";
 import { DAY_ORDER } from "@/lib/types";
-import { timeToMinutes, formatTime, todayName } from "@/lib/normalize";
+import { timeToMinutes, todayName } from "@/lib/normalize";
 import {
-  Search,
-  MapPin,
   Building,
   Building2,
-  AlertTriangle,
   DoorOpen,
   CalendarClock,
-  Sparkles,
-  ArrowRight,
+  Calendar,
   Clock,
+  Check,
+  Sparkles,
+  AlertTriangle,
 } from "lucide-react";
-import { motion } from "framer-motion";
 
 import { PageLoader } from "@/components/PageLoader";
 import { useMinLoadingTime } from "@/hooks/use-min-loading-time";
-
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { RoomStatusPanel, STANDARD_TIME_SLOTS } from "@/components/empty-rooms/RoomStatusPanel";
+import { RoomStatusPanel } from "@/components/empty-rooms/RoomStatusPanel";
 
 const TIME_RANGES = [
   { label: "08:30 AM - 10:00 AM", start: "08:30 AM", end: "10:00 AM" },
@@ -54,7 +43,6 @@ const TIME_RANGES = [
 
 function EmptyRoomsContent() {
   const searchParams = useSearchParams();
-  const router = useRouter();
 
   const initialTabParam = searchParams.get("tab") === "room-status" ? "room-status" : "empty-rooms";
   const initialRoomParam = searchParams.get("room") || "";
@@ -63,7 +51,6 @@ function EmptyRoomsContent() {
   const [activeTab, setActiveTab] = useState<string>(initialTabParam);
   const [selectedRoomForStatus, setSelectedRoomForStatus] = useState<string>(initialRoomParam);
 
-  const { config } = useSiteConfig();
   const { versionIds, loading: versionLoading } = useGlobalLiveVersionIds();
   const { classes, loading: classesLoading } = useAllGlobalClasses(versionIds);
   const { departments } = useDepartments();
@@ -171,245 +158,323 @@ function EmptyRoomsContent() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-background">
-      <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-8 sm:py-12">
-        {/* Header Section */}
-        <div className="text-center mb-8 sm:mb-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-semibold mb-3 border border-primary/20">
-            <DoorOpen className="h-3.5 w-3.5" />
-            DIU Campus Classroom Navigator
-          </div>
-          <h1 className="text-3xl font-black tracking-tight sm:text-5xl text-foreground">
-            Empty Rooms & Room Status
-          </h1>
-          <p className="mt-3 text-sm sm:text-base text-muted-foreground max-w-xl mx-auto">
-            Discover vacant classrooms right now or check the full daily class schedule and real-time status of any specific room.
-          </p>
-        </div>
-
-        {/* Feature Tabs: Empty Rooms vs Room Status */}
-        <Tabs value={activeTab} onValueChange={handleTabChange} className="w-full">
-          <div className="flex justify-center mb-8">
-            <TabsList className="grid w-full max-w-md grid-cols-2 p-1.5 h-auto rounded-2xl bg-muted/70 backdrop-blur-sm border border-border/60 shadow-xs">
-              <TabsTrigger
-                value="empty-rooms"
-                className="rounded-xl py-2.5 text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 data-[state=active]:bg-card data-[state=active]:text-foreground data-[state=active]:shadow-sm transition-all"
-              >
-                <DoorOpen className="h-4 w-4" />
-                Find Empty Rooms
-              </TabsTrigger>
-              <TabsTrigger
-                value="room-status"
-                className="rounded-xl py-2.5 text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 data-[state=active]:bg-card data-[state=active]:text-foreground data-[state=active]:shadow-sm transition-all"
-              >
-                <CalendarClock className="h-4 w-4" />
-                Room Status
-              </TabsTrigger>
-            </TabsList>
-          </div>
-
-          {/* Tab 1: Find Empty Rooms */}
-          <TabsContent value="empty-rooms" className="mt-0 focus-visible:outline-none space-y-8">
-            <div className="rounded-3xl border border-border/80 bg-card p-6 shadow-sm backdrop-blur-sm">
-              <div className="grid gap-6 sm:grid-cols-3">
-                {/* Department Filter */}
-                <div>
-                  <label className="mb-2 block text-sm font-semibold text-foreground">
-                    Department
-                  </label>
-                  <Select value={selectedDepartment} onValueChange={setSelectedDepartment}>
-                    <SelectTrigger className="h-11 rounded-xl bg-background border-border/80">
-                      <SelectValue placeholder="All Departments" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="all">All Departments</SelectItem>
-                      {allDepartments.map((dept) => {
-                        const fullDept = departments.find((d) => d.id === dept);
-                        const name = fullDept ? formatDeptName(fullDept) : dept.toUpperCase();
-                        return (
-                          <SelectItem key={dept} value={dept}>
-                            {name}
-                          </SelectItem>
-                        );
-                      })}
-                    </SelectContent>
-                  </Select>
-                </div>
-
-                {/* Day Filter */}
-                <div>
-                  <label className="mb-2 flex items-center justify-between text-sm font-semibold text-foreground">
-                    <span>Day</span>
-                    {selectedDay === currentToday && (
-                      <span className="text-[11px] font-bold text-primary bg-primary/10 px-1.5 py-0.5 rounded-full">
-                        Today
-                      </span>
-                    )}
-                  </label>
-                  <Select value={selectedDay} onValueChange={setSelectedDay}>
-                    <SelectTrigger className="h-11 rounded-xl bg-background border-border/80">
-                      <SelectValue placeholder="Select Day" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {DAY_ORDER.map((day) => (
-                        <SelectItem key={day} value={day}>
-                          <div className="flex items-center justify-between w-full gap-2">
-                            <span>{day}</span>
-                            {day === currentToday && (
-                              <span className="text-[10px] uppercase font-bold text-primary bg-primary/10 px-1.5 py-0.5 rounded">
-                                Today
-                              </span>
-                            )}
-                          </div>
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                </div>
-
-                {/* Time Slot Filter */}
-                <div>
-                  <label className="mb-2 block text-sm font-semibold text-foreground">
-                    Time Slot
-                  </label>
-                  <Select value={selectedTimeIndex} onValueChange={setSelectedTimeIndex}>
-                    <SelectTrigger className="h-11 rounded-xl bg-background border-border/80">
-                      <SelectValue placeholder="Select Time" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {TIME_RANGES.map((t, idx) => (
-                        <SelectItem key={idx} value={idx.toString()}>
-                          {t.label}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                </div>
-              </div>
-            </div>
-
-            {/* Empty Rooms Grid Section */}
-            <div>
-              {timeToMinutes(startTime) >= timeToMinutes(endTime) ? (
-                <div className="rounded-2xl border border-warning/40 bg-warning/10 p-8 text-center text-warning">
-                  <AlertTriangle className="mx-auto h-8 w-8 mb-3" />
-                  <p className="font-semibold">Invalid Time Range</p>
-                  <p className="text-sm mt-1">Start time must be earlier than End time.</p>
-                </div>
-              ) : emptyRooms.length === 0 ? (
-                <div className="rounded-3xl border border-border bg-card p-10 text-center shadow-xs">
-                  <Building className="mx-auto h-10 w-10 text-muted-foreground mb-4 opacity-70" />
-                  <h3 className="text-xl font-bold">No Empty Rooms Found</h3>
-                  <p className="text-muted-foreground mt-2 text-sm max-w-sm mx-auto">
-                    Every classroom in this selection is currently occupied during the{" "}
-                    <strong>{TIME_RANGES[Number(selectedTimeIndex)].label}</strong> timeslot.
-                  </p>
-                </div>
-              ) : (
-                <div>
-                  <div className="mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div>
-                      <h2 className="text-xl font-bold text-foreground">Available Rooms</h2>
-                      <p className="text-xs text-muted-foreground mt-0.5">
-                        Click any room to view its complete full-day schedule & upcoming classes.
-                      </p>
-                    </div>
-                    <span className="rounded-full bg-emerald-500/10 border border-emerald-500/20 px-3 py-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400 self-start sm:self-center">
-                      {emptyRooms.length} of {allRooms.length} Available
-                    </span>
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
-                    {emptyRooms.map((room, idx) => (
-                      <motion.div
-                        key={room}
-                        title={`Click to check Room ${room} full schedule`}
-                        initial={{ opacity: 0, scale: 0.98 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        transition={{ delay: Math.min(idx * 0.015, 0.25) }}
-                        onClick={() => handleViewRoomSchedule(room)}
-                        className="group relative flex cursor-pointer items-center justify-between gap-2.5 overflow-hidden rounded-xl border border-border/60 bg-card p-3 shadow-xs transition-all hover:-translate-y-0.5 hover:border-primary/50 hover:shadow-md hover:bg-card/90"
-                      >
-                        <div className="flex flex-1 items-center gap-2 overflow-hidden">
-                          <MapPin className="h-4 w-4 shrink-0 text-muted-foreground/60 transition-colors group-hover:text-primary" />
-                          <span className="truncate text-sm font-semibold tracking-tight text-foreground/90 group-hover:text-foreground">
-                            {room}
-                          </span>
-                        </div>
-                        <div className="flex items-center gap-1.5 shrink-0">
-                          <div className="relative flex h-2 w-2 items-center justify-center">
-                            <span className="absolute inline-flex h-2 w-2 animate-ping rounded-full bg-emerald-400 opacity-60"></span>
-                            <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
-                          </div>
-                        </div>
-                      </motion.div>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-          </TabsContent>
-
-          {/* Tab 2: Room Status & Schedule */}
-          <TabsContent value="room-status" className="mt-0 focus-visible:outline-none">
-            <RoomStatusPanel
-              classes={classes}
-              departments={departments}
-              teachers={teachers}
-              courseMappings={courseMappings}
-              initialRoom={selectedRoomForStatus}
-              initialDay={selectedDay}
-              onRoomSelect={(room) => {
-                setSelectedRoomForStatus(room);
-                if (typeof window !== "undefined") {
-                  const url = new URL(window.location.href);
-                  url.searchParams.set("tab", "room-status");
-                  url.searchParams.set("room", room);
-                  window.history.replaceState({}, "", url.toString());
-                }
-              }}
-            />
-          </TabsContent>
-        </Tabs>
-
-        {/* Comprehensive DIU Campus Study Spaces & Facility Guide */}
-        <section className="mt-16 pt-10 border-t border-border/60 space-y-8">
-          <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold uppercase tracking-wider border border-primary/20">
-              <Building2 className="h-3.5 w-3.5" />
-              <span>Campus Facility Guide</span>
-            </div>
-            <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-foreground">
-              Finding Vacant Classrooms & Collaborative Study Spaces at DIU
-            </h2>
-            <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-              A student resource for locating quiet study rooms, group project meeting zones, and computer laboratory sessions across Daffodil International University campus towers.
+    <div className="min-h-screen w-full flex flex-col bg-[var(--bg)] text-[var(--fg)]">
+      <main id="top" className="flex-1 w-full pb-16">
+        <div className="w">
+          {/* Unified Page Header matching design system */}
+          <div className="ph">
+            <span className="ey">
+              <Building2 className="i w-4 h-4" strokeWidth={1.7} />
+              Campus classroom navigator
+            </span>
+            <h1>Empty Rooms &amp; Status</h1>
+            <p>
+              Discover vacant classrooms across DIU campus towers in real-time or look up any room&apos;s full daily class schedule.
             </p>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            <div className="p-5 rounded-2xl border border-border/70 bg-card/60 space-y-2.5">
-              <h3 className="font-bold text-sm text-foreground">Knowledge Tower & Academic Blocks</h3>
-              <p className="text-xs text-muted-foreground leading-relaxed">
-                Lectures across CSE, SWE, EEE, and Business departments alternate across Knowledge Tower (KT) and Academic Buildings (AB). Rooms are numbered systematically by block and floor for rapid navigation.
-              </p>
-            </div>
-
-            <div className="p-5 rounded-2xl border border-border/70 bg-card/60 space-y-2.5">
-              <h3 className="font-bold text-sm text-foreground">Real-Time Occupancy Algorithm</h3>
-              <p className="text-xs text-muted-foreground leading-relaxed">
-                DIUSync scans schedules across every departmental curriculum simultaneously. If no class is scheduled for a given 1.5-hour slot, the room is confirmed vacant for self-study.
-              </p>
-            </div>
-
-            <div className="p-5 rounded-2xl border border-border/70 bg-card/60 space-y-2.5">
-              <h3 className="font-bold text-sm text-foreground">Campus Etiquette & Lab Rules</h3>
-              <p className="text-xs text-muted-foreground leading-relaxed">
-                Students utilizing vacant rooms must maintain quiet study etiquette, preserve whiteboard notes, keep air conditioning controls standard, and leave rooms clean before the next scheduled class commences.
-              </p>
+          {/* Segmented Tab Controls matching design system */}
+          <div className="pt mt-6 mb-8 max-w-md mx-auto">
+            <div className="seg w-full">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeTab === "empty-rooms"}
+                onClick={() => handleTabChange("empty-rooms")}
+                className="inline-flex items-center justify-center gap-2"
+              >
+                <DoorOpen className="w-4 h-4" />
+                Empty Rooms
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeTab === "room-status"}
+                onClick={() => handleTabChange("room-status")}
+                className="inline-flex items-center justify-center gap-2"
+              >
+                <CalendarClock className="w-4 h-4" />
+                Room Status
+              </button>
             </div>
           </div>
-        </section>
+
+          {/* Tab 1: Find Empty Rooms */}
+          {activeTab === "empty-rooms" && (
+            <div className="flex flex-col gap-8 sm:gap-10 animate-in fade-in duration-200">
+              {/* Filter Panel */}
+              <div className="cp">
+                <div className="grid gap-4 sm:grid-cols-3">
+                  {/* Department Filter */}
+                  <div>
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--mut)] mb-2">
+                      Department
+                    </label>
+                    <div className="fl">
+                      <Building2 className="i text-[var(--mut)] shrink-0" />
+                      <select
+                        value={selectedDepartment}
+                        onChange={(e) => setSelectedDepartment(e.target.value)}
+                        aria-label="Filter by department"
+                      >
+                        <option value="all">All Departments</option>
+                        {allDepartments.map((dept) => {
+                          const fullDept = departments.find((d) => d.id === dept);
+                          const name = fullDept ? formatDeptName(fullDept) : dept.toUpperCase();
+                          return (
+                            <option key={dept} value={dept}>
+                              {name}
+                            </option>
+                          );
+                        })}
+                      </select>
+                    </div>
+                  </div>
+
+                  {/* Day Filter */}
+                  <div>
+                    <div className="flex items-center justify-between mb-2">
+                      <label className="text-xs font-semibold uppercase tracking-wider text-[var(--mut)]">
+                        Day
+                      </label>
+                      {selectedDay === currentToday && (
+                        <span className="text-[11px] font-mono font-semibold text-[var(--fg)] bg-[var(--sub)] border border-[var(--bd)] px-1.5 py-0.5 rounded-[6px]">
+                          Today
+                        </span>
+                      )}
+                    </div>
+                    <div className="fl">
+                      <Calendar className="i text-[var(--mut)] shrink-0" />
+                      <select
+                        value={selectedDay}
+                        onChange={(e) => setSelectedDay(e.target.value)}
+                        aria-label="Filter by day"
+                      >
+                        {DAY_ORDER.map((day) => (
+                          <option key={day} value={day}>
+                            {day} {day === currentToday ? "(Today)" : ""}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
+
+                  {/* Time Slot Filter */}
+                  <div>
+                    <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--mut)] mb-2">
+                      Time Slot
+                    </label>
+                    <div className="fl">
+                      <Clock className="i text-[var(--mut)] shrink-0" />
+                      <select
+                        value={selectedTimeIndex}
+                        onChange={(e) => setSelectedTimeIndex(e.target.value)}
+                        aria-label="Filter by time slot"
+                      >
+                        {TIME_RANGES.map((t, idx) => (
+                          <option key={idx} value={idx.toString()}>
+                            {t.label}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Empty Rooms Grid Section */}
+              <div>
+                {timeToMinutes(startTime) >= timeToMinutes(endTime) ? (
+                  <div className="rounded-[22px] border border-[var(--bd)] bg-[var(--card)] p-10 sm:p-14 flex flex-col items-center text-center shadow-xs">
+                    <div className="w-16 h-16 rounded-[18px] bg-[var(--sub)] border border-[var(--bd)] text-amber-500 flex items-center justify-center shrink-0 mb-5 shadow-2xs">
+                      <AlertTriangle className="w-8 h-8" strokeWidth={1.6} />
+                    </div>
+                    <h3 className="font-['Bricolage_Grotesque',sans-serif] text-xl sm:text-2xl font-extrabold tracking-tight text-[var(--fg)]">
+                      Invalid Time Range
+                    </h3>
+                    <p className="text-sm sm:text-base text-[var(--mut)] leading-relaxed max-w-md mt-3">
+                      Start time must be strictly earlier than End time.
+                    </p>
+                  </div>
+                ) : emptyRooms.length === 0 ? (
+                  <div className="rounded-[22px] border border-[var(--bd)] bg-[var(--card)] p-10 sm:p-14 flex flex-col items-center text-center shadow-xs">
+                    <div className="w-16 h-16 rounded-[18px] bg-[var(--sub)] border border-[var(--bd)] text-[var(--mut)] flex items-center justify-center shrink-0 mb-5 shadow-2xs">
+                      <Building className="w-8 h-8 opacity-60" strokeWidth={1.6} />
+                    </div>
+                    <h3 className="font-['Bricolage_Grotesque',sans-serif] text-xl sm:text-2xl font-extrabold tracking-tight text-[var(--fg)]">
+                      No Vacant Rooms Found
+                    </h3>
+                    <p className="text-sm sm:text-base text-[var(--mut)] leading-relaxed max-w-md mt-3 mb-6">
+                      Every classroom in this selection is currently occupied during the{" "}
+                      <strong className="text-[var(--fg)]">{TIME_RANGES[Number(selectedTimeIndex)].label}</strong> timeslot.
+                    </p>
+                    <div className="inline-flex items-center gap-2 text-xs text-[var(--mut)] bg-[var(--sub)] border border-[var(--bd)] px-3.5 py-1.5 rounded-full">
+                      <Clock className="w-3.5 h-3.5" />
+                      Try choosing another time slot or day from the filters above
+                    </div>
+                  </div>
+                ) : (
+                  <div className="flex flex-col gap-6 sm:gap-7">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                      <div className="flex flex-col gap-1.5">
+                        <h2 className="font-['Bricolage_Grotesque',sans-serif] text-xl sm:text-2xl font-extrabold tracking-tight text-[var(--fg)]">
+                          Available Rooms
+                        </h2>
+                        <p className="text-xs sm:text-sm text-[var(--mut)] leading-normal">
+                          Click any classroom card to inspect its complete full-day schedule &amp; upcoming sessions.
+                        </p>
+                      </div>
+                      <div className="self-start sm:self-center">
+                        <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono font-semibold bg-[var(--card)] border border-[var(--bd)] text-[var(--fg)] shadow-xs">
+                          <span className="w-2 h-2 rounded-full bg-[var(--ok)] animate-pulse" />
+                          <strong className="text-[var(--fg)]">{emptyRooms.length}</strong> of {allRooms.length} Vacant
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+                      {emptyRooms.map((room) => (
+                        <button
+                          key={room}
+                          type="button"
+                          title={`Click to check Room ${room} full schedule`}
+                          onClick={() => handleViewRoomSchedule(room)}
+                          className="group relative flex items-center justify-between gap-2.5 rounded-[16px] border border-[var(--bd)] bg-[var(--card)] p-3.5 sm:p-4 text-left transition-all hover:border-[var(--fg)] hover:shadow-xs hover:-translate-y-0.5 cursor-pointer"
+                        >
+                          <div className="flex items-center gap-2.5 min-w-0">
+                            <div className="w-8 h-8 rounded-[10px] bg-[var(--sub)] border border-[var(--bd)] flex items-center justify-center shrink-0 text-[var(--mut)] group-hover:text-[var(--fg)] group-hover:bg-[var(--card)] transition-colors">
+                              <DoorOpen className="w-4 h-4" />
+                            </div>
+                            <span className="truncate font-mono font-bold text-xs sm:text-sm tracking-tight text-[var(--fg)]">
+                              {room}
+                            </span>
+                          </div>
+                          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[var(--ok)]/10 text-[var(--ok)] border border-[var(--ok)]/25 shrink-0">
+                            <span className="h-1.5 w-1.5 rounded-full bg-[var(--ok)]" />
+                            Free
+                          </span>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+
+          {/* Tab 2: Room Status & Schedule */}
+          {activeTab === "room-status" && (
+            <div className="animate-in fade-in duration-200">
+              <RoomStatusPanel
+                classes={classes}
+                departments={departments}
+                teachers={teachers}
+                courseMappings={courseMappings}
+                initialRoom={selectedRoomForStatus}
+                initialDay={selectedDay}
+                onRoomSelect={(room) => {
+                  setSelectedRoomForStatus(room);
+                  if (typeof window !== "undefined") {
+                    const url = new URL(window.location.href);
+                    url.searchParams.set("tab", "room-status");
+                    url.searchParams.set("room", room);
+                    window.history.replaceState({}, "", url.toString());
+                  }
+                }}
+              />
+            </div>
+          )}
+
+          {/* Guaranteed vertical spacer before guide section */}
+          <div className="h-12 sm:h-16" aria-hidden="true" />
+
+          {/* Comprehensive Campus Study Spaces & Facility Guide */}
+          <section className="gd border-t border-[var(--bd)] pt-12 sm:pt-16">
+
+            <div className="gh">
+              <span className="ey">
+                <Building2 className="i" strokeWidth={1.7} />
+                Campus facility guide
+              </span>
+              <h2>
+                Finding Vacant Classrooms &amp; Collaborative Study Spaces at DIU
+              </h2>
+              <p>
+                A comprehensive student guide for locating quiet study rooms, group meeting zones, and vacant laboratory sessions across Daffodil Smart City campus buildings.
+              </p>
+            </div>
+
+            <div className="gcs">
+              <div className="gc">
+                <span className="ic">
+                  <Building className="i" strokeWidth={1.7} />
+                </span>
+                <h3>Knowledge Tower &amp; Academic Blocks</h3>
+                <p>
+                  Lectures across CSE, SWE, EEE, and Business departments alternate across Knowledge Tower (KT) and Academic Buildings (AB). Rooms are numbered systematically by block and floor for rapid navigation.
+                </p>
+              </div>
+
+              <div className="gc">
+                <span className="ic">
+                  <Clock className="i" strokeWidth={1.7} />
+                </span>
+                <h3>Real-Time Occupancy Algorithm</h3>
+                <p>
+                  DIU Sync scans routines across every departmental curriculum simultaneously. If no class is scheduled for a given 1.5-hour slot, the room is confirmed vacant for self-study.
+                </p>
+              </div>
+
+              <div className="gc">
+                <span className="ic">
+                  <DoorOpen className="i" strokeWidth={1.7} />
+                </span>
+                <h3>Campus Etiquette &amp; Lab Rules</h3>
+                <p>
+                  Students utilizing vacant rooms must maintain quiet study etiquette, preserve whiteboard notes, keep air conditioning controls standard, and leave rooms clean before the next scheduled class commences.
+                </p>
+              </div>
+            </div>
+
+            {/* Key Guidelines */}
+            <div className="kg mt-8">
+              <h3>Key guidelines for using vacant classrooms</h3>
+              <ul>
+                <li>
+                  <Check className="i" strokeWidth={1.7} />
+                  <span>
+                    <b>Verify upcoming slots</b>
+                    Always check the room&apos;s next scheduled class session so you are prepared to vacate courteously when faculty arrive.
+                  </span>
+                </li>
+
+                <li>
+                  <Check className="i" strokeWidth={1.7} />
+                  <span>
+                    <b>Keep classrooms clean</b>
+                    Food and sugary beverages other than water bottles are prohibited inside academic classrooms and computer laboratories.
+                  </span>
+                </li>
+
+                <li>
+                  <Check className="i" strokeWidth={1.7} />
+                  <span>
+                    <b>Computer laboratory permissions</b>
+                    Specialized computer and network laboratories may require clearance from department lab assistants even during vacant slots.
+                  </span>
+                </li>
+
+                <li>
+                  <Check className="i" strokeWidth={1.7} />
+                  <span>
+                    <b>Official university events priority</b>
+                    Make-up lectures, midterm/final exams, and official university workshops take precedence over individual study sessions.
+                  </span>
+                </li>
+              </ul>
+            </div>
+          </section>
+        </div>
       </main>
 
       <SiteFooter />

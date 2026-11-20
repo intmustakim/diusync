@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Midterm Examination Fall 2026",
+    "courseCode": "0512-1207",
+    "courseTitle": "Microbial Genetics",
+    "sectionsAndTeachers": "Level: L-1, T-2, Section: 262 A, Course Teacher Initials: DMI",
+    "time": "1 Hour 30 Minutes",
+    "marks": "25",
+    "answerAll": "Answer the following questions:",
+    "instructions": "The figures in the right margin indicate the full marks and corresponding course outcomes."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define Microbial Genetics. Briefly explain its scope and applications in Biotechnology.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO1, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Briefly describe the initiation and elongation stages of bacterial DNA replication with diagram.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO1, PLO1, C6",
+          "hasFigure": true,
+          "figureDescription": "diagram"
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "What is antibiotic resistance? Explain the causes of antibiotic resistance.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO2, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Discuss the mechanisms of antibiotic resistance in bacteria.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO2, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Differentiate between conjugative and non-conjugative plasmids.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO2, PLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Define the ColE1 plasmid and describe its structural organization in detail with a labeled diagram.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO2, PLO2, C1",
+          "hasFigure": true,
+          "figureDescription": "labeled diagram"
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Describe the different stages of bacterial conjugation with a labeled diagram.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO3, PLO1, C6",
+          "hasFigure": true,
+          "figureDescription": "labeled diagram"
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Define tra operon and sex pili. Explain the major functions of sex pili in bacterial conjugation.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO3, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "What is bacterial transformation? Explain the major differences between natural and artificial transformation in bacteria.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO4, PLO3, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Discuss how foreign DNA is introduced into bacterial cells through heat-shock transformation.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO4, PLO3, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

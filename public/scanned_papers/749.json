@@ -1,0 +1,52 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": null,
+    "examTitle": "Class test 3",
+    "courseCode": "0533-111",
+    "courseTitle": "Physics",
+    "sectionsAndTeachers": "Sec: A",
+    "time": "30 min",
+    "marks": "15",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": null,
+          "subNum": "a",
+          "text": "Explain Lissajous figure?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": null,
+          "subNum": "b",
+          "text": "Show that average potential energy and kinetic energy for a simple harmonic motion are half of the total mechanical energy for a complete cycle.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": null,
+          "subNum": "c",
+          "text": "A block has mass $m = 2.72 \\times 10^5 \\text{ kg}$ and is designed to oscillate at frequency $f = 10.0 \\text{ Hz}$ and with amplitude $x_m = 22.0 \\text{ cm}$. What is the block's speed as it passes through the point which is $7 \\text{ cm}$ away from the equilibrium point?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

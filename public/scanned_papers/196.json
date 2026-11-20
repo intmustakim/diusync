@@ -1,0 +1,57 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "N/A",
+    "department": "N/A",
+    "examTitle": "Operating System Lab Final Exam",
+    "courseCode": "N/A",
+    "courseTitle": "Operating System Lab",
+    "sectionsAndTeachers": "Time : 35 min ; Marks : 25",
+    "time": "35 min",
+    "marks": "25",
+    "answerAll": "N/A",
+    "instructions": "N/A"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Write a shell script program named passwordChecker.sh, which will identify the flaws of a password based on the condition given below.\ni. If the length of the password is less than equal 10 : it will print \"Password needs to more than 10 characters \"\nii. If the The password doesn't contain any numbers then it will print \"Password must contain at least one number\"\niii. If the password does not contain any special characters then it will print \"Password must contain a special character.\"\nIf all the conditions mentioned are properly satisfied then it will print \"All good\" and append the password in a file named StrongPassword.txt.",
+          "displayMath": null,
+          "marks": "15",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Table showing input and output examples for passwordChecker.sh"
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Create a shell script program named sumOfdigits.sh, where you will pass your last 3 digits of your id as an argument and it will calculate the sum of the last 3 digits of your id and print it in the terminal.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Table showing input and output examples for sumOfdigits.sh"
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "Reference",
+          "subNum": null,
+          "text": "Reference tables for grep options, length calculation, condition and loop syntax, and file permissions.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Tables containing grep options, length calculation syntax, shell script control structures, and chmod command examples."
+        }
+      ]
+    }
+  ]
+}

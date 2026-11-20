@@ -1,0 +1,102 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Spring 2026",
+    "courseCode": "PHY 101",
+    "courseTitle": "Physics-I",
+    "sectionsAndTeachers": "Sections & Teachers: (A-D, E-H, I-L, M-P) & (SH, SKS, RH, MHB)",
+    "time": "1 Hour 30 Mins",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define centripetal acceleration and tangential acceleration with a figure.",
+          "displayMath": null,
+          "marks": "1.5",
+          "clo": "CLO-1, Level- C1",
+          "hasFigure": true,
+          "figureDescription": "Requires a figure showing centripetal and tangential acceleration."
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Draw and describe a graph that represents the relationship between applied and frictional force.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-1, Level- C1",
+          "hasFigure": true,
+          "figureDescription": "Requires a graph of applied vs frictional force."
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Compare a wave and an oscillation.",
+          "displayMath": null,
+          "marks": "1.5",
+          "clo": "CLO-1, Level- C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Construct the second-order differential equation of SHM of a particle executing circular motion.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-2, Level-C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Estimate the mathematical expression for a standing wave.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-2, Level-C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Explain and express the projectile-motion parameters: trajectory equation, range, and maximum height and describe what each parameter means in the context of projectile motion.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-2, Level-C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "A $4\\text{ kg}$ block slides down an inclined surface with an angle of $30^{\\circ}$ to the horizontal. Starting from rest, it covers $8\\text{ m}$ in the first two seconds. (i) Calculate the coefficient of kinetic friction. (ii) If the block is pushed down with an additional force of $4\\text{ N}$, compute the distance after $2\\text{ seconds}$?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3, Level-C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "(i) Compute the time required to reach the plane of the wall. (ii) Determine (using projectile-motion equations) whether the ball will pass the wall. Show the calculation of the ball's height at the wall's position and compare it with $10\\text{ m}$.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3, Level-C3",
+          "hasFigure": true,
+          "figureDescription": "Projectile motion diagram showing a ball launched at $30^{\\circ}$ with $30\\text{ ms}^{-1}$ towards a wall $50\\text{ m}$ away and $10\\text{ m}$ high."
+        }
+      ]
+    }
+  ]
+}

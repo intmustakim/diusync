@@ -1,0 +1,62 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination",
+    "courseCode": "SE 312",
+    "courseTitle": "Software Quality Assurance and Testing",
+    "sectionsAndTeachers": null,
+    "time": "30 minutes",
+    "marks": "15",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "01",
+          "subNum": null,
+          "text": "Define Independent Testing. Compare Developer Testing and Independent Testing. Analyze how test independence improves defect detection effectiveness in software testing.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "02",
+          "subNum": null,
+          "text": "In a banking application project, testers are involved only during system testing and no testing activities such as test planning or test case design are performed during the requirement or design phases. Identify which V-Model principle is being violated and explain the possible risks that may arise due to this late involvement of testers.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "03",
+          "subNum": null,
+          "text": "Differentiate between the following terms with appropriate explanation:\na) Test Case vs Test Scenario\nb) Defect vs Bug vs Failure",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "04",
+          "subNum": null,
+          "text": "Draw and explain the ISTQB fundamental test process and identify which phase is most critical, justifying your answer with proper reasoning.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

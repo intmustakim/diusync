@@ -1,0 +1,72 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Agriculture Sciences",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Mid-term Examination, Summer 2026",
+    "courseCode": "0222-111",
+    "courseTitle": "History of Emergence of Independent Bangladesh",
+    "sectionsAndTeachers": "Section: 253- A,B,C. Level-Term: L1-T3 Teacher's Initial: MSI",
+    "time": "1 Hour 30 Minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": "Split answering is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Explain the Strengths & Weaknesses of the Geography of Bangladesh mentioning her Locaton, Boundary and Border.",
+          "displayMath": null,
+          "marks": "3+2",
+          "clo": "PLO3, CLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Define the Land Surface & Rivers of Bangladesh, List the major River Networks of Bangladesh. Mention the natural & mineral resources which are available in Bangladesh.",
+          "displayMath": null,
+          "marks": "3+1+1",
+          "clo": "PLO3, CLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Construct a logical explanation about the Negative Impact of Globalization on Bengali culture to show that how our culture is in crisis.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO3, CLO1, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Compare the socio-economic disparities between East and West Pakistan. Analyse how this discrimination was a contributing factor to the six-point demand.",
+          "displayMath": null,
+          "marks": "3+2",
+          "clo": "PLO4, CLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "Construct a logical explanation and illustrate that \"The seed of independence were inherent within the language movement\" on the basis of the significance & achievements of Language Movement.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO4, CLO2, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

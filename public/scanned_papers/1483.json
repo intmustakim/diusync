@@ -1,0 +1,82 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Midterm Examination, Spring-2023",
+    "courseCode": "CSE231",
+    "courseTitle": "Microprocessor, Embedded Systems and IoT",
+    "sectionsAndTeachers": "Level: 3 Term: 1 Batch: 59",
+    "time": "1 Hour and 30 Minutes",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Suppose you have to design a system that has just one task, to turn off a light at a specified time. You will have to use parts that are already available in the market to design this system. Recommend one among microcontroller and microprocessor by comparing the two.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Explain with calculations, for $MOV AX, [SI]$, from where the value of $AX$ register will come from if $DS = 4C60h$ and $SI = \\text{last 3 digit of your student ID}$ in hexadecimal.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "MOV DS, AB40h\nMOV SI, 0B78h\nMOV AX, 2[SI]\nADD AX, 5h\n\nFor the code above, Determine the final value of $AX$ showing calculations to support your opinion.\nThe address and content of some memory locations are given.",
+          "displayMath": "\\begin{array}{|l|l|} \\hline \\text{Address} & \\text{Content} \\\\ \\hline 157EF5h & 23h \\\\ \\hline 157EF4h & 22h \\\\ \\hline ABF7Bh & 12h \\\\ \\hline ABF7Ah & A2h \\\\ \\hline AB87Ch & 26h \\\\ \\hline AB87Bh & 22h \\\\ \\hline \\end{array}",
+          "marks": "5",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "A table showing memory addresses and their corresponding contents."
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "For each of the cases below, determine the value of $SF, ZF, PF, CF$ and $OF$ and justify the values with proper reason.\nSUB AL, BL\nGiven, $AL = 0Fh$ and $BL = 1Fh$",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "d",
+          "text": "NEG AX\nGiven $AX = 0000h$",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Apply the idea of loop to write an assembly code to output the odd numbers between 0 and 10.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

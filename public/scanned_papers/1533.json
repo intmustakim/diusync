@@ -1,0 +1,137 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science and Information Technology (FSIT)",
+    "department": "Department of Computing and Information System",
+    "examTitle": "Final Examination, Semester: Summer 2025",
+    "courseCode": "CIS131",
+    "courseTitle": "Computer Architecture and Organization",
+    "sectionsAndTeachers": "Section: 21_A, 21_B | Teacher: SN, MFH",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer all the followings questions sequentially",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Describe your knowledge about computer's basic architecture with briefly description.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO1 Level 2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Share the knowledge about virtual memory and classify the types of it? Also mention the reason of using virtual memory.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO1 Level 2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "What do you know about cache memory? Explain how many ways are there for mapping data from main memory to cache memory.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO1 Level 2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Apply number system techniques to find out Multiplication value of $10001_b$ and $11011_b$ using number system techniques",
+          "displayMath": null,
+          "marks": "2+2",
+          "clo": "CLO1 Level 3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "The decimal value of the hexadecimal value $7A5B_h$",
+          "displayMath": null,
+          "marks": "2+2",
+          "clo": "CLO1 Level 3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "A benchmark program is run on a 90 MHz processor. The executions, with the following instruction mix and clock cycle count: \n\n| Instruction | Instruction counts | Cycles per instructions |\n|---|---|---|\n| Integer arithmetic | 35000 | 3 |\n| Data transfer | 20000 | 2 |\n| Floating point | 15000 | 2 |\n| Control transfer | 4500 | 1 |\n\nDetermine the effective CPI, MIPS rate and execution time for this above program.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2 Level 4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Apply k-map techniques for find out the minimization of SoP and MPoS of the following function $f(x,y,z) = xy\\bar{z} + x\\bar{y}\\bar{z} + \\bar{x}\\bar{y}z + xyz$. Draw the circuit diagram of that minimized - SoP and PoS",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO3 Level 6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "Apply the 0-Operand and 1-Operand instruction operation technique in the computer architectures for the following instruction: $x \\leftarrow (a * b + c - d) / (e + f)$",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO4 Level 3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "6",
+          "subNum": "a",
+          "text": "Describe the reasons behind a pipeline being stalled.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO 1 Level 2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "6",
+          "subNum": "b",
+          "text": "From the above figure 01 what kind of problem are there and why?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO 1 Level 2",
+          "hasFigure": true,
+          "figureDescription": "Pipeline diagram showing instructions I1 through I5 across clock cycles 1-7."
+        },
+        {
+          "mainNum": "7",
+          "subNum": null,
+          "text": "Consider a process with 4 stages with 12 instructions $I_1, I_2, I_3, I_4, I_5, ........., I_{12}$. Each stages takes 5 minutes.\na) Compute the total clock cycle time required to execute those 12 instructions. (pipeline and non-pipeline both)\nb) Determine the speed up and efficiency achieved by using the pipeline execution over non-pipelining execution.\nc) Determine the throughput for both pipeline and non-pipeline process.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO2 Level 4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

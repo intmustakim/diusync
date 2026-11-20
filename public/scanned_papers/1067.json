@@ -1,0 +1,92 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Textile Engineering",
+    "examTitle": "Midterm Examination, Semester: Summer-2026",
+    "courseCode": "0723-225",
+    "courseTitle": "Yarn Manufacturing-II",
+    "sectionsAndTeachers": "Name & Designation of the Examiner: Md. Mashud Raihan (MR), Assistant Professor",
+    "time": "1.5 hours",
+    "marks": "25",
+    "answerAll": "All questions in a set must be answered together",
+    "instructions": "Date and Time of the exam: 27.12.2026, 2:00 PM"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Explain the technical data and recent developments of Super Lap Former.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-1, PO-1, C/L-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Briefly describe the faults and causes of comber machine and finally mention three major points to overcome these faults.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-1, PO-1, C/L-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Explain why required number of machine passage is used between carding and comber.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-1, PO-1, C/L-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "Illustrate a timing diagram with respect to the index wheel in the combing machine.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-1, PO-1, C/L-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "e",
+          "text": "Explain an appropriate measurement of adjusting noil percentage and explain with a necessary diagram.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-1, PO-1, C/L-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Find out the total number of comber machines for 5 tons per day whose parameters are given: feed/nip=5.6mm, nip/min=380, sliver weight= 70 grain/yard, lap weight=1120grain/yds, no. of doubling=8, efficiency=91%, noil%=13.",
+          "displayMath": null,
+          "marks": "4.5",
+          "clo": "CO-2, PO-2, C/L-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "A Super lap former running with the following parameters. Find out the draft & production per shift in pounds. Assume that, No. of creel = 3, Winding speed = 125 yds/min, sliver hank is 0.12 Ne, Lap weight = 1100 grain /yd, Doubling = 11 cans/creel, Efficiency = 88%",
+          "displayMath": null,
+          "marks": "4.5",
+          "clo": "CO-2, PO-2, C/L-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

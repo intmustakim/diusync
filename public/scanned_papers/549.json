@@ -1,0 +1,87 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Spring 2025",
+    "courseCode": "SE 111",
+    "courseTitle": "Computer Fundamentals",
+    "sectionsAndTeachers": "Sections & Teachers: NJM(A,B), MRD(C,D), SI(E,I,J), MKS(F), TMA(G,H), KR(K,M), KF(L)",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "You are the Software Engineer of X Software Company, and you need to calculate the monthly salary of employees through a system. Calculate the total salary by- \n• Adding the allowances Rent, Medical with the base salary. Deducting the tax, provident fund, and other expenses. \n• Add Bonus- \n• 10% if performance rating is greater than or equal to 8. \n• 20% if performance rating is in between 5 and 7 \n• 0% if performance rating is less than 5 \nConstruct an algorithm and Draw the flowchart for given scenario.",
+          "displayMath": null,
+          "marks": "15",
+          "clo": "CLO-3, C-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Detect errors in the following C code, update it after correcting the errors, and then write down the corrected version. Also, show the expected output when the input is: \n1. 20 \n2. 7 \n3. 10 \n\nC Code: \n#Include <studio,h> \nINT main() { \nint num; \nprint(\"Enter a number: ); \nscan(\"%d\" num); \nif (num % 2 = 0 && num > 10); \n{ \nprintl(\"The number is even and greater than 10\\n\"): \n} \nelse if (num % 2 = 1) \n{ \nprnt(\"The number is odd\\n\") \n} \nelse { \nprnt(\"The number is even and less than 10\\n\") \nreturn 1; \n}",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Scenario-1: In the Software Engineering Department, all devices are connected through a single central cable that acts as the communication backbone. Data sent from one device travels along the cable and is accessible by all other devices. If the main cable fails, the entire network stops functioning. \n\nScenario-2: In the Business Studies Department, the network is set up to provide local connectivity across a single building. Devices are placed within a close physical range, and they are connected to each other. But this is costly as compared to the other network topologies. \n\nDetermine the network topology or network type based on the given descriptions for the both scenarios. Provide your reasoning and a diagram for each.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "ABC Institute maintains all student, course, and instructor information in a single table. This leads to repeated data, inconsistencies in course names, and difficulty updating instructor details. Managing records has become inefficient and error-prone. The institute now seeks a better way to organize the data to reduce duplication, ensure accuracy, and make updates easier across the system. \n\nDetermine a technique that they can organize their data according to DBMS..",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "While testing an application, you notice that users can enter data into input fields without any validation or filtering. An attacker could exploit this vulnerability by entering malicious commands in the fields, which the application then executes. This results in unauthorized actions, potentially compromising the system's integrity and allowing attackers to gain control or access sensitive information. \n\nDetect what type of vulnerability mentioned in the above scenario and determine what should be followed by developers to prevent any type of vulnerabilities.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-4, C-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Two tech companies, Enosis and Brain Station, launched secure chat apps. Enosis's \"Let's Talk\" uses a shared secret key for encryption and decryption. Brain Station's app, more popular, uses separate keys for sender and receiver, enhancing security. Both apps protect user credentials by converting passwords into fixed-length hashes, ensuring safety even if the database is breached. \n\nIdentify the technology mentioned in the scenario used in Brain Station's chat application. Explain how it works with appropriate diagram.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

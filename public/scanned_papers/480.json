@@ -1,0 +1,82 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health & Life Sciences",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Final Examination, Summer 2025",
+    "courseCode": "0231-111",
+    "courseTitle": "Basic English",
+    "sectionsAndTeachers": "Section: A, B & C | Level-Term: L1, T1 | Teacher's Initial: NC & SML",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": "Split answering is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Write a synonym and antonym of the following words: Affect, decay, ecstasy, keen, persuade",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO4, CLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "What is good writing? Write the essential elements of good writing styles with examples.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO1, CLO2, C2, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "How could you maintain coherence and cohesion in your writing skills? Explain with examples.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO1, CLO2, C2, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Summarize the following text in 3-5 sentences: Rice is an edible starchy cereal grain and the grass plant by which it is produced. Roughly one-half of the world population, including virtually all of East and Southeast Asia, is wholly dependent upon rice as a staple food; humans eat 95 percent of the world's rice crop. Rice is cooked by boiling, or it can be ground into a flour. It is eaten alone and in a great variety of soups, side dishes, and main dishes in Asian, Middle Eastern, and many other cuisines. Other products in which rice is used are breakfast cereals, noodles, and such alcoholic beverages as Japanese sake. In the 1960s the so-called Green Revolution, an international scientific effort to diminish the threat of world hunger, produced improved strains of numerous food crops, including that known as miracle rice. Bred for disease resistance and increased productivity, this variety is characterized by a short sturdy stalk that minimizes loss from drooping. Poor soil conditions and other factors, however, inhibited its anticipated widespread success.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO1, CLO2, C2, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "Write an apology letter to your English teacher for making chaos in class.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "PLO1, CLO3, C3, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "6",
+          "subNum": null,
+          "text": "Compose an essay on the following topic: 'Importance of Agriculture in Bangladesh'",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "PLO1, CLO3, C3, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

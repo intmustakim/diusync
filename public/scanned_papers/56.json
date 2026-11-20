@@ -1,0 +1,42 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Class test-02, Summer-2026, Sec: B",
+    "courseCode": "0542-221",
+    "courseTitle": "Probability & Statistics",
+    "sectionsAndTeachers": null,
+    "time": "30 Mints.",
+    "marks": "15",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "An Electrical and Electronic Engineering (EEE) student is conducting a lab experiment to study the effect of temperature (°C) on the resistance (Ω) of a resistor.\n\n| Temperature (°C) (x) | 10 | 15 | 20 | 25 | 30 | 35 |\n| :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n| Resistance (Ω) (y) | 55 | 50 | 45 | 40 | 35 | 30 |\n\ni) Illustrate scatter plot\nii) Calculate the correlation coefficient and Interpret the result.\niii) Interpret the meaning of $r^2=90.5\\%$ in this study.",
+          "displayMath": null,
+          "marks": "12",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "A table showing Temperature (x) and Resistance (y) data points."
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Compare linear and non-linear correlation with suitable EEE related examples for each.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

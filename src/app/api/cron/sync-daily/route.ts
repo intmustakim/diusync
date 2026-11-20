@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { adminDb } from "@/lib/firebase-admin";
+import { verifyCronRequest } from "@/lib/server-auth";
 
 export const maxDuration = 300; // 5 minutes max duration for Vercel
 export const dynamic = "force-dynamic";
@@ -128,7 +129,10 @@ async function syncFacultyImages() {
 }
 
 export async function GET(req: Request) {
-  // Can add authorization header check here if needed for Vercel Cron
+  const cronCheck = verifyCronRequest(req);
+  if (!cronCheck.authorized) {
+    return cronCheck.response;
+  }
   
   try {
     await Promise.all([syncTransport(), syncFacultyImages()]);

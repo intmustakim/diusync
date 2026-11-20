@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 550 240" width="100%" height="100%">
+  <defs>
+    <!-- Arrowhead definition for the current source -->
+    <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 8 L 5 2 L 9 8 Z" fill="#000000" stroke="#000000" stroke-width="1" stroke-linejoin="miter"/>
+    </marker>
+  </defs>
+
+  <g stroke="#000000" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Main Outer Loop Wires -->
+    <!-- Top Wire Left Section: From voltage source top to resistor 8 Omega -->
+    <line x1="160" y1="90" x2="160" y2="40"/>
+    <line x1="160" y1="40" x2="200" y2="40"/>
+
+    <!-- Top Resistor (8 \Omega) -->
+    <path d="M 200,40 L 205,30 L 215,50 L 225,30 L 235,50 L 245,30 L 255,50 L 265,30 L 275,50 L 280,40"/>
+
+    <!-- Top Wire Right Section: From 8 Omega to central node and right node -->
+    <line x1="280" y1="40" x2="370" y2="40"/>
+    <line x1="370" y1="40" x2="445" y2="40"/>
+
+    <!-- Left Voltage Source Wires -->
+    <line x1="160" y1="130" x2="160" y2="190"/>
+
+    <!-- Bottom Wire: Left to Right -->
+    <line x1="160" y1="190" x2="445" y2="190"/>
+
+    <!-- Central Vertical Branch Wires -->
+    <line x1="370" y1="40" x2="370" y2="70"/>
+    
+    <!-- Central Resistor (4 \Omega) -->
+    <path d="M 370,70 L 380,75 L 360,85 L 380,95 L 360,105 L 380,115 L 360,125 L 380,135 L 360,145 L 370,150"/>
+    
+    <line x1="370" y1="150" x2="370" y2="190"/>
+
+    <!-- Right Current Source Branch Wires -->
+    <line x1="445" y1="40" x2="445" y2="70"/>
+    <line x1="445" y1="130" x2="445" y2="190"/>
+
+    <!-- Circles for Sources -->
+    <!-- Left 6V Independent Voltage Source -->
+    <circle cx="160" cy="110" r="20" fill="#ffffff"/>
+    
+    <!-- Right 3A Independent Current Source -->
+    <circle cx="445" cy="110" r="20" fill="#ffffff"/>
+
+    <!-- Arrow inside 3A Current Source -->
+    <line x1="445" y1="122" x2="445" y2="96" marker-end="url(#arrow)"/>
+  </g>
+
+  <!-- Plus and Minus signs inside 6V Voltage Source -->
+  <g font-family="Times New Roman, serif" font-size="18" text-anchor="middle" fill="#000000">
+    <text x="160" y="103" font-weight="bold">+</text>
+    <text x="160" y="123" font-weight="bold">–</text>
+  </g>
+
+  <!-- Voltage Label 'v' with '+' and '-' signs across the 4 Omega resistor -->
+  <g font-family="Times New Roman, serif" fill="#000000">
+    <text x="390" y="80" font-size="20" text-anchor="start">+</text>
+    <text x="395" y="112" font-size="22" font-style="italic" text-anchor="start">v</text>
+    <text x="390" y="138" font-size="22" text-anchor="start">–</text>
+  </g>
+
+  <!-- Circuit Component Labels -->
+  <g font-family="Times New Roman, serif" font-size="24" fill="#000000">
+    <!-- Top Resistor Label: 8 \Omega -->
+    <text x="240" y="25" text-anchor="middle">8 &#937;</text>
+
+    <!-- Left Source Label: 6 V -->
+    <text x="130" y="118" text-anchor="end">6 V</text>
+
+    <!-- Center Resistor Label: 4 \Omega -->
+    <text x="350" y="115" text-anchor="end">4 &#937;</text>
+
+    <!-- Right Source Label: 3 A -->
+    <text x="475" y="118" text-anchor="start">3 A</text>
+  </g>
+</svg>

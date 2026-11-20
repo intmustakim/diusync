@@ -1,0 +1,72 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Agriculture Science",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Mid Term Examination, Semester: Summer 2026",
+    "courseCode": "0811-2205",
+    "courseTitle": "Cropping System and Crop Farm Management",
+    "sectionsAndTeachers": "Level & Term: L-2, T-2; Section: All; Course Teacher: UHH",
+    "time": "01 Hr 30 min",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": "Split answering is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Define cropping system and cropping pattern. What is the sequence of crops in the Boro-Fallow-T. Aman cropping system?",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "PLO2,CLO1,C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Define crop rotation in your own words. List any four advantages of crop rotation.",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "PLO1,CLO2,C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a, b",
+          "text": "a. Define Crop Diversification and explain any two of its importance for sustainable agriculture.\nb. Explain two common constraints that hinder the promotion of crop diversification (CDP crops) in Bangladesh.",
+          "displayMath": null,
+          "marks": "05(3+2)",
+          "clo": "PLO2,CLO4,C1,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a, b",
+          "text": "a. Explain the dominant cropping pattern of the Northwestern region of Bangladesh, mentioning the crops for each season and the key agro-ecological feature that enables it.\nb. Name one alternative cropping pattern practiced in this region.",
+          "displayMath": null,
+          "marks": "05(3+2)",
+          "clo": "PLO2,CLO4,C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "Compare and contrast Intercropping and Mixed Cropping.",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "PLO1,CLO4,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

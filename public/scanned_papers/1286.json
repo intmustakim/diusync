@@ -1,0 +1,92 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Midterm Examination, Fall - 2025",
+    "courseCode": "EEE 0223-121",
+    "courseTitle": "Art of Living & Engineering Ethics",
+    "sectionsAndTeachers": "Section: A, B, C, D, E | Level-Term: L2-T1 | Teacher's Initial: RP",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": "All the questions are compulsory",
+    "instructions": "The figures in the right margin indicate the full marks and corresponding course outcomes."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Differentiate between a growth mindset and a fixed mindset. Explain briefly how neuroplasticity supports one of them.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-4, C-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Define Code of Ethics, Code of Morals, and Code of Conduct. Discuss these terms comparatively. You can use relevant examples.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-2, C-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Describe the common reasons for unethical behavior in engineering and explain briefly how they can escalate into serious issues.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-3, C-5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "An electrical engineer is part of a smart-meter installation project for households. During routine work, the engineer discovers that the algorithm in the billing system consistently overcharges low-consumption users by a small margin, while favoring high-consumption commercial clients. Reporting the issue would likely delay the project and anger management, who insist the error is \"too minor to matter.\" At the same time, staying silent means many poor households will be unfairly billed. Identify what kind of moral situation this represents, mention possible causes behind such situations, and outline the key steps the engineer should take to resolve it responsibly.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-3, C-5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "In January 1986, a major space mission failed catastrophically soon after launch. Explain the purpose of the mission, the immediate technical cause, and the deeper organizational cause.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-2, C-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "6",
+          "subNum": null,
+          "text": "Define moral development? What are the levels of moral development according to Kohlberg? Describe each level. Illustrate the differences of Kohlberg and Gilligan theory",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-2, C-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "7",
+          "subNum": null,
+          "text": "A city transportation authority is piloting an AI-based traffic control system. The algorithm is designed to minimize overall congestion, but in practice it diverts heavy traffic away from business districts and hospitals, pushing it into residential neighborhoods. This reduces economic losses and ensures emergency services move quickly, but residents in those areas now face long commutes, noise pollution, and increased health risks from exhaust fumes. As the lead engineer overseeing the pilot, you must decide whether to recommend continuing the system as it is or redesigning it, which would take months and cost more. Evaluate this situation using (a) Utilitarianism, (b) Duty Ethics, (c) Rights Theory and (d) Virtue Ethics.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-1, C-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

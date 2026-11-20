@@ -1,0 +1,167 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Fall 2025",
+    "courseCode": "SE-225",
+    "courseTitle": "Data Communication & Computer Networking",
+    "sectionsAndTeachers": "Sections & Teachers: AMR(A,B), KBB(C,D), FT(E,F), FC(G,H), MNA(I), RT(J,L), NBA(K), MSP(M,N)",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Examine the differences between TCP and UDP with respect to reliability, connection type, and common use cases.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Illustrate the HTTP request-response cycle.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "You are working on an upgraded file transmission system where data is transmitted in 6-bit chunks. As before, the system uses Hamming Distance to evaluate error detection/correction capability and Cyclic Redundancy Check (CRC) for error detection over the concatenated data.\n\nThe file is divided into the following 6-bit data chunks:\n• Chunk 1: 101011\n• Chunk 2: 110010\n• Chunk 3: 011001\n• Chunk 4: 111100",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Apply your knowledge on Hamming Distance to calculate:\n• The maximum number of bit errors that can always be detected by a block code\n• The maximum number of bit errors that can be corrected by such a code.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Derive the CRC generator polynomial (in binary) according to: $x^2 + 1$",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CLO-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "The data to be transmitted is formed by binary addition of Chunk 1 & Chunk 4.\n\nData = Chunk 1 + Chunk 4\n\nUsing the generator polynomial obtained in part (b), Calculate the CRC bits for this data.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "You are designing an IPv4 addressing plan for a medium-sized office network. Your ISP has allocated the address block: 11000000.10101000.00101000.00000000/26\nThis block will be used to create multiple subnets for different departments.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO-4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Transform the given IP address into its decimal representation.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Identify the appropriate subnet mask.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "Examine each subnet and identify the network ID, broadcast IP, and range of usable host IP addresses for every subnet.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "d",
+          "text": "Investigate whether 192.168.40.70 is a valid host IP address; if it is valid, identify the subnet to which it belongs.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "e",
+          "text": "Analyze the purpose of CIDR (Classless Inter-Domain Routing) in IPv4 networking, focusing on how it helps conserve address space and reduce routing table size.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "A Weighted Network Graph is given below:",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO-4",
+          "hasFigure": true,
+          "figureDescription": "A graph with nodes A, B, C, D, E and weighted edges: A-B(5), A-D(8), B-D(3), B-E(7), B-C(12), D-E(4), C-E(10)."
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Identify the initial routing table for each node in the network. Trace the Distance Vector algorithm to figure out the updated routing tables for Node C and Node E.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CLO-4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

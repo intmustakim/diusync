@@ -1,0 +1,72 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Department of Innovation & Entrepreneurship",
+    "department": "Department of Innovation & Entrepreneurship",
+    "examTitle": "Midterm Exam, Fall 2026",
+    "courseCode": "0418-321",
+    "courseTitle": "International Business",
+    "sectionsAndTeachers": "Semester: Fall 2026, Section: 27 A, Teacher's Initial: DAF",
+    "time": "1 Hour 30 Minutes",
+    "marks": "25",
+    "answerAll": "Answer all the questions.",
+    "instructions": "Read the questions carefully. Answer all the questions. Marks: 25 (5 x 5)"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "01",
+          "subNum": null,
+          "text": "Al Raji, a student of the Department of Innovation and Entrepreneurship, is planning to export leather wallets to Asian countries. Based on the scenario, explain the factors he needs to consider to manage the global marketplace.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-1 Level-II",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "02",
+          "subNum": null,
+          "text": "Explain the major determinants of culture and illustrate how any three of them influence the strategy of an international brand, such as McDonald's in India.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-1 Level-II",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "03",
+          "subNum": null,
+          "text": "Contrast between greenfield and brownfield strategies of foreign market entry.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-1 Level-II",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "04",
+          "subNum": null,
+          "text": "Apurbo, the founder of Apurbo Agro, wants to export cows from Bangladesh to Saudi Arabia. Apply any three of Hofstede's cultural dimensions to Analyze how Apurbo should adapt his negotiation style and business approach in the new market.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2 Level-III",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "05",
+          "subNum": null,
+          "text": "Rashed Real Estate, a Bangladeshi property developer of Savar Nama Bazar, Dhaka plans to expand its operations to Dubai, UAE. Analyze the four international business strategies and identify which one best suits Rashed Real Estate in the Dubai market, giving reasons for your choice.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2, Level-IV",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -2,8 +2,15 @@ import { NextResponse } from "next/server";
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 import { adminAuth, adminDb } from "@/lib/firebase-admin";
+import { verifyAdminRequest } from "@/lib/server-auth";
 
 export async function GET(request: Request) {
+  // 1. Enforce Admin Authentication
+  const authCheck = await verifyAdminRequest(request);
+  if (!authCheck.authorized) {
+    return authCheck.response;
+  }
+
   try {
     if (!adminAuth || !adminDb) {
       return NextResponse.json(

@@ -1,0 +1,162 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Agricultural Science",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Final Examination, Semester: Spring 2026",
+    "courseCode": "0311-111",
+    "courseTitle": "Fundamentals of Agricultural Economics",
+    "sectionsAndTeachers": "Section: 253 - A B C, Level-Term: L1-T2, Teacher's Initial: MA",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": "\"Split answering is strictly prohibited\""
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Define utility. Explain the different types of utility with suitable agricultural examples.",
+          "displayMath": null,
+          "marks": "1+2",
+          "clo": "PLO7, CLO1, C1, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Define Marginal Utility (MU).",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "PLO4, CLO2, C1, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Solve MU from the given table.",
+          "displayMath": "\\begin{array}{|c|c|c|} \\hline \\text{No. unit consumed} & \\text{TU} & \\text{MU} \\\\ \\hline 1 & 10 & \\\\ \\hline 2 & 15 & \\\\ \\hline 3 & 30 & \\\\ \\hline 4 & 55 & \\\\ \\hline 5 & 60 & \\\\ \\hline 6 & 60 & \\\\ \\hline 7 & 55 & \\\\ \\hline \\end{array}",
+          "marks": "1",
+          "clo": "PLO4, CLO2, C1, C6",
+          "hasFigure": true,
+          "figureDescription": "Table showing No. unit consumed, TU, and MU"
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Graphically develop and explain the relationship between total utility (TU) and marginal utility (MU).",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "PLO4, CLO2, C1, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "State the law of demand and explain the relationship between price and quantity demanded with suitable agricultural examples.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "PLO4, CLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Illustrate extension and contraction in demand on a single labeled diagram and explain why they happen on the demand curve?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO1, CLO3, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "What type of elasticity is shown here? (Miss Golapi's monthly pocket money increases from Tk. 1,000 to Tk. 1,200. As a result, her consumption of coffee rises from 5 cups to 7 cups per month.)",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "PLO6, CLO4, C2, C3, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Write the formula for elasticity of demand here. Then solve the elasticity of demand for coffee, show all steps of your calculation.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "PLO6, CLO4, C2, C3, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "c",
+          "text": "Based on your answer, decide what type of good is coffee?",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "PLO6, CLO4, C2, C3, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "6",
+          "subNum": "a",
+          "text": "Define Supply. Explain what factors affect how much a firm can and wants to supply in the market?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO6, CLO4, C2, C5, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "6",
+          "subNum": "b",
+          "text": "State Law of Supply. Draw a supply curve by developing a hypothetical price schedule.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "PLO6, CLO4, C2, C5, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "6",
+          "subNum": "c",
+          "text": "What is a Supply Function? Explain the main determinants of supply.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO6, CLO4, C2, C5, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "7",
+          "subNum": "a",
+          "text": "Define National Income. Explain the Expenditure Approach of measuring GDP with appropriate equations and explanation of it.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "PLO7, CLO5, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "7",
+          "subNum": "b",
+          "text": "Answer ONE (01) of the following concepts: i. Define tax and classification of taxation ii. What is inflation and briefly describe kinds of inflation",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "PLO7, CLO5, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

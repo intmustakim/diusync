@@ -1,0 +1,107 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Final Examination, Summer - 2026",
+    "courseCode": "0713-111",
+    "courseTitle": "Electrical Circuits I",
+    "sectionsAndTeachers": "Section: A, B, C, D, E, F | Level-Term: L1-T1 | Teacher's Initial: MRK, KAH",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer all questions below.",
+    "instructions": "The second right most column indicates the course outcomes (COs) with respective Bloom's level and the right column indicates the allocated marks."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "State Superposition theorem. Obtain $i$ in the circuit of Fig. 1 using superposition theorem.",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "CO2 C(3)",
+          "hasFigure": true,
+          "figureDescription": "Circuit diagram showing a 2 A current source, a 5 $\\Omega$ resistor, a 5 $\\Omega$ resistor, a 4 $\\Omega$ resistor, a 10 $\\Omega$ resistor, and a 20 V voltage source."
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "State Thevenin theorem. Determine $V_o$ in the circuit of Fig. 2 applying Thevenin theorem.",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "CO2 C(3)",
+          "hasFigure": true,
+          "figureDescription": "Circuit diagram showing a 3 A current source, a 4 $\\Omega$ resistor, a 16 $\\Omega$ resistor, a 5 $\\Omega$ resistor, a 12 V voltage source, a 1 $\\Omega$ resistor, and a 10 $\\Omega$ resistor with output voltage $V_o$."
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "State maximum power transfer theorem. Show that the maximum power transfer takes place when the load resistance equals the Thevenin resistance of the circuit.",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "CO2 C(2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Determine the value of $R_L$ that will draw the maximum power from the rest of the circuit shown in Fig. 3. Calculate the maximum power.",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "CO2 C(3)",
+          "hasFigure": true,
+          "figureDescription": "Circuit diagram showing a 12 V source, 6 $\\Omega$ resistor, 12 $\\Omega$ resistor, 3 $\\Omega$ resistor, 2 A current source, 2 $\\Omega$ resistor, and load resistor $R_L$ connected between terminals a and b."
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Analyze the transient behavior of a $1^{st}$ order RC series circuit during charging phase and sketch the transient voltage and current up to five-time constants of that network during this phase.",
+          "displayMath": null,
+          "marks": "04",
+          "clo": "CO3 C(4)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "For the circuit of Fig. 4: i. Determine the time constant of the circuit when the switch is thrown into position 1. ii. Find the mathematical expression for the voltage across the capacitor after the switch is thrown into position 1. iii. Determine the mathematical expression for the current following the closing of the switch at position 1. iv. Obtain the voltage $v_c$ and the current $i_c$ if the switch is thrown from position 1 into position 2 at $t = 100$ ms. v. Determine the mathematical expressions for the voltage $v_c$ and the current $i_c$ if the switch is thrown into position 3 at $t = 200$ ms. vi. Plot the waveforms of $v_c$ and $i_c$ for a period of time extending from $t = 0$ to $t = 300$ ms.",
+          "displayMath": null,
+          "marks": "06",
+          "clo": "CO3 C(4)",
+          "hasFigure": true,
+          "figureDescription": "Circuit diagram showing a 50 V source, a switch with positions 1, 2, 3, a 3 k$\\Omega$ resistor $R_1$, a 2 $\\mu$F capacitor $C$, and a 2 k$\\Omega$ resistor $R_2$."
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Describe Hysteresis behaviour of the magnetic material with sketching if any.",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "CO1 C(2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Obtain the current $I$ required to establish a flux $3 \\times 10^{-4}$ Wb in the magnetic circuit of Fig. 5. Also find $\\mu$ and $\\mu_r$ for Sheet steel and Cast iron both.",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "CO2 C(3)",
+          "hasFigure": true,
+          "figureDescription": "Magnetic circuit diagram showing a core made of Cast iron and Sheet steel, with $N = 100$ turns, $l_{iron core} = l_{steel core} = 0.3$ m, and Area = $5 \\times 10^{-4}$ m$^2$."
+        }
+      ]
+    }
+  ]
+}

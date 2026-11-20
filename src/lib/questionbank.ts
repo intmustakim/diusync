@@ -18,6 +18,7 @@ export interface Course {
   departmentShortName?: string;
   departmentName?: string;
   publishedCount: number;
+  aliases?: string[];
 }
 
 export interface QuestionSummary {
@@ -142,6 +143,21 @@ export async function resolvePdfFile(idWithOptionalPdf: string): Promise<string 
     return directUrl;
   }
 
+  // If cleanId is a numeric question ID (e.g. "1884", "410")
+  if (/^\d+$/.test(cleanId)) {
+    try {
+      const qDetail = await fetchQuestionDetail(Number(cleanId));
+      if (qDetail?.submissions && qDetail.submissions.length > 0) {
+        for (const sub of qDetail.submissions) {
+          if (sub.fileUrl) {
+            registerPdfFile(sub.fileUrl);
+            return sub.fileUrl;
+          }
+        }
+      }
+    } catch (e) {}
+  }
+
   // Fallback: warm up home data & search to register any missing papers
   try {
     const homeData = await fetchQuestionBankHome();
@@ -161,83 +177,358 @@ export async function resolvePdfFile(idWithOptionalPdf: string): Promise<string 
 // -------------------------------------------------------------
 // Watermark Cleaner & DIUSync Watermark Processor
 // -------------------------------------------------------------
+// Polyfill Math.sumPrecise if not available in current Node runtime to avoid pdf.js warnings
+if (typeof (Math as any).sumPrecise !== 'function') {
+  (Math as any).sumPrecise = function (values: Iterable<number>) {
+    let sum = 0;
+    for (const v of values) sum += v;
+    return sum;
+  };
+}
+
 export async function processAndWatermarkPdf(rawBytes: Uint8Array | Buffer): Promise<Uint8Array> {
-  let modifiedBuf = Buffer.from(rawBytes);
+  try {
+    const [pdfjs, sharpModule, { pathToFileURL }, { createRequire }] = await Promise.all([
+      // @ts-ignore
+      import('pdfjs-dist/legacy/build/pdf.mjs'),
+      import('sharp'),
+      import('url'),
+      import('module'),
+    ]);
+    const sharp = sharpModule.default || sharpModule;
 
-  // 1. Direct stream search & replace in buffer to completely eliminate all traces of ourdiu
-  let offset = 0;
-  while (true) {
-    const streamIdx = modifiedBuf.indexOf(Buffer.from('stream'), offset);
-    if (streamIdx === -1) break;
-
-    let dataStart = streamIdx + 6;
-    if (modifiedBuf[dataStart] === 0x0d && modifiedBuf[dataStart + 1] === 0x0a) dataStart += 2;
-    else if (modifiedBuf[dataStart] === 0x0a || modifiedBuf[dataStart] === 0x0d) dataStart += 1;
-
-    const endStreamIdx = modifiedBuf.indexOf(Buffer.from('endstream'), dataStart);
-    if (endStreamIdx === -1) break;
-
-    const streamBytes = modifiedBuf.slice(dataStart, endStreamIdx);
+    // Load native canvas module robustly from project root
+    let createCanvas: (w: number, h: number) => any;
     try {
-      let decomp = zlib.inflateSync(streamBytes).toString('latin1');
-      if (decomp.includes('ourdiu')) {
-        decomp = decomp.replace(/\([^\)]*ourdiu[^\)]*\)\s*Tj/g, '()Tj');
-        decomp = decomp.replace(/ourdiu\.com/g, 'DIUSync.com/QuestionBank');
-        const recompressed = zlib.deflateSync(Buffer.from(decomp, 'latin1'));
+      const canvasMod = await import('@napi-rs/canvas');
+      createCanvas = canvasMod.createCanvas || (canvasMod as any).default?.createCanvas;
+    } catch (_impErr) {
+      const req = createRequire(process.cwd() + '/package.json');
+      createCanvas = req('@napi-rs/canvas').createCanvas;
+    }
 
-        modifiedBuf = Buffer.concat([
-          modifiedBuf.slice(0, dataStart),
-          recompressed,
-          modifiedBuf.slice(endStreamIdx),
-        ]);
-        offset = dataStart + recompressed.length + 9;
-        continue;
+    try {
+      const workerPath = path.join(process.cwd(), 'node_modules', 'pdfjs-dist', 'legacy', 'build', 'pdf.worker.mjs');
+      if (fs.existsSync(workerPath)) {
+        pdfjs.GlobalWorkerOptions.workerSrc = pathToFileURL(workerPath).href;
       }
-    } catch (_e) {}
+    } catch (_workerErr) {}
 
-    offset = endStreamIdx + 9;
+    const standardFontsDir = path.join(process.cwd(), 'node_modules', 'pdfjs-dist', 'standard_fonts');
+    const standardFontDataUrl = fs.existsSync(standardFontsDir)
+      ? pathToFileURL(standardFontsDir).href + '/'
+      : undefined;
+
+    const doc = await pdfjs.getDocument({
+      data: new Uint8Array(rawBytes),
+      standardFontDataUrl,
+    } as any).promise;
+
+    const newDoc = await PDFDocument.create();
+    const helvetica = await newDoc.embedFont(StandardFonts.Helvetica);
+    const helveticaBold = await newDoc.embedFont(StandardFonts.HelveticaBold);
+
+    for (let pageNum = 1; pageNum <= doc.numPages; pageNum++) {
+      const page = await doc.getPage(pageNum);
+      const scale = 2.4; // High fidelity 172.8 DPI crystal clear render
+      const viewport = page.getViewport({ scale });
+      const { width: ptWidth, height: ptHeight } = page.getViewport({ scale: 1.0 });
+
+      const canvas = createCanvas(viewport.width, viewport.height);
+      const ctx = canvas.getContext('2d');
+
+      await page.render({
+        canvas: canvas as any,
+        canvasContext: ctx as any,
+        viewport: viewport,
+      }).promise;
+
+      const imgWidth = Math.round(viewport.width);
+      const imgHeight = Math.round(viewport.height);
+      const imgData = ctx.getImageData(0, 0, imgWidth, imgHeight);
+      const data = imgData.data; // RGBA buffer
+
+      // 1. Universal Adaptive Document Background Whitening:
+      // Dynamically estimates local paper background illumination across the sheet,
+      // transforming all paper shadows, dark lighting gradients, yellowing, and watermarks to 100% pure white (#FFFFFF),
+      // while keeping the exact foreground text, math formulas, Greek symbols, and lines intact and laser-crisp.
+      const blockSize = Math.round(32 * (scale / 2.0));
+      const dsW = Math.ceil(imgWidth / blockSize);
+      const dsH = Math.ceil(imgHeight / blockSize);
+      const bgGrid = new Float32Array(dsW * dsH);
+
+      // A. Sample local maximum illumination in each block to isolate paper tone from text ink
+      for (let dy = 0; dy < dsH; dy++) {
+        for (let dx = 0; dx < dsW; dx++) {
+          let maxLum = 0;
+          const startY = dy * blockSize;
+          const endY = Math.min(imgHeight, (dy + 1) * blockSize);
+          const startX = dx * blockSize;
+          const endX = Math.min(imgWidth, (dx + 1) * blockSize);
+          for (let y = startY; y < endY; y += 2) {
+            for (let x = startX; x < endX; x += 2) {
+              const idx = (y * imgWidth + x) * 4;
+              const lum = 0.299 * data[idx] + 0.587 * data[idx + 1] + 0.114 * data[idx + 2];
+              if (lum > maxLum) maxLum = lum;
+            }
+          }
+          // Clamp minimum background to avoid treating dark tables/desks outside paper as paper
+          bgGrid[dy * dsW + dx] = Math.max(140, maxLum);
+        }
+      }
+
+      // B. Smooth the background grid using a 5x5 moving average to eliminate block seams
+      const smoothBg = new Float32Array(dsW * dsH);
+      for (let dy = 0; dy < dsH; dy++) {
+        for (let dx = 0; dx < dsW; dx++) {
+          let sum = 0, count = 0;
+          for (let sy = -2; sy <= 2; sy++) {
+            for (let sx = -2; sx <= 2; sx++) {
+              const ny = dy + sy, nx = dx + sx;
+              if (nx >= 0 && nx < dsW && ny >= 0 && ny < dsH) {
+                sum += bgGrid[ny * dsW + nx];
+                count++;
+              }
+            }
+          }
+          smoothBg[dy * dsW + dx] = sum / count;
+        }
+      }
+
+      // C. Pixel-wise adaptive normalization & desk margin cleaning
+      for (let y = 0; y < imgHeight; y++) {
+        const fy = y / blockSize;
+        const y0 = Math.max(0, Math.min(dsH - 1, Math.floor(fy)));
+        const y1 = Math.max(0, Math.min(dsH - 1, y0 + 1));
+        const ty = fy - y0;
+
+        for (let x = 0; x < imgWidth; x++) {
+          const idx = (y * imgWidth + x) * 4;
+
+          // Clean outer desk/table margins
+          // - Left margin: 6.5% (erases photocopy desk borders cleanly)
+          // - Right margin: 4.5%
+          // - Top margin: 4.5%
+          // - Bottom margin: below 93.8% (preserve center 35%-65% between 90%-93.8% for 'Page X of Y')
+          // - Top margin header area (y < 33%): widen margin to 8.5% to clear any stray scanner marks
+          const isDesk = (x < imgWidth * 0.065 || x > imgWidth * 0.955) ||
+                         (y < imgHeight * 0.045) ||
+                         (y > imgHeight * 0.938) || 
+                         (y > imgHeight * 0.915 && (x < imgWidth * 0.35 || x > imgWidth * 0.65)) ||
+                         (y < imgHeight * 0.33 && (x < imgWidth * 0.085 || x > imgWidth * 0.915));
+
+          if (isDesk) {
+            data[idx] = 255;
+            data[idx + 1] = 255;
+            data[idx + 2] = 255;
+            continue;
+          }
+
+          const fx = x / blockSize;
+          const x0 = Math.max(0, Math.min(dsW - 1, Math.floor(fx)));
+          const x1 = Math.max(0, Math.min(dsW - 1, x0 + 1));
+          const tx = fx - x0;
+
+          const b00 = smoothBg[y0 * dsW + x0];
+          const b10 = smoothBg[y0 * dsW + x1];
+          const b01 = smoothBg[y1 * dsW + x0];
+          const b11 = smoothBg[y1 * dsW + x1];
+          const localPaper = (b00 * (1 - tx) + b10 * tx) * (1 - ty) + (b01 * (1 - tx) + b11 * tx) * ty;
+
+          let r = data[idx];
+          let g = data[idx + 1];
+          let b = data[idx + 2];
+
+          // Eradicate any cyan / green / blue watermark tint completely
+          if (b > r + 3 || g > r + 5) {
+            const maxC = Math.max(r, g, b);
+            r = maxC;
+            g = maxC;
+            b = maxC;
+          }
+
+          const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+          const ratio = lum / Math.max(1, localPaper);
+
+          let val: number;
+          const low = 0.56;
+          const high = 0.66;
+
+          // Pure white background above 0.66, pure bold black below 0.56,
+          // and smootherstep S-curve for ultra-smooth anti-aliased font edges.
+          if (ratio >= high) {
+            val = 255;
+          } else if (ratio <= low) {
+            val = 0;
+          } else {
+            const t = (ratio - low) / (high - low);
+            const smoothT = t * t * t * (t * (t * 6 - 15) + 10);
+            val = Math.round(smoothT * 255);
+          }
+
+          data[idx] = val;
+          data[idx + 1] = val;
+          data[idx + 2] = val;
+        }
+      }
+
+      // D. Single-pass despeckle to eliminate isolated scanner dust specks on white paper
+      for (let y = 1; y < imgHeight - 1; y++) {
+        for (let x = 1; x < imgWidth - 1; x++) {
+          const idx = (y * imgWidth + x) * 4;
+          if (data[idx] < 128) {
+            let darkNeighbors = 0;
+            for (let dy = -1; dy <= 1; dy++) {
+              for (let dx = -1; dx <= 1; dx++) {
+                if (dx === 0 && dy === 0) continue;
+                if (data[((y + dy) * imgWidth + (x + dx)) * 4] < 160) {
+                  darkNeighbors++;
+                }
+              }
+            }
+            if (darkNeighbors <= 1) {
+              data[idx] = 255;
+              data[idx + 1] = 255;
+              data[idx + 2] = 255;
+            }
+          }
+        }
+      }
+
+      // Put processed image back into canvas
+      ctx.putImageData(imgData, 0, 0);
+
+      // 1. DIUSync Studio Top Header Bar (permanently baked into raster image)
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, imgWidth, Math.round(26 * scale));
+      ctx.strokeStyle = '#e2e8f0';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(0, Math.round(26 * scale));
+      ctx.lineTo(imgWidth, Math.round(26 * scale));
+      ctx.stroke();
+
+      // Brand badge on top left
+      ctx.fillStyle = '#2563eb';
+      ctx.beginPath();
+      ctx.roundRect(Math.round(14 * scale), Math.round(7 * scale), Math.round(46 * scale), Math.round(13 * scale), Math.round(3 * scale));
+      ctx.fill();
+
+      ctx.font = `bold ${Math.round(7.5 * scale)}px sans-serif`;
+      ctx.fillStyle = '#ffffff';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('DIUSYNC', Math.round(37 * scale), Math.round(13.5 * scale));
+
+      ctx.font = `bold ${Math.round(7.5 * scale)}px sans-serif`;
+      ctx.fillStyle = '#334155';
+      ctx.textAlign = 'left';
+      ctx.fillText('Official Question Bank Archive', Math.round(66 * scale), Math.round(13.5 * scale));
+
+      // Right header title
+      ctx.font = `${Math.round(7 * scale)}px sans-serif`;
+      ctx.fillStyle = '#94a3b8';
+      ctx.textAlign = 'right';
+      ctx.fillText('Daffodil International University · Verified Paper', imgWidth - Math.round(14 * scale), Math.round(13.5 * scale));
+
+      // 2. DIUSync Bottom Trace Bar (permanently baked into raster image)
+      ctx.font = `${Math.round(6 * scale)}px sans-serif`;
+      ctx.fillStyle = '#64748b';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'bottom';
+      ctx.fillText('diusync.com  ·  Verified Academic Repository', Math.round(14 * scale), imgHeight - Math.round(7 * scale));
+
+      ctx.font = `${Math.round(6 * scale)}px sans-serif`;
+      ctx.fillStyle = '#94a3b8';
+      ctx.textAlign = 'right';
+      ctx.fillText('Certified Clean Archival Copy  ·  Protected', imgWidth - Math.round(14 * scale), imgHeight - Math.round(7 * scale));
+
+      // 3. Triple Diagonal Permanent Anti-Theft Watermark (multiply blended with paper, behind text)
+      ctx.save();
+      ctx.globalCompositeOperation = 'multiply';
+      ctx.font = `bold ${Math.round(21 * scale)}px sans-serif`;
+      ctx.fillStyle = 'rgba(30, 58, 138, 0.068)'; // Executive subtle royal navy tint
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      const wmPositions = [
+        { x: imgWidth * 0.5, y: imgHeight * 0.28 },
+        { x: imgWidth * 0.5, y: imgHeight * 0.52 },
+        { x: imgWidth * 0.5, y: imgHeight * 0.76 },
+      ];
+
+      for (const pos of wmPositions) {
+        ctx.save();
+        ctx.translate(pos.x, pos.y);
+        ctx.rotate(-25 * Math.PI / 180);
+        ctx.fillText('DIUSYNC.COM  ·  OFFICIAL ARCHIVE', 0, 0);
+        ctx.restore();
+      }
+      ctx.restore();
+
+      const jpgBuf = await sharp(canvas.toBuffer('image/png'))
+        .jpeg({ quality: 96, chromaSubsampling: '4:4:4' })
+        .toBuffer();
+
+      const embeddedImg = await newDoc.embedJpg(jpgBuf);
+      const newPage = newDoc.addPage([ptWidth, ptHeight]);
+      newPage.drawImage(embeddedImg, {
+        x: 0,
+        y: 0,
+        width: ptWidth,
+        height: ptHeight,
+      });
+    }
+
+    if (newDoc.getPageCount() > 0) {
+      return await newDoc.save();
+    }
+  } catch (err) {
+    console.error('Error in universal watermark processor, falling back:', err);
   }
 
-  // 2. Load into pdf-lib to ensure clean structure & draw modern DIUSync watermarks
-  const doc = await PDFDocument.load(modifiedBuf, { ignoreEncryption: true });
-  const helveticaBold = await doc.embedFont(StandardFonts.HelveticaBold);
-  const watermarkText = 'DIUSync.com/QuestionBank';
+  // Fallback: If pdfjs extraction fails, draw DIUSync branding using standard pdf-lib
+  try {
+    const doc = await PDFDocument.load(rawBytes);
+    const helvetica = await doc.embedFont(StandardFonts.Helvetica);
+    const helveticaBold = await doc.embedFont(StandardFonts.HelveticaBold);
+    for (const page of doc.getPages()) {
+      const { width, height } = page.getSize();
+      page.drawRectangle({
+        x: 0,
+        y: height - 23,
+        width: width,
+        height: 23,
+        color: rgb(1, 1, 1),
+      });
+      page.drawLine({
+        start: { x: 0, y: height - 23 },
+        end: { x: width, y: height - 23 },
+        thickness: 0.5,
+        color: rgb(0.824, 0.824, 0.824),
+      });
+      page.drawText('diusync.com', {
+        x: 8.5,
+        y: height - 14.5,
+        size: 8,
+        font: helvetica,
+        color: rgb(0.2, 0.2, 0.2),
+      });
 
-  for (const page of doc.getPages()) {
-    const { width, height } = page.getSize();
 
-    // Clean top bar cover (draw pure white bar over top 22pt)
-    page.drawRectangle({
-      x: 0,
-      y: height - 22,
-      width: width,
-      height: 22,
-      color: rgb(1, 1, 1),
-    });
-
-    // Top Header Watermark (left-aligned)
-    page.drawText(watermarkText, {
-      x: 12,
-      y: height - 15,
-      size: 9,
-      font: helveticaBold,
-      color: rgb(0.2, 0.4, 0.8),
-    });
-
-    // Center Diagonal Watermark
-    const textWidth = helveticaBold.widthOfTextAtSize(watermarkText, 26);
-    page.drawText(watermarkText, {
-      x: width / 2 - textWidth / 2 + 15,
-      y: height / 2 - 35,
-      size: 26,
-      font: helveticaBold,
-      color: rgb(0.25, 0.45, 0.85),
-      opacity: 0.18,
-      rotate: degrees(45),
-    });
+      page.drawText('diusync.com · Verified Question Bank', {
+        x: 8.5,
+        y: 6.5,
+        size: 5.5,
+        font: helvetica,
+        color: rgb(0.55, 0.55, 0.55),
+        opacity: 0.8,
+      });
+    }
+    return await doc.save();
+  } catch (_e) {
+    return rawBytes;
   }
-
-  return await doc.save();
 }
 
 // -------------------------------------------------------------
@@ -289,6 +580,68 @@ let cachedHomeData: { data: QuestionBankHomeData; timestamp: number } | null = n
 let cachedCourses: { data: Course[]; timestamp: number } | null = null;
 const CACHE_TTL = 3 * 60 * 1000;
 
+export interface BrowseOptionsData {
+  departments: Department[];
+  courses: Course[];
+  semesters: Semester[];
+  examTypes: ExamType[];
+}
+
+let cachedBrowseOptions: { data: BrowseOptionsData; timestamp: number } | null = null;
+
+export async function fetchBrowseOptions(): Promise<BrowseOptionsData> {
+  const now = Date.now();
+  if (cachedBrowseOptions && now - cachedBrowseOptions.timestamp < 5 * 60 * 1000) {
+    return cachedBrowseOptions.data;
+  }
+
+  try {
+    const res = await fetch('https://ourdiu.com/questions/browse.data', {
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko)',
+        Accept: 'text/x-script, */*',
+      },
+      next: { revalidate: 300 },
+    });
+
+    if (res.ok) {
+      const text = await res.text();
+      const tokens = JSON.parse(text);
+      const decoded = decodeTurboStream(tokens);
+      const qData = decoded?.['routes/questions']?.data;
+      if (qData) {
+        const result: BrowseOptionsData = {
+          departments: qData.departments || [],
+          courses: qData.courses || [],
+          semesters: qData.semesters || [],
+          examTypes: qData.examTypes || [],
+        };
+        cachedBrowseOptions = { data: result, timestamp: now };
+        return result;
+      }
+    }
+  } catch (err) {
+    console.error('Error fetching browse.data, falling back:', err);
+  }
+
+  // Fallback
+  const [home, courses, semesters, examTypes] = await Promise.all([
+    fetchQuestionBankHome(),
+    fetchCourseSearchIndex(),
+    fetchSemesters(),
+    fetchExamTypes(),
+  ]);
+
+  const fallback: BrowseOptionsData = {
+    departments: home.departments || [],
+    courses: courses || [],
+    semesters: semesters || [],
+    examTypes: examTypes || [],
+  };
+  cachedBrowseOptions = { data: fallback, timestamp: now };
+  return fallback;
+}
+
 export async function fetchQuestionBankHome(): Promise<QuestionBankHomeData> {
   const now = Date.now();
   if (cachedHomeData && now - cachedHomeData.timestamp < CACHE_TTL) {
@@ -312,15 +665,30 @@ export async function fetchQuestionBankHome(): Promise<QuestionBankHomeData> {
 
       if (homeRoute) {
         const payload = homeRoute.data || homeRoute;
-        const [semesters, examTypes] = await Promise.all([
+        const [semesters, examTypes, recentRes] = await Promise.all([
           fetchSemesters(),
           fetchExamTypes(),
+          fetch('https://ourdiu.com/api/v1/questions?page=1&pageSize=30', {
+            headers: { 'User-Agent': 'Mozilla/5.0' },
+            next: { revalidate: 180 },
+          }).catch(() => null),
         ]);
+
+        let newestQuestionsList = payload.newest || [];
+        if (recentRes && recentRes.ok) {
+          try {
+            const rJson = await recentRes.json();
+            if (rJson?.items && Array.isArray(rJson.items) && rJson.items.length > 0) {
+              newestQuestionsList = rJson.items;
+            }
+          } catch {}
+        }
+
         const result: QuestionBankHomeData = {
           papers: payload.papers || 2730,
           courseTotal: payload.courseTotal || 293,
           popularQuestions: payload.popular?.questions || [],
-          newestQuestions: payload.newest || [],
+          newestQuestions: newestQuestionsList,
           departments: payload.departments || [],
           semesters,
           examTypes,
@@ -554,3 +922,160 @@ export async function fetchFilteredQuestions(params: {
   }
   return { items: [], total: 0 };
 }
+
+export interface SuggestedQuestionsResult {
+  matchedCourse: {
+    id: number;
+    name: string;
+    departmentShortName: string;
+    departmentName?: string;
+    publishedCount: number;
+  } | null;
+  questions: QuestionSummary[];
+}
+
+/**
+ * Intelligent Question Bank matching engine:
+ * Finds sample exam questions that match a hand note's course code, title, and department.
+ */
+export async function findSuggestedQuestionsForNote(params: {
+  department?: string;
+  courseCode?: string;
+  courseTitle?: string;
+  title?: string;
+}): Promise<SuggestedQuestionsResult> {
+  try {
+    const courses = await fetchCourseSearchIndex();
+    if (!courses || courses.length === 0) {
+      return { matchedCourse: null, questions: [] };
+    }
+
+    const dept = (params.department || '').trim().toUpperCase();
+    const rawCode = (params.courseCode || '').trim();
+    const rawTitle = (params.courseTitle || params.title || '').trim();
+
+    // Normalizer to compare strings cleanly
+    const normalize = (str: string) =>
+      str
+        .toLowerCase()
+        .replace(/[\s\-_.]+/g, '')
+        .replace(/iii\b/g, '3')
+        .replace(/ii\b/g, '2')
+        .replace(/i\b/g, '1')
+        .replace(/one\b/g, '1')
+        .replace(/two\b/g, '2');
+
+    const cleanCode = normalize(rawCode);
+    const cleanTitle = normalize(rawTitle);
+
+    // Common course code mappings in DIU
+    const codeKeywords: string[] = [];
+    if (/mat|math/i.test(rawCode) || /math/i.test(rawTitle)) {
+      if (/1|i\b/i.test(rawCode) || /1|i\b/i.test(rawTitle)) {
+        codeKeywords.push('math 1', 'mathematics i', 'mathematics 1', 'calculus');
+      } else if (/2|ii\b/i.test(rawCode) || /2|ii\b/i.test(rawTitle)) {
+        codeKeywords.push('math 2', 'mathematics ii', 'mathematics 2');
+      } else if (/3|iii\b/i.test(rawCode) || /3|iii\b/i.test(rawTitle)) {
+        codeKeywords.push('math 3', 'differential', 'differential equation');
+      } else {
+        codeKeywords.push('mathematics', 'calculus');
+      }
+    }
+    if (/swe111|cse111/i.test(cleanCode)) {
+      codeKeywords.push('structured programming', 'programming');
+    }
+    if (/swe131|cse131/i.test(cleanCode)) {
+      codeKeywords.push('discrete mathematics', 'discrete');
+    }
+    if (/swe211|cse211/i.test(cleanCode)) {
+      codeKeywords.push('data structure', 'data structures');
+    }
+    if (/swe221|cse221/i.test(cleanCode) || /algo/i.test(cleanTitle)) {
+      codeKeywords.push('algorithm', 'algorithms', 'algorithm design and analysis');
+    }
+    if (/phy/i.test(cleanCode) || /physic/i.test(cleanTitle)) {
+      codeKeywords.push('physics', 'physics i', 'physics 1');
+    }
+    if (/eng/i.test(cleanCode) || /english/i.test(cleanTitle)) {
+      codeKeywords.push('english', 'functional english', 'basic functional english');
+    }
+
+    // Scoring function for a course
+    const scoreCourse = (c: Course): number => {
+      let score = 0;
+      const cDept = (c.departmentShortName || '').trim().toUpperCase();
+      const cName = c.name.toLowerCase();
+      const cNorm = normalize(c.name);
+      const aliases = (c.aliases || []).map((a: string) => a.toLowerCase());
+
+      const isSameDept = dept && cDept === dept;
+      if (isSameDept) {
+        score += 50; // High priority to same department
+      }
+
+      // Exact or substring match of normalized title
+      if (cleanTitle && (cNorm.includes(cleanTitle) || cleanTitle.includes(cNorm))) {
+        score += 60;
+      }
+
+      // Title words overlap
+      const titleWords = rawTitle
+        .toLowerCase()
+        .replace(/[^a-z0-9\s]/g, '')
+        .split(/\s+/)
+        .filter((w) => w.length > 2);
+
+      for (const w of titleWords) {
+        if (cName.includes(w)) score += 20;
+      }
+
+      // Keyword & Alias matches
+      for (const kw of codeKeywords) {
+        if (cName.includes(kw)) score += 35;
+        if (aliases.some((a: string) => a.includes(kw) || kw.includes(a))) score += 40;
+      }
+
+      // Direct match in aliases (e.g. "ada", "algo", "dm", "math 1")
+      if (rawCode && aliases.some((a: string) => a === rawCode.toLowerCase())) {
+        score += 50;
+      }
+
+      // Bonus for courses with published questions
+      if (c.publishedCount > 0) {
+        score += Math.min(c.publishedCount, 15);
+      }
+
+      return score;
+    };
+
+    // Rank courses
+    const scored = courses
+      .map((c) => ({ course: c, score: scoreCourse(c) }))
+      .filter((item) => item.score >= 35)
+      .sort((a, b) => b.score - a.score);
+
+    if (scored.length === 0) {
+      return { matchedCourse: null, questions: [] };
+    }
+
+    const bestCourse = scored[0].course;
+    const qData = await fetchCourseQuestions(bestCourse.id, 1, 30);
+
+    return {
+      matchedCourse: {
+        id: bestCourse.id,
+        name: bestCourse.name,
+        departmentShortName: bestCourse.departmentShortName || dept,
+        departmentName: bestCourse.departmentName,
+        publishedCount: bestCourse.publishedCount,
+      },
+      questions: qData.items || [],
+    };
+  } catch (err) {
+    console.error('Error finding suggested questions for note:', err);
+    return { matchedCourse: null, questions: [] };
+  }
+}
+
+
+

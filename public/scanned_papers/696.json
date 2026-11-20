@@ -1,0 +1,112 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Midterm Examination Summer 2025",
+    "courseCode": "0512-1207",
+    "courseTitle": "Microbial Genetics",
+    "sectionsAndTeachers": "Level: L-1, T-2 | Section: 251 A, B | Course Teacher Initials: DJA",
+    "time": "1 hour and 30 minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": "Splitting any answer is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Illustrate a viral chromosome highlighting its major features.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "State the purpose of studying microbial genetics.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Define bacterial replication and diagrammatically show the bacterial chromosome replication process with brief explanation.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO1, PLO1, C1",
+          "hasFigure": true,
+          "figureDescription": "Diagram of bacterial chromosome replication process"
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "What is plasmid? Summarize different types of plasmids.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Draw the conjugation of F plasmid with proper labelling.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2, PLO1, C2",
+          "hasFigure": true,
+          "figureDescription": "Diagram of conjugation of F plasmid"
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Discuss the techniques commonly used for the control of plasmid replication.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3, PLO1, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "List different mechanisms of antibiotic resistance.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO3, PLO1, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "What is the major difference between transfection and transduction?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO4, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Summarize the physical method of DNA transformation via electroporation in yeast.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO4, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

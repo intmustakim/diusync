@@ -1,0 +1,82 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Mid-Term Examination, Fall-2026",
+    "courseCode": "0713-215",
+    "courseTitle": "Electrical Properties of Materials",
+    "sectionsAndTeachers": "Section: A, B, C, D | Level-Term: L2-T3 | Teacher's Initial: SH",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": "Answer all the Questions.",
+    "instructions": "[Notes: The second right most column indicates the course outcomes with respective Bloom's level and right most column indicates the allocated marks]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1",
+          "subNum": null,
+          "text": "Briefly explain the generalized molecular bonding theory with neat, clear, and well-labeled diagrams.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-1 (C2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": null,
+          "text": "A unit cell is shown in the Fig. 1: Cell parameter, $a = 0.362 \\text{ nm}$\na) Find the planner concentration for plane (110).\nb) Find the planner concentration for plane (111).",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-1 (C2)",
+          "hasFigure": true,
+          "figureDescription": "A unit cell diagram showing atomic positions at corners and face centers."
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": null,
+          "text": "The energy of vacancy formation in the Ge crystal is about $2.2 \\text{ eV}$. Calculate the fractional concentration of vacancies in Ge at $938 \\text{ °C}$, just below its melting temperature. Estimate the vacancy concentration given that the atomic mass and density of Ge are $72.64 \\text{ g mol}^{-1}$ and $5.32 \\text{ g cm}^{-3}$, respectively. Neglect the change in the density with temperature.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-1 (C2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4",
+          "subNum": "a",
+          "text": "Deduce the expression of the electrical conductivity, $\\sigma = en\\mu_d$, for a solid using the classical free electron theory.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-3 (C4)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4",
+          "subNum": "b",
+          "text": "Calculate the drift mobility and the mean scattering time of conduction electrons in copper at room temperature, given that the conductivity of copper is $5.9 \\times 10^5 \\text{ } \\Omega^{-1}\\text{cm}^{-1}$. The density of copper is $8.96 \\text{ g cm}^{-3}$ and its atomic mass is $63.5 \\text{ g mol}^{-1}$. If the applied electric field is $5 \\text{ Vcm}^{-1}$, estimate the mean free path of conduction electrons between collisions.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-3 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q5",
+          "subNum": null,
+          "text": "Using Fourier's Law of thermal conduction and Ohm's law of resistivity, derive the model for thermal resistivity when heat flows through a solid crystal.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-3 (C4)",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

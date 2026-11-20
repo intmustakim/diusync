@@ -1,0 +1,41 @@
+**Daffodil International University**  
+**Faculty of Science, Information & Technology**  
+**Department of Computing and Information System**  
+**MidTerm Semester Examination, Fall-2026**  
+**Course Code: CIS123 Course Title: Discrete Mathematics**  
+**Level: 1 Term: 3 Section: ALL**  
+**Exam Duration: 1.5 Hours**  
+**Marks: 25**
+
+**Answer ALL Questions**  
+*[The figures in the right margin indicate the full marks and corresponding course outcomes.]*
+
+---
+
+1. a) Demonstrate your knowledge to draw the graph: $C_5$, $K_{3,2}$, regular graph and multigraph. [4] [CO2]
+
+1. b) i. Find the in-degree and out-degree of the given graph in fig 02 [$2*2=4$]
+[Figure: Directed graph with 6 vertices labeled 1 to 6 showing various directed edges between them (Fig 02)]
+
+1. b) ii. Represent the directed graph in fig. 02 using adjacency list graph representation method.
+
+1. b) iii. Prove hand shaking theory using an example by yourself of pseudo graph. [$2*2=4$]
+
+1. b) iv. Represent your graph in ques. 1.b(iii) using adjacency matrix of graph representation method.
+
+2. a) Determine the graph G is bipartite or not. Justify your answer. [3] [CO3]
+[Figure: Graph G with 8 vertices numbered 1 through 8]
+
+2. b) Determine the graph H and I are isomorphic or not. Justify your answer using all steps. [5]
+[Figure: Graph H with vertices $u_1, u_2, u_3, u_4, u_5$ in a path and Graph I with vertices $v_1, v_2, v_3, v_4, v_5$]
+
+c. I. Determine whether the given graph 'A' has a Hamilton circuit and path or not. (Mention rules and path if it has)
+[Figure: Graph A with vertices labeled a, b, c, d, e, f, g]
+
+II. Determine whether the given graph 'B' has a Euler circuit and path or not. (Mention rules and path if it has)
+[Figure: Graph B with numbered vertices 0, 1, 2, 3, 4]
+[2.5*2 = 5]
+
+---
+
+Allah Hafez !

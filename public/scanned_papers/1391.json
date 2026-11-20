@@ -1,0 +1,100 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Mid Semester Examination Spring 2026",
+    "courseCode": "SE113",
+    "courseTitle": "Introduction to Software Engineering",
+    "sectionsAndTeachers": "Sections & Teachers: IM (47-A), RM (47-B, 47-C, 47-D, 47-E), NML (47-F), FF (47-G)",
+    "time": "1:30 Hours",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "text": "A software company is hired to develop a National Online Library Management System.\n\nProject characteristics:\n• The system will serve thousands of users\n• Requires requirement analysis, design, implementation, testing, and maintenance\n• Some modules (search, login, reporting) can be developed separately\n• The government demands documentation and formal reviews\n• The team wants to understand which development process and models are appropriate before starting",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Explain the importance of Software Engineering practices for this project.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Describe the phases of SDLC and explain how each phase would contribute to this project.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Differentiate between Waterfall and Spiral models using examples from the scenario.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "The management considers using the V model.\n\nExplain how this model would work for this project and describe two advantages and two disadvantages of this model.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "text": "A startup is developing a Food Delivery Mobile App.\n\nProject characteristics:\n• Requirements change every week\n• Customers frequently request new features\n• The team is small (6 developers)\n• Fast release and continuous improvement are required\n• Work items include both new features and bug fixes\n\nAs a software engineer involved in the above project, select and apply an appropriate modern methodology among Scrum, XP, or Kanban.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Select the most suitable methodology and demonstrate reasoning behind your selection.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Demonstrate how the software engineers will organize the workflow (form/graph/roles/events/board/iterations).",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

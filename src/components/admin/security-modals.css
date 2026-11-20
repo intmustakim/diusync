@@ -1,0 +1,567 @@
+/* ========================================================================== */
+/* DIU Sync – Security Modals (Disable 2FA & Connect Authenticator)           */
+/* Exact Hubuhu replication of disable-2fa-modal.html & connect-authenticator */
+/* ========================================================================== */
+
+.sec-modal-scope {
+  --sec-bg: #f2f1ec;
+  --sec-card: #ffffff;
+  --sec-sub: #f0efe9;
+  --sec-bd: #e3e1da;
+  --sec-input-bg: #f0efe9;
+  --sec-input-bd: #d4d2c8;
+  --sec-fg: #0e0e0c;
+  --sec-mut: #5e5d57;
+  --sec-pri: #0e0e0c;
+  --sec-onpri: #ffffff;
+  --sec-ok: #047857;
+  --sec-okt: #ddf3ea;
+  --sec-bad: #d1242f;
+  --sec-badt: #fde6e8;
+  --sec-scrim: rgba(14, 14, 12, 0.55);
+}
+
+:root[data-theme="dark"] .sec-modal-scope,
+.dark .sec-modal-scope {
+  --sec-bg: #0b0b0a;
+  --sec-card: #161614;
+  --sec-sub: #222220;
+  --sec-bd: #2d2d2a;
+  --sec-input-bg: #222220;
+  --sec-input-bd: #3e3e3a;
+  --sec-fg: #f4f3ee;
+  --sec-mut: #a8a7a0;
+  --sec-pri: #f4f3ee;
+  --sec-onpri: #0e0e0c;
+  --sec-ok: #34d399;
+  --sec-okt: #10291f;
+  --sec-bad: #ff737d;
+  --sec-badt: #341519;
+  --sec-scrim: rgba(0, 0, 0, 0.66);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not(.light) .sec-modal-scope {
+    --sec-bg: #0b0b0a;
+    --sec-card: #161614;
+    --sec-sub: #222220;
+    --sec-bd: #2d2d2a;
+    --sec-input-bg: #222220;
+    --sec-input-bd: #3e3e3a;
+    --sec-fg: #f4f3ee;
+    --sec-mut: #a8a7a0;
+    --sec-pri: #f4f3ee;
+    --sec-onpri: #0e0e0c;
+    --sec-ok: #34d399;
+    --sec-okt: #10291f;
+    --sec-bad: #ff737d;
+    --sec-badt: #341519;
+    --sec-scrim: rgba(0, 0, 0, 0.66);
+  }
+}
+
+.sec-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  background: var(--sec-scrim);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+.sec-scrim.on {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.sec-m {
+  --card: var(--sec-card);
+  --sub: var(--sec-sub);
+  --bd: var(--sec-bd);
+  --fg: var(--sec-fg);
+  --mut: var(--sec-mut);
+  --pri: var(--sec-pri);
+  --onpri: var(--sec-onpri);
+  --acc: var(--sec-ok);
+  --tint: var(--sec-okt);
+  position: fixed;
+  z-index: 9999;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-height: 94vh;
+  overflow-y: auto;
+  background: var(--card);
+  border: 1px solid var(--bd);
+  border-radius: 28px 28px 0 0;
+  padding: 20px 20px calc(24px + env(safe-area-inset-bottom, 0px));
+  transform: translateY(100%);
+  visibility: hidden;
+  transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0.28s, opacity 0.2s;
+  box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.35);
+  font-family: "Geist", system-ui, sans-serif;
+  color: var(--fg);
+}
+.sec-m.on {
+  transform: none;
+  visibility: visible;
+}
+
+@media (min-width: 600px) {
+  .sec-m {
+    left: 50%;
+    right: auto;
+    bottom: auto;
+    top: 50%;
+    width: 440px;
+    border-radius: 28px;
+    padding: 24px 32px 32px;
+    transform: translate(-50%, -46%) scale(0.98);
+    opacity: 0;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  }
+  .sec-m.on {
+    transform: translate(-50%, -50%);
+    opacity: 1;
+  }
+}
+
+.sec-m.d {
+  --acc: var(--sec-bad);
+  --tint: var(--sec-badt);
+}
+
+.sec-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 40px;
+}
+.sec-top .sp {
+  flex: 1;
+}
+
+.sec-x,
+.sec-bk {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 0;
+  background: var(--sub);
+  color: var(--fg);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.sec-x:hover,
+.sec-bk:hover {
+  background: var(--bd);
+}
+
+.sec-hero {
+  position: relative;
+  width: 76px;
+  height: 76px;
+  margin: 6px auto 26px;
+  border-radius: 26px;
+  background: var(--tint);
+  color: var(--acc);
+  display: grid;
+  place-items: center;
+}
+.sec-hero::before {
+  content: "";
+  position: absolute;
+  inset: -9px;
+  border-radius: 34px;
+  border: 2px solid var(--tint);
+}
+.sec-hero svg {
+  width: 34px;
+  height: 34px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sec-m h2 {
+  font: 800 27px / 1.08 "Bricolage Grotesque", "Geist", sans-serif;
+  letter-spacing: -0.045em;
+  text-align: center;
+  color: var(--fg);
+}
+.sec-sub {
+  margin: 12px auto 0;
+  max-width: 340px;
+  text-align: center;
+  color: var(--mut);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.sec-chip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: max-content;
+  max-width: 100%;
+  margin: 18px auto 0;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--sub);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--fg);
+}
+.sec-chip svg {
+  width: 16px;
+  height: 16px;
+  color: var(--mut);
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sec-st {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 22px;
+  margin-top: 12px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--mut);
+  text-align: center;
+}
+.sec-st.ok {
+  color: var(--acc);
+}
+.sec-st.er {
+  color: var(--sec-bad);
+}
+.sec-st svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sec-spin {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2.5px solid currentColor;
+  border-right-color: transparent;
+  animation: sec-rot 0.8s linear infinite;
+}
+@keyframes sec-rot {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.sec-otp {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr) 12px repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 22px;
+}
+.sec-otp i {
+  align-self: center;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--sec-input-bd, #3e3e3a);
+}
+.sec-otp input {
+  width: 100%;
+  min-width: 0;
+  height: 64px;
+  border: 2px solid var(--sec-input-bd, #3e3e3a);
+  border-radius: 16px;
+  background: var(--sec-input-bg, #222220);
+  color: var(--sec-fg, #f4f3ee);
+  text-align: center;
+  font: 700 28px "Geist Mono", ui-monospace, monospace;
+  text-transform: uppercase;
+  caret-color: var(--acc);
+  transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+}
+.sec-otp input:hover {
+  border-color: var(--sec-mut, #a8a7a0);
+}
+.sec-otp input:focus {
+  outline: none;
+  border-color: var(--sec-fg, #f4f3ee);
+  background: var(--sec-card, #161614);
+  box-shadow: 0 0 0 1px var(--sec-fg, #f4f3ee);
+}
+.sec-otp input.has-val,
+.sec-otp input:not(:placeholder-shown) {
+  border-color: var(--sec-fg, #f4f3ee);
+  background: var(--sec-card, #161614);
+}
+.sec-otp.bad input {
+  border-color: var(--sec-bad, #ff737d) !important;
+  animation: sec-shake 0.3s;
+}
+@keyframes sec-shake {
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(5px);
+  }
+}
+
+.sec-clipn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 12px;
+  color: var(--mut);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.sec-clipn svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sec-act {
+  display: grid;
+  gap: 8px;
+  margin-top: 22px;
+}
+
+.sec-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 52px;
+  padding: 0 22px;
+  border-radius: 16px;
+  border: 0;
+  background: var(--sub);
+  color: var(--fg);
+  font-weight: 700;
+  font-size: 15.5px;
+  cursor: pointer;
+  transition: opacity 0.15s, background 0.15s;
+}
+.sec-btn:hover {
+  background: var(--bd);
+}
+.sec-btn.p {
+  background: var(--pri);
+  color: var(--onpri);
+}
+.sec-btn.p:hover {
+  opacity: 0.88;
+}
+.sec-btn.d {
+  background: var(--sec-bad);
+  color: #fff;
+}
+.sec-btn.d:hover {
+  opacity: 0.9;
+}
+.sec-btn.w {
+  width: 100%;
+}
+.sec-btn[disabled] {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.sec-rs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 14px auto 0;
+  border: 0;
+  background: none;
+  color: var(--mut);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+.sec-rs:not([disabled]) {
+  color: var(--fg);
+  text-decoration: underline;
+}
+.sec-rs[disabled] {
+  cursor: default;
+}
+.sec-ring {
+  width: 22px;
+  height: 22px;
+  transform: rotate(-90deg);
+}
+.sec-ring circle {
+  fill: none;
+  stroke-width: 3;
+}
+.sec-ring .bgc {
+  stroke: var(--bd);
+}
+.sec-ring .fgc {
+  stroke: var(--acc);
+  stroke-linecap: round;
+  stroke-dasharray: 56.55;
+  transition: stroke-dashoffset 1s linear;
+}
+.sec-rs:not([disabled]) .sec-ring {
+  display: none;
+}
+
+.sec-dn {
+  text-align: center;
+  padding: 10px 0 4px;
+}
+.sec-dn .sec-hero {
+  margin-top: 18px;
+}
+.sec-dn .sec-btn {
+  margin-top: 26px;
+}
+
+/* 3-Step Progress Bar for Authenticator */
+.sec-prog {
+  display: flex;
+  gap: 6px;
+  flex: 1;
+  margin: 0 14px;
+}
+.sec-prog b {
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--bd);
+  transition: background 0.2s;
+}
+.sec-prog b.on {
+  background: var(--acc);
+}
+
+.sec-lbl {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--mut);
+  text-align: center;
+  margin-top: 14px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.sec-step {
+  animation: sec-in 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes sec-in {
+  from {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+}
+
+.sec-qr {
+  width: 212px;
+  height: 212px;
+  margin: 22px auto 0;
+  border-radius: 22px;
+  background: #fff;
+  padding: 14px;
+  display: grid;
+  place-items: center;
+  color: #777;
+  font-size: 13px;
+  text-align: center;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+.sec-qr img {
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  border-radius: 8px;
+}
+
+.sec-man {
+  display: block;
+  margin: 16px auto 0;
+  border: 0;
+  background: none;
+  color: var(--mut);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+  padding: 4px;
+  cursor: pointer;
+}
+.sec-man:hover {
+  color: var(--fg);
+}
+
+.sec-key {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  padding: 8px 8px 8px 16px;
+  border-radius: 16px;
+  background: var(--sub);
+  border: 1px solid var(--bd);
+}
+.sec-key code {
+  flex: 1;
+  min-width: 0;
+  font: 700 14px / 1.4 "Geist Mono", ui-monospace, monospace;
+  overflow-wrap: anywhere;
+  letter-spacing: 0.04em;
+  color: var(--fg);
+}
+.sec-key button {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  border: 0;
+  background: var(--card);
+  color: var(--fg);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.sec-key button:hover {
+  background: var(--bd);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sec-m,
+  .sec-step,
+  .sec-btn,
+  .sec-otp input,
+  .sec-ring .fgc {
+    transition: none !important;
+    animation: none !important;
+  }
+}

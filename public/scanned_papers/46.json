@@ -1,0 +1,72 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": "Dept. of Electrical and Electronic Engineering",
+    "examTitle": "Quiz - 1",
+    "courseCode": "0713-213",
+    "courseTitle": "Energy Conversion I",
+    "sectionsAndTeachers": "Summer 2026",
+    "time": null,
+    "marks": "15",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Derive the EMF equation of a transformer.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "The core of a 120 kVA, 11000/540 V, 50-Hz, 1-phase, core type transformer has a cross-section of $21 \\text{ cm} \\times 21 \\text{ cm}$. Find (i) the number of H.V. and L.V. turns per phase and (ii) the e.m.f. per turn if the maximum core density is not to exceed $1.25 \\text{ wb/m}^2$. Assume a stacking factor of 0.9.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Draw the phasor diagram of inductively loaded transformer by considering winding resistance but no leakage reactance.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "A 2200/250V transformer draws a no-load primary current of 0.58 A and absorbs 410 watts. Find the magnetizing and iron loss currents.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "A 2500/230 V transformer takes 0.6 A at a p.f. of 0.28 on open circuit in secondary. Find magnetizing and working components of no-load primary current.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

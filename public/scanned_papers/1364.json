@@ -1,0 +1,72 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science and Engineering",
+    "examTitle": "Midterm Examination, Fall-2023",
+    "courseCode": "ENG 101",
+    "courseTitle": "Basic Functional English and English Spoken",
+    "sectionsAndTeachers": "Level: 1 Term: 1 Batch: 65",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Use the right form of verbs.",
+          "displayMath": null,
+          "marks": "0.5x10=5 Marks",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "The following paragraph contains errors in subject-verb agreement. Find out the errors and correct them, and write only the corrected form of verbs against the number where they occur/ write 'CORRECT' if the sentence has no error.",
+          "displayMath": null,
+          "marks": "0.5x10=5 Marks",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Identify the correct part of speech of the following underlined words.",
+          "displayMath": null,
+          "marks": "0.5x10=5 Marks",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Listening test will be conducted separately.",
+          "displayMath": null,
+          "marks": "5 Marks",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "Speaking test will be conducted separately.",
+          "displayMath": null,
+          "marks": "5 Marks",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

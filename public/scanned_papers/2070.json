@@ -1,0 +1,87 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Mid-Term Examination, Fall - 2026",
+    "courseCode": "0713-111",
+    "courseTitle": "Electrical Circuits I",
+    "sectionsAndTeachers": "Section: A, B, C, D, R | Level-Term: L1-T1 | Teacher's Initial: MRK, FHT, GJF",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": "Answer all questions.",
+    "instructions": "[Figures in the right margin indicates full marks.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1",
+          "subNum": "a",
+          "text": "State KCL and KVL with an example.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1 C(1)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1",
+          "subNum": "a",
+          "text": "A homeowner consumes 800 kWh in the month September. Determine the electricity bill for the month using the following residential rate schedule:\nBase monthly charge of 35.00 Tk.\nFirst 200 kWh per month at 3.19 Tk/kWh.\nNext 400 kWh per month at 5.22 Tk/kWh.\nOver 600 kWh per month at 8.88 Tk/kWh.\nFind out the total electricity bill for the month September and also calculate the average cost per kWh.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO1 C(2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": null,
+          "text": "For the circuit in Fig. 1, determine $i_1$ to $i_5$, the voltage drop across each resistor, and the total power dissipated by the circuit.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO1 C(2)",
+          "hasFigure": true,
+          "figureDescription": "Circuit diagram showing a 40V source connected to a network of resistors (3Ω, 4Ω, 1Ω, 4Ω, 2Ω) with currents labeled i1 through i5."
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "Q3",
+          "subNum": null,
+          "text": "Obtain the equivalent resistance for the circuit in Fig. 2 and use it to find current $i$.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO1 C(2)",
+          "hasFigure": true,
+          "figureDescription": "Circuit diagram with a 193V source and a bridge-like network of resistors (4Ω, 4Ω, 8Ω, 6Ω, 8Ω, 4Ω)."
+        },
+        {
+          "mainNum": "Q4",
+          "subNum": null,
+          "text": "Using nodal analysis, find node voltages in the circuit shown of following Fig. 3.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2 C(3)",
+          "hasFigure": true,
+          "figureDescription": "Circuit diagram with two nodes, a 2V source between nodes, two current sources (2A and 7A), and resistors (10Ω, 2Ω, 4Ω)."
+        },
+        {
+          "mainNum": "Q5",
+          "subNum": null,
+          "text": "Use mesh analysis to find $V_{ab}$ and $i_o$ in the circuit of Fig. 4.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2 C(3)",
+          "hasFigure": true,
+          "figureDescription": "Circuit diagram with two 80V sources, multiple 20Ω and 30Ω resistors, and terminals labeled a and b."
+        }
+      ]
+    }
+  ]
+}

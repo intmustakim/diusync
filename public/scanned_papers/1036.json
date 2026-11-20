@@ -1,0 +1,112 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Textile Engineering",
+    "examTitle": "Midterm Examination; Spring-2026",
+    "courseCode": "0723-223",
+    "courseTitle": "Textile Testing and Quality Control I",
+    "sectionsAndTeachers": "Level & Term: L2T2, Section: F1, F2, F3, Course Teacher: Dr. Toufique Ahmed (DTA), Subrata Majumder (SM2)",
+    "time": "1.5 hours",
+    "marks": "25",
+    "answerAll": "Answer all the questions:",
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Elaborate the following terms: WIRA, ISO and BSTI.",
+          "displayMath": null,
+          "marks": "1.5",
+          "clo": "CO-1, PO-1, C/L-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Write down the Comparison between random sampling and biased sampling of textile material.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-1, PO-1, C/L-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "How will you decide the collection of samples from a woven fabric?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-2, PO-2, C/L-5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "Shortly compare between product and process control. Discuss the factors affecting quality control.",
+          "displayMath": null,
+          "marks": "2+3",
+          "clo": "CO-1, PO-1, C/L-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "Or",
+          "text": "Explain the zoning technique used in textile sampling. Describe its procedure and discuss how it helps in obtaining a representative sample for accurate fiber quality testing.",
+          "displayMath": null,
+          "marks": "2+3",
+          "clo": "CO-1, PO-1, C/L-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Define testing atmosphere.",
+          "displayMath": null,
+          "marks": "1.5",
+          "clo": "CO-1, PO-1, C/L-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Find out the relationship between MR and MC.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-1, PO-1, C/L-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Find out the Correct Invoice Weight of a 65/35 Polyester/Cotton blended yarn for a 25000 lbs consignment, if 20 oz of yarn is found to be 16 oz after drying.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-2, PO-2, C/L-5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "d",
+          "text": "Discuss the factors affecting the moisture regain property.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-1, PO-1, C/L-2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

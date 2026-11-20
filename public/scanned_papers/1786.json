@@ -1,0 +1,197 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Information Technology and Management",
+    "examTitle": "Final Examination, Fall 2024",
+    "courseCode": "ITM- 102",
+    "courseTitle": "Principles of Management",
+    "sectionsAndTeachers": "Level: 1 Term: 1 Section: A",
+    "time": null,
+    "marks": "40",
+    "answerAll": null,
+    "instructions": "You may answer the question (1, 2 or 3) randomly but the sections (a, b and c) should be answered sequentially."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1",
+          "subNum": null,
+          "text": "Day 1 Scope: Basic Elements of Planning and Decision Making.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1",
+          "subNum": "a",
+          "text": "Define Contingency Planning and Crisis Management",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1",
+          "subNum": "b",
+          "text": "Explain Types of Operational Plan",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3, L5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1",
+          "subNum": "c",
+          "text": "list down Barriers to Goal Setting and Planning",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1",
+          "subNum": "d",
+          "text": "Is it possible to make an Operational Plan without Strategic Plan? (Yes / no) provide your Reason",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": null,
+          "text": "Day 2 Scope: Good Decision-making process.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "a",
+          "text": "List down Strategies for Good decision-making",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-4, L4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "b",
+          "text": "Draw. Eisenhower Matrix",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "c",
+          "text": "Draw Evaluating Alternatives in the Decision-Making Process",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "d",
+          "text": "Explain Decision-Making Conditions",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "Q3",
+          "subNum": null,
+          "text": "Day 3 Scope: Factor affecting decision making.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": "a",
+          "text": "Explain Behavioral Aspects of Decision Making (Any 5): Satisficing, Coalition, Risk Propensity, Intuition, Escalation of Commitment, Components of managerial ethics, Bounded Rationality",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO 2, L2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": "b",
+          "text": "Explain Decision-Making Biases/ Errors (Any 5): Overconfidence Bias, Selective Perception Bias, Hindsight Bias, Immediate Gratification Bias, Representation Bias, Availability Bias",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4",
+          "subNum": null,
+          "text": "Day 4 Scope: Organize workforce and Human resources.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4",
+          "subNum": "a",
+          "text": "List why Selection interviews are significant.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO 1, L3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4",
+          "subNum": "b",
+          "text": "Identify 3 importance of effective R & S (Recruitment and selection).",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4",
+          "subNum": "c",
+          "text": "Explain any 5 concepts: Job Analysis, Human resource management, Transfers for recruitment, Campus Recruitment, Draw Recruitment process, Head hunters",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

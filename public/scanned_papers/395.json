@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Final Examination, Spring-2025",
+    "courseCode": "0541-111",
+    "courseTitle": "Differential and Integral Calculus",
+    "sectionsAndTeachers": "Section: A, B, C, D, E; Level-Term: L1-T1; Teacher's Initial: SDN",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "[Answer all the following questions sequentially]",
+    "instructions": "The figures in the right margin indicate the full marks and corresponding course outcomes."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1.",
+          "subNum": "(a)",
+          "text": "Interpret the Mean-Value theorem and show the function $f(x) = x - \\frac{1}{x}$ satisfies the hypotheses of the Mean-Value theorem in the interval $[3, 4]$.",
+          "displayMath": null,
+          "marks": "[3]",
+          "clo": "CO-1 (C2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1.",
+          "subNum": "(b)",
+          "text": "If $u = \\sin^{-1} \\left( \\frac{x+y}{\\sqrt{x}+\\sqrt{y}} \\right)$ then show that $x \\frac{\\partial u}{\\partial x} + y \\frac{\\partial u}{\\partial y} = \\frac{1}{2} \\tan u$.",
+          "displayMath": null,
+          "marks": "[3]",
+          "clo": "CO-1 (C2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1.",
+          "subNum": "(c)",
+          "text": "Explain Gamma function.",
+          "displayMath": null,
+          "marks": "[2]",
+          "clo": "CO-1 (C2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2.",
+          "subNum": "(a)",
+          "text": "Construct the solution of the following integrals using the proper techniques of integration.",
+          "displayMath": "i) \\int \\sin^5 x \\, dx \\quad ii) \\int_0^{\\pi/2} \\ln(\\cos x) \\, dx \\quad iii) \\int_0^1 \\int_0^x \\int_0^y x^3 y^2 z \\, dz \\, dy \\, dx",
+          "marks": "[12]",
+          "clo": "CO-2 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3.",
+          "subNum": "(a)",
+          "text": "Compute the area of an ellipse $\\frac{x^2}{16} + \\frac{y^2}{9} = 1$ lying above the x-axis.",
+          "displayMath": null,
+          "marks": "[4]",
+          "clo": "CO-3 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3.",
+          "subNum": "(b)",
+          "text": "A wave is defined by the equation $v = E_1 \\sin(\\omega t) + E_3 \\sin(\\omega t)$. Compute the r.m.s. value of $v$ over the interval $0 \\le t \\le \\frac{\\pi}{\\omega}$.",
+          "displayMath": null,
+          "marks": "[4]",
+          "clo": "CO-3 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3.",
+          "subNum": "(c)",
+          "text": "The electrostatic potential on all parts of a conducting circular disc of radius r is given by the equation: \nNow, compute the electrostatic potential.",
+          "displayMath": "V(R) = 2\\pi\\sigma \\int_0^9 \\frac{R}{\\sqrt{R^2+r^2}} \\, dR.",
+          "marks": "[4]",
+          "clo": "CO-3 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4.",
+          "subNum": "(a)",
+          "text": "Solve the definite integral $\\int_0^\\infty x^{\\frac{7}{2}} e^{-x} dx$.",
+          "displayMath": null,
+          "marks": "[2]",
+          "clo": "CO-2 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4.",
+          "subNum": "(b)",
+          "text": "Construct the solution of the definite integral $\\int_0^{\\pi/2} \\sin^p \\theta \\cos^q \\theta \\, d\\theta$ in terms of the Gamma function.",
+          "displayMath": null,
+          "marks": "[4]",
+          "clo": "CO-2 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4.",
+          "subNum": "(c)",
+          "text": "Solve the definite integral $\\int_0^1 x^3 (1 - x^2)^{\\frac{5}{2}} dx$.",
+          "displayMath": null,
+          "marks": "[2]",
+          "clo": "CO-2 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

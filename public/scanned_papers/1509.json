@@ -1,0 +1,72 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": "Department of CSE",
+    "examTitle": "Quiz: 01",
+    "courseCode": "MAT211",
+    "courseTitle": "Engineering Mathematics",
+    "sectionsAndTeachers": "Section: 65_B",
+    "time": "30 Mins",
+    "marks": null,
+    "answerAll": null,
+    "instructions": "set: B"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "01.",
+          "subNum": null,
+          "text": "Give the answer (with explanation) to the following questions",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "01.",
+          "subNum": "a",
+          "text": "Mention the order and degree of $(\\frac{dy}{dx})^3 = \\sqrt[5]{(\\frac{d^3y}{dy^3})^4 + y}$",
+          "displayMath": "(\\frac{dy}{dx})^3 = \\sqrt[5]{(\\frac{d^3y}{dy^3})^4 + y}",
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "01.",
+          "subNum": "b",
+          "text": "Write down the conditions of non-Linear equation with example",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "02.",
+          "subNum": null,
+          "text": "Find the differential equation of the solution $xy = Ae^{2x} + Be^{-2x} + x^2$",
+          "displayMath": "xy = Ae^{2x} + Be^{-2x} + x^2",
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "03.",
+          "subNum": null,
+          "text": "Solve the equation $\\frac{dy}{dx} = \\frac{xy+3x-y-3}{xy-2x+4y-8}$",
+          "displayMath": "\\frac{dy}{dx} = \\frac{xy+3x-y-3}{xy-2x+4y-8}",
+          "marks": "6",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

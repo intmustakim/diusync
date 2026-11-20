@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Midterm Examination Fall 2026",
+    "courseCode": "0512-2203",
+    "courseTitle": "Plant Physiology",
+    "sectionsAndTeachers": "Level and Term: L2, T2; Section: 252 (A+B); Course Teacher Initials: AR",
+    "time": "1 Hour 30 Minutes",
+    "marks": "25",
+    "answerAll": "Answer the Following Questions:",
+    "instructions": "The figures in the right margin indicate the full marks and corresponding course outcomes."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define diffusion and list the factors affecting the rate of diffusion.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO3, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Differentiate between diffusion and osmosis.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO3, PLO1, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Explain water absorption in plants and describe the significance of water transport in plant growth and physiological activities.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO3, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Distinguish between active and passive transport.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO3, PLO1, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Define guttation. Illustrate the structure of a hydathode with a properly labeled diagram and relate its structural components to the process of guttation.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO3, PLO1, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "What is transpiration? Classify transpiration based on its site of occurrence and describe each type with a suitable example.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO3, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "What is essential element of plants? Mention the criteria of essentiality. Classify essential elements with examples.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO3, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Evaluate Lundegårdh's theory of active mineral absorption in terms of its proposed mechanism and explanatory significance.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO3, PLO2, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Identify the products of the light-dependent reactions of photosynthesis and illustrate the sequence of reactions in the Calvin cycle using a flow diagram.",
+          "displayMath": null,
+          "marks": "3.0",
+          "clo": "CLO1, PLO2, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Construct a flow diagram showing how C4 plants assimilate $CO_2$ to produce carbohydrate.",
+          "displayMath": null,
+          "marks": "2.0",
+          "clo": "CLO1, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

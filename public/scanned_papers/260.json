@@ -1,0 +1,67 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final term Examination, Spring 2026",
+    "courseCode": "ENG 101",
+    "courseTitle": "Basic Functional English and English Spoken",
+    "sectionsAndTeachers": "Level: 1 Term: 1 Batch: 71",
+    "time": "02:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Identify the misspelled words and Subject-Verb Agreement errors in the passage below and record only the correct versions on your answer sheet.\n\nDuring the mid-semester break, the planning commitee arranged a short orientation to help first-year students adjust to university life. The session included an introducton to essential campus services and a discussion on academic integirty. Several participants appreciated the clear explaination, but the lack of proper announcments caused confusion about the venue and timing. Although the organizers worked hard, a few students reported that some instructions were inconsistant across different groups.\n\nThe panel of speakers, together with the program coordinator, were giving final suggestions at the end of the event. Neither the mentors nor the new students was aware of the updated schedule posted online. A series of unexpected changes have affected the flow of the program. Every student in the two groups were asked to submit their feedback by Friday. In addition, the summary notes, along with the attendance list, are being reviewed to ensure accuracy.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Produce English translations of the following sentences.\n1. নিয়মিত অনুশীলন করলে কথাবার্তায় সাবলীলতা বাড়ে।\n2. বিশ্ববিদ্যালয়ে সময়মতো ক্লাসে উপস্থিত থাকা খুব গুরুত্বপূর্ণ।\n3. একটি ভুল সিদ্ধান্ত অনেক বড় সমস্যার সৃষ্টি করতে পারে।\n4. আমরা যদি একসাথে কাজ করি, তাহলে লক্ষ্য অর্জন সহজ হবে।\n5. আজকের আলোচনায় নতুন ধারণা অনেক কিছু শেখায়।\n6. শিক্ষক বলেছিলেন যে প্রশ্নগুলো মনোযোগ দিয়ে পড়তে হবে।\n7. প্রযুক্তি দ্রুত বদলাচ্ছে, তাই আমাদেরও আপডেট থাকতে হবে।\n8. সে ক্লাসে কথা কম বললেও কাজ ঠিকমতো শেষ করে।\n9. তুমি কি কখনো লক্ষ্য করেছো চাপের সময় মানুষ কীভাবে বদলে যায়?\n10. ভালো নেতৃত্ব গড়ে তুলতে আত্মনিয়ন্ত্রণ দরকার।\n11. বৃষ্টির কারণে আমরা পরিকল্পনা পরিবর্তন করেছি।\n12. নিজের ভুল স্বীকার করা সাহসের কাজ।\n13. সময় নষ্ট করলে পরে আফসোস করতে হয়।\n14. একটি স্পষ্ট লক্ষ্য থাকলে পরিশ্রমের ফল পাওয়া যায়।\n15. অন্যদের মতামত সম্মান করলে সম্পর্ক ভালো থাকে।",
+          "displayMath": null,
+          "marks": "15",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Apply the right forms of verbs.\nLast month, our class (a) __________ (decide) to organize a small charity event for a local community centre. At first, we (b) __________ (not know) how much planning it would require. The teacher (c) __________ (suggest) that we create a schedule and assign tasks. By the time we (d) __________ (finish) the first meeting, everyone (e) __________ (take) responsibility for a specific role.\n\nOn the event day, we (f) __________ (arrive) early because we (g) __________ (want) to set up the tables before guests came. While some students (h) __________ (decorate) the hall, others (i) __________ (manage) registrations at the entrance. In the end, we felt proud because the event (j) __________ (raise) enough funds to support the centre's weekend program.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Develop a well-structured paragraph on the topic \"The Importance of Time Management for University Students.\" Word Count: Minimum 150",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

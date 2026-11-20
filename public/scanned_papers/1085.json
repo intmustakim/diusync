@@ -1,0 +1,57 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": "Department of Computing and Information System",
+    "examTitle": "Quiz Examination: Fall Semester 2023",
+    "courseCode": "CIS 133",
+    "courseTitle": "Web Development Essential",
+    "sectionsAndTeachers": null,
+    "time": null,
+    "marks": null,
+    "answerAll": "(Complete all task)",
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Design a calendar using HTML and CSS",
+          "displayMath": null,
+          "marks": "15",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "A calendar for December 2022 with a purple header row for days of the week and a red highlighted cell for the 16th."
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Create an HTML form by using HTML and CSS.",
+          "displayMath": null,
+          "marks": "15",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "A registration form with fields for Name, Email, Set Password, Confirm Password, and a Create button."
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Design the following output using HTML and CSS",
+          "displayMath": null,
+          "marks": "10",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "A dotted line inside a red rounded rectangular border."
+        }
+      ]
+    }
+  ]
+}

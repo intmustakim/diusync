@@ -1,0 +1,142 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Nutrition and Food Engineering",
+    "examTitle": "Midterm Examination - Fall 2026",
+    "courseCode": "0521-3205",
+    "courseTitle": "Environmental Food Technology",
+    "sectionsAndTeachers": "Level and Term: L-3, T-3, Section: 241 All, Course Teacher Initials: MSI, MSZ & SKP",
+    "time": "1 hour 30 minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": "Maintaining the order of the questions is highly encouraged."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "What are the major sources of dissolved oxygen in natural water bodies?",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CLO1, PLO7, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Does a rice mill primarily cause local or global air pollution? Justify your answer with examples.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO7, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Why is \"re-use\" preferred over \"recycling\" in the Pollution Prevention Hierarchy? Explain its environmental and economic benefits.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO7, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Identify one classical air pollutant and state one of its major sources.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CLO1, PLO7, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "A water body becomes covered with dense aquatic plants and algae due to increased nutrient inflow. Relate this process and summarize how it can affect the aquatic ecosystem.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO7, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Apply two strategies from an Air Quality Management Plan to reduce air pollution in an urban area.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO7, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "A glass greenhouse allows solar radiation to enter but restricts the escape of heat. Outline the mechanism of greenhouse effect on earth.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO7, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Analyze how the elevated greenhouse effect may affect food security in Bangladesh.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO7, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Explain the soda-lime treatment method for removing both temporary and permanent hardness of water, with appropriate chemical reactions.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2, PLO7, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Discuss the working principle of electrodialysis in water treatment and its practical applications.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2, PLO7, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Design a flow diagram of a biological Effluent Treatment Plant (ETP), showing the major treatment stages in sequence.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2, PLO7, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Compare the limitations of biological and physicochemical effluent treatment of wastewater.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2, PLO7, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Final Examination Summer 2025",
+    "courseCode": "GEB 0512-1101",
+    "courseTitle": "Introduction to Genetic Engineering and Biotechnology",
+    "sectionsAndTeachers": "Level and Term: L-1, T-1, Section: 252 (A+B), Course Teacher Initial: KMH",
+    "time": "02 Hours",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": "Splitting any answer is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Discuss the advantages of transgenic organisms and describe the process of producing transgenic organisms.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO3, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Discuss in brief the key areas of biotechnology in medicine.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO1, PLO2, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Elaborate the production of somatotropin using recombinant DNA technology.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO2, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "How is somatostatin biosynthesized and processed?",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO3, PLO2, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Explain the methods used for the production of human interferon using recombinant DNA technology.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO1, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Classify vaccines and describe them.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO4, PLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Provide the examples of biotechnology-based chemicals and explain the methods of their production.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO3, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Explain the concept of protein regulation.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO3, PLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Enlist the major types of blood products and explain the regulatory and ethical considerations of their production.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3, PLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Elaborate the steps involved in the production of blood products.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO3, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

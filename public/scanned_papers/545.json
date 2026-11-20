@@ -1,0 +1,127 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computing and Information System",
+    "examTitle": "Final Examination, Spring-2026",
+    "courseCode": "ACC213",
+    "courseTitle": "Accounting",
+    "sectionsAndTeachers": "Teacher's Initial: MJA Level: 2 Term: 1",
+    "time": "2hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Falske Computer Timeshare Company entered into the following transactions during May 2025.\n1. Falske invested $29,000 in the business.\n2. Purchased computers for $20,000 from Digital Equipment on account.\n3. Paid $4,000 cash for May rent on storage space.\n4. Received $17,000 cash from customers for contracts billed in April.\n5. Performed computer services for Viking Construction Company for $4,000 cash.\n6. Paid $11,000 cash for electricity bill in May.\n7. Paid Digital Equipment for the computers purchased in (1) above.\n8. Incurred advertising expense for May of $1,200 on account.\nPrepare journal entries for the above-mentioned transactions.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CO1, L2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "The ledger of Passehl Rental Agency on March 31 of the current year includes the selected accounts, shown below, before adjusting entries have been prepared.\n\n| Details | Debit | Credit |\n| :--- | :--- | :--- |\n| Prepaid Insurance | 3,600 | |\n| Supplies | 6,800 | |\n| Equipment | 25,000 | |\n| Accumulated Depreciation—Equipment | | 8,400 |\n| Notes Payable | | 20,000 |\n| Unearned Rent Revenue | | 10,200 |\n| Rent Revenue | | 60,000 |\n| Interest Expense | 0 | |\n| Salaries and Wages Expense | 14,000 | |\n\n1. The equipment depreciates $400 per month.\n2. 30% unearned rent revenue was earned during the quarter.\n3. Interest of $500 is accrued on the notes payable.\n4. Supplies on hand total $1000.\n5. Insurance expires at the rate of $300 per month.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Table of ledger accounts"
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Prepare adjusting journal entries for the above-mentioned transactions.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO: 2 Level: 4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Prepare suitable ledger accounts for the adjusted accounts.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CLO: 2 Level: 4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "VICTORIA LEE COMPANY\nAdjusted Trial Balance\nFor the Month Ended June 30, 2025\n\n| Details | Debit | Credit |\n| :--- | :--- | :--- |\n| Cash | $3,700 | |\n| Accounts Receivable | 4,000 | |\n| Supplies | 500 | |\n| Accounts Payable | | $1,400 |\n| Unearned Service Revenue | | 1,500 |\n| Owner's Capital | | 5,700 |\n| Owner's Drawings | 600 | |\n| Interest Expense | 0 | |\n| Salaries and Wages Expense | 1,200 | |\n| Service Revenue | | 4500 |\n| Miscellaneous Expense | 1800 | |\n| Supplies Expense | 1800 | |\n| Salaries and Wages Payable | | 500 |\n| | $13,600 | $13,600 |",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Adjusted Trial Balance table"
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Prepare closing entries.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO: 2 Level: 4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Prepare a post-closing trial balance.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO: 2 Level: 4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Presented below is information for Kaila Company for the month of March 2025.\n\n| | |\n| :--- | :--- |\n| Cost of goods sold | $215,000 |\n| Rent expense | $30,000 |\n| Freight-out | 7,000 |\n| Sales discounts | 8,000 |\n| Insurance expense | 6,000 |\n| Sales returns and allowances | 13,000 |\n| Salaries and wages expense | 58,000 |\n| Sales revenue | 380,000 |\n| Other expenses and losses | 2000 |",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Financial data table"
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Prepare a multiple-step income statement.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO: 3 Level: 5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Calculate the gross profit rate.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO: 3 Level: 5",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

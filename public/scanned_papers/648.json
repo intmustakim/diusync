@@ -1,0 +1,42 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Basic Microbiology Lab Final, Spring 2026",
+    "courseCode": "0512-1204",
+    "courseTitle": "Genetic Engineering and Biotechnology",
+    "sectionsAndTeachers": null,
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Write down the procedure of spread plate technique.",
+          "displayMath": null,
+          "marks": "20",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "You are working in a food safety lab. A local coffee shop is worried their cold brew might have a high bacterial load. You take 1 mL of the coffee and perform a serial dilution.\n\nThe Procedure:\n1. Tube A: You add 1 mL of the coffee to 9 mL of sterile saline.\n2. Tube B: You take 1 mL from Tube A and add it to 9 mL of sterile saline.\n3. Tube C: You take 1 mL from Tube B and add it to 9 mL of sterile saline.\n4. Plating: You take 0.1 mL from Tube C and spread it onto a nutrient agar plate.\n\nThe Results:\nAfter 24 hours of incubation at 37°C, you count 142 colonies on the plate.\n\nThe Problem:\nCalculate the number of CFU per mL (CFU/mL) in the original cold brew sample.",
+          "displayMath": null,
+          "marks": "20",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

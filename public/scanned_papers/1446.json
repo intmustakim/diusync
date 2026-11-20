@@ -1,0 +1,62 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": null,
+    "examTitle": "Quiz-1",
+    "courseCode": "CSE316",
+    "courseTitle": "Artificial Intelligence",
+    "sectionsAndTeachers": null,
+    "time": "30 minutes",
+    "marks": null,
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "A logistics company is planning to deploy autonomous drones for package delivery across an urban area. The drones must handle weather conditions, avoid obstacles, and maintain delivery efficiency. Describe each PEAS component based on this scenario.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Apply the Uniform-Cost Search (UCS) algorithm to determine the least-cost route in the weighted graph. Demonstrate how UCS expands nodes step-by-step. Conclude by stating the cheapest path from A to E with its total cost.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "A weighted graph with nodes A, B, C, D, E. Edges: A-B (5), A-C (2), A-D (6), B-D (4), C-D (1), C-E (4), D-E (2)."
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Referring to the graph and search context in Question 2, design and justify a condition where Iterative Deepening Search (IDS) would be more efficient than Breadth-First Search (BFS).",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Based on the same search environment as Question 2, examine how the branching factor (b) and goal depth (d) affect the time and space complexity of BFS, DFS, and Iterative Deepening Search (IDS) algorithms.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

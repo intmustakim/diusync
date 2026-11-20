@@ -1,0 +1,92 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Mid Examination, Summer 2026",
+    "courseCode": "CSE212",
+    "courseTitle": "Discrete Mathematics",
+    "sectionsAndTeachers": "Level: 2 Term: 1 Batch: 69",
+    "time": "01:30 Hrs",
+    "marks": "25",
+    "answerAll": "Answer ALL the Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Apply the laws of logical equivalences to prove whether the following statements are equivalent or not.",
+          "displayMath": "[p \\wedge (\\neg p \\rightarrow q)] \\vee [\\neg(p \\vee q) \\wedge (r \\vee p)] \\vee \\neg(p \\vee \\neg q) \\equiv p \\vee q \\vee r",
+          "marks": "5",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Apply the rules of inference to prove whether the argument is valid or not.\n\nIf Brazil defeats Argentina, then Brazil reaches the World Cup final. If Brazil reaches the World Cup final, then either Brazil's attack is strong or its midfield is dominant. If Brazil's attack is strong, then Brazil's coach receives a contract extension. If Brazil's midfield is dominant, then Brazil signs a new star playmaker. Neither Brazil's coach did receive a contract extension, nor did Brazil sign a new star playmaker. Therefore, Brazil did not defeat Argentina.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Change the following conditional statement into its converse, inverse and contrapositive form.\n\"If you have a Fan ID and you buy a match ticket, then you can enter the World Cup stadium.\"",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Express the following statement in formal logic using predicates and quantifiers.\n\"Every even integer greater than 2 can be expressed as the sum of two prime integers.\"",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "During the annual Classic Comedy Festival at the University of Florida, the Department of Film Studies discovered that a large number of participants admired more than one Stooge. While 51 participants expressed admiration for Moe, 49 admired Larry, and 60 favored Curly, many of them shared their admiration across different combinations. Specifically, 34 participants admired both Moe and Larry, 32 admired both Larry and Curly, and 36 admired both Moe and Curly. Furthermore, 24 enthusiastic fans admired all three comedians. Interestingly, only one participant stated that they did not admire any of the Three Stooges.\n\nCalculate the following from the information given above.\ni. How many admire Curly, but not Larry nor Moe?\nii. How many admire exactly one of the Stooges?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "If $|A| = n$, then find the cardinality of $|P(P(P(A)))| - |P(P(A) \\times P(A))|$",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Consider the function $f: \\mathbb{N} \\rightarrow \\mathbb{R}$ defined by $f(x) = x^2 - 4$\nDetermine if the function $f$ is invertible. Also, find out the inverse function $f^{-1}(x)$ if it exists.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

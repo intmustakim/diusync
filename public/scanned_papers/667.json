@@ -1,0 +1,132 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health & Life Sciences",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Midterm Examination, Spring 2025",
+    "courseCode": "0812-1203",
+    "courseTitle": "Horticulture-I (Fundamentals of Horticulture)",
+    "sectionsAndTeachers": "Section: A & B, Teacher's Initial: DMM, Level-Term: L1 T1",
+    "time": "1 Hr 30 minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": "\"Split answering is strictly prohibited\""
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define horticulture.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CLO1, PLO1 C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "List the main branches of horticulture.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO1 C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Analyze the importance of horticulture in the context of variability of produces.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO1 C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Classify the fruits based on the morphology.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2, PLO2 C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Analyze dry fruits and categorize them into different groups based on their botanical characters. Show specific examples for each category you mentioned by citing specific fruit examples within each category.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2, PLO2 C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Explain dehiscent and indehiscent fruits.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2, PLO2 C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Categorize and develop a chart of dehiscent fruits with examples.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2, PLO2 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Choose the key factors to consider when selecting a site for establishing an orchard.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO3, PLO2 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "List down the planting systems of orchard. Identify a suitable planting system for a specific fruit crop, justifying your choice based on the crop's characteristics and site conditions.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3, PLO2 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Explain the importance of orchard floor management.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO3, PLO2 C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Identify the key components of soil management practices. Explain any two of its components.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3, PLO2 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Spring 2025",
+    "courseCode": "SE 532",
+    "courseTitle": "Introduction to Robotics",
+    "sectionsAndTeachers": "MTE(41-A,B,C,K,L), HI(41-D,E,F,M,N), MBM(41-G,H,I,J)",
+    "time": "1 Hour 30 Mins",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "A hospital has deployed an advanced humanoid robot to assist doctors and nurses with patient care. One day, the robot is ordered by a doctor to administer a high-dose medication to a critically ill patient. However, the robot's sensors detect that the dosage exceeds the safe limit, potentially harming the patient. Meanwhile, the patient is unconscious and unable to consent, and delaying the treatment could be life-threatening.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Give the definition of- Sensor, Repeatability, Offset Error, Resolution, Curie-Weiss Law.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Based on Isaac Asimov's Three Laws of Robotics, discuss how the robot should respond to this situation. Discuss any ethical dilemmas that arise and how they might be addressed in real-world robotic systems.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "What is the difference between proprioceptive and exteroceptive sensors in robotics? Review some proprioceptive and exteroceptive sensors that can be used to build the above mentioned robot.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "A team of engineers is developing an autonomous agricultural robot to assist in farming operations. The robot must navigate the field, detect obstacles, adapt to weather conditions, and perform precise mechanical tasks.\n• While moving through the field, the robot must detect nearby objects such as rocks or other equipment to avoid collisions.\n• If the weather suddenly changes, the robot needs to determine whether it is raining and decide whether to continue working or return to a sheltered area.\n• The robot moves across the field using wheels.\n• A robotic arm is installed on the robot to perform precise farming tasks, such as adjusting irrigation nozzles and planting seeds.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "With proper justification, determine the name of the required sensors and motors for this agricultural robot.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Draw the necessary circuit diagram and write the code required to take and visualize the input for the sensor(s).",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Determine the appropriate motor for driving a robot's wheels and another for controlling a robotic arm that requires precise movement. Justify your choices and demonstrate their respective control mechanisms.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

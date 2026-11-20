@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Final Examination Spring 2026",
+    "courseCode": "0512-2101",
+    "courseTitle": "Molecular Biology",
+    "sectionsAndTeachers": "Level and Term: L2, T1; Section: 251 (A+B); Course Teacher Initials: SBN & AR",
+    "time": "2 hours",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "What is ribosome? Describe the various components of ribosome.",
+          "displayMath": null,
+          "marks": "3.0",
+          "clo": "CLO1, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Briefly describe the various steps of translation.",
+          "displayMath": null,
+          "marks": "5.0",
+          "clo": "CLO2, PLO1, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Describe the mutations resulting from tautomeric shift.",
+          "displayMath": null,
+          "marks": "4.5",
+          "clo": "CLO1, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Discuss the molecular mechanism of frameshift mutation.",
+          "displayMath": null,
+          "marks": "3.5",
+          "clo": "CLO1, PLO1, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Define base analog. Describe the mutation occurred by 5-brouracil.",
+          "displayMath": null,
+          "marks": "3.5",
+          "clo": "CLO2, PLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "What is DNA repair system? Explain the photoreactivation process of DNA repair.",
+          "displayMath": null,
+          "marks": "4.5",
+          "clo": "CLO1, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Diagrammatically show the controlling points of gene regulation.",
+          "displayMath": null,
+          "marks": "3.5",
+          "clo": "CLO1, PLO1, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Describe the structure and mechanism of Lac operon in bacteria.",
+          "displayMath": null,
+          "marks": "4.5",
+          "clo": "CLO2, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "What is organelle genome? Write the structural features of mtDNA.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO1, PLO1, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Describe dual control of organelles functions with diagram.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO1, PLO1, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

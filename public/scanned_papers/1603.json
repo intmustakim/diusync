@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Information Technology & Management",
+    "examTitle": "Mid-Term Examination, Spring 2026",
+    "courseCode": "ITM 202",
+    "courseTitle": "Business Communication",
+    "sectionsAndTeachers": "Sections: A Teacher's Initial : DEH",
+    "time": "1 Hr 30 mins",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define Business Communication and explain why the \"You-Attitude\" is considered a core principle for winning reader cooperation",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO-1 L-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Differentiate between Direct and Tentative language. Provide one business-related example for each style",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO-1 L-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Compare Oral Communication and Written Communication based on their advantages and limitations in a professional setting.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO-1 L-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Define Non-verbal communication (Body Language)? Briefly explain how non-verbal cues like \"eye contact\" and \"posture\" influence the effectiveness of a presentation.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO-1 L-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "A report is often described as a \"Communication with a Purpose.\" Differentiate between a Business Report and a subjective Essay",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO-3 L-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Identify the primary objectives of a report and list at least four essential elements that constitute the \"front matter\" of a full formal report",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO-3 L-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "In the context of Effective Presentations, explain the importance of Audience Analysis. What three questions should a presenter ask to understand their audience's needs?",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO-2 L-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Discuss the \"Rules of Design\" for visual aids. Why is it recommended to put only one main point per slide and limit the number of lines?",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO-2 L-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Describe the three Ego States (Parent, Adult, and Child) in Transactional Analysis. How does identifying these states help in managing business conversations?",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO-2 L-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Define Conversation Control? Differentiate between Parallel Conversation and Sequential Conversation in a meeting environment.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO-2 L-1",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

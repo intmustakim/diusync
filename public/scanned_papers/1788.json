@@ -1,0 +1,92 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Information Technology & Management",
+    "examTitle": "Final Examination, Spring 2025",
+    "courseCode": "ITM203",
+    "courseTitle": "Social Media Marketing",
+    "sectionsAndTeachers": "Sections & Teachers: All",
+    "time": "1:30 Hrs",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Explore the benefits of creating a LinkedIn profile for career opportunities.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Could you Describe LinkedIn connections and outline their different types?",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Distinguish between the features of Google Search Ads and Display Ads.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Discover how a Google Business Profile can help local businesses grow.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Explain Google business Profile.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-Level-5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Outline the fundamental steps for setting up Google business profile",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-Level-5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Identify the various platforms supported by Google Ads Manager for ad placement.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-Level-5",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

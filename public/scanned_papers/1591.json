@@ -1,0 +1,87 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Midterm Examination, Summer-2026",
+    "courseCode": "0713-111",
+    "courseTitle": "Electrical Circuits I",
+    "sectionsAndTeachers": "Section: A, B, C, D, E, F | Level-Term: L1-T1 | Teachers' Initial: MRK, KAH",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": "Answer all questions below.",
+    "instructions": "The second right most column indicates the course outcomes (COs) with respective Bloom's level and the right column indicates the allocated marks."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Describe Kirchhoff's Laws for linear electrical circuit analysis.",
+          "displayMath": null,
+          "marks": "02",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Calculate the power supplied or absorbed by each element in Fig. 1.",
+          "displayMath": null,
+          "marks": "02",
+          "clo": "CO1",
+          "hasFigure": true,
+          "figureDescription": "Circuit diagram containing a 20V source, a 12V source, a 6A current source, and a 0.2I dependent current source."
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Calculate the equivalent resistance $R_{ab}$ at terminals a-b in Fig. 2.",
+          "displayMath": null,
+          "marks": "03",
+          "clo": "CO1",
+          "hasFigure": true,
+          "figureDescription": "Resistive network with 10Ω, 80Ω, 60Ω, 20Ω, and 30Ω resistors."
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Calculate $I_0$ for the circuit of Fig. 3 using $\\Delta$-Y method.",
+          "displayMath": null,
+          "marks": "06",
+          "clo": "CO2",
+          "hasFigure": true,
+          "figureDescription": "Bridge circuit with a 24V source and resistors: 20Ω, 60Ω, 40Ω, 10Ω, 50Ω, 20Ω."
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Find $v$ and $i$ in the circuit of Fig. 4 using nodal analysis.",
+          "displayMath": null,
+          "marks": "06",
+          "clo": "CO2",
+          "hasFigure": true,
+          "figureDescription": "Circuit with 21V source, 4Ω, 3Ω, 2Ω, 6Ω resistors and a 9V source."
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Determine $i_1$, $i_2$ and $i_3$ in Fig. 5 using mesh analysis.",
+          "displayMath": null,
+          "marks": "06",
+          "clo": "CO2",
+          "hasFigure": true,
+          "figureDescription": "Circuit with 6V source, 3A current source, and resistors: 2Ω, 2Ω, 4Ω, 1Ω, 8Ω."
+        }
+      ]
+    }
+  ]
+}

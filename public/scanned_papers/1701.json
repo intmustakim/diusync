@@ -1,0 +1,112 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Not specified",
+    "department": "Not specified",
+    "examTitle": "Class Test: 1",
+    "courseCode": "CSE 227",
+    "courseTitle": "System Analysis and Design",
+    "sectionsAndTeachers": "Section: 68 A",
+    "time": "1 Hr",
+    "marks": "15",
+    "answerAll": "Part A",
+    "instructions": "Set: B"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "A department reviews whether its teaching methods, course content, and assessment activities collectively support the stated COs. Which OBE principle is being applied?\nA. Student-centered learning\nB. Evidence-based assessment\nC. Alignment\nD. Continuous Quality Improvement",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Which situation most clearly demonstrates A3: Innovation within Complex Engineering Activities?\nA. Using the same documented procedure repeatedly\nB. Following laboratory instructions without modification\nC. Developing or applying a novel approach to address an engineering problem\nD. Recording the attendance of project team members",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "A software engineering project requires students to work with incomplete information, identify conflicting requirements from different stakeholders, and make engineering decisions rather than simply applying a predefined procedure. Which CEP attributes are particularly relevant?\nA. P1, P2, and P6\nB. A1, A2, and A3\nC. P4 and P5 only\nD. A4 and A5 only",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "A course instructor defines COs using verbs such as understand, know, and learn, but finds it difficult to measure whether students have achieved them. Which characteristic of effective COs is most directly missing?\nA. Alignment with the department's vision\nB. Use of observable and assessable actions\nC. Inclusion of all course topics\nD. Connection with student attendance",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "A department wants to determine whether a program's graduates have achieved the competencies expected by the time they complete the program. It then uses course-level evidence to support this evaluation. Which sequence best represents the relationship among the outcomes?\nA. CO → PO\nB. PO → CO → PEO\nC. PEO → CO → Vision\nD. CO → PEO → PO",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Part B",
+          "subNum": null,
+          "text": "Read the scenario carefully and answer the following questions:\nMediCare Plus Ltd. plans to develop a Hospital Information Management System (HIMS) to integrate major hospital activities. The proposed system will support patient registration, appointment management, electronic health records, laboratory services, pharmacy information, billing, and reporting. Doctors and nurses will access patient information to support clinical decision-making, while hospital administrators will use the system for operational monitoring and resource management. Regulatory authorities may access summarized data for healthcare quality monitoring and policy planning. The project involves several stakeholders, including patients, doctors, nurses, hospital administrators, IT personnel, laboratory staff, and regulatory authorities. The System Analyst must understand the needs of these stakeholders and translate them into appropriate system requirements and solutions.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Explain the major roles and responsibilities of a System Analyst in developing the HIMS. Discuss at least three roles and provide a suitable example for each based on the scenario.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Describe the major phases of the System Development Life Cycle (SDLC). Explain how each phase can be applied to the development of the HIMS, from identifying the hospital's needs to system implementation and maintenance.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Identify and explain three types of information that the System Analyst needs to collect before designing the HIMS. Give one relevant example of each type of information from the scenario.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

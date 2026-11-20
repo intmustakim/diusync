@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Midterm Examination Summer 2026",
+    "courseCode": "0611-1209",
+    "courseTitle": "Computer Fundamentals and Computational Biology",
+    "sectionsAndTeachers": "Level and Term: L-1, T-2, Section: 261 A, Course Teacher Initials: MAR",
+    "time": "1 Hour 30 Minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define input and output devices.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Explain computer components with examples.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO4, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Name two types of computer languages with examples.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO2, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Analyze why software is important to run a computer and how software are co-dependent.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO4, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Distinguish the ethical dimension and security dimension of software development.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Explain how application software assists a user.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO9, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Explain storage devices and internal components with examples.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Compare application software and system software.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO, PLO4, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Name two Microsoft software used in education and business with examples",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO3, PLO10, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Explain how you will compose a text in Microsoft Word while using some shortcuts.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3, PLO10, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

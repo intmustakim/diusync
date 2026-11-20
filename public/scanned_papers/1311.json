@@ -1,0 +1,72 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Agriculture Science",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Midterm Examination, Semester: Summer 2026",
+    "courseCode": "0811 2101",
+    "courseTitle": "Principles of Weed Science",
+    "sectionsAndTeachers": "Level & Term: L-2, T-1, Section: All, Course Teacher: DMH, UHH",
+    "time": "1 hr and 30 minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": "Split answering is not allowed"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Write shortnote on the following terms\na. Wind dispersal of weed\nb. Endozoochory\nc. Weed misutilization\nd. Exotic weed\ne. Poisionous weed",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "PLO1,CLO1,C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Classify weeds based on morphology. Provide examples with scientific names.",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "PLO1,CLO1,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "a. Define weed. What are the characteristics of weed?\nb. Describe two harmful effects of invasive weeds on human health and crop yield.?",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "PLO2,CLO4,C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "How propagation methods make the weeds pernicious? Descrive the factor of weeds persistence.",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "PLO3,CLO3,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "If the weed seeds are similar in size to the crop seeds, what specific type of dispersal is this, and how can the farmer prevent this in the future?",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "PLO2,CLO5,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

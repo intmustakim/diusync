@@ -1,0 +1,142 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Agricultural Science",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Final Examination, Summer-2026",
+    "courseCode": "0816-1207",
+    "courseTitle": "Agricultural Extension -I (Fundamentals of Agricultural Extension Education)",
+    "sectionsAndTeachers": "Section: 253 All, Level: 1-Term: 3, Teacher's Initial: DSA, MRR",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": "Split answering is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Analyze the advantages and limitations of individual and mass contact teaching methods.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO3 CLO3 C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "List down the factors to be considered in selecting appropriate teaching aids.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO3 CLO3 C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Differentiate between teaching method and teaching aids.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO1 CLO3 C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Define leader and leadership.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "PLO1 CLO3 C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Demonstrate common leadership functions in agricultural extension work.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO3 CLO3 C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Classify teaching methods according to use and structure.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO5 CLO4 C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Name different types of teaching aids and provide examples of them.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO5 CLO4 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "How can you select local leaders for extension work?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO4 CLO4 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Organize a schematic diagram of Maslow's Need Theory with implication in agricultural extension work.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO4 CLO4 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Explain motivation. Show the components of a 'Motivation Cycle'?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "PLO6 CLO5 C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Evaluate the factors that governs the motivation of the extension workers towards diffusion of technology.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO6 CLO5 C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "c",
+          "text": "Discuss the ways of motivating farmers for adopting innovations.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO6 CLO5 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

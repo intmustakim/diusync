@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Mid Examination, Summer 2025",
+    "courseCode": "CSE215",
+    "courseTitle": "Electronic Devices and Circuits",
+    "sectionsAndTeachers": "Level: 2 Term: 2 Batch: 66",
+    "time": "1.50 Hrs",
+    "marks": "25",
+    "answerAll": "Answer all the following questions",
+    "instructions": "[All portions of each question must be answered sequentially]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define hole current.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Recall collector-base current with emitter open ($I_{CBO}$).",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Name the components required to convert pulsating DC into pure DC.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "Recall the input and output characteristics of common base connection.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "e",
+          "text": "Define a clipper circuit and a clamper circuit with respect to their function.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Show by deriving the relevant expressions that the ripple factor in half-wave rectification exceeds that of full-wave rectification by approximately 2.5 times.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Explain the formation of potential barrier in a pn junction with necessary figure.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "A transistor is operating in a common-emitter configuration. The collector supply voltage is 12 V, and the voltage drop across the collector resistor $R_C$ (which has a resistance of 1 k$\\Omega$) is 2 V. Given that the transistor's common-base current gain is $\\alpha=0.98$. Solve for:\ni) The collector-emitter voltage $V_{CE}$\nii) The base current $I_B$",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "A Full-Wave rectifier uses two diodes, the internal resistance of each diode may be assumed constant at 20 $\\Omega$. If the peak inverse voltage is 150 V & load resistance is 980 $\\Omega$ then solve it to get the followings:\ni) Mean load current\nii) R.M.S. value of load current",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "Solve for the maximum and minimum values of Zener diode current for the given circuit below. Here, three Zener diodes of 20V are connected in series in Fig.1.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "Circuit diagram showing a variable voltage source (80 V - 120 V), a 5 k$\\Omega$ resistor, three 20 V Zener diodes in series, and a 10 k$\\Omega$ load resistor."
+        }
+      ]
+    }
+  ]
+}

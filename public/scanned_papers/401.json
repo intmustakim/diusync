@@ -1,0 +1,42 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": "Department of Computer Science and Engineering (CSE)",
+    "examTitle": "Quiz 2 Set 1",
+    "courseCode": "ACT327",
+    "courseTitle": "Financial and Managerial Accounting",
+    "sectionsAndTeachers": "Semester: Fall 2025",
+    "time": null,
+    "marks": null,
+    "answerAll": "Answer all the questions (Margins indicate the associated marks with the questions)",
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Critically evaluate the principle that 'debits uniformly signify an increase and credits uniformly signify a decrease across all ledger accounts' within the double-entry bookkeeping system. Provide an illustrative journal entry demonstrating a transaction.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Mr. Jamal is a licensed dentist. During the first month, October, of the service ‘Dentals’ operation, the following events and transactions occurred.\nDate\n1 Invested BDT 20,000 in her business.\n1 Hired a secretary-receptionist at a salary of BDT 700 per week, payable monthly.\n2 Paid office rent for the month, BDT 1,500.\n3 Purchased dental supplies on account from Dazzle Company BDT 4,000.\n10 Performed dental services and billed insurance companies BDT 5,100.\n11 Received BDT 1,000 cash advance from a patient for an implant.\n20 Received BDT 2,100 cash for services performed from Michael Santos.\n30 Paid secretary-receptionist for the month BDT 2,800.\n30 Paid BDT 2,600 to Dazzle for accounts payable due.\nVera uses the following chart of accounts: No. 101 Cash, No. 112 Accounts Receivable, No. 126 Supplies, No. 201 Accounts Payable, No. 209 Unearned Service Revenue, No. 301 Owner’s Capital, No. 400 Service Revenue, No. 726 Salaries and Wages Expense, and No. 729 Rent Expense.\nInstructions:\na. Journalize the transactions.\nb. Post to the ledger accounts (Cash and Accounts Receivable only).\nc. Prepare a trial balance October 31, 2025.",
+          "displayMath": null,
+          "marks": "5+2+2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

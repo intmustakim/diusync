@@ -1,0 +1,167 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science and Engineering",
+    "examTitle": "Midterm Examination, Spring 2023",
+    "courseCode": "STA 221",
+    "courseTitle": "Statistics and Probability",
+    "sectionsAndTeachers": "Level: 2 Term: 2 Batch: 60",
+    "time": "01.5 Hrs",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "The course teacher asked randomly 10 of his students about the best measures of central tendency after delivered his lecture. Among them 70% students provide correct answer. Select variable, population, sample and statistic from the above statement.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Find the difference between qualitative and quantitative variables? Name out different graphs and charts for both variables.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Choose the best measures of dispersion and give an explanation.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "The last investment of randomly selected different software farms was surveyed as following: 25, 12, 13, 39, 23, 27, 86, 50, 65, 67, 89, 90, 145, 120, 23, 27, 34, 290, 36, 40",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a(i)",
+          "text": "Construct Box-plot from the above data.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a(ii)",
+          "text": "Select the outlier if have any.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Develop the shape of the distribution (Skewness) from the above data 2 (a)",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "The mean life time of a sample of 50 light tubes produced by a company is found to be 1100 hours and the population standard deviation is 70 hours. Test the hypothesis at the 5% level of significance that the mean of the tubes produced by the company is 1050 hours. [Tabulated Value=1.96]",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "In a particular department 21, 24, 32, 39, 27, 13, 35, 22, 23 are the number of students in different sections are expert at C++ and 13, 11, 39, 21, 24, 16, 25 are the expert at python. Compare the two programing language according to consistency of the students.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "Formula",
+          "subNum": null,
+          "text": "Measures of Central Tendency",
+          "displayMath": "Mean: A.M = \\bar{x} = \\frac{\\sum x_i}{n}, W.M = \\frac{\\sum w_i x_i}{\\sum w_i}, G.M = \\bar{x} = (\\prod_{i=1}^{n} x_i)^{1/n}, H.M = \\frac{n}{\\sum \\frac{1}{x_i}} \\\\ Median: If \"n\" is odd, M_e = X_{(n+1)/2}; If \"n\" is even, M_e = \\frac{1}{2}(X_{n/2} + X_{n/2+1})",
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Formula",
+          "subNum": null,
+          "text": "Measures of Location",
+          "displayMath": "Quartile, Q_l = \\frac{l(n+1)}{4}, Decile, D_l = \\frac{l(n+1)}{10}, Percentile, P_l = \\frac{l(n+1)}{100} \\\\ You can also use: Q_l = \\frac{ln}{4}, D_l = \\frac{ln}{10}, P_l = \\frac{ln}{100}",
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Formula",
+          "subNum": null,
+          "text": "Measure of Dispersion",
+          "displayMath": "Range = X_{max} - X_{min}, M.D = \\frac{\\sum |x_i - \\bar{x}|}{n}, \\sigma^2 = \\frac{\\sum (x_i - \\mu)^2}{N}, s^2 = \\frac{\\sum (x_i - \\bar{x})^2}{n-1}, C.V_{pop} = \\frac{\\sigma}{\\mu} \\times 100, C.V_{sample} = \\frac{s}{\\bar{x}} \\times 100",
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Formula",
+          "subNum": null,
+          "text": "Hypothesis testing",
+          "displayMath": "Z = \\frac{\\bar{x} - \\mu}{\\sigma / \\sqrt{n}}, t = \\frac{\\bar{x} - \\mu}{s / \\sqrt{n}}",
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Formula",
+          "subNum": null,
+          "text": "Shape of the distribution",
+          "displayMath": "S_k = \\frac{3(\\text{Mean} - \\text{Median})}{\\text{Standard deviation}}, \\beta_2 = \\frac{\\mu_4}{\\mu_2^2}",
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

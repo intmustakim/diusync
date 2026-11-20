@@ -1,0 +1,127 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Spring 2025",
+    "courseCode": "SE 113",
+    "courseTitle": "Introduction to Software Engineering",
+    "sectionsAndTeachers": "Sections & Teachers: A, B, C, D, E, F, G, H, I, J, K, L, M & SS, MKS, NS, KR, LA, SA",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "In a hospital management system, Patients can register by an admin officer and they can also schedule appointments with doctors. Doctors and admin officer manage these appointments and can admit them in hospital. In case of seats are full, the patients may book a seat when admission is not possible. During consultations, doctors update medical records, including diagnosis and treatment details. Both doctors and patients can view diagnosis and treatment records. The system also allows making various reports related to patient history and billing, which can be accessed by doctors and administrators. Patients, and administrators are involved in billing and payment processes. All users, including patients, doctors and administrators, must authenticate themselves through login to access the system securely.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Derive a clear use case diagram from the above scenario with detailing all actors and functions as given.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Produce a description of the use case 'admit patient' with appropriate course of action.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Construct an Activity Diagram for the use case 'admit patient' following UML notation.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Elaborate three levels of functional and two non-functional testing with examples.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Estimate the Cyclomatic complexity of the following flow chart. Verify your answer using Graph matrix theory.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": true,
+          "figureDescription": "A flow chart with nodes 1 through 7 and directed edges."
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Express with proper terminology the various requirement engineering processes.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Consider the following project schedule with activity labels, durations (in weeks), and their respective precedents: \n\n| Activity | Duration (weeks) | Precedents |\n| :--- | :--- | :--- |\n| A | 7 | - |\n| B | 5 | - |\n| C | 3 | A |\n| D | 6 | B |\n| E | 4 | C, D |\n| F | 9 | E |\n| G | 4 | E |\n| H | 3 | F, G |\n| I | 1 | H |\n\nConvert the given table into a Network Diagram and find the critical path showing the earliest start time (ES), earliest finish time (EF), latest start time (LS), latest finish time (LF).",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CLO-3 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Elaborate Software Cost Estimation with categories and the reason of using it.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-3 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "Consider a software project for a hospital management system. The software is designed to manage patient records, appointments, and billing. The Lines of Code (LOC) of major software functions identified are:\n- Patient registration\n- Appointment scheduling\n- Billing and invoicing\n\n| | For patient registration(LOC) | For appointment scheduling(LOC) | For billing and Invoicing(LOC) |\n| :--- | :--- | :--- | :--- |\n| Sopt | 2500 | 4200 | 1800 |\n| Sm | 3500 | 6300 | 2400 |\n| Spess | 5500 | 8400 | 4800 |\n\nIn this software project, the productivity rate is estimated at 4000 lines of code (LOC) per person-month, and the development cost is $6000 per person-month. Compute the following:\ni. Person required per month.\nii. Total cost of the software development.\niii. Cost per LOC.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

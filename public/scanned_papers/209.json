@@ -1,0 +1,42 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Not specified",
+    "department": "Not specified",
+    "examTitle": "Numerical Method (1st Quiz)",
+    "courseCode": "Not specified",
+    "courseTitle": "Numerical Method",
+    "sectionsAndTeachers": "Section: 66_H",
+    "time": "Not specified",
+    "marks": "Not specified",
+    "answerAll": "Not specified",
+    "instructions": "Not specified"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Detect errors (Ea, Er, Ep) with 4 significant digits using $\\sqrt{12}$, $\\sqrt{13}$, $\\sqrt{14}$.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Solve this equation in Bisection method and Newton Raphson method (4 Decimal places)",
+          "displayMath": "X^4 - X - 10 = 0",
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

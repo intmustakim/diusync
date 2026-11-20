@@ -1,0 +1,102 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Information Technology & Management",
+    "examTitle": "Midterm Examination, Fall 26",
+    "courseCode": "STAT 101",
+    "courseTitle": "Introduction to Statistics",
+    "sectionsAndTeachers": "Sections & Teachers: A & TBN",
+    "time": "1:30 Hours",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "An insurance company would like to determine the proportion of all medical doctors who have been involved in one or more malpractice lawsuits. The company selects 500 doctors at random from a professional directory and determines the number of doctors who have been involved in a malpractice lawsuit.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Identify what the six key statistical terms refer to in the following study.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Identify the appropriate level of measurement of the data in the above study. Suggest two possible analysis that can be performed for the observed data.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "The data below shows the number of minutes students spent on reading in a single day:\n10, 12, 15, 10, 18, 22, 5, 20, 25, 18, 10, 22, 15, 35, 12, 20, 18, 25, 15, 10, 22, 35, 12, 18",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Construct a frequency distribution table for the students reading time and create a histogram to display the frequency distribution.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Calculate the mean, median, and mode from the frequency table constructed in 2(a). What percentage of students spent between 15 to 20 minutes on reading?",
+          "displayMath": null,
+          "marks": "8",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "A startup records the daily number of app downloads for two competing mobile apps.\nApp A: 5, 40, 42, 45, 48, 50, 52, 55, 58, 60, 62, 65\nApp B: 14, 17, 20, 25, 28, 32, 35, 40, 45, 48, 52, 100",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Calculate the sample standard deviation and CV for both apps. Which app shows more variability in download behavior? Which app shows more consistency?",
+          "displayMath": null,
+          "marks": "7",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

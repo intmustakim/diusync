@@ -1,0 +1,82 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Mid-term Examination, Spring 2023",
+    "courseCode": "CSE411",
+    "courseTitle": "Computer Architecture and Organization",
+    "sectionsAndTeachers": "Level: 4 Term: 1 Batch: 55",
+    "time": "1 Hour and 30 Minutes",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "The architectural level model is where the specific sub-system blocks are put in place, with accurate connectivity and behavior. This model may be more or less abstract, but correlates directly to hardware to be built with different components such as secondary storage, NAND gate, adder, system bus, counter etc. Now, classify the above components according to their design level with their respective functions.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "What are the differences between human brain and microprocessor. Explain in brief. Also identify the steps required to handle the interrupt service requests by the processor.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Demonstrate the 0-operand and 1-operand instruction sequences for the following operation: $d \\leftarrow a * b + c$. Assume that all data are in registers.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Software compatibility is a characteristic of software components or systems which can operate satisfactorily together on the same computer, or on different computers linked by a computer network. Now, give the structure of that system which introduced this characteristic in evolution of computers.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Suppose, you are a varsity student bearing ID: 1BEFF, as you have got it according to your admission serial number and your school friend has got the next serial number and your college friend has been admitted immediately after your school friend in your university. Now, analyzing the above scenario write your college friends ID number like you have and represent that ID into negative binary number.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Suppose, you have a data to store in computer memory. Now, apply little-endian and big-endian addressing techniques for the following instruction: Store 5892367H, B01F9FH. Here, Hexadecimal Number is 5892367 and Address is B01F9F",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

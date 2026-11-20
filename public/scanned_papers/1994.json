@@ -1,0 +1,141 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Agriculture Sciences",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Midterm Examination-Fall 2026",
+    "courseCode": "0231-111",
+    "courseTitle": "Basic English",
+    "sectionsAndTeachers": "Level and Term: 1-1, Section: A, B, C, D, Course Teacher Initials: AA, BMA",
+    "time": "Total Marks: 25",
+    "marks": "25",
+    "answerAll": "Splitting any answer is strictly prohibited",
+    "instructions": "Interpret the following passage and answer the questions (1x10=10)[PLO3][CLO1][C2]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "Reading",
+          "text": "Interpret the following passage and answer the questions (1x10=10)[PLO3][CLO1][C2]",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CLO1",
+          "hasFigure": true,
+          "figureDescription": "A passage consisting of five paragraphs (A, B, C, D, E) discussing the cultivation of early-maturing Aman rice variety BRRI-75 in Dinajpur."
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "A",
+          "subNum": "1",
+          "text": "BRRI-75 was first tested experimentally in Dinajpur before its cultivation was expanded.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false
+        },
+        {
+          "mainNum": "A",
+          "subNum": "2",
+          "text": "Farmers in Dinajpur have completely replaced conventional Aman varieties with early-maturing varieties.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false
+        },
+        {
+          "mainNum": "A",
+          "subNum": "3",
+          "text": "The passage states that early-maturing Aman varieties require less water than conventional varieties.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false
+        },
+        {
+          "mainNum": "B",
+          "subNum": "4",
+          "text": "BRRI-75 showed __________ results during its experimental cultivation.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false
+        },
+        {
+          "mainNum": "B",
+          "subNum": "5",
+          "text": "The early-maturing varieties generally reach harvesting maturity within __________ days after planting.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false
+        },
+        {
+          "mainNum": "B",
+          "subNum": "6",
+          "text": "Farmers can use the additional time after harvesting Aman to cultivate __________ crops.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false
+        },
+        {
+          "mainNum": "C",
+          "subNum": "7-10",
+          "text": "Complete the flow chart: Experimental cultivation of BRRI-75 in Dinajpur",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": true
+        }
+      ]
+    },
+    {
+      "pageNumber": 3,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Analyze and summarize paragraphs D and E from the above passage, providing a suitable title and highlighting the main ideas and supporting points. [PLO3][CLO3][C4]",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3",
+          "hasFigure": false
+        },
+        {
+          "mainNum": "3",
+          "subNum": "A",
+          "text": "Apply the correct subject-verb agreement to complete the following sentences. (0.5x5=2.5) [CLO1][PLO1][C3]: 1. Not only the farmers but also the agricultural extension officer __________ (be) concerned about the declining soil fertility. 2. The number of farmers adopting climate-smart agricultural practices __________ (increase) significantly over the last decade. 3. One of the major challenges faced by agricultural researchers __________ (be) the unpredictable effects of climate change. 4. Neither the quality of the seeds nor the farming techniques __________ (appear) sufficient to ensure a high yield. 5. A series of experiments on pest-resistant crops __________ (have) demonstrated promising results in recent years.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO1",
+          "hasFigure": false
+        },
+        {
+          "mainNum": "3",
+          "subNum": "B",
+          "text": "Apply the correct form of the verbs given in brackets. (0.5x5=2.5) [CLO1][PLO1][C3]: 1. By the time the agricultural officer arrived, the farmers __________ (complete) the transplantation of the rice seedlings. 2. If modern irrigation systems __________ (implement) on a larger scale, water efficiency would improve significantly. 3. The researcher reported that the new fertilizer __________ (increase) crop yield by nearly twenty percent during the previous season. 4. While the farmers __________ (harvest) the crops, a team of scientists was collecting data from the field. 5. Had the government provided adequate subsidies earlier, many small-scale farmers __________ (adopt) advanced farming technologies.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO1",
+          "hasFigure": false
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Write a paragraph on \"The Role of Technology in Modern Agriculture\" (1x7=7)[PLO1][CLO3][C6]",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CLO3",
+          "hasFigure": false
+        }
+      ]
+    }
+  ]
+}

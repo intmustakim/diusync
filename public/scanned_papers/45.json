@@ -1,0 +1,87 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Final Examination, Summer - 2026",
+    "courseCode": "0542 221",
+    "courseTitle": "Probability and Statistics",
+    "sectionsAndTeachers": "Section: A,B,C,D,E,F,G | Level-Term: L2-T1 | Teacher's Initial: JA, TRS, IJM",
+    "time": "2.00 Hours",
+    "marks": "40",
+    "answerAll": "Answer all of the following questions sequentially.",
+    "instructions": "[The second right most column indicates the course outcomes (COs) with respective Bloom's level and the right most column indicates the allocated marks.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "An EEE engineer is monitoring the reliability of a solar photovoltaic (PV) system. Two events are defined:\n• Event A: Panel overheating\n• Event B: Inverter failure\nThe probability of panel overheating is 0.25. The probability of inverter failure is 0.30.\nThe probability of panel overheating given that inverter failure occurs is 0.40.\ni) Calculate the joint probability $P(A \\cap B)$.\nii) Determine the probability that at least one of the events occurs.\niii) Calculate the probability of inverter failure given that panel overheating has occurred.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-3 C(3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "i) Define probability and explain the basic laws of probability.\nii) Compare between mutually exclusive and non-mutually exclusive events with suitable examples.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-1 C(2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "An Electrical Engineering student investigates the relationship between the input voltage and the winding temperature of a transformer. The following measurements are recorded at different supply voltages:\n\n| Voltage (V) $X_i$ | 25 | 40 | 55 | 70 | 85 | 91 |\n| :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n| Temperature ($^{\\circ}C$) $Y_i$ | 34 | 47 | 59 | 73 | 86 | 95 |\n\ni. Analyze the correlation by drawing the scatter plot.\nii. Calculate the estimated regression model.\niii. Explain the value $\\beta_0$ and $\\beta_1$.\niv. Conclude the transformer winding temperature at 105 V.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO-2 C(4)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "An Electrical and Electronic Engineering student is analyzing the defect rate of circuit boards in a manufacturing process. Every hour, 25 circuit boards are inspected, and the probability that a board is defective is 15%. Apply an appropriate probability distribution, find the probability that:\ni) At most 2 effective boards are found in an hour.\nii) More than 2 effective boards are found in an hour.\niii) The expected number of circuit boards that fail in a day.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-3 C(3)",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "An Electrical Engineering student is testing the output voltage of a solar inverter. The voltage output follows a normal distribution with a mean of 230 V and a variance of 16 $V^2$. For reliable operation, the voltage should remain between 224 V and 236 V. Using the appropriate probability distribution, Calculate:\ni) The probability that the voltage exceeds 236 V.\nii) The percentage of voltage readings that fall within the range 224 V to 236 V.\niii) If 2,000 voltage measurements are recorded, estimate the number of measurements that are outside the safe operating range.\n\nUsing the standard normal table,\n$P(Z < 1.50) = 0.9332$\n$P(Z < -1.50) = 0.0668$",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-3 C(3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "An Electrical and Electronic Engineering (EEE) researcher is comparing the threshold voltage of two different semiconductor transistor types under identical operating conditions. The threshold voltage (in volts) is recorded for both types during a fixed testing period. The collected sample data are:\nSemiconductor Type A (MOSFET): {2.4, 2.6, 2.5, 2.7, 2.3, 2.5, 2.8, 2.6}\nSemiconductor Type B (IGBT): {2.1, 2.3, 2.2, 2.0, 2.4, 2.1, 2.3, 2.2, 2.5, 2.0}\nState the null and alternative hypotheses. Apply a two-sample t-test assuming unequal variances at the 5% level of significance.\nDetermine whether there is a statistically significant difference in the average threshold voltage between Semiconductor Type A and Semiconductor Type B.\n\nUsing t-table,\n$t \\text{ tabulated value} = 2.13$",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO-3 C(3)",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Final Examination of FPM 253 (A, B, C)",
+    "courseCode": "0819 1103",
+    "courseTitle": "Farm Power and Machinery (Theory)",
+    "sectionsAndTeachers": "B Sc Agricultural Science, L-1 T-2 / Spring 2026, Teacher's Initial : DAR + DWA",
+    "time": "2 Hrs",
+    "marks": "40",
+    "answerAll": "Answer any eight questions, split answering is strictly prohibited",
+    "instructions": "The figures in the right margin indicate the full marks and corresponding course outcomes."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Define farm mechanization. What are the areas of knowledge included in agricultural mechanization? Explain briefly the two challenges/constrains of mechanization with possible solutions as the context of BD mechanization.",
+          "displayMath": null,
+          "marks": "1+1.5+2.5",
+          "clo": "CLO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "What are the objectives of cooling system of an engine? How does the operating temperature maintain in a tractor? Explain with suitable diagram.",
+          "displayMath": null,
+          "marks": "1+2+2",
+          "clo": "CLO2",
+          "hasFigure": true,
+          "figureDescription": "Diagram of cooling system"
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Briefly explain how air and fuel are mixed in a carburetor. Differentiate between CI and SI engine.",
+          "displayMath": null,
+          "marks": "3+2",
+          "clo": "CLO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "What are the cost items required to determine the operating cost of a machine. State the equation with the notations. How do you determine the operating cost in Taka/ha for a combine harvester?",
+          "displayMath": null,
+          "marks": "2+1+2",
+          "clo": "CLO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "Explain different methods of crop planting. What are the functions of a disc harrow? What are the conditions when the disc plough is better than the moldboard plough?",
+          "displayMath": null,
+          "marks": "2+1.5+1.5",
+          "clo": "CLO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "6",
+          "subNum": null,
+          "text": "Write short notes on: (a) Centrifugal pump, (b) Rice transplanter, (c) Knapsack sprayer, (d) Combine harvester and (e) 2WD and 4WD tractors",
+          "displayMath": null,
+          "marks": "5x1",
+          "clo": "CLO6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "7",
+          "subNum": null,
+          "text": "Calculate the mechanical efficiency of a single cylinder engine developing 37.5 bhp with the following observations: bore 20cm, stroke 28cm, IMEP 7.2 kg/cm^2 and the speed of the engine is 480 rpm.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "8",
+          "subNum": null,
+          "text": "Calculate the effective field time in hr/ha of a 3-bottom 42 cm mould board plough when operated by a tractor at a forward speed of 6.4 km/hr to cultivate 4 ha land. Consider 20% time is lost during tillage. If the tractor hiring cost with labour and implements is Tk 200 per hour, what will the cost of tillage for this land be?",
+          "displayMath": null,
+          "marks": "3+2",
+          "clo": "CLO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "9",
+          "subNum": null,
+          "text": "A farmer desires to irrigate a field which is 12 meters wide and 150 meters long. He wants to apply an average of 75-millimeters of water to the field with a stream of 60 liters per second. How long will it take him to irrigate this field?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO5",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

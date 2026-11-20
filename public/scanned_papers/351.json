@@ -1,0 +1,99 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Information Technology & Management",
+    "examTitle": "Final-Term Examination, Fall 2025",
+    "courseCode": "ITM 111",
+    "courseTitle": "Computer Fundamentals",
+    "sectionsAndTeachers": "Sections & Teachers: A, FR",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "text": "#include <stdio.h>\n\n// Function to calculate average of three integers\nint findAverage(int a, int b, int c)\n{\nint avg = (a + b + c) / 3;\nreturn avg;\n}\n\nint main()\n{\nint num1, num2, num3;\n\n// Input three integers\nprintf(\"Enter three integers: \");\nscanf(\"%d %d %d\", &num1, &num2, &num3);\n\n// Call the function and display the result\nint result = findAverage(num1, num2, num3);\nprintf(\"Average = %d\\n\", result);\n\nreturn 0;\n}",
+          "subQuestions": [
+            {
+              "subNum": "a",
+              "text": "Visualize a flowchart for the given C program.",
+              "marks": "5",
+              "clo": "CO-2",
+              "hasFigure": false
+            },
+            {
+              "subNum": "b",
+              "text": "Describe the basic structure of the C programming language.",
+              "marks": "5",
+              "clo": "CO-2",
+              "hasFigure": false
+            }
+          ]
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Prepare a comparison table for following networking devices\nRouter, repeater and gateway",
+          "marks": "5",
+          "clo": "CO-3",
+          "hasFigure": false
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Demonstrate the components of the database with the help of a given relation.\n\n| EmpNo | Name | Age | Department | Salary |\n|---|---|---|---|---|\n| 001 | Alex S | 26 | Store | 5000.00 |\n| 002 | Golith K | 32 | Marketing | 5600.00 |\n| 003 | Rabin R | 31 | Marketing | 5600.00 |\n| 004 | Jons | 26 | Security | 5100.00 |",
+          "marks": "5",
+          "clo": "CO-3",
+          "hasFigure": true,
+          "figureDescription": "Employee_Table"
+        },
+        {
+          "mainNum": "3",
+          "text": "A student named Mira wants to send her exam registration details to her university through an online form. These details include her name, ID number, and phone number, which are sensitive. When Mira submits the form, her information is automatically encrypted by the website before it travels through the internet. When the encrypted data reaches the university's secure server, it is decrypted using a valid key so the staff can view the original information.",
+          "subQuestions": [
+            {
+              "subNum": "a",
+              "text": "Illustrate the overall process of how encryption and decryption protect sensitive information during online communication. Provide a proper explanation of each step involved.",
+              "marks": "5",
+              "clo": "CO-3"
+            },
+            {
+              "subNum": "b",
+              "text": "Prepare a comprehensive and well-structured report on the key principles of network security.",
+              "marks": "5",
+              "clo": "CO-3"
+            }
+          ]
+        },
+        {
+          "mainNum": "4",
+          "subQuestions": [
+            {
+              "subNum": "a",
+              "text": "Compare Artificial Intelligence (AI) and Machine Learning (ML) with suitable examples.",
+              "marks": "5",
+              "clo": "CO-4"
+            },
+            {
+              "subNum": "b",
+              "text": "Document the sequential steps involved in the processing of a user query by a search engine",
+              "marks": "5",
+              "clo": "CO-4"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

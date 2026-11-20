@@ -1,0 +1,72 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Mid-Term Examination, Summer-- 2026",
+    "courseCode": "0714-221",
+    "courseTitle": "Electronics II",
+    "sectionsAndTeachers": "Section: All, Level-Term: L2-T2, Teacher's Initial: SR",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": "Answer all of the below questions",
+    "instructions": "The figures in the right margin indicate the full marks and corresponding course outcomes."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1.",
+          "subNum": null,
+          "text": "Design an Automatic Street lamp circuit using Op-Amp (as comparator) and using LDR (as light sensor). And explain its operation mathematically. (At night lamp will automatic on and at day automatically off)",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "CO-1 C (3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2.",
+          "subNum": null,
+          "text": "Analyze the below bridge amplifier circuit and determine the voltage gain $\\frac{v_o}{v_i}$",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "CO-2 C (4)",
+          "hasFigure": true,
+          "figureDescription": "Bridge amplifier circuit with two op-amps, resistors of 30kΩ, 60kΩ, 20kΩ, 50kΩ, and load resistor RL."
+        },
+        {
+          "mainNum": "Q3.",
+          "subNum": null,
+          "text": "Design an analog computer circuit using Op-Amp to solve the below differential equation $3 \\frac{d^2v_i}{dt^2} + 4 \\frac{dv_i}{dt} + 7 \\int v_i + 5v_i = v_o$, Where $v_o$ is the output and $v_i$ is the input signal.",
+          "displayMath": "3 \\frac{d^2v_i}{dt^2} + 4 \\frac{dv_i}{dt} + 7 \\int v_i + 5v_i = v_o",
+          "marks": "05",
+          "clo": "CO-1 C (3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4.",
+          "subNum": null,
+          "text": "Analyze the below instrumentation amplifier circuit and derive an expression for $v_o$ in terms of $v_1$ and $v_2$. Describe how can this circuit be used as a subtractor?",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "CO-2 C (4)",
+          "hasFigure": true,
+          "figureDescription": "Instrumentation amplifier circuit with two op-amps and resistors R1, R2, R3, R4."
+        },
+        {
+          "mainNum": "Q5.",
+          "subNum": null,
+          "text": "The triangular waveform in Fig. (a) is applied to the input of the op amp differentiator in Fig. (b). Calculate the output and Show the output waveform.",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "CO-1 C (3)",
+          "hasFigure": true,
+          "figureDescription": "Fig (a) shows a triangular waveform with peak at 2V at t=1s, crossing zero at t=2s, and peak at -2V at t=3s. Fig (b) shows an op-amp differentiator circuit with 0.01μF capacitor and 20kΩ resistor."
+        }
+      ]
+    }
+  ]
+}

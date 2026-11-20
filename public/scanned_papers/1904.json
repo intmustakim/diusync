@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Midterm Examination Fall 2026",
+    "courseCode": "0512-2201",
+    "courseTitle": "Biofertilizer and Renewable Energy",
+    "sectionsAndTeachers": "Level and Term: L-2-T-2, Section: 252 (A+B), Course Teacher Initials: KMH",
+    "time": "1 Hour 30 Minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "What is biofertilizer? Classify biofertilizers based on their functional types citing examples.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO1, PLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Illustrate 'Legumes: Nodulation and Crop Specificity' and 'Field Application Methods'.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO1, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "What are the sources of nitrogen in agricultural soil? Illustrate the nitrogen cycle.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO2, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Explain how the soil and climatic factors affect nitrogen fixation. Illustrate 'symbiotic nitrogen fixation'.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO1, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "State the methods used to investigate the mechanism of action of nitrogenase. Outline the integrated mechanism of biological nitrogen fixation.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO1, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Mention the procedure for the isolation and establishment of a pure culture of Azotobacter. List the molecular and genomic methods used to identify Azotobacter.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO2, PLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Explain the methods used to identify Frankia and evaluate its symbiotic effectiveness.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO1, PLO2, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Organize the inoculant formulations and carrier selection procedures for Rhizobium.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO2, PLO2, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Explain the procedures for strain selection and culture maintenance in Azotobacter. List the methods of soil application and the establishment of Azotobacter.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO1, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Justify the use of Azospirillum as a biofertilizer. Discuss the methods used for strain selection and inoculant design in Azospirillum.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO1, PLO2, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Mid-Term Examination, Summer'26",
+    "courseCode": "0714-211",
+    "courseTitle": "Electronics I",
+    "sectionsAndTeachers": "Section: A, B, C, D, E, F, G; Level-Term: L2-T1; Teacher's Initial: SD, KNA, KAH, MH",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": "There are five (05) questions, answer all of them.",
+    "instructions": "[The second right most column indicates the COs with respective Bloom's level.] [The right most column indicates the assigned marks.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1.",
+          "subNum": null,
+          "text": "Suppose you need to construct a counter for counting products in a factory setup. Which type of Diode will you use for this case? Explain its working principle and how the diode is used for counting products with necessary diagrams.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-1 C(2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Or",
+          "subNum": null,
+          "text": "Describe the working principle of an n channel JFET with necessary diagrams.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-1 C(2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2.",
+          "subNum": null,
+          "text": "Describe the operation of a Center-tapped Transformer Full Wave Rectifier with necessary diagrams. If the input to a Center-tapped Transformer [turns ratio 1:2] full wave rectifier made with Si diode is $120\\sin 60t$ V, determine (i) Average dc output voltage, (ii) PIV of the diodes.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-2 C(2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3.",
+          "subNum": null,
+          "text": "Determine $I_{D1}$, $I_{D2}$, $I_{D3}$ and $V_o$ for the following circuit in Fig. Q3.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-2 C(3)",
+          "hasFigure": true,
+          "figureDescription": "Circuit diagram showing a 10V DC source, a 4kΩ resistor, and three parallel branches containing Si diodes (D1, D2, D3) with associated resistors (8kΩ, 6kΩ, 4kΩ) and DC bias voltages (1.0V, 2.0V)."
+        },
+        {
+          "mainNum": "Q4.",
+          "subNum": null,
+          "text": "Determine and sketch the output signal of the following clipper circuit in Fig. Q4 for the given input signal.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-2 C(3)",
+          "hasFigure": true,
+          "figureDescription": "Clipper circuit with a 1kΩ resistor, a Si diode, and a 6V DC source, with an input signal varying between +20V and -20V."
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "Q5.",
+          "subNum": null,
+          "text": "For the following circuit in Fig. Q5, determine: (i) The minimum value of $R_L$ to ensure that the Zener Diode is in the \"on\" state. (ii) The value of $R_L$ that will establish maximum power conditions for the Zener diode. (iii) The range of $I_L$ when $V_L$ is being maintained at 24V.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-2 C(3)",
+          "hasFigure": true,
+          "figureDescription": "Zener diode voltage regulator circuit with $V_i = 40V$, $R_S = 440Ω$, $V_Z = 24V$, $P_{zmax} = 800mW$, and load resistor $R_L$."
+        }
+      ]
+    }
+  ]
+}

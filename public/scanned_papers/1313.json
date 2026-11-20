@@ -1,0 +1,32 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": null,
+    "examTitle": "SE216 - Object-oriented Programming",
+    "courseCode": "SE216",
+    "courseTitle": "Object-oriented Programming",
+    "sectionsAndTeachers": "Makeup Quiz, Section: C, ID: 211",
+    "time": null,
+    "marks": null,
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Class Diagram representing the system structure with classes: Person (abstract), Customer, OnlineStore, Product, and interface Shippable.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "UML Class Diagram showing inheritance between Person and Customer, association between OnlineStore and Customer, association between OnlineStore and Product, and realization of Shippable interface by Product."
+        }
+      ]
+    }
+  ]
+}

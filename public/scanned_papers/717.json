@@ -1,0 +1,42 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": "Dept. of SWE",
+    "examTitle": "CLASS TEST 3",
+    "courseCode": "GE235",
+    "courseTitle": "Principles of Accounting, Business & Economics",
+    "sectionsAndTeachers": null,
+    "time": "40 Minutes",
+    "marks": "15",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Question-1",
+          "subNum": null,
+          "text": "Prepare the CLOSING ENTRIES in a general journal for Henry Company based on the following Adjusted Trial Balance as of August 31, 2020:",
+          "displayMath": "\\begin{array}{|l|c|c|} \\hline \\text{Account Titles} & \\text{Debit} & \\text{Credit} \\\\ \\hline \\text{Cash} & \\$10,900 & \\\\ \\hline \\text{Accounts Receivable} & 6,200 & \\\\ \\hline \\text{Equipment} & 10,600 & \\\\ \\hline \\text{Accumulated Depreciation-Equipment} & & \\$5,400 \\\\ \\hline \\text{Accounts Payable} & & 2,800 \\\\ \\hline \\text{Unearned Rent Revenue} & & 1,200 \\\\ \\hline \\text{Owner's Capital} & & 31,700 \\\\ \\hline \\text{Owner's Drawings} & 12,000 & \\\\ \\hline \\text{Service Revenue} & & 42,400 \\\\ \\hline \\text{Rent Revenue} & & 6,100 \\\\ \\hline \\text{Depreciation Expense} & 2,700 & \\\\ \\hline \\text{Salaries and Wages Expense} & 37,100 & \\\\ \\hline \\text{Utilities Expense} & 10,100 & \\\\ \\hline \\text{Total} & \\$89,600 & \\$89,600 \\\\ \\hline \\end{array}",
+          "marks": "5",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Adjusted Trial Balance for Henry Company"
+        },
+        {
+          "mainNum": "Question-2",
+          "subNum": null,
+          "text": "Prepare a Classified Balance Sheet for the Company as of October 31, 2020 based on the following Adjusted Trial Balance:",
+          "displayMath": "\\begin{array}{|l|c|c|} \\hline \\text{Account Titles} & \\text{Debit} & \\text{Credit} \\\\ \\hline \\text{Cash} & \\$6,600 & \\\\ \\hline \\text{Debt investments} & 2,000 & \\\\ \\hline \\text{Accounts receivable} & 7,000 & \\\\ \\hline \\text{Notes receivable} & 1,000 & \\\\ \\hline \\text{Inventory} & 3,000 & \\\\ \\hline \\text{Supplies} & 2,100 & \\\\ \\hline \\text{Prepaid insurance} & 400 & \\\\ \\hline \\text{Stock investments} & 5,200 & \\\\ \\hline \\text{Investment in real estate} & 2,000 & \\\\ \\hline \\text{Land} & 10,000 & \\\\ \\hline \\text{Equipment} & 24,000 & \\\\ \\hline \\text{Accumulated depreciation-equipment} & & \\$5,000 \\\\ \\hline \\text{Patents} & 3,100 & \\\\ \\hline \\text{Notes payable (current)} & & 11,000 \\\\ \\hline \\text{Accounts payable} & & 2,100 \\\\ \\hline \\text{Unearned service revenue} & & 900 \\\\ \\hline \\text{Salaries and wages payable} & & 1,600 \\\\ \\hline \\text{Interest payable} & & 450 \\\\ \\hline \\text{Mortgage payable} & & 10,000 \\\\ \\hline \\text{Notes payable (long-term)} & & 1,300 \\\\ \\hline \\text{Owner's capital} & & 34,050 \\\\ \\hline \\text{Total} & \\$66,400 & \\$66,400 \\\\ \\hline \\end{array}",
+          "marks": "10",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Adjusted Trial Balance for Dr. Due Company"
+        }
+      ]
+    }
+  ]
+}

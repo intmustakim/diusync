@@ -1,0 +1,92 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Information Technology & Management",
+    "examTitle": "Mid-Term Examination, Spring 2025",
+    "courseCode": "ITM121",
+    "courseTitle": "Structured Programming",
+    "sectionsAndTeachers": "Sections & Teachers: All",
+    "time": "1:30 Hrs",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Differentiate between keyword and identifier.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "State the rules for variable naming in C.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Define with example: Relational operator, logical operator.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO-1 Level-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Write down the rules for using switch cases.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-1 Level-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "A cinema allows ticket booking based on age:\n• Below 5 years → \"Free Entry\"\n• 5 to 12 years → \"Child Ticket\"\n• 13 to 60 years → \"Adult Ticket\"\n• Above 60 years → \"Senior Citizen Discount Applied\"\nNow construct a solution in C to implement the given scenario.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Construct a solution in C to calculate the LCM of 2 numbers given by the user. Use a while loop in the implementation.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Construct a solution in C to determine whether a given number is prime or not.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

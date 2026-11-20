@@ -1,0 +1,87 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Midterm Examination, Summer2026",
+    "courseCode": "CSE411",
+    "courseTitle": "Computer Graphics",
+    "sectionsAndTeachers": "Level: 3 Term: 1 Batch: 65",
+    "time": "01:30 Hrs",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Explain the fundamental working principle of the Beam Penetration Method and the Shadow Mask Method in CRT displays. How does each method control color generation?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Explain visual defects occur in Fig- A. How can you transform figure A to figure B in the context of Computer Graphics?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO1",
+          "hasFigure": true,
+          "figureDescription": "Two diagrams showing a house and a tree. Fig-A shows a house and tree with jagged/aliased edges. Fig-B shows the same house and tree with smoother edges."
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Derive the initial decision parameter of mid-point circle drawing algorithm.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Assume both circles have radius $r = 9$ units. The center of Circle $C_1$ is at $(-7, 0)$ and the center of Circle $C_2$ is at $(7, 0)$. Now, analyze circle Algorithm to determine the points of the 1st and 4th quadrant for $C_1$, also 2nd and 3rd quadrant for $C_2$ (As shown in the diagram above).",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CO2",
+          "hasFigure": true,
+          "figureDescription": "Fig-C shows two intersecting circles on a Cartesian plane centered at (-7, 0) and (7, 0)."
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Figure D shows an original object located in the first quadrant and its transformed image in the fourth quadrant. The transformed image has been generated using a combination of two-dimensional transformations. Analyze the figure and determine:\ni) The transformations that have been applied.\nii) The sequence of the transformations.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO2",
+          "hasFigure": true,
+          "figureDescription": "Fig-D shows a house shape in the first quadrant and its reflected/transformed version in the fourth quadrant."
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Consider the roof of Figure D, which consists of the line segments AB, BE, and EA. Apply Bresenham's Line Drawing Algorithm to generate the pixel coordinates for each line segment. Present the iteration table and the final set of pixels obtained for drawing the roof.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

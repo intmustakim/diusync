@@ -1,0 +1,82 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Information Technology & Management",
+    "examTitle": "Final Examination Spring 2026",
+    "courseCode": "ITM 204",
+    "courseTitle": "Human Resource Management",
+    "sectionsAndTeachers": "Level: 1 Term: 1 Section: A",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer all the questions",
+    "instructions": "A) Answer all the Questions. [at right side the allocated marks and corresponding course outcomes are indicated] B) During the exam you are not allowed to leave the exam hall to have water or restroom, but if you finish early, you may leave the hall submitting the script. C) Do not keep your mobile phone or digital watch in your bag during the exam and keep all your belongings in a secure place. D) Be respectful to the Exam ethics. Use own Stationary."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1",
+          "subNum": "a",
+          "text": "Workplace violence, repetitive injuries, smoke-free environments, and indoor air quality are major contemporary issues in organizations. As a top management please develop strategies to reduce their detrimental effects on the workplace environment.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO-3 L-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "a",
+          "text": "Define stress and identify its major causes and symptoms in the workplace. Furthermore, select the effective strategies that organizations and individuals can adopt to reduce stress and prevent employee burnout.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO-3 L-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": "a",
+          "text": "Explain selection procedure in a large organization setting. Demonstrate the procedures you would follow if you were Nestle Bangladesh's HR manager when it came to conducting the hiring process.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3 L-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4",
+          "subNum": "a",
+          "text": "In an IT business firm, employee benefits are not always uniform across all levels of employees, and different groups receive different kinds of financial and non-financial benefits. Please identify which benefits are more suitable for various categories of employees (such as executives, developers, and support staff), and evaluate how such differentiation affects employee motivation, fairness, and overall organizational performance.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO-4 L-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q5",
+          "subNum": "a",
+          "text": "\"Executive compensation is higher than that of rank-and-file personnel and also includes other financial and nonfinancial benefits not otherwise available to operative employees.\" Justify your answer with proper argument.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-4 L-5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q6",
+          "subNum": "a",
+          "text": "A Bangladeshi multinational company is preparing to send several employees on long-term assignments to Germany. Evaluate how the balance-sheet approach to international compensation can be applied in this scenario by explaining the role of each component such as base pay, differentials, incentives, and assistance programs in ensuring fairness and motivation for the expatriate employees.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO-4 L-5",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": null,
+    "examTitle": "Class Test",
+    "courseCode": null,
+    "courseTitle": null,
+    "sectionsAndTeachers": null,
+    "time": "40 minutes",
+    "marks": "15",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Design a circuit from the given Boolean expression. Simplify it and verify your result using a truth table:",
+          "displayMath": "F = A\\overline{B} + (\\overline{\\overline{A} + \\overline{B} + C \\cdot \\overline{C}})",
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "A smart irrigation system is installed in the DIU Agricultural Research Garden to control the water supply automatically. The system uses two input signals: one indicates whether the soil moisture level is sufficient, and the other indicates whether the water tank is full. The system follows a specific rule: the water pump remains ON unless both input signals are ON simultaneously. When both conditions are satisfied, the pump turns OFF to prevent unnecessary water supply. In every other combination of input signals, the pump remains ON. Identify the logic gate used in the above scenario and illustrate its logic circuit diagram and a truth table.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "When a desktop computer in a bank is powered on, it first executes a set of built-in instructions to check hardware components and prepare the operating system for loading. These instructions are permanently stored inside the system and remain available even when the power is turned off. After startup, the computer uses a fast working memory to store the banking application, customer records, and ongoing transactions so they can be processed efficiently. While processing a transaction, the processor temporarily stores the current instruction, memory addresses, intermediate calculation results, and data in a very small storage area located inside the CPU for immediate execution. To further improve processing speed, the processor also relies on a very small, ultra-fast memory located close to it that stores frequently used data and instructions, reducing repeated access to the main working memory. When the computer is shut down or power is interrupted, all temporary data is lost, while the built-in startup instructions remain unchanged. Based on the above scenario, identify the memory components and explain their main functions in processing.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

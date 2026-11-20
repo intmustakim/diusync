@@ -1,0 +1,312 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Department of Computing and Information Systems (CIS)",
+    "department": "Department of Computing and Information Systems (CIS)",
+    "examTitle": "Web Engineering Lab – Final Examination",
+    "courseCode": "N/A",
+    "courseTitle": "Web Engineering Lab",
+    "sectionsAndTeachers": "Instructor: Md. Moniruzzaman Hemal",
+    "time": "N/A",
+    "marks": "40",
+    "answerAll": "N/A",
+    "instructions": "N/A"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1",
+          "subNum": null,
+          "text": "In the Model-View-Controller framework, how does the View fundamentally differ from the Model?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": null,
+          "text": "In PHP, which specific operator is used to concatenate variables and strings together?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": null,
+          "text": "When using the mysqli_prepare() function, what is the critical security purpose of using ? placeholders?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4",
+          "subNum": null,
+          "text": "What happens on the server side if a user submits a form where an HTML checkbox is left completely unchecked?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q5",
+          "subNum": null,
+          "text": "When building a REST API, why must developers utilize file_get_contents('php://input') instead of the standard $_POST array to capture incoming JSON payloads?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q6",
+          "subNum": null,
+          "text": "When checking form submissions, what exactly does the PHP isset() function verify?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q7",
+          "subNum": null,
+          "text": "How can you dynamically inject a PHP variable, such as $bg_color, directly into an HTML inline style attribute?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q8",
+          "subNum": null,
+          "text": "What are the specific parameters required by mysqli_connect() to link to a database? Additionally, what is the difference between mysqli_connect_error() and mysqli_error()?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q9",
+          "subNum": null,
+          "text": "In REST APIs, what does the HTTP status code 201 explicitly signify compared to 200?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q10",
+          "subNum": null,
+          "text": "Why is the true parameter critical when using json_decode() to process JSON for MySQL database insertion?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "Q11",
+          "subNum": null,
+          "text": "If a developer runs an UPDATE or DELETE SQL query but forgets the WHERE id=$id clause, what catastrophic event occurs?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q12",
+          "subNum": null,
+          "text": "How does the die() function differ from mysqli_close()?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q13",
+          "subNum": null,
+          "text": "How does mysqli_fetch_assoc() behave when called repeatedly inside a loop?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q14",
+          "subNum": null,
+          "text": "Between PUT and POST, which HTTP verb is mathematically considered \"Idempotent\"? Compare PUT VS PATCH.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q15",
+          "subNum": null,
+          "text": "What specific visual rendering issue does the border-collapse: collapse; CSS property solve?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q16",
+          "subNum": null,
+          "text": "Write a complete PHP script that accepts a positive integer from a variable $num. Your script must first mathematically reverse the number, and then logically check if this reversed number is a Prime Number. Print an appropriate message.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 3,
+      "questions": [
+        {
+          "mainNum": "Q1",
+          "subNum": null,
+          "text": "Why must the session_start() function be written as the very first line of a PHP file before any other operations?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": null,
+          "text": "What is the \"Golden Rule\" mapping an HTML form input to its corresponding PHP $_POST array key?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": null,
+          "text": "In a REST API, when you attempt to send JSON data back to a client, what specific header must be sent?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4",
+          "subNum": null,
+          "text": "How can you dynamically inject a PHP variable, such as $bg_color, directly into an HTML inline style attribute?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q5",
+          "subNum": null,
+          "text": "If a user cannot see or edit a hidden input field (type=\"hidden\"), what is its practical purpose?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q6",
+          "subNum": null,
+          "text": "What specific array variable does PHP use to read data that was appended to the URL as query parameters?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q7",
+          "subNum": null,
+          "text": "How do you print out the specific MySQL error message if an insertion query fails in PHP?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q8",
+          "subNum": null,
+          "text": "What is the functional purpose of the target=\"_blank\" attribute when creating anchor (<a>) links?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q9",
+          "subNum": null,
+          "text": "Why does an API developer use a tool like Postman instead of a normal web browser to test POST and PUT requests?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q10",
+          "subNum": null,
+          "text": "In the MVC framework, what is the primary role of the Model?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q11",
+          "subNum": null,
+          "text": "Compare PUT & PATCH.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q12",
+          "subNum": null,
+          "text": "What do the HTTP status codes 401 and 403 respectively indicate?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

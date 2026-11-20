@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Midterm Examination Spring 2026",
+    "courseCode": "0512- 1101",
+    "courseTitle": "Introduction to Genetic Engineering and Biotechnology",
+    "sectionsAndTeachers": "Level: L-1, T-1, Section: 261 A, Course Teacher Initials: MAR",
+    "time": "1 Hour 30 Minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define Biotechnology according to the European Federation of Biotechnology (EFB).",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO2, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Distinguish between \"Traditional Biotechnology\" and \"Modern Biotechnology\"",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Name four sources from which a researcher can get a \"Target Gene\" for cloning",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO2, PLO3, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Describe two essential parts of a DNA vector",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO2, PLO4, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Explain the roles of restriction enzymes and DNA ligase in the \"Cut and Paste\" steps of cloning.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO2, PLO4, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Outline the steps transformation and selection in the cloning workflow.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO2, PLO4, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Describe how biotechnology is used to produce human peptide hormone Somatostatin.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO3, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Identify any three medical products that can be produced using biotechnological methods.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO3, PLO1, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Compare between conjugation and lipofection.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2, PLO10, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Design a simple experiment to prove that a bacterial cell has successfully taken up a recombinant plasmid using an antibiotic resistance marker.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2, PLO10, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

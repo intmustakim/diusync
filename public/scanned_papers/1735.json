@@ -1,0 +1,62 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Class test-2",
+    "courseCode": "0541-123",
+    "courseTitle": "Ordinary & Partial Differential Equations",
+    "sectionsAndTeachers": null,
+    "time": "25 Minutes",
+    "marks": "15",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Solve the following first order first degree D.E.-",
+          "displayMath": null,
+          "marks": "3 x 5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Solve the following first order first degree D.E.-",
+          "displayMath": "\\frac{dy}{dx} = x + y",
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Solve the following first order first degree D.E.-",
+          "displayMath": "\\frac{dy}{dx} = \\frac{y}{x} + \\cot\\frac{y}{x}",
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Solve the following first order first degree D.E.-",
+          "displayMath": "(1 + p)\\frac{dt}{dp} + t = 1",
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

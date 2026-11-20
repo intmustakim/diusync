@@ -1,0 +1,62 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Midterm Examination, Fall-2026",
+    "courseCode": "0541-223",
+    "courseTitle": "Numerical Methods",
+    "sectionsAndTeachers": "Section: A, B, C, D, E, F, G; Level-Term: L2-T2; Teacher's Initial: AKB, SP, SHS",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": "Answer ALL FOUR Questions given below.",
+    "instructions": "The second rightmost column indicates the COs (course learning outcomes of the course) with respective Bloom's level, and the rightmost column indicates the assigned marks."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Four rockets must reach the same point simultaneously to intercept an alien spacecraft. Using the given four equations and starting with $x = y = z = t = 0$, apply Gauss-Seidal method to approximate the meeting coordinates $(x, y, z)$ and interception time, $t$ after four iterations. The navigation equations are:",
+          "displayMath": "\\begin{aligned} &\\text{Rocket 1: } 2x - y + 10z - t = 36 \\\\ &\\text{Rocket 2: } x + 2y - z + 12t = 64 \\\\ &\\text{Rocket 3: } 10x - y + 2z + t = 30 \\\\ &\\text{Rocket 4: } x + 11y - z + 2t = 41 \\end{aligned}",
+          "marks": "7",
+          "clo": "CO-1, C(3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "The current passing through an electric device is given by the equation: $I(t) = (t + 1)$, where $t$ is the time in seconds and $I$ is the current in amperes. The voltage across the device is given by: $V(t) = 3t - 21 + \\frac{47}{t+1}$. Hence, the power dissipated in the device is: $P(t) = V(t) I(t)$. Apply the \"False Position Method\" to determine the time at which the net electrical work done reaches 24 J. Take the initial guesses as $(a = 4) \\text{ s}$ and $(b = 6) \\text{ s}$. Stop the iterations when the absolute difference between two successive approximations of $t$ is less than $0.05 \\text{ s}$.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO-1, C(3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "A data analytics company records the relationship between server processing time and the number of reports generated, as shown below: The company earns Tk. 30 per report and spends Tk. 12 per minute on processing. Apply Lagrange's Interpolation Formula to estimate the number of reports generated in 100 minutes and determine the resulting profit or loss.",
+          "displayMath": "\\begin{array}{|l|l|l|l|l|} \\hline \\text{Processing time (minutes)} & 40 & 60 & 90 & 120 \\\\ \\hline \\text{Reports generated} & 14 & 20 & 31 & 41 \\\\ \\hline \\end{array}",
+          "marks": "6",
+          "clo": "CO-1, C(3)",
+          "hasFigure": true,
+          "figureDescription": "Table showing processing time vs reports generated"
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "During a quality-assurance test at a solar energy laboratory, the measured output voltages of solar panels are grouped into the intervals shown below: Apply Newton's Forward and Backward Interpolation to estimate the number of solar panels whose output voltage lies between 50 V and 80 V.",
+          "displayMath": "\\begin{array}{|l|l|l|l|l|l|} \\hline \\text{Output Voltage (V)} & 35-45 & 45-55 & 55-65 & 65-75 & 75-85 \\\\ \\hline \\text{Number of Solar Panels} & 20 & 40 & 60 & 60 & 20 \\\\ \\hline \\end{array}",
+          "marks": "6",
+          "clo": "CO-1, C(3)",
+          "hasFigure": true,
+          "figureDescription": "Table showing output voltage intervals and number of solar panels"
+        }
+      ]
+    }
+  ]
+}

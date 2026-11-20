@@ -1,0 +1,237 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health & Life Sciences",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Midterm Examination, Semester: Spring 2025",
+    "courseCode": "0231-111",
+    "courseTitle": "Basic English",
+    "sectionsAndTeachers": "Level & Term: L1, T1 | Section: A&B | Course Teacher: Nibadita Chowdhury",
+    "time": "1 Hr 30 minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": "Split answering is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Fill in the blanks with the right form of verbs. Gardening is the process of (a)........(grow) plants for the vegetables, fruits, flowers, herbs, and appearances within a designated space. Gardens (b)........(fulfill) a wide assortment of purposes. My parents or my sister (c)........(do) gardening every year. They never let (d)........(enter) cows and goats in our garden. My sister wishes she (e)........(be) a great agriculturist. My mom always (f)........(inspire) us to cultivate vegetables. However, my father loves (g)........(plant) flowers. I could not help them (h)........(nurture) the garden as I am a very indifferent person who is roaming here and there with a wandering mind. I stopped gardening since I (i)........(pass) my primary school. However, I (j)........(start) gardening next month.",
+          "displayMath": null,
+          "marks": "0.5x10=5",
+          "clo": "PLO4, CLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Complete the conditional sentences:",
+          "displayMath": null,
+          "marks": "1X5=5",
+          "clo": "PLO1, CLO1, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "If he wants to play the piano,...........",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "PLO1, CLO1, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "If I had a car,...........",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "PLO1, CLO1, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "........I would have got a reward.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "PLO1, CLO1, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "d",
+          "text": "........you will get the job.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "PLO1, CLO1, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "e",
+          "text": "........I could take some mangoes.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "PLO1, CLO1, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "What do you understand by the expressions of speaking? How could you use these in interviews? Explain.",
+          "displayMath": null,
+          "marks": "1X5=5",
+          "clo": "PLO1, CLO2, C2, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Read the following text carefully: Agriculture is the largest employment sector in Bangladesh, making up 14.2 percent of Bangladesh's GDP in 2017 and employing about 42.7 percent of the workforce. As of the financial year 2022 to 2023, the agricultural sector contributed to more than 12% of GDP. The performance of this sector has an overwhelming impact on major macroeconomic objectives like employment generation, poverty alleviation, human resources development, food security, and other economic and social forces. A plurality of Bangladeshis earn their living from agriculture. Due to a number of factors, Bangladesh's labour-intensive agriculture has achieved steady increases in food grain production despite the often unfavorable weather conditions. These include better flood control and irrigation, a generally more efficient use of fertilisers, as well as the establishment of better distribution and rural credit networks.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "PLO1, CLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "A",
+          "subNum": null,
+          "text": "Answer the following questions:",
+          "displayMath": null,
+          "marks": "1X5=5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "A",
+          "subNum": "a",
+          "text": "What is the text about? Explain your idea.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "A",
+          "subNum": "b",
+          "text": "What was the percentage of GDP in 2017?",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "A",
+          "subNum": "c",
+          "text": "When did the agricultural sector contribute more than 12% of GDP?",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "A",
+          "subNum": "d",
+          "text": "What is the impact of agriculture in Bangladesh?",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "A",
+          "subNum": "e",
+          "text": "Write about the achievements of Bangladesh's labor-intensive agriculture.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "B",
+          "subNum": null,
+          "text": "Choose the correct option (MCQ):",
+          "displayMath": null,
+          "marks": "1X5=5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "B",
+          "subNum": "1",
+          "text": "What is the synonym of the word employment? i) utilization ii) leisure iii) avocation iv) hobby",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "B",
+          "subNum": "2",
+          "text": "Alleviation means i) implement ii) reduce iii) use iv) work",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "B",
+          "subNum": "3",
+          "text": "The antonym of the word impact is i) effect ii) cause iii) avoidance iv) hindrance",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "B",
+          "subNum": "4",
+          "text": "The word Plurality of this text indicates i) uncontrol ii) insignificant iii) abundance iv) nothing",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "B",
+          "subNum": "5",
+          "text": "According to the text, unfavorable weather condition means i) helpful weather ii) excellent weather iii) challenging weather iv) comfortable weather.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" width="320" height="220">
+  <style>
+    .edge { stroke: #000; stroke-width: 1.8; stroke-linecap: round; }
+    .tick { stroke: #000; stroke-width: 1.6; stroke-linecap: round; }
+    .node { fill: #000; }
+    .label { font-family: "Times New Roman", Times, serif; font-style: italic; font-size: 19px; text-anchor: middle; }
+  </style>
+
+  <!-- Edges connecting labeled vertices -->
+  <!-- Triangle s-t-u -->
+  <line x1="80" y1="110" x2="125" y2="35" class="edge" />
+  <line x1="125" y1="35" x2="170" y2="110" class="edge" />
+  <line x1="80" y1="110" x2="170" y2="110" class="edge" />
+
+  <!-- Triangle u-v-w -->
+  <line x1="170" y1="110" x2="215" y2="35" class="edge" />
+  <line x1="215" y1="35" x2="260" y2="110" class="edge" />
+  <line x1="170" y1="110" x2="260" y2="110" class="edge" />
+
+  <!-- Lower outgoing edges extending downwards -->
+  <line x1="80" y1="110" x2="45" y2="180" class="edge" />
+  <line x1="80" y1="110" x2="110" y2="180" class="edge" />
+
+  <line x1="170" y1="110" x2="140" y2="180" class="edge" />
+  <line x1="170" y1="110" x2="200" y2="180" class="edge" />
+
+  <line x1="260" y1="110" x2="230" y2="180" class="edge" />
+  <line x1="260" y1="110" x2="290" y2="180" class="edge" />
+
+  <!-- Tick Marks / Crosses on Edges -->
+  
+  <!-- Edge s-t: single tick mark -->
+  <line x1="104" y1="70" x2="114" y2="64" class="tick" />
+
+  <!-- Edge t-u: single tick mark -->
+  <line x1="148" y1="64" x2="158" y2="70" class="tick" />
+
+  <!-- Edge u-v: single tick mark -->
+  <line x1="187" y1="70" x2="197" y2="64" class="tick" />
+
+  <!-- Edge v-w: double tick mark (cross-tick) -->
+  <line x1="230" y1="64" x2="242" y2="72" class="tick" />
+  <line x1="232" y1="75" x2="244" y2="67" class="tick" />
+
+  <!-- Edge u-w: single vertical tick mark -->
+  <line x1="213" y1="102" x2="217" y2="118" class="tick" />
+
+  <!-- Lower Left Outgoing Edge (s to bottom-left outer): double tick mark -->
+  <line x1="57" y1="140" x2="69" y2="148" class="tick" />
+  <line x1="59" y1="149" x2="71" y2="141" class="tick" />
+
+  <!-- Lower Edge (s to bottom-left inner): single tick mark -->
+  <line x1="90" y1="141" x2="100" y2="149" class="tick" />
+
+  <!-- Lower Edge (u to bottom-middle left): single tick mark -->
+  <line x1="150" y1="141" x2="160" y2="149" class="tick" />
+
+  <!-- Lower Edge (u to bottom-middle right): single tick mark -->
+  <line x1="180" y1="149" x2="190" y2="141" class="tick" />
+
+  <!-- Lower Edge (w to bottom-right inner): single tick mark -->
+  <line x1="210" y1="141" x2="220" y2="149" class="tick" />
+
+  <!-- Lower Edge (w to bottom-right outer): single tick mark -->
+  <line x1="270" y1="149" x2="280" y2="141" class="tick" />
+
+  <!-- Vertices (Dots) -->
+  <circle cx="80" cy="110" r="3.5" class="node" />
+  <circle cx="125" cy="35" r="3.5" class="node" />
+  <circle cx="170" cy="110" r="3.5" class="node" />
+  <circle cx="215" cy="35" r="3.5" class="node" />
+  <circle cx="260" cy="110" r="3.5" class="node" />
+
+  <!-- Labels -->
+  <text x="65" y="113" class="label">s</text>
+  <text x="125" y="22" class="label">t</text>
+  <text x="170" y="94" class="label">u</text>
+  <text x="215" y="22" class="label">v</text>
+  <text x="275" y="113" class="label">w</text>
+
+</svg>

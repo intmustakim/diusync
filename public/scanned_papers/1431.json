@@ -1,0 +1,142 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science and Engineering",
+    "examTitle": "Midterm Examination, Fall 2022",
+    "courseCode": "STA 221",
+    "courseTitle": "Statistics and Probability",
+    "sectionsAndTeachers": "Level: 2 Term: 2 and 3 Batch: All",
+    "time": "01:30 Hrs",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define your understanding of Descriptive and Inferential Statistics with examples.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Illustrate different types of variables with the level of measurement. Define central tendency.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "The pair of walking shoes sold in 20 different shops are given below: 41, 62, 81, 44, 97, 66, 80, 79, 72, 60, 76, 83, 69, 55, 54, 85, 90, 63, 75, 87. Construct a frequency distribution table using appropriate class intervals.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Develop Histogram, frequency polygon, and ogive curve.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Find the average and median pairs of walking shoes from the frequency distribution table.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "The following data are the numbers of laptops provided by DIU for 16 sections of CSE 27, 30, 7, 10, 83, 34, 20, 15, 9, 6, 12, 18, 51, 36, 67, and 85. Apply appropriate equations to find the 3rd Quartile, 5th Decile, and 68th Percentile.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Identify the skewness and interpret it.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "In an attempt to determine the relationship between the daily midday temperature (measured in Degree Celsius) and the number of defective parts produced during that day, a company recorded the following data: [Table: Day (1-10), Temperature (24.2, 22.7, 30.5, 28.6, 25.5, 32.0, 33.0, 35, 35, 37), No. of Defects (25, 31, 36, 33, 19, 24, 24, 29, 40, 36)]. Construct a scatter diagram for this data and comment on it.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "Table containing temperature and defect data"
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Assume the value of the coefficient of determination and interpret it.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "The number of students in the different batches who are experts in a particular programming language who are going to participate in a competition is given below 20, 25, 33, 19, 37, 29, 14, 39, 22, 23, 38 and 12. Analyze the value of Standard Deviation from this data.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "In the computer lab, the score of lab performance among the students is 10, 7, 13, 11, 18, 9, 18, and 12. Organize in ascending order & find the median.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "c",
+          "text": "Select which measure of dispersion is better and why?",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

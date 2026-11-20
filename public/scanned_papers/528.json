@@ -1,0 +1,81 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Fall 2025",
+    "courseCode": "ENG-101",
+    "courseTitle": "English-I",
+    "sectionsAndTeachers": "Sections & Teachers: A-P; MA, AAB, JR, NAT",
+    "time": "1 Hour 30 Mins",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": []
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Classify the following statements as True/False/Not Given based on your reading of the passage.\ni. Sleep is a period when the brain is completely inactive.\nii. Blue light from screens is the only factor interfering with modern sleep patterns.\niii. Deep sleep is primarily responsible for improving concentration and creativity.\niv. Adults should aim to get more than nine hours of sleep per night.\nv. People who exercise during the day find it easier to fall asleep at night.",
+          "displayMath": null,
+          "marks": "4x1=4",
+          "clo": "CLO-3 Level-C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Complete the flowchart below with information from the passage. Don't write MORE THAN TWO WORDS for each answer.\nStages of Sleep\nLight Sleep\n↓\n(i). ________ and muscles begin to relax\n↓\nDeep Sleep\n↓\nBody repairs tissues and builds (ii). _______________\n↓\nMost dreaming occurs in the (iii) _______________\n↓\nIn REM stage, the brain is (iv). ______________; brain processes memories\nand\n(v). ___________________________\n↓\nCycle Repeats\n↓\nAbout (vi). _______________ times in a full night's sleep",
+          "displayMath": null,
+          "marks": "6x0.5=3",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Flowchart showing stages of sleep"
+        }
+      ]
+    },
+    {
+      "pageNumber": 3,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Identify an appropriate article (a/an/the/put cross for no article) to fill in the gaps.\nLast weekend, I visited (i) ____ National Science Museum for the first time. I started my tour in (ii) ____ space exhibit, where I saw (iii) ____ replica of (iv) ____ Apollo 11 spacecraft. Later, I joined (v) ____ workshop on robotics and built (vi) ____ small robot with (vii) ____ help of friendly instructors. During my break, I bought (viii) ____ souvenir from (ix) ____ museum shop and enjoyed (x) ____ cup of hot chocolate at a nearby café.",
+          "displayMath": null,
+          "marks": "10x0.5=5",
+          "clo": "CLO-1 Level-C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Match the subjects of the following sentences with their correct form of verbs in the brackets.\ni. The chef ____________ (prepare) the special menu before the guests arrived.\nii. Lightning ____________ (strike) the tallest trees during the storm.\niii. Ten kilometers ____________ (seem) like a long run for beginners.\niv. The principal and the teachers usually ____________ (organize) the annual school events.\nv. Japan ____________ (have) many beautiful cherry blossom gardens.",
+          "displayMath": null,
+          "marks": "5x1=5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Construct a paragraph on the following topic\nYour Favorite Tourist Spot\nOr\nYour Last Trip",
+          "displayMath": null,
+          "marks": "1x8=8",
+          "clo": "CLO-4 Level-C3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

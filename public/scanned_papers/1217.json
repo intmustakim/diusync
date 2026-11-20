@@ -1,0 +1,62 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Examination, Fall 2025",
+    "courseCode": "CSE221",
+    "courseTitle": "Object Oriented Programming",
+    "sectionsAndTeachers": "Level: 2 Term: 2",
+    "time": "02:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Explain multithreading with its key advantages. Additionally, explain the life cycle of a thread, illustrating your answer with a properly labeled diagram.",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "You are asked for designing an Online Food Delivery System. The system consists of three core entities: Customer, Restaurant, and Order. Analyze the relationships among these entities and determine the appropriate association types and multiplicities. Based on your analysis, create a UML class diagram showing all associations among the classes with accurate multiplicities.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "You are tasked to develop a simple Arithmetic Calculator in Java that can perform addition, subtraction, multiplication, and division. To make your program robust and maintainable, you must follow the below guidelines.\n\n1. Create a class named Calculator with private instance variables to store two numbers (num1 and num2).\n\n2. Apply the encapsulation concept to access and modify these numbers.\n\n3. Implement the following public methods in the class: add() -> returns the sum of the two numbers, subtract() -> returns the difference, multiply() -> returns the product, divide() -> returns the quotient, but should handle division by zero using exception handling to avoid the exception.\n\n4. Declare the main method in another class named User which has association relation with Calculator class and from the main method, set the values, and display results of all operations.",
+          "displayMath": null,
+          "marks": "12",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Daffodil International University is developing a Campus Security & Access Control System. The system manages different categories of users: Students, Teachers, all of whom must access DIU's Digital Campus in different ways. Additionally, DIU sends various alerts (class reminders, exam schedules, salary notices, maintenance alerts) to all users through a common notification mechanism. Now, analyze this system and implement this system using java with the proper use of interface, abstract class and concrete class.",
+          "displayMath": null,
+          "marks": "13",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science and Engineering",
+    "examTitle": "Final Examination, Spring 2025",
+    "courseCode": "CSE411",
+    "courseTitle": "Artificial Intelligence",
+    "sectionsAndTeachers": "Level: 4 Term: 1 Batch: 61",
+    "time": "02:00 Hours",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Analyze formal grammar and Chomsky hierarchy for NLP.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Explain a multilayer neural network-based NER (Named Entity Recognition) project on image (eg. License plate recognition).",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Discuss general logic characteristics with the help of entailment.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Identify KB entails sentence 'a' if and only if 'a' is true in all words where KB is true. Let consider, $KB = (p \\land q), (\\neg p \\land \\neg r)$ and $\\alpha = \\neg p \\land (q \\lor \\neg r)$ and apply on the truth table.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Predict truth table on this statement considering propositional symbols \"I make you Appetizer, Dinner, and Dessert\".",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Demonstrate uncertainty reasons which creates ambiguity in Autonomous Agent.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "The full joint distribution on the following table describes the probabilities of the combinations of vehicle types and vehicle owners. Applying these probabilities analyze the following questions.\ni) Determine the probability that a vehicle owner is under 30 years old.\nii) Determine $P(\\text{vehicle type} = \\text{Minivan} \\mid \\text{age of owner is under 30})$\niii) Determine $P(\\text{vehicle type} = \\text{SUV} \\lor \\text{age of owner is over 50})$",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "Table showing probabilities of vehicle types (Car, Minivan, SUV) vs Age of owner (under 30, between 30 and 50, over 50)."
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Perform the following questions and answer each question respectively.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Identify the solution using a minimax search on the following tree.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Minimax search tree with nodes A through Y and various leaf values."
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Identify a solution on the following tree which reduces node traversing.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Alpha-beta pruning tree structure."
+        }
+      ]
+    }
+  ]
+}

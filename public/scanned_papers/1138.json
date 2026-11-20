@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Examination, Fall 2025",
+    "courseCode": "CSE113",
+    "courseTitle": "Programming and Problem Solving",
+    "sectionsAndTeachers": "Level: 1 Term: 2 Batch: 69",
+    "time": "02:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Identify the errors in the following code? Explain the errors and reasons why you think they are errors.\n1. #include <stdio.h>\n2. void increaseScores(int *arr, int n) {\n3. for(int i = 0; i <= n; i++) {\n4. *arr[i] = arr[i] + 5;\n5. }\n6. }\n7. int findMin(int *p, int *q) {\n8. if(p > *q)\n9. return q;\n10. return *p;\n11. }\n12. int main() {\n13. int scores[3] = {10, 20, 30};\n14. increaseScores(scores, 3);\n15. int result = findMin(&scores[0] &scores[2]);\n16. printf(\"Minimum score is: %d\\n\", result);\n17. return 0;\n18. }",
+          "displayMath": null,
+          "marks": "03",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Rewrite the code without any errors.",
+          "displayMath": null,
+          "marks": "03",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Generate the output of given codes below (write only the output segment in a box):\n#include <stdio.h>\nint main() {\nint numbers[3] = {4, 7, 2};\nfor(int i = 0; i < 3; i++) {\nif(numbers[i] % 2 == 0)\nprintf(\"%d is even\\n\", numbers[i]);\nelse\nprintf(\"%d is odd\\n\", numbers[i]);\nif(numbers[i] > 5)\nprintf(\"%d is greater than 5\\n\", numbers[i]);\nelse\nprintf(\"%d is not greater than 5\\n\", numbers[i]);\n}\nreturn 0;\n}",
+          "displayMath": null,
+          "marks": "03",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Generate the output of given codes below (write only the output segment in a box):\n#include <stdio.h>\n#include <ctype.h>\n#include <string.h>\nvoid modify (char *s1, char *s2) {\nchar temp = *s1;\n*s1 = *s2;\n*s2 = temp;\nchar *p1 = s1 + strlen(s1) - 1;\n*p1 = toupper(*p1);\nchar *p2 = s2 + 1;\n*p2 = tolower(*p2);\nchar *p3 = s1 + 2;\n*p3 = '#';\n}\nint main() {\nchar str1[50] = \"Apple\";\nchar str2[50] = \"BANANA\";\nmodify (str1, str2);\nprintf(\"str1 = %s\\n\", str1);\nprintf(\"str2 = %s\\n\", str2);\nprintf(\"Sum of lengths = %d\\n\", strlen(str1) + strlen(str2));\nreturn 0;\n}",
+          "displayMath": null,
+          "marks": "03",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "#include <stdio.h>\nstruct Student {\nchar name[20];\nint marks;\n};\nvoid bonus(struct Student *s) {\nif (s->marks >= 50)\ns->marks += 5;\nelse\ns->marks += 2;\n}\nint main() {\nstruct Student s[3] = {{\"Ali\", 45}, {\"Sara\", 52}};\nfor(int i = 0; i < 2; i++)\nbonus(&s[i]);\nfor(int i = 0; i < 2; i++)\nprintf(\"%s %d\\n\", s[i].name, s[i].marks);\nprintf(\"Total marks = %d\\n\", s[0].marks + s[1].marks);\nprintf(\"Average marks = %.2f\\n\", (s[0].marks + s[1].marks)/3.0);\nreturn 0;\n}",
+          "displayMath": null,
+          "marks": "03",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "During the DIU CSE Lab Recruitment Drive, each student submits an interest tag (a single word) that describes their primary area of interest (e.g., \"coding\", \"robotics\", \"ai\"). You must check whether the tag contains any digits. If it contains even one digit, the tag is considered invalid. Write a C program that reads the tag and prints whether it is valid or not.\nInput:\n- One line containing the interest tag (a string without spaces)\nOutput:\n- Print \"Valid Tag\" if the tag contains no digits\n- Print \"Invalid Tag\" if any digit is found",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Each applicant rates themselves in 5 skill categories on a scale from 1 to 10. You are given an array of integers representing these skill ratings. Write a recursive function in C to print the entire array in reverse order.\nInput:\n- First line contains an integer n representing the number of skill ratings\n- Second line contains n space-separated integers\nOutput:\n- Print the ratings in reverse order (space-separated)",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 3,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "A lab conducted a screening quiz where each student was evaluated in three categories:\n- Problem Solving\n- Logic\n- Debugging\nThe scores of all students are stored as a 2D array of integers (each row represents a student). A student qualifies if:\n- Problem Solving >= 7 AND (Logic >= 6 OR Debugging >= 6)\nWrite a C program that prints the score table and then prints the indices of all qualified students.\nInput:\n- First line contains an integer n (number of students)\n- Next n lines each contain three integers: Problem Solving, Logic, Debugging scores\nOutput:\n- Print the score table (one row per student)\n- Print: \"Qualified: index\" for each qualified student",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "d",
+          "text": "As part of a creativity task, students submit a codename (a single word). Write a user-defined function that receives this codename and returns:\n- 1 if the codename is a palindrome\n- 0 otherwise\nUse the function to determine and print whether the codename is a palindrome. A palindrome is any sequence of characters that reads the same forward and backward (e.g., noon, 1001). Palindromes can be words, phrases, numbers, or names.\nInput:\n- One line containing a codename (a string without spaces)\nOutput:\n- Print \"Palindrome\" or \"Not Palindrome\"",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

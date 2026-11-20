@@ -1,0 +1,247 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Fall 2022",
+    "courseCode": "SE223",
+    "courseTitle": "Database Systems",
+    "sectionsAndTeachers": "Sections & Teachers: NJ",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Consider the following relation:",
+          "displayMath": null,
+          "marks": "15",
+          "clo": "CLO-3",
+          "hasFigure": true,
+          "figureDescription": "A table containing two parts: 'Seller' (SID, Name, StoreID) and 'Invoice' (InvoiceId, OnionType, Price, SellerID, QtyKG, Date)."
+        },
+        {
+          "mainNum": "1",
+          "subNum": "I",
+          "text": "Solve sql statement using subquery to find the seller name whose sold quantity more than any seller who sold at 11th December 2022.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "II",
+          "text": "Solve sql statement using subquery to find the oniontype which are sold highest amount.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "III",
+          "text": "Solve sql statement using subquery to find those sellername who sold at 11 th December 2019.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "IV",
+          "text": "Solve sql statement to show the name of Seller who sells Indian Onlion.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "V",
+          "text": "Solve sql statement to find the Onion which has highest price than all others.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "VI",
+          "text": "Solve sql statement to show the total price of each type onion those are sold.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "VII",
+          "text": "Solve sql statement to find the store id which have more than one employee.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "VIII",
+          "text": "Solve sql statement to show the price of onion which is more than 40 taka per kg.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "IX",
+          "text": "Solve sql statement to find seller name and ID whose name starts with K.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "X",
+          "text": "Solve sql statement to find the invoice info which price is in between 40and 190.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "XI",
+          "text": "Solve sql statement to find the sellers whose name contains h in 3rd position",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "XII",
+          "text": "Solve sql statement to find the list of oniom using distinct.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "XIII",
+          "text": "Solve sql statement to add a column address in the seller table",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "XIV",
+          "text": "Solve sql statement to delete data of Babul",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "XV",
+          "text": "Solve sql statement to find highest price.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "a",
+          "subNum": null,
+          "text": "Interpret functional dependency? Relate the functional dependency from the following relation: Student(StudentID, Student-name, StudentAddress, courseno, coursetitle)",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-2, Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "b",
+          "subNum": null,
+          "text": "Consider the Billing Receipt for Project Development Form given below: [Billing Receipt Table]",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO-2, Level-4",
+          "hasFigure": true,
+          "figureDescription": "Billing Receipt table containing Project No, Project Name, Bill No, Bill Date, Dept No, Dept Name, Dept Location, and a list of employees with their details."
+        },
+        {
+          "mainNum": "c",
+          "subNum": null,
+          "text": "Is there any composite key in the question b? briefly demonstrate with appropriate reason.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-2, Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "d",
+          "subNum": null,
+          "text": "List the rules of normalization and summarize why we need normalization to design database.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-2, Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "e",
+          "subNum": null,
+          "text": "Explain FOUR anomalies for the question b.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-2, Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "f",
+          "subNum": null,
+          "text": "Develop an ERD for the question b identifying entity, attributes, relationship and cardinality.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2, Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

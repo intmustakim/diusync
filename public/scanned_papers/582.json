@@ -1,0 +1,52 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Quiz-1",
+    "courseCode": "OOP",
+    "courseTitle": "Object Oriented Programming",
+    "sectionsAndTeachers": null,
+    "time": null,
+    "marks": null,
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Is there any error in the following code. If 'yes', provide the correction. If 'no' what will be the output of this program?\n\npublic class University {\n    public static void main(String[] args) {\n        Daffodil diu = new Department();\n        diu.display();\n    }\n}\n\nclass Daffodil {\n    void display() {\n        System.out.println(\"Daffodil International University\");\n    }\n}\n\nclass Department extends Daffodil {\n    void display() {\n        System.out.println(\"Computer Science & Engineering\");\n    }\n}",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Write a Java program that takes a student's details Name, CGPA, and Email as input from the user, and then displays the entered information in a single system out method.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Consider the following UML notation of a Class. Write the implementation of the above UML using Java language. Inside the main method, create an object and show calling of all the methods with expected output of the call.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "UML Class Diagram for Student: - stuid: int, - name: String, - email: String, + Student(int, String), + displayName(): void, + displayId(): void, + displayEmail(): void, + main(String[]): void"
+        }
+      ]
+    }
+  ]
+}

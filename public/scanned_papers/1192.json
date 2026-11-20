@@ -1,0 +1,98 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Business & Entrepreneurship",
+    "department": "Department of Business Administration",
+    "examTitle": "Examination: Final",
+    "semester": "Semester: Spring-2025",
+    "courseCode": "0411-115",
+    "courseTitle": "Principles of Accounting",
+    "sectionsAndTeachers": "Section: 68-A/68-B/68-C/68-D | Teacher's Name: DSFA/MAH",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer all the Questions",
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Explain the types of adjusting entries with examples.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO 1 and Level 2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Describe the following short notes: Revenue recognition principle, Permanent account, Balance",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO 1 and Level 2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Izna Company started operation at March 1, 2024. The trial balance of the company before adjustment was as under: [Table: Izna Company Trial Balance March 31, 2024]",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Trial Balance table containing accounts: Cash, Accounts Receivable, Prepaid Insurance, Supplies, Machine, Notes Payable, Accounts Payable, Owner's Capital, Owner's Drawing, Service Revenue, Salaries Expenses, Utilities Expense, Rent Expense, Miscellaneous Expenses."
+        },
+        {
+          "mainNum": "2",
+          "subNum": "Additional data",
+          "text": "60% of supplies are still on hand. Depreciation on Machine was Tk.3,000 per year. Interest of Tk.300 on the Notes Payable had been accrued during the period. Rent Expense of Tk.1,000 was accrued for March. Insurance expires at the rate of Tk.200 per month.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "Instructions",
+          "text": "(i) Examine the above information in preparing the adjusting entries. (ii) Use the above information in preparing the worksheet. (iii) Use the information of worksheet in preparing an Income Statement. (iv) Use the information of worksheet in preparing an Owner's Equity Statement. (v) Use the information of worksheet in preparing a Classified Balance Sheet. (vi) Use the information of worksheet in preparing the closing entries.",
+          "displayMath": null,
+          "marks": "5, 10, 2, 2, 4, 2",
+          "clo": "CLO 3 and Level 4, CLO 2 and Level 3, CLO 2 and Level 3, CLO 2 and Level 3, CLO 2 and Level 3, CLO 2 and Level 3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Rohan Store completed the following merchandising transactions in the month of June 2024: June 1: Purchased merchandise on account from Ehan Accessories of Tk.15,000, terms 3/10, n/45. June 4: Sold merchandise on account of Tk.8,000, terms 2/10, n/30. The cost of the merchandise sold was 30% of sales. June 9: Paid Ehan Accessories. June 12: Received amount from customers billed on June 4. June 15: Purchased merchandise of Tk.2,000 for cash.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO 2 and Level 3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Mr. Adyan opened his own consulting firm \"Adyan Consulting Solution\" on September 1, 2024. During September, the following transactions occurred: Sept 1: Adyan invested Tk.75,000 to start the business. Sept 4: Purchased furniture of Tk.15,000 (60% paid in cash). Sept 8: Purchased supplies of Tk.2,000 for cash. Sept 13: Performed services of Tk.5,000 cash. Sept 17: Adyan invested an additional Tk.10,000 cash in the business. Sept 21: Performed services of Tk.3,000 on account. Sept 25: Withdrew Tk.2,000 from the business. Sept 30: Paid salaries of Tk.1,500.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO 3 and Level 4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

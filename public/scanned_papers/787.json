@@ -1,0 +1,112 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Midterm Examination Spring 2026",
+    "courseCode": "0512-2107",
+    "courseTitle": "Metabolism",
+    "sectionsAndTeachers": "Level: L-2, T-1, Section: 251 (A+B), Course Teacher Initials: DMI & DEH",
+    "time": "1 Hour 30 Minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Differentiate between catabolism and anabolism.",
+          "displayMath": null,
+          "marks": "2.0",
+          "clo": "CLO1, PLO1, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "List the experimental techniques used for studying metabolism. Elaborate the core types of metabolic pathways.",
+          "displayMath": null,
+          "marks": "3.0",
+          "clo": "CLO1, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Explain the glycolysis pathway step by step and provide a labeled diagram showing intermediates, enzymes, and energy changes.",
+          "displayMath": null,
+          "marks": "5.0",
+          "clo": "CLO2, PLO2, C5",
+          "hasFigure": true,
+          "figureDescription": "labeled diagram showing intermediates, enzymes, and energy changes"
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Define the terms glycolysis, gluconeogenesis, glycogenesis, glycogenolysis.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO2, PLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Illustrate the diagram of tricarboxylic acid cycle (TCA) showing all intermediates, enzymes, and energy-yielding steps.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO2, PLO2, C2",
+          "hasFigure": true,
+          "figureDescription": "diagram of tricarboxylic acid cycle (TCA)"
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "State the core metabolic pathways involved in lipid metabolism.",
+          "displayMath": null,
+          "marks": "2.0",
+          "clo": "CLO2, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Discuss the stepwise process of triglyceride degradation in the body.",
+          "displayMath": null,
+          "marks": "3.0",
+          "clo": "CLO2, PLO2, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Describe the sequential steps involved in the β-oxidation of fatty acids.",
+          "displayMath": null,
+          "marks": "3.0",
+          "clo": "CLO2, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Explain the different types of fatty acid oxidation pathways.",
+          "displayMath": null,
+          "marks": "2.0",
+          "clo": "CLO2, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Midterm Examination, Fall 2025",
+    "courseCode": "CSE423",
+    "courseTitle": "Information Security",
+    "sectionsAndTeachers": "Level: 4, Term: 3, Batch: 61",
+    "time": "01:30 Hrs",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "text": "The National e-Archive has digitized millions of historical documents and uses strict security measures to protect them. Researchers can only view documents related to their projects under strict Access Control Policies (ACP) and are restricted from downloading or changing any files. The system regularly checks that each document remains unchanged by making a fixed-size hash value and securely verifies the identity of each researcher during access, keeping a permanent record of every action performed using a digital signature. The organization also performs Vulnerability Assessment and Penetration Testing (VAPT) to identify weaknesses, and reports them using Common Vulnerabilities and Exposures (CVE) IDs.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Explain which elements of the CIA Triad are protected in the National e-Archive example, and describe how Access Control Policies (ACP) and Hashing are used to achieve these security protections.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Interpret which security principle is ensured through the use of a digital signature, and illustrate the mechanism of how a digital signature works to support that principle",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Define the terms Vulnerability Assessment and Penetration Testing (VAPT) and Common Vulnerabilities and Exposures (CVE), and state their purpose in system security.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "text": "A university's student portal was compromised after staff downloaded what looked like a legitimate system update. The program secretly gave hackers remote access to university systems and hid deep within the operating system, avoiding detection. While inside the network, attackers captured usernames and other credentials from infected machines. Using these, they launched a password-guessing attack with common and leaked passwords, gaining access to several key accounts, including some administrative ones. As more systems were compromised, infected computers began sending heavy traffic to the university's servers, causing the student portal to shut down for nearly two days. Finally, using stolen accounts, the attackers posted false messages on social media about a student data leak, spreading panic and damaging the university's reputation.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Analyze the scenario to identify the types of malware involved and inspect the role each played in the overall incident.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Apply your knowledge of password attacks to identify which type of attack was used in the scenario and justify your answer",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Analyze the offensive and defensive elements of Information Warfare demonstrated in the university cyberattack. Categorize the attackers' motives and distinguish how their actions align with established information warfare strategies.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Compare between footprinting and reconnaissance in the context of information security.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "A hacker is trying to access a database server within an industry's private network. He was able to find the address of the server itself, but needs to identify the port at which the service is running. Identify with proper explanation which port scanning method the hacker in the scenario can use to identify open, closed and protected ports while looking for the database server.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science and Engineering",
+    "examTitle": "Midterm Examination, Summer-2026",
+    "courseCode": "CSE453",
+    "courseTitle": "Wireless Sensor Network",
+    "sectionsAndTeachers": "Level: 4 Term: 1 Batch: 64",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Define a Wireless Sensor Network (WSN) and explain its basic architecture. Illustrate the main components of a sensor node, including the sensing unit, processing unit, transceiver, and power unit. Also, discuss two key differences between WSNs and traditional Mobile Ad Hoc Networks (MANETs).",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "A government agency plans to deploy a Wireless Sensor Network (WSN) in a large forest to detect and report fire incidents. Thousands of sensor nodes are scattered throughout the forest to monitor temperature, humidity, and smoke levels. The network must operate for several years with limited battery power. Some sensors may fail due to harsh environmental conditions, and the monitored area is too large for direct communication between all nodes and the base station.\n\nAnalyze the above scenario and propose an appropriate WSN solution. Your answer should address the following:",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Explain the challenges faced in this deployment regarding energy consumption, scalability, and fault tolerance.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Recommend suitable network architecture and routing paradigm (e.g., hierarchical clustering, data-centric routing, or geographic routing) for the system and justify your choice.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Describe how sensor nodes, cluster heads (if used), and the base station would interact to collect and transmit data efficiently.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "d",
+          "text": "Explain how the proposed solution would maintain network operation when some sensor nodes fail or run out of energy",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "A wildlife conservation authority plans to deploy a Wireless Sensor Network (WSN) across a large wildlife sanctuary to continuously monitor temperature, humidity, rainfall, and animal movement. Hundreds of battery-powered sensor nodes are randomly distributed throughout the area. The network must operate for long periods without human intervention, and some sensor nodes may fail due to harsh weather conditions or animal interference.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "1. Describe the architecture of a typical sensor node that would be suitable for this application, explaining the role of the sensing unit, processor, transceiver, and power unit.\n2. Discuss the importance of fault tolerance, scalability, and energy efficiency in ensuring reliable operation of the monitoring system.",
+          "displayMath": null,
+          "marks": "3+3",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Evaluate the suitability of Flooding, Gossiping, and SPIN routing protocols for collecting environmental data in the sanctuary. Compare their advantages and limitations, and recommend the most appropriate approach with justification",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

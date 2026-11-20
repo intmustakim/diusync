@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Final Examination Fall 2025",
+    "courseCode": "0512-1101",
+    "courseTitle": "Introduction to Genetic Engineering and Biotechnology",
+    "sectionsAndTeachers": "Section: 253 (A+B), Level and Term: L-1, T-1, Course Teacher Initials: KMH",
+    "time": "02 Hours",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": "Splitting any answer is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define gene therapy. List the different methods of gene transfer used in biotechnology & molecular biology, and briefly discuss any three suitable methods.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO1, PLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Define a transgenic organism and cite suitable examples. Elaborate the process involved in the creation of a transgenic organism.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO1, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Explain the methods involved in the synthetic production of human peptide hormones. Cite examples of recombinant peptide hormones.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO2, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Discuss the steps involved in the recombinant DNA-based production of insulin. Why is synthetic insulin required?",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO2, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Define interferons and classify them with suitable examples. State the methods used for the production of interferons.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO2, PLO2, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "What is Golden Rice? Elucidate the key biotechnological methods used in crop production.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO3, PLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "List alcoholic and non-alcoholic beverages. State the applications of biotechnology in the production of non-alcoholic beverages.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO3, PLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Demonstrate the applications of biotechnology in fish and meat production.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO3, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Define vaccines and classify them, mentioning suitable examples and advantages.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO3, PLO2, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "What do you mean by blood products? Briefly discuss any three suitable steps involved in the production of blood products.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO3, PLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

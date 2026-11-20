@@ -1,0 +1,82 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science and Engineering",
+    "examTitle": "Final Examination, Spring 2023",
+    "courseCode": "223",
+    "courseTitle": "Digital Electronics",
+    "sectionsAndTeachers": "Level: 2 Term: 2 Batch: 60",
+    "time": "02:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Suppose, you are designing a digital audio system that allows users to switch between four different audio sources: Source M, Source N, Source P, and Source Q. User can listen to music from one audio source at a time according to the combination of his choice. Now design the circuit that can handle this audio selection process by providing the truth table and logical expression of the output.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Construct 4 to 11 line decoder circuit.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Construct 4 to 2 line Priority Encoder where $I_0$ holds top priority.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Solve the following Boolean function implement with a multiplexer where variable A, B are Input and C, D are considered as selector. $F(A, B, C, D) = \\sum(0, 1, 4, 6, 9, 11, 12, 15)$",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Compare sequential circuit and combinational circuit.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Determine the output states Q and Q' for J-K flip flop, given the following pulse inputs.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO4",
+          "hasFigure": true,
+          "figureDescription": "Timing diagram showing clock, J, and K input signals."
+        }
+      ]
+    }
+  ]
+}

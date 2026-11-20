@@ -1,0 +1,107 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Midterm Examination, Fall 2026",
+    "courseCode": "MAT101",
+    "courseTitle": "Mathematics I",
+    "sectionsAndTeachers": "Level: 1 Term: 1",
+    "time": "1:30 Hrs",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "If $R = \\{(x,a), (y,b), (x,c)\\}$ and $S = \\{(2,7), (4,7), (5,9), (7,11)\\}$ Which Relation is a Function and why?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Classify the Relation as Injective, Surjective and Bijective Function and Why.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO1",
+          "hasFigure": true,
+          "figureDescription": "Four mapping diagrams labeled i, ii, iii, and iv showing relations between sets A and B."
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Test the Differentiability of $f(x) = \\begin{cases} 1 + \\cos x; & \\text{when } x < 0 \\\\ 1 + \\sin x; & \\text{when } 0 \\leq x < \\frac{\\pi}{2} \\\\ 2 + \\left(x - \\frac{\\pi}{2}\\right)^2; & \\text{when } x \\geq \\frac{\\pi}{2} \\end{cases}$ at $x = \\frac{\\pi}{2}$",
+          "displayMath": "f(x) = \\begin{cases} 1 + \\cos x; & \\text{when } x < 0 \\\\ 1 + \\sin x; & \\text{when } 0 \\leq x < \\frac{\\pi}{2} \\\\ 2 + \\left(x - \\frac{\\pi}{2}\\right)^2; & \\text{when } x \\geq \\frac{\\pi}{2} \\end{cases}",
+          "marks": "9",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Find the solution of the $\\frac{x^2 + 7x + 12}{x^3 - 25x} \\leq 0$ using sign table.",
+          "displayMath": "\\frac{x^2 + 7x + 12}{x^3 - 25x} \\leq 0",
+          "marks": "9",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "If $R = \\{(p,y), (q,z), (r,z)\\}$ and $S = \\{(3,7), (4,8), (7,9), (7,11)\\}$ Which Relation is a Function and why?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Classify the Relation as Injective, Surjective and Bijective Function and Why.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO1",
+          "hasFigure": true,
+          "figureDescription": "Four mapping diagrams labeled i, ii, iii, and iv showing relations between sets A and B."
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Test the Differentiability of $g(x) = \\begin{cases} 1 + 2x; & \\frac{-1}{2} < x < 0 \\\\ 1 - 2x; & 0 \\leq x \\leq \\frac{1}{2} \\\\ 2x - 1; & x > \\frac{1}{2} \\end{cases}$ at $x = \\frac{1}{2}$",
+          "displayMath": "g(x) = \\begin{cases} 1 + 2x; & \\frac{-1}{2} < x < 0 \\\\ 1 - 2x; & 0 \\leq x \\leq \\frac{1}{2} \\\\ 2x - 1; & x > \\frac{1}{2} \\end{cases}",
+          "marks": "9",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Find the solution of the $\\frac{x^2 - 2x - 35}{x^3 - 16x^2 + 64x} \\geq 0$ using sign table.",
+          "displayMath": "\\frac{x^2 - 2x - 35}{x^3 - 16x^2 + 64x} \\geq 0",
+          "marks": "9",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

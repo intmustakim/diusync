@@ -1,0 +1,127 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computing and Information System",
+    "examTitle": "Mid-Term Examination, Fall-2026",
+    "courseCode": "ACC213",
+    "courseTitle": "Accounting",
+    "sectionsAndTeachers": "Level: 2 Term: 1",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Identify and describe the steps in the Accounting process.",
+          "displayMath": null,
+          "marks": "02",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "What is the Economic Entity Assumption? Explain it with one appropriate example.",
+          "displayMath": null,
+          "marks": "03",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "On April 1, Julie even established Julie's Travel Agency. The following transactions were completed during the month.\n1. Invested $15,000 cash to start the agency.\n2. Paid $600 cash for April-office rent.\n3. Purchased equipment for $3,000 cash.\n4. Paid $900 cash for office supplies.\n5. Performed services worth $10,000: $3,000 cash is received from customers and the balance of $7,000 is billed to customers on account.\n6. Received $4,000 in cash from customers who have previously been billed in transaction (5).",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Prepare a tabular analysis of the above transactions (Omit Explanation).",
+          "displayMath": null,
+          "marks": "03",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "On October 1, 2026, Noor Jahan commenced a restaurant business under the name The Saffron Table. During the first five days of operation, the business engaged in several financial transactions. The following transactions occurred during the period from October 1 to October 5, 2026.\n1. October 1: Noor Jahan invested Tk. 250,000 in cash to commence the restaurant business.\n2. October 2: Purchased furniture on account from Elite Furnishers for Tk. 45,000.\n3. October 3: Purchased food ingredients for cash amounting to Tk. 15,000.\n4. October 4: Paid one-third of the amount due to Elite Furnishers in cash.\n5. October 5: Paid employee salaries in cash amounting to Tk. 12,000.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Journalize the above transactions in the books of The Saffron Table (Omit Explanation).",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Post the relevant entries to the Cash Account only in the ledger and determine the closing cash balance as of October 5, 2026.",
+          "displayMath": null,
+          "marks": "02",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "The ledger of Smith Lake Lumber Supply on July 31, 2020 includes the selected accounts below before Adjusting Entries have been prepared:\n\n| | Debit | Credit |\n| :--- | :--- | :--- |\n| Notes Payable | | $20,000 |\n| Supplies | $24,000 | |\n| Prepaid Rent | 3,600 | |\n| Buildings | 250,000 | |\n| Accumulated Depreciation-Buildings | | 140,000 |\n| Unearned Service Revenue | | 11,500 |\n\nAn analysis of the company's accounts shows the following:\n1. The notes payable pays interest at a rate of 6% per year.\n2. Supplies on hand at the end of the month totaled $18,600.\n3. The balance in Prepaid Rent represents 4 months of rent costs.\n4. Depreciation on buildings is $6,000 per year.\n5. During the month, the company satisfied obligations worth $4,700 related to the Unearned Services Revenue.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Prepare the adjusting entries at July 31 assuming that Adjusting Entries are made monthly.",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Explain the impact of each transaction before Adjustment (understated or overstated).",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

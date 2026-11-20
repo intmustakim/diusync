@@ -1,0 +1,97 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Summer 2026",
+    "courseCode": "SE321",
+    "courseTitle": "Software Engineering Web Application",
+    "sectionsAndTeachers": "Sections & Teachers: 42 (A,B,C - SBA), (D,E,J - MRN), (F,G - SSA), (H,I - SSR)",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Examine how React.js enhances the front-end experience of a website compared to a front-end developed using basic HTML, CSS, and JavaScript. Discuss how React.js concepts contribute in enhancing the front-end experience of a website",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Construct a JavaScript function that attaches a submission event listener to the form with the ID registrationForm. When the user submits the form:\nI. Check whether both the name and email fields contain values.\nII. If both fields are completed, display the message \"Registration submitted successfully!\" inside the paragraph.\nIII. If any field is empty, display the message \"Please complete all required fields.\" inside the paragraph.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Develop a React application using a maximum of two components, including the App component. Use the usestate hook to store whether course registration is open or closed, and provide a button to change the registration status. Apply conditional rendering to display \"Course registration is open.\" when registration is active and \"Course registration is currently closed.\" when registration is inactive. The button text must also change between \"Close Registration\" and \"Open Registration\" according to the current registration status. Write the 'App.jsx' code for the above scenario.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CLO-3 Level-6",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Explain how React components and state work together to build reusable and interactive user interfaces. In your answer, explain how a state change updates the displayed content without manually modifying the DOM.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3 Level-6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "A client sends a GET /products page request to an Express server running on port 3000. Create the request flow sequence of how the request passes through the back-end before a JSON response is returned to the client.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-4 Level-6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Construct a server.js for a university course portal. Create a GET /courses route that returns all courses as JSON and a GET /courses/:id route that returns a specific course based on its ID.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-4 Level-6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "Construct MySQL code to create a students table containing id, name, email, and department, where id is an auto-increment primary key and email is unique. Then write a SELECT query to display the names and emails of all students from the SWE department.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-4 Level-6",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

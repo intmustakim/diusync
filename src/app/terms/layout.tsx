@@ -1,15 +1,26 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Terms of Service",
-  description: "Read the Terms of Service for DIUSync. Understand the user guidelines, academic routine disclaimers, fair use principles, and advertising policies.",
+  title: "Terms of Service | DIU Sync",
+  description: "Please read these Terms carefully before using DIUSync. By accessing our routine search engine, question bank, or student utilities, you agree to comply with these terms.",
+  keywords: [
+    "DIUSync Terms", "DIU Sync Terms of Service", "DIUSync Usage Policy", "Daffodil University Portal Terms"
+  ],
   alternates: {
-    canonical: "/terms",
+    canonical: "https://diusync.com/terms",
   },
   openGraph: {
     title: "Terms of Service | DIU Sync",
-    description: "Read the Terms of Service for DIUSync, the student-led academic routine and scheduling utility.",
+    description: "Please read these Terms carefully before using DIUSync, the student-led academic routine and scheduling utility.",
     url: "https://diusync.com/terms",
+    siteName: "DIU Sync",
+    images: ["https://diusync.com/opengraph-image"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Terms of Service | DIU Sync",
+    description: "Read the Terms of Service for DIUSync.",
+    images: ["https://diusync.com/opengraph-image"],
   },
 };
 
@@ -18,5 +29,5 @@ export default function TermsLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return children;
+  return <>{children}</>;
 }

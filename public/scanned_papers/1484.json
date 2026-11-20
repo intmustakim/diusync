@@ -1,0 +1,102 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Fall 2024",
+    "courseCode": "SE 213",
+    "courseTitle": "Digital Electronics & Logic Design",
+    "sectionsAndTeachers": "Batch: 42nd; Sections: A, B, C, D, E, F, G, H, I, J, K; Teachers: SP, NIR, MBM, SA, SI",
+    "time": "2:00 Hrs.",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Compute the simplified Boolean expression for the following 4-variable K-map: $Y (A, B, C, D) = A'B'C'D' + A'B'C'D + A'B'CD' + A'B'CD + ABC'D' + ABC'D + AB'C'D + AB'C'D + AB'CD' + AB'CD' + A'BCD$",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CLO-2 L2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Clarify the process of simplifying the given Boolean equation $(A+C) (AD+BD) + AC + C$ using Boolean algebra rules.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-2 L2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Construct and configure an Octal to Binary Encoder circuit for appropriate binary input. Draw the Circuit diagram, truth table and derive the output expressions.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3 L3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Construct a 16×1 multiplexer using 4×1 multiplexer. Draw a block diagram of the circuit, label all inputs and select lines, and explain the data flow through the circuit to generate the final output.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3 L3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Derive the the following function applying the concept of decoder: $F(w,x,y,z) = w'x'y'z + w'x'yz + w'xyz + wx'yz' + wxy'z' + wxyz'$",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3 L3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Differentiate between sequential circuit and combinational circuit.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-4 L4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Explain the D Flip-Flop & T Flip-Flop along with truth table and circuit diagram.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-4 L4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "In 4-bit shift register: 0110, illustrate how many clock pulses are required to change the content of shift register when all 1's (using by XOR gate.)",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-4 L4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

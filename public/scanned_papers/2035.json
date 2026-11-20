@@ -1,0 +1,132 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Agriculture Sciences",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Mid-term Examination, Fall 2026",
+    "courseCode": "0811 2101",
+    "courseTitle": "Principles of Weed Science",
+    "sectionsAndTeachers": "Level and Term: 2-1, Section: 253 (A, B, C), Teacher Initial: DMH, SA",
+    "time": "1 hour and 30 minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": "Split answering is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Briefly explain the following terms:",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO1,CLO1,C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Crop-weed Association",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Sedge weeds",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Perennial weeds",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "Exotic weed",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "e",
+          "text": "Vegetative propagation",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Classify weeds based on their life cycle. Provide examples with scientific names.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO1,CLO1,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Explain the concept of a weed with a suitable example. What makes weeds stronger than crops?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO2,CLO4,C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "How do weeds affect crop production and human welfare?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "PLO2,CLO4,C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "How do weeds propagate through vegetative organs? Discuss with examples.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO3,CLO3,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "A cropland was weed-free in 2025 but became weed-infested in the 2026 cropping season. What could have transported the weeds into the new field? Discuss the ways, with examples.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO2,CLO5,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

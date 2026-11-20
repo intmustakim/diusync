@@ -1,0 +1,72 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Midterm Examination, Fall 2026",
+    "courseCode": "CSE 223",
+    "courseTitle": "Digital Logic Design",
+    "sectionsAndTeachers": "Level: 2 Term: 3 Batch: 68",
+    "time": "1:30 Hrs",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Show all necessary steps to convert $(23122)_4$ to $(?)_6$ and give the diminished-radix complement of the resulting number.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "A combinational logic function is defined as $F(A, B, C, D) = [(A + BD)' (A'C + D)]'$. Draw the logic circuit using NOR gates only. Label the intermediate transformations required to implement the function and indicate the number of NOR gates used. Assume that only the uncomplemented input variables $(A, B, C, D)$ are available.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "A four-variable Boolean function is given in standard SOP form: $F(A, B, C, D) = A'B' + AC + BD'$. Develop the given function into canonical SOP and canonical POS forms. Demonstrate the results using minterm and maxterm summation/product notation, respectively, showing the corresponding indices.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "A Boolean function is given as $A'B'D' + A'BD' + AB'C'D + ABD$. The simplified expression obtained using a four-variable Karnaugh map is $F(A, B, C, D) = A'D' + AD$. Apply the Karnaugh map method to verify the given simplified expression and identify whether don't-care conditions are required.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "A digital processing unit is required to perform a three-variable binary arithmetic operation in which one binary variable is reduced by the other binary variable, accounting for any borrowing from the preceding lower-order stage. Only a decoder and basic logic gates are available for implementation. Explain how the circuit can be constructed analyzing the complete truth table with the corresponding Boolean expressions and drawing the complete logic circuit.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

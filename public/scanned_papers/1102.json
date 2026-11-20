@@ -1,0 +1,97 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Examination, Fall 2025",
+    "courseCode": "CSE317",
+    "courseTitle": "Microprocessor and Micro-controller",
+    "sectionsAndTeachers": "Level: 3 Term: 1 Batch: 65",
+    "time": "02:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "You are working with an STM32 microcontroller running an RTOS (Real-Time Operating System). The micro-controller controls a traffic light system via GPIO pins.\ni. Explain how the RTOS scheduler does the job to run simultaneously without interfering with each other with an example.\nii. Describe the GPIO pin Configuration of STM 32 micro-controller",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "A micro-controller is used in a simple LED blinking circuit. The micro-controller turns the LED ON and OFF at a fixed interval using a timer. Illustrate how the micro-controller components interprets to complete this task.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Explain how a microcontroller handles interrupts, including the role of vector tables. Compare Von Neumann and Harvard architectures. Which architecture is commonly used in microcontrollers and why?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "1. You are writing a simple program to hide a secret message in memory. You have a 10-character space in memory where you want to:\nFill all 10 spots with '*' characters (to hide any old data)\nWrite your name \"ALI\" at the beginning\nStarting Memory\n??????????\nAfter Step 1 (fill with '*'):\n**********\nStep 2\nALI*******\n2. Use string instructions to find the first character 'c' from the string \"microprocessor\" and the position.",
+          "displayMath": null,
+          "marks": "3+3",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "b",
+          "subNum": null,
+          "text": "Write an 8086 assembly program that:\nPushes five ASCII characters (for example, 'H', 'E', 'L', 'L', 'O') onto the stack\nPops and displays the characters on the screen in reverse order (so the output should be \"OLLEH\").\nUse stack instructions (PUSH, POP) and DOS interrupt INT 21h for display.\nDo not use loops — manually handle the pushes and pops for this exercise.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "c",
+          "subNum": null,
+          "text": ".CODE\nMAIN PROC\nMOV AX, @DATA\nMOV DS, AX\nMOV AX, FFFFh\nADD AL, 1\nMOV BX, B9F6h\nSUB BH, 2\nDEC AL\nXCHG AX, BX\nApply the flag instruction concepts to find changes for all the instructions where flag bit will be effected and calculate the flag its.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "A security module stores 8 status flags in AL = 1100 1101. Analyze the results by using Logic, Shift, Rotation instructions.\nAL = D7 D6 D5 D4 D3 D2 D1 D0\nD7: CCTV active; D6: Laser fence ON; D5: Siren ON; D4: Motion detected; D3: Tamper alert; D2: Backup battery ON; D1: Night mode; D0: Fire detected\na. Check whether fire detected is active.\nb. Turn OFF the motion detected bit.\nc. Rotate the register left by 3 bits.\nd. After rotation, clear CCTV without direct masking.\ne. Extract the top 2 bits after rotation (D7-D6)",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

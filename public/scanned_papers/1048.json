@@ -1,0 +1,97 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Mid Examination, Summer 2025",
+    "courseCode": "CSE445",
+    "courseTitle": "Natural Language Processing",
+    "sectionsAndTeachers": "Level: 3 Term: 3 Batch: 62",
+    "time": "01:30 Hours",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Natural Language Processing (NLP) systems have achieved remarkable progress with the advent of deep learning architectures; however, they still fall short of achieving comprehensive language understanding. i) Define and illustrate the types of linguistic ambiguity (lexical, syntactic, semantic, and pragmatic) and explain their impact on NLP system performance. ii) Analyze the syntactic and semantic variability across languages and domains. How do these variations affect the generalizability and adaptability of NLP models?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "You are developing a Named Entity Recognition (NER) model to extract key entities (e.g., organizations, locations, person names, and financial terms) from informal, user-generated financial texts such as forum posts and social media updates. These texts are noisy, often unstructured, and contain inconsistent capitalization, misspellings, abbreviations, and domain-specific terminology. Critically evaluate how each of the following preprocessing steps may help or hinder the performance of your NER model:\n• Lowercasing\n• Stop-word removal\n• Lemmatization or stemming\n• Tokenization (subword vs. word-level)\n• Handling misspellings and abbreviations\n• Removing special characters and hashtags\nWhich preprocessing choices would you avoid, customize, or enhance specifically for the NER task? Justify your decisions with respect to preserving entity boundaries, context, and semantic fidelity. Provide examples where applicable.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Apply Consistency parsing for the following Sentence \"The quick brown fox jumps over the lazy dog near the river.\" Where CFG\n$S \\rightarrow NP \\ VP$\n$NP \\rightarrow Det \\ AdjP \\ N$\n$AdjP \\rightarrow Adj \\ Adj \\ | \\ Adj$\n$VP \\rightarrow V \\ PP \\ PP$\n$PP \\rightarrow P \\ NP$",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Between Consistency and Dependency parsing which one you will depend to achieve your goal.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Given the following three documents:\nDoc1: \"apple banana apple\"\nDoc2: \"banana fruit banana apple\"\nDoc3: \"fruit apple orange orange\"\nCalculate the TF-IDF values for the terms \"apple,\" \"banana,\" \"fruit,\" and \"orange\" in each document.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "In the context of building a text classification model for sentiment analysis, explain how overfitting and underfitting can impact model performance. Discuss the causes of each, how they might manifest in NLP tasks, and propose methods to detect and mitigate overfitting and underfitting during model training.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Given the following training documents and their sentiment classes:\nDocument | Text | Class\nD1 | \"love this movie\" | Positive\nD2 | \"hate this movie\" | Negative\nD3 | \"this movie is great\" | Positive\nD4 | \"this movie is bad\" | Negative\nGiven the sentence \"this movie is great\", compute the posterior probabilities for both classes using the Naive Bayes formula. Based on your calculations, classify the sentence as Positive or Negative.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Table containing training documents D1-D4 with text and sentiment classes."
+        }
+      ]
+    }
+  ]
+}

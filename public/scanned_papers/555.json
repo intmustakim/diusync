@@ -1,0 +1,142 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science and Engineering",
+    "examTitle": "Midterm Examination, Fall 2025",
+    "courseCode": "PHY101",
+    "courseTitle": "Physics I",
+    "sectionsAndTeachers": "Level: 1 Term: 2 Batch: 69",
+    "time": "1.5 Hours (90 Min.)",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Can you recall the key differences between transverse waves and longitudinal waves?",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Why is the Newton's first law of motion called law of inertia.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Explain the physical properties of curl.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "Write down the mathematical form of a general ordinary differential equation for SHM and the corresponding form of its general solution.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "e",
+          "text": "State the work-energy theorem with mathematical expression.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "A child rolls a drum-shaped barrel down a hill. Interpret the moment of inertia of the barrel about its axis and radius of gyration.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Standing on a river bridge, a boy throws a stone into the air with some angle to the horizontal. Explain how the stone's trajectory is formed by the combined effect of its horizontal motion and gravity.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Demonstrate using mathematical equation that the total energy of a particle engaged in Simple Harmonic Motion (SHM) remains constant at any given moment.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Identify the divergence $\\vec{A} = 4x^2yz \\hat{i} + 3xy^3 \\hat{j} - 2x^2yz^2 \\hat{k}$ at position $(2, -1, 1)$.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "During a football match at Daffodil International University, a player from the CSE department kicks the ball with a speed of $28 \\text{ m/s}$ at an angle of $40^\\circ$ to the horizontal. The ball is aimed toward the goal defended by the Software department team. (a) How long will the ball be in the air? (b) How far will it travel before hitting the ground? (c) What is the maximum height it reaches?",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "A particle performs simple harmonic motion described by the equation $Y = 12 \\sin(50t + \\phi)$. At time $t = 0$, the particle has a displacement of $8 \\text{ cm}$. Determine the time period of the motion, the frequency, and the maximum velocity of the particle. Additionally, calculate the phase difference between the positions of the particle at $t = 0$ and $t = 4 \\text{ seconds}$.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "d",
+          "text": "A $70 \\text{ kg}$ box is pulled by $400 \\text{ N}$ force at an angle $30^\\circ$ deg with horizontal. If the coefficient of sliding friction is $0.5$, solve the acceleration of the box.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "A free body diagram showing a box on a horizontal surface being pulled by a force vector F at an angle theta, with gravity mg acting downwards, a normal force N acting upwards, and a friction force f acting in the opposite direction of motion."
+        }
+      ]
+    }
+  ]
+}

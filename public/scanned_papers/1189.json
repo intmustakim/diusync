@@ -1,0 +1,72 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": null,
+    "examTitle": "Quiz Test 02 (Missing Quiz)",
+    "courseCode": "CIS131",
+    "courseTitle": "Computer Architecture and Organization",
+    "sectionsAndTeachers": null,
+    "time": "40 mins",
+    "marks": "15",
+    "answerAll": "Answer ALL Questions:",
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Encode the following MIPS instructions into their 32-bit machine code:\na) add $t2, $s3, $s4\nb) lw $t3, 17($s2)\nUse the following register numbers and opcodes:\n$t2 = $10; $t3 = $14; $s2 = $18; $s3 = $19; $s4 = $20;\nadd opcode = 100000; lw opcode = 100011",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "What are the differences between Immediate and Indirect Addressing Modes?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Mention one use case of Direct Addressing Mode.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "A web application spends part of its execution time processing image compression. A new hardware accelerator makes the compression task run 7 times faster, while the rest of the application remains unchanged. If compression accounts for 45% of the total execution time, find the overall system speedup.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "Consider two programs A and B that solve a given problem. A is scheduled to run on a processor P1 operating at 2.2 GHz and B is scheduled to run on processor P2 running at 3.6 GHz. A has a total of 6500 instructions, out of which 15% are load/store instructions, 45% are ALU instructions, and the rest are branch instructions. B is composed of 20% ALU instructions. The number of branch instructions in B is 35%, and the rest are load/store instructions. Total instruction count of B is 8000. In both P1 and P2, branch instructions have an average CPI of 4 and ALU instructions have an average CPI of 2. Both architectures differ in the CPI of load/store instructions. They are 3 and 2 for P1 and P2, respectively.\na) Find CCT for each processor.\nb) Calculate the average CPI for both.\nc) Calculate the execution time for both.\nd) Determine which processor is faster and by what speedup factor.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

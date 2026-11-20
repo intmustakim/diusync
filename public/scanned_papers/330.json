@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Nutrition and Food Engineering",
+    "examTitle": "Midterm Examination Fall 2025",
+    "courseCode": "0531-1103",
+    "courseTitle": "Physical, Inorganic and Analytical Chemistry",
+    "sectionsAndTeachers": "Section: 253 All, Course Teacher Initials: DNU, DAMR, DZI",
+    "time": "1 hour 30 minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": "Splitting any answer is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Write the symbols of all alkali and alkaline-earth metals.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1; PLO1; C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "How i) ionization energy ii) electronegativity and iii) atomic radius changes across period-2 in periodic table?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1; PLO1; C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Write down the electronic configuration of the following elements: (i) Fe (ii) Cu.",
+          "displayMath": null,
+          "marks": "1+1",
+          "clo": "CLO1; PLO1; C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "What are isotopes, isobars, and isotones? Give an example for each of them.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1; PLO1; C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "What are the differences between ionic and covalent bond?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1; PLO1; C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Define Hydrogen Bonding. Explain the types of Hydrogen Bonding with examples.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1; PLO1; C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "How many molecules are present in 15g of $CO_2$?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2; PLO1; C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "A 500mL solution has 40g substance dissolved in it, and its molarity is 0.75. What is the molecular mass of the solute in the solution?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2; PLO1; C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Determine the Oxidation State of the central atom of the following compounds: i) P in $Na_3PO_3$ (ii) B in $NaBH_4$ (iii) Cr in $K_2Cr_2O_7$ (iv) P in $H_3PO_4$.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2; PLO1; C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "The percent composition of a compound is C=92.31%, H=7.69%. When molecular mass of the compound is 78, determine its molecular formula.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2; PLO1; C3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

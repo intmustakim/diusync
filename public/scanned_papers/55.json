@@ -1,0 +1,172 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Final Examination Summer 2026",
+    "courseCode": "0512-1305",
+    "courseTitle": "Animal and Human Physiology",
+    "sectionsAndTeachers": "Level and Term: L-1, T-3 | Section: 253 (A+B) | Course Teacher Initials: DZI",
+    "time": "02 Hours",
+    "marks": "40",
+    "answerAll": "Answer the following questions:",
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define Digestion. Illustrate the processes of the digestive system.",
+          "displayMath": null,
+          "marks": "2.0",
+          "clo": "CLO1, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Explain the swallowing mechanism of the digestive system.",
+          "displayMath": null,
+          "marks": "3.0",
+          "clo": "CLO3, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "How do hormone regulators control the digestive process?",
+          "displayMath": null,
+          "marks": "3.0",
+          "clo": "CLO1, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Define the reproductive system. State the functions of the male reproductive organs.",
+          "displayMath": null,
+          "marks": "2.0",
+          "clo": "CLO2, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "State the essential steps of spermatogenesis.",
+          "displayMath": null,
+          "marks": "3.0",
+          "clo": "CLO1, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Explain the structure of the ovary and the ovulation process.",
+          "displayMath": null,
+          "marks": "3.0",
+          "clo": "CLO3, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Show the major events in the female reproductive cycle.",
+          "displayMath": null,
+          "marks": "3.0",
+          "clo": "CLO1, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "What is gonadotropic hormone? Outline the functions of Follicle-stimulating hormone (FSH)?",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO2, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "Elaborate the functions of testosterone. Explain the disorder due to low and high production of the testosterone hormone",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO2, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Explain the term hormone. Discuss the functions of the endocrine system.",
+          "displayMath": null,
+          "marks": "2.0",
+          "clo": "CLO1, PLO1, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Write the mechanisms of the control system of hormonal secretions.",
+          "displayMath": null,
+          "marks": "3.0",
+          "clo": "CLO1, PLO1, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "c",
+          "text": "Compare between exocrine and endocrine glands.",
+          "displayMath": null,
+          "marks": "3.0",
+          "clo": "CLO1, PLO1, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "List the functions of the human skin.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO2, PLO1, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Write about the electrical synapse and the features of electrical synapses.",
+          "displayMath": null,
+          "marks": "3.0",
+          "clo": "CLO1, PLO1, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "c",
+          "text": "Justify why action potentials travel faster on myelinated axons than on unmyelinated ones?",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO3, PLO1, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -2,371 +2,750 @@
 
 import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { auth, db } from "@/lib/firebase";
 import { onAuthStateChanged, signOut, updateProfile } from "firebase/auth";
 import { ref, onValue, update } from "firebase/database";
-import { 
-  ArrowLeft, User as UserIcon, GraduationCap, Briefcase, 
-  Users, BookOpen, LogOut, Edit2, Camera, Loader2, ListTodo, ChevronRight
-} from "lucide-react";
-import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
-import { useMinLoadingTime } from "@/hooks/use-min-loading-time";
-import { PageLoader } from "@/components/PageLoader";
-import { getFriendlyErrorMessage } from "@/lib/friendly-errors";
+import { SiteFooter } from "@/components/SiteFooter";
 import { uploadImageSafe } from "@/lib/image-upload";
+import { CRAccessModal } from "@/components/academic/CRAccessModal";
+import { ShieldCheck, LogIn } from "lucide-react";
+import { ImageCropperModal } from "@/components/ui/ImageCropperModal";
+import "./profile.css";
+
+const DEPARTMENTS = [
+  "SWE – Software Engineering",
+  "CSE – Computer Science",
+  "EEE – Electrical Engineering",
+  "BBA – Business Administration",
+  "LAW – Law",
+];
+
+function ini(n: string) {
+  if (!n || !n.trim()) return "U";
+  const a = n.trim().split(/\s+/);
+  return (
+    ((a[0] || "")[0] || "") +
+    ((a.length > 1 ? a[a.length - 1][0] : "") || "")
+  ).toUpperCase() || "U";
+}
 
 export default function ProfilePage() {
   const router = useRouter();
   const [user, setUser] = useState<any>(null);
+  const [authLoading, setAuthLoading] = useState(true);
+  const [isCRModalOpen, setIsCRModalOpen] = useState(false);
   const [profileData, setProfileData] = useState<any>(null);
-  const [loading, setLoading] = useState(true);
-  const [uploadingImage, setUploadingImage] = useState(false);
+
+  // Profile data (no hardcoded defaults)
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [department, setDepartment] = useState("");
+  const [role, setRole] = useState("Student");
+  const [batch, setBatch] = useState("");
+  const [section, setSection] = useState("");
+
+  // Edit mode state
   const [isEditing, setIsEditing] = useState(false);
   const [editName, setEditName] = useState("");
-  const [editPhotoUrl, setEditPhotoUrl] = useState("");
-  const [saving, setSaving] = useState(false);
-  
+  const [editDepartment, setEditDepartment] = useState(DEPARTMENTS[0]);
+  const [editBatch, setEditBatch] = useState("");
+  const [editSection, setEditSection] = useState("");
+
+  // Errors state
+  const [errors, setErrors] = useState<{ n?: boolean; b?: boolean; s?: boolean }>({});
+
+  // Sign out confirmation & toast
+  const [showConfirmSignOut, setShowConfirmSignOut] = useState(false);
+  const [toastText, setToastText] = useState("");
+  const [toastActive, setToastActive] = useState(false);
+  const toastTimerRef = useRef<NodeJS.Timeout | null>(null);
+
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const nameInputRef = useRef<HTMLInputElement>(null);
+  const [uploadingImage, setUploadingImage] = useState(false);
+  const [cropperOpen, setCropperOpen] = useState(false);
+  const [pendingCropFile, setPendingCropFile] = useState<File | null>(null);
+
+  const showToast = (msg: string) => {
+    setToastText(msg);
+    setToastActive(true);
+    if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    toastTimerRef.current = setTimeout(() => {
+      setToastActive(false);
+    }, 2600);
+  };
 
   useEffect(() => {
+    let unsubscribeDb: (() => void) | undefined;
     const unsubscribeAuth = onAuthStateChanged(auth, (currentUser) => {
+      if (unsubscribeDb) {
+        unsubscribeDb();
+        unsubscribeDb = undefined;
+      }
+      setAuthLoading(false);
       if (currentUser) {
         setUser(currentUser);
-        // Fetch from crRequests to get department, batch, section etc
-        const requestsRef = ref(db, 'crRequests');
-        onValue(requestsRef, (snapshot) => {
-          if (snapshot.exists()) {
-            const data = snapshot.val();
-            const reqs = Object.entries(data).map(([key, val]: any) => ({ id: key, ...val }));
-            const myReq = reqs.find((r) => r.userEmail === currentUser.email);
-            if (myReq) {
-              setProfileData(myReq);
+        const resolvedName = currentUser.displayName || currentUser.email?.split("@")[0] || "User";
+        setName(resolvedName);
+        setEditName(resolvedName);
+        setEmail(currentUser.email || "");
+        setRole("Student");
+
+        const requestsRef = ref(db, "crRequests");
+        unsubscribeDb = onValue(
+          requestsRef,
+          (snapshot) => {
+            if (snapshot.exists()) {
+              const data = snapshot.val();
+              const reqs = Object.entries(data).map(([key, val]: any) => ({
+                id: key,
+                ...val,
+              }));
+              const myReq = reqs.find(
+                (r) => r.userEmail && r.userEmail.toLowerCase() === currentUser.email?.toLowerCase()
+              );
+              if (myReq) {
+                setProfileData(myReq);
+                if (myReq.name) {
+                  setName(myReq.name);
+                  setEditName(myReq.name);
+                }
+                if (myReq.department) {
+                  const matched = DEPARTMENTS.find((d) =>
+                    d.toLowerCase().startsWith(myReq.department.toLowerCase())
+                  );
+                  if (matched) {
+                    setDepartment(matched);
+                    setEditDepartment(matched);
+                  } else {
+                    setDepartment(myReq.department);
+                    setEditDepartment(myReq.department);
+                  }
+                }
+                if (myReq.batch) {
+                  setBatch(myReq.batch);
+                  setEditBatch(myReq.batch);
+                }
+                if (myReq.section) {
+                  setSection(myReq.section);
+                  setEditSection(myReq.section);
+                }
+                if (myReq.status === "approved") {
+                  setRole("Class Representative");
+                }
+              }
             }
+          },
+          (err) => {
+            console.warn("Profile crRequests listener error:", err);
           }
-          setLoading(false);
-        });
+        );
       } else {
-        router.push("/menu");
+        setUser(null);
+        setProfileData(null);
+        setName("");
+        setEmail("");
+        setDepartment("");
+        setRole("");
+        setBatch("");
+        setSection("");
+        setIsEditing(false);
       }
     });
 
-    return () => unsubscribeAuth();
-  }, [router]);
-
-  const handleSignOut = async () => {
-    try {
-      await signOut(auth);
-      router.push("/menu");
-    } catch (e) {
-      console.error("Sign out error", e);
-    }
-  };
-
-  const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file || !profileData?.id) return;
-
-    try {
-      setUploadingImage(true);
-      const res = await uploadImageSafe(file);
-      if (res.success && res.url) {
-        setEditPhotoUrl(res.url);
-      } else {
-        throw new Error(res.error || "Upload failed");
-      }
-    } catch (error: any) {
-      console.error("Image upload failed", error);
-      alert(getFriendlyErrorMessage(error, "Image upload failed. Please try again."));
-    } finally {
-      setUploadingImage(false);
-    }
-  };
-
-  const handleSaveProfile = async () => {
-    if (!profileData?.id || !user) return;
-    
-    try {
-      setSaving(true);
-      
-      await update(ref(db, `crRequests/${profileData.id}`), {
-        userName: editName,
-        photoURL: editPhotoUrl
-      });
-      
-      await updateProfile(user, {
-        displayName: editName,
-        photoURL: editPhotoUrl
-      });
-      
-      setProfileData({ 
-        ...profileData, 
-        userName: editName, 
-        photoURL: editPhotoUrl 
-      });
-      setIsEditing(false);
-    } catch (e) {
-      console.error("Failed to save profile", e);
-      alert(getFriendlyErrorMessage(e, "Failed to save profile changes. Please try again."));
-    } finally {
-      setSaving(false);
-    }
-  };
+    return () => {
+      unsubscribeAuth();
+      if (unsubscribeDb) unsubscribeDb();
+      if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    };
+  }, []);
 
   const handleStartEdit = () => {
-    setEditName(displayName);
-    setEditPhotoUrl(photoUrl || "");
+    setEditName(name);
+    setEditDepartment(department || DEPARTMENTS[0]);
+    setEditBatch(batch);
+    setEditSection(section);
+    setErrors({});
     setIsEditing(true);
+    setTimeout(() => {
+      nameInputRef.current?.focus();
+    }, 50);
   };
 
-  const isLoading = useMinLoadingTime(loading);
-
-  if (isLoading) {
-    return <PageLoader />;
-  }
-
-  const displayName = profileData?.userName || user?.displayName || "Unknown User";
-  const displayEmail = profileData?.userEmail || user?.email || "";
-  const photoUrl = profileData?.photoURL || user?.photoURL;
-
-  const formatDepartment = (dept: string | undefined) => {
-    if (!dept) return "Not set";
-    if (dept.toUpperCase() === "SWE") return "SWE - Software Engineering";
-    return dept;
+  const handleCancelEdit = () => {
+    setIsEditing(false);
+    setErrors({});
   };
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    show: {
-      opacity: 1,
-      transition: { staggerChildren: 0.1 }
+  const handleSaveEdit = async () => {
+    const n = editName.trim();
+    const b = editBatch.trim();
+    const s = editSection.trim();
+
+    const bad = {
+      n: !n,
+      b: !/^\d{1,3}$/.test(b),
+      s: !s,
+    };
+    setErrors(bad);
+
+    if (bad.n || bad.b || bad.s) {
+      return;
+    }
+
+    const upperSection = s.toUpperCase();
+    setName(n);
+    setBatch(b);
+    setSection(upperSection);
+    setDepartment(editDepartment);
+    setIsEditing(false);
+    setErrors({});
+    showToast("Profile updated");
+
+    if (auth.currentUser) {
+      try {
+        await updateProfile(auth.currentUser, { displayName: n });
+        if (profileData?.id) {
+          await update(ref(db, `crRequests/${profileData.id}`), {
+            name: n,
+            batch: b,
+            section: upperSection,
+            department: editDepartment.split(" ")[0],
+          });
+        }
+      } catch (e) {
+        console.error("Profile update error:", e);
+      }
     }
   };
 
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    show: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 300, damping: 24 } }
+  const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+      showToast("Please upload a valid image");
+      return;
+    }
+
+    if (file.size > 12 * 1024 * 1024) {
+      showToast("Image must be under 12MB");
+      return;
+    }
+
+    setPendingCropFile(file);
+    setCropperOpen(true);
+    e.target.value = "";
+  };
+
+  const handleCropComplete = async (croppedFile: File) => {
+    setUploadingImage(true);
+    try {
+      const res = await uploadImageSafe(croppedFile);
+      if (!res.success || !res.url) {
+        throw new Error(res.error || "Failed to upload image");
+      }
+      const publicUrl = res.url;
+      if (auth.currentUser) {
+        await updateProfile(auth.currentUser, { photoURL: publicUrl });
+        if (profileData?.id) {
+          await update(ref(db, `crRequests/${profileData.id}`), {
+            photoURL: publicUrl,
+          });
+        }
+        setUser({ ...auth.currentUser, photoURL: publicUrl });
+      }
+      showToast("Profile photo updated successfully!");
+    } catch (err) {
+      console.error(err);
+      showToast("Failed to upload photo");
+    } finally {
+      setUploadingImage(false);
+      setPendingCropFile(null);
+    }
+  };
+
+  const handleConfirmSignOut = async () => {
+    setShowConfirmSignOut(false);
+    if (auth.currentUser) {
+      try {
+        await signOut(auth);
+        setUser(null);
+        setName("");
+        setEmail("");
+        setDepartment("");
+        setRole("");
+        setBatch("");
+        setSection("");
+        setIsEditing(false);
+        showToast("Signed out");
+      } catch (err) {
+        console.error(err);
+        showToast("Sign out failed");
+      }
+    } else {
+      showToast("Signed out");
+    }
   };
 
   return (
-    <div className="min-h-screen bg-background text-foreground pb-20 font-sans selection:bg-primary/30">
-      <div className="fixed inset-0 pointer-events-none overflow-hidden">
-        <div className="absolute -top-[10%] -left-[10%] w-[40%] h-[40%] rounded-full bg-primary/5 blur-[120px]" />
-        <div className="absolute top-[40%] -right-[10%] w-[30%] h-[30%] rounded-full bg-blue-500/5 blur-[100px]" />
-      </div>
+    <div className="flex min-h-screen w-full flex-col bg-[var(--bg)] text-[var(--fg)]">
+      {/* SVG definitions matching design-reference/profile.html */}
+      <svg width="0" height="0" style={{ position: "absolute", display: "none" }}>
+        <defs>
+          <symbol id="home" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8M5 10v10h14V10" /></symbol>
+          <symbol id="cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" /><path d="M16 2v4M8 2v4M3 10h18" /></symbol>
+          <symbol id="cap" viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5zM6 12v5c3 2 9 2 12 0v-5" /></symbol>
+          <symbol id="door" viewBox="0 0 24 24"><path d="M4 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17M2 21h20M12 12h.01" /></symbol>
+          <symbol id="menu" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16" /></symbol>
+          <symbol id="x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" /></symbol>
+          <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3" /></symbol>
+          <symbol id="arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></symbol>
+          <symbol id="up" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" /></symbol>
+          <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></symbol>
+          <symbol id="bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21a2 2 0 0 0 4 0" /></symbol>
+          <symbol id="moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" /></symbol>
+          <symbol id="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+          <symbol id="chk" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" /></symbol>
+          <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0 1 16 0" /></symbol>
+          <symbol id="camera" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z" /></symbol>
+          <symbol id="pencil" viewBox="0 0 24 24"><path d="M17 3a2.8 2.8 0 0 1 4 4L7.5 20.5 2 22l1.5-5.5z" /></symbol>
+          <symbol id="logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" /></symbol>
+          <symbol id="back" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6" /></symbol>
+          <symbol id="chr" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" /></symbol>
+          <symbol id="courses" viewBox="0 0 24 24"><path d="m3 5 2 2 3-3M3 12l2 2 3-3M3 19l2 2 3-3M12 6h9M12 13h9M12 20h9" /></symbol>
+          <symbol id="brief" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" /><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /></symbol>
+          <symbol id="alert" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01" /></symbol>
+          <symbol id="toast-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="m8 12 3 3 5-6" /></symbol>
+          <symbol id="book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14zM20 17v4H6.5" /></symbol>
+          <symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5" /><path d="M2 21a7 7 0 0 1 14 0M16 4.5a3.5 3.5 0 0 1 0 7M22 21a7 7 0 0 0-4-6.3" /></symbol>
+        </defs>
+      </svg>
 
-      <input 
-        type="file" 
-        ref={fileInputRef} 
-        onChange={handleImageUpload} 
-        accept="image/*" 
-        className="hidden" 
-      />
+      <main id="top" className="profile-page flex-1 w-full pb-16">
+        {/* Sub Header */}
+        <div className="sub">
+          <div className="w">
+            <button
+              type="button"
+              className="bk"
+              onClick={() => {
+                if (typeof window !== "undefined" && window.history.length > 1) {
+                  router.back();
+                } else {
+                  router.push("/menu");
+                }
+              }}
+              aria-label="Go back"
+            >
+              <svg className="i">
+                <use href="#back" />
+              </svg>
+            </button>
+            <h1>Profile</h1>
+          </div>
+        </div>
 
-      <div className="p-4 flex items-center sticky top-0 z-30 bg-background/60 backdrop-blur-xl border-b border-border/40">
-        <button 
-          onClick={() => router.back()} 
-          className="w-10 h-10 flex items-center justify-center rounded-full bg-secondary/50 hover:bg-secondary transition-all hover:scale-105 active:scale-95"
-        >
-          <ArrowLeft className="w-5 h-5 text-foreground" />
-        </button>
-        <h1 className="text-lg font-semibold ml-4">Profile</h1>
-      </div>
-
-      <motion.div 
-        variants={containerVariants}
-        initial="hidden"
-        animate="show"
-        className="max-w-md mx-auto px-4 pt-6 pb-8 relative z-10"
-      >
-        
-        <motion.div variants={itemVariants as any} className="flex flex-col items-center mt-2 mb-8">
-          <div className="relative mb-5 group">
-            <div className="w-32 h-32 rounded-full p-[3px] bg-gradient-to-tr from-primary via-blue-500 to-indigo-500 shadow-xl shadow-primary/20 transition-transform duration-500 group-hover:scale-105">
-              <div className="w-full h-full rounded-full bg-background p-1 relative overflow-hidden">
-                {(isEditing ? editPhotoUrl : photoUrl) ? (
-                  <img src={isEditing ? editPhotoUrl : photoUrl} alt="Profile" className="w-full h-full rounded-full object-cover" />
-                ) : (
-                  <img 
-                    src={`https://ui-avatars.com/api/?name=${encodeURIComponent(isEditing ? editName || displayName : displayName)}&background=0ea5e9&color=fff&size=256&font-bold=true`} 
-                    alt="Profile" 
-                    className="w-full h-full rounded-full object-cover" 
+        {/* Profile Main Body */}
+        <div className="w">
+          {authLoading ? (
+            <div className="flex flex-col items-center justify-center py-28 text-[var(--muted)]">
+              <div className="h-7 w-7 rounded-full border-2 border-[var(--fg)] border-t-transparent animate-spin mb-4" />
+              <p className="text-sm font-medium tracking-wide">Loading profile...</p>
+            </div>
+          ) : !user ? (
+            <div className="my-12 max-w-md mx-auto bg-[var(--card)] border border-[var(--border)] rounded-[22px] p-8 sm:p-10 flex flex-col items-center text-center shadow-lg">
+              <div className="w-16 h-16 rounded-[18px] bg-[var(--sub)] border border-[var(--border)] flex items-center justify-center mb-5 text-[var(--fg)] shadow-xs">
+                <ShieldCheck className="w-8 h-8" />
+              </div>
+              <h2 className="text-xl sm:text-2xl font-bold font-display text-[var(--fg)] tracking-tight mb-2">
+                Authentication Required
+              </h2>
+              <p className="text-sm text-[var(--muted)] leading-relaxed max-w-sm mb-7">
+                You are not logged in. Please sign in with your university account or CR credentials to view and manage your profile.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-3 w-full">
+                <button
+                  type="button"
+                  onClick={() => setIsCRModalOpen(true)}
+                  className="btn p flex-1 h-11 text-sm font-semibold tracking-wide inline-flex items-center justify-center gap-2 cursor-pointer shadow-xs"
+                >
+                  <LogIn className="w-4 h-4" />
+                  Log in
+                </button>
+                <button
+                  type="button"
+                  onClick={() => router.push("/")}
+                  className="btn flex-1 h-11 text-sm font-medium inline-flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  Back to Home
+                </button>
+              </div>
+            </div>
+          ) : (
+            <div className="pf" id="pf">
+              {/* Identity Aside Card */}
+              <aside className={`id ${isEditing ? "ed" : ""}`}>
+                <div className="avw">
+                  <div className="av" aria-hidden="true">
+                    {user?.photoURL ? (
+                      <img
+                        src={user.photoURL}
+                        alt={name || "User"}
+                        referrerPolicy="no-referrer"
+                        className="w-full h-full object-cover"
+                      />
+                    ) : (
+                      ini(name || user?.email?.split("@")[0] || "U")
+                    )}
+                  </div>
+                  <input
+                    type="file"
+                    ref={fileInputRef}
+                    onChange={handleImageUpload}
+                    accept="image/png,image/jpeg,image/webp"
+                    className="hidden"
                   />
-                )}
-                {isEditing && (
-                  <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity rounded-full">
-                    <span className="text-white text-xs font-medium">Change Photo</span>
+                  <button
+                    type="button"
+                    className="cam"
+                    aria-label="Change photo"
+                    onClick={() => fileInputRef.current?.click()}
+                    disabled={uploadingImage}
+                  >
+                    <svg className="i">
+                      <use href="#camera" />
+                    </svg>
+                  </button>
+                </div>
+
+                <h2>{name || "User"}</h2>
+                <div className="em">{email || "No email available"}</div>
+                <span className="bdg">
+                  {role || "Student"}{department ? ` · ${department}` : ""}
+                </span>
+
+                {!isEditing && (
+                  <div>
+                    <button
+                      type="button"
+                      className="btn"
+                      id="eb"
+                      onClick={handleStartEdit}
+                    >
+                      <svg className="i">
+                        <use href="#pencil" />
+                      </svg>
+                      Edit profile
+                    </button>
                   </div>
                 )}
-              </div>
-            </div>
-            {isEditing && (
-              <button 
-                onClick={() => fileInputRef.current?.click()}
-                className="absolute bottom-0 right-0 w-10 h-10 bg-primary text-primary-foreground rounded-full border-4 border-background flex items-center justify-center hover:scale-110 active:scale-95 transition-all shadow-lg"
-                disabled={uploadingImage}
-              >
-                {uploadingImage ? (
-                  <Loader2 className="w-4 h-4 animate-spin" />
-                ) : (
-                  <Camera className="w-4 h-4" />
-                )}
-              </button>
-            )}
-          </div>
+              </aside>
 
-          <h1 className="text-2xl font-bold tracking-tight mb-1 text-center bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/70">
-            {isEditing ? editName || displayName : displayName}
-          </h1>
-          <p className="text-muted-foreground text-sm mb-4">{displayEmail}</p>
-          
-          <div className="bg-primary/10 border border-primary/20 rounded-full px-5 py-1.5 flex items-center gap-2 mb-6 shadow-sm">
-            <span className="text-xs text-primary font-bold tracking-wide uppercase">
-              Student • {formatDepartment(profileData?.department).replace("Not set", "N/A")}
-            </span>
-          </div>
+              {/* Right Group: Cards */}
+              <div className="rg">
+                <section className={`card ${isEditing ? "ed" : ""}`}>
+                  <div className="ch">
+                    <span className="ic">
+                      <svg className="i">
+                        <use href="#user" />
+                      </svg>
+                    </span>
+                    <h3>Personal information</h3>
+                    <div className="ac">
+                      <button
+                        type="button"
+                        className="btn"
+                        id="cn"
+                        onClick={handleCancelEdit}
+                      >
+                        Cancel
+                      </button>
+                      <button
+                        type="button"
+                        className="btn p"
+                        id="sv"
+                        onClick={handleSaveEdit}
+                      >
+                        Save changes
+                      </button>
+                    </div>
+                  </div>
 
-          <AnimatePresence mode="wait">
-            {isEditing ? (
-              <motion.div 
-                key="editing"
-                initial={{ opacity: 0, y: -10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                className="flex gap-3 w-full max-w-[260px]"
-              >
-                <button 
-                  onClick={() => setIsEditing(false)}
-                  className="flex-1 bg-secondary hover:bg-secondary/80 text-secondary-foreground font-semibold text-sm py-2.5 rounded-full transition-all active:scale-95"
+                  <div className="fg2">
+                    {isEditing ? (
+                      <>
+                        {/* Name Edit */}
+                        <div className={`fd w1 ${errors.n ? "bad" : ""}`}>
+                          <span>Name</span>
+                          <label className="fl">
+                            <svg className="i">
+                              <use href="#user" />
+                            </svg>
+                            <input
+                              id="f-n"
+                              ref={nameInputRef}
+                              value={editName}
+                              onChange={(e) => setEditName(e.target.value)}
+                              placeholder="Enter your name"
+                              autoComplete="name"
+                            />
+                          </label>
+                          {errors.n && (
+                            <div className="er">
+                              <svg className="i">
+                                <use href="#alert" />
+                              </svg>
+                              Please enter your name.
+                            </div>
+                          )}
+                        </div>
+
+                        {/* Department Select */}
+                        <div className="fd w1">
+                          <span>Department</span>
+                          <div className="sl">
+                            <label className="fl">
+                              <svg className="i">
+                                <use href="#cap" />
+                              </svg>
+                              <select
+                                id="f-d"
+                                value={editDepartment}
+                                onChange={(e) => setEditDepartment(e.target.value)}
+                              >
+                                {DEPARTMENTS.map((x) => (
+                                  <option key={x} value={x}>
+                                    {x}
+                                  </option>
+                                ))}
+                              </select>
+                            </label>
+                            <svg className="i">
+                              <use href="#chev" />
+                            </svg>
+                          </div>
+                        </div>
+
+                        {/* Role (Read Only) */}
+                        <div className="fd w1 w2">
+                          <span>Role</span>
+                          <div className="fl ro">
+                            <svg className="i">
+                              <use href="#brief" />
+                            </svg>
+                            <span>{role || "Student"}</span>
+                          </div>
+                        </div>
+
+                        {/* Batch Edit */}
+                        <div className={`fd w2 ${errors.b ? "bad" : ""}`}>
+                          <span>Batch</span>
+                          <label className="fl">
+                            <svg className="i">
+                              <use href="#users" />
+                            </svg>
+                            <input
+                              id="f-b"
+                              inputMode="numeric"
+                              placeholder="e.g. 58"
+                              value={editBatch}
+                              onChange={(e) => setEditBatch(e.target.value)}
+                            />
+                          </label>
+                          {errors.b && (
+                            <div className="er">
+                              <svg className="i">
+                                <use href="#alert" />
+                              </svg>
+                              Enter a valid batch number.
+                            </div>
+                          )}
+                        </div>
+
+                        {/* Section Edit */}
+                        <div className={`fd w2 ${errors.s ? "bad" : ""}`}>
+                          <span>Section</span>
+                          <label className="fl">
+                            <svg className="i">
+                              <use href="#book" />
+                            </svg>
+                            <input
+                              id="f-s"
+                              maxLength={6}
+                              placeholder="e.g. 61_A"
+                              value={editSection}
+                              onChange={(e) => setEditSection(e.target.value.toUpperCase())}
+                            />
+                          </label>
+                          {errors.s && (
+                            <div className="er">
+                              <svg className="i">
+                                <use href="#alert" />
+                              </svg>
+                              Please enter your section.
+                            </div>
+                          )}
+                        </div>
+                      </>
+                    ) : (
+                      <>
+                        {/* Name View */}
+                        <div className="fd w1">
+                          <span>Name</span>
+                          <div className="fl ro">
+                            <svg className="i">
+                              <use href="#user" />
+                            </svg>
+                            <span>{name || "—"}</span>
+                          </div>
+                        </div>
+
+                        {/* Department View */}
+                        <div className="fd w1">
+                          <span>Department</span>
+                          <div className="fl ro">
+                            <svg className="i">
+                              <use href="#cap" />
+                            </svg>
+                            <span>{department || "Not specified"}</span>
+                          </div>
+                        </div>
+
+                        {/* Role View */}
+                        <div className="fd w1 w2">
+                          <span>Role</span>
+                          <div className="fl ro">
+                            <svg className="i">
+                              <use href="#brief" />
+                            </svg>
+                            <span>{role || "Student"}</span>
+                          </div>
+                        </div>
+
+                        {/* Batch View */}
+                        <div className="fd w2">
+                          <span>Batch</span>
+                          <div className="fl ro">
+                            <svg className="i">
+                              <use href="#users" />
+                            </svg>
+                            <span>{batch || "—"}</span>
+                          </div>
+                        </div>
+
+                        {/* Section View */}
+                        <div className="fd w2">
+                          <span>Section</span>
+                          <div className="fl ro">
+                            <svg className="i">
+                              <use href="#book" />
+                            </svg>
+                            <span>{section || "—"}</span>
+                          </div>
+                        </div>
+                      </>
+                    )}
+                  </div>
+                </section>
+
+                {/* My Registered Courses Link Card */}
+                <Link className="lc" href="/registered-courses">
+                  <span className="ic">
+                    <svg className="i">
+                      <use href="#courses" />
+                    </svg>
+                  </span>
+                  <span className="tx">
+                    <b>My registered courses</b>
+                    <small>View active courses in your section</small>
+                  </span>
+                  <span className="go">
+                    <svg className="i">
+                      <use href="#chr" />
+                    </svg>
+                  </span>
+                </Link>
+
+                {/* Sign Out Button */}
+                <button
+                  type="button"
+                  className="so"
+                  id="so"
+                  style={{ display: showConfirmSignOut ? "none" : "" }}
+                  onClick={() => setShowConfirmSignOut(true)}
                 >
-                  Cancel
+                  <svg className="i">
+                    <use href="#logout" />
+                  </svg>
+                  Sign out
                 </button>
-                <button 
-                  onClick={handleSaveProfile}
-                  disabled={saving || uploadingImage}
-                  className="flex-[1.5] bg-primary hover:bg-primary/90 text-primary-foreground font-semibold text-sm py-2.5 rounded-full flex items-center justify-center gap-2 transition-all active:scale-95 disabled:opacity-70 shadow-lg shadow-primary/25"
+
+                {/* Sign Out Confirmation Dialog */}
+                <div
+                  className={`cf ${showConfirmSignOut ? "on" : ""}`}
+                  id="cf"
+                  role="alertdialog"
+                  aria-label="Confirm sign out"
                 >
-                  {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Edit2 className="w-4 h-4" />}
-                  Save
-                </button>
-              </motion.div>
-            ) : (
-              <motion.button 
-                key="viewing"
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: 10 }}
-                onClick={handleStartEdit}
-                className="bg-secondary/80 hover:bg-secondary border border-border/50 text-foreground font-semibold text-sm px-8 py-2.5 rounded-full flex items-center gap-2 transition-all active:scale-95 shadow-sm"
-              >
-                <Edit2 className="w-4 h-4" />
-                Edit Profile
-              </motion.button>
-            )}
-          </AnimatePresence>
-        </motion.div>
-
-        <motion.div variants={itemVariants as any} className="bg-card/50 backdrop-blur-xl rounded-3xl p-6 mb-5 border border-border/40 shadow-sm relative overflow-hidden group">
-          <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-bl-full translate-x-8 -translate-y-8 group-hover:scale-110 transition-transform duration-700 ease-out" />
-          
-          <div className="flex items-center gap-3 mb-6 relative z-10">
-            <div className="p-2 bg-primary/10 rounded-xl">
-              <UserIcon className="w-5 h-5 text-primary" />
-            </div>
-            <h2 className="text-foreground font-bold">Personal Information</h2>
-          </div>
-
-          <div className="space-y-4 relative z-10">
-            <InfoRow 
-              icon={UserIcon} 
-              label="Name" 
-              value={displayName}
-              isEditing={isEditing}
-              editValue={editName}
-              onEditChange={setEditName}
-              placeholder="Enter your name"
-            />
-            <InfoRow 
-              icon={GraduationCap} 
-              label="Department" 
-              value={formatDepartment(profileData?.department)} 
-            />
-            <InfoRow 
-              icon={Briefcase} 
-              label="Role" 
-              value={profileData?.status === 'approved' ? 'Class Representative' : 'Student'} 
-            />
-            <InfoRow 
-              icon={Users} 
-              label="Batch" 
-              value={profileData?.batch || "Not set"} 
-            />
-            <InfoRow 
-              icon={BookOpen} 
-              label="Section" 
-              value={profileData?.section || "Not set"} 
-            />
-          </div>
-        </motion.div>
-
-        <motion.div variants={itemVariants as any} className="mb-5">
-          <Link href="/registered-courses" className="group block relative overflow-hidden bg-gradient-to-br from-primary/10 via-blue-500/5 to-transparent hover:from-primary/15 hover:via-blue-500/10 rounded-3xl p-5 border border-primary/20 transition-all duration-300 active:scale-[0.98]">
-            <div className="flex items-center gap-4">
-              <div className="w-14 h-14 bg-gradient-to-br from-primary to-blue-600 rounded-2xl flex items-center justify-center shrink-0 shadow-lg shadow-primary/30 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-500">
-                <ListTodo className="w-7 h-7 text-white" />
-              </div>
-              <div className="flex-1">
-                <h3 className="font-bold text-foreground text-base">My Registered Courses</h3>
-                <p className="text-xs text-muted-foreground mt-1 font-medium">Add or remove courses to manage your class routine</p>
-              </div>
-              <div className="w-10 h-10 rounded-full bg-background/50 backdrop-blur-sm border border-border/50 flex items-center justify-center group-hover:bg-background transition-colors">
-                <ChevronRight className="w-5 h-5 text-foreground group-hover:text-primary transition-colors group-hover:translate-x-0.5" />
+                  <span>Sign out of DIU Sync?</span>
+                  <div className="r">
+                    <button
+                      type="button"
+                      className="btn"
+                      id="cc"
+                      onClick={() => setShowConfirmSignOut(false)}
+                    >
+                      Stay signed in
+                    </button>
+                    <button
+                      type="button"
+                      className="btn p"
+                      id="co"
+                      onClick={handleConfirmSignOut}
+                    >
+                      Sign out
+                    </button>
+                  </div>
+                </div>
               </div>
             </div>
-          </Link>
-        </motion.div>
+          )}
+        </div>
 
-        <motion.div variants={itemVariants as any}>
-          <button 
-            onClick={handleSignOut}
-            className="w-full bg-destructive/5 hover:bg-destructive/10 rounded-2xl p-4 border border-destructive/20 flex items-center justify-center gap-2 transition-all active:scale-[0.98] group"
-          >
-            <LogOut className="w-5 h-5 text-destructive group-hover:-translate-x-1 transition-transform" />
-            <span className="text-sm font-bold text-destructive">Sign Out</span>
-          </button>
-        </motion.div>
+        {/* Toast Notification */}
+        <div
+          className={`toast ${toastActive ? "on" : ""}`}
+          id="ts"
+          role="status"
+          aria-live="polite"
+        >
+          <svg className="i">
+            <use href="#toast-check" />
+          </svg>
+          <span id="tt">{toastText}</span>
+        </div>
+      </main>
 
-      </motion.div>
-    </div>
-  );
-}
+      {/* CRAccess / Login Modal */}
+      <CRAccessModal open={isCRModalOpen} onOpenChange={setIsCRModalOpen} />
 
-function InfoRow({ 
-  icon: Icon, 
-  label, 
-  value, 
-  isEditing, 
-  editValue, 
-  onEditChange, 
-  placeholder 
-}: any) {
-  return (
-    <div>
-      <p className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider mb-1.5 ml-1">{label}</p>
-      <div className="bg-secondary/50 rounded-2xl p-3.5 flex items-center gap-3 border border-border/30 transition-colors focus-within:border-primary/50 focus-within:bg-secondary">
-        <Icon className="w-4 h-4 text-muted-foreground" />
-        {isEditing && onEditChange ? (
-          <input 
-            type="text" 
-            value={editValue}
-            onChange={(e) => onEditChange(e.target.value)}
-            className="bg-transparent border-none outline-none text-sm font-bold text-foreground w-full focus:ring-0 p-0"
-            placeholder={placeholder}
-          />
-        ) : (
-          <span className="text-sm font-bold text-foreground">{value}</span>
-        )}
-      </div>
+      {/* 1:1 Avatar Cropper Modal */}
+      <ImageCropperModal
+        isOpen={cropperOpen}
+        onClose={() => {
+          setCropperOpen(false);
+          setPendingCropFile(null);
+        }}
+        imageFile={pendingCropFile}
+        onCropComplete={handleCropComplete}
+        circularMaskDefault={true}
+        title="Crop Profile Photo (1:1 Ratio)"
+      />
+
+      {/* Footer */}
+      <SiteFooter showVisitorStats={true} />
     </div>
   );
 }

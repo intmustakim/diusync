@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Agriculture Science",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Final Examination, Semester: Summer 2026",
+    "courseCode": "08112101",
+    "courseTitle": "Principles of Weed Science",
+    "sectionsAndTeachers": "Section: All, Level-Term: L-2, T-1, Teacher's Initial: UHH",
+    "time": "02 Hour",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": "Splitting any answer is strictly prohibited."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Discuss any four cultural practices employed for weed control, explain how each helps to suppress weed growth.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO3, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Define allelopathy Explain any three types of allelopathic interaction with examples.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Classify the methods of weed control. Briefly explain any three physical/mechanical methods of weed control.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO3, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Discuss the merits and demerits of biological weed control. State at least two examples of bio-agents used against weeds growth.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO3, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Define Integrated Weed Management (IWM. Write down the aim of IWM.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Explain the concept of IWM as defined by FAO. Discuss the three key stages of life cycle (seeds, seedlings, mature plants) of weeds mentioned t in an IWM programme, and also write down the strategies used to intervene at each stage.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO3, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Classify herbicides on the basis of (i) mobility and (ii) time of application, giving one example for each category.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO5, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Explain the mode of action of any four herbicide families, providing one example of herbicide for each.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO5, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Describe how herbicides behave within plants after application, referring to the requirements for herbicidal effectiveness at the site of action.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO5, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Explain the movement and degradation processes that determine the fate of herbicides in soil (e.g., volatilization, leaching, adsorption, microbial and photochemical degradation).",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO5, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

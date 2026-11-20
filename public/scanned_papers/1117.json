@@ -1,0 +1,92 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final tern Examination, spring 2025",
+    "courseCode": "SE 222",
+    "courseTitle": "Computer Architecture",
+    "sectionsAndTeachers": "Batch & Sections: 42 (A, B, C, D, E, F, G, H, I, J, K); Course Teachers: SP, KBB, SC, HK, AAS",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Explain briefly what happens during a cache read operation with figure",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2 Level-2",
+          "hasFigure": true,
+          "figureDescription": "Reference to a figure illustrating cache read operation"
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Explain with reasons: Why might Set-Associative Mapping be considered a compromise between Direct Mapping and Associative Mapping?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Apply the Booth's algorithm for 2's complement multiplication for the following values: (Using 4 bits)\nMultiplicand: -6\nMultiplier: -4",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Investigate the following expression, representing it as coding for both three-address and one-address representations:",
+          "displayMath": "Z = [(a * b) + (c * d)] - (a * b * c)",
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Calculate the following floating point binary numbers into decimal. Assuming First 10 bits for the mantissa and Last 6 bits for the exponent, both in 2's complement.\ni) 0 1 0 1 1 0 0 0 0 1 1 1 0 1 1\nii) 1 0 1 1 1 1 0 1 0 0 1 1 1 1 0 0",
+          "displayMath": null,
+          "marks": "10",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Employ a two-stage instruction pipelining consisting of fetch and execute stage for discussing the necessity of pipelining along with appropriate figure.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-4 Level-3",
+          "hasFigure": true,
+          "figureDescription": "Reference to a figure illustrating two-stage instruction pipelining"
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Modify the pipeline architecture for an instruction set with 20 instructions, following the considerations - 5th instruction is a branch instruction which indicates 17th instruction.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

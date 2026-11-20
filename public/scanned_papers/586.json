@@ -1,0 +1,67 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Spring 2024",
+    "courseCode": "SE111",
+    "courseTitle": "Computer Fundamentals",
+    "sectionsAndTeachers": "Sections & Teachers: All",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Nila, a young girl with a passion for both coding and eating, has her coding schedule influenced by the rainy season. If it rains, she adjusts her coding time based on whether the duration of the rain is even or odd. If the duration of the rain is even, she codes for 'twice' the duration of the rain, and if it is odd, she codes for 'three times' the duration. However, if it doesn't rain at all or if the rain lasts more than 12 hours, she simply says 'coding geya tel lene' and 'sleeps'. Now, Solve the above scenario by writing an algorithm (Pseudo code), drawing a Flowchart.",
+          "displayMath": null,
+          "marks": "15",
+          "clo": "CLO-3",
+          "hasFigure": true,
+          "figureDescription": "Table showing sample inputs (4, 5, 0, 18) and corresponding sample outputs (8, 15, Sleep, Sleep) with explanations."
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Examine the following code and find the existing errors.\n#include <studio.h>\nint main() {\nint temperature = 30\nfloat threshold = 25;\ndifference = temperature - threshold;\n/Temperature Alert/\nif difference > 0 {\nprintf(\"Temperature is above threshold\");\n} else {\nprintf(\"Temperature is below threshold\");\n}\nfor (i = 0; i < 10; i++) {\nprintf(\"Iteration: %d\\n\", i);\n}\nreturn 0;\n}",
+          "displayMath": null,
+          "marks": "10",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Relate at least four keys from the given table and explain them.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Two tables: one showing Employee details (EmpId, EmpName, EmpLicense, EmpPassport, DId) and another showing Designation mapping (DId, Designation)."
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Suppose, you're a student tasked with designing a network infrastructure for a university campus. The university comprises multiple buildings spread across a large area. Each building houses classrooms, labs, and administrative offices. Professors need access to centralized resources like academic databases, while students require seamless connectivity for online learning platforms. The university also hosts conferences and events attracting participants from around the globe. Your task is to, design the appropriate types of networks (LAN, MAN, WAN, PAN) to ensure efficient communication within classrooms, between buildings, across the campus, and globally for both everyday operations and special events. Analyze the network category for the described scenario and elucidate it.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CLO-4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

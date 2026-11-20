@@ -1,0 +1,42 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computing and Information System",
+    "examTitle": "Mid-Term Examination, Summer-2025",
+    "courseCode": "ENG102",
+    "courseTitle": "English Language II",
+    "sectionsAndTeachers": "Level: 1 Term: 2",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Questions 1-6. Reading Passage 1 has six sections, A-F. Choose the correct heading for each section from the list of headings below. List of Headings: I. An increasing divergence of attitudes towards AI, II. Reasons why we have more faith in human judgement than in AI, III. The superiority of AI projections over those made by humans, IV. The process by which AI can help us make good decisions, V. The advantages of involving users in AI processes, VI. Widespread distrust of an AI innovation, VII. Encouraging openness about how AI functions, VIII. A surprisingly successful AI application. 1. Paragraph A-, 2. Paragraph B-, 3. Paragraph C-, 4. Paragraph D-, 5. Paragraph E-, 6. Paragraph F-",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Questions 7-12. Complete the summary below. Choose NO MORE THAN ONE WORD from the passage for each answer. Although artificial intelligence is good at making (7)________, people still often prefer advice from humans, even if it's less accurate. In the case of Watson for Oncology, a medical AI, doctors ignored its suggestions either because they already agreed or because they questioned its (8)________ when it disagreed with them. Another reason people hesitate to trust AI is that its decisions are too difficult to (9)________ which creates discomfort and fear. In addition, people lack a basic feeling",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO-1",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

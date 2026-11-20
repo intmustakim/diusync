@@ -1,0 +1,117 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science, Information & Technology",
+    "department": "Department of Computing and Information System",
+    "examTitle": "MidTerm Semester Examination, Fall-2026",
+    "courseCode": "CIS123",
+    "courseTitle": "Discrete Mathematics",
+    "sectionsAndTeachers": "Level: 1 Term: 3 Section: ALL",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Demonstrate your knowledge to draw the graph: $C_5$, $K_{3,2}$, regular graph and multigraph.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b.i",
+          "text": "Find the in-degree and out-degree of the given graph in fig 02",
+          "displayMath": null,
+          "marks": "2*2 = 4",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Fig 02: A directed graph with 6 labeled vertices (1 to 6) connected by multiple directed edges."
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b.ii",
+          "text": "Represent the directed graph in fig. 02 using adjacency list graph representation method.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Fig 02: A directed graph with 6 labeled vertices (1 to 6) connected by multiple directed edges."
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b.iii",
+          "text": "Prove hand shaking theory using an example by yourself of pseudo graph.",
+          "displayMath": null,
+          "marks": "2*2 = 4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b.iv",
+          "text": "Represent your graph in ques. 1.b(iii) using adjacency matrix of graph representation method.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Determine the graph G is bipartite or not. Justify your answer.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "Graph: G consisting of 8 vertices numbered 1 through 8 forming an outer and inner structure."
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Determine the graph H and I are isomorphic or not. Justify your answer using all steps.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Graph H with vertices u_1, u_2, u_3, u_4, u_5 in a line, and Graph I with vertices v_1, v_2, v_3, v_4, v_5 in a specific configuration."
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "c.I",
+          "text": "Determine whether the given graph 'A' has a Hamilton circuit and path or not. (Mention rules and path if it has)",
+          "displayMath": null,
+          "marks": "2.5*2 = 5",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Graph: A containing labeled vertices e, c, d, f, a, b, g connected in a geometric shape."
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c.II",
+          "text": "Determine whether the given graph 'B' has a Euler circuit and path or not. (Mention rules and path if it has)",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Graph: B containing vertices 1, 2, 0, 3, 4 connected in a specific configuration."
+        }
+      ]
+    }
+  ]
+}

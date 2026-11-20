@@ -1,0 +1,82 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science and Engineering",
+    "examTitle": "Final Examination, Spring-2024",
+    "courseCode": "CSE414",
+    "courseTitle": "Web Engineering",
+    "sectionsAndTeachers": "Level: 4 Term: 1 Batch: 58",
+    "time": "2 Hour",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Suppose, You are developing a web application for a small bookstore. The application allows users to browse books, add them to their cart, and make purchases. The back-end of the application is built using PHP, and it interacts with a MySQL database to manage book inventory, user accounts, and transactions. While implementing the checkout functionality of your web application, you encounter a situation where the connection to the database fails during the payment process. Explain how you would handle this error gracefully using PHP's error handling mechanisms. Provide a code example demonstrating the situation.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Explain what SQL injection is and how it can be prevented in PHP applications. Provide at least three strategies or best practices developers can employ to mitigate the risk of SQL injection attacks in their PHP code. Additionally, give a code example demonstrating the correct usage of prepared statements to prevent SQL injection vulnerabilities in a simple PHP application.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Utilize the JavaScript code to add behavior to create page that has a user interface for entering grades on assignments. Which is the number guessing game assigned. When the page loads, your code should randomly choose a number from 1-100 inclusive. When the user types a number into the number text field and then clicks the make guess button, the game will compare the user's guess to your randomly chosen number, and report whether it was \"Too high!\", \"Too low!\", or correct. The information will be shown as text in the result span. (Note: You can redesign the interface also! For design you can use html, css etc.)",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Suppose you are designing a web application for an e-commerce platform that allows users to browse products, add them to their cart, and checkout. Discuss the architectural decisions you would make using the MVC (Model-View-Controller) pattern to ensure scalability, maintainability, and extensibility of the application.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Suppose, You've been appointed as the project manager for a software development project. The project involves developing a new online gaming platform for a client within a specified timeline and budget. The client's expectations are high, and they require the software to be delivered on time, within budget, and meeting their specified requirements.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Draw from your experience or hypothetical scenarios to illustrate your insights in the scenario of project planning, risk management, people management, teamwork, and communication, adaptability and flexibility and What is your role as a project manager given this particular project to effectively manage cost related optimization in a beneficial way?",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

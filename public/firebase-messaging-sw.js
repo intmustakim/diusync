@@ -11,13 +11,27 @@ firebase.initializeApp({
   appId: "1:46879778371:web:ecd8c518c1e905cffe96f6"
 });
 
-
 const messaging = firebase.messaging();
 
 messaging.onBackgroundMessage(function(payload) {
-  console.log('[firebase-messaging-sw.js] Received background message ', payload);
-  // Do not call self.registration.showNotification here if the payload contains
-  // a 'notification' object, because Firebase Web SDK automatically displays it.
+  console.log('[firebase-messaging-sw.js] Received background message: ', payload);
+  
+  const title = payload.notification?.title || payload.data?.title || 'DIUSync Update';
+  const body = payload.notification?.body || payload.data?.body || payload.data?.description || 'You have a new update.';
+  const link = payload.fcmOptions?.link || payload.data?.link || payload.notification?.click_action || 'https://www.diusync.com';
+
+  const notificationOptions = {
+    body: body,
+    icon: payload.notification?.icon || '/icon-192x192.png',
+    badge: '/icon-192x192.png',
+    vibrate: [200, 100, 200, 100, 200],
+    data: {
+      url: link,
+      ...payload.data
+    }
+  };
+
+  return self.registration.showNotification(title, notificationOptions);
 });
 
 self.addEventListener('notificationclick', function(event) {
@@ -36,12 +50,18 @@ self.addEventListener('notificationclick', function(event) {
 
   // Extract link from FCM payload
   let urlToOpen = 'https://www.diusync.com';
-  if (event.notification.data && event.notification.data.FCM_MSG) {
-    const fcmMsg = event.notification.data.FCM_MSG;
-    if (fcmMsg.webpush && fcmMsg.webpush.fcmOptions && fcmMsg.webpush.fcmOptions.link) {
-      urlToOpen = fcmMsg.webpush.fcmOptions.link;
-    } else if (fcmMsg.notification && fcmMsg.notification.click_action) {
-      urlToOpen = fcmMsg.notification.click_action;
+  if (event.notification.data) {
+    if (event.notification.data.url) {
+      urlToOpen = event.notification.data.url;
+    } else if (event.notification.data.link) {
+      urlToOpen = event.notification.data.link;
+    } else if (event.notification.data.FCM_MSG) {
+      const fcmMsg = event.notification.data.FCM_MSG;
+      if (fcmMsg.webpush && fcmMsg.webpush.fcmOptions && fcmMsg.webpush.fcmOptions.link) {
+        urlToOpen = fcmMsg.webpush.fcmOptions.link;
+      } else if (fcmMsg.notification && fcmMsg.notification.click_action) {
+        urlToOpen = fcmMsg.notification.click_action;
+      }
     }
   }
 
@@ -50,7 +70,7 @@ self.addEventListener('notificationclick', function(event) {
       // Check if there is already a window/tab open with the target URL
       for (let i = 0; i < windowClients.length; i++) {
         const client = windowClients[i];
-        if (client.url === urlToOpen && 'focus' in client) {
+        if (client.url && client.url.includes('diusync.com') && 'focus' in client) {
           return client.focus();
         }
       }

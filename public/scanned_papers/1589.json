@@ -1,0 +1,82 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Mid-Term Examination, Summer - 2026",
+    "courseCode": "0541-113",
+    "courseTitle": "Linear Algebra and Complex Variable",
+    "sectionsAndTeachers": "Section: A, B, C, D, E, F | Level-Term: L1-T1 | by- Tanvir",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": "Answer all the following questions",
+    "instructions": "[The second right-most column indicates the Cos with the respective Bloom's level] [The right-most column indicates the assigned marks]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1",
+          "subNum": "a",
+          "text": "Explain the following with example: i) Skew-Hermitian Matrix ii) Consistent SLE",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO-1 (C2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1",
+          "subNum": "b",
+          "text": "Identify whether the following system of linear equations is consistent or inconsistent.",
+          "displayMath": "\\begin{cases} x + y - 2z + s + 3t = 1 \\\\ 2x - y + 2z + 2s + 6t = 2 \\\\ 3x + 2y - 4z - 3s - 9t = 3 \\end{cases}",
+          "marks": "3",
+          "clo": "CO-1 (C2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "a",
+          "text": "Using only elementary row transformations to reduce Q to I, identify the inverse of Q when",
+          "displayMath": "Q = \\begin{pmatrix} -1 & 2 & -3 \\\\ 2 & 1 & 0 \\\\ 4 & -2 & 5 \\end{pmatrix}",
+          "marks": "5",
+          "clo": "CO-1 (C2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "b",
+          "text": "Identify the echelon form, row reduced echelon form and normal form of the following matrix",
+          "displayMath": "M = \\begin{pmatrix} 1 & 2 & 3 & 0 \\\\ 2 & 4 & 3 & 2 \\\\ 3 & 2 & 1 & 3 \\\\ 6 & 8 & 7 & 5 \\end{pmatrix}",
+          "marks": "5",
+          "clo": "CO-1 (C2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": "a",
+          "text": "Categorize the values of 'δ' for which the following system of linear equations has i) No solution ii) Infinitely many solutions iii) Unique solution",
+          "displayMath": "\\begin{cases} u + v - w = 1 \\\\ 2u + 3v + \\delta w = 3 \\\\ u + \\delta v + 3w = 2 \\end{cases}",
+          "marks": "5",
+          "clo": "CO-1 (C2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": "b",
+          "text": "Express W as the sum of symmetric matrix and skew-symmetric matrix, where",
+          "displayMath": "W = \\begin{pmatrix} \\tan 45^\\circ & \\left. \\frac{d}{dt}(t^2 + 4t) \\right|_{t=2} & e^0 \\\\ \\ln e^2 & \\begin{pmatrix} 2 & 1 \\\\ 4 & 3 \\end{pmatrix}^T & \\lim_{t \\to 2} (t+3) \\\\ |-5| & \\frac{4!}{3!} & \\sqrt{16} \\end{pmatrix}",
+          "marks": "5",
+          "clo": "CO-1 (C2)",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

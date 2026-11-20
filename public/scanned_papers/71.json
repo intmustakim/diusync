@@ -1,0 +1,62 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": null,
+    "examTitle": "Lab Final Examination - Summer 2026",
+    "courseCode": "CIS311L",
+    "courseTitle": "Network Security and Cryptography Lab",
+    "sectionsAndTeachers": "Batch 20B",
+    "time": "1 Hour",
+    "marks": "40",
+    "answerAll": "Select any ONE question from each part and answer it.",
+    "instructions": "Write the program using either Python or JavaScript. Include the appropriate output for each program."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Part 1",
+          "subNum": "a",
+          "text": "Write a program that processes the string \"Password Security\" and performs a bitwise OR operation on each character using the key value 117. For each character, convert it to its ASCII value, display the ASCII value in binary format, perform the OR operation, and display the OR result in decimal, hexadecimal, and character format.",
+          "displayMath": null,
+          "marks": "20",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Part 1",
+          "subNum": "b",
+          "text": "Implement the AES-192 symmetric encryption algorithm in CBC mode. The program should encrypt the plaintext \"Secure File Storage\". Decrypt the ciphertext using the same key and IV, and display the plaintext, generated key, key size, ciphertext, and decrypted plaintext.",
+          "displayMath": null,
+          "marks": "20",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Part 2",
+          "subNum": "a",
+          "text": "Implement the SHA-512 hashing algorithm to generate the hash of the plaintext \"Integrity Verification Through Hashing\" using both the complete message and the message divided into multiple (5 chunks) parts. Display the original plaintext, both generated hash values, the length of each hash, and compare the outputs to verify that both approaches produce the same hash.",
+          "displayMath": null,
+          "marks": "20",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Part 2",
+          "subNum": "b",
+          "text": "Write a program that takes the plaintext \"Information Security\" and the key 47 as input. Encrypt the plaintext using the Caesar Cipher algorithm, then decrypt the generated ciphertext using the same key. Display the original plaintext, ciphertext, ciphertext length, and decrypted plaintext.",
+          "displayMath": null,
+          "marks": "20",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

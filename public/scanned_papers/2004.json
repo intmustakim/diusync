@@ -1,0 +1,77 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Fall- 2026",
+    "courseCode": "SE 312",
+    "courseTitle": "Software Quality Assurance & Testing",
+    "sectionsAndTeachers": "Sections & Teachers: (A-B, QFF) (C-AUA) (D, E, F-SA) (G-H, SIM) (I-J-SNM) (K,M-JAE) (L-FM) (N-ABS) (O-DP)",
+    "time": "1 Hour 30 Mins",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "A software engineer was designing a login system with the requirement that passwords containing fewer than 8 characters must be rejected. However, due to a typing mistake, the developer wrote the following condition: if (password.length() < 5) instead of the correct condition: if (password.length() < 8). As a result, the system accepted passwords containing 6 characters, even though the minimum required length was 8 characters.\n\ni) Explain the main differences between error, failure and fault.\nii) Explain the defect, failure and mistake from the given scenario.",
+          "displayMath": null,
+          "marks": "2+3",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "A software company has a testing team responsible for testing a newly developed online banking application. The team consists of testers who work closely with developers and are sometimes involved in discussions about whether reported defects should be fixed.\nAnswer the following:\n\ni. Discuss two positive psychological attitudes that a good software tester should have.\nii. Briefly explain the levels of independence in testing, with an example for each level.",
+          "displayMath": null,
+          "marks": "2+3",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "An online university course registration system accepts a student's registration based on the following conditions:\nThe age of the student must be between 18 and 60 years inclusive. Moreover, the student must register for more than 12 credit hours and less than 24 credit hours. Finally, students can register for 3-6 courses inclusive in a semester.\nAnswer the following:\n\ni. Point out two differences between Weak Normal and Strong Normal Equivalence Class Partitioning.\nii. Identify the equivalence classes for the input variables and design the required test cases using Equivalence Class Partitioning.",
+          "displayMath": null,
+          "marks": "2+3",
+          "clo": "CLO-2 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "b",
+          "subNum": null,
+          "text": "A university is developing an online library system to determine whether a student can borrow a book. The rules are as follows:\n- The student must have a valid library membership to borrow a book.\n- If the student is an undergraduate student, they can borrow up to three books at a time.\n- If the student is a postgraduate student, they can borrow up to five books at a time.\n- If the requested book is unavailable, the student cannot borrow it.\nContrast the decision table from the above scenario.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "c",
+          "subNum": null,
+          "text": "A university is developing an online course registration system. Registered students can log in and view the list of available courses. A student can select a course and click the \"Register\" button to enroll in it. If seats are available and the student meets the course prerequisites, the system confirms the registration and updates the student's course list. If no seats are available or the student does not meet the prerequisites, the system displays an appropriate error message.\nAnswer the following questions:\n\na) Analyze the given scenario and develop a use case description for the Course Registration functionality.\nb) Analyze the given scenario and develop two test cases for the Course Registration functionality.",
+          "displayMath": null,
+          "marks": "3+2",
+          "clo": "CLO-2 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

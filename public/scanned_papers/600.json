@@ -1,0 +1,82 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Business & Entrepreneurship",
+    "department": "Department of Business Administration",
+    "examTitle": "Mid-term Examination, Spring 2025",
+    "courseCode": "0412-123",
+    "courseTitle": "Principles of Finance",
+    "sectionsAndTeachers": "Section: All | Teachers' Name: DAZR/ASM/NN/SAA/SNR/MLS",
+    "time": "1 Hour and 30 Minutes",
+    "marks": "25",
+    "answerAll": "Answer the following questions",
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Is maximizing shareholder wealth the primary goal of a company? Justify your answer.",
+          "displayMath": null,
+          "marks": "03",
+          "clo": "CLO 01, Level 01",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "If you were given the option to receive $1,000 today or $1,000 a year from now, how would you explain the time value of money to decide which option is better? Why is this concept important?",
+          "displayMath": null,
+          "marks": "02",
+          "clo": "CLO 01, Level 02",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Imagine a company that wants to expand its operations. Describe the internal and external funding sources it could consider, and explain how it might choose the most appropriate option.",
+          "displayMath": null,
+          "marks": "04",
+          "clo": "CLO 02, Level 02",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Analyze the financial commitment of providing a computer for your younger sister after her graduation, scheduled for the end of the 5th year. The computer is estimated to cost Tk. 55000 at that time. Determine the monthly deposit amount required if the installment is scheduled at the beginning of the period, considering a savings bank account with a 12% p.a. interest rate compounded monthly over each of the next five years.",
+          "displayMath": null,
+          "marks": "04",
+          "clo": "CLO 03, Level 04",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "BSRM Steel Company Limited requires Tk. 5 crore of working capital in the upcoming year. Three financing options are under consideration:\na. Forgoing a cash discount offered at terms of 3/15, net 30.\nb. Securing a bank loan at an annual interest rate of 14 percent. This loan requires a 20 percent compensating balance.\nc. BSRM also has the opportunity to raise funds by selling commercial paper of Tk. 1000 each for 270 days, selling price is Tk. 950 and floatation cost is 2%. You are required to decide from which source BSRM should raise the funds.",
+          "displayMath": null,
+          "marks": "07",
+          "clo": "CLO 03, Level 05",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "6",
+          "subNum": null,
+          "text": "Dolphin Ltd has borrowed Tk. 60,00,000 with a 10 percent interest rate for 5 years from MTBL. The company has to repay the loan and interest at each year's end. Apply the facts in preparing loan repayment schedules under the Balloon Method.",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "CLO 03, Level 03",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

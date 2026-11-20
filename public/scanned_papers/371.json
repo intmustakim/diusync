@@ -1,0 +1,87 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final-Term Examination – Fall 2025",
+    "courseCode": "SE 121",
+    "courseTitle": "Structured Programming",
+    "sectionsAndTeachers": "Sections & Teachers: All; MSS, JIC, MR, AHZ, SCS, MBH, AJE",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Detect any errors in the following codes and modify them with the necessary changes.\ni) #include <stdio.h>\n#include <string.h>\nint main() {\nchar s[10] = \"programming\";\nchar d[5];\nstrcpy(d, s);\nprintf(\"Source: %s\\n\", s);\nprintf(\"Dest: %d\\n\", d);\nreturn 0;\n}\nii) #include <stdio.h>\nint main() {\nchar n[5];\nint i;\nprintf(\"Enter name: \");\nscanf(\"%s\", n);\nfor (i = 0; i <= 5; i++) {\nif (n[i] == 'p') {\nprintf(\"Found p at %d\\n\", n); }}}\n",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Suppose you are working as an assistant in a library's digital records section. Your task is to analyze the weekly book-borrowing data to determine how many days a specific number of books were borrowed. Construct a C program that uses an array to store the number of books borrowed over a week (7 days) and count the frequency of a user-specified value.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CLO-3",
+          "hasFigure": true,
+          "figureDescription": "Table showing Sample Input and Sample Output for book borrowing data."
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Suppose you are working as a tester in a software security department. Your task is to analyze user login data to verify whether an entered password matches the stored system password. Construct a C program that will take two strings to store the original password and the user-input password, then compare them to determine if access should be granted.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CLO-4",
+          "hasFigure": true,
+          "figureDescription": "Table showing Sample Input and Sample Output for password verification."
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Identify the output of the following C codes and Explain the reasoning behind your answer.\ni) #include <stdio.h>\nint test(int a[], int n) {\nint i, s = 0;\nfor (i = 0; i < n; i += 2) {\ns += a[i]; }\nreturn s;}\nint main() {\nint arr[] = {2, 4, 6, 8, 10};\nprintf(\"%d\\n\", test(arr, 5));\nreturn 0; }\nii) #include <stdio.h>\nint cnt(char s[]) {\nint i, c = 0;\nfor (i = 0; s[i] != '\\0'; i++) {\nif (s[i] != ' ') {\nc++; }}\nreturn c;}\nint main() {\nchar str[] = \"C Prog\";\nprintf(\"%d\\n\", cnt(str));\nreturn 0; }",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Suppose you are helping your younger brother understand time conversion. You need to convert a given duration in total minutes into hours and remaining minutes so that he can learn how time is broken down. Construct a C program that uses a function void timeConversion(int minute) to perform this conversion and display the result in hours and minutes.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CLO-4",
+          "hasFigure": true,
+          "figureDescription": "Table showing Sample Input and Sample Output for time conversion."
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Suppose you are working as an intern at a data analytics center. Your task is to analyze a performance matrix stored in a 2D array, where each row represents a department and each column represents recorded output values. Complete the following C program by filling in the missing portions of the function to find and return the maximum value in the entire 2D matrix.\n#include <stdio.h>\nint Max(int a[][10], int r, int c) {}\nint main() {\nint a[10][10], rows, cols, i, j;\nscanf(\"%d %d\", &rows, &cols);\nfor (i = 0; i < rows; i++) {\nfor (j = 0; j < cols; j++) {\nscanf(\"%d\", &a[i][j]); }}\nprintf(\"Max value in the matrix = %d\\n\", Max(a, rows, cols));\nreturn 0;}",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CLO-4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Textile Engineering",
+    "examTitle": "Midterm Examination; Spring-2026",
+    "courseCode": "0413-221",
+    "courseTitle": "Industrial Management",
+    "sectionsAndTeachers": "Level & Term: L2T3, Section: F1, F2, & F3, Course Teacher: Arnob Chowdhury Mithun, Lecturer",
+    "time": "1.5 hours",
+    "marks": "25",
+    "answerAll": "Answer all the questions:",
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "01",
+          "subNum": null,
+          "text": "Define management and explain its importance in industrial organizations. Discuss the role of efficiency and effectiveness in management.",
+          "displayMath": null,
+          "marks": "4+2",
+          "clo": "CO-1, PO-1, C-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "02",
+          "subNum": null,
+          "text": "A garment factory is experiencing low productivity and high employee dissatisfaction. Workers complain about job insecurity, lack of recognition, and poor supervision. As a production manager, using Maslow's Hierarchy of Needs and McGregor's Theory X and Theory Y, explain how employee motivation can be improved in this factory. Justify your answer with appropriate reasoning.",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "CO-1, PO-1, C-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "03",
+          "subNum": null,
+          "text": "A large garment manufacturing company is experiencing rapid business growth and plans to set up an additional sewing unit to increase production capacity. To ensure the smooth operation of the new unit, the company must appoint competent employees and develop their capabilities. As a management professional, explain the major steps involved in the staffing process for this organization.",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "CO-1, PO-1, C-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "04",
+          "subNum": null,
+          "text": "A large factory produces multiple product lines such as clothing, home textiles, and medical textiles. Which type of organizational structure is most suitable for this factory? Justify your answer with a proper explanation.",
+          "displayMath": null,
+          "marks": "04",
+          "clo": "CO-1, PO-1, C-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "05",
+          "subNum": null,
+          "text": "A spinning mill produces cotton yarn for local and export markets. The mill has experienced technicians and a good-quality raw cotton supply but faces rising energy costs, machine breakdowns, and strong competition from modernized mills. Conduct a SWOT analysis for this spinning mill and explain how the findings can be used to improve its performance.",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "CO-1, PO-1, C-2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

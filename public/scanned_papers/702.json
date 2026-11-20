@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Nutrition and Food Engineering",
+    "examTitle": "Midterm Examination Spring 2025",
+    "courseCode": "0531-1103",
+    "courseTitle": "Physical, Inorganic and Analytical Chemistry",
+    "sectionsAndTeachers": "Level: L-1, T-1, Section: 251 All, Course Teacher Initials: DNU, DMR, DFR",
+    "time": "1 hour 30 minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": "Splitting any answer is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Explain which of the following orbital is possible or not: 2d, 3p, 3f and 4p.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1; PLO1; C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "In periodic tables if you move left to right in Period-2 what change in i) atomic radius and ii) electronegativity will you expect?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1; PLO1; C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Explain hydrogen bond with example.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1; PLO1; C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "What are differences between ionic and covalent bond?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1; PLO1; C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "How many lone pair electrons present in O atom of $H_2O$ and C atom of $CH_4$?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1; PLO1; C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Write the name and symbol of Group 1 elements in the periodic table. Why are they called alkali metal?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1; PLO1; C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "How much $Na_2CO_3$ is needed to prepare 300mL of 0.25M $Na_2CO_3$ standard solution?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2; PLO1; C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "A compound was analyzed and found to contain 50.00% Na, 10.00% C and 40.00% O. Determine its empirical formula.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2; PLO1; C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Calculate the number of molecules of $H_2O$ present in 1g $H_2O$.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2; PLO1; C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Find out the percent composition of Aluminum, Sulfur and Oxygen in $Al_2(SO_4)_3$.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2; PLO1; C3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

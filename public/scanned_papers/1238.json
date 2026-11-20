@@ -1,0 +1,87 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Mid Term Examination, Fall 2025",
+    "courseCode": "CSE421",
+    "courseTitle": "Computer Graphics",
+    "sectionsAndTeachers": "Level: 4 Term: 3 Batch: 61",
+    "time": "1:30 Hrs",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "A research team is developing a flight simulator that requires a smooth and realistic graphics display. The team is debating between raster-scan and random-scan display technologies for rendering aircraft and cockpit details. Identify and explain both display techniques and recommend which one is more suitable for this simulator and justify your choice.",
+          "displayMath": null,
+          "marks": "3+5",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Analyze the Bresenham Line Drawing Algorithm and derive the equations for calculating the initial decision parameter ($P_0$) and the next decision parameter ($P_{k+1}$). Explain each step of your derivation with proper justification.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Suppose, from Fig: A, the third line (from the left) for the letter M needs to be drawn. Apply the Bresenham Line Algorithm to determine the decision parameters and intermediate pixel positions step-by-step.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": true,
+          "figureDescription": "Letter M in Coordinate Grid (for Line Drawing Algorithm)"
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Suppose we want to draw a shape like \"S\". For the purpose we have taken two circle having radius 6 and centered at (6, 0) and (-6, 0) respectively. We have trimmed down half of the each circle to look like the following Fig-B. Now, apply circle Algorithm to determine the points of the following shape and plot the tentative shape.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CO2",
+          "hasFigure": true,
+          "figureDescription": "Fig: B"
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Analyze the relationship between A and B from Fig-C, and identify what transformation process should you follow to transform the rectangle A to B. Justify your choice.",
+          "displayMath": null,
+          "marks": "2+3",
+          "clo": "CO2",
+          "hasFigure": true,
+          "figureDescription": "Fig: C"
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Apply the 2D rotation transformation to rotate the both objects by $30^{\\circ}$ about the Y-axis, and calculate the new coordinates of the transformed points.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

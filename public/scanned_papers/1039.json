@@ -1,0 +1,217 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Information Technology & Management",
+    "examTitle": "Final Examination, Fall 2023",
+    "courseCode": "SE 223",
+    "courseTitle": "Database Systems",
+    "sectionsAndTeachers": "Sections & Teachers: All",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Department Table and Employee Table provided.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": true,
+          "figureDescription": "Two tables: Department (Department_id, Department_name, MANAGER_ID, Location_id) and EMPLOYEE (EMPLOYEE_ID, FIRST_NAME, PHONE_NUMBER, HIRE_DATE, JOB_ID, SALARY, MANAGER_ID, DEPARTMENT_ID)"
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Develop a SQL query to retrieve the average salary for each department.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Develop a SQL query to find the names and salaries of employees who work in the \"IT_PROG\" department.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Develop a SQL query to find those employees who earn more than the average salary.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "Develop a SQL query to find those employees who report to that manager whose first name is 'Lex'.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "e",
+          "text": "Develop a SQL query to know the details of employees whose manager from \"Marketing Department\"",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "f",
+          "text": "Develop a SQL query to know the employee details whose job_id \"AD_VP\"",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "g",
+          "text": "Develop a sql query to know the employee information whose name starts with \"A\"",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "h",
+          "text": "Develop a SQL query to the phone number of those employees who are hired in between 17th june 2003 to 3rd January 2006.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "i",
+          "text": "Develop a SQL query to know the all department names.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "j",
+          "text": "Develop a SQL query to find employee id who gets highest salary",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Consider the following Information: Hospital Management System Data (PatientID, PatientName, DepartmentName, DepartmentNo, PatientEmail, PatientPhoneNo, VisitID, VisitDate, NextVisitDate, Prescription, MedicineID, MedicineName, Dosage, MedicineManufacturer, DoctorID, DoctorName, DoctorSpecialization, DoctorPhoneNo)",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Hospital Management System Data fields and Doctor table"
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Normalize the table from 1NF up to BCNF; examining every step of the process from those tables given in question 3 with proper explanation.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO-4 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "List the normalization rules and explain why we need normalization to design databases.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-4 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "Distinguish between full functional dependency and partial dependency and transitive dependency from the above tables.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-4 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "d",
+          "text": "Establish an Entity relationship diagram based on the normalized tables with appropriate attribute type, cardinality, and relationship.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-4 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Imagine a Banking System where a user is transferring funds from Account A to Account B. The transaction consists of several steps: 1. Check Account A for sufficient funds. 2. Debit Account A by the transfer amount. 3. Credit Account B with the transfer amount. 4. Commit the transaction if all steps succeed; otherwise, rollback if any step fails.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Explain the states of the transaction from scenario given in question 4.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-5 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Define each component of ACID properties, and how they ensure reliability, integrity, and concurrency control in database transactions from scenario given in question 4.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-5 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Spring 2026",
+    "courseCode": "DS 331",
+    "courseTitle": "Introduction to Data Science and Data Management & Analysis",
+    "sectionsAndTeachers": "Sections & Teachers: ALL",
+    "time": "1 Hour 30 Mins",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Consider the following scenario: A mid-sized e-commerce company is planning to build a customer churn prediction system. The company has historical data including customer demographics, purchase history, website activity, and customer support interactions. However, previous data projects in the company failed due to poor planning, weak data preprocessing, and lack of proper evaluation. As a Data Science consultant, analyze the complete Data Science pipeline for developing the churn prediction system. Examine how each stage contributes to the project and analyze how the stages are interconnected in determining the overall outcome.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-1 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Consider the following scenario: A healthcare analytics company wants to develop a predictive model to identify high-risk patients using clinical records, lab reports, and lifestyle data. The company plans to use Python for the entire workflow, from data preprocessing to model deployment. Analyze how major Python libraries can be integrated across different stages of the predictive modeling workflow in this scenario.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-1 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Consider the following dataset: 12, 25, 18, 40, 22, 14, 30, 11, 19, 8, 52",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Using the given dataset, determine the five-number summary and construct an appropriate boxplot. Evaluate the distribution of the data by interpreting the boxplot and justify whether any outliers exist, supporting your conclusion with logical reasoning.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2 Level-5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Suppose a data analyst ignores the detected outlier. Critically evaluate and conclude how this decision may affect data analysis or machine learning model performance.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-2 Level-5",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Consider the following documents: \n• Doc1: Bangladesh is an independent country. \n• Doc2: Bangladesh became independent with a liberation war. \n• Doc3: Myanmar became independent this year. \nEvaluate the most appropriate algorithm for measuring document similarity among the given documents. Using the selected algorithm, assess the similarity between the document pairs (Doc1-Doc2, Doc1-Doc3, and Doc2-Doc3) and justify your results.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2 Level-5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Consider the following text dataset: \n\n| | Comments | Class | \n| :--- | :--- | :--- | \n| Training | just playing boring. | Negative | \n| | entirely predictable and lacks energy. | Negative | \n| | no surprises and very few laugh. | Negative | \n| | very powerful, A+. | Positive | \n| | the most fun film of the summer | Positive | \n| | predictable with fun | Neutral | \n| Test | Predictable, recommended to all | ? | \n\nDevelop naïve bayes algorithm to determine the class for the given test data.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3 Level-6",
+          "hasFigure": true,
+          "figureDescription": "Table containing training and test data for Naïve Bayes classification."
+        }
+      ]
+    }
+  ]
+}

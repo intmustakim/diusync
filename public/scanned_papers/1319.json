@@ -1,0 +1,282 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Nutrition and Food Engineering",
+    "examTitle": "Midterm Examination Summer 2026",
+    "courseCode": "0231-111",
+    "courseTitle": "Communicative English",
+    "sectionsAndTeachers": "Level and Term: L-1, T-1 Section: 262 All Course Teacher Initials: NC, RIS, SML",
+    "time": "1 hour and 30 minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": "Maintaining the order of the questions is highly encouraged"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "A",
+          "text": "Complete the following sentences using 1st, 2nd, 3rd and Zero conditional sentence structures. Kindly write the full sentence in the answer script.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO1, PLO10, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "A-i",
+          "text": "If milk is left at room temperature, ____________________.",
+          "displayMath": null,
+          "marks": "0.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "A-ii",
+          "text": "____________________, they will maintain better health and concentration.",
+          "displayMath": null,
+          "marks": "0.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "A-iii",
+          "text": "If I were a clinical nutritionist, ____________________.",
+          "displayMath": null,
+          "marks": "0.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "A-iv",
+          "text": "If the patient had reduced sugar intake earlier, ____________________.",
+          "displayMath": null,
+          "marks": "0.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "A-v",
+          "text": "____________________, you will make healthier food choices.",
+          "displayMath": null,
+          "marks": "0.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "B",
+          "text": "Fill in the gaps with the correct prepositions (in, at, to, on, with, of):",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO1, PLO10, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "B-i",
+          "text": "The food-engineering students have a practical class ____ Monday morning.",
+          "displayMath": null,
+          "marks": "0.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "B-ii",
+          "text": "The research meeting will start ____ 9:00 a.m.",
+          "displayMath": null,
+          "marks": "0.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "B-iii",
+          "text": "The researcher mixed the ingredients ____ a special machine.",
+          "displayMath": null,
+          "marks": "0.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "B-iv",
+          "text": "The samples are kept ____ the refrigerator to maintain freshness.",
+          "displayMath": null,
+          "marks": "0.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "B-v",
+          "text": "The students presented their report ____ the head of the nutrition department.",
+          "displayMath": null,
+          "marks": "0.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Reading Comprehension: The Future of Functional Foods: A New Era in Nutrition",
+          "displayMath": null,
+          "marks": "15",
+          "clo": "CLO2, PLO10, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "A",
+          "text": "Briefly write the Main Idea of the text. Do not copy directly from the text [Write not more than 60 words]",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "B",
+          "text": "Apply your comprehension skills to make judgments to the following statements. Write only True/False/ Not given. True- If the statement is aligned with the information given. False- If the statement contradicts the given information. Not Given- If no such information is given in the text.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "B-1",
+          "text": "Functional foods provide health benefits beyond basic nutrition and are becoming increasingly popular worldwide.",
+          "displayMath": null,
+          "marks": "0.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "B-2",
+          "text": "The concept of functional foods was first introduced in Europe before spreading to other parts of the world.",
+          "displayMath": null,
+          "marks": "0.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "B-3",
+          "text": "Probiotics are beneficial microorganisms commonly found in fermented foods such as yogurt and kefir.",
+          "displayMath": null,
+          "marks": "0.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "B-4",
+          "text": "Antioxidants are linked to protecting the body from damage caused by free radicals.",
+          "displayMath": null,
+          "marks": "0.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "B-5",
+          "text": "Functional foods are always more effective than medicines in treating chronic diseases.",
+          "displayMath": null,
+          "marks": "0.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "C",
+          "text": "Answer to the following questions, explain if needed:",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "C-1",
+          "text": "How did Japan contribute to the development of modern functional foods?",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "C-2",
+          "text": "In what way do probiotics support human health, and where are they commonly found?",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "C-3",
+          "text": "Why are antioxidants considered important in protecting the human body?",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "C-4",
+          "text": "How does microencapsulation improve the quality and stability of food products?",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "C-5",
+          "text": "How might future functional foods be designed to suit individual consumers?",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

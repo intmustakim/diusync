@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Final Examination Spring 2026",
+    "courseCode": "0512-2105",
+    "courseTitle": "Animal Breeding",
+    "sectionsAndTeachers": "Level and Term: L-2, T-1, Section: 251 (A+B), Course Teacher Initials: KMH & SBN",
+    "time": "02 Hours",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "List the different methods of selection in farm animals. Briefly discuss Mass Selection and Pedigree Selection.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO4, PLO2, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Define Embryo Transfer (ET) and describe its advantages. Illustrate the ET process in dairy cattle with a properly labelled diagram.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO6, PLO2, C1",
+          "hasFigure": true,
+          "figureDescription": "Diagram of ET process in dairy cattle"
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Explain the concept of in vitro fertilization (IVF) and outline its major steps. Illustrate the overall IVF process in mammals with a properly labelled diagram.",
+          "displayMath": null,
+          "marks": "5.0",
+          "clo": "CLO2, PLO2, C5",
+          "hasFigure": true,
+          "figureDescription": "Diagram of IVF process in mammals"
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Define Artificial Insemination (AI) and critically discuss its significance in modern animal breeding systems.",
+          "displayMath": null,
+          "marks": "3.0",
+          "clo": "CLO2, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "List the methods and principles of semen collection in bulls using an Artificial Vagina (AV), and describe the step-by-step procedure for semen collection with an appropriate labelled diagram.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO2, PLO2, C4",
+          "hasFigure": true,
+          "figureDescription": "Diagram of semen collection using an Artificial Vagina"
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Provide an overview of bull semen processing, including semen evaluation, dilution, and preservation.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO3, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "What is cloning, and what are its types? Diagrammatically illustrate the steps involved in the cloning of a lamb (Dolly).",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO1, PLO2, C1",
+          "hasFigure": true,
+          "figureDescription": "Diagram of cloning steps for a lamb (Dolly)"
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Enlist the methods of pregnancy diagnosis. Diagrammatically present the per-rectal palpation method used for pregnancy diagnosis in cattle.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO1, PLO2, C4",
+          "hasFigure": true,
+          "figureDescription": "Diagram of per-rectal palpation method"
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Illustrate the multifactorial nature of fertility in farm animals.",
+          "displayMath": null,
+          "marks": "3.0",
+          "clo": "CLO3, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Write short notes on (i). Nutrition and reproduction (ii). Tandem selection",
+          "displayMath": null,
+          "marks": "5.0",
+          "clo": "CLO1, PLO2, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronics Engineering (EEE)",
+    "examTitle": "Class Test #1",
+    "courseCode": "0223-121",
+    "courseTitle": "Art of Living & Engineering Ethics",
+    "sectionsAndTeachers": null,
+    "time": "30 min",
+    "marks": "15",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Context",
+          "subNum": null,
+          "text": "Ali is a college student who was never too bright in school. But he always looked at setbacks as an opportunity to grow. Because of this he was able to adapt to new environment and take on new challenges in college. On the other hand, Shifat was one of the top students of his school failed to get good grades in first year of college. He thought he has chosen wrong subject and can't do good in future because of his early mistakes.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1",
+          "subNum": null,
+          "text": "Identify and differentiate between Ali and Shifat's mindset.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": null,
+          "text": "Discuss the benefit of having mindset like Ali.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": null,
+          "text": "Explain the connection between Neuroplasticity and Ali's mindset.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

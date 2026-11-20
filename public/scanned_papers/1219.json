@@ -1,0 +1,52 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Quiz 2, Semester: Summer 2026",
+    "courseCode": "N/A",
+    "courseTitle": "Financial and Managerial Accounting",
+    "sectionsAndTeachers": null,
+    "time": null,
+    "marks": null,
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Unadjusted Trial Balance",
+          "subNum": null,
+          "text": "Unadjusted Trial Balance of Bright Star Trading As at 31 December 2025",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Table containing 18 accounts with Debit and Credit columns totaling 1,189,000"
+        },
+        {
+          "mainNum": "Information (Adjustments)",
+          "subNum": null,
+          "text": "1. Manager counted office supplies amount 12,000 still to be till 31 December 2025. 2. Rent was paid on 1 October 2025 for 2 years. 3. Equipment was purchased on January 2024 and the useful life will be till 2027. 4. Salaries of $2,400 were outstanding at 31 December 2025. 5. The company still needs to perform 1/4th of its Unearned Revenue. 6. Notes payable was issued 1st April 2025 at 12% interest rate.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Required",
+          "subNum": "a",
+          "text": "Prepare the worksheet.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

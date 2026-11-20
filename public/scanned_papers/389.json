@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health & Life Sciences",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Final Examination, Summer-2025",
+    "courseCode": "0815-1105",
+    "courseTitle": "Biochemistry I (General Biochemistry)",
+    "sectionsAndTeachers": "Section: 251 All, Level-Term: L1-T2, Teacher's Initial: MSA",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": "Split answering is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Imagine you are a metabolic detective tracing the fate of one glucose molecule in a living cell. Construct a step-by-step journey showing how glucose is converted into pyruvate through the glycolytic pathway. At each step, mention the intermediate compound formed and the specific enzyme responsible. Additionally, indicate at which steps ATP is consumed or produced, and where NAD+ is reduced. Present your findings as a labeled metabolic flowchart.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO1,CLO2,CLO3,C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Define metabolism. Write only the names of the major pathways of carbohydrate metabolism.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO1,CLO3,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Draw the Fischer projection formulas of $\\beta$-L-glucopyranose, $\\alpha$-D-glucofuranose, and $\\alpha$-L-fructofuranose.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "PLO1,CLO4,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Describe enantiomers with proper example and structural representation.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "PLO2,CLO5,C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Draw the Haworth projection formulas of $\\alpha$-D-glucopyranose, $\\alpha$-L-glucopyranose, and $\\beta$-D-fructofuranose.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "PLO1,CLO4,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Describe an epimer with a proper example and structural representation.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "PLO2,CLO5,C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Define fatty acids with proper structural representation and classification. Describe the concept of rancidity.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO2,CLO5,C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Enlist the names of any three saturated fatty acids and any three unsaturated fatty acids.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO4,CLO5,C1,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Define enzyme with a proper diagram and suitable examples. Discuss the mode of enzyme-substrate complex formation.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO7,CLO3,C1,C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Discuss any three factors that can affect enzymatic activity. Support your answer with appropriate graphs.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO1,CLO5,C4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

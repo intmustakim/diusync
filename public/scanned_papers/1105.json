@@ -1,0 +1,167 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Fall 2025",
+    "courseCode": "SE131",
+    "courseTitle": "Data Structure",
+    "sectionsAndTeachers": "Level: 2 Term: 1 Section: A, B, C, D, E, F, G, H, I, J, K Instructor: AB (A, B), MAK (C, D), FA (E), DMA (F, G, H), FE (I, J, K)",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "In a drone delivery coordination center, each delivery zone is marked by a unique capital letter. As drones report their assigned zones, the system stores these zone codes using the following rule for fast lookup:\n\"Zone codes that come earlier in the alphabet are placed to the left, and those that come later are placed to the right.\"\nThe sequence in which the zone codes arrive is:\nN, F, S, Q, W, C, J, H, L, B, E, T, Z, O, R\nUsing this sequence:\nI. Construct the Binary Search Tree (BST) by inserting the zone codes in the given order.\nII. Draw the BST after deleting node S.\nIII. Insert U and A into the updated BST. Sketch the resulting tree.\nIV. Assume the BST uses the following C structure:\nstruct Zone {\nchar key;\nstruct Zone *left;\nstruct Zone *right;\n};\nBuild a C function that prints the preorder traversal of the BST.\nV. Based on the final BST from part III, identify what type(s) of binary tree it represents (Binary tree, full binary tree, complete binary tree, perfect binary tree, etc.) with a brief justification.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CLO-4 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "In GreenCity Metro Park, several key locations are connected by walking paths. The Main Entrance (ME) opens into the Visitor Center (VC). From the Visitor Center, there are paths to the Playground (PG) and the Lake View Point (LV). The Playground (PG) is also directly connected to the Food Court (FC), which in turn has paths to both the Lake View Point (LV) and the Rose Garden (RG). The Lake View Point (LV) has a small wooden bridge leading to the Bird-Watching Tower (BT). The Rose Garden (RG) is connected to the Botanical Dome (BD), and there is also a direct path between the Food Court (FC) and the Botanical Dome (BD). All paths in the park are two-way, so visitors can walk in either direction along any path.\ni. Draw this situation as an undirected graph, where each location is a vertex and each path is an edge.",
+          "displayMath": null,
+          "marks": "2+4",
+          "clo": "CLO-4 Level-3",
+          "hasFigure": true,
+          "figureDescription": "Graph problem description"
+        },
+        {
+          "mainNum": "2",
+          "subNum": "ii",
+          "text": "Show the adjacency list and the reachable nodes from FC using DFS.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Consider the Graphs given below, Which of them are connected, loop-free graph? Identify with a one-line reason.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Four graph diagrams labeled (1), (2), (3), (4)"
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "At an international airport, a 7-seater automated shuttle transports passengers between terminals. Passengers enter the shuttle in the order they arrive, and the system stores them in a Circular Queue. The arrival order of passengers is: [P1, P2, P3, P4, P5]. Initially, the shuttle queue is empty with: front = -1, rear = -1",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "i. Insert all passengers (P1-P5) into the 7-seater Circular Queue. Draw the array representation of the queue after all insertions and indicate the updated values of front and rear.\nii. Two passengers get off at their terminals. Perform two dequeue operations and show the updated queue, and the new values of front and rear.\niii. Insert P6 and P7 into the queue. Show the final state, and update the values of front and rear. Also state whether additional passengers can still be inserted and illustrate your answer.\niv. Finally, the shuttle completes its route and all remaining passengers exit. Draw the exact sequence of deletions (the order in which passengers leave one by one).",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "A small parking lane allows cars to enter and exit from both ends and is implemented using a double-ended queue (deque), with size 3, input restricted at right side. In this parking lane, cars C1 and C2 first enter from the front. After that, another car, C3, enters from the rear. Later, one car leaves the parking lane from the rear side. Finally, another car, C4, arrives and enters from the rear again. Based on these operations, draw the state of the deque after all actions have been completed.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "Construct the main part of the code that performs Searching in a Queue, where the program checks whether a given element exists in the queue or not. (No need to write the full program - only the essential logic for searching.)",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "The DIU Library Automation System stores information about newly purchased books using a doubly linked list. Each book record has a unique Book Code. The currently stored book codes are: B111, B112, B113. The available memory cells for storing the nodes are: 8001, 8002, 8003, 8004",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Construct a Circular linked list with flag.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Insert new collaborations into the list as follows:\nI. B115 at the beginning\nII. B16 at the 3rd position\nSketch the updated Circular linked list with flag from question number a",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "c",
+          "text": "Customize the updated circular linked list from question b into a Doubly linked list.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "d",
+          "text": "Customize the updated circular linked list from question b into a Circular linked list with sentinel value.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "e",
+          "text": "Construct a main part of the code to construct a node if it contains three data potion \"Student Name\", \"Student ID\" and \"Mobile Number\" (no need to write the full code)",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

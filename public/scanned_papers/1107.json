@@ -1,0 +1,132 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Fall 2023",
+    "courseCode": "STA 101",
+    "courseTitle": "Statistics I",
+    "sectionsAndTeachers": "Sections & Teachers: (A, B, C, D) (JA2), E (UFU)",
+    "time": "01:30 Hrs",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Students of the Software Engineering Department are keen to make a decision about opening a new robotics lab in DIU. They have asked 100 students of DIU randomly about the advantages and disadvantages of opening a new robotics lab. 95 percent of students think that this robotics lab will be very effective in the long run. Choose variable, population, sample, and statistic from the above scenario.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-1 Level-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "When the data has outliers, which is the most appropriate measure of central tendency and why?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-1 Level-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "The last investment of randomly selected different software firms was surveyed as following: 58, 61, 60, 42, 48, 65, 53, 62, 78, 108.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a(i)",
+          "text": "Identify $D_7$, $P_{35}$, $P_{80}$ and interpret the results.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a(ii)",
+          "text": "Construct Box-plot from the above data.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a(iii)",
+          "text": "Identify the shape characteristics of the distribution and select the outliers if have any.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "A record was kept over a period of 6 months by a sales manager to determine the average number of calls made per day by his six salesman. The results are shown below: \n| Salesman | A | B | C | D | E | F |\n| :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n| Average number of calls per day | 8 | 10 | 12 | 15 | 7 | 5 |",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO-2 Level-3",
+          "hasFigure": true,
+          "figureDescription": "Table showing average number of calls per day for six salesmen (A-F)."
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b(i)",
+          "text": "Identify the coefficient of kurtosis and interpret the result.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "In software engineering department the number of students in different sections are expert at\nC++ : 32, 37, 15, 22, 48, 41\nJAVA: 23, 34, 18, 43, 27, 38",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO-3 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a(i)",
+          "text": "Examine the average number of expert students from these two programing language?",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CLO-3 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a(ii)",
+          "text": "Compare which programing language is more consistent in its strength?",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO-3 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

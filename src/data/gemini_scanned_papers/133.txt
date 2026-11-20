@@ -1,0 +1,57 @@
+Daffodil International University
+Faculty of Science & Information Technology
+Department of Computer Science & Engineering
+Final Examination, Summer 2026
+Course Code: CSE212, Course Title: Discrete Mathematics
+Level: 2 Term: 1 Batch: 69
+
+Time: 2:00 Hrs Marks: 40
+
+Answer ALL Questions
+[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]
+
+1. a) Let $P$ be the set of all real numbers, $\mathbb{R}$. Define a relation $Q$ on $P$ such that for all $x, y \in \mathbb{R}$, $xQy$ if and only if $x - y$ is an integer (i.e., $x - y \in \mathbb{Z}$). Determine whether or not the relation $Q$ is: (a) Reflexive (b) Symmetric (c) Antisymmetric (d) Transitive. Justify your answers. [4]
+
+1. b) Use mathematical induction to establish the following identity for any positive integer $n$: [6] [CO2]
+$$1 \cdot 2 \cdot 3 + 2 \cdot 3 \cdot 4 + \cdots + n(n+1)(n+2) = \frac{n(n+1)(n+2)(n+3)}{4}$$
+
+2. a) Prove whether the following graphs G and G' are Isomorphic or not. [5]
+
+[Figure: Isomorphic Graph Comparison G and G']
+
+2. b) Consider a tech startup with 10 employees, consisting of exactly 6 Software Engineers and 4 Quality Assurance (QA) Testers, who are setting up a strict cross-department peer-review network. Under their new rules, Software Engineers cannot review other Software Engineers' code, and QA Testers cannot review other QA Testers' code. Furthermore, each Software Engineer must have their code reviewed by exactly 2 different QA Testers, while each QA Tester is required to review the code of exactly 3 different Software Engineers to ensure a perfectly balanced workload. Is it possible to model this peer-review network using a graph? If it is possible, draw the graph. If you think it is not possible, explain why it cannot be modeled. [5] [CO3]
+
+3. a) Find out if the graph below is Eulerian. If so, write the sequence of vertices of a Eulerian circuit. If not, explain why it isn't Eulerian. [4]
+
+[Figure: Undirected Graph with vertices s, t, u, v, w, x, y, z, r]
+
+Page 1 of 2
+
+b) Due to severe monsoon flooding in the Chattogram division, a rapid response medical convoy needs to map out the most efficient delivery route to different regional hubs across Bangladesh. You have been provided with the accessible road network data, where the cities represent nodes and the two-way roads represent undirected edges. The current travel times between the connected cities are given in hours.
+
+The Road Network Data:
+
+| Node | Regional Hub | Connecting Roads & Travel Times (hours) |
+| :--- | :--- | :--- |
+| D | Dhaka | N (2), B (4), M (2) |
+| N | Narsingdi | D (2), C (5) |
+| M | Munshiganj | D (2), B (1) |
+| B | Brahmanbaria | D (4), M (1), C (2), S (6) |
+| C | Cumilla | N (5), B (2), F (4), H (2) |
+| S | Sonaimuri | B (6), H (1), T (6) |
+| H | Hajiganj | C (2), S (1), K (5) |
+| F | Feni | C (4), K (2), T (7) |
+| K | Khagrachari | H (5), F (2), T (2) |
+| T | Teknaf | S (6), F (7), K (2) |
+
+Now, apply the shortest path algorithm to find the shortest path from Dhaka to the Teknaf regional hub along with the travel time in hours. [6] [CO3]
+
+4. a) Apply Prim's algorithm on the following graph starting at Node A to construct a Minimum Spanning Tree (MST) indicating the order in which edges are added to form the tree and find the total weight of the tree. [7] [CO3]
+
+[Figure: Weighted undirected graph with nodes A, B, C, D, E, F, G, H and edge weights: A-B (14), A-F (21), A-G (8), B-C (15), B-D (14), B-F (13), B-H (26), C-D (12), C-E (33), D-E (10), D-F (12), E-F (10), E-G (14), G-H (7)]
+
+4. b) Draw the graph $G$ that is represented by the following weighted adjacency matrix $A$. [3] [CO3]
+
+$$A = \begin{pmatrix} 0 & 10 & 0 & 0 & 5 & 0 \\ 0 & 0 & 15 & 0 & 0 & 0 \\ 0 & 0 & 7 & 12 & 0 & 0 \\ 20 & 0 & 0 & 0 & 8 & 0 \\ 0 & 6 & 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 & 0 & 0 \end{pmatrix}$$
+
+Page 2 of 2

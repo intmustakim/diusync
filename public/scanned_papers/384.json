@@ -1,0 +1,82 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Class Test-2, Fall-2025 (47-C/E)",
+    "courseCode": "SE-111",
+    "courseTitle": "Computer Fundamentals",
+    "sectionsAndTeachers": "Sp-26",
+    "time": "45 Minutes",
+    "marks": "15",
+    "answerAll": "Answer all the questions.",
+    "instructions": "i) Answer all the questions. ii) Marks allotted are indicated in the right margin. iii) Symbols and abbreviations bear their standard meaning."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "In a laboratory, a chemical reaction chamber has two safety conditions:\n• Sensor A detects high temperature.\n• Sensor B detects high pressure.\nThe alarm system should turn OFF only when both temperature and pressure are high at the same time.\nIn all other situations, the alarm should remain ON.",
+          "displayMath": null,
+          "marks": "06",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "i",
+          "text": "Which logic gate represents this system?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "ii",
+          "text": "Construct the truth table.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "iii",
+          "text": "Write the Boolean expression for the system.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Identify the final output for the below logic circuit diagram also simplify the output result and prove your simplification using truth table.",
+          "displayMath": null,
+          "marks": "06",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Logic circuit diagram with inputs A, B, C and output Y."
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Draw a logic circuit for the following Boolean expression.\n$F = AB'(AC+BC)' + A'C + A'B'(BC') + AC + B'C$",
+          "displayMath": null,
+          "marks": "03",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

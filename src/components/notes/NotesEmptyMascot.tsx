@@ -13,7 +13,7 @@ export function NotesEmptyMascot() {
           opacity: [0.4, 0.7, 0.4],
         }}
         transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute w-36 h-36 bg-primary/40 rounded-full blur-[40px]"
+        className="absolute w-36 h-36 bg-secondary/60 rounded-full"
       />
       
       {/* Cute Character */}
@@ -57,6 +57,7 @@ export function NotesEmptyMascot() {
           <motion.ellipse 
             cx="100" cy="185" rx="35" ry="6" 
             fill="#000000" 
+            initial={{ rx: 25, opacity: 0.1 }}
             animate={{ rx: [25, 35, 25], opacity: [0.1, 0.2, 0.1] }}
             transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
           />

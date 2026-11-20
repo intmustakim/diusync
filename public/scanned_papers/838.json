@@ -1,0 +1,162 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "B. Sc. in Civil Engineering",
+    "department": "Department of Civil Engineering",
+    "examTitle": "Midterm Examination, Spring 2026",
+    "courseCode": "MAT 203",
+    "courseTitle": "Engineering Mathematics for Civil Engineers",
+    "sectionsAndTeachers": "Section: A, B, C; Level-Term: 2-2; Teacher's Initial: SS",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": "Answer all of them.",
+    "instructions": "Note: There are three questions in total. Answer all of them. Assume any reasonable value if it is not provided. The figures in the right-hand margin indicate full marks."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Represent the following equation as ordinary differential equation. $[CO1, C2]$ ",
+          "displayMath": null,
+          "marks": "03",
+          "clo": "CO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "$x^2 + y^2 + 2ax + 2by + c = 0$; (where a, b and c are arbitrary constant)",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "$y = e^x(A\\cos x + B\\sin x)$; (where A and B are arbitrary constant)",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Identify the degree and order of the following differential equations. $[CO1, C2]$ ",
+          "displayMath": null,
+          "marks": "02",
+          "clo": "CO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "",
+          "displayMath": "\\left( \\frac{d^2y}{dx^2} \\right)^{\\frac{1}{3}} = \\left( y + \\frac{dy}{dx} \\right)^{\\frac{1}{2}}",
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "",
+          "displayMath": "y = \\sqrt{x} \\left( \\frac{dy}{dx} \\right) + \\frac{k}{\\left( \\frac{dy}{dx} \\right)}",
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "",
+          "displayMath": "\\frac{d^2y}{dx^2} = \\left( 1 + \\frac{dy}{dx} \\right)^{1/2}",
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "d",
+          "text": "",
+          "displayMath": "\\left\\{ y + x \\left( \\frac{dy}{dx} \\right)^2 \\right\\}^{\\frac{4}{3}} = x \\left( \\frac{d^2y}{dx^2} \\right)",
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Solve the following differential equations using any applicable method. $[CO2, C3]$ ",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO2, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "$(D^4 - 4D^3 + 8D^2 - 8D + 4)y = 0$",
+          "displayMath": null,
+          "marks": "04",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "$\\sin x \\left( \\frac{dy}{dx} \\right) + 3y = \\cos x$",
+          "displayMath": null,
+          "marks": "04",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "$\\left( y + \\frac{y^3}{3} + \\frac{x^2}{2} \\right) dx + \\left( \\frac{1}{4} \\right) (x + xy^2) dy = 0$",
+          "displayMath": null,
+          "marks": "04",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "d",
+          "text": "$(4y + 3x)dy + (y - 2x)dx = 0$",
+          "displayMath": null,
+          "marks": "04",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "e",
+          "text": "",
+          "displayMath": "\\frac{dy}{dx} = \\frac{x(2\\log x + 1)}{\\sin y + y\\cos y}",
+          "marks": "04",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

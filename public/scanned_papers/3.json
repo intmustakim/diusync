@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Final Examination Summer 2026",
+    "courseCode": "0512-2105",
+    "courseTitle": "Animal Breeding",
+    "sectionsAndTeachers": "Level: L-2, T-1, Section 252 (A+B), Course Teacher's Initial: KMH + SBN",
+    "time": "02 Hours",
+    "marks": "40",
+    "answerAll": "Answer the following questions:",
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Elaborate the guidelines for the use of biotechnology in the development of animal breeding programs.",
+          "displayMath": null,
+          "marks": "3.0",
+          "clo": "CLO2, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "List the major methods of selection used in farm animals and briefly discuss any three suitable selection methods.",
+          "displayMath": null,
+          "marks": "5.0",
+          "clo": "CLO1, PLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Define Embryo Transfer (ET) and briefly discuss the major steps involved in ET technology, highlighting its advantages, limitations, and applications.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO1, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Demonstrate an overview of the in vitro fertilization (IVF) process and illustrate the complete IVF workflow with a suitable diagram.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO3, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Illustrate the techniques of artificial insemination (AI) in farm animals with suitable diagrams. What are the major applications of AI?",
+          "displayMath": null,
+          "marks": "5.0",
+          "clo": "CLO3, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "State the principles of semen collection using an artificial vagina (AV). Briefly describe and illustrate the procedure for semen collection from a bull using an assembled AV.",
+          "displayMath": null,
+          "marks": "3.0",
+          "clo": "CLO3, PLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Provide an overview of bull semen processing, including collection, evaluation, dilution, and preservation, with the help of necessary diagram.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO1, PLO2, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Define cloning and list its major types, applications, advantages, limitations, and ethical concerns. Illustrate the labelled steps of the Somatic Cell Nuclear Transfer (SCNT) process with a suitable diagram.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO3, PLO2, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Provide an overview of the major methods used for pregnancy diagnosis in farm animals, with the help of suitable diagrams.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO3, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Illustrate and briefly discuss the major factors influencing fertility in farm animals.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO3, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

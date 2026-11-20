@@ -1,0 +1,42 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Quiz :2, Spring 2026",
+    "courseCode": "CSE414",
+    "courseTitle": "Research Innovation & Technical Writings",
+    "sectionsAndTeachers": "Level: 4 Term: 1 Batch: 64_K",
+    "time": "30 min",
+    "marks": "15",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "You are developing a large language model (LLM)-based system for automated grading of programming assignments. To train the model, you collect thousands of student submissions from previous semesters without informing the students. Some of this data includes code with personal comments and identifiers. During evaluation, you test the model on a dataset that partially overlaps with the training data, leading to very high performance. You then present the results in your paper using only a single metric (accuracy) without reporting failure cases or limitations. You also release the system publicly without considering how it might unfairly grade students or be manipulated.\n\nNow, Identify and analyze the ethical, technical, and result presentation issues in this scenario. What actions should be taken to ensure data privacy, fair evaluation, reproducibility, and responsible deployment of the system?",
+          "displayMath": null,
+          "marks": "10",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "In a paper, the student writes:\n\"Table 2 shows accuracy is 85%, precision is 80%, recall is 78%. Table 2 shows accuracy is 85%, precision is 80%, recall is 78%.\"\nWhat writing issues are present here? Rewrite this in a clear and concise way.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

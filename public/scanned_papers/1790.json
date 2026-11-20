@@ -1,0 +1,217 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Information Technology & Management",
+    "examTitle": "Lab Final Examination, Fall 2024",
+    "courseCode": "ITM112",
+    "courseTitle": "Computer Fundamentals Lab",
+    "sectionsAndTeachers": "Sections: A1 Teachers: SA",
+    "time": "1:00 Hrs",
+    "marks": "30",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "01",
+          "subNum": null,
+          "text": "Create a Sales Report for a small business with the following data: \n\nCategory | Product | Quantity Sold | Price per Unit | Total Sales\n--- | --- | --- | --- | ---\nElectronics | Laptop | 5 | 80000 | \nElectronics | Phone | 10 | 30000 | \nFurniture | Chair | 15 | 2000 | \nFurniture | Table | 8 | 5000 |",
+          "displayMath": null,
+          "marks": "08",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "01",
+          "subNum": "a",
+          "text": "Calculate Total Sales for each product using a formula.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "01",
+          "subNum": "b",
+          "text": "Add a new column for Discount (5%), and calculate the discount value for each product.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "01",
+          "subNum": "c",
+          "text": "Calculate the Net Sales (Total Sales - Discount) for each product.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "01",
+          "subNum": "d",
+          "text": "Add borders and format the table for better readability.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "02",
+          "subNum": null,
+          "text": "Prepare a 3-slide presentation on the topic: \"Benefits of Technology in Education.\"",
+          "displayMath": null,
+          "marks": "08",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "02",
+          "subNum": "a",
+          "text": "Slide 1: Add a title slide with a background image, title, and subtitle.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "02",
+          "subNum": "b",
+          "text": "Slide 2: Add a bullet-point list of at least 3 benefits of using technology in education.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "02",
+          "subNum": "c",
+          "text": "Slide 3: Insert a table summarizing the comparison of traditional and tech-based education (e.g., columns for \"Aspect,\" \"Traditional Education,\" \"Tech-Based Education\").",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "02",
+          "subNum": "d",
+          "text": "Add appropriate transitions to the slides.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "03",
+          "subNum": null,
+          "text": "Create a professional document with the following details:",
+          "displayMath": null,
+          "marks": "08",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "03",
+          "subNum": "a",
+          "text": "Add a title: \"Weekly Schedule\" (formatted with a large, bold font and center alignment).",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "03",
+          "subNum": "b",
+          "text": "Insert a table for 7 days of the week with 3 columns: \"Day,\" \"Task,\" and \"Duration.\"",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "03",
+          "subNum": "c",
+          "text": "Format the table with a table style of your choice.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "03",
+          "subNum": "d",
+          "text": "Insert a header with your name and the date.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "03",
+          "subNum": "e",
+          "text": "Add a content page at the start of the document.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "04",
+          "subNum": null,
+          "text": "Write a program in C to:",
+          "displayMath": null,
+          "marks": "06",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "04",
+          "subNum": "a",
+          "text": "Use a for loop to print the multiplication table of 5 up to 10 terms",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "04",
+          "subNum": "b",
+          "text": "Example output:\nMultiplication Table of 5:\n5 x 1 = 5\n5 x 2 = 10\n5 x 3 = 15\n...\n5 x 10 = 50",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science and Information Technology",
+    "department": "Department of Computer Science and Engineering",
+    "examTitle": "Final Examination",
+    "courseCode": "CSE321",
+    "courseTitle": "Data Mining and Machine Learning",
+    "sectionsAndTeachers": "Semester: Spring 2023 | Section: All",
+    "time": "1.5 hours",
+    "marks": "40",
+    "answerAll": "Answer all questions.",
+    "instructions": "[N.B. Answer all questions. Marks of all questions have been indicated on the right side of the question paper.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "An artificial neural network has been trained on a binary classification dataset, whose target variables are red and green, encoded as 0 and 1, respectively, prior to training the network. In this network, the hidden nodes are activated using Rectified Linear Units (ReLU), and the last node is activated using Sigmoid. The trained network is shown below. Classify the data shown in Table 1 using this network.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO4",
+          "hasFigure": true,
+          "figureDescription": "Neural network diagram with input units F1, F2, F3, hidden units H1, H2, H3, and output unit O1, including weights and bias values. Table 1 provides test data for F1, F2, and F3."
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Below is a dataset with three features: Age, Annual Income, and Spending Score. Using a clustering approach, identify the number of clusters, boundary points, and outliers in the dataset.",
+          "displayMath": null,
+          "marks": "5+5+5",
+          "clo": "CO2",
+          "hasFigure": true,
+          "figureDescription": "Table containing Age, Annual Income, and Spending Score data points."
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Consider the transaction database shown in the following table. Let minimum support be 50% and minimum confidence be 65%. Predict all frequent item sets and the association rules.",
+          "displayMath": null,
+          "marks": "15",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "Transaction database table with ID and Items columns."
+        }
+      ]
+    }
+  ]
+}

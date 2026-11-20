@@ -1,0 +1,87 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Summer 2025",
+    "courseCode": "SE321",
+    "courseTitle": "Software Engineering Web Application",
+    "sectionsAndTeachers": "Sections: A,B,C,D,E,F,G,H,I & Teachers: PAS,DB,MI,MMMH,AG,AAM,AMR",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Demonstrate various types of event listeners by developing a JavaScript program, providing appropriate examples, and explaining the functionality of each listener along with how it responds to user interactions.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Construct a JavaScript function that attaches a click event listener to the image with the ID myImage. When the image is clicked:\ni. Change the image source from \"image1.jpg\" to \"image2.jpg\"\nii. Increment the number shown in the #count span by 1 each time the image is clicked.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3 Level-6",
+          "hasFigure": true,
+          "figureDescription": "Code snippet provided in the question paper"
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Given two arrays of numbers, write a PHP program to find the smallest number from the first array and the largest number from the second array, then calculate and return the average of these two numbers.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "PHP function template provided"
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Design a PHP OOP program that models a number addition system using an interface and a trait.\ni. Create an interface Input with a method setNumbers($a, $b) to set two numbers.\nii. Create a trait Logger with a method log($message) to display messages.\niii. Create a class Addition that implements the Input interface and uses the Logger trait. The class should calculate the sum of the two numbers. Instantiate the class, set two numbers, perform the addition, and print the result along with logs.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CLO-4 Level-6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "In a Laravel application, the following route is defined in web.php:\nRoute::get('/product', [ProductController::class, 'index'])->name('product.index');\n\nThe ProductController is located in app/Http/Controllers/ and contains:\npublic function index() {\n$products = Product::all();\nreturn view('products.index', compact('products'));\n}\n\nThe Product model is located in app/Models/ and the corresponding view file is resources/views/products/index.blade.php.\nTrace the role and responsibilities of each component in the context of how a browser request to /product is handled.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "In a Student Management System, the administrator should be able to manage student records. Develop a PHP-MySQL application to add new students.\nRequirements:\n- Establish a connection to the MySQL database.\n- Create a PHP form to enter a student's name, roll number, and department.\n- Insert the student record into the database upon submission.\n- Display a confirmation message after successful insertion.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

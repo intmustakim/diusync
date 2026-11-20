@@ -1,0 +1,52 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": "CSE",
+    "examTitle": "Spring 2025 CSE212 - Discrete Mathematics Quiz-2",
+    "courseCode": "CSE212",
+    "courseTitle": "Discrete Mathematics",
+    "sectionsAndTeachers": "Section: 66_J",
+    "time": "30 Minutes",
+    "marks": "15",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1.",
+          "subNum": null,
+          "text": "A school tracks student participation in three sports: Football ($F$), Cricket ($C$), and Hockey ($H$). The universal set $U$ contains all students:\n$U = \\{\\text{Arif, Bappy, Fahim, Habib, Jannat, Karim, Laila, Maruf, Naim, Rima}\\}$.\nThe sports teams are:\nFootball ($F$): $\\{\\text{Arif, Bappy, Fahim, Jannat}\\}$\nCricket ($C$): $\\{\\text{Bappy, Fahim, Habib, Karim}\\}$\nHockey ($H$): $\\{\\text{Fahim, Habib, Laila, Maruf}\\}$\n\na) Draw a single Venn diagram representing these sets and their relationships.\nb) Perform the following set operations:\ni. $(F \\cup C) \\cap H$\nii. $(F \\cap C) \\cup (H \\cap F)$\niii. $(F \\cup H) \\cap (C \\cup H)$",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2.",
+          "subNum": null,
+          "text": "A survey of 150 students asked about their preferences for three extracurricular activities: Chess, Drama, and Painting. The results showed:\n\n80 students participate in Chess\n70 students participate in Drama\n60 students participate in Painting\n35 students participate in both Chess and Drama\n30 students participate in both Drama and Painting\n25 students participate in both Chess and Painting\n15 students participate in all three activities.\n\na) Determine how many students participate in Drama only.\nb) Determine how many students don't participate in any of the activities.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3.",
+          "subNum": null,
+          "text": "Let $A = \\{1, 2, 3, 4, 5\\}$ and a function $f: A \\to Z$ be defined as:\n$f(x) = 4x + 2$\n\na) Is $f$ a one-to-one (injective) function? Justify your answer.\nb) Is $f$ an onto (surjective) function? Justify your answer.\nc) If $f$ has an inverse function, find its inverse $f^{-1}: Z \\to A$.",
+          "displayMath": "f(x) = 4x + 2",
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

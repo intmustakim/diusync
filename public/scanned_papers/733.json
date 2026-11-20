@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Final Examination, Spring-2026",
+    "courseCode": "0541-123",
+    "courseTitle": "Ordinary and Partial Differential Equation",
+    "sectionsAndTeachers": "Section: A, B, C, D, E, F, G | Level-Term: L1-T2 | Teacher's Initial: SDN, IJM, TRS",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer all the following questions sequentially",
+    "instructions": "[The second right-most column indicates the COs with the respective Bloom's level] [The right-most column indicates the assigned marks]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1",
+          "subNum": "a",
+          "text": "Describe different types of higher-order linear ordinary differential equations.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1",
+          "subNum": "b",
+          "text": "Explain the initial and boundary value problems.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1",
+          "subNum": "c",
+          "text": "Convert the equation $z = A e^{-p^2t} \\cos px$ into a partial differential equation by eliminating the constants.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "C(2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "i",
+          "text": "Solve the following partial differential equations: $(D^3 - 4D'D^2 + 4DD'^2)z = \\cos(2x + 3y)$, where $D \\equiv \\frac{\\partial}{\\partial x}$ and $D' \\equiv \\frac{\\partial}{\\partial y}$.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CO-2 C(3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "ii",
+          "text": "Solve the following partial differential equations: $xyp + y^2q = zxy - 2x^2$, where $p = \\frac{\\partial z}{\\partial x}$ and $q = \\frac{\\partial z}{\\partial y}$.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CO-2 C(3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": "a(i)",
+          "text": "Solve the following ordinary differential equations: $D^3y - 2Dy + 4y = e^x \\cos x$.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CO-2 C(3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": "a(ii)",
+          "text": "Solve the following ordinary differential equations: $x^2 \\frac{d^2y}{dx^2} - 2x \\frac{dy}{dx} - 4y = 0$.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CO-2 C(3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": "b",
+          "text": "Solve the differential equation $\\frac{d^2y}{dx^2} + 4y = \\sin^2 2x$ with the initial condition $y(0) = 0$ and $y'(0) = 0$.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-2 C(3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4",
+          "subNum": "a",
+          "text": "An RCL circuit connected in series has $R = 180$ ohms, $C = 1/280$ farad, $L = 20$ henries, and an applied voltage $E(t) = 10 \\sin t$. Assuming no initial charge on the capacitor, but an initial current of 1 ampere at $t = 0$ when the voltage is first applied, compute the subsequent charge on the capacitor at $t = \\pi$ s.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-3 C(3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4",
+          "subNum": "b",
+          "text": "A flexible string of length $\\pi$ is stretched tightly between two fixed points at $x = 0$ and $x = \\pi$. The vertical displacement of the string at position $x$ and time $t$ is denoted by $\\frac{\\partial^2u(x,t)}{\\partial x^2} = \\frac{1}{K^2} \\frac{\\partial^2u(x,t)}{\\partial t^2}$. Solve the system using the method of separation of variables.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO-3 C(3)",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

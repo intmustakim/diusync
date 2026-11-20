@@ -1,0 +1,107 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science and Information Technology",
+    "department": "Department of Information Technology & Management",
+    "examTitle": "Final Examination, Fall 2025",
+    "courseCode": "ITM 211",
+    "courseTitle": "HCI and User Experience",
+    "sectionsAndTeachers": "Sections & Teachers: A (AR)",
+    "time": "2:00 Hours",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define the term \"Ergonomics\" in the context of HCI. Demonstrate the \"Process of Design\" by applying it to the design and development of a mouse.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Discuss the concept of Screen Design and Layout. Interpret the navigation design of a smartphone app UI and assess how its structure, flow and interactive elements affect user experience, efficiency and accessibility.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3 Level-5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "A mobile banking app allows users to check balances, transfer money, pay bills, and receive notifications. Some users are first-time mobile banking users, while others are experienced. The app runs on different devices and operating systems and must handle occasional server errors without crashing. Explain the following principles below in the context of the above scenario, providing examples for each:\n- Principles to support usability\n- Principles of learnability\n- Principles of flexibility\n- Principles of robustness",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-4 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "State the concept of user support and task analysis in HCI and Describe different approaches to user support.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-4 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Summarize the concepts of Cognitive Walkthrough, Heuristic Evaluation, and Review-based Evaluation in user interface design, providing a brief example for each.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-4 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Design an experimental evaluation for a user interface, specifying the subjects, variables (IV & DV), hypothesis, and experimental design with proper justification.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-4 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "A hospital develops an online appointment and patient record system where doctors, nurses, and patients access data from different devices. The system must allow secure access to records, centralize data storage, and support simultaneous queries from multiple users. Based on the scenario, Select the most appropriate architectural design from \"Client-Server, MVC, or PAC\" for the platform. Illustrate your choice with a diagram and Explain the architecture in brief.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-5 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Classify the following evaluation techniques in HCI into Observational Methods, Query Techniques and Physiological Methods, providing a brief example for each.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-5 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computing and Information System",
+    "examTitle": "Mid-Term Examination, Spring- 2026",
+    "courseCode": "ACC213",
+    "courseTitle": "Accounting",
+    "sectionsAndTeachers": "Section: 21A, 21B, Level: 2 Term: 1",
+    "time": "90minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Analyze the transactions above and prepare a tabular analysis.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO: 2, 3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Prepare an income statement for June.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO: 2, 3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Define Historical Cost Principle and Fair Value Principle with proper example.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO: 4, 5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Explain Double Entry System with example.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO: 4, 5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Prepare journal for each transaction.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO: 6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Prepare ledger accounts from the above journals.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO: 6",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

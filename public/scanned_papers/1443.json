@@ -1,0 +1,72 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science and Engineering",
+    "examTitle": "Quiz-01, Semester: Fall 2025",
+    "courseCode": "CSE115",
+    "courseTitle": "Introduction to Biology and Chemistry for Computation",
+    "sectionsAndTeachers": null,
+    "time": "25 minutes",
+    "marks": "15",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": null,
+          "subNum": "a",
+          "text": "What is the name of this molecule?",
+          "displayMath": null,
+          "marks": "0.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": null,
+          "subNum": "b",
+          "text": "Name and describe the biological process that allows it to make an exact copy of itself.",
+          "displayMath": null,
+          "marks": "1.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": null,
+          "subNum": "c",
+          "text": "Identify the enzymes involved in this process and explain their roles.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": null,
+          "subNum": "d",
+          "text": "According to you, how does this process ensure that genetic information is copied accurately?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": null,
+          "subNum": "e",
+          "text": "Describe the four steps during performing chromatography.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

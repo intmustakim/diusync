@@ -1,0 +1,77 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Quiz-1 (Fall 2026)",
+    "courseCode": "SE222",
+    "courseTitle": "Computer Architecture",
+    "sectionsAndTeachers": "Section: 46 L",
+    "time": "Not specified",
+    "marks": "15",
+    "answerAll": "Not specified",
+    "instructions": "Not specified"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "A program executes the following instruction mix on a 2 processor -",
+          "displayMath": "\\begin{array}{|c|c|c|} \\hline \\text{Instruction Type} & \\text{CPI} & \\text{Instruction Mix} \\\\ \\hline \\text{Integer arithmetic} & 3 & 30\\% \\\\ \\hline \\text{Load} & 4 & 40\\% \\\\ \\hline \\text{Store} & 5 & 10\\% \\\\ \\hline \\text{Branch} & 1 & 20\\% \\\\ \\hline \\end{array}",
+          "marks": null,
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Table showing instruction mix, CPI, and percentage for Integer arithmetic, Load, Store, and Branch."
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Compute the average CPI of the processor using the given instruction mix.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "If the program has 20,000 store instructions, compute the instruction count and MIPS of the program, if the execution time is 200ns.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Rahim and Tanvir designed processors with different transistor growth rates. Rahim's processor doubles its transistor count every 2 years, while Tanvir's processor doubles its transistor count every 3 years. In 2026, Rahim's processor has 500 million transistors, while Tanvir's processor has 1,000 million transistors. Estimate the year in which their predicted transistor counts become equal and determine the transistor count of each processor in that year.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Explain the four major steps involved in the execution of an instruction in a processor.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

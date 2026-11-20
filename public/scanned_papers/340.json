@@ -1,0 +1,72 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Business and Entrepreneurship",
+    "department": "Department of Business Administration",
+    "examTitle": "Midterm Examination, Fall 2025",
+    "courseCode": "0413-116",
+    "courseTitle": "Principles of Management",
+    "sectionsAndTeachers": "Section: 68 (A, B, C, D); Teacher's Name: DKRT, DRN",
+    "time": "1 hour 30 minutes",
+    "marks": "25",
+    "answerAll": "Answer all of the following questions",
+    "instructions": "[NB: All questions of this part carry equal marks. Answer all of the following questions, Practical and appropriate examples will carry extra marks.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "During your university's entrepreneurship fair, your group worked together to plan and manage a business booth. Demonstrate how the members of your group used different managerial skills and roles to ensure the project's success, and summarize how each skill contributed to achieving the group's overall goals.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-1, Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Classify the four basic activities that make up the management process, and illustrate how these activities are connected to each other in achieving organizational objectives.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-1, Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Apply Fayol's 14 principles of management and McGregor's Theory X and Theory Y to a workplace scenario, and identify how the assumptions of Theory X and Theory Y influence employee behavior and managerial decisions.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2, Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "GreenLeaf Organics is a small startup that produces eco-friendly packaging. Recently, the company has faced several challenges: a sudden increase in raw material prices, new government regulations on plastic use, growing competition from larger companies, and changing consumer preferences toward sustainable products. The management team is trying to understand how these external factors affect their operations and plan for the future. Examine the external environment factors affecting GreenLeaf Organics, and distinguish how each factor could influence the company's strategies and decision-making.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3, Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "Analyze and compare the arguments for and against social responsibility: which do you find more compelling?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3, Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

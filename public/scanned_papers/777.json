@@ -1,0 +1,82 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science and Information Technology",
+    "department": "Department of Computing and Information System",
+    "examTitle": "Mid-Term Semester Project: Spring-2026",
+    "courseCode": "CIS 122 and CIS 122L",
+    "courseTitle": "Data Structure with Lab",
+    "sectionsAndTeachers": "Program: B.Sc. in CIS",
+    "time": "N/A",
+    "marks": "60",
+    "answerAll": "N/A",
+    "instructions": "[Instructions: Give clear and concise answers for every task. Use examples if necessary]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Scenario",
+          "subNum": null,
+          "text": "Students will learn how to efficiently organize, manage, and process data in the computer science course titled Data Structure. This course is a core subject in the field of computer science. It covers several fundamental data structures, including arrays, stacks, queues, linked lists, graphs and trees. Each of these structures plays a crucial role in solving complex computational problems. By understanding these structures, students can select the most appropriate tool for a specific task, thereby optimizing both algorithm performance and memory usage. Mr. Mehedi, the instructor of the Data Structure (DS) course for the Spring 2026 semester, delivered lectures on various topics prior to the midterm examination. These topics included basic data structures, their types and fundamental operations, arrays (covering insertion, deletion, updating, splitting and merging) and stacks. He also discussed different searching techniques, such as linear search and binary search. After the midterm examination, Mr. Mehedi will continue his lectures on queues, linked lists, graphs, and trees, along with the corresponding sorting algorithms. It is also worth mentioning that the following assignments have been successfully completed by a group of students.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Task-1",
+          "subNum": null,
+          "text": "In Spring 2026, the Department of Computing and Information Systems (CIS) under the Faculty of Science and Information Technology (FSIT) at Daffodil International University will organize a day-long educational tour to several historically significant sites in the Dhaka region. The primary objective of this tour is to provide students with an opportunity to explore the rich cultural and historical heritage of the area while fostering stronger bonds among students and faculty members outside the formal academic environment. The tour will commence from the main campus of Daffodil International University (DIU). To facilitate proper planning and budgeting, the convener of the event, Mr. Md. Nasimul Kader, has prepared a detailed diagram (see Figure 01) illustrating the selected historical locations along with the estimated traveling costs between each site (measured in BDT). The diagram provides a clear visual representation of the routes and associated expenses, enabling efficient logistical planning and cost management. After carefully determining and finalizing the travel costs between the designated locations, Mr. Md. Nasimul Kader formally submitted the proposed plan to the Head of the Department for review and approval. Upon receiving official authorization, he will subsequently communicate with the students to finalize the suitable date and time for the tour, ensuring maximum participation and convenience for all concerned.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Figure 01: Different historical places with their corresponding traveling costs."
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "Task-2",
+          "subNum": null,
+          "text": "In the fiscal year 2025–2026, the Department of Computing and Information Systems (CIS) at Daffodil International University plans to submit several projects to the ICT Division of the Government of Bangladesh. Mr. Rahimeen proposes a project on an online ticket purchasing system for both bus and train services. Mr. Sajid intends to develop a library management system focused on book organization. Meanwhile, Mr. Sakib is completing his project on web page access management. All projects will be completed and presented to the ICT Division after six months.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Task-3",
+          "subNum": null,
+          "text": "A different statement on the tree data structure was made by the instructor of the course after the midterm examination. One of the statements was as follows: \"Suppose you randomly select 11 distinct positive integers (that are represented by the symbol L, I, Y, F, Q, A, B, C, R, E and T, respectively) between 30 and 189 (inclusive). The first, third, fifth, seventh, ninth and eleventh numbers are 80, 97, 63, XX, 170, and 49, respectively, where $XX = [(\\text{the last two digits of your Student ID } \\% 15) + (\\text{the smallest number in your dataset})]$. Note that there are only six numbers less than 100, and only two numbers greater than 150.\" Then the instructor presented the following challenge: Draw the Huffman Tree and find out the Huffman Code of the message \"ARTIFICIAL\". In the classroom, all the students began to solve the given challenge. After some time, the course instructor noticed that one of the students, Mr. Israfil, successfully solved the challenge, while Mr. Ridoy successfully built a Huffman Tree but encountered difficulties in finding the Huffman Code. Eventually, Mr. Israfil helped him overcome these difficulties.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 3,
+      "questions": [
+        {
+          "mainNum": "Task-4",
+          "subNum": null,
+          "text": "One day, the Data Structure (DS) course lecturer covered an interesting topic regarding one-way single linked lists. Following that, every student is able to add, remove, update, merge and divide data to/from the specified linked list. The following diagram was then created by the course facilitator based on the lecture and some questions the students had asked.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

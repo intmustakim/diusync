@@ -1,0 +1,87 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Examination, Spring 2024",
+    "courseCode": "CSE333",
+    "courseTitle": "Software Engineering",
+    "sectionsAndTeachers": "Level: 3, Term: 3",
+    "time": "2:00 Hrs.",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Model the Class Diagram for the above scenario.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Construct the BPM for \"Track and record of progress\" and GUI for \"Track and progress\" of autistics children.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "A software project with a size of 500 KLOC is to be developed. The development team has limited experience in similar projects. The project schedule is moderately tight. Compute the effort, development time, average staff size, and productivity of the project. A software project with a size of 600 KLOC has been developed and delivered to the customer after thorough testing. In the first year after delivery, 25,000 lines of code were added, and 1,500 lines of code were deleted. If the development cost of the software was 20, 00,000 BDT, estimate the maintenance cost of the software.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Imagine you are part of the quality assurance team for a popular mobile banking application. During a routine testing cycle, a critical defect is discovered in the payment processing module. This defect causes intermittent failures in transaction processing, leading to potential financial losses for users. As a response, the development team has scheduled a \"Critical Bug Fix Sprint\" to address the issue promptly. Discover the following task:\n- Participants review the defect reports related to the critical payment processing issue.\n- Each participant assigns a severity level to the defects (e.g., critical, major, minor) based on the impact on functionality and user experience.\n- Participants discuss the root causes of the defects and propose potential fixes or workarounds.\n- The team collaboratively prioritizes the defects, considering factors such as severity, frequency of occurrence, and potential business impact.\n- Participants document the prioritized defects and develop an action plan for resolution, including assigning tasks to developers and scheduling follow-up testing.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Consider the following code segment for White Box Testing:\nPROGRAM sum (maxint, N : INT)\nINT result := 0; i := 0;\nIF N < 0\nTHEN N := -N;\nWHILE (i < N) AND (result <= maxint)\nDO i := i + 1;\nresult := result + i;\nOD;\nIF result <= maxint\nTHEN OUTPUT (result)\nELSE OUTPUT (\"too large\")\nEND.\nList the minimal set of test cases to make sure that all paths are tested in this code.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "You are assigned to test a weather forecasting application that provides weather information based on user location input. The application displays current weather conditions, forecasts for the upcoming days, and severe weather alerts.\nTask: Analyze the test cases to verify the following functionalities:\n- Retrieving current weather conditions based on user location.\n- Displaying weather forecasts for the next 3 days.\n- Alerting users about severe weather conditions, such as storms or hurricanes.\nConsiderations: Test cases should cover various locations, weather conditions, and edge cases, ensuring accurate and reliable weather information is provided to users.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

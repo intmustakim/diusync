@@ -1,0 +1,132 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Nutrition and Food Engineering",
+    "examTitle": "Midterm Examination Summer 2026",
+    "courseCode": "0413-2105",
+    "courseTitle": "Management and Marketing in Food Business",
+    "sectionsAndTeachers": "Section: 252 All, Course Teacher Initials: SH, TA, MHB, MFH, Level and Term: L-2, T-1",
+    "time": "1 hour 30 minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": "Maintaining the order of the question is highly appreciated."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Why do food businesses need effective management and marketing?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1,PLO11,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "A frozen food manufacturer continues producing low-cost frozen snacks despite increasing consumer demand for healthier, ready-to-eat meals with natural ingredients. As a result, the company is losing market share to competitors. Identify the business approach responsible for this situation and suggest actions the company can take to better meet customer needs.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1,PLO11,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Briefly explain why effective management and marketing are necessary for success in a food business",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1,PLO11,C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "A yogurt company introduces a new product claiming \"high protein, no added sugar, and affordable price.\" Within a month, sales increase significantly among health-conscious consumers. Apply the concept of value proposition to explain why consumers preferred this product over competing brands.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1,PLO11,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Imagine you are the CEO of a company launching a new product. How can conducting a market survey help you in making strategic decisions?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2,PLO11,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Analyze how you would apply the STP model to launch and establish an organic food product in the market.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2,PLO11,C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "Define market saturation.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CLO2,PLO11,C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Explain why the traditional 4Ps of marketing have been expanded into the 7Ps of marketing mix.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2,PLO11,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Recall the types of market surveys with suitable examples.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2,PLO11,C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "In 2025, Country A established a factory in Country B that produced goods worth $1000 million. Of this amount, $600 million was paid as wages to workers in Country B, and $200 million was sent to Country A as profit. Calculate the amount that will be added to the GDP of Country B and the GNP of Country A in 2025.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2,PLO11,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "What does SWOT stand for in business analysis? Briefly explain.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2,PLO11,C1",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

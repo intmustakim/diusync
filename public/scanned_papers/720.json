@@ -1,0 +1,102 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Spring 2024",
+    "courseCode": "ENG-101",
+    "courseTitle": "English-I",
+    "sectionsAndTeachers": "All Sections; MA, TA, SE, SR",
+    "time": "2:00 Hrs.",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Identify the number of paragraphs for the following headings.\nI. Importance of sound sleep for quality life\nII. Process of shifting memories\nIII. Role of sleep in cognitive function\nIV. Features of quality sleep\nV. Effects of sleep deprivation on cognitive performance",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3 Level-C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Select the correct answer from the given options.\nWhat is the focus of the reading passage?\na. The benefits of exercise for cognitive function\nb. The importance of sleep for cognitive function\nc. Strategies for improving memory retention\nd. The impact of diet on brain health\n\n2. What processes does sleep impact, according to the passage?\na. Physical health only\nb. Cognitive function only\nc. Emotional well-being only\nd. Both cognitive function and physical health\n\n3. Which disorder is mentioned as a potential risk of chronic sleep deficiency?\na. Depression\nb. Parkinson's disease\nc. Alzheimer's disease\nd. Anxiety disorder\n\n4. What is one consequence of inadequate sleep mentioned in the passage?\na. Enhanced decision-making abilities\nb. Improved concentration\nc. Slower reaction times\nd. Better memory retention\n\n5. How can individuals improve their cognitive abilities, according to the passage?\na. By reducing sleep duration\nb. By prioritizing adequate and quality sleep\nc. By consuming caffeine before bedtime\nd. By engaging in mentally stimulating activities at night",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Trace the answer to the following questions from the passage. Don't write more than three words for each answer.\nI. Which of his family members was working for Goupil et Cie when he was employed?\nII. Following his father's career path, what did he intend to become?\nIII. How did his parents perceive him?\nIV. What was van Gogh's main theme of artistic inspiration?\nV. Although second to Rembrandt, what is van Gogh's overall reputation today in the art world?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 3,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Identify the errors in the following conditional sentences and correct them.\nI. If he would have arrived on time, we could have caught the train.\nII. If they had come earlier, they will meet the manager.\nIII. If he have enough money, he would buy a car.\nIV. If it will rain, I would take an umbrella.\nV. I can't sleep at night If I would drink too much coffee.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-1 Level-C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Write the correct form of the verbs in the brackets based on tenses.\nI. She ................. (go) to the market just now.\nII. Money ................. (not grow) on trees.\nIII. He ................. (study) Software Engineering for two years.\nIV. They ................. (play) soccer in the park last weekend.\nV. By the time I returned home, he already ................. (leave).",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Your classmate has written a letter asking for recommendations regarding a tour that his/her cousins will be making to your area next week.\nCompose a letter to your friend. In your letter,\n- Recommend an area where they can stay\n- Suggest the spots they can visit\n- Offer to do something with them",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CLO-4 Level-C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Construct an essay on any one of the following topics:\n1. Water pollution in Bangladesh\n2. Should parents limit screen time for kids?",
+          "displayMath": null,
+          "marks": "8",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

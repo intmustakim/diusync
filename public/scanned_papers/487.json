@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Final Examination Summer 2025",
+    "courseCode": "0512-1207",
+    "courseTitle": "Microbial Genetics",
+    "sectionsAndTeachers": "Section: A, B",
+    "time": "2 hours",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": "Splitting any answer is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Name some common bacteriophages and diagrammatically show a bacteriophage highlighting its major parts.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO5, PLO1, C1",
+          "hasFigure": true,
+          "figureDescription": "Diagram of a bacteriophage"
+        },
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Mention some experimental evidences of specialized transduction.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO3, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Evaluate the life cycle of T4 phage and state the major differences between lytic and lysogenic cycle.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO7, PLO1, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Illustrate the key steps of T4 bacteriophage recombination system.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO7, PLO1, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "What are transposable elements (TEs)? Analyze the mechanism of transposition.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO3, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "List some major T4 bacteriophage genes with their key functions.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO7, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Discuss restriction endonucleases and provide the biological significance of constructing a gene library.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO3, PLO1, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Write short notes on homopolymer tailing and cosmid.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO3, PLO1, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "Explain the Gibson assembly method in a flow diagram.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO5, PLO1, C3",
+          "hasFigure": true,
+          "figureDescription": "Flow diagram of Gibson assembly"
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "Summarize the applications of molecular cloning.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO5, PLO1, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

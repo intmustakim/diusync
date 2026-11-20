@@ -1,0 +1,87 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Fall 2025",
+    "courseCode": "SE333",
+    "courseTitle": "Artificial Intelligence",
+    "sectionsAndTeachers": "Sections & Teachers: A (MAT), B (AF), C (MMN), D, E, F (NF), G (MMN), H (NF), I (MMN)",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "A drone calibration unit collects energy-efficiency readings from a malfunctioning power grid. The readings are represented as a set of states: $E = \\{(1,14), (2,20), (3,18), (4,25), (5,22), (6,11), (7,13), (8,19), (9,24), (10,16)\\}$. Assess the readings and form a state-space landscape using them. After that, interpret the relevant features of the state-space landscape to apply local search-based optimization algorithms.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-4 Level - C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Assess the characteristics of the state-space landscape and apply a relevant algorithm to autonomously make decisions that maximize energy efficiency.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-4 Level - C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Suppose you are working as a Machine Learning engineer in a company where two teams are struggling with the underfitting and overfitting problem. Now analyze the reasons behind these two problems and demonstrate how learning curve analysis can help to discover the further direction to fix these two issues.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CLO-3 Level - C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "A factory uses an automated sorting system to separate red and green objects. To assist the system, a neural network has been trained on a dataset where red = 0 and green = 1. The hidden layer nodes use ReLU activation, while the output layer uses Sigmoid activation. The complete network structure and trained weights are shown in Figure 1. A new batch of objects arrives with their feature values listed in Table 1. Using the trained network, analyze each input, calculate the hidden layer outputs, simulate the Sigmoid output of the final node, and classify each object as red or green. Document your steps clearly to show the flow of computation.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CLO-3 Level - C4",
+          "hasFigure": true,
+          "figureDescription": "Neural network diagram showing input layer (F1, F2, F3), hidden layer (H1, H2, H3) with weights and bias, and output layer (01) with weights and bias."
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": null,
+          "subNum": null,
+          "text": "Table 1",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Table containing feature values for F1, F2, and F3."
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Given sentence: \"Sherlock Holmes stepped briskly into the room.\" Assess the stages of a Natural Language Processing (NLP) pipeline by drawing a detailed diagram that illustrates how this sentence is transformed step-by-step from raw text into a meaningful output.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CLO-4 Level - C5",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

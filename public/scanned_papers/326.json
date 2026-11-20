@@ -1,0 +1,52 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Business & Entrepreneurship",
+    "department": "Department of Business Administration",
+    "examTitle": "Midterm Examination, Summer 2026",
+    "courseCode": "0611-113",
+    "courseTitle": "ICT in Business",
+    "sectionsAndTeachers": "Section: 72-A, B, C, D, E, F, G, H; Course Teacher: MI, FK, Sadik, Rabbi",
+    "time": "90 minutes",
+    "marks": "25",
+    "answerAll": "Answer ALL the following questions.",
+    "instructions": "Figures in the brackets indicate marks assigned to each question. Any kind of unfair means is strictly prohibited. Read the question attentively, then answer to the point; relevant examples will carry greater marks."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "A multinational corporation operating in education, healthcare, finance, agriculture, and manufacturing decides to modernize its operations through digital transformation. The company introduces AI for decision support, cloud computing for data management, blockchain for secure financial transactions, IoT devices for real-time monitoring, big data analytics for business intelligence, and cyber-physical systems for automated manufacturing. The management views ICT as the backbone that enables all these technologies to work together efficiently. List the components of Information and Communication Technology (ICT). Define modern technologies such as AI, IoT, Blockchain, Big Data, and N-computing and how they are utilised across various sectors in our society? Give relevant examples.",
+          "displayMath": null,
+          "marks": "2+8=10",
+          "clo": "CLO 1, Level 1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "A large healthcare provider manages electronic health records, patient scheduling systems, and medical imaging databases using on-premises servers. Due to increasing patient data, regulatory requirements, and the need for remote access by healthcare professionals, the organization is considering migrating to cloud-based solutions while maintaining security and compliance. Illustrate the characteristics of Cloud computing. Summarize the different cloud service models.",
+          "displayMath": null,
+          "marks": "3+2=5",
+          "clo": "CLO 2, Level 2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "A company operating across multiple countries sells products directly to consumers, purchases materials from international suppliers, collaborates with business partners through digital procurement systems, and pays taxes through government portals. Since transactions involve customers and organizations from different regions, the company relies on secure and efficient electronic payment systems to process payments and maintain trust. Interpret the common e-commerce business models and explain how e-commerce payment systems support these types.",
+          "displayMath": null,
+          "marks": "7+3=10",
+          "clo": "CLO 2, Level 2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

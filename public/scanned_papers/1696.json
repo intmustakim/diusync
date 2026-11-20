@@ -1,0 +1,142 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computing and Information System",
+    "examTitle": "Final Examination, Summer-2026",
+    "courseCode": "IOT429",
+    "courseTitle": "Machine Learning for IOT",
+    "sectionsAndTeachers": "Level: 4 Term: 2",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Identify three important features of a machine-learning-enabled IoT system in this scenario and briefly state the role of each feature.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Explain how you would preprocess the sensor stream before model training, addressing missing values, noise, and feature scaling.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Propose a statistical pattern-recognition approach for separating normal and potentially unhealthy behavior. Specify suitable features, the decision process, and one performance measure.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Explain why clustering is appropriate for this task and distinguish it from supervised classification.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Select a suitable clustering algorithm and describe the main steps for applying it to the IoT dataset.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Construct a simple neural-network-based clustering architecture or workflow for the same task, and explain how cluster quality would be evaluated.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Classify each task as regression or classification and justify your choices.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Recommend one machine learning algorithm for each task and explain why it is suitable for the data and required output.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "Analyze how class imbalance, sensor drift, and data leakage could affect the fault-detection model, and propose one control measure for each problem.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Propose a deep learning architecture that can combine time-series sensor data and image data. Identify the major model components and their purposes.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Design the end-to-end IoT-ML solution from data acquisition to edge/cloud inference and alert delivery. Include data handling, training, deployment, and model-update stages.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "c",
+          "text": "State two criteria for evaluating the proposed system, including at least one model-performance criterion and one deployment-performance criterion.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO5",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

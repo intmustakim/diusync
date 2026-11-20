@@ -1,0 +1,127 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Spring 2026",
+    "courseCode": "SE 544",
+    "courseTitle": "Introduction to Machine Learning",
+    "sectionsAndTeachers": "Sections & Teachers: (A,C,D)(ZH); (B,G,H)(FA); (E,F,I,K)(MSA); (J,L,M)(NAJ); N(FF)",
+    "time": "1:30 Hours",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "A hospital is developing an intelligent healthcare analytics system to improve patient care and operational efficiency. The system includes a model trained using labeled patient data to predict whether a patient is at risk of diabetes. Another component of the system processes unlabeled patient data to automatically group patients based on similar symptoms and lifestyle patterns. Additionally, the hospital deploys an autonomous medical robot that learns optimal routes and actions within the hospital environment by interacting with its surroundings and receiving feedback in the form of rewards or penalties.",
+          "displayMath": null,
+          "marks": "2+3 = 5",
+          "clo": "CO-1 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Identify the appropriate type of machine learning used in each component of the system described above.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Compare these learning approaches in terms of data requirements, learning process, and application objectives, using relevant healthcare examples.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Cholesterol Reduction vs. Daily Walking Hours. Graph: Cholesterol reduction measured after one month of lifestyle intervention for five hospital patients walking 1 to 5 hours per day.",
+          "displayMath": null,
+          "marks": "5+5 = 10",
+          "clo": "CO-2 Level-5",
+          "hasFigure": true,
+          "figureDescription": "A scatter plot showing Cholesterol Reduction (y-axis, 0-12) vs Daily Walking Hours (x-axis, 0-5) with a dashed linear regression line."
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Using a linear regression model, predict cholesterol reduction for all five patients and for a new patient who walks 4.5 hours per day. Briefly interpret the meaning of the regression coefficients in this healthcare context.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Using the actual cholesterol reduction values and the predicted values from part (a), calculate the MSE, MAE, RMSE, and the coefficient of determination, and briefly interpret these metrics to comment on the performance of your regression model.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "A machine learning model was developed to classify chest X-ray images as either Pneumonia or Healthy. The model was tested on a dataset of 810 images, where 678 images were Healthy and 132 images were Pneumonia. Out of the Healthy images, the model correctly classified 665 images, while for Pneumonia, it only correctly identified 38 images, misclassifying the remaining 94 Pneumonia cases as Healthy. Analyze the performance of this model by constructing the Confusion Matrix based on the given results. Compute the Precision and Recall for the Pneumonia class and interpret their significance in this medical diagnosis scenario. Considering the high number of misclassified Pneumonia cases, critically evaluate which type of error (false positive or false negative) is more critical in this case. Justify your reasoning by discussing the potential consequences of each type of error in a real-world healthcare setting.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "The figure above shows the performance of two machine learning models (Graph A and Graph B) during training over time.",
+          "displayMath": null,
+          "marks": "2+3 = 5",
+          "clo": "CO-4 Level-4",
+          "hasFigure": true,
+          "figureDescription": "Graph A shows a simple linear trend line through scattered points (underfitting). Graph B shows a highly complex, wiggly line passing through every point (overfitting)."
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Identify which graph represents overfitting and which represents underfitting. Justify your answer by analyzing the pattern and behavior of the data points.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Explain the bias-variance characteristics associated with each graph and recommend suitable techniques to improve the generalization performance of both models.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

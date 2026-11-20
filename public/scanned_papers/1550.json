@@ -1,0 +1,82 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science and Engineering",
+    "examTitle": "Midterm Examination, Fall 2022",
+    "courseCode": "223",
+    "courseTitle": "Digital Electronics",
+    "sectionsAndTeachers": "Level: 2 Term: 2 Batch: 59",
+    "time": "02:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "A global electrical juncture is now occurring. We must save power in order to get out from this circumstance. You need to develop a system to diminish the amount of power used in your home. Imagine that you had a television, fan, air conditioner, and light in your home, but you can only use two of these at once. Now develop truth table, Boolean expression and circuit for the system.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Construct 4 to 16 line decoder with four 2 to 4 line decoder.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Construct 4 to 2 line Priority Encoder where $I_3$ holds top priority.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Implement the following Boolean function with a multiplexer. $F(A, B, C, D) = \\sum(0, 2, 4, 5, 8, 10, 11, 14)$",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Compare sequential circuit and combinational circuit.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Determine the output states Q and Q' for S-R flip flop, given the following pulse inputs.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Timing diagram showing Clock (CK), S, and R input pulses."
+        }
+      ]
+    }
+  ]
+}

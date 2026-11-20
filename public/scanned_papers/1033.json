@@ -1,0 +1,72 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Quiz-1, Summer 2026",
+    "courseCode": "DS411",
+    "courseTitle": "Statistical Data Analysis",
+    "sectionsAndTeachers": "Section: 41 E",
+    "time": null,
+    "marks": "15",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "A sorted dataset in ascending order (small to big) of five integers has the same mean, median and mode, which appears 3 times out of 5. The sum of all the integers is 50. The range is 4. Find the dataset.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "The distance between upper fence and lower fence is 24, what will be the IQR?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "A boxplot has no outliers. The minimum value is 18 and the maximum value is 54. The distance from the minimum value to Q1 is 6, and the distance from Q3 to the upper fence is 9. Find the interquartile range (IQR).",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "A dataset having variables $x=(1, 4, 7, p)$ and $y=(2, 4, 6, q)$, what will be the value of $p$ and $q$ so that $r=1$.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "Bonus(Optional): Given $covariance(X, Y) = 25$, $SD(x) = 3$ and $SD(y) = 2$. What will be the correlation? Justify your answer.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

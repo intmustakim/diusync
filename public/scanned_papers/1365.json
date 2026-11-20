@@ -1,0 +1,112 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": null,
+    "examTitle": "Class Test (2) & Class Test (3)",
+    "courseCode": "CIS 331",
+    "courseTitle": "Introduction to Blockchain and Cryptocurrencies",
+    "sectionsAndTeachers": "Batch: 17_A",
+    "time": "30 Minutes (per test)",
+    "marks": "15 (per test)",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Read the following scenario and answer the question accordingly: A fintech company wants to secure sensitive customer transaction records exchanged between its central server and branch offices. The system must encrypt large amounts of data quickly, but the company is also concerned about secure key distribution and authentication of communicating parties. Based on this scenario, answer the following:",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Which cryptographic technique is more suitable for fast bulk data encryption? Justify your answer.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "What is the main limitation of symmetric cryptography in this scenario?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Explain how asymmetric cryptography can help solve this limitation.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Compare symmetric key cryptography and asymmetric key cryptography in terms of key usage, speed, scalability, and common applications.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Explain the purpose of hashing in cryptography. Briefly discuss two properties of a good hash function and mention two practical applications of hashing in blockchain or cybersecurity.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Read the following scenario and answer the question accordingly: A national food-export network wants to build a digital system where farmers, transport companies, warehouses, customs offices, and retailers can share product records. The participants belong to different organizations, but access should not be open to everyone. Only approved members should be allowed to add records, while the system should still provide transparency, traceability, and efficient transaction processing. Based on this scenario, which type of blockchain architecture would you recommend? Justify your answer briefly.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Explain the main components of a blockchain block, including block header, previous hash, Merkle root, timestamp, nonce, and transactions. Briefly discuss why these components are important for blockchain security and integrity.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "What is a consensus mechanism in blockchain? Compare Proof of Work (PoW) and Proof of Stake (PoS) in terms of working process, energy consumption, and security approach.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science and Engineering",
+    "examTitle": "Mid Semester Examination, Spring-2026",
+    "courseCode": "BNS101",
+    "courseTitle": "Bangladesh Studies",
+    "sectionsAndTeachers": "Level: 2 Term: 1 Batch: 68",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Bangladesh is a developing country with limited natural resources such as fertile land, rivers, forests, fisheries, and natural gas. The effective and planned use of these resources plays a crucial role in achieving sustainable economic development. By ensuring proper utilization of natural resources, Bangladesh can increase agricultural productivity, support industrial growth, create employment, and protect the environment.\n\nIllustrate the significance of rivers to promote the sustainable economic development of a country like Bangladesh and show how the natural resources can contribute to the economic growth of Bangladesh.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Bangladesh foreign policy is guided by the principles of peaceful coexistence, mutual respect, and regional cooperation. As a state, Bangladesh places strong emphasis on maintaining friendly relations with its neighboring states to ensure peace and stability.\n\nUtilize the foreign policy strategies of Bangladesh to assess its efforts in ensuring regional peace and stability among neighboring states.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "The identity of the people of Bangladesh has been shaped by historical invasions and population intermixing. The waves of migration and foreign influences brought new cultural, linguistic, and social elements, blending with local traditions to form the unique Bengali identity.\n\nSummarize a graphical presentation of how the historical invasions and population intermixing shaped the identity of the people of Bangladesh.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Bangladesh constitution ensures accountability and transparency through the key features like the separation of powers and rule of law. These mechanisms help to prevent the misuse of power and promote trust and integrity in governance.\n\nAssume your idea on the constitution of Bangladesh to ensure the protection of fundamental rights, and examine its present role in strengthening constitutional effectiveness and good governance.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

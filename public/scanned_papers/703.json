@@ -1,0 +1,77 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Spring 2026",
+    "courseCode": "SE212",
+    "courseTitle": "Software Requirements Specification",
+    "sectionsAndTeachers": "Sections & Teachers: RMS(A-B), KBB(E-G), RHH(H-K), MJM(L-O), AG(P)",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Explain the system requirements of LibraryPlus by preparing a structured SRS table that includes at least 6 Functional Requirements and 3 Non-Functional Requirements.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CLO-2 | Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Develop a detailed use case description for the \"Reserve a book\" functionality described in the scenario.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO-3 | Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": null,
+          "subNum": null,
+          "text": "Apply the MoSCoW requirement prioritization technique to organize the requirements of this system.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CLO-3 | Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": null,
+          "subNum": null,
+          "text": "Construct a Requirement Traceability Matrix (RTM) for the system described in the scenario. Identify how each requirement can be traced throughout the development lifecycle, from source to implementation and testing.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Analyze the scenario and create a prototype design for the SmartWaste application. Break down the key user interface components, and functionalities that reflect user expectations and system operations.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CLO-4 | Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

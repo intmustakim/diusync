@@ -1,0 +1,62 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": "Department of Computing and Information System (CIS)",
+    "examTitle": "Class Test-3, Summer 2025",
+    "courseCode": "CIS121",
+    "courseTitle": "Introduction to Industry 4.0",
+    "sectionsAndTeachers": null,
+    "time": "30 Minutes",
+    "marks": "15",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Create a Pandas DataFrame using the following student data:",
+          "displayMath": "Student_ID | Name | ISE | Industry | DBMS\n--- | --- | --- | --- | ---\n1001 | Abid | 85 | 78 | 92\n1002 | Kabir | 76 | 85 | 88\n1003 | Sakib | 90 | 92 | 95\n1004 | Muhit | 82 | 80 | 87",
+          "marks": "5",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "A table containing student data with columns Student_ID, Name, ISE, Industry, and DBMS."
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Write Python code to create this DataFrame.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Display the DataFrame.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Explain the advantages of using cloud services over on-premise systems.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

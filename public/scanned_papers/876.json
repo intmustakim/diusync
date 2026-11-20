@@ -1,0 +1,97 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Mid Examination, Spring 2026",
+    "courseCode": "CSE115",
+    "courseTitle": "Introduction to Biology and Chemistry for Computation",
+    "sectionsAndTeachers": "Level: 1 Term: 1 Batch: 71",
+    "time": "01:30 Hrs.",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Explain how chromatography can be used to separate and identify chemical impurities from complex samples step by step.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Name the biological molecule and the cellular process responsible for this duplication.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Describe the major steps involved in this process, including the role of enzymes, with the help of a neat labeled diagram.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO1",
+          "hasFigure": true,
+          "figureDescription": "Diagram of DNA replication process"
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Identify the most appropriate sequence alignment algorithm for this task.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Construct the scoring matrix, perform traceback with appropriate alignment.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "Calculate the final alignment score.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Calculate the distance matrices and draw the UPGMA tree step by step.",
+          "displayMath": "$\\begin{matrix} & A & B & C & D & E \\\\ A & 0 & 4 & 6 & 8 & 8 \\\\ B & 4 & 0 & 6 & 8 & 8 \\\\ C & 6 & 6 & 0 & 4 & 4 \\\\ D & 8 & 8 & 4 & 0 & 2 \\\\ E & 8 & 8 & 4 & 2 & 0 \\end{matrix}$",
+          "marks": "5+3",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

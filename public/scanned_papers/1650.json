@@ -1,0 +1,97 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science and Information Technology",
+    "department": "Department of Information Technology & Management",
+    "examTitle": "Final Examination, Spring 2026",
+    "courseCode": "ITM 223",
+    "courseTitle": "Website Application Development",
+    "sectionsAndTeachers": "Sections & Teachers: A (AR)",
+    "time": "2:00 Hours",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "A user visits a website and searches for \"laptop\" using a search bar. The keyword appears in the URL as ?search=laptop. Another user fills out a registration form with personal details (name, email, password) and submits it. The data is sent securely without appearing in the URL. Identify which scenario represents the POST method and which represents the GET method. Distinguish between those methods with suitable examples.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "While using a web application, a user clicks a button, moves the mouse over an image, and types text into an input field. Based on the scenario, Discuss the common JavaScript mouse and keyboard events.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Provide the HTML and CSS code for the following mosaic view.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3, 4 Level-5",
+          "hasFigure": true,
+          "figureDescription": "A 2x2 grid with a full-width row below it. Top-left: 'ITM', Top-right: '10th', Middle-left: 'Batch', Middle-right: 'Rocks', Bottom: 'As Always!'"
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "A student of ITM 10th batch is working with JavaScript strings. He has two strings: one is \" Web \" and another is \"Development is fun in JavaScript\". First, he wants to remove extra spaces from the first string. Then he joins both strings into one sentence. After that, he replaces the word \"JavaScript\" with \"programming\". Next, he extracts the word \"fun\" from the final sentence. Finally, he finds the position of the word \"Development\" in the sentence. Provide JavaScript code using string methods to perform all these operations.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Create a simple HTML form with one input field and a Submit button. Use JavaScript validation to check the user input. The input must contain at least one uppercase letter, one lowercase letter, one number, and one special character (@, #, $). When the user clicks the Submit button, a JavaScript function will validate the input. If the input does not satisfy the required condition, display \"Input not valid\" in a paragraph element. Otherwise, display \"Input ok\".",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "A fruit shop stores a list of fruits in an array: [\"Apple\", \"Banana\", \"Mango\", \"Orange\", \"Apple\"]. Provide a PHP program that: \n- Uses an array to store the fruits \n- Checks whether the fruit \"Banana\" exists in the array \n- Defines a function to count how many fruits are in the array \n- Displays a message showing whether \"Apple\" is available or not, and the total number of fruits",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-4, 5 Level-6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Develop a PHP script for a simple Student Registration System connected to a MySQL database named \"Student_DB\" using username \"root\" and password \"mysql\". The system should: \n- Create a form to take student id, name and email from the user \n- When the form is submitted, insert the data into a table named \"users\" in the database \n- After inserting, retrieve all records (id, name, email) from the \"students\" table \n- Display all data in a simple HTML table on the frontend \n- If the data insertion or fetching fails, display an appropriate error message.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

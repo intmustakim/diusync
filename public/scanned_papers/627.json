@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Final Examination Summer 2025",
+    "courseCode": "0512-1105",
+    "courseTitle": "Basic Plant Sciences",
+    "sectionsAndTeachers": "Section: 251 A, B; Course Teacher Initials: DJA",
+    "time": "02 hours",
+    "marks": "40",
+    "answerAll": "Splitting any answer is strictly prohibited",
+    "instructions": "Level and Term: L-1, T-1"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Diagrammatically show and explain different plant tissue types.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO1, PLO1, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Define differentiation and write the key differences between dedifferentiation and redifferentiation processes.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO1, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Elucidate the significance of studying plant tissue in biotechnology highlighting the major sectors.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO2, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Illustrate the process of microsporogenesis with proper labeling.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2, PLO2, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "What is potato late blight disease? List down its symptoms.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO3, PLO7, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Discuss the management and control measures of rice tungro disease.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO4, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Provide the importance of two common medicinal plants found in Bangladesh.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO5, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Mention the classification of different plant diseases with causative agents.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO5, PLO1, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Discuss the challenges of pharmacognosy",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO5, PLO1, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Explain the economic importance of timber and fruits yielding plants.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO4, PLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

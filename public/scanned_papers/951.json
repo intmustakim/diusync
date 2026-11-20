@@ -1,0 +1,137 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Not specified",
+    "examTitle": "Final Examination, Fall 2025",
+    "courseCode": "0533-111",
+    "courseTitle": "Physics",
+    "sectionsAndTeachers": "Section: A,B,C | Level-Term: L1-T1 | Teacher's Initial: SAT",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer all of them",
+    "instructions": "[Note: There are three sets of questions in total. Answer all of them. Right hand margin indicates full marks.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Explain the conditions necessary for the interference of light to occur.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Explain quality factor and sharpness of resonance.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Apply the principle of interference to derive the expression for the diameter of the m-th dark ring in Newton's Rings experiment, and hence obtain the formula used to determine the wavelength of monochromatic light.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Light containing two wavelengths $\\lambda_1$ and $\\lambda_2$ fall normally on the convex lens of radius of curvature R, resting on a glass plate. Now nth dark ring of $\\lambda_1$ coincides with (n+1)th dark ring of $\\lambda_2$. Then derive that diameter of nth dark ring due to $\\lambda_2$ is $\\sqrt{\\frac{4R^2\\lambda_1\\lambda_2}{\\lambda_1-\\lambda_2}}$",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "A block has mass $m = 2.72 \\times 10^5 \\text{ kg}$ and is designed to oscillate at frequency $f = 10.0 \\text{ Hz}$ and with amplitude $x_m = 20.0 \\text{ cm}$. Calculate the block's speed as it passes through the point $7 \\text{ cm}$ away from the equilibrium position and also compute the kinetic energy and potential energy of the system at that point.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "d",
+          "text": "For the damped oscillator $m = 264 \\text{ g}$, $k = 85 \\text{ Nm}^{-1}$, and $b = 80 \\text{ gs}^{-1}$. Calculate after how many complete oscillation will the mechanical energy be half of the initial energy?",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "e",
+          "text": "When a simple harmonic wave is propagated through a medium, the displacement of a particle (in m) at any instant of time is given by $Y(x,t)=0.04\\sin[8\\pi(25t+2x)]$. Calculate the amplitude of the vibrating particle, wave velocity, wavelength, frequency, angular frequency and time period.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "f",
+          "text": "Describe the shape of the Lissajous figure formed when the frequency ratio of the two oscillations is 1:1. Explain how the phase difference between the two oscillations affects the shape.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "g",
+          "text": "In a double slit experiment using sodium light of wavelength $5.89 \\times 10^{-5} \\text{ cm}$ an interference pattern is obtained in which 30 equally spaced fringes occupied a distance of $3 \\text{ cm}$ on a screen. On replacing the sodium lamp with another monochromatic light source but making no other changes, 20 bright fringes are found to occupy a distance of $2.4 \\text{ cm}$ on the screen. Calculate the frequency of the light.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Explain the occurrence of damped oscillations in an LCR circuit and support your explanation with the appropriate differential equation.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Show that the distance between two successive nodes and antinodes are same in a standing wave formed on a string.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

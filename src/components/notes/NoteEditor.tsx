@@ -99,11 +99,11 @@ export function NoteEditor({ content, onChange }: NoteEditorProps) {
       </div>
 
       {/* Formatting Toolbar Container */}
-      <div className="fixed bottom-0 left-0 right-0 z-40">
+      <div className="fixed bottom-0 left-0 right-0 z-40 border-t border-border bg-background shadow-sm">
         
         {/* Color Tray */}
         {showColors && (
-          <div className="mx-auto max-w-2xl bg-background/95 backdrop-blur-xl border-t border-border/50 p-2 shadow-lg flex items-center gap-2 overflow-x-auto hide-scrollbar">
+          <div className="mx-auto max-w-2xl bg-card border-b border-border p-2 flex items-center gap-2 overflow-x-auto hide-scrollbar">
             {COLORS.map((color) => (
               <button
                 key={color.label}
@@ -116,10 +116,10 @@ export function NoteEditor({ content, onChange }: NoteEditorProps) {
                   }
                   setShowColors(false);
                 }}
-                className={`w-8 h-8 rounded-full flex-shrink-0 border-2 transition-transform active:scale-95 ${
+                className={`w-7 h-7 rounded-[6px] flex-shrink-0 border transition-transform active:scale-95 ${
                   editor.isActive("textStyle", { color: color.value }) 
-                    ? "border-primary scale-110" 
-                    : "border-transparent"
+                    ? "border-foreground scale-105" 
+                    : "border-border"
                 }`}
                 style={{ backgroundColor: color.value || 'var(--foreground)' }}
                 aria-label={color.label}
@@ -129,106 +129,115 @@ export function NoteEditor({ content, onChange }: NoteEditorProps) {
         )}
 
         {/* Main Toolbar */}
-        <div className="bg-background/95 backdrop-blur-xl border-t border-border/50 p-2 sm:p-4 shadow-[0_-10px_40px_rgba(0,0,0,0.1)] pb-safe">
-          <div className="max-w-2xl mx-auto overflow-x-auto hide-scrollbar flex items-center gap-1 sm:gap-2">
+        <div className="p-2 sm:p-3 pb-safe bg-background">
+          <div className="max-w-2xl mx-auto overflow-x-auto hide-scrollbar flex items-center gap-1">
             
             <button
               onMouseDown={handlePreventFocusLoss}
               onClick={() => editor.chain().focus().toggleBold().run()}
-              className={`p-2 sm:p-3 flex-shrink-0 rounded-xl transition-colors ${
-                editor.isActive("bold") ? "bg-primary/20 text-primary" : "text-foreground hover:bg-secondary/50"
+              className={`p-2 flex-shrink-0 rounded-[8px] transition-colors ${
+                editor.isActive("bold") ? "bg-foreground text-background font-semibold" : "text-foreground hover:bg-secondary"
               }`}
+              aria-label="Bold"
             >
-              <Bold className="w-5 h-5" />
+              <Bold className="w-4 h-4" />
             </button>
             
             <button
               onMouseDown={handlePreventFocusLoss}
               onClick={() => editor.chain().focus().toggleItalic().run()}
-              className={`p-2 sm:p-3 flex-shrink-0 rounded-xl transition-colors ${
-                editor.isActive("italic") ? "bg-primary/20 text-primary" : "text-foreground hover:bg-secondary/50"
+              className={`p-2 flex-shrink-0 rounded-[8px] transition-colors ${
+                editor.isActive("italic") ? "bg-foreground text-background font-semibold" : "text-foreground hover:bg-secondary"
               }`}
+              aria-label="Italic"
             >
-              <Italic className="w-5 h-5" />
+              <Italic className="w-4 h-4" />
             </button>
 
             <button
               onMouseDown={handlePreventFocusLoss}
               onClick={() => editor.chain().focus().toggleUnderline().run()}
-              className={`p-2 sm:p-3 flex-shrink-0 rounded-xl transition-colors ${
-                editor.isActive("underline") ? "bg-primary/20 text-primary" : "text-foreground hover:bg-secondary/50"
+              className={`p-2 flex-shrink-0 rounded-[8px] transition-colors ${
+                editor.isActive("underline") ? "bg-foreground text-background font-semibold" : "text-foreground hover:bg-secondary"
               }`}
+              aria-label="Underline"
             >
-              <UnderlineIcon className="w-5 h-5" />
+              <UnderlineIcon className="w-4 h-4" />
             </button>
 
-            <div className="w-px h-8 bg-border/50 mx-1 flex-shrink-0" />
+            <div className="w-px h-6 bg-border mx-1 flex-shrink-0" />
 
             <button
               onMouseDown={handlePreventFocusLoss}
               onClick={() => setShowColors(!showColors)}
-              className={`p-2 sm:p-3 flex-shrink-0 rounded-xl transition-colors ${
-                showColors || editor.isActive("textStyle") ? "bg-primary/20 text-primary" : "text-foreground hover:bg-secondary/50"
+              className={`p-2 flex-shrink-0 rounded-[8px] transition-colors ${
+                showColors || editor.isActive("textStyle") ? "bg-foreground text-background font-semibold" : "text-foreground hover:bg-secondary"
               }`}
+              aria-label="Colors"
             >
-              <Palette className="w-5 h-5" />
+              <Palette className="w-4 h-4" />
             </button>
             
-            <div className="w-px h-8 bg-border/50 mx-1 flex-shrink-0" />
+            <div className="w-px h-6 bg-border mx-1 flex-shrink-0" />
 
             <button
               onMouseDown={handlePreventFocusLoss}
               onClick={() => editor.chain().focus().setTextAlign('left').run()}
-              className={`p-2 sm:p-3 flex-shrink-0 rounded-xl transition-colors ${
-                editor.isActive({ textAlign: 'left' }) ? "bg-primary/20 text-primary" : "text-foreground hover:bg-secondary/50"
+              className={`p-2 flex-shrink-0 rounded-[8px] transition-colors ${
+                editor.isActive({ textAlign: 'left' }) ? "bg-foreground text-background font-semibold" : "text-foreground hover:bg-secondary"
               }`}
+              aria-label="Align left"
             >
-              <AlignLeft className="w-5 h-5" />
+              <AlignLeft className="w-4 h-4" />
             </button>
             
             <button
               onMouseDown={handlePreventFocusLoss}
               onClick={() => editor.chain().focus().setTextAlign('center').run()}
-              className={`p-2 sm:p-3 flex-shrink-0 rounded-xl transition-colors ${
-                editor.isActive({ textAlign: 'center' }) ? "bg-primary/20 text-primary" : "text-foreground hover:bg-secondary/50"
+              className={`p-2 flex-shrink-0 rounded-[8px] transition-colors ${
+                editor.isActive({ textAlign: 'center' }) ? "bg-foreground text-background font-semibold" : "text-foreground hover:bg-secondary"
               }`}
+              aria-label="Align center"
             >
-              <AlignCenter className="w-5 h-5" />
+              <AlignCenter className="w-4 h-4" />
             </button>
             
             <button
               onMouseDown={handlePreventFocusLoss}
               onClick={() => editor.chain().focus().setTextAlign('right').run()}
-              className={`p-2 sm:p-3 flex-shrink-0 rounded-xl transition-colors ${
-                editor.isActive({ textAlign: 'right' }) ? "bg-primary/20 text-primary" : "text-foreground hover:bg-secondary/50"
+              className={`p-2 flex-shrink-0 rounded-[8px] transition-colors ${
+                editor.isActive({ textAlign: 'right' }) ? "bg-foreground text-background font-semibold" : "text-foreground hover:bg-secondary"
               }`}
+              aria-label="Align right"
             >
-              <AlignRight className="w-5 h-5" />
+              <AlignRight className="w-4 h-4" />
             </button>
 
-            <div className="w-px h-8 bg-border/50 mx-1 flex-shrink-0" />
+            <div className="w-px h-6 bg-border mx-1 flex-shrink-0" />
 
             <button
               onMouseDown={handlePreventFocusLoss}
               onClick={() => editor.chain().focus().toggleBulletList().run()}
-              className={`p-2 sm:p-3 flex-shrink-0 rounded-xl transition-colors ${
-                editor.isActive("bulletList") ? "bg-primary/20 text-primary" : "text-foreground hover:bg-secondary/50"
+              className={`p-2 flex-shrink-0 rounded-[8px] transition-colors ${
+                editor.isActive("bulletList") ? "bg-foreground text-background font-semibold" : "text-foreground hover:bg-secondary"
               }`}
+              aria-label="Bullet list"
             >
-              <List className="w-5 h-5" />
+              <List className="w-4 h-4" />
             </button>
             
             <button
               onMouseDown={handlePreventFocusLoss}
               onClick={() => editor.chain().focus().toggleOrderedList().run()}
-              className={`p-2 sm:p-3 flex-shrink-0 rounded-xl transition-colors ${
-                editor.isActive("orderedList") ? "bg-primary/20 text-primary" : "text-foreground hover:bg-secondary/50"
+              className={`p-2 flex-shrink-0 rounded-[8px] transition-colors ${
+                editor.isActive("orderedList") ? "bg-foreground text-background font-semibold" : "text-foreground hover:bg-secondary"
               }`}
+              aria-label="Numbered list"
             >
-              <ListOrdered className="w-5 h-5" />
+              <ListOrdered className="w-4 h-4" />
             </button>
 
-            <div className="w-px h-8 bg-border/50 mx-1 flex-shrink-0" />
+            <div className="w-px h-6 bg-border mx-1 flex-shrink-0" />
 
             <button
               onMouseDown={handlePreventFocusLoss}
@@ -240,21 +249,23 @@ export function NoteEditor({ content, onChange }: NoteEditorProps) {
                   if (url) editor.chain().focus().setLink({ href: url }).run();
                 }
               }}
-              className={`p-2 sm:p-3 flex-shrink-0 rounded-xl transition-colors ${
-                editor.isActive("link") ? "bg-primary/20 text-primary" : "text-foreground hover:bg-secondary/50"
+              className={`p-2 flex-shrink-0 rounded-[8px] transition-colors ${
+                editor.isActive("link") ? "bg-foreground text-background font-semibold" : "text-foreground hover:bg-secondary"
               }`}
+              aria-label="Link"
             >
-              <LinkIcon className="w-5 h-5" />
+              <LinkIcon className="w-4 h-4" />
             </button>
 
             <button
               onMouseDown={handlePreventFocusLoss}
               onClick={() => editor.chain().focus().toggleCode().run()}
-              className={`p-2 sm:p-3 flex-shrink-0 rounded-xl transition-colors ${
-                editor.isActive("code") ? "bg-primary/20 text-primary" : "text-foreground hover:bg-secondary/50"
+              className={`p-2 flex-shrink-0 rounded-[8px] transition-colors ${
+                editor.isActive("code") ? "bg-foreground text-background font-semibold" : "text-foreground hover:bg-secondary"
               }`}
+              aria-label="Code block"
             >
-              <Code className="w-5 h-5" />
+              <Code className="w-4 h-4" />
             </button>
 
           </div>

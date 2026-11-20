@@ -1,0 +1,118 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Business & Entrepreneurship",
+    "department": "Department of Business Administration",
+    "examTitle": "Midterm Examination",
+    "semester": "Fall-2025",
+    "courseCode": "0311-212",
+    "courseTitle": "Microeconomics",
+    "sectionsAndTeachers": "Teachers' Initial: DAMI, DSMR, SKH",
+    "time": "90 minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Explain how the concept of opportunity cost influences decision-making for both consumers and producers. A farmer has one hectare of land and must decide whether to grow rice or vegetables. Explain how scarcity, choice, and opportunity cost are interrelated in this situation.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO 1, Level 2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Suppose a hypothetical country 'Wonderland' can produce either rice or wheat using all its scarce resources. The figures are in units:",
+          "displayMath": "\\begin{array}{|c|c|c|} \\hline \\text{Combination} & \\text{Rice} & \\text{Wheat} \\\\ \\hline \\text{A} & 100 & 0 \\\\ \\hline \\text{B} & 80 & 50 \\\\ \\hline \\text{C} & 60 & 90 \\\\ \\hline \\text{D} & 40 & 130 \\\\ \\hline \\text{E} & 20 & 150 \\\\ \\hline \\text{F} & 0 & 170 \\\\ \\hline \\end{array}",
+          "marks": null,
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Table showing production combinations of Rice and Wheat"
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Plot a well-labeled PPF diagram for 'Wonderland', with rice on the Y-Axis, and wheat on the x-axis.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO 2, Level 3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "What would happen if the country moves from C to D without changing existing technology? If the country adopts a new farming technology that doubles wheat production without affecting the production of rice then how this change would be reflected on the Production Possibility Frontier (PPF)?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO 2, Level 3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Construct and explain a hypothetical demand curve for a product \"Mr. Mango\" candy using a demand schedule.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO 2, Level 3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "The price of the cell phone \"Samsung\" would decrease from the next January. Show its impact on demand curve.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO 2, Level 3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "The price of medical equipment is increasing rapidly nowadays, as a result its supply is also rising. Analyze how several impact factors influence the supply in a competitive market.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO 3, Level 4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "The table sets out the demand and supply schedule for Greeting Cards on a normal weekend. Identify the following situations:",
+          "displayMath": "\\begin{array}{|c|c|c|} \\hline \\text{Price (dollar per card)} & \\text{Quantity demanded} & \\text{Quantity supplied} \\\\ \\hline 9 & 200 & 110 \\\\ \\hline 10 & 150 & 150 \\\\ \\hline 11 & 120 & 180 \\\\ \\hline 12 & 100 & 210 \\\\ \\hline \\end{array}",
+          "marks": null,
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Table showing demand and supply schedule for Greeting Cards"
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "Analyze Market equilibrium and disequilibrium in this market.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO 3, Level 4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

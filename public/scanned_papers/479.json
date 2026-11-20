@@ -1,0 +1,137 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Summer 2025",
+    "courseCode": "SE123",
+    "courseTitle": "Discrete Mathematics",
+    "sectionsAndTeachers": "Sections & Teachers: All",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Analyze the following set $X$ and relation $R$ provided below:\n$X = \\{1, 2, 3, 4\\}$ and $R = \\{(1, 1), (1, 2), (2, 1), (2, 3), (3, 3), (3, 4)\\}$.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Determine if the relation $R$ is reflexive, symmetric, and transitive.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-3 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Graphically express the relation using a directed graph, a tabular array, and an arrow graph.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-3 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Is the relation $R$ an equivalence relation? If yes, explain why. If not, explain which properties are not satisfied.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-3 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Analyze the diagram with your understanding of function, and find out the following:\n1. Domain\n2. Range\n3. Co-Domain\n4. Image\n5. Preimages",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3 Level-4",
+          "hasFigure": true,
+          "figureDescription": "Figure 1: A mapping diagram showing two sets C and D with elements and arrows representing a function/relation."
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Suppose $f: R \\to R, f(x) = x+1$. Analyze the function, then classify it and justify your answer (the classification may come under multiple types at the same time).",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Evaluate the following hierarchy of University Course Prerequisites. In a university:\n- Main course: Computer Science\n  - Two prerequisites: Programming (P) and Mathematics (M)\n  - Programming has two sub-courses: Data Structures (DS) and Algorithms (Algo)\n  - Mathematics has one sub-course: Statistics (Stats)\n  - Algorithms have two sub-topics: Graph Theory (GT) and Dynamic Programming (DP)",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO-4 Level-5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Sketch the tree structure of course dependencies.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-4 Level-5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Determine the Pre-order, In-order, and Post-order traversal sequences.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO-4 Level-5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "Justify the tree as a Full Binary tree",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-4 Level-5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Evaluate the characteristics of the graphs illustrated in Figure 2. Redraw the graphs in your script and use proper identifiers. Categorize them into isomorphic and non-isomorphic categories. Finally, justify your categorization using an appropriate concept of graph theory.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CLO-4 Level-5",
+          "hasFigure": true,
+          "figureDescription": "Figure 2: Five undirected graphs labeled G1, G2, G3, G4, and G5 with various nodes and edge connections."
+        }
+      ]
+    }
+  ]
+}

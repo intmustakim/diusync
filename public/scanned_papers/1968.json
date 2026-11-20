@@ -1,0 +1,87 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Midterm Examination, Fall - 2026",
+    "courseCode": "0713-325",
+    "courseTitle": "Measurement and Instrumentation",
+    "sectionsAndTeachers": "Section: A, B, C & D | Level-Term: L3-T2 | Teacher's Initial: NH, BS",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": "Answer all the question.",
+    "instructions": "The number on the rightmost side of the question indicates the marks."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1",
+          "subNum": null,
+          "text": "Illustrate the block diagram of a basic measurement system, label each functional element, and explain briefly the role of each block in the measurement process.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-1 C(2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": null,
+          "text": "The Schering bridge balances under the following conditions: $R1 = 10 \\text{ k}\\Omega$, $R2 = 1 \\text{ k}\\Omega$, $C1 = 100 \\text{ pF}$, $C3 = 400 \\text{ pF}$. The bridge is driven by a $1 \\text{ kHz}$ sinusoidal source.\na) Determine the values of $Rs$, $Cs$, and Dissipation factor.\nb) If the series combination of $Rs$ and $Cs$ is to be replaced by a parallel combination $Rp$ and $Cp$, Prove that $Cp = \\frac{Cs}{1+D^2}$ $Rp = Rs(1 + Q^2)$",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-2 C(3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": null,
+          "text": "a) A Wheatstone bridge is connected for a Varley loop test as shown in the Fig. above. When the switch S is in' position a, the bridge is balanced with $R1 = 1000 \\text{ } \\Omega$, $R2 = 100 \\text{ } \\Omega$, $R3 = 53 \\text{ } \\Omega$. When switch S is in position b, the bridge is balanced with $R1 = 1000 \\text{ } \\Omega$, $R2 = 100 \\text{ } \\Omega$ and $R3=52.9 \\text{ } \\Omega$. If the resistance of the shorted wire is $0.015 \\text{ } \\Omega/\\text{m}$. Determine the distance between the place of fault and the bridge?\nb) A Wheatstone bridge has ratio arms $R1 = 1.2 \\text{ k}\\Omega$ and $R2 = 120 \\text{ } \\Omega$. It measures an unknown $Rx \\approx 40 \\text{ } \\Omega$. At balance, the third arm is $R3$. Two galvanometers are available: $G1: Rg = 40 \\text{ } \\Omega$, $S = 180\\text{mm}/\\mu\\text{A}$ $G2: Rg = 450 \\text{ } \\Omega$, $S_v = 420\\text{mm}/\\mu\\text{A}$ . Which Galvanometer is more sensitive to a small unbalance? Comment on the result. What shunt across $G_2$ would make it as sensitive as $G_1$?",
+          "displayMath": null,
+          "marks": "3+3",
+          "clo": "CO-2 C(3), CO-2 C(4)",
+          "hasFigure": true,
+          "figureDescription": "Wheatstone bridge circuit diagram for Varley loop test"
+        },
+        {
+          "mainNum": "Q4",
+          "subNum": null,
+          "text": "Explain the piezoresistive effect in materials. Develop the expression for the gauge factor when a tensile stress $S$ is applied to the wire in figure 1. (The change in resistivity due to strain is negligible)",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-3 C(3)",
+          "hasFigure": true,
+          "figureDescription": "Figure 1: Change in dimensions of a strain gauge element when subjected to a tensile force."
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Construct the output of the Capacitive displacement sensor shown in the figure 2 and comment on its linearity.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-3 C(3)",
+          "hasFigure": true,
+          "figureDescription": "Figure 2: Capacitive Displacement sensor"
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Suppose you are given two sensors, one is an RTD and the other is a thermistor. Investigate out of these two, which one will you use for temperature compensation for circuit network application and why?",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-3 C(4)",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

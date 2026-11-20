@@ -1,0 +1,52 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": "Department of CSE",
+    "examTitle": "Class Test: 3 (Summer: 26), Section: 66L",
+    "courseCode": "CSE315",
+    "courseTitle": "Software Engineering",
+    "sectionsAndTeachers": null,
+    "time": "1 Hour",
+    "marks": "15",
+    "answerAll": "Answer the following questions:",
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Identify the classes, attributes, and operations required for the system.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Draw a UML Class Diagram illustrating:\n> Generalization (inheritance) between member types.\n> Associations with proper multiplicity.\n> Any interface that could improve the system design.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Explain how inheritance and interfaces improve the maintainability and extensibility of the system.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

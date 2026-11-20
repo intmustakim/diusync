@@ -1,0 +1,759 @@
+/* handnotes.css - Matching diu-sync-notes.html design & screenshot 1:1 */
+
+.nt-w {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 20px;
+  width: 100%;
+}
+
+.nt-h {
+  padding-top: 56px;
+  text-align: center;
+}
+
+.nt-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--sub);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.nt-h h1 {
+  font: 800 clamp(42px, 9vw, 92px)/0.94 "Bricolage Grotesque", var(--font-display), Geist, system-ui, sans-serif;
+  letter-spacing: -0.058em;
+  margin: 24px auto 0;
+  color: var(--fg);
+}
+
+.nt-h h1 mark {
+  display: inline-block;
+  background: var(--fg);
+  color: var(--bg);
+  padding: 0.02em 0.2em 0.06em;
+  border-radius: 0.2em;
+  transform: rotate(-1.6deg);
+}
+
+.nt-h p {
+  max-width: 560px;
+  margin: 22px auto 0;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.nt-st {
+  display: flex;
+  justify-content: center;
+  gap: clamp(24px, 6vw, 56px);
+  margin-top: 30px;
+}
+
+.nt-st div {
+  text-align: center;
+}
+
+.nt-st b {
+  display: block;
+  font: 800 34px/1 "Bricolage Grotesque", var(--font-display), Geist, system-ui, sans-serif;
+  letter-spacing: -0.05em;
+  color: var(--fg);
+}
+
+.nt-st span {
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.nt-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 700px;
+  margin: 34px auto 0;
+}
+
+.nt-s {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 64px;
+  padding: 0 20px;
+  border: 2px solid var(--border);
+  border-radius: 20px;
+  background: var(--card);
+  transition: border-color 0.15s;
+}
+
+.nt-s:focus-within {
+  border-color: var(--fg);
+}
+
+.nt-s input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: none;
+  color: var(--fg);
+  font: inherit;
+  font-size: 17px;
+  outline: none;
+}
+
+.nt-s input::placeholder {
+  color: var(--muted);
+}
+
+.nt-s kbd {
+  font: 700 12px "Geist Mono", ui-monospace, monospace;
+  color: var(--muted);
+  background: var(--sub);
+  border-radius: 7px;
+  padding: 4px 9px;
+}
+
+.nt-s:focus-within kbd {
+  display: none;
+}
+
+.nt-bar .nt-btn-share {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 64px;
+  border-radius: 20px;
+  font-size: 16.5px;
+  padding: 0 26px;
+  background: var(--fg);
+  color: var(--bg);
+  border: 1px solid var(--fg);
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: opacity 0.15s;
+}
+
+.nt-bar .nt-btn-share:hover {
+  opacity: 0.9;
+}
+
+.nt-ch {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  margin: 22px -20px 0;
+  padding: 2px 20px;
+  scrollbar-width: none;
+}
+
+.nt-ch::-webkit-scrollbar {
+  display: none;
+}
+
+.nt-ch button {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 17px;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: var(--sub);
+  color: var(--fg);
+  font: 600 14.5px Geist, system-ui, sans-serif;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.nt-ch button:hover {
+  background: var(--border);
+}
+
+.nt-ch button[aria-pressed="true"] {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+.nt-ch .dt {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--dc);
+}
+
+.nt-ch em {
+  font-style: normal;
+  font-size: 12px;
+  opacity: 0.65;
+}
+
+.nt-tb {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 48px;
+  margin-bottom: 22px;
+}
+
+.nt-tb h2 {
+  font: 800 28px/1.1 "Bricolage Grotesque", var(--font-display), Geist, system-ui, sans-serif;
+  letter-spacing: -0.045em;
+  margin-right: auto;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  color: var(--fg);
+}
+
+.nt-tb h2 span {
+  font: 600 16px Geist, sans-serif;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
+.nt-sel {
+  position: relative;
+}
+
+.nt-sel select {
+  appearance: none;
+  -webkit-appearance: none;
+  height: 42px;
+  padding: 0 36px 0 16px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--sub);
+  color: var(--fg);
+  font: 600 14px Geist, system-ui, sans-serif;
+  cursor: pointer;
+  outline: none;
+}
+
+.nt-sel svg {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  margin-top: -8px;
+  pointer-events: none;
+  color: var(--muted);
+}
+
+.nt-tb .btn-refresh {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 0 16px;
+  background: var(--sub);
+  color: var(--fg);
+  border: 0;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.nt-tb .btn-refresh:hover {
+  background: var(--border);
+}
+
+.nt-spin svg {
+  animation: ntr 0.8s linear infinite;
+}
+
+@keyframes ntr {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.nt-g {
+  display: grid;
+  gap: 20px;
+  margin: 0 0 64px;
+  grid-template-columns: 1fr;
+}
+
+.nt-c {
+  --dc: #64748b;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: var(--card);
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s;
+}
+
+.nt-c:hover {
+  transform: translateY(-4px);
+  border-color: var(--dc);
+  box-shadow: 0 16px 32px -20px rgba(0, 0, 0, 0.15);
+}
+
+.nt-th {
+  position: relative;
+  height: 160px;
+  background: color-mix(in srgb, var(--dc) 12%, var(--card));
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.nt-th::before {
+  content: attr(data-d);
+  position: absolute;
+  left: -8px;
+  bottom: -24px;
+  font: 800 114px/1 "Bricolage Grotesque", var(--font-display), Geist, system-ui, sans-serif;
+  letter-spacing: -0.06em;
+  color: color-mix(in srgb, var(--dc) 18%, transparent);
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.nt-d {
+  position: absolute;
+  left: 16px;
+  top: 16px;
+  height: 28px;
+  padding: 0 12px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9px;
+  background: var(--dc);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  z-index: 2;
+}
+
+.nt-code {
+  position: absolute;
+  right: 16px;
+  top: 16px;
+  height: 28px;
+  padding: 0 11px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9px;
+  background: var(--card);
+  color: var(--fg);
+  font: 700 12px "Geist Mono", ui-monospace, monospace;
+  border: 1px solid var(--border);
+  z-index: 2;
+}
+
+.nt-pg {
+  position: absolute;
+  left: 64px;
+  top: 22px;
+  width: 86px;
+  height: 108px;
+  background: #ffffff;
+  border-radius: 9px;
+  transform: rotate(-4deg);
+  padding: 18px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  transition: transform 0.2s;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  z-index: 1;
+}
+
+.nt-c:hover .nt-pg {
+  transform: rotate(-2deg) translateY(-2px);
+}
+
+.nt-pg i {
+  display: block;
+  height: 5px;
+  border-radius: 3px;
+  background: #dedcd5;
+}
+
+.nt-pg::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 22px;
+  height: 22px;
+  border-bottom-left-radius: 7px;
+  background: linear-gradient(
+    225deg,
+    color-mix(in srgb, var(--dc) 14%, var(--card)) 50%,
+    #cfcdc6 50%
+  );
+}
+
+.nt-pg b {
+  position: absolute;
+  left: -10px;
+  bottom: 14px;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 7px;
+  background: var(--k, #e5484d);
+  color: #fff;
+  font: 800 11px Geist, system-ui, sans-serif;
+  letter-spacing: 0.06em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* Status Button: View only / Downloadable */
+.nt-status-btn {
+  position: absolute;
+  right: 16px;
+  bottom: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 13px;
+  border-radius: 9999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  transition: transform 0.15s, opacity 0.15s, background 0.15s;
+  z-index: 2;
+  text-decoration: none;
+}
+
+/* Light mode styles */
+:root:not(.dark) .nt-status-btn.view-only {
+  background: #ffffff;
+  border: 1px solid #f59e0b;
+  color: #d97706;
+  box-shadow: 0 1px 3px rgba(245, 158, 11, 0.1);
+  cursor: default;
+}
+
+:root:not(.dark) .nt-status-btn.downloadable {
+  background: #ffffff;
+  border: 1px solid #10b981;
+  color: #059669;
+  box-shadow: 0 1px 3px rgba(16, 185, 129, 0.1);
+  cursor: pointer;
+}
+
+:root:not(.dark) .nt-status-btn.downloadable:hover {
+  background: #f0fdf4;
+  border-color: #059669;
+}
+
+/* Dark mode styles */
+.dark .nt-status-btn.view-only {
+  background: #161615;
+  border: 1.5px solid #eab308;
+  color: #facc15;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  cursor: default;
+}
+
+.dark .nt-status-btn.downloadable {
+  background: #161615;
+  border: 1.5px solid #10b981;
+  color: #34d399;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+}
+
+.dark .nt-status-btn.downloadable:hover {
+  background: #1c2721;
+}
+
+.nt-status-btn svg {
+  width: 13px;
+  height: 13px;
+  stroke-width: 2.2;
+  flex-shrink: 0;
+}
+
+.nt-b {
+  display: flex;
+  flex-direction: column;
+  padding: 16px 20px 20px;
+}
+
+.nt-b h3 {
+  font: 800 21px/1.2 "Bricolage Grotesque", var(--font-display), Geist, system-ui, sans-serif;
+  letter-spacing: -0.04em;
+  color: var(--fg);
+  margin: 0 0 10px 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.nt-m {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 8px;
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--muted);
+  white-space: nowrap;
+  line-height: 1;
+}
+
+.nt-m .av,
+.nt-m .nt-av {
+  width: 26px;
+  height: 26px;
+  min-width: 26px;
+  min-height: 26px;
+  border-radius: 50% !important;
+  background: var(--dc);
+  color: #fff !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Geist, system-ui, sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  letter-spacing: normal !important;
+  flex-shrink: 0;
+  line-height: 1 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  vertical-align: middle;
+}
+
+.nt-m b {
+  color: var(--fg);
+  font-weight: 600;
+  font-size: 13.5px;
+  line-height: 1;
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.nt-m .nt-dot {
+  width: 3.5px;
+  height: 3.5px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.45;
+  flex-shrink: 0;
+  display: inline-block;
+  margin: 0 1px !important;
+}
+
+.nt-m .nt-size {
+  font-size: 13.5px;
+  line-height: 1;
+  color: var(--muted);
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.nt-m .e {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13.5px;
+  line-height: 1;
+  color: var(--muted);
+  flex-shrink: 0;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.nt-m .e svg {
+  width: 14px;
+  height: 14px;
+  stroke-width: 2;
+  flex-shrink: 0;
+  display: block;
+  margin: 0 !important;
+}
+
+.nt-a {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.nt-a .btn-sq {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--sub);
+  border: 0;
+  color: var(--fg);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 0.15s;
+  flex-shrink: 0;
+}
+
+.nt-a .btn-sq:hover {
+  background: var(--border);
+}
+
+.nt-a .btn-rd {
+  flex: 1;
+  height: 48px;
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--fg);
+  color: var(--bg);
+  border: 0;
+  transition: opacity 0.15s;
+  text-decoration: none;
+}
+
+.nt-a .btn-rd:hover {
+  opacity: 0.9;
+}
+
+.nt-sk {
+  height: 380px;
+  border-radius: 24px;
+  background: linear-gradient(90deg, var(--sub), var(--border), var(--sub));
+  background-size: 200% 100%;
+  animation: nts 1.2s linear infinite;
+}
+
+@keyframes nts {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.nt-em {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 64px 16px;
+  border-radius: 24px;
+  background: var(--sub);
+  color: var(--muted);
+}
+
+.nt-em b {
+  display: block;
+  font: 800 26px "Bricolage Grotesque", var(--font-display), Geist, system-ui, sans-serif;
+  color: var(--fg);
+  letter-spacing: -0.04em;
+  margin-bottom: 6px;
+}
+
+.nt-em .btn-clear {
+  margin-top: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--fg);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.nt-toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+  z-index: 50;
+  transform: translate(-50%, 12px);
+  background: var(--fg);
+  color: var(--bg);
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.nt-toast.on {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (min-width: 700px) {
+  .nt-bar {
+    flex-direction: row;
+  }
+  .nt-bar .nt-s {
+    flex: 1;
+  }
+  .nt-g {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .nt-ch {
+    justify-content: center;
+    margin-left: 0;
+    margin-right: 0;
+    padding: 2px 0;
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+  .nt-h {
+    padding-top: 76px;
+  }
+  .nt-toast {
+    bottom: 32px;
+  }
+}
+
+@media (min-width: 1000px) {
+  .nt-g {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 350" width="100%" height="100%">
+  <style>
+    .label {
+      font-family: "Times New Roman", Times, serif;
+      font-size: 17px;
+      font-style: italic;
+      fill: #000;
+    }
+    .bold-label {
+      font-family: "Times New Roman", Times, serif;
+      font-size: 16px;
+      font-weight: bold;
+      fill: #000;
+    }
+    .node-text {
+      font-family: "Times New Roman", Times, serif;
+      font-size: 14px;
+      font-weight: bold;
+      fill: #000;
+      text-anchor: middle;
+      dominant-baseline: central;
+    }
+    .edge {
+      stroke: #000;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  </style>
+
+  <!-- TOP GRAPH: Graph G -->
+  <g transform="translate(420, 0)">
+    <!-- Text Label: Graph: G -->
+    <text x="0" y="110" class="bold-label">Graph: G</text>
+
+    <!-- Outer Edges -->
+    <line x1="80" y1="20" x2="220" y2="20" class="edge" />
+    <line x1="220" y1="20" x2="220" y2="160" class="edge" />
+    <line x1="220" y1="160" x2="80" y2="160" class="edge" />
+    <line x1="80" y1="160" x2="80" y2="20" class="edge" />
+
+    <!-- Inner Edges -->
+    <line x1="115" y1="55" x2="185" y2="55" class="edge" />
+    <line x1="185" y1="55" x2="185" y2="125" class="edge" />
+    <line x1="185" y1="125" x2="115" y2="125" class="edge" />
+    <line x1="115" y1="125" x2="115" y2="55" class="edge" />
+
+    <!-- Connecting Edges (Outer to Inner) -->
+    <line x1="80" y1="20" x2="115" y2="55" class="edge" />
+    <line x1="220" y1="20" x2="185" y2="55" class="edge" />
+    <line x1="220" y1="160" x2="185" y2="125" class="edge" />
+    <line x1="80" y1="160" x2="115" y2="125" class="edge" />
+
+    <!-- Nodes (Circles with numbers) -->
+    <!-- Node 1 -->
+    <circle cx="80" cy="20" r="13" fill="#fff" stroke="#000" stroke-width="1.8" />
+    <text x="80" y="20" class="node-text">1</text>
+
+    <!-- Node 2 -->
+    <circle cx="220" cy="20" r="13" fill="#fff" stroke="#000" stroke-width="1.8" />
+    <text x="220" y="20" class="node-text">2</text>
+
+    <!-- Node 3 -->
+    <circle cx="80" cy="160" r="13" fill="#fff" stroke="#000" stroke-width="1.8" />
+    <text x="80" y="160" class="node-text">3</text>
+
+    <!-- Node 4 -->
+    <circle cx="220" cy="160" r="13" fill="#fff" stroke="#000" stroke-width="1.8" />
+    <text x="220" y="160" class="node-text">4</text>
+
+    <!-- Node 5 -->
+    <circle cx="115" cy="55" r="12" fill="#fff" stroke="#000" stroke-width="1.8" />
+    <text x="115" y="55" class="node-text">5</text>
+
+    <!-- Node 6 -->
+    <circle cx="185" cy="55" r="12" fill="#fff" stroke="#000" stroke-width="1.8" />
+    <text x="185" y="55" class="node-text">6</text>
+
+    <!-- Node 7 -->
+    <circle cx="115" cy="125" r="12" fill="#fff" stroke="#000" stroke-width="1.8" />
+    <text x="115" y="125" class="node-text">7</text>
+
+    <!-- Node 8 -->
+    <circle cx="185" cy="125" r="12" fill="#fff" stroke="#000" stroke-width="1.8" />
+    <text x="185" y="125" class="node-text">8</text>
+  </g>
+
+  <!-- BOTTOM LEFT GRAPH: Graph H -->
+  <g transform="translate(180, 200)">
+    <!-- Label: Graph: H -->
+    <text x="110" y="115" class="bold-label">Graph: H</text>
+
+    <!-- Path Line connecting u1 to u5 -->
+    <line x1="20" y1="50" x2="260" y2="50" class="edge" />
+
+    <!-- Vertex u1 -->
+    <circle cx="20" cy="50" r="4.5" fill="#000" />
+    <text x="20" y="32" class="label" text-anchor="middle">u<tspan font-size="70%" dy="4">1</tspan></text>
+
+    <!-- Vertex u2 -->
+    <circle cx="80" cy="50" r="4.5" fill="#000" />
+    <text x="80" y="32" class="label" text-anchor="middle">u<tspan font-size="70%" dy="4">2</tspan></text>
+
+    <!-- Vertex u3 -->
+    <circle cx="140" cy="50" r="4.5" fill="#000" />
+    <text x="140" y="32" class="label" text-anchor="middle">u<tspan font-size="70%" dy="4">3</tspan></text>
+
+    <!-- Vertex u4 -->
+    <circle cx="200" cy="50" r="4.5" fill="#000" />
+    <text x="200" y="32" class="label" text-anchor="middle">u<tspan font-size="70%" dy="4">4</tspan></text>
+
+    <!-- Vertex u5 -->
+    <circle cx="260" cy="50" r="4.5" fill="#000" />
+    <text x="260" y="32" class="label" text-anchor="middle">u<tspan font-size="70%" dy="4">5</tspan></text>
+  </g>
+
+  <!-- BOTTOM RIGHT GRAPH: Graph I -->
+  <g transform="translate(530, 200)">
+    <!-- Label: Graph: I -->
+    <text x="35" y="120" class="bold-label">Graph: I</text>
+
+    <!-- Edges -->
+    <line x1="30" y1="15" x2="135" y2="15" class="edge" /> <!-- v1 - v2 -->
+    <line x1="30" y1="55" x2="135" y2="135" class="edge" /> <!-- v3 - v5 -->
+    <line x1="30" y1="135" x2="135" y2="15" class="edge" /> <!-- v4 - v2 -->
+    <line x1="30" y1="135" x2="135" y2="135" class="edge" /> <!-- v4 - v5 -->
+
+    <!-- Vertex v1 -->
+    <circle cx="30" cy="15" r="4.5" fill="#000" />
+    <text x="30" y="-3" class="label" text-anchor="middle">v<tspan font-size="70%" dy="4">1</tspan></text>
+
+    <!-- Vertex v2 -->
+    <circle cx="135" cy="15" r="4.5" fill="#000" />
+    <text x="135" y="-3" class="label" text-anchor="middle">v<tspan font-size="70%" dy="4">2</tspan></text>
+
+    <!-- Vertex v3 -->
+    <circle cx="30" cy="55" r="4.5" fill="#000" />
+    <text x="30" y="47" class="label" text-anchor="middle">v<tspan font-size="70%" dy="4">3</tspan></text>
+
+    <!-- Vertex v4 -->
+    <circle cx="30" cy="135" r="4.5" fill="#000" />
+    <text x="30" y="125" class="label" text-anchor="middle">v<tspan font-size="70%" dy="4">4</tspan></text>
+
+    <!-- Vertex v5 -->
+    <circle cx="135" cy="135" r="4.5" fill="#000" />
+    <text x="135" y="125" class="label" text-anchor="middle">v<tspan font-size="70%" dy="4">5</tspan></text>
+  </g>
+</svg>

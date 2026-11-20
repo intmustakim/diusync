@@ -1,0 +1,87 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Fall-2025",
+    "courseCode": "GE-235",
+    "courseTitle": "Principles of Accounting, Business & Economics",
+    "sectionsAndTeachers": "Sections & Teachers: (42-A, B, C, D) – (AGN); (42-E, F, G, H) – (SAS); (42-I, J) – (ASM)",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer All the questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Mr. Abir started his own Software firm on June 1, 2024. The following transactions occurred in his business during June 2024:\n1. Mr. Abir invested Tk. 200,000 cash and Furniture of Tk. 100,000 in the business.\n2. The business purchased equipment for Tk. 75,000 paying 20,000 cash and signed a note payable for the remaining balance.\n3. Tk. 12,000 cash was paid for purchasing supplies.\n4. Made cash payment of taka 10,000 on the note payable\n5. Withdrew Tk. 10,000 for paying his personal home rent.\n6. Paid salaries expense Tk. 15,000 and rent expense Tk. 10,000 in cash.\n7. The firm performed Tk. 200,000 services and received 50,000 cash.\n8. Received Tk. 100,000 from customers for amounts previously billed.\n\nInstructions:\nSummarize the above transactions by preparing a tabular summary.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "During January, the following transactions were completed for the Sunrise Consulting Ltd.\nJan 1: The company started the business with Cash Tk. 100,000 and a Land of Tk. 200,000.\nJan 3: Paid Tk. 120,000 for a 12-month insurance policy on January 3.\nJan 7: Received Tk. 200,000 in advance for services to be performed over 4 months.\nJan 10: Services provided for Tk. 120,000. One-third of the amount is received in cash now and the remaining amount is due.\nJan 15: Received Long-term note payable of Tk. 80,000 at 6% annual interest.\nJan 20: Equipment costing Tk. 150,000 was purchased by paying 20% cash.\nJan 25: Received a bill of Tk. 10,000 for providing advertising in newspaper.\nJan 30: Withdrew Tk. 5,000 for personal purpose.\n\nInstructions:\na) Generalize the above transactions by journalizing them.\nb) Classify the journal entries by preparing Cash ledger.",
+          "displayMath": null,
+          "marks": "8 (6+2)",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "XYZ Ltd. started its operation On October 1, 2024. The trial balance for XYZ Ltd. on December 31, 2024 is as follows.\nABC Ltd.\nTrial Balance\nDecember 31, 2024\n[Table containing Account Title, Debit (Tk.), Credit (Tk.)]\n\nThe following adjustments are pertaining to the ABC Ltd.\n1. At the end of the period, an inventory count shows only Tk. 3,000 of supplies were in the warehouse.\n2. By the end of the period, Tk. 3,000 worth of insurance coverage has expired.\n3. Services performed for 30,000 but not recorded till December 31.\n4. During the period, Tk. 15,000 of unearned service revenue remain unearned.\n5. At the end of the period, interest for 3 months has accrued at 6% interest rate.\n\nInstructions:\n(a) Prepare a worksheet for the period (October 1, 2024 to December 31, 2024).\n(b) Construct a Classified Balance Sheet\n(c) Prepare closing journal entries.",
+          "displayMath": null,
+          "marks": "7+3+2",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Explain the key factors an entrepreneur should consider before starting a business and why each factor is important for business success.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Develop the concept of the production-possibility frontier (PPF) and critically evaluate how it can be used to determine the opportunity cost of allocating resources between different goods in an economy.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-4 Level-5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Interpret the concept of market equilibrium and justify how changes in demand and supply affect the equilibrium price and quantity in a competitive market.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-4 Level-5",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

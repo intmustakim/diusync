@@ -1,0 +1,72 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Final Examination Spring 2026",
+    "courseCode": "AOL0223-1309",
+    "courseTitle": "Art of Living",
+    "sectionsAndTeachers": "Level: L-1, T-3, Section: 252 (A+B), Course Teacher Initials: FAA",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Explain how the IKIGAI framework can guide you as a university student in identifying as well as developing a fulfilling career path, and describe the key challenges you may face when applying IKIGAI principles to real-world career planning.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO1, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Draw a mind map to outline the major aspects of social media usage. In addition, describe how each factor influences human behavior and daily interaction.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO1, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Apply your understanding of community development to explain five ways of contributions individuals can make to improve society. Demonstrate five steps how you would motivate others to follow a similar path.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO2, PLO9, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Analyze how Artificial Intelligence has altered daily human activities over the last decade, while also examining ten ethical concerns arising from its growing presence in everyday life.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO3, PLO11, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "Evaluate ten common mistakes presenters make during a formal presentation, along with justifying the corrective measures that should be taken to improve overall presentation performance.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO4, PLO6, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Information Technology & Management",
+    "examTitle": "Mid-Term Examination, Fall 2024",
+    "courseCode": "ENG 101/ 0231-111",
+    "courseTitle": "Basic Functional English",
+    "sectionsAndTeachers": "Sections & Teachers: All",
+    "time": "1:30 Hrs",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Identify the parts of speech of the bold words:\n\nAfter a long day at the park, Emma and her friends happily walked home. The sun was setting, and the sky turned a brilliant orange. They talked about their favorite games and laughed together, enjoying the warm evening.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-2 Level-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "True or False? If false, write the correct tense.\ni) I seen that movie last week.\nii) She will went to the store tomorrow.\niii) They was playing soccer when it started to rain.\niv) He have finished his homework already.\nv) We are studying for the test yesterday.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-2 Level-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Transform the following sentences as directed:\n\nThe sun was shining brightly (make it compound). The children played outside, and the parents relaxed on the porch (make it complex). They decided to have a picnic, but the clouds started to gather (make it complex). Although it looked like rain, they continued their game of frisbee (make it compound). The picnic was fun because everyone brought their favorite foods (make it simple).",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-2 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Write a paragraph on \"Social media\".",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-4 Level-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "The Speaking Test has been conducted separately in the classroom.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Nutrition and Food Engineering",
+    "examTitle": "Midterm Examination Fall 2026",
+    "courseCode": "0721-3207",
+    "courseTitle": "Food Packaging Engineering",
+    "sectionsAndTeachers": "Level: L-3, T-2, Section: 241 All, Course Teacher Initials: DIIR/DJA/FAN/HTS",
+    "time": "1 hour 30 Minutes",
+    "marks": "25",
+    "answerAll": "Maintaining the order of the questions is highly appreciated",
+    "instructions": "The figures in the right margin indicate the full marks and corresponding course outcomes."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Explain two important functions of food packaging in protecting food quality during storage and distribution.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "A manufacturer plans to transport fresh fruit juice to distant markets. Illustrate how appropriate packaging can help preserve quality and improve consumer convenience.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO1, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Differentiate between Tin Plate (TP) and Tin-Free Steel (TFS) with respect to their coating materials, corrosion resistance, applications, and cost. Support your answer with a labeled figure.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2, PLO5, C2",
+          "hasFigure": true,
+          "figureDescription": "Labeled figure comparing Tin Plate and Tin-Free Steel"
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Identify two packaging materials commonly used for food products and mention their properties.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2, PLO5, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Design a suitable multilayer packaging structure for a moisture- and oxygen-sensitive food product, indicating the function of each selected layer.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2, PLO5, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Analyze the major challenges associated with biodegradable packaging.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2, PLO5, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Evaluate why carbon dioxide may be useful for inhibiting spoilage but can also create quality problems if its level is excessive.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2, PLO5, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Justify the importance of controlling oxygen levels in MAP to maintain food quality.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2, PLO5, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Fresh fruits continued to ripen rapidly after packaging because of the accumulation of ethylene gas inside the package. Which active packaging system can be used to solve this problem? Briefly explain its mechanism of action.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2, PLO5, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Propose an intelligent packaging system for monitoring the freshness of packaged fish during storage. Identify an appropriate indicator and explain what information it would communicate to consumers.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2, PLO5, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

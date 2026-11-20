@@ -1,0 +1,62 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology (FSIT)",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Summer 2025",
+    "courseCode": "SE 213",
+    "courseTitle": "Digital Electronics and Logic Design",
+    "sectionsAndTeachers": "Sections & Teachers: SP, HI, MTE, NAN, SAN SHN; Batch and Section: 43 (A to O)",
+    "time": "1 Hour 30 Mins",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Subtract the following using 2's complement: i) $(17)_{10}-(63)_{10}$ ii) $(101100)_{2}-(1011)_{2}$",
+          "displayMath": null,
+          "marks": "3+2",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Check the following circuit diagram. Express the output logic equation and simplify it:",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "A logic circuit diagram showing inputs A, B, C, D connected to AND and OR gates to produce an output F = ABC + AD"
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "i) Construct the Full Adder circuit using basic logic gates. ii) Apply Parallel adder to compute (X+ Y) along with diagram: Where X = 1 0 1 1 and Y = 1 1 0 0",
+          "displayMath": null,
+          "marks": "5+2",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "F (A, B, C, D) = (A+B) (C'+D) +A·C Apply k-map simplification technique to simplify the above expressions. Construct the logic diagrams of the simplified output.",
+          "displayMath": "F (A, B, C, D) = (A+B) (C'+D) +A\\cdot C",
+          "marks": "8",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

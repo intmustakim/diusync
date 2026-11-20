@@ -2,11 +2,9 @@ import { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy | DIU Sync',
-  description: 'Read the DIU Sync Privacy Policy to understand how student preferences, local storage, routine caching, and personal data are safeguarded with full privacy.',
+  description: 'At DIUSync, we believe in privacy by design. We do not require accounts to view class routines, we do not sell personal data, and your schedule preferences remain on your device.',
   keywords: [
-    'DIU Sync Privacy Policy', 'DIUSync Terms', 'DIU Data Privacy',
-    'Daffodil International University Student Privacy', 'DIUSync Security',
-    'DIU Routine Privacy', 'DIU Sync Policies'
+    'DIUSync Privacy', 'DIU Sync Privacy Policy', 'DIU Student Data Security', 'Daffodil University Portal Privacy'
   ],
   alternates: {
     canonical: 'https://diusync.com/privacy',
@@ -18,7 +16,7 @@ export const metadata: Metadata = {
     siteName: 'DIU Sync',
     images: [
       {
-        url: 'https://diusync.com/logo.png',
+        url: 'https://diusync.com/opengraph-image',
         width: 1200,
         height: 630,
         alt: 'DIU Sync Privacy Policy',
@@ -29,7 +27,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Privacy Policy | DIU Sync',
     description: 'Learn how DIU Sync protects student privacy and data security.',
-    images: ['https://diusync.com/logo.png'],
+    images: ['https://diusync.com/opengraph-image'],
   }
 };
 

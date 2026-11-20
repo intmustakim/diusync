@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { TrendingUp, ArrowRight, Eye, Calendar, Sparkles } from "lucide-react";
+import { TrendingUp, ArrowRight, Eye, Calendar } from "lucide-react";
 import { QuestionSummary } from "@/lib/questionbank";
 
 interface MostViewedSectionProps {
@@ -23,14 +23,14 @@ export function MostViewedSection({
       <div className="flex items-center justify-between mb-4 sm:mb-6">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="p-1 rounded-md bg-amber-500/10 text-amber-500">
-              <TrendingUp className="w-4 h-4" />
+            <span className="p-1 rounded-[6px] bg-muted border border-border text-foreground">
+              <TrendingUp className="w-3.5 h-3.5" />
             </span>
-            <span className="text-xs font-bold text-amber-600 dark:text-amber-400 uppercase tracking-wider">
+            <span className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider">
               Student Favorites
             </span>
           </div>
-          <h2 className="text-xl sm:text-2xl font-black tracking-tight text-foreground">
+          <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-foreground font-display">
             Trending & Highly Practiced Exams
           </h2>
         </div>
@@ -38,7 +38,7 @@ export function MostViewedSection({
         {onSeeAll && (
           <button
             onClick={onSeeAll}
-            className="text-xs sm:text-sm font-semibold text-primary hover:underline flex items-center gap-1"
+            className="text-xs sm:text-sm font-semibold text-foreground hover:underline flex items-center gap-1"
           >
             <span>View All</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -54,57 +54,38 @@ export function MostViewedSection({
           const examTypeName = q.examType?.name || "Midterm";
           const deptName = q.department?.shortName || "CSE";
 
-          const isMidterm = examTypeName.toLowerCase().includes("mid");
-          const isFinal = examTypeName.toLowerCase().includes("fin");
-
-          const accentGradient = isFinal
-            ? "from-purple-500 to-indigo-600"
-            : isMidterm
-            ? "from-blue-500 to-cyan-500"
-            : "from-amber-500 to-orange-500";
-
           return (
             <motion.div
               key={q.id}
-              initial={{ opacity: 0, y: 14 }}
+              initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: index * 0.05 }}
-              whileHover={{ y: -5 }}
+              transition={{ delay: index * 0.04 }}
               onClick={() => onSelectQuestion(q)}
-              className="cursor-pointer group relative overflow-hidden rounded-3xl p-5 border border-border/80 bg-card/70 hover:bg-card hover:border-primary/50 shadow-xs hover:shadow-lg hover:shadow-primary/5 transition-all duration-300 flex flex-col justify-between min-h-[180px]"
+              className="cursor-pointer group relative rounded-[18px] p-5 border border-border bg-card hover:border-foreground/30 transition-all flex flex-col justify-between min-h-[170px]"
             >
-              {/* Top Accent Stripe */}
-              <div className={`absolute top-0 inset-x-0 h-1 bg-gradient-to-r ${accentGradient} opacity-80 group-hover:opacity-100 transition-opacity`} />
-
               <div>
                 {/* Meta Tags Bar */}
                 <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full ${
-                    isFinal
-                      ? "bg-purple-500/10 text-purple-600 dark:text-purple-400"
-                      : isMidterm
-                      ? "bg-blue-500/10 text-blue-600 dark:text-blue-400"
-                      : "bg-amber-500/10 text-amber-600 dark:text-amber-400"
-                  }`}>
+                  <span className="text-[11px] font-semibold px-2 py-0.5 rounded-[8px] bg-muted border border-border text-foreground">
                     {examTypeName}
                   </span>
 
-                  <span className="text-[11px] font-semibold text-muted-foreground flex items-center gap-1">
+                  <span className="text-[11px] font-medium text-muted-foreground flex items-center gap-1">
                     <Calendar className="w-3 h-3" />
                     {semesterName}
                   </span>
                 </div>
 
                 {/* Course Title */}
-                <h3 className="text-base sm:text-lg font-black tracking-tight text-foreground group-hover:text-primary transition-colors line-clamp-2 leading-snug">
+                <h3 className="text-sm sm:text-base font-bold tracking-tight text-foreground group-hover:text-foreground transition-colors line-clamp-2 leading-snug">
                   {q.course?.name}
                 </h3>
               </div>
 
               {/* Bottom Footer Info */}
-              <div className="mt-4 pt-3 border-t border-border/50 flex items-center justify-between text-xs">
-                <span className="font-semibold text-muted-foreground flex items-center gap-1.5">
-                  <span className="px-1.5 py-0.5 rounded bg-muted text-[10px] font-bold text-foreground">
+              <div className="mt-4 pt-3 border-t border-border flex items-center justify-between text-xs">
+                <span className="font-medium text-muted-foreground flex items-center gap-1.5">
+                  <span className="px-1.5 py-0.5 rounded-[6px] bg-muted border border-border text-[10px] font-semibold text-foreground">
                     {deptName}
                   </span>
                   <span className="flex items-center gap-1 text-[11px]">
@@ -113,7 +94,7 @@ export function MostViewedSection({
                   </span>
                 </span>
 
-                <span className="font-bold text-primary group-hover:translate-x-1 transition-transform flex items-center gap-1 text-[11px]">
+                <span className="font-semibold text-foreground group-hover:translate-x-0.5 transition-transform flex items-center gap-1 text-[11px]">
                   <span>View</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </span>

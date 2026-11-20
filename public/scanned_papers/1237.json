@@ -1,0 +1,127 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science and Engineering",
+    "examTitle": "Midterm Examination, Spring-2026",
+    "courseCode": "CSE225",
+    "courseTitle": "Data Communication",
+    "sectionsAndTeachers": "Level: 2 Term: 2 Batch: 67",
+    "time": "1 Hour and 30 Minutes",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "A large organization operates multiple branch offices connected through a shared network. During busy hours, users report that accessing centralized databases and sending large files takes noticeably longer, and responses to online requests are sometimes delayed when network traffic is high. On several occasions, a connection between two offices fails unexpectedly, but alternative paths allow communication to remain active almost 99%. At the same time, the organization enforces restricted access to confidential records, monitors unusual activities on the network, and maintains backup systems to restore data if information is lost or altered. From the above scenario, analyze and explain the network topology. And what could be the possible advantages, disadvantages and applications of using this topology?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "\"In data communication, there are certain rules and regulations that govern how devices exchange information.\" Analyze different types of the key elements of these rules and regulations.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "A user sends a long document from one computer to another over a network. Before transmission, the document is broken into several smaller segments, and each part is given an identification number. At the receiving end, these parts may arrive out of order or with some missing, but the system is able to arrange them in the correct order and request any missing parts again to reconstruct the original document. Identify the OSI layer involved and briefly explain the characteristics of this layer based on the scenario.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Two computers are exchanging data over a network. Each layer on the sending computer communicates with the corresponding layer on the receiving computer to ensure the information is correctly formatted, transmitted, and understood. Analyze (with figure) the process by which corresponding layers on two computers communicate in the OSI model.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Figure showing OSI model layer-to-layer communication"
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "What is the total delay (latency) for a frame of size 10 million bits that is being sent on a link with 20 routers each having a queuing time of 4 $\\mu s$ and a processing time of 2 $\\mu s$? The length of the link is 4000 Km. The speed of light inside the link is $4 \\times 10^8$ m/s. The link has a bandwidth of 10 Mbps.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "The power of a signal is 10 mW and the power of the noise is 1 $\\mu W$; What are the values of SNR and $SNR_{dB}$?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Analyze the capacity for the communication channel in which the signal-to-noise ratio is infinite? (Hint: Use Shannon's theorem.)",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Analyze different types of noises that might cause transmission impairment.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Analyze and Draw the Line Coding of the bits 110101010111: I. Pseudoternary II. MLT-3 III. Differential Manchester",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Line coding diagrams"
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Compare & Contrast Synchronous and Asynchronous data transmission.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

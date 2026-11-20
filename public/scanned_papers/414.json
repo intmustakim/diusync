@@ -1,0 +1,62 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science and Engineering",
+    "examTitle": "Mid Semester Examination, Fall-2025",
+    "courseCode": "BNS101",
+    "courseTitle": "Bangladesh Studies",
+    "sectionsAndTeachers": "Level: 2 Term: 1 Batch: 67",
+    "time": "1:30 Hours",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Bangladesh has a young population and a large and young labor force, offering a demographic advantage. Fertility is declining, and life expectancy is rising. Challenges include jobs, gender gaps, and automation, so education and skills development are key.\n\nIllustrate how Bangladesh can optimize its demographic dividend for maximizing Gen-Z's role.\n\nInterpret the relationship between society's orientation towards uncertainty avoidance and willingness to accept social innovations such as digital transformation and adaptation of new technology.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Bangladesh's foreign policy is based on peace, non-alignment, and friendly relations, guided by Article 25, which prioritizes welfare and justice. It enables the country to collaborate with other nations, join organizations like SAARC and the UN, and foster trade, thereby shaping a positive global role.\n\nUtilize the enduring fundamental principles of Bangladesh's foreign policy to resolve the contemporary global challenges.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "The official name of Bangladesh is the People's Republic of Bangladesh. The name signifies the identity and upholds the spirit of this nation. Fatema, a researcher, is exploring the evolution of Bangladesh's name focusing on historical migration, trade, and environmental factors that shaped the socio-cultural development.\n\nUsing Fatema's research, summarize a visual representation of how the name of Bangladesh evolved from its early references to its modern form.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "No constitution is perfect. It is considered as a living document which is not static but changes over time to adapt to modern realities and sustain the aspirations of citizens.\n\nAnalyze the essential attributes of a good constitution and examine them against the features of Bangladesh's constitution. How does it compare with your expectation?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

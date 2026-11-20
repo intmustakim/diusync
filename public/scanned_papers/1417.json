@@ -1,0 +1,102 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": null,
+    "examTitle": "Quiz 1",
+    "courseCode": null,
+    "courseTitle": "Digital Logic Design",
+    "sectionsAndTeachers": null,
+    "time": null,
+    "marks": "8+4+3",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "A company uses a digital safe access control system built using logic gates. There are three conditions (inputs):\nA → Employee has entered the correct PIN (1 = correct, 0 = wrong)\nB → Employee ID card is detected (1 = detected, 0 = not detected)\nC → Security override key is active (1 = active, 0 = inactive)\nThe safe door should open (Output = 1) only when:\nThe correct PIN and ID card are both valid, or\nThe security override key is active but no wrong PIN attempt is made (i.e., PIN input = 0 doesn't cause override opening).",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "1",
+          "text": "Write the Boolean expression for the system",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "2",
+          "text": "Simplify it using Boolean laws.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "3",
+          "text": "Draw the logic diagram using basic gates (AND, OR, NOT).",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "4",
+          "text": "Create a truth table.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "5",
+          "text": "Explain one situation where the logic might fail or be tricked if an input sensor is faulty.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Convert $(111011.101)_2$ to decimal.\nConvert $(126)_{10}$ to binary, then from that binary to hexadecimal.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Simplify the boolean Expresions:\n1. $A + B' \\cdot (A' + B)$\n2. $A \\cdot B + A \\cdot C + B \\cdot C$",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Fall 2025",
+    "courseCode": "SE 222",
+    "courseTitle": "Computer Architecture",
+    "sectionsAndTeachers": "Sections & Teachers: A to O (SR, FBR, AS, HKN)",
+    "time": "1 Hour 30 Mins",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "A processor has base clock speed of 500 MHz. It is used to execute a benchmark program with the following instruction mix and clock cycle count. \n\n| Instruction Type | CPI | No of instructions |\n| :--- | :--- | :--- |\n| Arithmetic | 2 | 7000 |\n| Floating Point | 3 | 5000 |\n| Data Transfer | 4 | 3000 |\n| Control Transfer | 5 | 2000 |\n\nCompute the effective CPI and Execution Time for this program.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": true,
+          "figureDescription": "Table showing Instruction Type, CPI, and No of instructions."
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "For Question 1(a)\nOption 1: Reduce CPI of Floating point type to 1.5\nOption 2: Reduce CPI of data transfer type to 2\nEstimate the better option in terms of MIPS rate.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Clarify the top level components of GP processor along with diagram.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "Suppose a program runs in 60 seconds on a machine with the instruction of A and B. Instruction A type is for 45 seconds of this time. Compute the improvement (%) of A type instruction if we want the program to run 3 times faster?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Where A=10, B=11, C=12, D=13, E=14, F=15\n\n| Memory | | CPU Register | |\n| :--- | :--- | :--- | :--- |\n| 300 | 1941 | 300 | PC |\n| 301 | C942 | | AC |\n| 302 | 2942 | | IR |\n\n| 941 | 0004 |\n| 942 | 0002 |\n\nHere memory contents are represented in hexadecimal\n0001---Load AC from Memory\n1100---Subtract AC from Memory\n0010---Store AC to Memory Location\n\nExplain the execution steps of Hypothetical Processor for the given scenario.",
+          "displayMath": null,
+          "marks": "4.5",
+          "clo": "CLO-2 Level-4",
+          "hasFigure": true,
+          "figureDescription": "Tables showing Memory and CPU Register contents."
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Compare Instruction cycle without and with interrupt.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO-2 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Differentiate Register, Cache, and Main Memory based on their Performance, roles and working principles.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-2 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

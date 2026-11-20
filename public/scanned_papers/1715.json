@@ -1,0 +1,52 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": null,
+    "examTitle": "Class Test (1) Examination: Fall-2026",
+    "courseCode": "CIS 132",
+    "courseTitle": "Algorithms",
+    "sectionsAndTeachers": null,
+    "time": "30 Minutes",
+    "marks": "15",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "What is algorithm? Discuss the types of algorithms with examples.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Calculate the time complexity of the following code:\ni = 1\nwhile (i < n) :\n    i /= 2\n    printf(\"Hello\")",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Calculate the time complexity of the pseudocode below using the recursive tree method.\nfib(n) {\n    if n==0;\n        return 0;\n    else if n==1;\n        return 1;\n    else\n        return fib(n-1) + fib(n-2);\n}",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

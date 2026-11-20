@@ -1,0 +1,112 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Agriculture Sciences",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Final Examination- Summer 2026",
+    "courseCode": "0817-2105",
+    "courseTitle": "Fundamentals of Plant Pathology",
+    "sectionsAndTeachers": "Section:252(A, B & C), Course Teacher: DMA and SI",
+    "time": "2 Hrs",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": "Split answering is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Mention the causal organism/pathogens of the following plant diseases (any eight): Anthracnose of mango, Blast of rice, Bacterial wilt of brinjal, Bipolaris leaf blight of wheat, Crown gall of wheat, Dodder, Fruit rot of jackfruit, Late blight of potato, Root knot nematode, Rust of wheat, Tobacco Mosaic Virus disease and Tomato Yellow Leaf Curl Virus disease.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "PLO1 CLO1-3 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "What do you mean by imperfect fungi? State the major characteristics of Deuteromycotina fungi.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO2 CLO1 C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Draw and label the life-cycle of Ascomycotina fungi.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO2 CLO1 C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "What do you mean by Club fungi? State the major characteristics of Basidiomycotina fungi.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO4 CLO2 C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Draw and label the life-cycle of Puccinia graminis tritici.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO4 CLO2 C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Classify Bacteria on the basis of disease development with appropriate example.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "PLO4 CLO2 C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Draw and label the female forms of plant-parasitic nematodes.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "PLO4 CLO2 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Define virus and Persistent virus. What are the key properties of plant viruses?",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "PLO1 CLO2 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "State the Persistent and Non persistent types of plant viruses.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "PLO5 CLO2 C4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

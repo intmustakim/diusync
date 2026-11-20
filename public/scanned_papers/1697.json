@@ -1,0 +1,82 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": "Department of CIS",
+    "examTitle": "Quiz 1",
+    "courseCode": "ECO314",
+    "courseTitle": "Economics",
+    "sectionsAndTeachers": null,
+    "time": "30 minutes",
+    "marks": "15",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Differentiate between microeconomics and macroeconomics based on their primary variables of study and scope of analysis.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Analyze the statements below and categorize each as either positive or normative economics, justifying your answer:\n- \"An increase in the minimum wage causes a 2% rise in youth unemployment.\"\n- \"The government ought to provide free healthcare to all low-income households.\"",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Differentiate between points that lie inside, on, and outside a Production Possibility Curve in terms of resource utilization and efficiency.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Differentiate between points that lie inside, on, and outside a Production Possibility Curve in terms of resource utilization and efficiency.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Classify each of the following statements as either positive or normative, and briefly justify your reasoning:\n- \"Increasing the national minimum wage to $15 per hour will increase the unemployment rate among low-skilled workers by 3%.\"\n- \"The government ought to increase the minimum wage because no full-time worker should live in poverty.\"",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Explain the four factors of production used in an economy, and state the specific economic return (income) earned by each factor.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

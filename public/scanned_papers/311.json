@@ -1,0 +1,52 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": null,
+    "examTitle": "Quiz-01",
+    "courseCode": "GE235",
+    "courseTitle": "Principles of Accounting, Business & Economics",
+    "sectionsAndTeachers": null,
+    "time": null,
+    "marks": null,
+    "answerAll": null,
+    "instructions": "Mr. Ron Weasley started Weasley Consulting on January 1, 2026. The following transactions occurred during January 2026"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "1. The owner invested Tk. 1,10,000 cash in the business.\n2. Purchased office supplies for Tk. 18,000 on account.\n3. Purchased equipment for Tk. 90,000, paying Tk. 35,000 in cash and the remaining balance on account.\n4. Borrowed Tk. 60,000 from the bank by signing a note payable.\n5. Performed services worth Tk. 1,05,000: received Tk. 70,000 cash and billed the customer for the remainder.\n6. Paid Tk. 22,000 for employee salaries and Tk. 6,000 for utilities (paid in cash).\n7. Paid Tk. 8,000 toward the amount owed for supplies purchased in Transaction (2).\n8. The owner withdrew Tk. 9,000 cash for personal use.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Instructions",
+          "subNum": "a",
+          "text": "Identify the effects of the transactions on the accounting equation in tabular form.",
+          "displayMath": null,
+          "marks": "9",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Instructions",
+          "subNum": "b",
+          "text": "Prepare an Income Statement and Owners equity statement for the month of January.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

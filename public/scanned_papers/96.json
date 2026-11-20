@@ -1,0 +1,107 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Midterm Examination, Summer-2026",
+    "courseCode": "0714-311",
+    "courseTitle": "Communication Engineering",
+    "sectionsAndTeachers": "Section: A,B,C,D,E; Level-Term: L3-T1; Teacher's Initial: FHT, AB",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": "Answer all Questions",
+    "instructions": "[The second right most column indicates the course outcomes with respective Bloom's level and right most column indicates the allocated marks]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1",
+          "subNum": "a",
+          "text": "Describe a general communication system with a neat block diagram. Explain the function of each block in detail.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-1 C(2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1",
+          "subNum": "b",
+          "text": "Discuss the major challenges faced in communication systems.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO-1 C(2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "a",
+          "text": "State Shannon's channel theorem in a noisy channel.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CO-1 C(1)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "b",
+          "text": "A receiver front-end consists of two cascaded amplifiers, amplifier 1 (A1) and Amplifier 2 (A2). The input signal power fed into the first stage is $5\\mu W$ and the accompanying input noise power from the source antenna is $40nW$. Amplifier 1 is an ideal amplifier which is placed first with a power gain of $13dB$ and Amplifier 2 is a non-ideal amplifier with a power gain of $20dB$ and an internal noise power of $360nW$ (referred to its own input). Determine the following: (i) Input and Output SNR of each amplifier (ii) Noise factor and noise figure of each amplifier.",
+          "displayMath": null,
+          "marks": "2.5+2.5",
+          "clo": "CO-1 C(3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": "a",
+          "text": "A baseband message signal is given by $m(t) = \\cos 50\\omega_m t$ and the radio-frequency carrier signal is given by $c(t) = \\cos 1000\\omega_c t$, where $\\omega_c > \\omega_m$. (i) Using a multiplier modulator, derive the mathematical expression for the generated DSB-SC signal, $s(t)$. Sketch the frequency spectrum of (ii) The generated DSB-SC signal, highlighting USB and LSB.",
+          "displayMath": null,
+          "marks": "3+3",
+          "clo": "CO-2 C(3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": "b",
+          "text": "Further, using a coherent demodulator, derive the expression for the recovered signal and explain the demodulation process. Also sketch the frequency spectrum of (i) combined signal before it passes through the appropriate filter (ii) the final spectrum after filtering.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO-2 C(3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4",
+          "subNum": null,
+          "text": "Explain the working of a non-linear DSB-SC modulator operating as a single balanced modulator. Derive the output expression and illustrate the frequency spectrum of the generated DSB-SC wave with suitable diagrams. Also state why the modulator is referred to as a single balanced modulator.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-2 C(3)",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "Q5",
+          "subNum": null,
+          "text": "Sketch the AM signal $[A+m(t)]\\cos(\\omega_c t)$ for the periodic triangular modulating signal $m(t)$ shown in the Fig.1, corresponding to the following modulation indices: (i) $\\mu=0.5$ (ii) $\\mu=1$",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-2 C(3)",
+          "hasFigure": true,
+          "figureDescription": "A triangular waveform $m(t)$ oscillating between $10$ and $-10$ with a period indicated by $10^{-3}$."
+        }
+      ]
+    }
+  ]
+}

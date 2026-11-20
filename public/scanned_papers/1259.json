@@ -1,0 +1,167 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Summer 2026",
+    "courseCode": "SE 532",
+    "courseTitle": "Introduction to Robotics",
+    "sectionsAndTeachers": "Sections & Teachers: 42 (All)",
+    "time": "1 Hour 30 Mins",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "A company has developed an automated machine that can pick products from a conveyor belt and place them into boxes. The machine uses sensors to detect the position of products, makes decisions based on the sensor data, and adjusts its movements accordingly.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a(i)",
+          "text": "Based on the characteristics of robots, express whether this machine can be considered a robot. Justify your answer with appropriate reasoning.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a(ii)",
+          "text": "Discuss two advantages and two limitations of using such robotic systems in industrial applications.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "An autonomous rescue robot is sent to a disaster area where it detects two situations simultaneously: a trapped person requiring immediate assistance and an instruction from its operator to return to the base for maintenance due to a low battery level. According to the Three Laws of Robotics proposed by Isaac Asimov, discuss what action the robot should take. Explain your answer by identifying the relevant laws and their priority.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "A startup company is developing an autonomous delivery robot that will operate on a university campus. The robot must detect obstacles while navigating through both indoor and outdoor environments. The engineering team has several sensor options available, including ultrasonic sensors, infrared sensors, and LiDAR sensors. Answer questions a) and b) using this information.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "i",
+          "text": "Express the Economic factors and Environmental factors needed to be considered while choosing sensors for this device.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "ii",
+          "text": "Show the detail working principle of Ultrasonic sensor and Infrared sensor.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "A DC motor in a robot is equipped with an encoder that produces 20 pulses per revolution. In 1 second, the encoder produces 100 pulses.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b(i)",
+          "text": "Calculate the RPM (revolutions per minute) of the motor.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b(ii)",
+          "text": "If the wheel diameter is 8 cm, calculate the linear velocity of the robot in m/s.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "c",
+          "subNum": null,
+          "text": "A robotics engineer claims that an autonomous mobile robot can operate effectively using only exteroceptive sensors. Do you agree with this statement? Justify your answer by exploring the roles of both exteroceptive and proprioceptive sensors and provide examples of situations where each type is necessary.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "d",
+          "subNum": null,
+          "text": "A mobile delivery robot is designed to operate in outdoor environments. To ensure safe operation, it uses an ultrasonic sensor to detect obstacles and a rain sensor to detect rainfall.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "d",
+          "subNum": "i",
+          "text": "Construct the Arduino circuit diagram showing the connection of the ultrasonic sensor and rain sensor.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "d",
+          "subNum": "ii",
+          "text": "Generate an Arduino program that performs the following operations: If an obstacle is detected within 20 cm, display \"Obstacle Ahead - Stop Robot.\" If rain is detected, display \"Rain Detected - Return to Shelter.\" If no obstacle and no rain are detected, display \"Environment Safe - Continue Operation.\"",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

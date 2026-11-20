@@ -1,0 +1,82 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Department of Computing and Information System (CIS)",
+    "department": "Department of Computing and Information System (CIS)",
+    "examTitle": "Class Test-1, Summer 2025",
+    "courseCode": "CIS221",
+    "courseTitle": "Information System Engineering",
+    "sectionsAndTeachers": "Time: 35 Minutes",
+    "time": "35 Minutes",
+    "marks": "15",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "The figures in the right margin indicate the full marks."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "A retail store manager is responsible for overseeing daily operations, ensuring customer satisfaction, and maintaining inventory levels. They need to track product availability, monitor staff schedules, and ensure that sales targets are achieved. Additionally, they must analyze sales data, identify underperforming products, and implement cost-effective marketing strategies to boost revenue. The store must also comply with consumer protection regulations and submit reports on financial performance and workplace safety. Based on the scenario, explain how each type of information helps in making better decisions.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "A software company is hired to develop a library management system for a university. The client provides all the requirements at the beginning of the project and insists that no changes will be made once the development begins. The development team completes each phase—requirement gathering, system design, implementation, testing, deployment, and maintenance—one after another in a linear sequence. The team only moves to the next phase after the previous phase is fully completed and approved by the client. There is no overlap between phases, and feedback is not considered until the final product is delivered. Based on the scenario, which System Development Life Cycle (SDLC) model is being followed? Justify your answer.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Explain different types of systems with examples.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 3,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Draw a Use Case Diagram for \"Online Food Ordering System\".",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "A Hospital Management System is being developed. Patients can register and log in to the system, search for doctors by specialty, book appointments, and receive confirmation. Doctors can view their schedules and update appointment status. The system stores patient details, doctor information, and appointment records. Based on the scenario, draw DFD (Level 0 & 1) for the above system.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

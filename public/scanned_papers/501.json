@@ -1,0 +1,167 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Summer 2025",
+    "courseCode": "SE131",
+    "courseTitle": "Data Structure",
+    "sectionsAndTeachers": "Level: 2, Term: 1, Sections & Teachers: A(A), DMA(B,C,D), RJM(E,F), MHS(G), MBH(H,I), MRD(J,K,O), SAN(L), AAS(M,N), AF(P)",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "At the end of the year, the University Archives began sorting through digital records labeled by letters for easy access. The archivist, Ms. Z, followed a strict rule: \"Labels that come earlier in the alphabet go to the left, and those that come later go to the right.\" The order of received record labels is: M, G, T, D, J, P, W, B, F, H, K, N, R, U, X\n\nI. Construct the BST by inserting the book IDs in the given order.\nII. Draw the BST after deleting node T.\nIII. Insert L and V into the BST. Sketch the updated tree.\nIV. Construct the preorder and postorder traversal sequences.\nV. Map the type of binary trees formed in part IV (binary tree, full binary tree, complete binary tree, etc.), with a short justification.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CLO-4 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "In Metro Health Complex, the Emergency Ward (EW) connects directly to the Radiology Unit (RU). Adjacent to the Radiology Unit is the Pharmacy (PH), which also has paths leading to the Cardiology Department (CD) and RU. The Hospital Garden (HG) lies near the Cardiology Department and is accessible directly from both CD and PH, and it's a peaceful area where patients and visitors often rest. The Emergency Ward (EW) also has another path leading directly to the Operation Theater (OT), which in turn is connected to the Cafeteria (CA). Additionally, the Emergency Ward (EW) has a direct path to the Cafeteria (CA) as well. All these facilities are connected by two-way pathways, allowing easy movement throughout the hospital.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO-4 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Draw the unweighted, undirected graph of Metro Health Complex based on the above description.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-4 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Show the Adjacency List representation of the graph.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-4 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Using the BFS search algorithm that finds the shortest path, starting from EW, illustrate the traversal order and trace the path to reach CA from EW.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-4 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "During course registration, each student is placed in a Priority Queue. The priority is calculated using: $priority(x) = N - indexOf(x)$ Where, $N = $ total number of students in the list. The list of students is: [S1, S2, S3, S4, S5]. Assume the Priority Queue can hold a maximum of 6 students.\ni. Insert all students into the Priority Queue based on their calculated priorities. Sketch the queue.\nii. Perform delete operations for the first two students. Show the updated queue.\niii. Insert two new students S6 and S7 with priorities 3 and 4. Draw the final state of the queue. Is insertion still possible?\niv. Show the sequence of deletions if all students are removed one by one.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Illustrate a Circular Queue and a Double-Ended Queue with relevant examples.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "Construct the main part of the code for Queue operations (Insertion, Deletion) with handling of Overflow and Underflow situations. (no need to write the full code).",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "The DIU Research Office is maintaining collaborations in a linked list system. Each collaboration has a unique ID. Currently stored collaborations are: C201, C202, C203, C204. The available memory cells are: 7001, 7002, 7003, 7004, 7005, 7006",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Construct a doubly linked list with the collaborations. Sketch with next and prev pointers.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Insert new collaborations into the list as follows:\nI. C205 at the beginning\nII. C206 at the 3rd position\nIII. C207 at the end\nSketch the updated doubly linked list from question number a",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "c",
+          "text": "Convert the updated doubly linked list into a circular linked list with sentinel value.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "d",
+          "text": "Transform the circular linked list, that was drawn in question number d, into a circular linked list with flag. Insert C208 at the 2nd position. Sketch the updated circular list.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "e",
+          "text": "Construct a sudo code/main part of the code to construct and traverse the linked list exactly once, starting from head. (no need to write the full code)",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

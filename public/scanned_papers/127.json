@@ -1,0 +1,72 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Final Examination, Spring - 2026",
+    "courseCode": "EEE-0714-217",
+    "courseTitle": "Continuous Signals & Linear Systems",
+    "sectionsAndTeachers": "Section: A, B, C, D | Level-Term: L2-T1 | Teacher's Initial: MFI",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer all the following Questions",
+    "instructions": "The second right most column indicates the course outcomes with respective Bloom's level and right most column indicates the allocated marks"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1",
+          "subNum": null,
+          "text": "Find the Laplace transform $X(s)$ and sketch the pole-zero plot with the ROC for the signal $x(t) = e^{2t}u(-t) + e^{-3t}u(t)$.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CO-2 C(4)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": null,
+          "text": "Consider the RC circuit shown in Fig. 1. The switch is closed at $t = 0$. Assume that there is an initial voltage on the capacitor and $v_c(0^-) = v_0$. Using the transform network technique, Find the current $i(t)$ and the voltage across the capacitor $v_c(t)$.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CO-2 C(4)",
+          "hasFigure": true,
+          "figureDescription": "RC circuit diagram with a voltage source $v$, a switch at $t=0$, a resistor $R$, and a capacitor $C$ with voltage $v_c(t)$."
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": null,
+          "text": "Consider the periodic square wave $x(t)$ shown in Fig. 2. Determine the complex exponential Fourier series and the trigonometric Fourier series of $x(t)$.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CO-2 C(4)",
+          "hasFigure": true,
+          "figureDescription": "Periodic square wave plot with amplitude $A$ and period defined by intervals $-2T_0, -T_0, 0, T_0, 2T_0$."
+        },
+        {
+          "mainNum": "Q4",
+          "subNum": null,
+          "text": "Consider a continuous-time LTI system described by $\\frac{dy(t)}{dt} + 2y(t) = x(t) + \\frac{dx(t)}{dt}$. Using the Fourier transform, find the output $y(t)$ to each of the input signals: (i) $x(t) = e^{-t}u(t)$ (ii) $x(t) = u(t)$.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CO-2 C(4)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q5",
+          "subNum": null,
+          "text": "Derive state variable matrices for the continuous time LTI system given in Fig. 3.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CO-2 C(4)",
+          "hasFigure": true,
+          "figureDescription": "Continuous time LTI system circuit diagram with input $x(t)$, resistors $R_1, R_2$, inductor $L$, and capacitor $C$."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Examination, Summer 2026",
+    "courseCode": "CSE112",
+    "courseTitle": "Computer Fundamentals",
+    "sectionsAndTeachers": "Level: 1 Term: 1 Batch: 72",
+    "time": "02:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "A travel agency wants to create a system to decide which Cox's Bazar tour package a customer can book. First, the system checks the customer's tour budget. \n• If the budget is 20,000 taka or more, then it checks the number of vacation days. \n• If the customer has 3 days or more, the system books the Ocean Escape package. \n• If the customer has less than 3 days, the system books the Beach Break package. \n• If the budget is less than 20,000 taka, the system displays \"Insufficient budget.\" \nFinally, the system displays the selected tour package or the message \"Insufficient budget.\" Now draw a flowchart for the above problem.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "A customer wants to choose the best Internet Service Provider (ISP) based on download speed. The system takes the download speed (in Mbps) offered by three different ISPs and determines which ISP provides the highest download speed. Finally, the system displays the name of the ISP with the highest download speed. Write an algorithm for the above problem.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "During the FIFA World Cup 2026, a journalist uses the official tournament portal to access match schedules, team information, and confidential media documents. An unauthorized person gains access to the journalist's account and views the confidential documents without permission. Later, a cyberattack causes the tournament portal to become inaccessible for several hours, preventing journalists from accessing important tournament information. Which parts of the CIA Triad are affected in this scenario? Identify the affected parts and justify your answer with proper reasoning.",
+          "displayMath": null,
+          "marks": "2+3",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Scenario 1: Minutes before the 2026 World Cup Final kicks off, millions of fake requests are sent to FIFA's official live-streaming website. The servers become overloaded, preventing genuine fans from watching the match online. \nScenario 2: Before the 2026 FIFA World Cup Final, Rafin receives an email claiming to be from the \"Official FIFA Ticket Office.\" The email says he has won two VIP tickets and asks him to log in using his FIFA account to claim them. After entering his username and password, he realizes the website was fake. \nScenario 3: A fan downloads a free \"World Cup 2026 Match Predictor\" application from an unknown website. After installing it, many of his files become damaged, and when he shares the application with friends, their computers experience the same problem. \ni. For each scenario, identify the type of network attack and justify your answer. \nii. Mention and briefly explain two best practices for ensuring safe digital interactions.",
+          "displayMath": null,
+          "marks": "3+2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "A large company stores its confidential employee and customer information on a cloud system. The company wants exclusive access to its cloud environment and needs to customize security settings according to its internal policies. It also wants its computing resources to be isolated from other organizations. Although this system provides greater control and privacy, the company has to bear the cost of dedicated infrastructure and maintenance. Based on the scenario, identify the type of cloud deployment model being used. Write characteristics and limitations of that model.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Write down 5 differences among LAN, MAN and WAN.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "A smart agricultural research facility uses different sensors to monitor its operations. During a dry season, the automated irrigation system checks the moisture level of the soil before deciding whether to supply additional water to the crops. At the same facility, a temperature-controlled storage room suddenly produces smoke and an unusual increase in heat. The monitoring system immediately sends an alert to the facility manager. Identify the appropriate sensor for each of the two situations and justify your answers based on how each sensor works and what it detects.",
+          "displayMath": null,
+          "marks": "2+3",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "A football club analyzes data from its previous matches and fan activities to improve its performance and decision-making: \nA: The club analyzes match data to determine why its performance dropped in several away matches. \nB: Based on player performance and upcoming opponents, the club's analytics system recommends which players should start in the next match. \nDetermine the type of analytics represented by each situation (A, B) and justify your answers with appropriate reasoning.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

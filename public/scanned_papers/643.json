@@ -1,0 +1,152 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Nutrition and Food Engineering",
+    "examTitle": "Final Examination Spring 2025",
+    "courseCode": "0711-1101",
+    "courseTitle": "Introduction to Food Science and Technology",
+    "sectionsAndTeachers": "Level and Term: L-1, T-1 Section: 251 All Course Teacher Initials: DBH/MHR/DSA/JR/DAI",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": "Splitting any answer is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Briefly describe the role of microorganism in food.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2,PLO1,C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Outline six common bacterial groups in food with example.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2,PLO1,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Define fermentation with example of fermented foods.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2,PLO1,C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Discuss about different types of pasteurization.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3,PLO1,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Boradly classify the methods of drying.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3,PLO1,C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Define drying and dehydration.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO3,PLO1,C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Outline the health benefits of milk.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO3,PLO1,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Explain the composition of egg and egg shell",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO3,PLO1,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "List the sources of oil and fat with examples.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO3,PLO1,C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Indentify nutritive value of legumes.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO3,PLO1,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "List out food hazard with example based on their catagories.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO4,PLO1,C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Show the functions of food additives.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO4,PLO1,C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "c",
+          "text": "Define food law and food additives.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO4,PLO1,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

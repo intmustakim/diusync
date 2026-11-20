@@ -1,0 +1,110 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science and Engineering",
+    "examTitle": "Final Examination, Semester: Spring - 2022",
+    "courseCode": "CSE 131 (DAY)",
+    "courseTitle": "Discrete Mathematics",
+    "sectionsAndTeachers": "Section: All, Course Teachers: All",
+    "time": "2 hours",
+    "marks": "40",
+    "answerAll": "[Answer all of the following questions. You must answer parts of a question sequentially.",
+    "instructions": "The figure in the square brace at the right side of a question indicates the marks allocated to the questions. The symbols and notations used to carry their usual meanings.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Six friends want to make their houses in such a way that they each can directly go from their house to each of their friends' houses. They also want to make sure that while making their houses there exists a special path among their houses such that if they start travelling from one house, they can return to the same house travelling every path correspondence to their every house only once. Can you help them to solve their problem? If yes, draw a graph as a solution and if not, explain why?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Construct a formula to calculate how many complete cycles are possible from a $K_n$ if $K_3$ has only one complete cycle?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Apply the Dijkstra algorithm to find the shortest path from $a$ to $i$ from the following graph.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "A weighted undirected graph with vertices a, b, c, d, e, f, g, h, i and various edge weights.",
+          "figureUrl": "/figures/1094/q2a.svg"
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Prove the Handshaking theorem for the graph represented by the following adjacency matrix.",
+          "displayMath": "\\begin{matrix} & a & b & c & d \\\\ a & [0 & 2 & 3 & 0] \\\\ b & [1 & 2 & 2 & 1] \\\\ c & [2 & 1 & 1 & 0] \\\\ d & [1 & 0 & 0 & 2] \\end{matrix}",
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Apply Prim's algorithm on the following graph to prepare a minimum spanning tree.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "A weighted undirected graph with vertices a, b, c, d, e, f, g, h, i and various edge weights (same graph as 2.a).",
+          "figureUrl": "/figures/1094/q3a.svg"
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Prove whether the following graphs are isomorphic?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "Two complex graphs, one labeled with numbers 1-10 and the other with letters A-J (Petersen graph variants).",
+          "figureUrl": "/figures/1094/q3b.svg"
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Identify the properties of the following relations:\ni) $R_1 = \\{(1,2), (2,1), (2,3), (3,1), (3,4), (4,1), (4,3)\\}$\nii) $R_2 = \\{(1,1), (1,4), (2,1), (2,3), (3,1), (3,2), (3,4), (4,4)\\}$",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Identify the transitive closures of the given relation.\n$R = \\{(1,2), (2,1), (2,3), (3,4), (4,2)\\}$",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

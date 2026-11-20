@@ -1,0 +1,72 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": "Department of Accounting",
+    "examTitle": "Midterm Exam, Spring 2026",
+    "courseCode": "0413-101",
+    "courseTitle": "Introduction to Business",
+    "sectionsAndTeachers": "Semester: Spring 2026, Section: 5A, Teachers' Initial: YA",
+    "time": "1 Hour 30 Minutes",
+    "marks": "25",
+    "answerAll": "Answer all of the following questions",
+    "instructions": "[NB: All questions of this part carry equal marks. Answer all of the following questions, practical and appropriate examples will carry extra marks]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Explain business and its four essential elements. Illustrate how business activities contribute to the standard of living of a country.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-1, Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "A newly established company is struggling to survive in a competitive market while also trying to expand and maintain ethical standards. Apply the four objectives of business survival, profit, growth, and social responsibility to explain how the company should balance its priorities.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2, Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "The central bank reduces interest rates during economic slowdown. Apply the concept of monetary policy to explain its impact on businesses.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2, Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "A partnership firm faces internal conflict because one partner makes a risky investment decision without consulting others, resulting in financial loss. Analyze the liability and management challenges in this form of business ownership.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3, Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "Two competing pharmaceutical companies combine to increase market share and reduce competition in the same industry. Analyze the type of merger involved and its possible impact on competition.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3, Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

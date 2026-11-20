@@ -1,0 +1,97 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Midterm Examination, Spring 2026",
+    "courseCode": "CSE112",
+    "courseTitle": "Computer Fundamentals",
+    "sectionsAndTeachers": "Level: 1 Term: 1 Batch: 71",
+    "time": "01:30 Hrs",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "A student is working on a computer lab assignment using a desktop computer. While writing and running the program, the program instructions, variables, and intermediate calculation results are stored in a fast memory so the CPU can access them quickly. However, when the student saves the completed assignment and shuts down the computer, the data is stored in another type of memory that keeps the information safe even when the power is turned off. In the above scenario, identify: i) Identify the appropriate storage device that is used to hold running programs and intermediate results. ii) Identify the appropriate storage device that retains a saved assignment even after the power is turned off.",
+          "displayMath": null,
+          "marks": "1+1",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Simplify the following function: $(A+C)(AD+AD')+AC+C$",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Build the circuit diagram of the following function using NAND gate(s) only: $F(A,B,C) = AB' + BC'$. You cannot simplify the function. Just implement whatever is given in the question.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "During Eid shopping, a family purchases several items: \n• New clothes cost $(214)_8$ taka in total.\n• Shoes cost $(145.6)_8$ taka in total.\n• Eid gifts cost $(132)_8$ taka in total.\nBefore shopping, the family had $(13210)_8$ taka saved. How much money will remain after all Eid shopping expenses? Show your final answer in decimal (base 10).",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Explain how ethical guidelines and best practices can be applied to mitigate risks in AI systems.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "A university student is preparing a research report and a seminar presentation on \"Climate Change and Its Global Impact.\" Initially, the student writes the report individually using Microsoft Word, taking advantage of its advanced formatting tools, citation management, and offline access. Later, when collaboration with group members becomes necessary, the team shifts the document to Google Docs to enable real-time editing, commenting, and instant sharing. At the same time, the student prepares a presentation using Microsoft PowerPoint. To enhance visual quality, the student generates custom images using AI tools such as Grok. However, unclear prompts produce inaccurate images. The student then learns to write clear and structured prompts, understanding the importance of prompt engineering in generating relevant AI content. i) Compare Microsoft Word and Google Docs based on the scenario. Give one difference. ii) Explain the importance of prompt engineering in the modern era.",
+          "displayMath": null,
+          "marks": "1+3=4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "A company is building a smart vacuum cleaner that can clean rooms automatically. At first, the engineers test the vacuum cleaner in a small training room where the layout of the room is already known. They know where the walls are, what happens when the vacuum moves left or right, and how much reward is given for cleaning a dirty area. Later, the vacuum cleaner is used in real homes, where the layout is unknown. The vacuum cleaner must learn by moving around, hitting obstacles, and receiving feedback without knowing the rules of the environment beforehand. To train the vacuum cleaner, the engineers use reinforcement learning algorithms. i) Classify the main types of machine learning? ii) Identify the suitable type of reinforcement learning that should be applied when the room layout and rules are already known. Choose and name one suitable algorithm for this situation. iii) Identify the suitable type of reinforcement learning that should be applied when the vacuum cleaner learns only from experience in unknown real homes. Choose and name one appropriate algorithm.",
+          "displayMath": null,
+          "marks": "1+2+2=5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

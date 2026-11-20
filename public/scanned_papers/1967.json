@@ -1,0 +1,105 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Fall 2026",
+    "courseCode": "CS422",
+    "courseTitle": "Digital Forensics",
+    "sectionsAndTeachers": "Sections & Teachers: A (AH), B & C (THZ)",
+    "time": "1 Hour 30 Mins",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "text": "During an investigation into suspected data theft, a Windows computer and the suspect's personal USB drive (formatted FAT32) are seized. The USB drive appears empty, although investigators believe it previously held documents relevant to the case. The suspect may have deleted the files or used anti-forensic techniques on Windows to hide or destroy evidence. As the investigator, you must preserve the seized media, examine the USB file system and recover deleted files where possible.",
+          "subQuestions": [
+            {
+              "subNum": "a",
+              "text": "Define the following terms: Write Blocker, Hashing, File Carving, Metadata.",
+              "marks": "2",
+              "clo": "CLO1-Level-1"
+            },
+            {
+              "subNum": "b",
+              "text": "Explain what happens to a FAT32 directory entry and its data clusters when a file is deleted, and why recovery of the file is often possible.",
+              "marks": "2",
+              "clo": "CLO1-Level-2"
+            },
+            {
+              "subNum": "c",
+              "text": "Identify anti-forensic techniques the suspect is likely to have used in this case and explain how an investigator can defeat each of them on Windows.",
+              "marks": "4",
+              "clo": "CLO1-Level-3"
+            }
+          ]
+        },
+        {
+          "mainNum": "2",
+          "text": "The DIU Photography Club website runs on a Linux web server in the university's DMZ. One morning, students find the homepage replaced with an offensive message. The server's access log contains the following entries:\n\n| Time (UTC) | Request | Status |\n| :--- | :--- | :--- |\n| 02:10:05 | GET /robots.txt | 200 |\n| 02:10:12-10:40 | Requests to /admin/, /backup/, /.git/ and other paths (40 requests) | 404 |\n| 02:11:02 | GET /event?id=7' | 500 |\n| 02:11:05 | GET /event?id=7 UNION SELECT username,password FROM users | 200 (unusually large) |\n| 02:13:30 | POST /admin/login (club admin account) | 200 |\n| 02:14:10 | POST /admin/homepage/edit | 200 |\n\nFurther investigation shows that the compromised server made an unusual outbound connection to an unknown external IP address, and firewall logs show connection attempts from it to another internal university computer. The IT volunteer proposes restoring the homepage from backup and rebooting the server immediately.",
+          "subQuestions": [
+            {
+              "subNum": "a",
+              "text": "From the log entries, name the web attack used to steal the credentials.",
+              "marks": "1",
+              "clo": "CLO2-Level-1"
+            },
+            {
+              "subNum": "b",
+              "text": "As the forensic investigator, choose a suitable data acquisition method for this Linux server and state how you will maintain the chain of custody for the collected evidence.",
+              "marks": "2",
+              "clo": "CLO2-Level-2"
+            },
+            {
+              "subNum": "c",
+              "text": "Explain your web incident investigation workflow (triage, preserve, scope, timeline, hunt, and report) by briefly explaining what you would do at each step in this case. Explain in one line why the server should not be rebooted immediately.",
+              "marks": "5",
+              "clo": "CLO2-Level-4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "text": "DIU Finance Department uses a cloud-hosted payment system connected to a MySQL database. A finance officer reports that payment records were altered after an email from a known supplier requested a change to its bank account details. The email looks legitimate, but the Reply-To address differs slightly from the supplier's address. The cloud provider's audit logs also show unusual activity around the same time.\n\nEmail Sample:\nFrom: accounts@supplier.com\nReply-To: accounts@supplier-payments.com\nReturn-Path: bounce@supplier-payments.com\nReceived: from mail.supplier-payments.com (203.0.113.25)\nwith ESMTPS; 21 Oct 2026 09:42:10 +0600\nAuthentication-Results: spf=pass; dkim=pass; dmarc=pass\nSubject: Urgent: Updated Bank Account for Payment\n\nDear Finance Team,\nPlease update our bank account details before processing the pending payment. Kindly reply to this email for confirmation.\nRegards, Supplier Accounts Team",
+          "subQuestions": [
+            {
+              "subNum": "a",
+              "text": "Point out one suspicious indicator in the email sample.",
+              "marks": "1",
+              "clo": "CLO2-Level-1"
+            },
+            {
+              "subNum": "b",
+              "text": "Name two sources of database evidence that should be collected to investigate the altered payment records.",
+              "marks": "2",
+              "clo": "CLO2-Level-2"
+            },
+            {
+              "subNum": "c",
+              "text": "State three actions an investigator should take to preserve evidence from the cloud payment system.",
+              "marks": "3",
+              "clo": "CLO2-Level-3"
+            },
+            {
+              "subNum": "d",
+              "text": "Analyze why the email may still be fraudulent even though SPF, DKIM and DMARC pass, and briefly show how the email headers together with database and cloud logs can rebuild the sequence of events.",
+              "marks": "3",
+              "clo": "CLO3-Level-4"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

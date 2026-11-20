@@ -1,0 +1,117 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science and Engineering",
+    "examTitle": "Final Examination, Fall 2023",
+    "courseCode": "CSE112",
+    "courseTitle": "Computer Fundamentals",
+    "sectionsAndTeachers": "Level 1 Term 1, Batch: 65",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "The manufacturer has designed a logic circuit that is not cost-effective. To address this issue, we will derive the Boolean function represented by the circuit and then minimize the redundancy to simplify and to make it cost-effective.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "A logic circuit diagram consisting of AND and OR gates with inputs A, B, C, and 1."
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Using Boolean identities, reduce the given Boolean expression: $F (X, Y, Z) = X.Y + Y.Z + Y.Z + X.Y.Z$. Now, explain the comparison between the simplified and original expression.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "As a network engineer assigned to address a communication problem between two devices on a network, how would you leverage the OSI model to articulate the operational processes at both the sender and receiver ends?",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "What are the key advantages associated with Distributed Computing Systems, and how do these benefits contribute to the efficiency and performance of large-scale computing environments?",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "How do process management mechanisms contribute to the efficient operation of computer systems?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Suppose, you have been tasked with creating a basic calculator program capable of performing addition, subtraction, multiplication, and division based on user choice. Now design a clear and concise pseudo code and flowchart that represents how the program will work, including decision points and symbols for clarity and ease of use.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Imagine you are teaching a programming class to your juniors. How would you explain the concept of functions and variables, and how can they differentiate null and void?",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "In Bangladesh, a high school student becomes a victim of a cyberbullying attack through social media platforms, experiencing harassment and threats online. The incident is causing emotional distress and affecting the student's well-being. Given the scenario of a cyberbullying attack in Bangladesh, discuss the provisions of the Digital Security Act and how it addresses cyberbullying crimes. What legal actions can the victim take, and how does the Digital Security Act contribute to the prevention and prosecution of cyberbullying offenses in the country?",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Consider yourself a software developer who has recently created a new mobile application and designed a distinctive logo for its branding. i. Specify the type of Intellectual Property (IP) protection relevant to both the mobile application and the logo. ii. Explain the importance of fair use practices for developers and users in the mobile application ecosystem.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

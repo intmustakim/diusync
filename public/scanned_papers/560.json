@@ -1,0 +1,92 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science and Engineering",
+    "examTitle": "Midterm Examination, Summer-2025",
+    "courseCode": "MAT 102",
+    "courseTitle": "Mathematics II",
+    "sectionsAndTeachers": "Level: 01 Term: 02 Batch: 68",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": "Answer All Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Demonstrate the value of $\\int_{0}^{\\infty} 25 e^{-18x^2} x^{6-1} dx$.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Illustrate $\\beta-\\Gamma$ function to find the value of $\\int_{0}^{1} \\frac{x^{\\frac{2}{3}}}{\\sqrt{1-x^3}} dx$.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Extend the matrix A as the sum of a symmetric and a skew symmetric matrix. Where, $A = \\begin{pmatrix} 2 & 4 & -6 \\\\ 1 & 7 & 0 \\\\ 5 & -2 & 8 \\end{pmatrix}$.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Identify the value of $M_{xy}$ and $M_z$. Where, $M(x,y,z) = e^{xy} (\\cos z) - \\ln(xz)$.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Apply Euler's theorem for the function $u = \\cot^{-1} \\left( \\frac{\\sqrt{x}-\\sqrt{y}+\\sqrt{z}}{\\sqrt[5]{x^2}-\\sqrt[5]{y^2}+\\sqrt[5]{z^2}} \\right)$ to show that $x \\frac{\\partial u}{\\partial x} + y \\frac{\\partial u}{\\partial y} + z \\frac{\\partial u}{\\partial z} = -\\frac{1}{20} \\sin 2u$.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Construct the Matrix form of, $Z = 10Z_1 + (Z_2)^6 - 9Z_3$. where, $Z_1 = e^{4.5i}$, $Z_2 = (-4 + 7i)$ and $Z_3 = (3.6, 250^{\\circ})$.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Evaluate the total mass of a gas contained within a cuboidal chamber V, which is bounded by $(2 \\le x \\le e^2)$, $(-1 \\le y \\le 3)$, and $(1 \\le z \\le x^2)$. The density of the gas varies throughout the chamber and is described by the function, $V = \\iiint (\\frac{y^2z}{x}) dy dz dx$. Where, $(x, y, z)$ are the spatial coordinates inside the chamber.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

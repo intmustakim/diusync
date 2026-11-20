@@ -1,0 +1,127 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Midterm Examination, Summer 2026",
+    "courseCode": "PHY102",
+    "courseTitle": "Physics II",
+    "sectionsAndTeachers": "Level: 1 Term: 3 Batch: 70",
+    "time": "01:30 Hour",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Recall and explain the applications and limitations of Coulomb's law.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "List the physical significance of resistivity and electrical conductivity.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Define the Lorentz force and write its mathematical expression.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "In a laboratory experiment, a student increases the number of turns per unit length of a solenoid. Apply Ampere's law to analyze the magnetic field in the solenoid.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "A meter bridge is shown with a jockey and sliding contact. Using the diagram, explain the working principle and derive the balance condition of a meter bridge.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO2",
+          "hasFigure": true,
+          "figureDescription": "Circuit diagram of a meter bridge with resistors R and S, galvanometer G, and a meter scale."
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "A physics student is analyzing electric field lines passing through different surfaces placed in a uniform electric field in a laboratory experiment. The student observes that the number of field lines passing through the surface depends on its orientation and area. State Gauss's law and apply it to derive Coulomb's law in electrostatics.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "In a laboratory experiment, a circular coil of diameter $8 \\text{ } \\mu\\text{m}$ with 20 turns carries a current of $60 \\text{ mA}$. Determine the magnetic flux density at the center.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "ABC is an equilateral triangle of sides $3 \\text{ m}$ each. First $250 \\text{ C}$ charge is placed at point A. Then $-250 \\text{ C}$ charge is placed at point B. (i) What is the potential at C in the first case? (ii) What change of intensity at point C will take place before and after placing the charge at B, and verify the result mathematically.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "The area of each plate of a parallel plate capacitor is $0.06 \\text{ m}^2$. If the distance between the plates is $0.003 \\text{ m}$ and the potential difference is $80 \\text{ V}$, determine: (i) Capacitance of the capacitor (ii) Energy stored between the two plates.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "d",
+          "text": "A technician notices that a galvanometer is overheating because excessive current is flowing through it. To reduce the current through the galvanometer, a shunt resistor of $2 \\text{ } \\Omega$ is connected across a galvanometer of resistance $98 \\text{ } \\Omega$. If the current through the shunt resistor is $4.9 \\text{ A}$, compute the total current flowing through the circuit.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

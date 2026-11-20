@@ -1,0 +1,87 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination - Summer 2025",
+    "courseCode": "SE 121",
+    "courseTitle": "Structured Programming",
+    "sectionsAndTeachers": "Sections & Teachers: A - M (MAK, ZNM, MR, JIC, SCS, AHZ, KFH, AF)",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Examine any errors in the following codes and modify them with the necessary changes.\ni) #include<stdio.h>\nint main (){\nfloat height[100];\nfor(i=0; i<100; i++)\nscanf(\"%f\", height[i]);\n//printing first element\nprintf(\"%f\", height[1]);\n//printing last element\nprintf(\"%f\", height [100]);\nreturn 0;\n}\nii) #include <stdio.h>\nint main() {\nchar username[8];\nchar correctUser[] = \"admin\";\nprintf(\"Enter username: \");\nscanf(\"%c\", username);\nif (username == correctUser)\nprintf(\"Welcome, admin!\\n\");\nreturn 0;\n}",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "You are helping organize a running competition. Your task is to find the fastest completion time among all participants and the position of the participant who achieved it. If more than one participant has the same fastest time, display the position of the first one. Construct a C program that takes the number of participants and their completion times as input, and outputs the fastest time along with the position (1-indexed) of the participant.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Sample Input: Enter number of participants: 5, Enter time for Participant 1: 20, Enter time for Participant 2: 25, Enter time for Participant 3: 18, Enter time for Participant 4: 22, Enter time for Participant 5: 18. Sample Output: Fastest Time = 18, Position = 3"
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Suppose you are a junior developer in a new social media platform. The platform wants to automatically create usernames for users by combining their first and last names without spaces and making them lowercase. As a developer of the system, you have to write the code. Now, construct a C program that takes a first name and last name from the user and outputs a lowercase username.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Sample Input: First name: Nazmus, Last name: Sakib. Sample Output: Your username: nazmussakib"
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Identify the output of the following C codes and explain the reasoning behind your answer.\ni. #include <stdio.h>\nint tweak(int a) {\nif (a % 4 == 1 && a%5 != 0)\nreturn a * 2;\nelse if (a % 2 == 0)\nreturn a /= 2;\nelse return a - 1;\n}\nint main() {\nint i, result = 0;\nfor (i = 2; i <= 7; i++) {\nresult += tweak(i);\n}\nprintf(\"%d\\n\", result);\nreturn 0;\n}\nii. #include <stdio.h>\nint combine(int x, int y) {\nif (x == y)\nreturn x * y;\nelse if ((x + y) % 2 == 0)\nreturn x + y;\nelse\nreturn x - y;\n}\nint main() {\nint a = 6, b = 6, c = 3;\nprintf(\"R1 = %d\\n\", combine(a, b));\nprintf(\"R2 = %d\\n\", combine(a, c));\nprintf(\"R3 = %d\\n\", combine(c, b));\nreturn 0;\n}",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO-4 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Suppose you are developing a personalized learning assistant for a rural school where many students cannot afford printed multiplication charts. During math class, the teacher wants a quick way to show multiplication tables for any number so students can practice together. Now, analyze and simulate a function that generates and displays the multiplication table for the entered number.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Sample Input: Enter a number: 5. Sample Output: 5 x 1 = 5, 5 x 2 = 10, 5 x 3 = 15, ... 5 x 10 = 50"
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Suppose you are simulating a food delivery startup's order payment system. The system must validate whether a customer's payment is acceptable. The startup only allows orders to be placed if the customer has sufficient balance in his/her wallet and the total bill amount is at least 200 Tk. If the payment is valid, deduct the bill from the customer's wallet balance. Analyze the scenario & write the complete C program to implement this logic using a function.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Sample Inputs/Outputs provided for three scenarios: Successful payment, Insufficient balance, and Minimum order amount violation."
+        }
+      ]
+    }
+  ]
+}

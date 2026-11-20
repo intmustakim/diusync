@@ -1,0 +1,82 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Midterm Examination, Spring 2026",
+    "courseCode": "CSE226",
+    "courseTitle": "Numerical Methods",
+    "sectionsAndTeachers": "Level: 2 Term: 3, Batch: 66",
+    "time": "1:30 hrs.",
+    "marks": "25",
+    "answerAll": "Answer All Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Identify the number of significant digits of 10000, 12.000300, 0.00025, and 2.0005",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Explain $E_A$, $E_R$, and $E_P$ after finding the sum of $\\sqrt{11} + \\sqrt{21} + \\sqrt{31}$ correct to 5 significant digits.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Apply Bisection method to find a real root of $x^2 + 4 \\sin x = 0$ that lies on (-2,-1)",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Apply Newton-Raphson method to find a real root of $x^3 + x^2 - 1 = 0$ belonging in (0,1)",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "The population of a village in the last six censuses was recorded as follows: Determine the population for the year 1945",
+          "displayMath": "Year (x) | 1941 | 1951 | 1961 | 1971 | 1981 | 1991\nPopulation (y) | 2500 | 2800 | 3200 | 3700 | 4350 | 5225",
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "A polynomial passes through the given set of points, determine the polynomial.",
+          "displayMath": "x | 0 | 1 | 2 | 5\nf(x) | 2 | 3 | 12 | 147",
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

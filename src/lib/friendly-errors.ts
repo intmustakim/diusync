@@ -58,6 +58,12 @@ export function getFriendlyErrorMessage(
   if (lower.includes("auth/network-request-failed")) {
     return "Network connection problem. Please check your internet connection.";
   }
+  if (lower.includes("auth/internal-error")) {
+    return "Sign-in was interrupted. Please ensure popups and third-party cookies are allowed in your browser.";
+  }
+  if (lower.includes("auth/unauthorized-domain")) {
+    return "This domain is not authorized for authentication. Please access via an approved domain.";
+  }
   if (lower.includes("auth/api-key-not-valid") || lower.includes("invalid-api-key")) {
     return "Authentication is currently unavailable. Please contact the administrator.";
   }

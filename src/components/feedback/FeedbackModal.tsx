@@ -28,6 +28,7 @@ import { toast } from "sonner";
 import { dbWrite } from "@/lib/db";
 import type { Department } from "@/lib/departments";
 import type { FeedbackCategory, FeedbackRole } from "@/lib/types";
+import { SearchableDropdown } from "@/components/ui/SearchableDropdown";
 
 const CATEGORIES: { id: FeedbackCategory; label: string; icon: string }[] = [
   { id: "feature", label: "Feature Request", icon: "✨" },
@@ -127,10 +128,10 @@ export function FeedbackModal({
     <div className="space-y-5">
       {submitted ? (
         <div className="py-8 text-center space-y-4">
-          <div className="w-16 h-16 rounded-full bg-emerald-500/10 text-emerald-500 flex items-center justify-center mx-auto ring-8 ring-emerald-500/5 shadow-inner">
-            <CheckCircle2 className="h-8 w-8" />
+          <div className="w-16 h-16 rounded-[12px] bg-secondary text-foreground border border-border flex items-center justify-center mx-auto shadow-inner">
+            <CheckCircle2 className="h-8 w-8 text-emerald-500" />
           </div>
-          <h3 className="text-xl sm:text-2xl font-extrabold text-foreground tracking-tight">
+          <h3 className="font-display text-xl sm:text-2xl font-extrabold text-foreground tracking-tight">
             Feedback Received with Thanks!
           </h3>
           <p className="text-xs sm:text-sm text-muted-foreground max-w-md mx-auto leading-relaxed">
@@ -143,13 +144,13 @@ export function FeedbackModal({
                 setFormTitle("");
                 setFormMessage("");
               }}
-              className="px-4 py-2 rounded-xl border border-border bg-secondary text-xs font-semibold text-foreground hover:bg-secondary/80 transition-colors"
+              className="px-4 py-2 rounded-[8px] border border-border bg-secondary text-xs font-semibold text-foreground hover:bg-secondary/80 transition-colors"
             >
               Submit Another
             </button>
             <button
               onClick={resetForm}
-              className="px-5 py-2 rounded-xl bg-primary text-xs font-semibold text-primary-foreground hover:opacity-90 transition-opacity"
+              className="px-5 py-2 rounded-[8px] bg-foreground text-background text-xs font-semibold hover:opacity-90 transition-opacity"
             >
               Done
             </button>
@@ -158,8 +159,8 @@ export function FeedbackModal({
       ) : (
         <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
           {/* 1. Star Rating Picker */}
-          <div className="p-3.5 sm:p-4 rounded-2xl bg-secondary/50 border border-border/60 space-y-2.5">
-            <label className="block text-xs font-bold uppercase tracking-wider text-muted-foreground">
+          <div className="p-3.5 sm:p-4 rounded-[12px] bg-secondary border border-border space-y-2.5">
+            <label className="block text-xs font-mono uppercase tracking-wider text-muted-foreground">
               Rate your DIU Sync experience *
             </label>
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
@@ -171,21 +172,21 @@ export function FeedbackModal({
                     onMouseEnter={() => setHoverRating(star)}
                     onMouseLeave={() => setHoverRating(null)}
                     onClick={() => setFormRating(star)}
-                    className="p-1 rounded-lg hover:scale-125 transition-transform duration-150 focus:outline-none"
+                    className="p-1 rounded-[6px] hover:scale-125 transition-transform duration-150 focus:outline-none"
                     aria-label={`Rate ${star} star`}
                   >
                     <Star
                       className={`h-6 w-6 sm:h-7 sm:w-7 transition-colors ${
                         star <= activeRating
-                          ? "fill-amber-400 text-amber-400 drop-shadow-[0_0_8px_rgba(251,191,36,0.4)]"
-                          : "text-muted-foreground/30 hover:text-amber-400/50"
+                          ? "fill-foreground text-foreground"
+                          : "text-muted-foreground/30 hover:text-foreground/50"
                       }`}
                     />
                   </button>
                 ))}
               </div>
 
-              <div className="flex items-center gap-2 px-2.5 py-1 rounded-xl bg-card border border-border/60 text-xs font-bold text-foreground shadow-xs self-start sm:self-auto">
+              <div className="flex items-center gap-2 px-2.5 py-1 rounded-[8px] bg-card border border-border text-xs font-bold text-foreground shadow-xs self-start sm:self-auto">
                 <span className="text-base">{ratingDetails.emoji}</span>
                 <span>{ratingDetails.text}</span>
               </div>
@@ -194,7 +195,7 @@ export function FeedbackModal({
 
           {/* 2. Feedback Category Selector */}
           <div className="space-y-1.5">
-            <label className="block text-xs font-bold uppercase tracking-wider text-muted-foreground">
+            <label className="block text-xs font-mono uppercase tracking-wider text-muted-foreground">
               Category *
             </label>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
@@ -205,10 +206,10 @@ export function FeedbackModal({
                     key={cat.id}
                     type="button"
                     onClick={() => setFormCategory(cat.id)}
-                    className={`flex items-center gap-2 p-2.5 rounded-xl border text-xs font-semibold transition-all text-left ${
+                    className={`flex items-center gap-2 p-2.5 rounded-[8px] border text-xs font-semibold transition-all text-left ${
                       isSelected
-                        ? "bg-primary text-primary-foreground border-primary shadow-xs scale-[1.02]"
-                        : "bg-secondary/40 border-border/60 text-muted-foreground hover:text-foreground hover:bg-secondary"
+                        ? "bg-foreground text-background border-foreground shadow-xs"
+                        : "bg-secondary border-border text-muted-foreground hover:text-foreground hover:bg-secondary/80"
                     }`}
                   >
                     <span className="text-base">{cat.icon}</span>
@@ -222,7 +223,7 @@ export function FeedbackModal({
           {/* 3. User Identity Details */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
             <div className="space-y-1">
-              <label className="block text-xs font-bold uppercase tracking-wider text-muted-foreground">
+              <label className="block text-xs font-mono uppercase tracking-wider text-muted-foreground">
                 Your Full Name *
               </label>
               <input
@@ -231,30 +232,31 @@ export function FeedbackModal({
                 placeholder="e.g. Mustakim Rahman"
                 value={formName}
                 onChange={(e) => setFormName(e.target.value)}
-                className="w-full rounded-xl border border-border bg-background px-3 py-2 text-xs sm:text-sm focus:outline-none focus:ring-1 focus:ring-primary shadow-xs"
+                className="w-full rounded-[12px] border border-border bg-background px-3 py-2 text-xs sm:text-sm text-foreground focus:outline-none focus:border-foreground shadow-xs"
+              />
+            </div>
+
+            <div>
+              <SearchableDropdown
+                label="Department"
+                required
+                value={formDept}
+                onChange={setFormDept}
+                options={[
+                  ...departments.map((d) => ({
+                    value: d.shortName || d.id.toUpperCase(),
+                    label: `${d.shortName || d.id.toUpperCase()} — ${d.name}`,
+                  })),
+                  { value: "General", label: "Other / General" },
+                ]}
+                placeholder="Select Department"
+                searchPlaceholder="Search departments..."
+                triggerClassName="h-[42px] rounded-[12px] text-xs sm:text-sm"
               />
             </div>
 
             <div className="space-y-1">
-              <label className="block text-xs font-bold uppercase tracking-wider text-muted-foreground">
-                Department *
-              </label>
-              <select
-                value={formDept}
-                onChange={(e) => setFormDept(e.target.value)}
-                className="w-full rounded-xl border border-border bg-background px-3 py-2 text-xs sm:text-sm focus:outline-none focus:ring-1 focus:ring-primary shadow-xs font-semibold"
-              >
-                {departments.map((d) => (
-                  <option key={d.id} value={d.shortName || d.id.toUpperCase()}>
-                    {d.shortName || d.id.toUpperCase()} — {d.name}
-                  </option>
-                ))}
-                <option value="General">Other / General</option>
-              </select>
-            </div>
-
-            <div className="space-y-1">
-              <label className="block text-xs font-bold uppercase tracking-wider text-muted-foreground">
+              <label className="block text-xs font-mono uppercase tracking-wider text-muted-foreground">
                 Student ID (Optional)
               </label>
               <input
@@ -262,30 +264,31 @@ export function FeedbackModal({
                 placeholder="e.g. 231-35-123"
                 value={formStudentId}
                 onChange={(e) => setFormStudentId(e.target.value)}
-                className="w-full rounded-xl border border-border bg-background px-3 py-2 text-xs sm:text-sm focus:outline-none focus:ring-1 focus:ring-primary shadow-xs"
+                className="w-full rounded-[12px] border border-border bg-background px-3 py-2 text-xs sm:text-sm text-foreground focus:outline-none focus:border-foreground shadow-xs"
               />
             </div>
 
-            <div className="space-y-1">
-              <label className="block text-xs font-bold uppercase tracking-wider text-muted-foreground">
-                Your Role
-              </label>
-              <select
+            <div>
+              <SearchableDropdown
+                label="Your Role"
                 value={formRole}
-                onChange={(e) => setFormRole(e.target.value as FeedbackRole)}
-                className="w-full rounded-xl border border-border bg-background px-3 py-2 text-xs sm:text-sm focus:outline-none focus:ring-1 focus:ring-primary shadow-xs"
-              >
-                <option value="student">Student</option>
-                <option value="cr">Class Representative (CR)</option>
-                <option value="faculty">Faculty Member</option>
-                <option value="alumni">Alumni</option>
-                <option value="visitor">Visitor</option>
-              </select>
+                onChange={(val) => setFormRole(val as FeedbackRole)}
+                options={[
+                  { value: "student", label: "Student" },
+                  { value: "cr", label: "Class Representative (CR)" },
+                  { value: "faculty", label: "Faculty Member" },
+                  { value: "alumni", label: "Alumni" },
+                  { value: "visitor", label: "Visitor" },
+                ]}
+                placeholder="Select Role"
+                searchPlaceholder="Search roles..."
+                triggerClassName="h-[42px] rounded-[12px] text-xs sm:text-sm"
+              />
             </div>
           </div>
 
           <div className="space-y-1">
-            <label className="block text-xs font-bold uppercase tracking-wider text-muted-foreground">
+            <label className="block text-xs font-mono uppercase tracking-wider text-muted-foreground">
               Email Address (Optional — for follow-up replies)
             </label>
             <input
@@ -293,13 +296,13 @@ export function FeedbackModal({
               placeholder="e.g. mustakim@diu.edu.bd"
               value={formEmail}
               onChange={(e) => setFormEmail(e.target.value)}
-              className="w-full rounded-xl border border-border bg-background px-3 py-2 text-xs sm:text-sm focus:outline-none focus:ring-1 focus:ring-primary shadow-xs"
+              className="w-full rounded-[12px] border border-border bg-background px-3 py-2 text-xs sm:text-sm text-foreground focus:outline-none focus:border-foreground shadow-xs"
             />
           </div>
 
           {/* 4. Subject and Message */}
           <div className="space-y-1">
-            <label className="block text-xs font-bold uppercase tracking-wider text-muted-foreground">
+            <label className="block text-xs font-mono uppercase tracking-wider text-muted-foreground">
               Feedback Title *
             </label>
             <input
@@ -308,13 +311,13 @@ export function FeedbackModal({
               placeholder="e.g. 'Class routine matching saved my semester!'"
               value={formTitle}
               onChange={(e) => setFormTitle(e.target.value)}
-              className="w-full rounded-xl border border-border bg-background px-3 py-2 text-xs sm:text-sm focus:outline-none focus:ring-1 focus:ring-primary shadow-xs font-semibold"
+              className="w-full rounded-[12px] border border-border bg-background px-3 py-2 text-xs sm:text-sm text-foreground focus:outline-none focus:border-foreground shadow-xs font-semibold"
             />
           </div>
 
           <div className="space-y-1">
             <div className="flex items-center justify-between">
-              <label className="block text-xs font-bold uppercase tracking-wider text-muted-foreground">
+              <label className="block text-xs font-mono uppercase tracking-wider text-muted-foreground">
                 Your Message / Suggestion *
               </label>
               <span className="text-[10px] text-muted-foreground">
@@ -328,18 +331,18 @@ export function FeedbackModal({
               placeholder="Tell us what you loved, what broke, or what new feature would make your campus routine life 10x easier..."
               value={formMessage}
               onChange={(e) => setFormMessage(e.target.value)}
-              className="w-full rounded-xl border border-border bg-background p-3 text-xs sm:text-sm focus:outline-none focus:ring-1 focus:ring-primary shadow-xs leading-relaxed"
+              className="w-full rounded-[12px] border border-border bg-background p-3 text-xs sm:text-sm text-foreground focus:outline-none focus:border-foreground shadow-xs leading-relaxed"
             />
           </div>
 
           <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <p className="text-[10px] text-muted-foreground">
-              🛡️ Verified reviews appear publicly with your department badge.
+              Verified reviews appear publicly with your department badge.
             </p>
             <button
               type="submit"
               disabled={submitting}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-6 py-2.5 text-xs sm:text-sm font-bold text-primary-foreground hover:opacity-90 transition-all shadow-md shadow-primary/20 disabled:opacity-50 shrink-0"
+              className="inline-flex items-center justify-center gap-2 rounded-[8px] bg-foreground text-background px-6 py-2.5 text-xs sm:text-sm font-bold hover:opacity-90 transition-all shadow-xs disabled:opacity-50 shrink-0"
             >
               {submitting ? (
                 <>
@@ -365,9 +368,9 @@ export function FeedbackModal({
   if (isMobile) {
     return (
       <Drawer open={open} onOpenChange={onOpenChange}>
-        <DrawerContent className="max-h-[92vh] flex flex-col bg-card border-border/80">
-          <DrawerHeader className="text-left border-b border-border/40 pb-3 px-5 pt-3">
-            <DrawerTitle className="text-lg font-bold text-foreground">
+        <DrawerContent className="max-h-[92vh] flex flex-col bg-card border-border">
+          <DrawerHeader className="text-left border-b border-border pb-3 px-5 pt-3">
+            <DrawerTitle className="font-display text-lg font-bold text-foreground">
               Share Your Feedback &amp; Review
             </DrawerTitle>
             <DrawerDescription className="text-xs text-muted-foreground">
@@ -385,9 +388,9 @@ export function FeedbackModal({
   // Desktop: Centered Popup Modal (Dialog)
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-2xl max-h-[88vh] flex flex-col overflow-hidden rounded-3xl p-0 bg-card border-border/80 shadow-2xl">
-        <DialogHeader className="text-left border-b border-border/40 p-6 pb-4">
-          <DialogTitle className="text-xl font-extrabold text-foreground tracking-tight">
+      <DialogContent className="max-w-2xl max-h-[88vh] flex flex-col overflow-hidden rounded-[18px] p-0 bg-card border border-border shadow-2xl">
+        <DialogHeader className="text-left border-b border-border p-6 pb-4">
+          <DialogTitle className="font-display text-xl font-extrabold text-foreground tracking-tight">
             Share Your Feedback &amp; Review
           </DialogTitle>
           <DialogDescription className="text-xs sm:text-sm text-muted-foreground">

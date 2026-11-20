@@ -1,0 +1,62 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Agricultural Sciences",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Final Examination, Semester: Summer 2026",
+    "courseCode": "0222-111",
+    "courseTitle": "History of Emergence of independent Bangladesh",
+    "sectionsAndTeachers": "Level & Term: L-1, T-3; Section: 253: A,B,C; Course Teacher: MSI",
+    "time": "2 Hrs",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": "Split answering is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Compare the inequalities between East and West Pakistan in detail with statistical data. Examine how these inequalities contributed to the claim of self governance through 6 point demand. What were the outcomes of the 6 Point Movement? Or, Relate the 6 point demand of 1966 with the 9 point demand of 2024 and demonstrate how these demands ultimatele led the people of Bangladesh towards 1 point in 1971 and 2024.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "PLO4, CLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Explain why the background and reasons of Liberation War is deeply connected with the significance and aftermath of Language Movement.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "PLO4, CLO4, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Mention the essential features of a good constitution. Compare the common features of Bangladesh's constitution with the essential features of a good constitution; and demonstrate your opinion on the constitution of Bangladesh.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "PLO4, CLO6, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Briefly discuss the historical background of forming the Constitution of Bangladesh. Mention the shortcomings of Bangladesh Constitution which is required to be adressed. How to amend or change constitution in Bangladesh?",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "PLO4, CLO6, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

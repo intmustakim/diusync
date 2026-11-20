@@ -1,19 +1,44 @@
-import { useState } from "react";
-import { Card, Panel, AdminButton, Field } from "./ui";
+"use client";
+
+import { useState, useMemo } from "react";
+import Image from "next/image";
 import { toast } from "sonner";
 import { useContributors, dbWrite } from "@/lib/db";
 import { getFriendlyErrorMessage } from "@/lib/friendly-errors";
-import { Code, Briefcase, UserX, Edit2, Loader2, Eye, EyeOff } from "lucide-react";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Switch } from "@/components/ui/switch";
+import {
+  Code,
+  Briefcase,
+  UserX,
+  Edit2,
+  Loader2,
+  Eye,
+  EyeOff,
+  Plus,
+  Trash2,
+  ExternalLink,
+  Globe,
+  CheckCircle2,
+  Sparkles,
+  X,
+  Upload,
+  Crop as CropIcon,
+} from "lucide-react";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { uploadImageSafe } from "@/lib/image-upload";
+import { ImageCropperModal } from "@/components/ui/ImageCropperModal";
+import "./admin-dashboard.css";
 
 export function ContributorsPanel() {
   const { contributors, loading } = useContributors();
   const [modalOpen, setModalOpen] = useState(false);
   const [saving, setSaving] = useState(false);
   const [uploadingImage, setUploadingImage] = useState(false);
-  
+  const [cropperOpen, setCropperOpen] = useState(false);
+  const [pendingCropFile, setPendingCropFile] = useState<File | null>(null);
+  const [cropSrc, setCropSrc] = useState<string | null>(null);
+
+  const [activeCategory, setActiveCategory] = useState<"all" | "leads" | "advisors" | "contributors">("all");
+
   const [formData, setFormData] = useState({
     id: "",
     name: "",
@@ -31,25 +56,74 @@ export function ContributorsPanel() {
     batch: "",
   });
 
-  const openModal = (contributor?: typeof formData) => {
+  const openModal = (contributor?: any) => {
     if (contributor) {
-      setFormData(contributor);
+      setFormData({
+        id: contributor.id || "",
+        name: contributor.name || "",
+        role: contributor.role || "",
+        description: contributor.description || "",
+        imageUrl: contributor.imageUrl || "",
+        githubUrl: contributor.githubUrl || "",
+        linkedinUrl: contributor.linkedinUrl || "",
+        portfolioUrl: contributor.portfolioUrl || "",
+        isLead: Boolean(contributor.isLead),
+        isAdvisor: Boolean(contributor.isAdvisor),
+        active: contributor.active !== false,
+        designation: contributor.designation || "",
+        department: contributor.department || "",
+        batch: contributor.batch || "",
+      });
     } else {
-      setFormData({ id: "", name: "", role: "", description: "", imageUrl: "", githubUrl: "", linkedinUrl: "", portfolioUrl: "", isLead: false, isAdvisor: false, active: true, designation: "", department: "", batch: "" });
+      setFormData({
+        id: "",
+        name: "",
+        role: "",
+        description: "",
+        imageUrl: "",
+        githubUrl: "",
+        linkedinUrl: "",
+        portfolioUrl: "",
+        isLead: false,
+        isAdvisor: false,
+        active: true,
+        designation: "",
+        department: "",
+        batch: "",
+      });
     }
     setModalOpen(true);
   };
 
-  const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleImageFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
+    if (!file.type.startsWith("image/")) {
+      toast.error("Please choose a valid image file.");
+      return;
+    }
+
+    setPendingCropFile(file);
+    setCropSrc(null);
+    setCropperOpen(true);
+    e.target.value = "";
+  };
+
+  const handleCropExistingImage = () => {
+    if (!formData.imageUrl) return;
+    setPendingCropFile(null);
+    setCropSrc(formData.imageUrl);
+    setCropperOpen(true);
+  };
+
+  const handleCropComplete = async (croppedFile: File) => {
     setUploadingImage(true);
     try {
-      const res = await uploadImageSafe(file);
+      const res = await uploadImageSafe(croppedFile);
       if (res.success && res.url) {
-        setFormData(prev => ({ ...prev, imageUrl: res.url! }));
-        toast.success("Image uploaded successfully");
+        setFormData((prev) => ({ ...prev, imageUrl: res.url! }));
+        toast.success("1:1 Cropped image uploaded to ImgBB successfully.");
       } else {
         toast.error(res.error || "Failed to upload image. Please try another file.");
       }
@@ -57,7 +131,8 @@ export function ContributorsPanel() {
       toast.error(getFriendlyErrorMessage(err, "Error uploading image. Please check your connection."));
     } finally {
       setUploadingImage(false);
-      e.target.value = '';
+      setPendingCropFile(null);
+      setCropSrc(null);
     }
   };
 
@@ -65,16 +140,15 @@ export function ContributorsPanel() {
     const name = formData.name || "";
     const role = formData.role || "";
     if (!name.trim() || !role.trim()) {
-      toast.error("Name and role are required");
+      toast.error("Name and role are required.");
       return;
     }
-    
+
     setSaving(true);
     try {
       await dbWrite.saveContributor(formData);
-      toast.success("Contributor saved successfully");
+      toast.success("Contributor saved successfully.");
       setModalOpen(false);
-      setFormData({ id: "", name: "", role: "", description: "", imageUrl: "", githubUrl: "", linkedinUrl: "", portfolioUrl: "", isLead: false, isAdvisor: false, active: true, designation: "", department: "", batch: "" });
     } catch (err: any) {
       toast.error(getFriendlyErrorMessage(err, "Failed to save contributor. Please try again."));
     } finally {
@@ -86,254 +160,501 @@ export function ContributorsPanel() {
     if (!confirm(`Are you sure you want to remove ${name}?`)) return;
     try {
       await dbWrite.deleteContributor(id);
-      toast.success("Contributor removed");
+      toast.success("Contributor removed.");
     } catch (err: any) {
       toast.error(getFriendlyErrorMessage(err, "Failed to remove contributor. Please try again."));
     }
   };
 
-  const renderContributorCard = (contributor: any) => (
-    <Card key={contributor.id} className={`flex flex-col ${contributor.active === false ? 'opacity-50 grayscale' : ''}`}>
-      <div className="flex items-start justify-between gap-4">
-        <div className="flex items-center gap-3">
-          <div className="h-12 w-12 rounded-full overflow-hidden bg-secondary border">
-            {contributor.imageUrl ? (
-              <img src={contributor.imageUrl} alt={contributor.name} className="w-full h-full object-cover" />
-            ) : (
-              <div className="w-full h-full flex items-center justify-center font-bold text-muted-foreground bg-primary/10 text-lg uppercase">
-                {(contributor.name || "?").charAt(0)}
-              </div>
-            )}
-          </div>
-          <div>
-            <h3 className="font-semibold text-sm leading-none flex items-center gap-2">
-              {contributor.name}
-              {contributor.active === false && (
-                <span className="text-[10px] bg-destructive/20 text-destructive px-1.5 py-0.5 rounded-sm flex items-center gap-1"><EyeOff className="w-3 h-3"/> Hidden</span>
-              )}
-              {contributor.isLead && (
-                <span className="text-[10px] bg-primary/20 text-primary px-1.5 py-0.5 rounded-sm">Lead</span>
-              )}
-              {contributor.isAdvisor && (
-                <span className="text-[10px] bg-blue-500/20 text-blue-500 px-1.5 py-0.5 rounded-sm">Advisor</span>
-              )}
-            </h3>
-            <p className="text-xs text-muted-foreground mt-1">{contributor.role}</p>
-          </div>
-        </div>
-        <div className="flex items-center gap-1">
-          <button 
-            onClick={() => openModal({
-              id: contributor.id,
-              name: contributor.name || "",
-              role: contributor.role || "",
-              description: contributor.description || "",
-              imageUrl: contributor.imageUrl || "",
-              linkedinUrl: contributor.linkedinUrl || "",
-              githubUrl: contributor.githubUrl || "",
-              portfolioUrl: contributor.portfolioUrl || "",
-              isLead: contributor.isLead || false,
-              isAdvisor: contributor.isAdvisor || false,
-              active: contributor.active !== false,
-              designation: contributor.designation || "",
-              department: contributor.department || "",
-              batch: contributor.batch || ""
-            })}
-            className="text-muted-foreground hover:text-foreground p-1 rounded-md transition-colors"
-            aria-label="Edit contributor"
-          >
-            <Edit2 className="h-4 w-4" />
-          </button>
-          <button 
-            onClick={() => handleDelete(contributor.id, contributor.name)}
-            className="text-muted-foreground hover:text-destructive p-1 rounded-md transition-colors"
-            aria-label="Remove contributor"
-          >
-            <UserX className="h-4 w-4" />
-          </button>
-        </div>
-      </div>
-      
-      <div className="flex items-center gap-2 text-muted-foreground mt-2 text-xs">
-        {contributor.githubUrl ? (
-          <a href={contributor.githubUrl} target="_blank" rel="noreferrer" className="hover:text-foreground">
-            <Code className="h-4 w-4" />
-          </a>
-        ) : null}
-        {contributor.linkedinUrl ? (
-          <a href={contributor.linkedinUrl} target="_blank" rel="noreferrer" className="hover:text-foreground text-[#0077b5]">
-            <Briefcase className="h-4 w-4" />
-          </a>
-        ) : null}
-        {!contributor.githubUrl && !contributor.linkedinUrl && (
-          <span className="opacity-50">No links added</span>
-        )}
-      </div>
-    </Card>
-  );
+  const filteredContributors = useMemo(() => {
+    return contributors.filter((c) => {
+      if (activeCategory === "leads") return c.isLead;
+      if (activeCategory === "advisors") return c.isAdvisor;
+      if (activeCategory === "contributors") return !c.isLead && !c.isAdvisor;
+      return true;
+    });
+  }, [contributors, activeCategory]);
+
+  const leadsCount = contributors.filter((c) => c.isLead).length;
+  const advisorsCount = contributors.filter((c) => c.isAdvisor).length;
+  const activeCount = contributors.filter((c) => c.active !== false).length;
 
   return (
-    <Panel
-      title="Developers & Contributors"
-      description="Manage the list of contributors shown on the About page."
-    >
-      <Tabs defaultValue="all" className="w-full">
-        <div className="flex justify-between items-center mb-6">
-          <TabsList className="grid w-full max-w-sm grid-cols-3">
-            <TabsTrigger value="all">All</TabsTrigger>
-            <TabsTrigger value="advisors">Advisors</TabsTrigger>
-            <TabsTrigger value="contributors">Team</TabsTrigger>
-          </TabsList>
-          <AdminButton onClick={() => openModal()}>Add Contributor</AdminButton>
+    <div className="diu-admin-wrap diu-contributors-wrap">
+      {/* Lead Section */}
+      <div className="diu-rtn-lead">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h1 className="diu-lead-title font-sans">Team & Contributors</h1>
+            <p className="diu-lead-sub">
+              Manage core project architects, lead maintainers, faculty advisors, and open-source contributors displayed on the public Contributors wall.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => openModal()}
+            className="diu-bt p"
+          >
+            <Plus className="h-4 w-4" /> Add Contributor
+          </button>
+        </div>
+      </div>
+
+      {/* Summary Stat Grid */}
+      <div className="diu-rtn-stat-grid">
+        <div className="diu-rtn-stat-card">
+          <small>Total Members</small>
+          <b>{contributors.length}</b>
+          <span>Community profiles</span>
         </div>
 
-        <div>
-          {loading ? (
-            <div className="py-12 flex justify-center text-muted-foreground">
-              <Loader2 className="h-6 w-6 animate-spin" />
-            </div>
-          ) : contributors.length === 0 ? (
-            <div className="py-12 text-center text-muted-foreground border rounded-xl border-dashed">
-              No contributors added yet.
-            </div>
-          ) : (
-            <>
-              <TabsContent value="all" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 mt-0">
-                {contributors.map(renderContributorCard)}
-              </TabsContent>
-              <TabsContent value="advisors" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 mt-0">
-                {contributors.filter(c => c.isAdvisor).length > 0 ? (
-                  contributors.filter(c => c.isAdvisor).map(renderContributorCard)
-                ) : (
-                  <div className="col-span-full py-12 text-center text-muted-foreground border rounded-xl border-dashed">No advisors found.</div>
-                )}
-              </TabsContent>
-              <TabsContent value="contributors" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 mt-0">
-                {contributors.filter(c => !c.isAdvisor).length > 0 ? (
-                  contributors.filter(c => !c.isAdvisor).map(renderContributorCard)
-                ) : (
-                  <div className="col-span-full py-12 text-center text-muted-foreground border rounded-xl border-dashed">No team members found.</div>
-                )}
-              </TabsContent>
-            </>
-          )}
+        <div className="diu-rtn-stat-card">
+          <small>Lead Maintainers</small>
+          <div className="flex items-center gap-2 mt-1">
+            <b className="text-xl text-blue-500">{leadsCount}</b>
+            <span className="diu-doc-pl ok" style={{ height: "24px", fontSize: "11px" }}>
+              <Sparkles className="h-3 w-3" /> Leads
+            </span>
+          </div>
+          <span>Core architecture</span>
         </div>
-      </Tabs>
 
+        <div className="diu-rtn-stat-card">
+          <small>Faculty Advisors</small>
+          <b>{advisorsCount}</b>
+          <span>Academic counsel</span>
+        </div>
+
+        <div className="diu-rtn-stat-card">
+          <small>Public Visibility</small>
+          <div className="flex items-center gap-2 mt-1">
+            <b className="text-xl text-emerald-500">{activeCount}</b>
+            <span className="diu-doc-pl ok" style={{ height: "24px", fontSize: "11px" }}>
+              <CheckCircle2 className="h-3 w-3" /> Live
+            </span>
+          </div>
+          <span>Published to site</span>
+        </div>
+      </div>
+
+      {/* Category Tabs */}
+      <div className="diu-psr-tabs mt-6">
+        <button
+          type="button"
+          onClick={() => setActiveCategory("all")}
+          className={`diu-psr-tab-btn ${activeCategory === "all" ? "active" : ""}`}
+        >
+          All Members ({contributors.length})
+        </button>
+        <button
+          type="button"
+          onClick={() => setActiveCategory("leads")}
+          className={`diu-psr-tab-btn ${activeCategory === "leads" ? "active" : ""}`}
+        >
+          Lead Maintainers ({leadsCount})
+        </button>
+        <button
+          type="button"
+          onClick={() => setActiveCategory("advisors")}
+          className={`diu-psr-tab-btn ${activeCategory === "advisors" ? "active" : ""}`}
+        >
+          Faculty Advisors ({advisorsCount})
+        </button>
+        <button
+          type="button"
+          onClick={() => setActiveCategory("contributors")}
+          className={`diu-psr-tab-btn ${activeCategory === "contributors" ? "active" : ""}`}
+        >
+          Contributors ({contributors.length - leadsCount - advisorsCount})
+        </button>
+      </div>
+
+      {/* Contributors Grid */}
+      <div className="mt-4">
+        {loading ? (
+          <div className="py-12 text-center text-sm text-[var(--mut)]">
+            Loading team profiles...
+          </div>
+        ) : filteredContributors.length === 0 ? (
+          <div className="diu-card diu-doc-em p-10 text-center space-y-4">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--sub)] text-[var(--mut)]">
+              <Briefcase className="h-7 w-7" />
+            </div>
+            <div className="max-w-md mx-auto">
+              <h3 className="text-base font-bold text-[var(--fg)]">No contributors found</h3>
+              <p className="mt-1 text-xs text-[var(--mut)]">
+                Add members to this category using the button above.
+              </p>
+            </div>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {filteredContributors.map((c) => (
+              <div
+                key={c.id}
+                className={`diu-card p-5 flex flex-col justify-between gap-4 transition-all ${
+                  c.active === false ? "opacity-60 grayscale" : ""
+                }`}
+              >
+                <div className="space-y-3">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex items-center gap-3">
+                      <div className="relative h-12 w-12 rounded-full overflow-hidden border border-[var(--bd)] bg-[var(--sub)] shrink-0 flex items-center justify-center">
+                        {c.imageUrl ? (
+                          <Image
+                            src={c.imageUrl}
+                            alt={c.name}
+                            fill
+                            className="object-cover"
+                            unoptimized
+                          />
+                        ) : (
+                          <span className="font-bold text-xs text-[var(--fg)]">
+                            {c.name.slice(0, 2).toUpperCase()}
+                          </span>
+                        )}
+                      </div>
+
+                      <div className="min-w-0">
+                        <h3 className="text-sm font-bold text-[var(--fg)] truncate">
+                          {c.name}
+                        </h3>
+                        <p className="text-xs text-[var(--mut)] truncate">
+                          {c.role}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-1">
+                      {c.isLead && (
+                        <span className="diu-doc-pl ok" style={{ height: "22px", fontSize: "10.5px" }}>
+                          Lead
+                        </span>
+                      )}
+                      {c.isAdvisor && (
+                        <span className="diu-doc-pl wn" style={{ height: "22px", fontSize: "10.5px" }}>
+                          Advisor
+                        </span>
+                      )}
+                    </div>
+                  </div>
+
+                  {c.description && (
+                    <p className="text-xs text-[var(--mut)] line-clamp-2 leading-relaxed">
+                      {c.description}
+                    </p>
+                  )}
+
+                  <div className="flex flex-wrap items-center gap-2 pt-1 text-[11px] text-[var(--mut)]">
+                    {c.department && <span className="diu-rtn-tag">{c.department}</span>}
+                    {c.batch && <span className="diu-rtn-tag">Batch {c.batch}</span>}
+                  </div>
+                </div>
+
+                {/* Footer and Actions */}
+                <div className="pt-3 border-t border-[var(--bd)] flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    {c.githubUrl && (
+                      <a
+                        href={c.githubUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="text-[var(--mut)] hover:text-[var(--fg)]"
+                      >
+                        <FaGithub className="h-4 w-4" />
+                      </a>
+                    )}
+                    {c.linkedinUrl && (
+                      <a
+                        href={c.linkedinUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="text-[var(--mut)] hover:text-[var(--fg)]"
+                      >
+                        <FaLinkedin className="h-4 w-4" />
+                      </a>
+                    )}
+                    {c.portfolioUrl && (
+                      <a
+                        href={c.portfolioUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="text-[var(--mut)] hover:text-[var(--fg)]"
+                      >
+                        <Globe className="h-4 w-4" />
+                      </a>
+                    )}
+                  </div>
+
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => openModal(c)}
+                      className="diu-bt sm"
+                      style={{ height: "30px", fontSize: "11px" }}
+                    >
+                      <Edit2 className="h-3 w-3" /> Edit
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleDelete(c.id, c.name)}
+                      className="diu-bt cf sm"
+                      style={{ height: "30px", width: "30px", padding: 0 }}
+                      title="Remove Member"
+                    >
+                      <Trash2 className="h-3 w-3" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {/* Add / Edit Contributor Modal */}
       {modalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-          <Card className="w-full max-w-md space-y-4 max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between">
-              <h2 className="text-lg font-bold">{formData.id ? "Edit Contributor" : "Add Contributor"}</h2>
-              <div className="flex items-center gap-2">
-                <span className="text-sm font-medium text-muted-foreground">Active (Show in site)</span>
-                <Switch 
-                  checked={formData.active !== false} 
-                  onCheckedChange={(checked) => setFormData({...formData, active: checked})}
-                />
-              </div>
+        <div
+          className="diu-modal-scrim"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setModalOpen(false);
+          }}
+        >
+          <div className="diu-modal-box max-w-lg animate-in fade-in zoom-in-95 duration-150">
+            <div className="diu-modal-header">
+              <h3 className="text-base font-bold text-[var(--fg)]">
+                {formData.id ? "Edit Contributor Profile" : "Add Contributor Profile"}
+              </h3>
+              <button
+                type="button"
+                onClick={() => setModalOpen(false)}
+                className="diu-bt sm"
+                style={{ width: "32px", height: "32px", padding: 0 }}
+              >
+                <X className="h-4 w-4" />
+              </button>
             </div>
-            
-            <div className="space-y-3">
-              <div className="flex items-center gap-4">
-                <label className="flex items-center gap-2 text-sm font-medium cursor-pointer">
-                  <input 
-                    type="checkbox" 
-                    checked={formData.isLead} 
-                    onChange={e => setFormData({...formData, isLead: e.target.checked, isAdvisor: e.target.checked ? false : formData.isAdvisor})} 
-                    className="rounded border-border" 
-                  />
-                  Is Lead Developer?
-                </label>
-                <label className="flex items-center gap-2 text-sm font-medium cursor-pointer">
-                  <input 
-                    type="checkbox" 
-                    checked={formData.isAdvisor} 
-                    onChange={e => setFormData({...formData, isAdvisor: e.target.checked, isLead: e.target.checked ? false : formData.isLead})} 
-                    className="rounded border-border" 
-                  />
-                  Is Advisor?
-                </label>
-              </div>
-              
-              <Field label="Name" value={formData.name} onChange={v => setFormData({...formData, name: v})} placeholder="e.g. John Doe" />
-              <Field label="Role" value={formData.role} onChange={v => setFormData({...formData, role: v})} placeholder="e.g. UI Designer" />
-              
-              <div className="grid grid-cols-2 gap-3">
-                <Field label="Department (optional)" value={formData.department} onChange={v => setFormData({...formData, department: v})} placeholder="e.g. SWE" />
-                <Field label="Batch (optional)" value={formData.batch} onChange={v => setFormData({...formData, batch: v})} placeholder="e.g. 41" />
-              </div>
-              
-              {formData.isLead && (
-                <div className="space-y-1">
-                  <label className="text-xs font-medium text-muted-foreground">Description (For Lead Developer)</label>
-                  <textarea 
-                    value={formData.description}
-                    onChange={e => setFormData({...formData, description: e.target.value})}
-                    placeholder="Short bio about the lead developer..."
-                    className="w-full rounded-md border border-input bg-transparent px-3 py-2 text-sm shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring min-h-[80px]"
-                  />
-                </div>
-              )}
 
-              {formData.isAdvisor && (
-                <Field 
-                  label="Designation (For Advisor)" 
-                  value={formData.designation} 
-                  onChange={v => setFormData({...formData, designation: v})} 
-                  placeholder="e.g. Assistant Professor, SWE" 
-                />
-              )}
-              
-              <div className="space-y-1">
-                <label className="text-xs font-medium text-muted-foreground">Image</label>
-                <div className="flex gap-2">
-                  <div className="relative flex-1">
-                    <input 
-                      type="text" 
-                      value={formData.imageUrl} 
-                      onChange={e => setFormData({...formData, imageUrl: e.target.value})}
-                      placeholder="Image URL or upload..."
-                      className="w-full rounded-md border border-input bg-transparent px-3 py-1.5 text-sm shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
-                    />
-                  </div>
-                  <div className="relative overflow-hidden shrink-0">
-                    <AdminButton type="button" disabled={uploadingImage} variant="secondary" className="px-3 h-[34px]">
-                      {uploadingImage ? <Loader2 className="h-4 w-4 animate-spin" /> : "Upload"}
-                    </AdminButton>
-                    <input 
-                      type="file" 
-                      accept="image/*"
-                      onChange={handleImageUpload}
-                      disabled={uploadingImage}
-                      className="absolute inset-0 opacity-0 cursor-pointer w-full h-full" 
-                    />
-                  </div>
+            <div className="diu-modal-body space-y-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="space-y-1">
+                  <label className="text-xs font-semibold text-[var(--fg)]">Full Name *</label>
+                  <input
+                    type="text"
+                    value={formData.name}
+                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                    placeholder="e.g. Nur Said"
+                    className="w-full h-10 rounded-xl border border-[var(--bd)] bg-[var(--sub)] px-3 text-xs text-[var(--fg)] outline-none focus:border-[var(--fg)]"
+                  />
                 </div>
-                {formData.imageUrl && (
-                  <div className="mt-2 h-16 w-16 rounded-md overflow-hidden border">
-                    <img src={formData.imageUrl} alt="Preview" className="h-full w-full object-cover" />
-                  </div>
-                )}
+
+                <div className="space-y-1">
+                  <label className="text-xs font-semibold text-[var(--fg)]">Project Role *</label>
+                  <input
+                    type="text"
+                    value={formData.role}
+                    onChange={(e) => setFormData({ ...formData, role: e.target.value })}
+                    placeholder="e.g. Lead Developer / UI Architect"
+                    className="w-full h-10 rounded-xl border border-[var(--bd)] bg-[var(--sub)] px-3 text-xs text-[var(--fg)] outline-none focus:border-[var(--fg)]"
+                  />
+                </div>
               </div>
-              
-              <Field label="Portfolio URL (optional)" value={formData.portfolioUrl} onChange={v => setFormData({...formData, portfolioUrl: v})} placeholder="https://mustakim.iam.bd" />
-              
-              <div className="grid grid-cols-2 gap-3">
-                <Field label="GitHub URL (optional)" value={formData.githubUrl} onChange={v => setFormData({...formData, githubUrl: v})} placeholder="https://github.com/..." />
-                <Field label="LinkedIn URL (optional)" value={formData.linkedinUrl} onChange={v => setFormData({...formData, linkedinUrl: v})} placeholder="https://linkedin.com/..." />
+
+              <div className="space-y-1">
+                <label className="text-xs font-semibold text-[var(--fg)]">Bio / Contribution Details</label>
+                <textarea
+                  value={formData.description}
+                  onChange={(e) => setFormData({ ...formData, description: e.target.value })}
+                  placeholder="Short summary of contributions..."
+                  rows={2}
+                  className="w-full rounded-xl border border-[var(--bd)] bg-[var(--sub)] p-3 text-xs text-[var(--fg)] outline-none focus:border-[var(--fg)]"
+                />
+              </div>
+
+              {/* Avatar Image Upload & 1:1 Preview */}
+              <div className="space-y-1.5">
+                <label className="text-xs font-semibold text-[var(--fg)]">Avatar Image (1:1 Ratio)</label>
+                <div className="flex items-center gap-3">
+                  {formData.imageUrl ? (
+                    <div className="relative h-11 w-11 rounded-xl border border-[var(--bd)] overflow-hidden shrink-0 bg-[var(--sub)]">
+                      <img
+                        src={formData.imageUrl}
+                        alt="Contributor Preview"
+                        className="h-full w-full object-cover"
+                      />
+                    </div>
+                  ) : null}
+
+                  <input
+                    type="text"
+                    value={formData.imageUrl}
+                    onChange={(e) => setFormData({ ...formData, imageUrl: e.target.value })}
+                    placeholder="Image URL or upload a file..."
+                    className="flex-1 h-10 rounded-xl border border-[var(--bd)] bg-[var(--sub)] px-3 text-xs font-mono text-[var(--fg)] outline-none focus:border-[var(--fg)]"
+                  />
+
+                  {formData.imageUrl && (
+                    <button
+                      type="button"
+                      onClick={handleCropExistingImage}
+                      disabled={uploadingImage}
+                      className="diu-bt sm shrink-0 flex items-center gap-1.5"
+                      title="Crop in 1:1 square ratio"
+                    >
+                      <CropIcon className="h-3.5 w-3.5 text-emerald-400" />
+                      <span>Crop 1:1</span>
+                    </button>
+                  )}
+
+                  <label className="diu-bt sm shrink-0 cursor-pointer flex items-center gap-1.5">
+                    {uploadingImage ? (
+                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                    ) : (
+                      <Upload className="h-3.5 w-3.5" />
+                    )}
+                    <span>{uploadingImage ? "Uploading..." : "Upload File"}</span>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={handleImageFileSelect}
+                      disabled={uploadingImage}
+                      className="hidden"
+                    />
+                  </label>
+                </div>
+              </div>
+
+              {/* Academic Affiliation */}
+              <div className="grid grid-cols-3 gap-2">
+                <div className="space-y-1">
+                  <label className="text-xs font-semibold text-[var(--fg)]">Department</label>
+                  <input
+                    type="text"
+                    value={formData.department}
+                    onChange={(e) => setFormData({ ...formData, department: e.target.value })}
+                    placeholder="SWE"
+                    className="w-full h-9 rounded-xl border border-[var(--bd)] bg-[var(--sub)] px-2.5 text-xs text-[var(--fg)] outline-none focus:border-[var(--fg)]"
+                  />
+                </div>
+
+                <div className="space-y-1">
+                  <label className="text-xs font-semibold text-[var(--fg)]">Batch</label>
+                  <input
+                    type="text"
+                    value={formData.batch}
+                    onChange={(e) => setFormData({ ...formData, batch: e.target.value })}
+                    placeholder="64"
+                    className="w-full h-9 rounded-xl border border-[var(--bd)] bg-[var(--sub)] px-2.5 text-xs text-[var(--fg)] outline-none focus:border-[var(--fg)]"
+                  />
+                </div>
+
+                <div className="space-y-1">
+                  <label className="text-xs font-semibold text-[var(--fg)]">Designation</label>
+                  <input
+                    type="text"
+                    value={formData.designation}
+                    onChange={(e) => setFormData({ ...formData, designation: e.target.value })}
+                    placeholder="Student / Lecturer"
+                    className="w-full h-9 rounded-xl border border-[var(--bd)] bg-[var(--sub)] px-2.5 text-xs text-[var(--fg)] outline-none focus:border-[var(--fg)]"
+                  />
+                </div>
+              </div>
+
+              {/* Social Links */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <input
+                  type="text"
+                  value={formData.githubUrl}
+                  onChange={(e) => setFormData({ ...formData, githubUrl: e.target.value })}
+                  placeholder="GitHub URL"
+                  className="h-9 rounded-xl border border-[var(--bd)] bg-[var(--sub)] px-2.5 text-xs font-mono text-[var(--fg)] outline-none focus:border-[var(--fg)]"
+                />
+                <input
+                  type="text"
+                  value={formData.linkedinUrl}
+                  onChange={(e) => setFormData({ ...formData, linkedinUrl: e.target.value })}
+                  placeholder="LinkedIn URL"
+                  className="h-9 rounded-xl border border-[var(--bd)] bg-[var(--sub)] px-2.5 text-xs font-mono text-[var(--fg)] outline-none focus:border-[var(--fg)]"
+                />
+                <input
+                  type="text"
+                  value={formData.portfolioUrl}
+                  onChange={(e) => setFormData({ ...formData, portfolioUrl: e.target.value })}
+                  placeholder="Portfolio / Site"
+                  className="h-9 rounded-xl border border-[var(--bd)] bg-[var(--sub)] px-2.5 text-xs font-mono text-[var(--fg)] outline-none focus:border-[var(--fg)]"
+                />
+              </div>
+
+              {/* Checkbox Toggles */}
+              <div className="flex flex-wrap items-center gap-6 pt-2">
+                <label className="flex items-center gap-2 cursor-pointer text-xs font-semibold text-[var(--fg)]">
+                  <input
+                    type="checkbox"
+                    checked={formData.isLead}
+                    onChange={(e) => setFormData({ ...formData, isLead: e.target.checked })}
+                    className="rounded border-[var(--bd)] h-4 w-4"
+                  />
+                  Lead Maintainer
+                </label>
+
+                <label className="flex items-center gap-2 cursor-pointer text-xs font-semibold text-[var(--fg)]">
+                  <input
+                    type="checkbox"
+                    checked={formData.isAdvisor}
+                    onChange={(e) => setFormData({ ...formData, isAdvisor: e.target.checked })}
+                    className="rounded border-[var(--bd)] h-4 w-4"
+                  />
+                  Faculty Advisor
+                </label>
+
+                <label className="flex items-center gap-2 cursor-pointer text-xs font-semibold text-[var(--fg)]">
+                  <input
+                    type="checkbox"
+                    checked={formData.active}
+                    onChange={(e) => setFormData({ ...formData, active: e.target.checked })}
+                    className="rounded border-[var(--bd)] h-4 w-4"
+                  />
+                  Visible on Website
+                </label>
               </div>
             </div>
-            <div className="flex justify-end gap-2 pt-2">
-              <AdminButton variant="ghost" onClick={() => setModalOpen(false)}>Cancel</AdminButton>
-              <AdminButton onClick={handleSave} disabled={saving}>
-                {saving ? <Loader2 className="h-4 w-4 animate-spin mr-2 inline" /> : null}
-                Save Contributor
-              </AdminButton>
+
+            <div className="diu-modal-footer">
+              <button
+                type="button"
+                onClick={() => setModalOpen(false)}
+                className="diu-bt sm"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                disabled={saving}
+                onClick={handleSave}
+                className="diu-bt p sm"
+              >
+                {saving ? "Saving..." : "Save Contributor"}
+              </button>
             </div>
-          </Card>
+          </div>
         </div>
       )}
-    </Panel>
+
+      {/* 1:1 Image Cropper Modal */}
+      <ImageCropperModal
+        isOpen={cropperOpen}
+        onClose={() => {
+          setCropperOpen(false);
+          setPendingCropFile(null);
+          setCropSrc(null);
+        }}
+        imageFile={pendingCropFile}
+        imageSrc={cropSrc}
+        onCropComplete={handleCropComplete}
+        circularMaskDefault={false}
+        title="Crop Contributor Avatar (1:1 Ratio)"
+      />
+    </div>
   );
 }

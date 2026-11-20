@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 480" width="1000" height="480">
+  <defs>
+    <!-- Solid Arrow Head for main directed edges -->
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
+    </marker>
+    <!-- Mid-edge Arrow Head for simple arrows along lines -->
+    <marker id="mid-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
+    </marker>
+  </defs>
+
+  <!-- TABLE GRID / FRAME -->
+  <!-- Outer Border & Headers -->
+  <line x1="10" y1="10" x2="990" y2="10" stroke="#000000" stroke-width="1.5"/>
+  <line x1="10" y1="65" x2="990" y2="65" stroke="#000000" stroke-width="1.5"/>
+  <line x1="10" y1="165" x2="990" y2="165" stroke="#000000" stroke-width="1.5"/>
+  <line x1="10" y1="470" x2="990" y2="470" stroke="#000000" stroke-width="1.5"/>
+
+  <!-- Vertical Grid Lines -->
+  <line x1="10" y1="10" x2="10" y2="470" stroke="#000000" stroke-width="1.5"/>
+  <line x1="860" y1="10" x2="860" y2="470" stroke="#000000" stroke-width="1.5"/>
+  <line x1="960" y1="10" x2="960" y2="470" stroke="#000000" stroke-width="1.5"/>
+
+  <!-- Column Headers -->
+  <text x="435" y="45" font-family="Times New Roman" font-size="22" font-weight="bold" text-anchor="middle">Question</text>
+  <text x="910" y="45" font-family="Times New Roman" font-size="20" font-weight="bold" text-anchor="middle">Mark</text>
+  <text x="975" y="45" font-family="Times New Roman" font-size="20" font-weight="bold" text-anchor="middle">C</text>
+
+  <!-- Row 1 Main Question -->
+  <text x="25" y="98" font-family="Times New Roman" font-size="20">
+    Demonstrate your knowledge to draw the graph: C<tspan font-size="65%" dy="4">5</tspan><tspan dy="-4">, K</tspan><tspan font-size="65%" dy="4">3,2</tspan><tspan dy="-4">, regular graph</tspan>
+  </text>
+  <text x="25" y="130" font-family="Times New Roman" font-size="20">and multigraph.</text>
+  <text x="910" y="115" font-family="Times New Roman" font-size="20" text-anchor="middle">4</text>
+  <text x="965" y="105" font-family="Times New Roman" font-size="16">'</text>
+
+  <!-- Sub-questions Labels -->
+  <text x="50" y="210" font-family="Times New Roman" font-size="20">i.</text>
+  <text x="110" y="210" font-family="Times New Roman" font-size="20">Find the in-degree and out-degree of the</text>
+  <text x="110" y="240" font-family="Times New Roman" font-size="20">given graph in fig 02</text>
+
+  <text x="45" y="340" font-family="Times New Roman" font-size="20">ii.</text>
+  <text x="110" y="340" font-family="Times New Roman" font-size="20">Represent the directed graph in fig. 02 using adjacency list graph</text>
+  <text x="110" y="370" font-family="Times New Roman" font-size="20">representation method.</text>
+
+  <text x="40" y="445" font-family="Times New Roman" font-size="20">iii.</text>
+  <text x="110" y="445" font-family="Times New Roman" font-size="20">Prove hand shaking theory using an example by yourself of pseudo</text>
+
+  <!-- Marks Column Values -->
+  <text x="910" y="210" font-family="Times New Roman" font-size="20" text-anchor="middle">2*2 =</text>
+  <text x="910" y="240" font-family="Times New Roman" font-size="20" text-anchor="middle">4</text>
+  <text x="910" y="445" font-family="Times New Roman" font-size="20" text-anchor="middle">2*2 =</text>
+
+  <!-- ================================================================= -->
+  <!-- FIGURE 02: DIRECTED GRAPH -->
+  <!-- ================================================================= -->
+  <!-- 
+       Regular Hexagon Layout centered at (730, 275), radius R = 100
+       Angles:
+       Node 1: 270° -> (730, 175)
+       Node 2: 330° -> (816.6, 225)
+       Node 3:  30° -> (816.6, 325)
+       Node 4:  90° -> (730, 375)
+       Node 5: 150° -> (643.4, 325)
+       Node 6: 210° -> (643.4, 225)
+  -->
+
+  <g id="figure02">
+    <!-- GRAPH EDGES -->
+
+    <!-- Outer Hexagon Cycle Edges & Arrows -->
+    <!-- Edge 6 -> 1 -->
+    <line x1="643.4" y1="225" x2="730" y2="175" stroke="#000000" stroke-width="1.8"/>
+    <path d="M 686.7 200 L 678 200" stroke="#000000" stroke-width="1.8" marker-end="url(#mid-arrow)"/>
+
+    <!-- Edge 1 -> 2 (Labeled with 1) -->
+    <line x1="730" y1="175" x2="816.6" y2="225" stroke="#000000" stroke-width="1.8"/>
+    <path d="M 773.3 200 L 780 203.8" stroke="#000000" stroke-width="1.8" marker-end="url(#mid-arrow)"/>
+    <text x="752" y="195" font-family="Times New Roman" font-size="18" font-style="italic">1</text>
+
+    <!-- Edge 3 -> 2 -->
+    <line x1="816.6" y1="325" x2="816.6" y2="225" stroke="#000000" stroke-width="1.8"/>
+    <path d="M 816.6 275 L 816.6 260" stroke="#000000" stroke-width="1.8" marker-end="url(#mid-arrow)"/>
+
+    <!-- Edge 4 -> 3 -->
+    <line x1="730" y1="375" x2="816.6" y2="325" stroke="#000000" stroke-width="1.8"/>
+    <path d="M 773.3 350 L 782 345" stroke="#000000" stroke-width="1.8" marker-end="url(#mid-arrow)"/>
+
+    <!-- Double Parallel Edges between 4 and 5 -->
+    <!-- Top parallel line: 4 -> 5 -->
+    <line x1="730" y1="367" x2="643.4" y2="367" stroke="#000000" stroke-width="1.8"/>
+    <path d="M 686.7 367 L 675 367" stroke="#000000" stroke-width="1.8" marker-end="url(#mid-arrow)"/>
+    
+    <!-- Bottom parallel line: 5 -> 4 -->
+    <line x1="643.4" y1="383" x2="730" y2="383" stroke="#000000" stroke-width="1.8"/>
+    <path d="M 686.7 383 L 698 383" stroke="#000000" stroke-width="1.8" marker-end="url(#mid-arrow)"/>
+
+    <!-- Edge 5 -> 6 -->
+    <line x1="643.4" y1="325" x2="643.4" y2="225" stroke="#000000" stroke-width="1.8"/>
+    <path d="M 643.4 275 L 643.4 260" stroke="#000000" stroke-width="1.8" marker-end="url(#mid-arrow)"/>
+
+    <!-- Interior Chords -->
+    <!-- Edge 1 -> 4 -->
+    <line x1="730" y1="175" x2="730" y2="375" stroke="#000000" stroke-width="1.8"/>
+    <path d="M 730 275 L 730 310" stroke="#000000" stroke-width="1.8" marker-end="url(#mid-arrow)"/>
+
+    <!-- Edge 2 -> 4 -->
+    <line x1="816.6" y1="225" x2="730" y2="375" stroke="#000000" stroke-width="1.8"/>
+    <path d="M 773.3 300 L 755 331.7" stroke="#000000" stroke-width="1.8" marker-end="url(#mid-arrow)"/>
+
+    <!-- Edge 5 -> 2 -->
+    <line x1="643.4" y1="325" x2="816.6" y2="225" stroke="#000000" stroke-width="1.8"/>
+    <path d="M 730 275 L 773.3 250" stroke="#000000" stroke-width="1.8" marker-end="url(#mid-arrow)"/>
+
+    <!-- Edge 4 -> 1 (Diagonal Chord 4 -> 1) -->
+    <line x1="730" y1="375" x2="730" y2="175" stroke="#000000" stroke-width="1.8"/>
+    <path d="M 730 275 L 730 220" stroke="#000000" stroke-width="1.8" marker-end="url(#mid-arrow)"/>
+
+
+    <!-- GRAPH VERTICES (Circles with Numbers) -->
+    <!-- Node 1 -->
+    <circle cx="730" cy="175" r="18" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+    <text x="730" y="181" font-family="Times New Roman" font-size="18" text-anchor="middle">1</text>
+
+    <!-- Node 2 -->
+    <circle cx="816.6" cy="225" r="18" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+    <text x="816.6" y="231" font-family="Times New Roman" font-size="18" text-anchor="middle">2</text>
+
+    <!-- Node 3 -->
+    <circle cx="816.6" cy="325" r="18" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+    <text x="816.6" y="331" font-family="Times New Roman" font-size="18" text-anchor="middle">3</text>
+
+    <!-- Node 4 -->
+    <circle cx="730" cy="375" r="18" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+    <text x="730" y="381" font-family="Times New Roman" font-size="18" text-anchor="middle">4</text>
+
+    <!-- Node 5 -->
+    <circle cx="643.4" cy="325" r="18" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+    <text x="643.4" y="331" font-family="Times New Roman" font-size="18" text-anchor="middle">5</text>
+
+    <!-- Node 6 -->
+    <circle cx="643.4" cy="225" r="18" fill="#ffffff" stroke="#000000" stroke-width="1.5"/>
+    <text x="643.4" y="231" font-family="Times New Roman" font-size="18" text-anchor="middle">6</text>
+
+    <!-- Caption -->
+    <text x="730" y="420" font-family="Times New Roman" font-size="20" text-anchor="middle">Fig 02</text>
+  </g>
+</svg>

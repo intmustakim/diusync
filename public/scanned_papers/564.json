@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Agricultural Science",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Final Examination, Spring 2026",
+    "courseCode": "0811-1101",
+    "courseTitle": "Agronomy-I (Principles of Agronomy)",
+    "sectionsAndTeachers": "Section: All | Level: 1-Term: 1 | Teacher's Initial: MTA",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": "\"Split answering is strictly prohibited\""
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "List down the limitations of crop rotation under Bangladesh conditions.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO1 CLO6 C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Analyze the differences between soil fertility and soil productivity with suitable examples.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO2 CLO6 C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Evaluate the characteristics of an ideal tilth and justify their importance for crop production.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO4 CLO5 C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Explain the determinants of ploughing.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO4 CLO5 C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Define biofertilizers and integrated nutrient management (INM).",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO1 CLO5 C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Illustrate how biofertilizers and integrated nutrient management (INM) improve crop production with suitable examples.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO3 CLO5 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Illustrate the use of seedling raising and transplanting practices in crop establishment.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO4 CLO3 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Write down the 5 Nitrogenous fertilizer names with their chemical formula and nutrient percentage.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO1 CLO6 C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Develop a comprehensive classification of plant nutrients by categorizing macro and micronutrients along with their available forms.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "PLO1 CLO6 C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Compare and analyze the roles and deficiency symptoms of nitrogen and potassium in plant growth.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "PLO1 CLO6 C4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

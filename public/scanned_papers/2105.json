@@ -1,0 +1,167 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Information Technology & Management",
+    "examTitle": "Midterm Examination, Fall 2026",
+    "courseCode": "ITM201",
+    "courseTitle": "Managerial Accounting",
+    "sectionsAndTeachers": "Level: 2 Term: 1 Section: A Instructor: DAR",
+    "time": "1 Hour and 30 minutes",
+    "marks": "25",
+    "answerAll": "Answer all the Questions.",
+    "instructions": "A) Answer all the Questions. [at right side the allocated marks and corresponding course outcomes are indicated] B) During the exam you are not allowed to leave the exam hall to have water or restroom, but if you finish early, you may leave the hall submitting the script. C) Do not keep your mobile phone or digital watch in your bag during the exam and keep all your belongings in a secure place. D) Be respectful to the Exam ethics. Use own Stationary."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Outline the examples of each of the three basic manufacturing cost categories.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO-1 L-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "How the managerial accounting is different from traditional accounting?",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Febrilife Company has the following cost and expense data for the year ending December 31, 2025. [Table data: Raw materials 1/1/25: Tk 30,000; Raw materials 12/31/25: Tk 20,000; Depreciation on delivery equipment: Tk 5000; Cost of raw materials purchases: Tk 205,000; Indirect materials: Tk 15,000; Work in process 1/1/25: Tk 80,000; Work in process 12/31/25: Tk 50,000; Finished goods 1/1/25: Tk 110,000; Finished goods 12/31/25: Tk 120,000; Direct labour: Tk 350,000; Production line maintenance salaries: Tk 35,000; Insurance, factory: Tk 14,000; Contractual labour for delivery: Tk 6,000; Utilities expense: Tk 45,000; Revenue from sales: Tk 20,00,000; Delivery expenses: Tk 100,000; Sales commissions: Tk 150,000; Supplies expense for office: Tk 9,000; Factory machinery rent: Tk 30,000; Office utilities: Tk 45,000; Miscellaneous costs: Tk 24,000; Promotional expenses: Tk 30,000]",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CLO-2 L-3",
+          "hasFigure": true,
+          "figureDescription": "Table containing cost and expense data for Febrilife Company"
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Determine the cost of goods sold for Febrilife Company for 2025.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Construct an income statement for Febrilife for 2025.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Mexico Company Limited produces a product selling at Tk. 20 per unit. Variable cost per unit is Tk. 10. Annual fixed cost is Tk. 1,50,000. Estimated sales for the period are 25,000 units. Calculate:",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CLO-2 L-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "The break-even point in units and Taka.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "The contribution margin and contribution margin ratio.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "The margin of safety and margin of safety ratio.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "d",
+          "text": "The estimated profit for the period (NOI).",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "e",
+          "text": "The new break-even point if fixed cost is increased by 20%.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "f",
+          "text": "The new break-even point if variable cost is increased by 12.5%.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "g",
+          "text": "The new break-even point and margin of safety ratio if the selling price is decreased by 8%.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "h",
+          "text": "The sales volume in units if the company wants to earn a profit of Tk. 1,50,000 before tax.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

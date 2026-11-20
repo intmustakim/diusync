@@ -1,0 +1,82 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computing and Information Systems",
+    "examTitle": "Class Test 02",
+    "courseCode": "CIS 315",
+    "courseTitle": "Big Data Analysis and Applications",
+    "sectionsAndTeachers": "SET - A",
+    "time": "30 Mins",
+    "marks": "15",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Explain how Velocity and Variety present distinct architectural processing challenges compared to simple scaling of pure Volume in streaming analytics platforms.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Distinguish between Veracity and Valence in Big Data ecosystems, providing a brief real-world example for each.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Why do traditional POSIX file systems fail when scaled across petabyte-level storage clusters? Detail the limitations of file locking and centralized metadata overhead.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "According to the CAP Theorem, explain why distributed network storage systems like HDFS must choose between Consistency or Availability during a network partition.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Describe the core responsibilities of the HDFS NameNode and explain how the \"Small Files Problem\" severely impacts NameNode RAM capacity.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Outline the step-by-step data lifecycle during an HDFS Write Pipeline from the client stream to DataNode replication.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

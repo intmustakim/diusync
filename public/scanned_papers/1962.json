@@ -1,0 +1,112 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Agricultural Sciences",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Final Examination-Summer 2026",
+    "courseCode": "0811 2201",
+    "courseTitle": "Cropping System and Crop Farm Management",
+    "sectionsAndTeachers": "Level and Term: L2 S2, Section: All, Course Teacher Initials: UHH",
+    "time": "2 hours",
+    "marks": "40",
+    "answerAll": "Splitting any answer is strictly prohibited",
+    "instructions": "The figures in the right margin indicate the full marks and corresponding course outcomes."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "State the objectives and utility of a Crop Calendar for a farmer.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3, PLO3 C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Outline the major steps involved in preparing a Crop Calendar for a given crop.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO3, PLO3 C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Describe the Crop Cutting Experiment (CCE) as a method of crop yield estimation, and explain how Crop Reporting and Crop Forecasting help policymakers ensure food security.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO5, PLO1 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Classify the categories of land use system in Bangladesh.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO3, PLO3 C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Analyze the major factors responsible for changes in crop area, production, and yield of Bangladesh over time.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO3, PLO3 C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Discuss the basic decisions involved in farm management.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO5, PLO2 C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Explain any three economic principles (comparative advantage, diminishing returns, substitution, cost analysis) applied in farm planning.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO5, PLO2 C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "A one-hectare rice farm has a Total Variable Cost of Tk 1,000 and a Total Fixed Cost of Tk 400. The farmer harvests 5,000 kg/hectare and sells rice at Tk 0.30/kg. Calculate the Benefit-Cost Ratio (BCR) and interpret the result.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO3, PLO2 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "State the principles considered while preparing a cropping scheme.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3, PLO2 C2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

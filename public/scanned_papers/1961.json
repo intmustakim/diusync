@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Agricultural Sciences",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Midterm Examination-Summer 2026",
+    "courseCode": "0819 2201",
+    "courseTitle": "Genetics and Plant Breeding -I (Principles of Genetics and Cytogenetics)",
+    "sectionsAndTeachers": "Level and Term: L-2, T-2; Section: 251 (A & B); Course Teacher Initials: MAS & MAR",
+    "time": "1 Hr 30 minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": "Splitting any answer is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define euchromatin and heterochromatin. Enumerate their important characteristics",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "PLO1,CLO1,C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Draw and leble the typical structure of a somatic chromosome at the metaphase stage.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO1,CLO1,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Briefly describe the polytene chromosome with functions.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO1,CLO1,C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Contrast between the centromere and nucleolar organizer region.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "PLO1,CLO1,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Differentiate the roles of different types of RNA in protein synthesis",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO2,CLO1,C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "What is the importance of the hydrogen bonds in DNA structure?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "PLO2,CLO1,C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Compare and contrast the different models of DNA replication.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO2,CLO1,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Describe the characteristics of cpDNA and show how they are useful in plant studies.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "PLO2,CLO1,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "How do DNA packaged into chromosome?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO1,CLO2,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Analyze the consequences of errors in DNA replication on an organism.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "PLO1,CLO2, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

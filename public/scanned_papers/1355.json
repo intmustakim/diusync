@@ -1,0 +1,87 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Spring 2026",
+    "courseCode": "AOL101",
+    "courseTitle": "Art of Living",
+    "sectionsAndTeachers": "Sections & Teachers: MSP(A,B,C,D), SAM(E,F,G), SAS(H,I,J)",
+    "time": "2:00 Hours",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Fahad is a university student who has many daily tasks such as attending classes, completing assignments, and helping his family. However, he often wastes time scrolling social media and spends money on unnecessary items instead of saving for future needs. As a result, he struggles to manage both his time and finances effectively. Based on the above scenario, explain how poor time management and irresponsible financial behavior are affecting Fahad's daily life, and suggest practical strategies he can use to prioritize tasks, manage his routine, and improve his budgeting and saving habits.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Analyze how this method helps in organizing ideas, improving memory, and planning tasks. Also, describe how a student can use it for better learning and decision-making. Layout a Mind Map for Career Planning Roadmap.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2 Level-4",
+          "hasFigure": true,
+          "figureDescription": "A mind map diagram with 'MY GOALS' in the center, connected to branches labeled: ARTISTIC, ATTITUDE, CAREER, EDUCATION, FAMILY, FINANCIAL, PHYSICAL, PLEASURE, and PUBLIC SERVICE."
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Observe the above pictures. Justify how body language, appearance, and communication style influence first impressions. Summarize how a student can use both verbal and non-verbal communication to create a positive impression in academic and professional settings.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CLO-3 Level-4",
+          "hasFigure": true,
+          "figureDescription": "An illustration titled 'Understanding Impression Management Strategies for Success' showing people interacting with various icons like stars, a heart, and a smiley face."
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Joynal Abedin is a software engineering student. He is going to present his mobile app project in front of his teachers and classmates. He feels nervous, his slides contain too much information, and he cannot speak clearly. His body language is weak, and he finds it difficult to answer questions. Explain the importance of effective presentation skills. Explain how Joynal Abedin can improve his presentation using good preparation. Also, suggest how continuous practice and feedback can help him become a better presenter.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO-3 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Evaluate how skills like critical thinking, communication, collaboration, creativity, adaptability, and digital literacy are important for students in today's world. Provide relevant examples to support your answer.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CLO-4 Level-4",
+          "hasFigure": true,
+          "figureDescription": "An illustration titled '4C's OF 21ST-CENTURY LEARNING SKILLS' showing icons for Critical Thinking, Communication, Collaboration, and Creativity."
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Hania is an active social media user. She often shares posts, photos, and opinions online without thinking much. Sometimes her posts affect how her family, friends, and outsider friends see her. She is also not careful about her privacy settings. Explain about social media influence and digital reputation and how hania can use social media responsibly, protect her privacy, and maintain a positive digital image.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO-4 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

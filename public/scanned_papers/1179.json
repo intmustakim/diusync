@@ -1,0 +1,92 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Fall-2025",
+    "courseCode": "SE 411",
+    "courseTitle": "Software Project Management & Documentation",
+    "sectionsAndTeachers": "Sections 38A & 38B, Teachers: MKS",
+    "time": "1:30 Hrs",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Allocate two requirements in an empty RTM structure related to above case.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-1 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Generate a list of required project management skills which are appropriate for this project.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-1 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Figure Out the values of empty boxes after predicting any values in \"?\" space and identify CP in Activity on Arrow diagram given underneath.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CO-2 Level-4",
+          "hasFigure": true,
+          "figureDescription": "Arrow on Activity (AOA) diagram with nodes and activity boxes containing durations."
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "From your answer on above AOA, Correlate the values to the following table after completing the table. Activities Predecessors Duration (in Day) A. -- -- B. -- --",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-2 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Outline a Work Breakdown structure for the above project given in case study.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-2 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "d",
+          "text": "Figure out a solution using any quality improvement tool if your primary releases are less standard to clients.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-2 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "e",
+          "text": "Distinguish between i. EV vs PV and ii. CV vs SV in costing.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO-2 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

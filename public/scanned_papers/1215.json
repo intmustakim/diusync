@@ -1,0 +1,52 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": null,
+    "examTitle": "Classtest 1",
+    "courseCode": "CSE 115",
+    "courseTitle": "Introduction to Biology and Chemistry for Computation",
+    "sectionsAndTeachers": "Section: 72_G",
+    "time": "35 minutes",
+    "marks": null,
+    "answerAll": null,
+    "instructions": "Date: 10/06/2026"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "A chemical factory uses computers, sensors, and a Distributed Control System to monitor temperature, pressure, flow rate, and chemical concentration during production. At the same time, the factory also monitors wastewater and harmful gas emissions to reduce environmental pollution. Explain how computers can be used for real-time process control, monitoring, and environmental protection in this situation. Mention at least two benefits of using computer-based systems in chemical industries.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "A biology student is studying two genetic molecules found inside a cell. One molecule stores hereditary information in a double-helix structure, while the other helps carry genetic instructions for protein synthesis. Explain the structure of the molecule that stores genetic information. Then compare it with the molecule that carries genetic instructions by mentioning at least three major differences.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "A food testing laboratory wants to check whether a soft drink contains harmful chemicals or contaminants. Explain how chromatography can help analyze the sample and identify different components. Then mention some other application areas where chromatography can be used.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

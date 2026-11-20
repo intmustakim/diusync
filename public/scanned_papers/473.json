@@ -1,0 +1,97 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Summer 2025",
+    "courseCode": "SE323",
+    "courseTitle": "Software Architecture & Design",
+    "sectionsAndTeachers": "Sections & Teachers: AE(A,B), FRR(C-E), ZZM(F,G),MMN(H),DDK(I)",
+    "time": "2 Hour",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "From the scenario, investigate two reasons to keep ExamPro monolithic and three reasons to move to microservices. For each, state the main quality attribute affected, with proper justification.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Sketch an improved Microservice approach to solve the issues faced in monolithic.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Illustrate a Utility Tree for ExamPro.\n• Identify at least 4 qualities.\n• For each quality attribute, provide one or more leaf scenario\n• Add Importance (H/M/L) and Difficulty (H/M/L) per leaf.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CLO-3 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Identify the Sensitivity points and Tradeoffs for the given system considering their impact on quality attributes.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Based on your answer in 1(b) and 2(a,b), Now Classify step by step process for applying Architectural Tradeoff Analysis Method (ATAM) for Exampro, while shifting from Monolithic to Microservice.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO-3 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Summarize three concrete SOLID violations present (name the principle each violates) and explain how each violation harms a quality attribute.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-4 Level-5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "For each violation in 3(a), recommend strategies and state the quality attribute improved and how it eases future microservice extraction.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-4 Level-5",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

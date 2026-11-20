@@ -1,0 +1,87 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Fall 2025",
+    "courseCode": "SE 311",
+    "courseTitle": "Design Pattern",
+    "sectionsAndTeachers": "Sections & Teachers: RJM(A,B), STA(C,D,M), NML(E,F,G,H), MRN(I,J,K,L), DB(N)",
+    "time": "1:30 Hrs.",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "You are designing a restaurant order system. The current OrderManager class is messy:\nclass OrderManager {\nString order1, order2, order3;\nint qty1, qty2, qty3;\ndouble price1, price2, price3;\nvoid addOrder(String o1, int q1, double p1,\nString o2, int q2, double p2,\nString o3, int q3, double p3) {\norder1=o1; qty1=q1; price1=p1;\norder2=o2; qty2=q2; price2=p2;\norder3=o3; qty3=q3; price3=p3;\n}\ndouble calculateBill(String orderName) {\nswitch(orderName) {\ncase \"Pizza\": return qty1*price1 + qty2*price2 + qty3*price3;\ncase \"Burger\": return qty1*price1 + qty2*price2 + qty3*price3;\ndefault: return 0;\n}}}\nDetect the code smells in the given code and Refactor the system to remove all the above code smells while keeping functionality intact.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO-1 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "You are developing a notification system for a messaging application. The system allows users to send different types of notifications depending on user preference:\n• Some notifications are sent via email.\n• Some are sent as text messages.\n• Some appear as push alerts.\nEach notification type has its own delivery mechanism, but the main application should not create these notifications directly. Instead, there is a part of the system responsible for producing notifications. When a notification is needed, the system decides which type to create based on the user's choice and then sends it, without the requester needing to know the exact type.\nClasses/Interface to Use\n• Notification (interface)\n• EmailNotification, SMSNotification, PushNotification (concrete classes)\n• NotificationFactory (class for suitable pattern)\n• AppClient (client class)\nBuild the classes using proper JAVA code so that the client can request and send notifications without needing to know the exact notification type.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Show the output and Identify which exception in the code is a checked exception and which is an unchecked exception.\nimport java.io.IOException;\nclass StudentScores {\npublic static void main(String[] args) {\ntry {\nreadScores(false);\n} catch (IOException e) {\nSystem.out.println(\"An Exception occurred!\");\n}\nint[] scores = {85, 90, 120};\nfor (int s : scores) {\nif (s < 0 || s > 100) {\nthrow new RuntimeException(\"Invalid score: \");\n}\n}\nSystem.out.println(\"All scores are valid!\");\n}\npublic static void readScores(boolean fileExists) throws IOException {\nif (!fileExists) {\nthrow new IOException();\n}\nSystem.out.println(\"File read successfully.\");\n}\n}",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Classify the difference between lazy and eager loading with examples.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "In an application, there is a single logging system called Logger that records events and messages. All modules in the application must use the same Logger object, and no module should be able to create another logging object.\nDraw the class diagram showing the Logger class and a client module that uses it, clearly indicating how the client accesses the single Logger object.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "You are developing a graphic editor application where users can create various shapes. The application currently supports Circle and Rectangle shapes.\nUsers should be able to duplicate existing shapes and then modify their properties (such as color or size) without changing the original shape.\nThe classes that must be used are:\n• Shape (interface)\n• Circle (concrete class)\n• Rectangle (concrete class)\n• GraphicEditor(client class)\nConstruct the above classes using suitable design pattern so that a user can create a shape, duplicate it, and modify the duplicate independently of the originals.(proper JAVA code)",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

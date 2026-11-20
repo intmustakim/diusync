@@ -1,0 +1,92 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science and Engineering",
+    "examTitle": "Mid Semester Examination, Fall-2024",
+    "courseCode": "CSE335",
+    "courseTitle": "Computer Architecture and Organization",
+    "sectionsAndTeachers": "Level: L3 Term: T1 Batch: 63",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Throughout history, people have relied on their brains for calculations. In the past, they used simple tools like fingers or pebbles for counting. Explain the main elements of computer in brief with functions.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "The development of computers has gone through different generations, each generation marked by significant advancements in terms of technology and architecture. Now, compare the main characteristic features of 1st and 2nd generation electronic computer.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Suppose, you are finding the best instruction method to make the processor fast as possible to process. Now, apply the 2-operand and 1-operand instruction operation technique in the computer architectures for the following instruction: $g \\leftarrow x + h / c * d$. Assume that all data are in registers.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Illustrate how instruction formatting can be fixed and variable depending on the microprocessor design with diagram and examples for both format.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Apply the addressing techniques if you want to store a data \"54D5607\" into \"ABCDEFH\" address in a computer memory.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Data representation is the method used to encode information into a format that can be used and understood by computer systems. It involves the conversion of real-world data, such as text, images, sounds, numbers, into forms like binary or hexadecimal which computers can process. Now, convert the binary $10110111$ into hexadecimal and then take that number into octal by following proper process.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "An iterative design process is a project management and design approach to the development lifecycle that prioritizes flexibility, adaptability, and continuous improvement. Draw the flowchart of an iterative design process. Also give a truth table for XNOR gate for 3 bit input.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

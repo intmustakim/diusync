@@ -1,0 +1,102 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Final Examination, Spring – 2025",
+    "courseCode": "0713-223",
+    "courseTitle": "Energy Conversion II",
+    "sectionsAndTeachers": "Section: A, B, C, D | Level-Term: L2-T2 | Teacher's Initial: NR",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer all the questions below.",
+    "instructions": "Right margin shows the course outcomes and allocated marks."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "What is back emf? Mention its significance on armature current.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-1 C(2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Briefly describe the followings with necessary curve for series DC motor, (i) Electrical Characteristic (ii) Mechanical Characteristic",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-1 C(2)",
+          "hasFigure": true,
+          "figureDescription": "Necessary curves for series DC motor characteristics"
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Describe the effect of field current changes on a synchronous motor with phasor diagram.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-2 C(4)",
+          "hasFigure": true,
+          "figureDescription": "Phasor diagram for synchronous motor"
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Discuss the commutation process in the DC generator with necessary diagrams. Why does fire occur in commutators?",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO-2 C(4)",
+          "hasFigure": true,
+          "figureDescription": "Diagrams for commutation process"
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "A shunt generator has a full load current of $196\\text{ A}$ at $220\\text{ V}$. The stray losses are $720\\text{ W}$ and the shunt field coil resistance is $55\\text{ }\\Omega$. If it has a full load efficiency of $88\\%$, find the armature resistance. Also, find the load current that corresponds to maximum efficiency.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-3 C(4)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "A 4-pole, $250\\text{ V}$ d.c. series motor takes $20\\text{ A}$ and runs at $900\\text{ r.p.m}$. Each field coil has resistance of $0.025\\text{ ohm}$ and the resistance of the armature is $0.1\\text{ ohm}$. Determine the speed that run the motor by developing the same torque if: (i) a diverter of $0.2\\text{ ohm}$ is connected in parallel with the series field (ii) rearranging the field coils in two series and parallel groups. Assume unsaturated magnetic operation.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CO-3 C(5)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "A d.c. shunt machine generates $250\\text{-V}$ on open circuit at $1000\\text{ r.p.m}$. Effective armature resistance is $0.5\\text{ }\\Omega$, field resistance is $250\\text{ }\\Omega$, input to machine running as a motor on no load is $4\\text{ A}$ at $250\\text{ V}$. Calculate speed of machine as a motor taking $40\\text{ A}$ at $250\\text{ V}$. Armature reaction weakens field by $4\\%$.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO-3 C(4)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "A $2300\\text{-V}$ $1000\\text{-hp}$ $0.8\\text{-PF}$ leading $60\\text{-Hz}$ two-pole Y-connected synchronous motor has a synchronous reactance of $2.8\\text{ }\\Omega$ and an armature resistance of $0.4\\text{ }\\Omega$. At $60\\text{ Hz}$, its friction and windage losses are $24\\text{ kW}$, and its core losses are $18\\text{ kW}$. The field circuit has a dc voltage of $200\\text{ V}$, and the maximum $I_f$ is $10\\text{ A}$. Answer the following questions about the motor, assuming that it is being supplied by an infinite bus. (i) Find $I_A$ and $E_A$ with angle if this machine operates at unity power factor when supplying full load. (ii) What is the motor's efficiency at full load and unity power factor? (iii) If the flux were increased by $2.83\\%$, what would the new value of the armature current be? What would the new power factor be? How much reactive power is being consumed or supplied by the motor?",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO-3 C(5)",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

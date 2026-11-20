@@ -1,0 +1,87 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Fall 2026",
+    "courseCode": "SE332",
+    "courseTitle": "Information System Security",
+    "sectionsAndTeachers": "Sections & Teachers: 42 & (A,B,C,D) IAT, (E,F,G)UKD, (H)RI,(I)AHZ, (J)AHR",
+    "time": "1 Hour 30 Mins",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Critically evaluate Sami's statements and determine whether his interpretations are correct or incorrect. Illustrate your evaluation by identifying and explaining the vulnerability, threat, hacker, and cracker in the given scenario.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-1 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Identify the security shortcomings in the scenario, and suggest preventive measures based on the relevant SSDLC phases.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-1 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "A university has developed a web-based Student Management System where students can view their academic records, course registrations, and payment information. During a security assessment, it was discovered that a student could modify the student ID in the URL to access another student's confidential records. Furthermore, by manipulating certain HTTP requests, the student could change other students' grades and execute administrative operations without having the necessary privileges. Determine the security vulnerabilities that may have enabled these activities and propose appropriate strategies to prevent such attacks.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-1 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Students in a university laboratory exchange applications using USB drives and shared folders. Technicians discover that malicious code has attached itself to several executable files and spreads whenever those files are executed. A second malicious program independently scans the laboratory network and copies itself to other computers without requiring users to open infected files. Meanwhile, several computers begin receiving instructions from an external server and simultaneously flood a public website with traffic. Identify the distinct types of malware indicated by the scenario. Explain the reasoning behind your conclusions. Propose one countermeasure for each identified malware type.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-1 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "A cybersecurity researcher discovers a secret message encrypted using a three-stage cascading encryption system based on the given 24-character index table (indices 0-23) in appendix A. In the first stage, decrypt the Caesar ciphertext $\\pi \\heartsuit + \\Omega C$ using a Caesar shift of 7. In the second stage, use the five-character plaintext obtained from the Caesar decryption as the OTP key to decrypt the ciphertext $\\theta @ \\clubsuit \\# \\alpha$. In the final stage, take the first four characters of the recovered OTP plaintext, convert them into numerical indices, group them into pairs, and decrypt them using a Hill cipher with key matrix K: Determine the final four-character plaintext.",
+          "displayMath": "$K = \\begin{bmatrix} 1 & 1 \\\\ 1 & 2 \\end{bmatrix}$",
+          "marks": "2+2.5+2.5",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": true,
+          "figureDescription": "Appendix A table provided"
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "A cybersecurity analyst intercepts the plaintext UREVEM encrypted using the Playfair cipher with the keyword SECURITY. Decrypt the ciphertext to recover the original plaintext. Show the Playfair matrix construction, ciphertext pair formation, and the decryption steps for each pair.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

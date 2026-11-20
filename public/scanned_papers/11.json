@@ -1,0 +1,107 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computing and Information System",
+    "examTitle": "Final Examination, Summer-2026",
+    "courseCode": "CIS 413",
+    "courseTitle": "INFORMATION SYSTEM MANGEMENT",
+    "sectionsAndTeachers": "Level: 4 Term: 1",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Scenario: A large hospital network is experiencing increasing patient waiting times, rising operational costs, and declining patient satisfaction. Management is considering either expanding hospital facilities or investing in a digital patient-management system. Classify this business challenge as a structured, semi-structured, or unstructured problem. Justify your answer by applying the Systems Approach.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "L4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Analyze how a Decision Support System (DSS) can assist management in addressing this problem. Clearly explain the essential components of the DSS—data, model, and user interface—and describe how each contributes to the decision-making process.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "L4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Scenario: A food-processing company plans to introduce a new packaged product. However, the company is uncertain about production costs because raw-material prices fluctuate, while customer demand may vary significantly during different seasons. Explain how you would develop a spreadsheet-based management model to estimate the product's cash flow, profitability, and suitable selling price.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "L3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Explain how What-If Analysis (Data Manipulation) can be used to evaluate different business scenarios. Give suitable examples involving raw-material cost, selling price, production volume, and customer demand.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "L3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Scenario: An insurance company wants to develop a rule-based Expert System to automatically evaluate automobile insurance claims. Currently, experienced insurance officers examine claims and decide whether they should be approved, rejected, or sent for further investigation. Describe the Knowledge Capture (Knowledge Acquisition) process. Explain how developers can obtain the decision-making knowledge of experienced insurance officers.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "L3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Explain multiple levels of knowledge representation, including meta-knowledge, and demonstrate how these levels can be represented as rules in the proposed insurance Expert System.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "L4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Scenario: A rapidly growing e-commerce company has expanded its operations across several countries. However, sales teams, warehouse staff, regional managers, and top executives are using separate systems, resulting in delayed reports, duplicated information, and poor coordination. Analyze TWO different types of Management Information Systems (MIS), such as a Transaction Processing System (TPS) and an Executive Information System (EIS).",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "L4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Evaluate how each system supports the information and decision-making needs of different organizational levels in e-commerce.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "L5",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

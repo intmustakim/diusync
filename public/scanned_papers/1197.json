@@ -1,0 +1,107 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Semester Examination, Fall 2024",
+    "courseCode": "CSE212",
+    "courseTitle": "Discrete Mathematics",
+    "sectionsAndTeachers": "Level: 2 Term: 1 Batch: 65",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Determine whether the given relation is reflexive, symmetric, transitive, or none of these. Justify your answers.\ni. C is the circle relation on the set of real numbers: For every $x, y \\in \\mathbb{R}, x C y \\Leftrightarrow x^2 + y^2 = 1$.\nii. D is the \"divides\" relation on $\\mathbb{Z}^+$: For all positive integers $m$ and $n, m D n \\Leftrightarrow m | n$",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Use mathematical induction to prove that for all non-negative integers $n$.",
+          "displayMath": "1 + \\frac{1}{2} + \\frac{1}{2^2} + \\frac{1}{2^3} + \\dots + \\frac{1}{2^n} = 2 - \\frac{1}{2^n}",
+          "marks": "6",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Prove whether the following graphs $G$ and $G'$ are isomorphic or not?",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "Two graphs G and G'. Graph G has vertices {a, b, c, d, e, f, g, h} in a rectangular layout with internal cross connections. Graph G' has vertices {s, t, u, v, w, x, y, z} in a similar rectangular layout with internal cross connections."
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Apply the concept of Dijkstra's algorithm to find the shortest path from $a$ to $z$.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "A weighted undirected graph with vertices a, b, c, d, e, f, g, z. Edge weights: (a,b)=1, (a,e)=4, (b,c)=1, (b,e)=8, (c,d)=1, (c,f)=7, (d,g)=8, (d,z)=20, (e,f)=1, (f,g)=1, (g,z)=1."
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Justify whether the following graphs are bipartite or not.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "Two graphs labeled Graph: A and Graph: B. Graph A has vertices v1 through v6. Graph B has vertices v1 through v7."
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Draw these Graphs-\ni. $C_5$\nii. $K_{4,3}$\niii. $W_7$",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Apply Prim's algorithm on the following graph starting at node $a$ to construct a minimum spanning tree indicating the order in which edges are added to form each tree, and find the weight of the tree.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "A weighted undirected graph with vertices a, b, c, d, e, f, g. Edge weights: (a,b)=1, (a,g)=8, (b,c)=7, (b,g)=10, (c,d)=4, (c,e)=10, (d,e)=3, (d,f)=5, (e,f)=2, (e,g)=9, (f,g)=6."
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Draw a graph from the following adjacency matrix.",
+          "displayMath": "\\begin{bmatrix} 0 & 0 & 0 & 1 & 2 \\\\ 0 & 0 & 0 & 1 & 1 \\\\ 0 & 0 & 0 & 2 & 1 \\\\ 1 & 1 & 2 & 0 & 0 \\\\ 2 & 1 & 1 & 0 & 0 \\end{bmatrix}",
+          "marks": "3",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

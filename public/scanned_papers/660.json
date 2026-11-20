@@ -1,0 +1,142 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Nutrition and Food Engineering",
+    "examTitle": "Final Examination Spring 2025",
+    "courseCode": "0511-1105",
+    "courseTitle": "Basic Human Nutrition",
+    "sectionsAndTeachers": "Section: 252 All, Course Teacher Initials: FA, TT",
+    "time": "2 hours",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": "Splitting any answer is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "List four major food sources of Vitamin A from both animal and plant origins.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO3, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Explain how Vitamin D deficiency contributes to rickets in children",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO3, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Name four deficiency symptoms of Vitamin C (scurvy).",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO3, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Calculate the total protein content in a meal consisting of 100g of chicken (25g protein/100g) and 50g of lentils (9g protein/100g). Determine if this meal meets the daily protein requirement for a 25-year-old man, assuming a requirement of 0.8g protein/kg body weight and a body weight of 70kg.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO3, PLO1, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Analyze the role of iodine deficiency in human health",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO4, PLO1, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Name two major food sources of Vitamin D",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO3, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Describe three functions of calcium in the human body.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "Describe three deficiency symptoms of iodine.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Compare the functions of calcium and phosphorus in bone development.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO4, PLO1, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Demonstrate how incomplete proteins from lentils and wheat can be combined to form a complete protein diet for a vegetarian. Provide specific examples of foods and their amino acid contribution",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO4, PLO1, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Select two food sources of folic acid and two food sources of Vitamin B12 and justify how they support the nutritional needs of an pregnant woman.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO4, PLO1, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Differentiate between the deficiency symptoms of Vitamin C and Vitamin B3 (Niacin) based on their effects on gums versus skin.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO4, PLO1, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

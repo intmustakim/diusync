@@ -1,0 +1,97 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Department of Business Administration",
+    "department": "Department of Business Administration",
+    "examTitle": "Mid Term Examination, Fall 2026",
+    "courseCode": "0613-114",
+    "courseTitle": "Programming for Business Analytics",
+    "sectionsAndTeachers": "Section: A, B, C, D, E, F, G, H | Teachers' Initial: Asfaqur/Sagar/Sadman/Rabbi",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and the corresponding Course Learning Outcome. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "A bank wants to show a customer how a deposit of Tk 50,000 grows at 13% interest per year. The program must keep adding the yearly interest until the balance reaches at least Tk 120,000. The number of years is not known in advance. (a) Explain the three parts of every loop: initialization, condition and update. Identify each part for this savings problem, and state whether a for loop or a while loop suits it better.",
+          "displayMath": null,
+          "marks": "3+2=5",
+          "clo": "CLO-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "(b) Demonstrate which of the following variable names are valid and which are invalid in Python. For each invalid name, state the naming rule it breaks. net_profit, 3rd_quarter, unit cost, sales-tax, _count, if",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "A loyalty program assigns a membership tier to each bill. Study the following code segment:\nprice = 250\nqty = 4\ndiscount = 10\nsubtotal = price * qty\ntotal = subtotal - subtotal * discount / 100\npoints = int(total) // 100\ncode = \"BDT\" + str(points)\nprint(total)\nprint(points, total % 300)\nprint(code * 2)\nif total >= 900 and points > 8:\n    print(\"Gold\")\nelif total >= 900:\n    print(\"Silver\")\nelse:\n    print(\"Regular\")\n(a) Apply the rules of Python operators and if-elif-else statements to work out the exact output the program prints.",
+          "displayMath": null,
+          "marks": "4+1=5",
+          "clo": "CLO-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "(b) Distinguish between the value and data type of points with and without int(), and examine whether the printed tier would change.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "The program below should read a customer's name, the quantity, the unit price and the membership status, then print the amount payable after a 10% member discount. It contains FIVE errors.\nname = input(\"Customer name: \")\nqty = input(\"Quantity: \")\nprice = float(input(\"Unit price: \"))\nmember = input(\"Member (y/n): \")\nsubtotal = qty * price\nif member = \"y\":\n    discount = subtotal * 10 / 100\nelse:\n    discount = 0\npayable = subtotal - discount\nprint(\"Customer: \" + name)\nprint(\"Amount payable: \" + payable)\nAnalyze the program to distinguish each of the five errors. For each one, state the line, give the reason it is wrong and write the corrected line. (1 mark for each error)",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "A courier company in Dhaka calculates the delivery charge of a parcel using the rates below.\nLocation | Up to 1 kg | Above 1 kg\nInside Dhaka | Tk 60 | Tk 60 + Tk 20 per kg above 1 kg\nOutside Dhaka | Tk 120 | Tk 120 + Tk 30 per kg above 1 kg\nPremium customers receive a 10% discount on the final charge, wherever the parcel goes.\n(a) Apply nested if-else statements to write a complete Python program that reads the delivery location (\"inside\" or \"outside\"), the parcel weight in kg (decimal) and whether the customer is premium (\"y\" or \"n\"), then calculates the charge and prints it.",
+          "displayMath": null,
+          "marks": "8+2=10",
+          "clo": "CLO-2",
+          "hasFigure": true,
+          "figureDescription": "Table showing delivery rates and sample input/output"
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "(b) Apply your program to the following two cases and show the charge it prints for (i) inside Dhaka, 3 kg, premium customer and (ii) outside Dhaka, 0.5 kg, regular customer. Show your calculation.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

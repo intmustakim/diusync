@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Final Examination Fall 2025",
+    "courseCode": "0512-1207",
+    "courseTitle": "Microbial Genetics",
+    "sectionsAndTeachers": "Level and Term: L-1, T-2; Section: 251 (A+B); Course Teacher Initials: DMI & SBN",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": "Splitting any answer is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define the term of transposon. Discuss the mechanism of cut and paste transposition with suitable diagram.",
+          "displayMath": null,
+          "marks": "4.5",
+          "clo": "CLO6, PLO4, C2",
+          "hasFigure": true,
+          "figureDescription": "Diagram of cut and paste transposition"
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Explain the mechanism of copy and paste transposition.",
+          "displayMath": null,
+          "marks": "3.5",
+          "clo": "CLO6, PLO4, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "What is the restriction endonuclease. Illustrate the process of molecular cloning.",
+          "displayMath": null,
+          "marks": "5.0",
+          "clo": "CLO7, PLO6, C2",
+          "hasFigure": true,
+          "figureDescription": "Illustration of molecular cloning"
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Distinguish between the plasmid and vector",
+          "displayMath": null,
+          "marks": "3.0",
+          "clo": "CLO7, PLO6, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Enumerate the types of gene libraries. Elaborate the procedure of gene libraries preparation with diagram.",
+          "displayMath": null,
+          "marks": "4.5",
+          "clo": "CLO7, PLO6, C2",
+          "hasFigure": true,
+          "figureDescription": "Diagram of gene library preparation"
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "What is cloning vector? Enumerate and explain the types of cloning vector",
+          "displayMath": null,
+          "marks": "3.5",
+          "clo": "CLO7, PLO6, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Extend the concept of phages. Explain the structure of phage with suitable diagram.",
+          "displayMath": null,
+          "marks": "3.5",
+          "clo": "CLO6, PLO4, C2",
+          "hasFigure": true,
+          "figureDescription": "Diagram of phage structure"
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Discuss the Phage T4 life cycle with diagram.",
+          "displayMath": null,
+          "marks": "4.5",
+          "clo": "CLO6, PLO4, C6",
+          "hasFigure": true,
+          "figureDescription": "Diagram of Phage T4 life cycle"
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Explain the mating type in bacteria. Discuss the process of mating type in bacteria.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO7, PLO6, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Write the applications of bacterial plasmid in biotechnology and research.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO7, PLO6, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Textile Engineering",
+    "examTitle": "Midterm Examination, Semester: Fall-2026",
+    "courseCode": "0723-313",
+    "courseTitle": "Textile Wet Processing II",
+    "sectionsAndTeachers": "Level & Term: L3T2, Section: F1, F2 & F3, Course Teacher: Dr. Md Morshedur Rahman, Assistant Professor; Shahahriar Hossain Shuvo, Lecturer",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": "Answer all the questions.",
+    "instructions": "Marks are indicated against each question."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Explain why the rate of dyeing should be neither too slow nor too rapid during the exhaust dyeing process. Mention the major factors influencing the rate of dyeing.",
+          "displayMath": null,
+          "marks": "3+2=5",
+          "clo": "CO-1, PO-1, C/L-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Factory A and Factory B are assigned the same order to dye 100% cotton fabric using reactive dyes. Factory A uses a liquor ratio of 1:20, whereas Factory B uses a liquor ratio of 1:5. Mention the potential consequences for Factory A of using a higher liquor ratio than Factory B.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-1, PO-1, C/L-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Draw a neat, labeled diagram of a typical cone package dyeing machine. Briefly explain its working principle.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-1, PO-1, C/L-2",
+          "hasFigure": true,
+          "figureDescription": "Diagram of a typical cone package dyeing machine"
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "A textile dyeing industry aims to minimize tension and creasing in knitted fabric during rope-form dyeing. Select the most suitable dyeing machine and justify your choice with two valid reasons.",
+          "displayMath": null,
+          "marks": "2+4=6",
+          "clo": "CO-1, PO-1, C/L-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Calculate the fabric rope length and dyeing cycle time of a jet dyeing machine using the following data:\n- Fabric GSM: 150 g/m²\n- Total fabric weight: 750 kg\n- Fabric rope diameter: 32 inches\n- Number of nozzles: 4\n- Winch speed: 240 m/min",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO-1, PO-1, C/L-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "A commercial reactive dye contains dichlorotriazine (DCT) as its reactive group. Draw the chemical structure of the dye with features.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO-1, PO-1, C/L-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Explain the mechanisms of chemical reaction in cotton dyeing.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-1, PO-1, C/L-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Classify the continuous dyeing methods used for cotton with reactive dyes. Briefly describe the steps involved in the pad-batch method with a suitable flow diagram.",
+          "displayMath": null,
+          "marks": "3+2=5",
+          "clo": "CO-1, PO-1, C/L-2",
+          "hasFigure": true,
+          "figureDescription": "Flow diagram for pad-batch method"
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "In a continuous dyeing process, the wet pick-up during padding is 80%, and the dye concentration in the padding liquor is 1.5%. Calculate the amount of dye deposited on the fabric, expressed as a percentage of the fabric weight.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO-1, PO-1, C/L-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

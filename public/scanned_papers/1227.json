@@ -1,0 +1,82 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Fall 2025",
+    "courseCode": "STA 101",
+    "courseTitle": "Statistics I",
+    "sectionsAndTeachers": "Sections & Teachers: TBN (43_A-43_D, 43_N); TK (43_I-43_M); MSAM (43_E-43_H, 43-O)",
+    "time": "1 Hour 30 Mins",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Suppose that a new antibody drug is currently under study. It is given to patients once the symptoms have revealed themselves. Of interest is the average (mean) length of time in months' patients live once they start the treatment. A set of 40 patients were selected from the start of treatment until their deaths. Among them, three data (in months) are 34, 45, and 47 were collected. Describe what the key terms refer to in the scenario (Population, Sample, Parameter, Statistic, Variable, and Data).",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Comment the correct data type (qualitative or quantitative) and the correct level of measurements.\ni. The time (in minutes) it takes you to commute to campus.\nii. The colors of the houses around the park",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "The following distribution represents the income (in Tk) of a mobile repairing shop in different days.\n35, 54, 20, 47, 26, 72, 38, 41,\n24, 32, 69, 78, 61, 34, 29, 45, 56,\n67, 75, 43, 37, 59, 52, 63, 50\ni. Derive a frequency distribution table with cumulative relative frequencies.\nii. Sketch an appropriate graph for the given data.\niii. Investigate the Mean, Median and Mode from the frequency distribution in part (i).",
+          "displayMath": null,
+          "marks": "4+2+4=10",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Investigate $Q_2$, $D_8$, and $P_{80}$ of income (in Tk) and comment on the findings.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "A study looks at how students' sleep habits affect their test performance. The table below shows the average hours of sleep per night and their corresponding exam scores for 8 students:\n\n| Sleep Hours (X) | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |\n| Exam Score (Y) | 45 | 50 | 52 | 58 | 65 | 70 | 75 | 78 |\n\ni. Sketch a Box and Whisker Plot for X and Y.\nii. Investigate X and Y according to their variability.",
+          "displayMath": null,
+          "marks": "2+2=4",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": true,
+          "figureDescription": "Table showing Sleep Hours (X) and Exam Score (Y)"
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Attain the shape characteristics of the distribution of Exam Score (Y). (N.B. $\\mu_1 = 61.63$, $\\mu_2 = 130.73$, $\\mu_3 = 287.80$, $\\mu_4 = 26437.67$)",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Civil Engineering",
+    "examTitle": "Midterm Examination, Spring - 2026",
+    "courseCode": "CE 213",
+    "courseTitle": "Mechanics of Solids II",
+    "sectionsAndTeachers": "Section: A, B, C | Level-Term: 2-2 | Teacher's Initial: SAR, JD",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": "Answer all the questions.",
+    "instructions": "Assume any reasonable value if not provided. Right hand margin indicates full marks."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Prove that, in case of plane stress the sum of the normal stresses exerted on a cubic element of material is independent of the orientation of that element.",
+          "displayMath": "\\sigma_x' + \\sigma_y' = \\sigma_x + \\sigma_y",
+          "marks": "04",
+          "clo": "CO1, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "The current state of element with plane stress with respect to xy- axes can be shown in the Fig 2. Determine the following- i. The state of stress with respect to x'y' axes, ii. The principal stresses and principal planes, iii. The maximum in plane shear stress. Then show the stress values on properly oriented stress blocks.",
+          "displayMath": null,
+          "marks": "06",
+          "clo": "CO1, C5",
+          "hasFigure": true,
+          "figureDescription": "Fig 2. Stress element showing 100 MPa normal stress, 100 MPa shear stress, and 250 MPa normal stress at a 20 degree angle."
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "The bent bar shown in Fig 3. Is 200 mm square. Determine the normal stresses at A and B.",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "CO1, C5",
+          "hasFigure": true,
+          "figureDescription": "Fig 3. Bent bar with 450 kN load applied at an angle."
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "Determine the flexural stress at each corner point of the column as shown in Fig 4.",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "CO1, C5",
+          "hasFigure": true,
+          "figureDescription": "Fig 4. Column with 85 kN load applied."
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "A water tank, 12 ft in diameter, is made from steel plates that are 1/2 in. thick. Determine the maximum height to which the tank may be filled if the circumferential stress is limited to 4000 psi. The specific weight of water is 62.4 lb/ft³. [Consider both uniform and non-uniform distribution of pressure]",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "CO3, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

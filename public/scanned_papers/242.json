@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Agricultural Science",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Midterm Examination-Summer 2026",
+    "courseCode": "0816-1207",
+    "courseTitle": "Agricultural Extension -I (Fundamentals of Agricultural Extension Education)",
+    "sectionsAndTeachers": "Section: 253 All | Course Teacher Initials: DSA, MRR | Level and Term: L1, T3",
+    "time": "1 Hour 30 Minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": "Splitting any answer is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "State the objectives of Agricultural Extension.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "PLO1, CLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Enlist major five principles of Agricultural Extension and briefly discuss any one of them.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO1, CLO3, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "List down the major scopes of Agricultural Extension Education.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "PLO1, CLO2, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Show the Phases of Extension work with brief discussion.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO2, CLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Define education. Comparison among formal, non-formal and informal education.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "PLO2, CLO4, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Develop the application of classical conditioning theory of Learning in agriculture with suitable examples.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO4, CLO1, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Construct a model for \"Learning is a continuous process of overcoming obstacles through effort to achieve a goal.\"",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO3, CLO3, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Diagrammatically show the elements of learning.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "PLO2, CLO3, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Illustrate impact points and implications in agricultural extension of major three laws of learning.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO4, CLO4, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Analyze the strategies to minimize the challenges in adult learning.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "PLO4, CLO3, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

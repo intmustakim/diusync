@@ -1,0 +1,112 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Mid-Term Examination, Summer-2026",
+    "courseCode": "0533-111",
+    "courseTitle": "Physics",
+    "sectionsAndTeachers": "Section: A, B, C, D, E, F | Level-Term: L1-T1 | by- TanviR",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": "Answer all of them.",
+    "instructions": "Note: There are three sets of questions in total. Right hand margin indicates full marks."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1",
+          "subNum": "a",
+          "text": "Explain coherent source.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO-1 (C2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1",
+          "subNum": "b",
+          "text": "State the Zeroth law of thermodynamics and describe it.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO-1 (C2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "a",
+          "text": "Express the relation between pressure and volume of a gas in adiabatic process.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-2 (C2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "b",
+          "text": "Show that the change of entropy in an irreversible process is positive.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO-2 (C2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "b",
+          "text": "Estimate the phase difference of the interfering light waves at a point x units away from the center of the screen in Young's double-slit experiment.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-2 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": "a",
+          "text": "Two moles of a diatomic ideal gas ($\\gamma = 1.40$) is compressed adiabatically from an initial state of $T_1 = 350\\text{ K}$, $V_1 = 10.0\\text{ L}$ to a final volume $V_2 = 4.0\\text{ L}$. Calculate the final temperature $T_2$ and the work done on the gas in joules.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-2 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": "b",
+          "text": "In Newton's ring experiment, a lens with $R = 1.15\\text{ m}$ is placed on a flat plate. The diameter of the $13^{th}$ bright ring is $7.40\\text{ mm}$. Calculate the wavelength and the radius of the $9^{th}$ dark ring?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-2 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": "c",
+          "text": "Interference fringes are produced at a distance of $1.23\\text{ m}$ away by two slits situated $0.075\\text{ cm}$ apart from each other. The $6^{th}$ bright fringe is obtained $12\\text{ mm}$ away from the central maxima. Calculate the wavelength of light.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-2 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": "d",
+          "text": "If $2.5\\text{ kg}$ of ice at $-7^{\\circ}\\text{C}$ is transferred into vapour of $100^{\\circ}\\text{C}$, calculate the change in entropy. ($S_{ice} = 2.1\\text{ kJkg}^{-1}\\text{K}^{-1}$; $S_w = 4.2\\text{ kJkg}^{-1}\\text{K}^{-1}$; $L_f = 334\\text{ kJkg}^{-1}$; $L_v = 2260\\text{ kJkg}^{-1}$)",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-2 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

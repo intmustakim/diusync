@@ -1,0 +1,42 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": null,
+    "examTitle": "Class Test (2) Examination: Spring-2024",
+    "courseCode": "CIS 133",
+    "courseTitle": "Website Development Essential",
+    "sectionsAndTeachers": null,
+    "time": "30 Minutes",
+    "marks": "15",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Write HTML code for showing the table on the web page.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "A table with three columns: Science, Commerce, and Humanities. Science column contains: A. Physic, B. Chemistry, C. Math, D. Biology. Commerce column contains: Accounting, Management, Finance, Statistics. Humanities column contains: I. History, II. Islamic history, III. Home Science, IV. Economics."
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Explain The HTML attributes & write HTML code for showing the form.",
+          "displayMath": null,
+          "marks": "3+5",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "A registration form with labels: First name, Last name, Email, Password, Confirm password, and Gender (radio buttons for Male, Female, Other) followed by a Submit button."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,227 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Fall 2025",
+    "courseCode": "STA 101",
+    "courseTitle": "Statistics I",
+    "sectionsAndTeachers": "Sections & Teachers: TBN, TK, MSAM (43_ALL)",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "The following data represent the values of rainfall (mm) and temperature (°C) to study the relationship that rainfall and temperature are related:",
+          "displayMath": "\\begin{array}{|lcccccccc|} \\hline \\text{Rainfall (mm)} & 5.5 & 6.8 & 7.0 & 4.2 & 2.3 & 8.0 & 9.0 & 4.5 \\\\ \\text{Temperature (°C)} & 32.5 & 31.0 & 30.0 & 33.5 & 34.2 & 32.0 & 30.0 & 34.0 \\\\ \\hline \\end{array}",
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Determine whether the relationship between Rainfall and Temperature be positively or negatively related using correlation coefficient?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Construct the estimated regression equation and interpret your findings.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Suppose that the average number of hours a household personal computer is used for entertainment is two hours per day. Assume the times for entertainment are normally distributed and the standard deviation for the times is half an hour.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a.i",
+          "text": "Determine the probability that a household personal computer is used for entertainment more than 2.75 hours per day.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a.ii",
+          "text": "Calculate the probability that a household personal computer is used for entertainment between 1.8 and 2.75 hours per day.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "A statistics instructor believes that the average number of College students attended the opening midnight showing of the latest Harry Potter movie is fewer than 20. She surveys 84 of her students and finds that on an average 11 of them attended the midnight showing with a variation of 3.2. Investigate whether the instructor's belief is true at the 0.05 significance level. (The critical values being ±1.645 for (α=0.05), ±2.33 for (α=0.01), and ±1.28 for (α=0.10))",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Previously, an organization reported that teenagers spent 4.5 hours per week, on average, on the phone. The organization thinks that, currently, the mean is higher. Thirty randomly chosen teenagers were asked how many hours per week they spend on the phone. The sample mean was 4.75 hours with a sample standard deviation of 2.0. Investigate whether the organization's previous report is true at the 0.10 significance level. (The critical values being ±1.645 for (α=0.05), ±2.33 for (α=0.01), and ±1.28 for (α=0.10))",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "500 graduates are selected from a university where 380 of them are males and 120 of them are females. After publication of the result, a survey on those graduates is conducted and found that 304 male graduates and 96 female graduates are assured a job.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a.i",
+          "text": "Identify a contingency table that shows graduates according to their job status.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a.ii",
+          "text": "Identify the probability that, a graduate is a female or assured a job?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a.iii",
+          "text": "Identify the probability that, a selected graduate is a male and not assured a job?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a.iv",
+          "text": "Figure out the probability that a selected graduate is a male given that he does not assured a job.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a.v",
+          "text": "Figure out whether the events \"graduate is a Female\" and \"Graduate assured a job\" mutually exclusive?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Let x be the number of systems installed on a given day at a shop. The following bar graph shows the frequency distribution of x for the past 80 days.",
+          "displayMath": "\\begin{array}{|c|c|} \\hline x & f \\\\ \\hline 0 & 8 \\\\ 1 & 20 \\\\ 2 & 24 \\\\ 3 & 16 \\\\ 4 & 12 \\\\ \\hline \\end{array}",
+          "marks": "5",
+          "clo": "CLO-4 Level-4",
+          "hasFigure": true,
+          "figureDescription": "Bar graph showing frequency distribution of x"
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b.i",
+          "text": "Construct a probability distribution function (PDF) for X and check whether the PDF satisfies the two characteristics a PDF.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b.ii",
+          "text": "Calculate the Mean and Standard deviation of X.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "A manufacturing plant inspects items coming off an assembly line. Based on past quality control data, the probability that an item passes inspection is 0.9. A supervisor randomly selects 10 items for inspection.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c.i",
+          "text": "Investigate is the probability that at least 3 items pass inspection?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c.ii",
+          "text": "Investigate the mean and variance of the number of items that pass inspection.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

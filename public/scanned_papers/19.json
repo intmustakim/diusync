@@ -1,0 +1,172 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Agriculture Sciences",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Final Examination-Summer 2026",
+    "courseCode": "0231-111",
+    "courseTitle": "Basic English",
+    "sectionsAndTeachers": "Level and Term: 1-1, Section: A, B, C, D, Course Teacher Initials: AA, BMA",
+    "time": "2 hours",
+    "marks": "40",
+    "answerAll": "Read the following passage carefully and answer Questions 1-15. (15 Marks)",
+    "instructions": "Splitting any answer is strictly prohibited. [CLO1] [PLO3] [Level 2]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "1",
+          "text": "Traditional agricultural intensification has contributed to environmental problems such as soil degradation and ____________________.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CLO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "2",
+          "text": "Precision agriculture uses ____________________ to identify areas requiring different levels of treatment.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CLO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "3",
+          "text": "Regenerative agriculture seeks to increase ____________________ in the soil.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CLO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "4",
+          "text": "Scientists are developing crop varieties that can tolerate heat, salinity, and ____________________.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CLO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "5",
+          "text": "Some experts believe limited ____________________ may prevent farmers in remote areas from benefiting fully from digital agriculture.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CLO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "6",
+          "text": "Paragraph A",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CLO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "7",
+          "text": "Paragraph B",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CLO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "8",
+          "text": "Paragraph D",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CLO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "9",
+          "text": "Paragraph F",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CLO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "10",
+          "text": "Paragraph G",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CLO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "11",
+          "text": "According to the passage, one limitation of precision agriculture is that it: A. reduces crop yields. B. requires significant investment and technical knowledge. C. cannot monitor soil conditions. D. is unsuitable for large farms.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CLO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "12",
+          "text": "Supporters of regenerative agriculture believe it can: A. eliminate the need for fertilisers. B. increase food prices permanently. C. improve soil quality while helping reduce atmospheric carbon. D. replace all conventional farming methods immediately.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CLO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "13",
+          "text": "The writer suggests that technological innovation alone is insufficient because: A. farmers are unwilling to use modern equipment. B. agricultural markets are already efficient. C. food security also depends on policy and education. D. climate change is no longer a serious concern.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CLO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "14",
+          "text": "What concern do some experts express regarding artificial intelligence in agriculture? A. It always produces inaccurate predictions. B. It may increase inequalities among farmers. C. It discourages scientific research. D. It reduces consumer demand for agricultural products.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CLO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "15",
+          "text": "Which statement best reflects the writer's overall viewpoint? A. Traditional farming should be abandoned completely. B. Consumer demand alone will ensure sustainable agriculture. C. Sustainable agriculture requires integrating multiple approaches and stakeholders.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CLO1",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

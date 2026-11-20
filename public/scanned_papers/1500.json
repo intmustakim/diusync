@@ -1,0 +1,157 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Fall 2024",
+    "courseCode": "SE 123",
+    "courseTitle": "Discrete Mathematics",
+    "sectionsAndTeachers": "Sections & Teachers: A,B,C,D,E,F,G,H,I,J,K. (MAK,RM,MI,MJ)",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Sketch the $6 \\times 6$ matrix representing all possible outcomes of the two dice.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CLO-3 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "What is the probability that at least one die shows a number greater than 4?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-3 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "From a pack of 52 cards, two cards are drawn together at random. Examine the probability of both the cards being queens.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-3 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "A bag contains 5 white, 6 red and 7 blue balls. Three balls are drawn at random from the bag. Examine the probability of red ball?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-3 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "In a university, there is a system to map students to the courses they are enrolled in. Define the relation R between the set of students $S = \\{S1, S2, S3, S4\\}$ and the set of courses $C = \\{C1, C2, C3, C4\\}$ where:\nS1 is enrolled in C1, C2\nS2 is enrolled in C2, C3\nS3 is enrolled in C1, C3, C4\nS4 is enrolled in C4",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-3 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "For this relation, identify the domain, co-domain, and range.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-3 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "If the system were designed such that each student is enrolled in exactly one course, what type of function would the relation represent? Explain why.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-3 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "d",
+          "text": "For S & C Set illustrate by disjoint Disks and convert it into relation set.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-3 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Evaluate that the above graph A & graph B are isomorphic or Homomorphic.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-4 Level-5",
+          "hasFigure": true,
+          "figureDescription": "Two graphs labeled Graph: A and Graph: B. Graph A is a pentagon-like structure with vertices e1, e2, e3, e4, e5. Graph B is a star-like structure with vertices c1, c2, c3, c4, c5."
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Diagnose the Graph C, redraw the figure on your answer script, and mark the edges with proper sequential notation. Evaluate the graph in terms of (i) number of vertices, (ii) number of edges, (iii) degree sequence, (iv) parallel edges, and (v) total degree.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-4 Level-5",
+          "hasFigure": true,
+          "figureDescription": "A directed graph labeled Graph: C with vertices A, B, C, D, E, F containing multiple edges, loops, and directed paths."
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Consider the following hierarchy in an academic institution:\n- Dr. Smith is the Dean of the Faculty.\n- The Dean has two Heads under him: Dr. Johnson and Dr. Patel\n- Dr. Johnson has two supervisors: Prof. Brown and Prof. Maya\n- Dr. Patel has two supervisors: Prof. Albert and Prof. Kate\n- Prof. Brown has one teaching assistant: Ms. Taylor\n- Prof. Kate has two assistants: Mr. Lee, Ms. Kim\n\nWhat is Full Binary Tree?",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CLO-4 Level-5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Sketch the academic hierarchy tree from above scenario.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-4 Level-5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "c",
+          "text": "Figure out pre-order, in-order, and post-order traversals on the tree.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO-4 Level-5",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

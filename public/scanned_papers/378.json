@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health & Life Sciences",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Final Examination, Semester: Fall 2025",
+    "courseCode": "0314-113",
+    "courseTitle": "Rural Sociology",
+    "sectionsAndTeachers": "Section: A, B, C | Level-Term: L1-T2 | Teacher's Initial: MA, MRR",
+    "time": "2 Hour",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": "Split answering is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "What is \"integrated farming system\"? Name two popular integrated farming systems.",
+          "displayMath": null,
+          "marks": "1+1",
+          "clo": "PLO3, CLO2, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Using the specific example of \"Rice-Fish culture\" explain how this system helps to make a rural farmer's livelihood more sustainable",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "PLO1 CLO3 C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "What is culture? Identify and explain the elements of culture.",
+          "displayMath": null,
+          "marks": "1+3",
+          "clo": "PLO1 CLO3 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Explain the different factors of social change with relevant examples from Bangladesh.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "PLO2 CLO5 C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "What is social mobility? Identify the major types of social mobility and explain how different factors create differences in people's mobility within a society.",
+          "displayMath": null,
+          "marks": "1+4",
+          "clo": "PLO2 CLO5 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "6",
+          "subNum": null,
+          "text": "Discuss the basis of social stratification in Bangladesh.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO2 CLO4 C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "7",
+          "subNum": null,
+          "text": "How will you define a family. Enlist the functions of a family.",
+          "displayMath": null,
+          "marks": "1+2",
+          "clo": "PLO2 CLO5 C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "8",
+          "subNum": null,
+          "text": "Analyze the relationship between family and agriculture in Bangladesh.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO7 CLO6 C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "9",
+          "subNum": null,
+          "text": "Discuss the concept of population and its key components.",
+          "displayMath": null,
+          "marks": "1+2",
+          "clo": "PLO4 CLO6 C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "10",
+          "subNum": null,
+          "text": "Explain how population growth influences the development of a country.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO4 CLO6 C5",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

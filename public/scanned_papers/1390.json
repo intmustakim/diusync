@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Final Examination Semester: Summer 2025",
+    "courseCode": "0811-1101",
+    "courseTitle": "Principles of Agronomy",
+    "sectionsAndTeachers": "Level: L-1, T-1; Course Teacher: DMH, SB",
+    "time": "02 hours",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": "Split answering is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Describe the factors affecting crop growth.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO6, PLO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "What is seed quality and why it is important?",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO6, PLO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Write down the advantages and limitations of different seed sowing methods.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO4, PLO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Discuss the criteria for sowing/planting methods.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO4, PLO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Mention the advantages and disadvantages of tillage.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO5, PLO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "What are the prereauisities of tillage?",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO6, PLO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Differentiate soil fertility and productivity.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO6, PLO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "What are the criteria of essentiality of a nutrient?",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO6, PLO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Write down the functios of phosphorus and potassium.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO5, PLO5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "What are the components of integrated nutrient management?",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO5, PLO5",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

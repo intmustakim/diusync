@@ -1,0 +1,72 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Mid Semester Examination, Spring-2026",
+    "courseCode": "CSE326",
+    "courseTitle": "Social and Professional Issues in Computing",
+    "sectionsAndTeachers": "Level:4 Term:1 Batch: 64",
+    "time": "1.5 Hrs",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "You have been appointed as a technology strategist for a futuristic smart university campus that fully integrates computer technology to enhance student life, security, and academic efficiency. However, concerns about privacy and data security arise due to the extensive use of AI, IoT, and data analytics. Explain how AI, IoT, and automation can enhance learning, campus safety, and student convenience in a smart university? Discuss two key benefits of computer technology in education, security, and communication within a smart university.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Based on the events at the Election Commission, identify and explain specific privacy threats that occurred.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Failure to remove or archive the biometric data of inactive citizens after the 10-year threshold violates which principle of data collection and use?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "A software engineer becomes aware that an online advocacy group is carrying out a DDoS attack against a media organization to protest its editorial stance on a social issue. The participants coordinate using consistent online identities that do not reveal their real names. In some cases, these identities are easily traceable to real individuals, while in others they are known only to platform administrators or cannot be linked to any real person at all. Although the engineer personally supports the groups because, they understand that the attack disrupts essential services and violates cybercrime laws. Explain how different levels of identity identification among attackers influence accountability and ethical responsibility in cyber activities.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "A group of hackers managed to break into the servers of a well-known e-commerce website and access customers' personal and account information without permission. After stealing this data, they created fake accounts and used them to transfer money from customers' digital wallets. They also changed delivery details so that purchased items were sent to unknown addresses. As a result, both the company and its customers suffered significant financial losses. Later investigations showed that the attackers carried out the breach mainly to earn quick money and fulfill their desire for financial gain. Analyze the scenario and determine the type of cybercrime, potential targets, and the motives behind the attack, applying principles of computing ethics and security.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

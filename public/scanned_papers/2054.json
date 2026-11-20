@@ -1,0 +1,62 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science and Engineering",
+    "examTitle": "Mid Semester Examination, Fall-2026",
+    "courseCode": "BNS101",
+    "courseTitle": "Bangladesh Studies",
+    "sectionsAndTeachers": "Level: 2 Term: 1 Batch: 70",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "The Bay of Bengal is considered the major geographical feature for Bangladesh. It has played a crucial role in ensuring the economic growth of Bangladesh. On the other hand, globalization has significantly changed the way of life in this geographical area. The new transformation of globalization has brought an integrated global scale to the coast of the Bay of Bengal that influences education (AI, YouTube, and Coursera), language (Western and Hindi influences), food habits (KFC and McDonald's), social relationships (international marriage, joint family to nuclear family, and divorce rates), and entertainment (traditional to rock and hip-hop). Illustrate the geographical significance of the Bay of Bengal for the economic development of Bangladesh and interpret how the positive and negative impacts of globalization transform Bangladeshi culture.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Bangladesh maintains peaceful coexistence and noninterference policy in maintaining relations with her neighboring states. So, Bangladesh always emphasizes on peaceful dispute settlement to the regional issues and cooperation to ensure strategic balance in this region. Apply your knowledge to evaluate the foreign policy strategies of the current regime of Bangladesh on the basis of the guiding principle of \"friendship to all, malice toward none\".",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "The name \"Bangladesh\" has emerged from various phases of historical layers, where Bangladesh has been known by different names throughout the historical evolution. Demonstrate the evolution of the name of Bangladesh by the historical lens from the pre-Muslim to the post-Muslim period using a suitable visual representation.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "After gaining independence, Bangladesh has adopted a constitution that guarantees fundamental rights, separation of powers, democratic governance and judicial independence. However, several issues have emerged where the executive branch has become excessively powerful and parliamentary oversight has weakened over time. Assume your idea on analyzing the characteristics of a good constitution and to what extent the constitution of Bangladesh reflects these characteristics.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

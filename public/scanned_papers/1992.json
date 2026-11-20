@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Agriculture Sciences",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Midterm Examination, Semester: Fall, 2026",
+    "courseCode": "0812-1203",
+    "courseTitle": "Horticulture-I(Fundamentals of Horticulture)",
+    "sectionsAndTeachers": "Level & Term: L1 T1, Section: 263 All, Course Teacher: HH",
+    "time": "1 Hr 30 minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": "Split answering is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define horticulture with example.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "PLO1,CLO1,C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "What are the main branches of horticulture? Briefly discuss each.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO1,CLO2,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Analyze the basis of fruit classification.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "PLO2,CLO2,C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Classify dry fruits into different groups based on their botanical characteristics.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO3,CLO4,C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Explain the factors to be considered in selecting a site for an orchard.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "PLO2,CLO3,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Describe the common systems of orchard planting with suitable examples.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO2,CLO3,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Summarize the objectives involved in orchard floor management.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "PLO2,CLO3,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Outline the major soil management practices and their importance.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO2,CLO3,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "State any two principles of sustainability and two recommended sustainable agricultural practices.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "PLO7,CLO1,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Classify fruits based on climatic adaptability and rate of respiration with suitable examples.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO1,CLO4,C4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

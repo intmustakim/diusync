@@ -1,0 +1,250 @@
+/* ============================================================== */
+/* DEDICATED SCOPED STYLES: DIU Sync – Academic Hub.html */
+/* Scoped under: .academic-page */
+/* ============================================================== */
+
+/* academic hub */
+.academic-page .ph {
+padding:15px 0 0
+}
+
+.academic-page .ey {
+display:inline-flex;align-items:center;gap:8px;color:var(--mut);font-size:14px
+}
+
+.academic-page .ph h1 {
+font-family:"Bricolage Grotesque",Geist,sans-serif;font-weight:800;font-size:clamp(40px,9vw,84px);line-height:1;letter-spacing:-.045em;margin:16px 0 0
+}
+
+.academic-page .ph p {
+color:var(--mut);margin-top:16px;max-width:52ch;font-size:16.5px
+}
+
+.academic-page .tabs {
+display:flex;max-width:100%;width:max-content;margin:28px 0 0;overflow-x:auto;scrollbar-width:none
+}
+.academic-page .tabs::-webkit-scrollbar {
+display:none
+}
+
+.academic-page .tabs button {
+flex:none;padding:0 18px;white-space:nowrap
+}
+
+.academic-page .pn {
+margin-top:20px;min-height:300px
+}
+
+.academic-page .tb2 {
+display:flex;gap:10px;margin-bottom:14px
+}
+
+.academic-page .tb2 .fl {
+flex:1;height:48px
+}
+
+.academic-page .vt {
+display:flex;flex:none;border:1px solid var(--bd);border-radius:12px;overflow:hidden;background:var(--card)
+}
+
+.academic-page .vt button {
+width:46px;height:46px;border:0;background:none;color:var(--mut);display:grid;place-items:center
+}
+
+.academic-page .vt button[aria-pressed=true] {
+background:var(--pri);color:var(--onpri)
+}
+
+.academic-page .em2 {
+padding:56px 20px;border:1px dashed var(--bd);border-radius:22px;background:var(--card);text-align:center;display:flex;flex-direction:column;align-items:center;min-height:300px;justify-content:center
+}
+
+.academic-page .em2 .ic {
+width:68px;height:68px;border-radius:20px;background:var(--sub);border:1px solid var(--bd);display:grid;place-items:center;margin-bottom:22px
+}
+.academic-page .em2 .ic svg {
+width:30px;height:30px
+}
+
+.academic-page .em2 h2 {
+font:800 clamp(24px,4.5vw,32px)/1.05 "Bricolage Grotesque",Geist,sans-serif;letter-spacing:-.04em
+}
+
+.academic-page .em2 p {
+color:var(--mut);max-width:44ch;margin:10px auto 0;font-size:15px
+}
+
+.academic-page .em2 .bt {
+display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:24px
+}
+.academic-page .em2 .btn {
+height:44px
+}
+
+.academic-page .lb2 {
+margin:6px 2px 12px;font-size:13.5px;color:var(--mut);font-weight:500
+}
+
+.academic-page .xl {
+display:grid;gap:12px
+}
+
+.academic-page .ex {
+display:grid;grid-template-columns:64px 1fr;gap:14px 16px;padding:16px;border:1px solid var(--bd);border-radius:20px;background:var(--card);transition:border-color .2s,box-shadow .2s;animation:up .35s cubic-bezier(.2,.7,.2,1) both
+}
+
+.academic-page .ex:hover {
+border-color:var(--fg);box-shadow:0 18px 36px -26px rgba(0,0,0,.5)
+}
+
+.academic-page .dt {
+align-self:start;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:9px 0;border:1px solid var(--bd);border-radius:14px;background:var(--sub)
+}
+
+.academic-page .dt b {
+font:800 28px/1 "Bricolage Grotesque",Geist,sans-serif;letter-spacing:-.04em;font-variant-numeric:tabular-nums
+}
+.academic-page .dt small {
+font-size:12px;font-weight:600;margin-top:3px
+}
+.academic-page .dt span {
+font-size:11.5px;color:var(--mut)
+}
+
+.academic-page .ex .tp {
+display:flex;flex-wrap:wrap;align-items:center;gap:8px
+}
+
+.academic-page .tg {
+display:inline-flex;align-items:center;height:24px;padding:0 10px;border:1px solid var(--bd);border-radius:99px;background:var(--sub);font-size:12px;font-weight:600
+}
+
+.academic-page .cd3 {
+font-size:12.5px;font-weight:600;color:var(--mut)
+}
+
+.academic-page .ex h3 {
+font:800 clamp(19px,3.6vw,23px)/1.15 "Bricolage Grotesque",Geist,sans-serif;letter-spacing:-.035em;margin:10px 0 12px
+}
+
+.academic-page .mt {
+display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mut);font-size:14px
+}
+.academic-page .mt span {
+display:inline-flex;align-items:center;gap:7px;font-variant-numeric:tabular-nums
+}
+.academic-page .mt svg {
+width:15px;height:15px
+}
+
+.academic-page .ex .nt {
+margin-top:12px;font-size:13.5px;color:var(--mut)
+}
+.academic-page .ex .nt b {
+color:var(--fg);font-weight:600
+}
+
+.academic-page .lf {
+grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;border-top:1px solid var(--bd)
+}
+
+.academic-page .dd {
+display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 12px;border:1px solid var(--bd);border-radius:99px;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums
+}
+.academic-page .dd svg {
+width:14px;height:14px
+}
+
+.academic-page .dd.soon {
+background:var(--pri);border-color:var(--pri);color:var(--onpri)
+}
+
+.academic-page .lf .btn {
+height:34px;padding:0 12px;font-size:13px
+}
+
+/* fab */
+.academic-page .fab {
+position:fixed;right:16px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:10px
+}
+
+.academic-page .fab .mn {
+display:none;flex-direction:column;gap:10px;align-items:flex-end
+}
+.academic-page .fab.open .mn {
+display:flex
+}
+
+.academic-page .fab .mn button, .academic-page .fab .sn {
+display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 18px;border:1px solid var(--bd);border-radius:99px;background:var(--card);font-weight:600;font-size:14.5px;box-shadow:0 10px 30px -12px rgba(0,0,0,.45)
+}
+
+.academic-page .fab .mn button:hover {
+border-color:var(--fg)
+}
+
+.academic-page .fab .mn svg, .academic-page .fab .sn svg {
+width:18px;height:18px
+}
+
+.academic-page .fab .sn {
+background:var(--pri);border-color:var(--pri);color:var(--onpri);height:52px;padding:0 22px
+}
+
+.academic-page .fab .rd {
+width:56px;height:56px;border:0;border-radius:50%;background:var(--pri);color:var(--onpri);display:grid;place-items:center;box-shadow:0 12px 30px -10px rgba(0,0,0,.55)
+}
+
+.academic-page .fab .rd svg {
+width:22px;height:22px;transition:transform .2s
+}
+.academic-page .fab.open .rd svg {
+transform:rotate(90deg)
+}
+
+.academic-page .scrim {
+position:fixed;inset:0;z-index:39;background:color-mix(in srgb,var(--bg) 78%,transparent);display:none
+}
+.academic-page .scrim.on {
+display:block
+}
+
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(min-width:700px){.academic-page .ex {
+grid-template-columns:76px 1fr auto;padding:20px 22px;gap:18px 22px
+}
+.academic-page .dt {
+padding:12px 0
+}
+.academic-page .lf {
+grid-column:auto;flex-direction:column;align-items:flex-end;justify-content:space-between;border-top:0;padding-top:0
+}
+.academic-page .fab {
+right:24px
+}
+}
+@media(min-width:900px){.academic-page .xl {
+grid-template-columns:1fr 1fr
+}
+.academic-page .fab {
+bottom:28px;right:32px
+}
+.academic-page .ph {
+padding-top:15px
+}
+.academic-page .pn {
+min-height:340px
+}
+}
+@media(prefers-reduced-motion:reduce){.academic-page .ex {
+animation:none!important
+}
+}
+@media(prefers-reduced-motion:reduce){.academic-page .tk, .academic-page .brk, .academic-page .sm, .academic-page .off, .academic-page .wd {
+animation:none!important
+}
+}
+@media(prefers-reduced-motion:reduce){.academic-page * {
+transition:none!important;scroll-behavior:auto!important
+}
+}

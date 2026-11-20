@@ -1,0 +1,202 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Department of computing and information Systems",
+    "department": "Department of computing and information Systems",
+    "examTitle": "Quiz 1 - Fall 2026",
+    "courseCode": "CIS-216",
+    "courseTitle": "Object-Oriented Programming",
+    "sectionsAndTeachers": "Time Allowed: 20 Minutes",
+    "time": "20 Minutes",
+    "marks": "15",
+    "answerAll": "Read the questions carefully. Write clear and concise descriptive answers.",
+    "instructions": "Read the questions carefully. Write clear and concise descriptive answers."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "A",
+          "text": "Java's core principle is famously described as \"Write Once, Run Anywhere\" (WORA). Explain what this principle means in the context of Java's platform independence and how it is achieved.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "B",
+          "text": "Apart from being platform-independent, list and briefly describe three other key features/characteristics of Java mentioned in the introductory text.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "A",
+          "text": "Java categorizes data types into Primitive and Non-Primitive. Briefly explain what primitive data types define, and provide two examples of primitive types and two examples of non-primitive types.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "B",
+          "text": "Java provides several types of loops to handle repeated execution. Explain the primary execution difference between a while loop and a do-while loop.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "A",
+          "text": "Methods in Java can be categorized broadly as Predefined Methods and User-defined Methods. Define both terms and provide one example for each based on the text.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "B",
+          "text": "When creating methods in a class, you can create an Instance Method or a Static Method. Explain the difference in how these two types of methods are called/accessed.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Java is highly regarded for its performance and platform independence. Describe the complete step-by-step execution process of a Java program (from saving the file to executing it). In your explanation, explicitly define the exact roles of the Java Compiler (javac), the Java Virtual Machine (JVM), and the Just-In-Time (JIT) compiler.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "A",
+          "text": "The Java development environment consists of three main components: JVM, JRE, and JDK. Write the relationship/equations that define what the JRE and JDK consist of.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "B",
+          "text": "Variables are the basic unit of storage in a Java program. Explain the difference between an Instance Variable and a Static Variable.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "A",
+          "text": "What is the Call Stack in Java, and what data structure principle does it operate on? Briefly describe what happens to the call stack when a method is called, and what happens when it finishes execution.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "B",
+          "text": "Define what a Method Signature is in Java. What specific components does it include, and what does it explicitly exclude?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 3,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "A",
+          "text": "In every basic Java program, the execution begins at a specific line of code: public static void main(String[] args). Based on the text's explanation of the \"Hello World\" program, what does this line represent?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "B",
+          "text": "Comments are notes written inside the code that are ignored by the compiler. Identify the three types of comments in Java mentioned in the text and briefly explain the formatting/purpose of each.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "A",
+          "text": "Java provides various operators to manipulate data. Identify what the Ternary Operator is by providing its basic syntax/structure as shown in the text.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "B",
+          "text": "Decision-making statements allow a Java program to choose an execution path. Briefly explain the difference in how an if-else-if ladder and a switch statement evaluate conditions.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "A",
+          "text": "Breaking a program down into separate methods provides several advantages. State and briefly describe three key benefits of using methods in Java.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "B",
+          "text": "Standard conventions dictate how methods should be named in Java. What are the specific rules for naming a method (including format and grammar) as described in the text?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Midterm Examination, Fall 2026",
+    "courseCode": "CSE 321",
+    "courseTitle": "Social and Professional Issues in Computing",
+    "sectionsAndTeachers": "Level: 3 Term: 2",
+    "time": "1:30 Hrs",
+    "marks": "15",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "How does computer technology assist disabled individuals? Explain with examples.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Privacy is commonly defined by some core aspects. Identify and briefly explain these core concepts of privacy, and for each concept, provide a relevant real-world case (or example) where that specific aspect of privacy is violated.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "You are currently serving as the Director of Customer Experience for \"QuickBank\", which is a leading online-only financial institution known for its innovative digital banking solutions and customer-centric approach. Your project goal is to significantly reduce the average customer call wait times, enhance overall operational efficiency, and improve the resolution rate for various types of customer complaints by implementing a state-of-the-art AI-powered chatbot system. This initiative aims to leverage advanced artificial intelligence technologies to better understand customer needs, provide timely responses, and deliver a smoother, more satisfying customer experience. The project involves analyzing both existing customer data, such as service history, call logs, and complaint categories, as well as new, more sensitive data gathered through voice recordings, sentiment analysis, and interaction keywords. Explain the principles of data collection and use. For each principle, briefly describe its meaning and provide one practical step the organization can take to ensure compliance.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

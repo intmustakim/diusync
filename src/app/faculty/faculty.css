@@ -1,0 +1,133 @@
+/* ============================================================== */
+/* DEDICATED SCOPED STYLES: Faculty Directory – DIU Sync.html */
+/* Scoped under: .faculty-page */
+/* ============================================================== */
+
+/* faculty page */
+.faculty-page .ph {
+padding:15px 0 0
+}
+
+.faculty-page .ph .ey {
+display:inline-flex;align-items:center;gap:8px;color:var(--mut);font-size:14px;margin-bottom:12px
+}
+
+.faculty-page .ph h1 {
+font-family:"Bricolage Grotesque",Geist,sans-serif;font-weight:800;font-size:clamp(40px,8.5vw,76px);line-height:1;letter-spacing:-.045em;margin:0
+}
+
+.faculty-page .ph p {
+color:var(--mut);margin-top:12px;max-width:54ch
+}
+
+.faculty-page .tb2 {
+display:flex;flex-direction:column;gap:10px;margin:28px 0 14px
+}
+
+.faculty-page .tb2 .fl {
+height:48px
+}
+
+.faculty-page .cnt {
+font-size:13px;color:var(--mut);margin-bottom:14px
+}
+
+.faculty-page .fgd {
+display:grid;grid-template-columns:repeat(2,1fr);gap:10px
+}
+
+.faculty-page .fc {
+display:flex;flex-direction:column;padding:14px;border:1px solid var(--bd);border-radius:18px;background:var(--card);transition:border-color .2s,transform .2s,box-shadow .2s
+}
+
+.faculty-page .fc:hover {
+border-color:var(--fg);transform:translateY(-2px);box-shadow:0 16px 32px -22px rgba(0,0,0,.4)
+}
+
+.faculty-page .fc .tp {
+display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px
+}
+
+.faculty-page .av {
+width:52px;height:52px;border-radius:14px;background:var(--sub);border:1px solid var(--bd);display:grid;place-items:center;font-family:"Bricolage Grotesque",Geist,sans-serif;font-weight:800;font-size:19px;letter-spacing:-.03em;overflow:hidden
+}
+
+.faculty-page .av img {
+width:100%;height:100%;object-fit:cover
+}
+
+.faculty-page .dp2 {
+font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--sub);border:1px solid var(--bd);color:var(--mut)
+}
+
+.faculty-page .fc h3 {
+font-size:15px;font-weight:600;letter-spacing:-.015em;line-height:1.3
+}
+
+.faculty-page .fc .ds {
+color:var(--mut);font-size:12.5px;line-height:1.4;margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden
+}
+
+.faculty-page .fc .sp {
+flex:1
+}
+
+.faculty-page .fc .av {
+margin-bottom:14px
+}
+
+.faculty-page .bt2 {
+display:flex;justify-content:space-between;align-items:center;margin-top:14px
+}
+
+.faculty-page .go {
+width:30px;height:30px;border-radius:50%;border:1px solid var(--bd);display:grid;place-items:center;color:var(--mut);transition:background .2s,color .2s,border-color .2s
+}
+
+.faculty-page .go svg {
+width:14px;height:14px
+}
+
+.faculty-page .fc:hover .go {
+background:var(--fg);color:var(--bg);border-color:var(--fg)
+}
+
+.faculty-page .emp {
+grid-column:1/-1;text-align:center;padding:56px 20px;border:1px dashed var(--bd);border-radius:18px;color:var(--mut)
+}
+
+.faculty-page .emp b {
+display:block;color:var(--fg);font-size:17px;margin-bottom:4px
+}
+
+.faculty-page .emp .btn {
+margin-top:16px
+}
+
+@media(min-width:700px){.faculty-page .tb2 {
+flex-direction:row
+}
+.faculty-page .tb2 .q {
+flex:1
+}
+.faculty-page .tb2 .dp {
+width:240px
+}
+.faculty-page .fgd {
+grid-template-columns:repeat(3,1fr);gap:12px
+}
+.faculty-page .fc {
+padding:16px
+}
+}
+@media(min-width:900px){.faculty-page .fgd {
+grid-template-columns:repeat(4,1fr)
+}
+.faculty-page .ph {
+padding-top:15px
+}
+}
+@media(prefers-reduced-motion:reduce){.faculty-page * {
+transition:none!important;scroll-behavior:auto!important
+}
+}

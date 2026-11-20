@@ -1,0 +1,152 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Nutrition and Food Engineering",
+    "examTitle": "Final Examination Spring 2026",
+    "courseCode": "0711-1101",
+    "courseTitle": "Introduction to Food Science and Technology",
+    "sectionsAndTeachers": "Level: L-1-T-1, Section: 261 All, Course Teacher Initials: DBH, MHR",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": "Maintaining the order of the questions is highly encouraged"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Outline six common bacterial groups in food with example.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2,PLO1,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Discuss the role of yeast in food processing.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2,PLO1,C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Write the application of fermentation in food.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2,PLO1,C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Write the sources of meat with examples.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO3,PLO1,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Classify chicken based on their production.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3,PLO1,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "List the source of oil and fat with examples.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO3,PLO1,C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Identify nutritive value of legumes.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO3,PLO1,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Listout applications of microwave processing in food.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3,PLO1,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Discuss the categories of food packaging.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3,PLO1,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "c",
+          "text": "What are the benefits of food drying.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO3,PLO1,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Define food safety, food security and food hygiene.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO4,PLO1,C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Classify food additives.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO4,PLO1,C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "c",
+          "text": "Define hazard and food law.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO4,PLO1,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

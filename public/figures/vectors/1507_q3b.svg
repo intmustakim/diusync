@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="100%" height="100%">
+  <defs>
+    <style>
+      .edge { stroke: #000000; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+      .node-dot { fill: #000000; }
+      .lbl { font-family: "Times New Roman", Times, serif; font-style: italic; font-size: 17px; text-anchor: middle; dominant-baseline: central; fill: #000000; }
+      .caption { font-family: "Times New Roman", Times, serif; font-weight: bold; font-size: 19px; text-anchor: middle; fill: #000000; }
+    </style>
+  </defs>
+
+  <!-- ==================== GRAPH: A (LEFT) ==================== -->
+  <g id="graph-a">
+    <!-- Edges -->
+    <line x1="60" y1="140" x2="120" y2="50" class="edge" />
+    <line x1="120" y1="50" x2="270" y2="50" class="edge" />
+    <line x1="270" y1="50" x2="330" y2="140" class="edge" />
+    <line x1="60" y1="140" x2="330" y2="140" class="edge" />
+    <line x1="120" y1="50" x2="120" y2="230" class="edge" />
+    <line x1="270" y1="50" x2="270" y2="230" class="edge" />
+    <line x1="60" y1="140" x2="270" y2="230" class="edge" />
+    <line x1="270" y1="50" x2="120" y2="230" class="edge" />
+
+    <!-- Vertices -->
+    <circle cx="60" cy="140" r="4.5" class="node-dot" />
+    <circle cx="120" cy="50" r="4.5" class="node-dot" />
+    <circle cx="270" cy="50" r="4.5" class="node-dot" />
+    <circle cx="330" cy="140" r="4.5" class="node-dot" />
+    <circle cx="120" cy="230" r="4.5" class="node-dot" />
+    <circle cx="270" cy="230" r="4.5" class="node-dot" />
+
+    <!-- Labels -->
+    <text x="42" y="140" class="lbl">a</text>
+    <text x="120" y="32" class="lbl">b</text>
+    <text x="270" y="32" class="lbl">c</text>
+    <text x="348" y="140" class="lbl">d</text>
+    <text x="120" y="248" class="lbl">f</text>
+    <text x="270" y="248" class="lbl">e</text>
+
+    <!-- Caption -->
+    <text x="195" y="280" class="caption">Graph: A</text>
+  </g>
+
+  <!-- ==================== GRAPH: B (RIGHT) ==================== -->
+  <g id="graph-b">
+    <!-- Outer Rectangle -->
+    <line x1="430" y1="50" x2="700" y2="50" class="edge" />
+    <line x1="700" y1="50" x2="700" y2="230" class="edge" />
+    <line x1="700" y1="230" x2="430" y2="230" class="edge" />
+    <line x1="430" y1="230" x2="430" y2="50" class="edge" />
+
+    <!-- Central Cross -->
+    <line x1="565" y1="50" x2="565" y2="230" class="edge" />
+    <line x1="430" y1="140" x2="700" y2="140" class="edge" />
+
+    <!-- Inner Grid Lines -->
+    <line x1="480" y1="85" x2="650" y2="85" class="edge" />
+    <line x1="480" y1="195" x2="650" y2="195" class="edge" />
+    <line x1="480" y1="85" x2="480" y2="195" class="edge" />
+    <line x1="650" y1="85" x2="650" y2="195" class="edge" />
+
+    <!-- Vertices (Outer) -->
+    <circle cx="430" cy="50" r="4.5" class="node-dot" />
+    <circle cx="565" cy="50" r="4.5" class="node-dot" />
+    <circle cx="700" cy="50" r="4.5" class="node-dot" />
+    <circle cx="430" cy="140" r="4.5" class="node-dot" />
+    <circle cx="700" cy="140" r="4.5" class="node-dot" />
+    <circle cx="430" cy="230" r="4.5" class="node-dot" />
+    <circle cx="565" cy="230" r="4.5" class="node-dot" />
+    <circle cx="700" cy="230" r="4.5" class="node-dot" />
+
+    <!-- Vertices (Inner) -->
+    <circle cx="480" cy="85" r="4" class="node-dot" />
+    <circle cx="565" cy="85" r="4" class="node-dot" />
+    <circle cx="650" cy="85" r="4" class="node-dot" />
+    <circle cx="480" cy="140" r="4" class="node-dot" />
+    <circle cx="565" cy="140" r="4" class="node-dot" />
+    <circle cx="650" cy="140" r="4" class="node-dot" />
+    <circle cx="480" cy="195" r="4" class="node-dot" />
+    <circle cx="565" cy="195" r="4" class="node-dot" />
+    <circle cx="650" cy="195" r="4" class="node-dot" />
+
+    <!-- Labels (Outer) -->
+    <text x="430" y="34" class="lbl">a</text>
+    <text x="565" y="34" class="lbl">b</text>
+    <text x="700" y="34" class="lbl">c</text>
+    <text x="414" y="140" class="lbl">d</text>
+    <text x="716" y="140" class="lbl">h</text>
+    <text x="430" y="248" class="lbl">e</text>
+    <text x="565" y="248" class="lbl">f</text>
+    <text x="700" y="248" class="lbl">g</text>
+
+    <!-- Labels (Inner) -->
+    <text x="466" y="78" class="lbl">i</text>
+    <text x="553" y="76" class="lbl">j</text>
+    <text x="664" y="78" class="lbl">k</text>
+    <text x="468" y="128" class="lbl">o</text>
+    <text x="553" y="128" class="lbl">p</text>
+    <text x="638" y="128" class="lbl">q</text>
+    <text x="466" y="205" class="lbl">n</text>
+    <text x="553" y="205" class="lbl">m</text>
+    <text x="664" y="205" class="lbl">l</text>
+
+    <!-- Caption -->
+    <text x="565" y="280" class="caption">Graph: B</text>
+  </g>
+</svg>

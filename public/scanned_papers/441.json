@@ -1,0 +1,127 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Business & Entrepreneurship",
+    "department": "Department of Business Administration",
+    "examTitle": "Examination: Mid-term",
+    "courseCode": "0541-122",
+    "courseTitle": "Business Mathematics",
+    "sectionsAndTeachers": "Section: All, Teachers' Initial: SAS, AA",
+    "time": "1 Hour and 30 Minutes",
+    "marks": "25",
+    "answerAll": "Answer the following questions:",
+    "instructions": "Semester: Fall-2025, Program: BBA"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "A company has borrowed Tk. $5,00,000$ at $10$ percent compounded semi-annually. The debt is to be amortized by equal payments each over a period of two years. Identify the amount of each payment and also prepare the amortization schedule.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO 2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Sarah deposits $\\$8,000$ into a savings account that pays $6\\%$ simple interest per year. She wants her money to grow to $\\$9,440$. Choose the number of months it will take for her investment to reach $\\$9,440$.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO 2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Examine that the points $A(2, 4)$, $B(2, 6)$ and $C(2 + \\sqrt{3}, 5)$ are the vertices of an equilateral triangle or not.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO 3 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Identify the value of $k$ that the points $(5, 5)$, $(10, k)$, and $(-5, 1)$ are on the same line.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO 2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "If $a^{3-x} \\cdot b^{5x} = a^{x+5} \\cdot b^{3x}$ then show that $x \\log \\left(\\frac{b}{a}\\right) = \\log a$",
+          "displayMath": "x \\log \\left(\\frac{b}{a}\\right) = \\log a",
+          "marks": "2.5",
+          "clo": "CLO 2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "If $x^3 + y^3 = 0$ and $x + y \\neq 0$, then prove that",
+          "displayMath": "\\log(x + y) = \\frac{1}{2} (\\log x + \\log y + \\log 3)",
+          "marks": "2.5",
+          "clo": "CLO 2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "An architect is designing a triangular playground. The three corners of the playground will be at the points $(2, 5)$, $(x, 0)$, and $(7, -3)$ on a layout map (measured in meters). The playground must have an area of exactly $12.5$ square meters. Detect the value of $x$ that makes the area of this triangle equal to $12.5$ square meters.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO 2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "A small business owner invests some capital into a long-term savings plan. She wants her investment to triple in value over $10$ years. If the interest is compounded quarterly, select the interest rate must the bank offer for her money to triple in $10$ years.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO 2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Distinguish the characteristics of simple interest and compound interest.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO 1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Interpret Annuity, Isosceles triangle and Natural logarithm.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO 1 Level-2",
+          "hasFigure": true,
+          "figureDescription": "A small hand-drawn sketch of a butterfly is present at the bottom of the page."
+        }
+      ]
+    }
+  ]
+}

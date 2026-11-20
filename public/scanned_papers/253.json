@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Final Examination Spring 2026",
+    "courseCode": "0512-2103",
+    "courseTitle": "Cytology",
+    "sectionsAndTeachers": "Level and Term: L-2, T-1, Section: 251 (A+B), Course Teacher Initials: DSR",
+    "time": "02 Hours",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Explain the concept of protoplast fusion and discuss its application in plant cytology and genetic improvement.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO1, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Discuss numerical chromosomal abnormalities, including polyploidy, trisomy, monosomy, and the diploid state.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO2, PLO1, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Analyze structural chromosomal alterations such as deletion, inversion, and duplication, and their effects on genetic balance.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO2, PLO1, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Evaluate the significance of chromosomal rearrangements in altering gene order and expression, and their implications in biology.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO3, PLO1, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Describe how ISH and H&E staining are used to study cells and tissues, highlighting their distinct approaches.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO3, PLO4, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Compare ICC and IHC in terms of their principles and applications in protein detection.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO3, PLO3, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Explain the composition and function of PBS, emphasizing how its components maintain physiological conditions in cytological experiments.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO3, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Design a comparative framework illustrating the processes of spermatogenesis and oogenesis, highlighting their key stages, outcomes, and biological significance.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO2, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Explain the terms mitosis and meiosis and state why are they important in multicellular organisms?",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO1, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Describe the stages of Mitosis and Meiosis, and differentiate between the two processes.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO2, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

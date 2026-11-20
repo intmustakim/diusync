@@ -1,0 +1,52 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science and Engineering",
+    "examTitle": null,
+    "courseCode": null,
+    "courseTitle": null,
+    "sectionsAndTeachers": null,
+    "time": null,
+    "marks": null,
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Your program is running on an 8085 microprocessor. A large loop uses several repetitive instructions. You notice that performance drops slightly when new data is fetched frequently. How does the Bus Interface Unit (BIU) help in improving execution speed in such a situation?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "You're tasked with writing a low-level program in assembly language to process sensor data for an embedded system using the 8086 microprocessor. The program performs the following:\n\n• It receives 16-bit temperature values from a sensor and stores them temporarily.\n• It multiplies the value by a calibration factor.\n• It stores and displays results using output ports.\n\nTo implement this, you decide to use general-purpose registers effectively.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Consider the following 8086 register values at a certain point during program execution:\n\nAX = 1212h, BX = 1B1Bh, CX = 2323h, DX = 202Ch\nSI = 0050h, DI = 0110h, SP = 0023h, BP = 0100h\nDS = 1010h, SS = 2000h, ES = 1020h\n\n(i) MOV AX, [2000h]\n(ii) MOV AX, 20h[BP]\n(iii) MOV AX, 40h[BX][DI]\n(iv) MOV AX, [BX]\n(v) MOV AX, [BX][SI]\n(vi) MOV AX, [DI]\n(vii) PUSH AX\n(vii) POP CX\nNow make a table-",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "A table with columns: Instruction, Addressing Mode, Segment Used, Physical Address Calculation, Notes (valid/invalid). The first row is filled with 'MOV AX, [2000h]'."
+        }
+      ]
+    }
+  ]
+}

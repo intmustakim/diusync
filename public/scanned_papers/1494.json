@@ -1,0 +1,117 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science and Engineering",
+    "examTitle": "Midterm Examination, Summer-2025",
+    "courseCode": "CSE121",
+    "courseTitle": "Electrical Circuits",
+    "sectionsAndTeachers": "Level: 1 Term: 3 Batch: 67",
+    "time": "1 Hour and 30 Minutes",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define the terms 'KVL & KCL'.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "State the term 'Superposition Theorem'.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Illustrate the Norton equivalent circuit.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "What do you mean by Current Divider Rule (CDR)?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "e",
+          "text": "What are the factors on which the resistance of a material depends?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Solve the following circuit using mesh analysis to obtain $i$ in the circuit below.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO2",
+          "hasFigure": true,
+          "figureDescription": "Circuit diagram containing a 10 ohm resistor, 6V source, 2 ohm resistor, 4 ohm resistor, 1 ohm resistor, 8V source, 5 ohm resistor, and current $i$."
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Solve the following circuit to determine the equivalent resistance.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO2",
+          "hasFigure": true,
+          "figureDescription": "Bridge circuit with resistors: 8 ohm, 30 ohm, 40 ohm, 20 ohm, 60 ohm, 10 ohm, 50 ohm, 4 ohm, 70 ohm, 80 ohm, and 6 ohm."
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Examine the following circuit to obtain the Thevenin equivalent circuit at terminals a-b.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "Circuit with a 2A current source, 4 ohm resistor, 12V voltage source, 8 ohm resistor, 5 ohm resistor, and 8 ohm resistor."
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "You are designing a fast-charging phone adapter with a 5V ($V_s$) output and an internal resistance ($R_s$) of 0.2 $\\Omega$. To achieve maximum power transfer for the fastest charging Analyze the following:\n1. What should be the load resistance ($R_L$) of the smartphone's charging circuit?\n2. Calculate the maximum power ($P_{max}$) delivered to the phone.\n3. If the phone's actual resistance is 0.3 $\\Omega$, is the charger operating at peak efficiency? If not, how can you adjust the design to improve power transfer?",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

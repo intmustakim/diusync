@@ -1,0 +1,97 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Final Examination, Spring – 2026",
+    "courseCode": "0714-323",
+    "courseTitle": "Digital Electronics",
+    "sectionsAndTeachers": "Section: A, B, C | Level-Term: L3-T1 | Teacher's Initial: DAS, BS",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer all Questions",
+    "instructions": "[Notes: The number on the rightmost side of the question indicates the marks]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1",
+          "subNum": "a",
+          "text": "Implement the following Boolean expressions using Decoder and external gates.\n$F_1(x, y, z) = x'y'z' + xz$\n$F_2(x, y, z) = xy'z' + x'y$\n$F_3(x, y, z) = x'y'z + xy$",
+          "displayMath": null,
+          "marks": "6+4",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1",
+          "subNum": "b",
+          "text": "An $8 \\times 1$ multiplexer has inputs $x, y,$ and $z$ connected to the selection inputs $s_2, s_1,$ and $s_0$ respectively. The data inputs $I_0$ through $I_7$ are as follows: $I_1 = I_2 = I_7 = 0; I_3 = I_5 = 1; I_0 = I_4 = A; I_6 = A'$. Determine the Boolean function implemented by the multiplexer.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "a",
+          "text": "Design a combinational circuit using a PLA to convert BCD input into its corresponding Excess-3 code.",
+          "displayMath": null,
+          "marks": "6+4",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "b",
+          "text": "Write down the differences between combinational and sequential logic. A JK flip-flop is triggered by negative clock transitions. Draw the output waveform, Q for the flip-flop for the given clock and input waveforms as shown in Figure 1. Assume that the flip-flop is initially in the Reset state (Q = 0).",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "Figure 1: Timing diagram showing CLK, J, and K waveforms."
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "Q3",
+          "subNum": "a",
+          "text": "Design a counter with JK flip-flops which count binary sequence of 0, 1, 3, 2, 6, 4, 5, 7 and repeat.",
+          "displayMath": null,
+          "marks": "7+3",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": "b",
+          "text": "Draw a 4-bit register using D flip-flops with parallel loading ability.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4",
+          "subNum": null,
+          "text": "The state diagram of a clocked sequential circuit is given in Figure 2. Design the circuit using T flip-flops and after detailed analysis draw the complete logic diagram of the circuit.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "Figure 2: State diagram of a clocked sequential circuit with states A, B, C, D, E, F."
+        }
+      ]
+    }
+  ]
+}

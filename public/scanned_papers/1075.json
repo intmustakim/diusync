@@ -1,0 +1,87 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computing and Information System",
+    "examTitle": "Mid-Term Examination, Summer-2026",
+    "courseCode": "STA101",
+    "courseTitle": "Statistics - I",
+    "sectionsAndTeachers": "Level: 1 Term: 2",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Distinguish between a population and a sample by providing a definition for both, and illustrate the difference using a real-world scenario of your choice.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Using the following data: 13, 42, 6, 8, 45, 18, 17, 24, 28, 23, 27, 23, 21, 20, 15, 18, 23, 25, 23, 13, 17, 18, 19, 18. Construct a frequency distribution table.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Compute mean, median and mode.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "Determine the value of the coefficient of range.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Using the following data: 20, 25, 25, 26, 28, 29, 30, 32, 33, 37, 56. Construct a box-plot and comment on the distribution.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "The following data relate to the price and supplies of a commodity during a period of eight (8) years:\n\n| Price (Tk) | 10 | 12 | 18 | 16 | 15 | 19 | 18 | 17 |\n| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n| Supply (k,g) | 30 | 35 | 45 | 44 | 42 | 48 | 47 | 46 |\n\nEstimate the coefficient of correlation and interpret it.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

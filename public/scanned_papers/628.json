@@ -1,0 +1,97 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Mid Examination, Summer 2025",
+    "courseCode": "CSE 213",
+    "courseTitle": "Algorithms",
+    "sectionsAndTeachers": "Level:1 Term:1 Batch: Batch-67",
+    "time": "01:30 Hrs",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Analyze the time complexity of this loop.\nvoid CheckFunction(int N) {\nfor (int i = 1; i <= N; i++) {\nint j = 1;\nwhile (j < N) {\nprintf(\"i = %d, j = %d\\n\", i, j);\nj = j * 2; }}}",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Analyze the time complexity of this loop.\nfor (i = 1; i <= n; i++) {\nfor (j = 1; j <= m; j++) {\nprintf(\"i = %d, j = %d\\n\", i, j);}}",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "In the kingdom of Numeria, the ancient Guardian protects a treasure that only opens for a prime number—a number that cannot be divided evenly by any number other than 1 and itself. The Guardian grows old and asks you, the kingdom's young mathematician, to uncover the secret. Write pseudocode to determine whether a given number is prime.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "During semester exams, the university assigns seat numbers based on student IDs. These IDs are stored in a sorted list for efficient processing. The sorted list of student IDs is as follows:\n[1003, 1010, 1015, 1020, 1024, 1028, 1030, 1045]\nA student with ID 1024 arrives and wants to know his seat location. Now, simulate the best possible searching algorithm. How many total comparisons needed for your technique? Why sometimes linear search can be better for a small target index?",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "In the city of Dhaka, a famous activist gives a riddle to scholars:\n\"There lies an array of N unique sacred stones.\n- If one sorts them using Merge Sort, the total number of comparisons is C1.\n- If sorted with Quick Sort using the last element as pivot, the expected number of comparisons is C2.\n- Given a certain arrangement, C2 becomes exactly $1.5 \\times C1$.\nDetermine the maximum possible number of elements N for which this is true?\"\nYour job is to analytically find the largest integer N such that: $C2 = 1.5 \\times C1$",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Sumaiya, a second-year CSE student, visits the Ekushey Book Fair at Bangla Academy with a budget of 6taka. She wants to buy some books. Each book has a price and a rewards points. She wants to maximize the reward points within her 6-taka budget.\nHere are the available books:\n| Book | Price-tk | Reward points |\n| :--- | :--- | :--- |\n| A-Programming Tricks | 2 | 4 |\n| B-Bangla Poetry | 3 | 5 |\n| C-Short Story Book | 4 | 6 |\n| D-Data Structure | 2 | 3 |\n| E- Algorithms | 1 | 1 |\n| F-Discrete Maths | 3 | 5 |\nNow your task is to help Sumaiya select the combination of books with maximum reward points without exceeding 6 taka budget.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Once upon a time, there were two friends — Sender and Receiver. They lived far apart, and sending messages was very expensive because they had to pay 1 Taka for each character they sent.\nOne day, they discovered the Huffman Coding Algorithm, which can reduce the message size by encoding frequently used characters with shorter codes.\nNow, Sender wants to send the following message:\naaaaaaaaaabbbbccceeeeffdddddddd\nYour Task:\n1. Encode the entire message using your generated Huffman codes.\n2. Calculate the total cost if sending 1-bit costs 1 Taka?\n3. Calculate the original cost without compression (considering 1 character = 8 bits).",
+          "displayMath": null,
+          "marks": "3+1+1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

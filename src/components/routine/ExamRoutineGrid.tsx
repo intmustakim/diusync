@@ -1,10 +1,8 @@
-"use client";
-
-import { useMemo } from "react";
-import { CalendarDays, Clock, MapPin } from "lucide-react";
+import React, { useMemo, useState } from "react";
+import { Calendar, Clock, DoorOpen } from "lucide-react";
 import type { ClassEntry } from "@/lib/types";
 import { formatTime, timeToMinutes } from "@/lib/normalize";
-import { DAY_STYLE } from "@/lib/poster";
+import { RoutineEmptyState } from "./RoutineEmptyState";
 
 export interface ExamDateColumn {
   key: string;
@@ -92,6 +90,9 @@ export function ExamRoutineGrid({
   allDates?: string[];
   examLabel?: string;
 }) {
+  const [activeView, setActiveView] = useState<"today" | "all">("all");
+  const todayName = new Date().toLocaleDateString("en-US", { weekday: "long" });
+
   // Deduplicate classes so the same exam is never rendered more than once per slot/date
   const uniqueClasses = useMemo(() => {
     const seen = new Set<string>();
@@ -171,168 +172,272 @@ export function ExamRoutineGrid({
     return null;
   }
 
+  // Pre-filter today's entries for the Today tab
+  const todayColumns = dateColumns.filter((col) => col.day.toLowerCase() === todayName.toLowerCase());
+  const todayHasExams = todayColumns.some((col) => {
+    return uniqueClasses.some((c) => {
+      const entryDate = cleanExamDate(c.date || (c as any).raw?.date);
+      return entryDate && cleanExamDate(col.date)
+        ? entryDate === cleanExamDate(col.date)
+        : String(c.day).toLowerCase() === todayName.toLowerCase();
+    });
+  });
+
   return (
-    <div className="relative overflow-x-auto rounded-3xl border border-border/80 bg-card/90 dark:bg-card/70 p-3 sm:p-4 shadow-md dark:shadow-2xl transition-colors">
-      <div
-        className="min-w-[680px] sm:min-w-[850px] lg:min-w-[1000px]"
-        style={{
-          minWidth: `${Math.max(680, 110 + dateColumns.length * 145)}px`,
-        }}
-      >
+    <>
+      {/* 1. EXAM TIMETABLE GRID (Desktop >=900px, matches .gv in routine.html) */}
+      <div className="gv" aria-label="Exam timetable grid">
         <div
-          className="grid gap-2 sm:gap-2.5"
+          className="gt"
           style={{
-            gridTemplateColumns: `105px repeat(${dateColumns.length}, minmax(135px, 1fr))`,
+            gridTemplateColumns: `110px repeat(${dateColumns.length}, minmax(140px, 1fr))`,
+            minWidth: `${Math.max(1030, 110 + dateColumns.length * 140)}px`,
           }}
         >
-          {/* Top Left: Time Header */}
-          <div className="sticky left-0 z-20 flex flex-col items-center justify-center gap-1 rounded-2xl border border-border/70 bg-card/95 dark:bg-[#131924]/95 backdrop-blur-md px-2 py-3.5 text-center shadow-xs">
-            <span className="flex items-center gap-1.5 text-xs sm:text-sm font-bold text-foreground">
-              <Clock className="h-4 w-4 text-primary" />
-              Time
-            </span>
-            <span className="text-[10px] font-extrabold text-muted-foreground uppercase tracking-widest">
-              SLOT
-            </span>
+          {/* Header Row: Time Cell */}
+          <div className="tc gap-1.5">
+            <Clock className="i" strokeWidth={1.7} />
+            <span>Time</span>
           </div>
 
-          {/* Date & Day Column Headers (Solid Pastel Pills) */}
+          {/* Header Row: Date & Day Columns */}
           {dateColumns.map((col) => {
-            const style = DAY_STYLE[col.day] || {
-              bg: "#dcf1fb",
-              text: "#0e7490",
-              bar: "#2aa3d0",
-            };
-
+            const isToday = col.day.toLowerCase() === todayName.toLowerCase();
             return (
-              <div
-                key={col.key}
-                className="flex flex-col items-center justify-center rounded-2xl p-2.5 sm:p-3 text-center transition-all shadow-xs border border-black/5 dark:border-white/10"
-                style={{ backgroundColor: style.bg, color: style.text }}
-              >
-                {/* Day Name with Calendar Icon */}
-                <span className="flex items-center justify-center gap-1.5 text-xs sm:text-sm font-black tracking-tight">
-                  <CalendarDays className="h-4 w-4 shrink-0" />
-                  <span>{col.day}</span>
-                </span>
-
-                {/* Exact Exam Date text directly underneath */}
-                <span className="mt-1 text-xs sm:text-sm font-black tracking-wide">
-                  {col.date}
-                </span>
+              <div key={col.key} className={`gh2${isToday ? " td" : ""}`}>
+                <span>{col.day}</span>
+                <small>{col.date}</small>
               </div>
             );
           })}
 
-          {/* Slots & Cells */}
-          {slots.map((slot) => (
-            <div key={slot.label} className="contents">
-              {/* Sticky Slot Time Label */}
-              <div className="sticky left-0 z-20 flex flex-col items-center justify-center rounded-2xl border border-border/70 bg-card/95 dark:bg-[#131924]/95 backdrop-blur-md px-2 py-4 shadow-xs">
-                <span className="text-center text-xs sm:text-[13px] font-black text-foreground">
-                  {slot.label.split(" - ")[0]}
-                </span>
-                <span className="my-0.5 text-[10px] sm:text-[11px] text-muted-foreground font-semibold">to</span>
-                <span className="text-center text-xs sm:text-[13px] font-black text-foreground">
-                  {slot.label.split(" - ")[1]}
-                </span>
-              </div>
+          {/* Time Slot Rows */}
+          {slots.map((slot) => {
+            const formattedSlotLabel = slot.label.replace(" – ", " - ");
+            return (
+              <React.Fragment key={slot.label}>
+                {/* Time slot column */}
+                <div className="tc">{formattedSlotLabel}</div>
 
-              {/* Data Cells for each Date */}
-              {dateColumns.map((col) => {
-                const style = DAY_STYLE[col.day] || {
-                  bg: "#dcf1fb",
-                  text: "#0e7490",
-                  bar: "#2aa3d0",
-                };
+                {/* Exam data cells */}
+                {dateColumns.map((col) => {
+                  const cleanColDate = cleanExamDate(col.date);
+                  const entries = uniqueClasses.filter((c) => {
+                    const entryDate = cleanExamDate(c.date || (c as any).raw?.date);
+                    const dateMatches = entryDate && cleanColDate ? entryDate === cleanColDate : String(c.day) === col.day;
+                    if (!dateMatches) return false;
 
-                // Find entries matching this exact date and slot
-                const cleanColDate = cleanExamDate(col.date);
-                const entries = uniqueClasses.filter((c) => {
-                  const entryDate = cleanExamDate(c.date || (c as any).raw?.date);
-                  const dateMatches = entryDate && cleanColDate ? entryDate === cleanColDate : String(c.day) === col.day;
-                  if (!dateMatches) return false;
+                    const sStart = timeToMinutes(c.startTime);
+                    const sEnd = timeToMinutes(c.endTime);
+                    return sStart === slot.minStart && sEnd === slot.minEnd;
+                  });
 
-                  const sStart = timeToMinutes(c.startTime);
-                  const sEnd = timeToMinutes(c.endTime);
-                  return sStart === slot.minStart && sEnd === slot.minEnd;
-                });
+                  if (entries.length === 0) {
+                    return (
+                      <div key={col.key} className="ce">
+                        —
+                      </div>
+                    );
+                  }
 
-                if (entries.length === 0) {
                   return (
-                    <div
-                      key={col.key}
-                      className="flex items-center justify-center rounded-2xl border border-border/40 bg-muted/30 dark:bg-muted/15 py-6 text-sm font-bold text-muted-foreground/40 shadow-xs"
-                    >
-                      —
+                    <div key={col.key} className="cc">
+                      <div className="flex flex-col gap-2">
+                        {entries.map((item, pos) => {
+                          const rawRooms = item.rawRoom || item.room;
+                          const roomsList =
+                            rawRooms && rawRooms !== "—"
+                              ? rawRooms
+                                  .split("•")
+                                  .map((r: string) => r.trim())
+                                  .filter(Boolean)
+                              : [];
+
+                          return (
+                            <div
+                              key={item.id ?? pos}
+                              className={pos > 0 ? "pt-2 border-t border-[var(--bd)]" : ""}
+                            >
+                              <div className="flex items-center justify-between gap-1">
+                                <b>{item.courseCode}</b>
+                                {item.major && (
+                                  <span className="text-[9px] font-bold px-1.5 py-0.5 rounded-[4px] bg-[var(--sub)] border border-[var(--bd)] text-[var(--fg)]">
+                                    {item.major}
+                                  </span>
+                                )}
+                              </div>
+                              {item.courseName && <span className="nm">{item.courseName}</span>}
+                              {item.batch && (
+                                <span className="fa">
+                                  Batch {item.batch}{item.major ? ` · ${item.major}` : ""}
+                                </span>
+                              )}
+                              {roomsList.length > 0 ? (
+                                roomsList.map((rm: string, rIdx: number) => (
+                                  <span key={rIdx} className="rm">
+                                    Room: {rm}
+                                  </span>
+                                ))
+                              ) : (
+                                <span className="rm">Room: Exam Hall</span>
+                              )}
+                            </div>
+                          );
+                        })}
+                      </div>
                     </div>
                   );
-                }
+                })}
+              </React.Fragment>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* 2. DATE-BY-DATE EXAM SCHEDULE LIST (All Screen Sizes, matching .lt in routine.html) */}
+      <div className="lt" aria-label="Exam date schedule list">
+        {/* Segmented Control: Today | Full schedule */}
+        <div className="seg" role="tablist" aria-label="Exam routine views">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeView === "today"}
+            onClick={() => setActiveView("today")}
+          >
+            Today
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeView === "all"}
+            onClick={() => setActiveView("all")}
+          >
+            Full schedule
+          </button>
+        </div>
+
+        {/* Desktop Column Header (>=900px) */}
+        <div className="th" aria-hidden="true">
+          <span>Day</span>
+          <span>Time</span>
+          <span>Course</span>
+          <span>Room no.</span>
+        </div>
+
+        <div className="dl">
+          {activeView === "today" ? (
+            todayHasExams ? (
+              todayColumns.map((col) => {
+                const dateEntries = uniqueClasses
+                  .filter((c) => {
+                    const entryDate = cleanExamDate(c.date || (c as any).raw?.date);
+                    return entryDate && cleanExamDate(col.date)
+                      ? entryDate === cleanExamDate(col.date)
+                      : String(c.day).toLowerCase() === todayName.toLowerCase();
+                  })
+                  .sort((a, b) => timeToMinutes(a.startTime) - timeToMinutes(b.startTime));
+
+                if (dateEntries.length === 0) return null;
 
                 return (
-                  <div
-                    key={col.key}
-                    className="relative overflow-hidden rounded-2xl border border-border/70 bg-card/90 dark:bg-[#131924]/80 p-3 sm:p-3.5 flex flex-col justify-center shadow-xs transition-all hover:border-border hover:shadow-sm"
-                  >
-                    {/* Left Accent Bar */}
-                    <span
-                      className="absolute top-3.5 bottom-3.5 left-2 w-1.5 rounded-full"
-                      style={{ backgroundColor: style.bar }}
-                    />
-
-                    <div className="flex flex-col gap-2 pl-3">
-                      {entries.map((item, pos) => (
-                        <div
-                          key={item.id ?? pos}
-                          className={`${pos > 0 ? "border-t border-border/50 pt-2 mt-1.5" : ""}`}
-                        >
-                          {/* Course Code */}
-                          <div className="flex items-center justify-between gap-1">
-                            <p
-                              className="text-xs sm:text-sm font-black leading-tight tracking-tight"
-                              style={{ color: style.bar }}
-                            >
-                              {item.courseCode}
-                            </p>
-                            {item.major && (
-                              <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-primary/10 text-primary">
-                                {item.major}
-                              </span>
-                            )}
-                          </div>
-
-                          {/* Course Title */}
-                          {item.courseName && (
-                            <p className="mt-0.5 text-[11px] sm:text-xs font-bold text-foreground line-clamp-2 leading-snug">
-                              {item.courseName}
-                            </p>
-                          )}
-
-                          {/* Room & Batch details */}
-                          <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[11px]">
-                            <span className="flex items-center gap-1 font-bold text-primary">
-                              <MapPin className="h-3 w-3 shrink-0" />
-                              {(() => {
-                                const r = item.rawRoom || item.room;
-                                if (!r || r === "—") return "Exam Hall (Sitting Arrangement)";
-                                if (/^\d+$/.test(r)) return `Room ${r}`;
-                                return r;
-                              })()}
+                  <div key={col.key} className="dg">
+                    <div className="dh">
+                      <Calendar className="i" strokeWidth={1.7} />
+                      <span>{col.day}</span>
+                      <small className="!text-[var(--mut)] !ml-0 !w-auto">· {col.date}</small>
+                      <span className="tdp">Today</span>
+                      <small>
+                        {dateEntries.length} {dateEntries.length === 1 ? "exam" : "exams"}
+                      </small>
+                    </div>
+                    <div>
+                      {dateEntries.map((item, idx) => {
+                        const rawRooms = item.rawRoom || item.room || "Exam Hall";
+                        return (
+                          <div key={item.id ?? idx} className="rw exam-rw">
+                            <span className="tm2">
+                              <Clock className="i" strokeWidth={1.7} />
+                              <span>{formatTime(item.startTime)} – {formatTime(item.endTime)}</span>
                             </span>
-                            <span className="text-muted-foreground font-medium">
-                              • Batch {item.batch || "48"}
+                            <div className="cs">
+                              <b>{item.courseCode}</b>
+                              {item.courseName && <span>{item.courseName}</span>}
+                              <small>
+                                Batch {item.batch || "48"}
+                                {item.major ? ` · Major: ${item.major}` : ""}
+                              </small>
+                            </div>
+                            <span className="rm2">
+                              <DoorOpen className="i" strokeWidth={1.7} />
+                              <span>{rawRooms}</span>
                             </span>
                           </div>
-                        </div>
-                      ))}
+                        );
+                      })}
                     </div>
                   </div>
                 );
-              })}
-            </div>
-          ))}
+              })
+            ) : (
+              <RoutineEmptyState type="no-exams-today" dayName={todayName} />
+            )
+          ) : (
+            dateColumns.map((col) => {
+              const dateEntries = uniqueClasses
+                .filter((c) => {
+                  const entryDate = cleanExamDate(c.date || (c as any).raw?.date);
+                  return entryDate && cleanExamDate(col.date)
+                    ? entryDate === cleanExamDate(col.date)
+                    : String(c.day) === col.day;
+                })
+                .sort((a, b) => timeToMinutes(a.startTime) - timeToMinutes(b.startTime));
+
+              if (dateEntries.length === 0) return null;
+
+              const isToday = col.day.toLowerCase() === todayName.toLowerCase();
+
+              return (
+                <div key={col.key} className="dg">
+                  <div className="dh">
+                    <Calendar className="i" strokeWidth={1.7} />
+                    <span>{col.day}</span>
+                    <small className="!text-[var(--mut)] !ml-0 !w-auto">· {col.date}</small>
+                    {isToday && <span className="tdp">Today</span>}
+                    <small>
+                      {dateEntries.length} {dateEntries.length === 1 ? "exam" : "exams"}
+                    </small>
+                  </div>
+                  <div>
+                    {dateEntries.map((item, idx) => {
+                      const rawRooms = item.rawRoom || item.room || "Exam Hall";
+                      return (
+                        <div key={item.id ?? idx} className="rw exam-rw">
+                          <span className="tm2">
+                            <Clock className="i" strokeWidth={1.7} />
+                            <span>{formatTime(item.startTime)} – {formatTime(item.endTime)}</span>
+                          </span>
+                          <div className="cs">
+                            <b>{item.courseCode}</b>
+                            {item.courseName && <span>{item.courseName}</span>}
+                            <small>
+                              Batch {item.batch || "48"}
+                              {item.major ? ` · Major: ${item.major}` : ""}
+                            </small>
+                          </div>
+                          <span className="rm2">
+                            <DoorOpen className="i" strokeWidth={1.7} />
+                            <span>{rawRooms}</span>
+                          </span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              );
+            })
+          )}
         </div>
       </div>
-    </div>
+    </>
   );
 }

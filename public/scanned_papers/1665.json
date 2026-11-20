@@ -1,0 +1,147 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Information Technology and Management",
+    "examTitle": "Midterm Examination, Summer 2025",
+    "courseCode": "ITM- 307",
+    "courseTitle": "Introduction to Finance",
+    "sectionsAndTeachers": "Course Teacher: NI",
+    "time": "1:30 Hr.",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Scenario: Batul and A-had-i have started learning about Finance. A-had-i was discussing buying a house in Kapverdy and some other financial decisions with Batul, But to confuse A-had-i, Batul explains lots of misinformation A-had-i . So A-had-i came to you for better clarity on the matter to understand the topics. (Total-10)",
+          "displayMath": null,
+          "marks": "10",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define the agency problem and list down how to solve the agency problem",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO- 1 Level-5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Explain the dividend decisions from the Managerial Function of the Financial Manager.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO- 1 Level-5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Explain the principles of Risk and return with an example",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO- 1 Level-5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "Explain the difference between Profit maximazation wealth maximization",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO- 1 Level-5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "e",
+          "text": "Recommend with reasons which financial source should A-had-i use for buying a house. [note: use the concept of Internal and external funds]",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO- 1 Level-5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Solve financial decisions dilimas (Total-15)",
+          "displayMath": null,
+          "marks": "15",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Find the future value of $ 524,550 at 13 percent for 21 years and 6 months. Find the future value of $ 500,700 at 11 percent compounded monthly for 21 years. Requirement: Predict how much return A-had-i can accumalatal form both investments",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO- 4 Level- 5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Option 1: in installment purchasing a house, given that the interest rate is 17% compounded quarterly at the beginning of the period. Table: Annual Number 1, 2, 3, 4, 5. Payment Amount $95,000, $65,500, 000, $23,600, $54,000. Option 2: down payment of $ 220,500. Explain which option should A-had-i take?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO- 4 Level- 5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "d",
+          "text": "A-had-i to buy a BMW on 2040 . He will start saving from 2027. He wants to accumulate 95,50,000. What should be the annual installment amount at 11% annual interest rate compounded semi-annually in an annuity due.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO- 4 Level- 5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "e",
+          "text": "A-had-i will receive 75000 every year for the next 12 years for selling software or receive full BDT 500000 cash after 10 years. Current bank interest is 16% compounded annually. Which one will A-had-i take?",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO- 4 Level- 5",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "Formula Sheet",
+          "subNum": null,
+          "text": "Provided formulas for reference.",
+          "displayMath": "$PV = \\frac{CF_t}{(1+r)^t}$, $FV = CF_0(1+r)^t$, $PV = \\sum_{t=0}^{n} \\frac{CF_t}{(1+r)^t} = \\sum_{t=0}^{n} CF_t(1+r)^{n-t}$, $PVA = PMT \\left[ \\frac{1-(1+r)^{-t}}{r} \\right]$, $FVA = PMT \\left[ \\frac{(1+r)^t - 1}{r} \\right]$, $r = \\frac{r_{nom}}{m}$, $EAR = \\left( 1 + \\frac{r_{nom}}{m} \\right)^m - 1$, $PV = \\frac{CF_t}{\\left( 1 + \\frac{r_{nom}}{m} \\right)^{mt}}$, $FVA = PMT \\left[ \\frac{\\left( 1 + \\frac{r_{nom}}{m} \\right)^{mt} - 1}{\\frac{r_{nom}}{m}} \\right]$, $PVA = PMT \\left[ \\frac{1 - \\left( 1 + \\frac{r_{nom}}{m} \\right)^{-mt}}{\\frac{r_{nom}}{m}} \\right]$",
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

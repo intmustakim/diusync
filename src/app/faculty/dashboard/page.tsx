@@ -17,7 +17,12 @@ export default function FacultyDashboard() {
   const [faculty, setFaculty] = useState<Teacher | null>(null);
 
   useEffect(() => {
+    let unsubscribeFaculty: (() => void) | undefined;
     const unsubscribe = auth.onAuthStateChanged(async (user) => {
+      if (unsubscribeFaculty) {
+        unsubscribeFaculty();
+        unsubscribeFaculty = undefined;
+      }
       if (!user || !user.email) {
         router.replace("/faculty/login");
         return;
@@ -38,11 +43,17 @@ export default function FacultyDashboard() {
             
             // Set up real-time listener for this specific faculty's updates
             const facultyRef = ref(db, `teachers/${id}`);
-            onValue(facultyRef, (snap) => {
-              if (snap.exists()) {
-                setFaculty({ id, ...snap.val() });
+            unsubscribeFaculty = onValue(
+              facultyRef,
+              (snap) => {
+                if (snap.exists()) {
+                  setFaculty({ id, ...snap.val() });
+                }
+              },
+              (err) => {
+                console.warn("Faculty listener error:", err);
               }
-            });
+            );
             setLoading(false);
           } else {
             // Not a valid faculty
@@ -57,7 +68,10 @@ export default function FacultyDashboard() {
       });
     });
 
-    return () => unsubscribe();
+    return () => {
+      unsubscribe();
+      if (unsubscribeFaculty) unsubscribeFaculty();
+    };
   }, [router]);
 
   const handleLogout = async () => {
@@ -69,27 +83,39 @@ export default function FacultyDashboard() {
   if (loading || !faculty) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center pt-20">
-        <Loader2 className="w-10 h-10 animate-spin text-primary mb-4" />
-        <h2 className="text-xl font-bold">Loading Faculty Zone...</h2>
+        <Loader2 className="w-8 h-8 animate-spin text-foreground mb-3" />
+        <h2 className="text-lg font-bold font-display text-foreground">Loading Faculty Zone...</h2>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-background pt-0 pb-24">
-      <div className="max-w-7xl mx-auto px-4 py-8">
+    <div className="min-h-screen w-full bg-[var(--bg)] flex flex-col items-center pt-0 pb-10">
+      <div className="w-full max-w-7xl mx-auto px-4 py-8 sm:py-10">
         
         {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 pb-6 border-b border-[var(--border)]">
           <div>
-            <h1 className="text-3xl font-black text-foreground">Faculty Dashboard</h1>
-            <p className="text-muted-foreground mt-1">Manage your profile, routine, and availability.</p>
+            <span className="inline-block text-[11px] font-bold tracking-[0.14em] uppercase text-[var(--muted)] mb-1">
+              Faculty Workspace
+            </span>
+            <h1 className="font-['Bricolage_Grotesque',sans-serif] text-2xl sm:text-3xl font-extrabold tracking-tight text-[var(--fg)]">
+              Faculty Dashboard
+            </h1>
+            <p className="text-[var(--muted)] text-sm mt-1">Manage your profile, routine, and availability.</p>
           </div>
+          <button
+            onClick={handleLogout}
+            className="flex items-center justify-center gap-2 rounded-[8px] border border-[var(--border)] bg-[var(--card)] px-4 py-2 text-xs sm:text-sm font-medium text-rose-500 hover:bg-rose-500/10 transition-colors w-fit"
+          >
+            <LogOut className="w-4 h-4" />
+            <span>Sign Out</span>
+          </button>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           {/* Left Column: Profile & Counseling */}
-          <div className="lg:col-span-5 space-y-8">
+          <div className="lg:col-span-5 space-y-6">
             <FacultyProfileCard faculty={faculty} />
             <CounselingManager faculty={faculty} />
           </div>
@@ -99,18 +125,6 @@ export default function FacultyDashboard() {
             <FacultyRoutineManager faculty={faculty} />
           </div>
         </div>
-
-        {/* Logout Button */}
-        <div className="mt-12 flex justify-center lg:justify-start">
-          <button
-            onClick={handleLogout}
-            className="flex items-center justify-center gap-2 bg-red-500/10 text-red-500 px-6 py-3 rounded-xl font-bold hover:bg-red-500/20 transition-colors w-full lg:w-auto"
-          >
-            <LogOut className="w-5 h-5" />
-            Sign Out
-          </button>
-        </div>
-
       </div>
     </div>
   );

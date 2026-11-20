@@ -1,0 +1,97 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Midterm Examination, Fall – 2026",
+    "courseCode": "0713-315",
+    "courseTitle": "Power System Analysis",
+    "sectionsAndTeachers": "Section: A, B, C, D, E, R | Level-Term: L3-T2 | Teacher's Initial: DRA, AI, SMP",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": "Read the Question Carefully and Answer Three Questions from Four",
+    "instructions": "Q1 is Mandatory. (All terminologies shall be interpreted in their conventional sense. Assume any required values wherever necessary. Candidates are advised to present concise and relevant solutions — unnecessary elaboration may result in the deduction of marks)"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define per unit system and mention an advantage of using this system.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "A motor is rated at 30 MVA, 18 kV, with power factor of 0.6 leading based on its own rated values. The motor is connected to a power system with base values of 50 MVA and 20 kV. Determine the per-unit impedance of the motor on the new system base values.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "For the following power system, draw an equivalent impedance diagram showing all impedances in per-unit system on a 50 MVA base. Consider 20 kV as the voltage base for the generator.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CO-1",
+          "hasFigure": true,
+          "figureDescription": "Figure: 1 showing a generator (60 MVA, 20 kV, X=12.5%), transformer T1 (50 MVA, 20/230 kV, X=10%), transmission line (j10 Ω), transformer T2 (45 MVA, 215/70 kV, X=14%), and load (38.5 MVA, 60 kV, X=20%)."
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Figure: 2 contains an SLD of a Four-bus power system where impedances are given in per unit. With the assistance of admittance diagram, write the KCL equations for all buses, find diagonal and off-diagonal elements and achieve YBUS matrix.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CO-2",
+          "hasFigure": true,
+          "figureDescription": "Figure: 2 showing a 4-bus system with impedances j0.4, j0.3, j0.1, j0.1, and j0.2 connecting the buses."
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "For the given power system in figure below, the line impedances are marked in per unit on 100 MVA base. Using the Gauss-Seidel method, calculate the approximate phasor values of the voltages at load buses 2 and 3 (P-Q buses) after performing two iterations.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CO-2",
+          "hasFigure": true,
+          "figureDescription": "Figure: 3 showing a 3-bus system with Slack Bus 1 (V1=1.05∠0), line impedances 0.2+j0.4, 0.1+j0.3, 0.125+j0.25, and loads at bus 2 (25 MW, 14 MVar) and bus 3 (15 MW, 10 MVar)."
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Define Swing Bus, PQ bus and PV bus in a power system and also mention their alternative names.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Eliminate bus 3 from the given bus admittance matrix and form new bus admittance matrix by applying Kron method.",
+          "displayMath": "\\begin{bmatrix} -j9.8 & 0.0 & j4.0 & j5.0 \\\\ 0.0 & -j8.3 & j2.5 & j5.0 \\\\ j4.0 & j2.5 & -j14.0 & j8.0 \\\\ j5.0 & j5.0 & j8.0 & -j18.0 \\end{bmatrix}",
+          "marks": "5",
+          "clo": "CO-2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

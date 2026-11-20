@@ -1,0 +1,112 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science and Information Technology",
+    "department": "Department of CSE",
+    "examTitle": "Midterm Examination, Semester: Fall 2022",
+    "courseCode": "CSE 411",
+    "courseTitle": "Computer Architecture & Organization",
+    "sectionsAndTeachers": "Section: All",
+    "time": "01:30H",
+    "marks": "25",
+    "answerAll": "Answer all the Questions. Obtain marks in the right-side",
+    "instructions": "Throughout history humans have relied mainly on their brains to perform calculation. As civilization advanced, a variety of computing tools were invented that aided. Calculating machines capable of performing the elementary operations of arithmetic (addition, subtraction, multiplication and division) appeared in the 16th century. Initially computers are mechanical and then it focusing on electronic computers, as mechanical computers have some drawbacks. One of the First-Generation Computers built at the University of Pennsylvania. Others are developed at Institute for Advanced Studies in Princeton which have two key aspects. The Third Generation allowed large numbers of transistor associated components to be combined on a tiny piece of semiconductor material, usually silicon. There is different level in the design methodology of a computing system. Which play deferent role in computing system designing. Popular lower-level components are gates and flip-flops. N.B. Questions 1. (a, b, c) and question 2 (i, ii) are relevant with this scenario."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define the thought process of Human brain and Computer System.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "List the key aspects of the computer developed in University of Pennsylvania.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Recall first widely known general purpose electronic computer with its features and supported by relative architecture.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "i",
+          "text": "Explain the performance differences of low-level components mentioned in the scenario.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "ii",
+          "text": "Illustrate the major performance unit of processor level computer system with the activity they perform, supported by their relevant architecture.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "iii",
+          "text": "Suppose you have a Hexadecimal number as: $3A8$, now convert this number to Binary. Unsigned and Signed number system.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "iv",
+          "text": "Demonstrate Half-Adder Circuit by using only NOR Gate.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Construct differentiation between fixed length and variable length instruction set design with proper statements and examples. Unsigned and Signed number system.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Suppose you have 4 instructions, now develop the general execution of these instructions and then find some effective way to increase throughput of the system.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

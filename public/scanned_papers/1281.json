@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Final Examination Spring 2026",
+    "courseCode": "0512-1103",
+    "courseTitle": "Introduction to Animal Science",
+    "sectionsAndTeachers": "Level and Term: L-1, T-1; Section: 261-A; Course Teacher Initials: KMH",
+    "time": "02 Hours",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Discuss the prospects and applications of Animal Science.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO1, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Explain the habitat, as well as the economic and biotechnological significance of Macrobrachium rosenbergii (giant freshwater prawn).",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO1, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Elaborate the external morphology and biotechnological significance of Lamellidens species (Phylum Mollusca).",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO1, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "List the animals commonly used in laboratories for practical and research purposes, and briefly discuss their roles. What is the '3Rs' principle?",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO4, PLO1, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Explain apiculture and sericulture farming including their technical, commercial and financial aspects.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO3, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Analyze dairy and poultry farming, including their technical and financial aspects.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO1, PLO1, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Discuss Foot-and-Mouth Disease (FMD) and Mastitis in dairy animals.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO1, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Explain Avian Influenza (Bird Flu), Newcastle disease (Ranikhet disease), and Fowl Pox in poultry.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO1, PLO2, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Illustrate the reproductive tract of a cow with a labelled diagram.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO3, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Draw and label the reproductive system of a bull.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO3, PLO2, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

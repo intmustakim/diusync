@@ -1,0 +1,157 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Information Technology & Management",
+    "examTitle": "Final Examination, Summer 2026",
+    "courseCode": "ITM 301",
+    "courseTitle": "Management Information System",
+    "sectionsAndTeachers": "Sections & Teachers: MRK (A)",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Identify and justify two relevant Fair Information Practice (FIP) Principles that the company is failing to follow based on the scenario",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-3 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Identify and explain two relevant moral dimensions of the Information Age reflected in this situation.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-3 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Based on the AWS Shared Responsibility Model, identify the security responsibilities of AWS and the customer.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-3 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Select the most appropriate EC2 instance type for the first application and the most appropriate EC2 pricing option for the second application and justify your choices.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-3 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Identify the appropriate Elastic Load Balancing routing method explained in the scenario and justify your choice.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-3 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Identify whether the application follows a Monolithic or Microservices architecture and justify your answer",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-3 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "Explain the benefit of AWS Lightsail.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-3 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "d",
+          "text": "Identify the appropriate AWS service for running code only when an event occurs. Explain how it works and why it is suitable for the scenario and Give one real-life example of its use.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-3 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Analyze the data hierarchy used in the university's information system by explaining how fields, records, files, and databases are related, with a suitable example",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-4 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Based on the scenario, identify and explain two problems of the traditional file processing system faced by the university with a suitable example.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-4 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "c",
+          "text": "Define NoSQL Databases? The university wants to identify hidden patterns in student performance and analyze positive and negative student feedback. Identify the appropriate techniques and justify your choices.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-4 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Evaluate the security risks related to the communication line & in the Corporate servers and their possible Impact on the company.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-4 Level-5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Identify the name and type of each malicious code described in the scenario. Explain the characteristics of each type and its effect on the company's information system.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-4 Level-5",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

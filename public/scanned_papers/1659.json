@@ -1,0 +1,52 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": "Department of Computer Science and Engineering",
+    "examTitle": "Quiz: 01",
+    "courseCode": "BNS101",
+    "courseTitle": "Bangladesh Studies",
+    "sectionsAndTeachers": "Batch: 70_J",
+    "time": "45 minutes",
+    "marks": "15",
+    "answerAll": null,
+    "instructions": "The figures in the right margin indicate the full marks and corresponding course outcomes."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "During a regional crisis, conflicting opinions emerge among political parties, media organizations, civil society groups, and government agencies regarding Bangladesh's response. Some advocate neutrality, while others demand stronger diplomatic action.\n\nBased on the above scenario, answer the following:",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Analyze how both formal and informal institutions influence the foreign policy decision-making process in Bangladesh.",
+          "displayMath": null,
+          "marks": "7.5",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Evaluate the extent to which political leadership, media, and public opinion can affect the success or failure of Bangladesh's foreign policy decisions.",
+          "displayMath": null,
+          "marks": "7.5",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

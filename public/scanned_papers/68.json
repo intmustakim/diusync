@@ -1,0 +1,142 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Examination, Summer 2026",
+    "courseCode": "CSE115",
+    "courseTitle": "Introduction to Biology & Chemistry for Computation",
+    "sectionsAndTeachers": "Level: 1 Term: 1 Batch: 72",
+    "time": "02:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "The Human Genome Project was completed using a specific sequencing method which requires Bacteria cells.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Identify the sequencing method and list its positive and negative sides.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Break down the steps of the mentioned sequencing method with diagrams.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "A team developed a system for cancer diagnosis. 700 inputs were given to the system, out of which 300 were actually negative. 10 positive and 5 negative inputs were misdiagnosed. They will also apply a rapid sequence alignment, given, query sequence: ATAAGCAT and target sequence: CCGATGCGCTTA.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Compute the Confusion Matrix and precision of diagnosis.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Apply the 1-tuple variation of the mentioned rapid alignment algorithm.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "A researcher is working with four taxa. First he wants to calculate the number of possible rooted phylogenetic trees. Then he will find out the Newick format of the final rooted tree utilizing the UPGMA algorithm. Given below is the p-distance matrix.",
+          "displayMath": "\\begin{array}{|c|c|c|c|} \\hline & A & B & C \\\\ \\hline B & 0.3 & & \\\\ \\hline C & 0.4 & 0.45 & \\\\ \\hline D & 0.6 & 0.5 & 0.74 \\\\ \\hline \\end{array}",
+          "marks": null,
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "p-distance matrix table"
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Calculate the number of possible rooted trees.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Compute the Newick format for the tree constructed based on the jukes-cantor method. The tree construction process has to be demonstrated.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "A DNA sequence ATATCAC needs to be transformed to aid compression for storage. Proper transformation allows compression, efficient storage and retrieval of DNA sequences.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Apply the appropriate transformation method step by step to generate output.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Compute the original input from the transformed output for verification.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

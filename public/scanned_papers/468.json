@@ -1,0 +1,162 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Nutrition and Food Engineering",
+    "examTitle": "Final Examination-Spring 2025",
+    "courseCode": "0413-2105",
+    "courseTitle": "Management and Marketing in Food Business",
+    "sectionsAndTeachers": "Level and Term: 2-1, Section: 241 All, Course Teacher Initials: IJR, MSH, MSZ",
+    "time": "2 hours",
+    "marks": "40",
+    "answerAll": "Splitting any answer is strictly prohibited",
+    "instructions": "The figures in the right margin indicate the full marks and corresponding course outcomes."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "List the characteristics of logistics management in food industries.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO3,PLO11,C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Food markets vary by location, culture, and economy, but some features are common across them. Identify the different characteristics of food markets.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3,PLO11,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Build the idea of PEST analysis by identifying its factors that influence operation management.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3,PLO11,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Assume the steps in setting price of a product.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO3,PLO11,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Identify the idea of markup pricing with example.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO3,PLO11,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Outline the key characteristics that differentiate optional product pricing, captive product pricing, and by-product pricing as components of product mix pricing strategies.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO3,PLO11,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Distinguish the different types of capitals with their characteristics.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO3,PLO11,C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "A bakery company purchases a commercial bread oven for $50,000, expecting to use it for 10 years with an estimated salvage value of $5,000. Using the straight-line depreciation method, Calculate the annual depreciation expense.",
+          "displayMath": "\\text{Annual Depreciation} = \\frac{\\text{Cost} - \\text{Salvage Value}}{\\text{Useful Life}} = \\frac{50,000 - 5,000}{10}",
+          "marks": "3",
+          "clo": "CLO3,PLO11,C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "What are the steps of new product development process?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO4,PLO11,C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Define the steps of generating and screening ideas in the initial phase of the new product development process.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO4,PLO11,C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "c",
+          "text": "Describe market research and explain its role in the market.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO4,PLO11,C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Write down the basic needs of material management.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO4,PLO11,C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "State the qualities of a HR manager.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO4,PLO11,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "c",
+          "text": "Explain various types of activities involved in Human Resource Management (HRM) and their role in organizational success.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO4,PLO11,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

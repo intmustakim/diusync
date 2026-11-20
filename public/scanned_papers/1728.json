@@ -1,0 +1,91 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty Of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "QUIZ 1, FALL 2026",
+    "courseCode": "CSE 432",
+    "courseTitle": "NLP",
+    "sectionsAndTeachers": "Time: 40 min",
+    "marks": "10",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Consider the following dataset:\n\n| Doc | Text | Class |\n| :--- | :--- | :--- |\n| D1 | \"python code algorithm data\" | Technology |\n| D2 | \"neural network deep learning model\" | Technology |\n| D3 | \"cricket bat ball wicket match\" | Sports |\n| D4 | \"football goal player stadium win\" | Sports |\n| D5 | \"rice curry spice cook delicious\" | Food |\n| D6 | \"cake sugar butter bake oven\" | Food |\n\nTest Document: \"python data butter cook\"",
+          "displayMath": null,
+          "marks": "7",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Table containing training documents D1-D6 and their respective classes, followed by a test document."
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Calculate the Prior Probabilities.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Calculate the Likelihood of each word in the test document for all classes using Laplace Smoothing.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Which class does the classifier assign to the test document?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Consider the following documents:\n\n| Doc | Text |\n| :--- | :--- |\n| D1 | the cat sat on the mat |\n| D2 | the dog sat on the log |\n| D3 | the cat chased the dog |\n| D4 | birds fly in the sky |",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Table containing documents D1-D4."
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Compute the IDF of the terms \"the\", \"cat\", and \"sky\".",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Which of these three terms is the most informative for distinguishing documents, and why?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Spring 2024",
+    "courseCode": "BNS 101",
+    "courseTitle": "Bangladesh Studies",
+    "sectionsAndTeachers": "Sections & Teachers: All",
+    "time": "2:00 Hours",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Clarify Bangladesh's liberation war narratives. What were the key foreign roles influenced Bangladesh's independence? Summarize.",
+          "displayMath": null,
+          "marks": "08",
+          "clo": "CLO-3 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Interpret the urbanization and rural development. What are the main impacts of rapid urbanization in Bangladesh? Suggest some initiatives.",
+          "displayMath": null,
+          "marks": "08",
+          "clo": "CLO-3 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Identify the nature of Bangladesh's economy. How do national policies and resources address economic loopholes? Simulate utilizing lessons learned.",
+          "displayMath": null,
+          "marks": "08",
+          "clo": "CLO-4 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Evaluate the major environmental problems and consequences of Bangladesh and develop your own ideas to cope up climate change effect.",
+          "displayMath": null,
+          "marks": "08",
+          "clo": "CLO-4 Level-5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "Explain the recent successes in the ICT industry of Bangladesh and give your suggestion to bring more developments in this industry by addressing current challenges.",
+          "displayMath": null,
+          "marks": "08",
+          "clo": "CLO-5 Level-5",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

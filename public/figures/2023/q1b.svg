@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" width="100%" height="100%">
+  <defs>
+    <!-- Arrowhead Marker -->
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#000000"/>
+    </marker>
+  </defs>
+
+  <style>
+    .node-rect { fill: #ffffff; stroke: #000000; stroke-width: 1.5; rx: 5; ry: 5; }
+    .node-text { font-family: "Times New Roman", Times, serif; font-weight: bold; font-size: 13px; text-anchor: middle; fill: #000000; }
+    .edge { stroke: #000000; stroke-width: 1.2; fill: none; }
+    .edge-arrow { stroke: #000000; stroke-width: 1.2; fill: none; marker-end: url(#arrow); }
+    .edge-label { font-family: "Times New Roman", Times, serif; font-weight: bold; font-size: 13px; text-anchor: middle; fill: #000000; }
+    
+    .table-border { stroke: #000000; stroke-width: 1.5; fill: none; }
+    .table-line { stroke: #000000; stroke-width: 1; fill: none; }
+    .table-line-dashed { stroke: #000000; stroke-width: 1; stroke-dasharray: 3,2; fill: none; }
+    .table-text { font-family: "Times New Roman", Times, serif; font-size: 13px; fill: #000000; }
+    .table-text-bold { font-family: "Times New Roman", Times, serif; font-weight: bold; font-size: 13px; fill: #000000; }
+    .table-text-center { font-family: "Times New Roman", Times, serif; font-size: 13px; text-anchor: middle; fill: #000000; }
+    .table-text-center-bold { font-family: "Times New Roman", Times, serif; font-weight: bold; font-size: 13px; text-anchor: middle; fill: #000000; }
+  </style>
+
+  <!-- GRAPH NODES -->
+  <!-- Entrance (Start) -->
+  <rect class="node-rect" x="0" y="248" width="70" height="34" />
+  <text class="node-text" x="35" y="263">Entrance</text>
+  <text class="node-text" x="35" y="276">(Start)</text>
+
+  <!-- Hallway -->
+  <rect class="node-rect" x="90" y="208" width="100" height="34" />
+  <text class="node-text" x="140" y="230">Hallway</text>
+
+  <!-- Office -->
+  <rect class="node-rect" x="125" y="260" width="100" height="34" />
+  <text class="node-text" x="175" y="282">Office</text>
+
+  <!-- Warehouse -->
+  <rect class="node-rect" x="72" y="312" width="85" height="34" />
+  <text class="node-text" x="114.5" y="334">Warehouse</text>
+
+  <!-- Laboratory -->
+  <rect class="node-rect" x="220" y="240" width="100" height="34" />
+  <text class="node-text" x="270" y="262">Laboratory</text>
+
+  <!-- Lobby -->
+  <rect class="node-rect" x="190" y="312" width="115" height="34" />
+  <text class="node-text" x="247.5" y="334">Lobby</text>
+
+  <!-- Auditorium -->
+  <rect class="node-rect" x="300" y="268" width="105" height="34" />
+  <text class="node-text" x="352.5" y="290">Auditorium</text>
+
+  <!-- Roof Access -->
+  <rect class="node-rect" x="435" y="255" width="95" height="34" />
+  <text class="node-text" x="482.5" y="277">Roof Access</text>
+
+  <!-- Exit (Goal) -->
+  <rect class="node-rect" x="330" y="336" width="95" height="34" />
+  <text class="node-text" x="377.5" y="351">Exit</text>
+  <text class="node-text" x="377.5" y="364">(Goal)</text>
+
+  <!-- GRAPH EDGES -->
+  <!-- Entrance -> Hallway (6) -->
+  <path class="edge-arrow" d="M 38 248 L 102 232" />
+  <rect x="68" y="231" width="14" height="14" fill="#ffffff"/>
+  <text class="edge-label" x="75" y="242">6</text>
+
+  <!-- Entrance -> Warehouse (8) -->
+  <path class="edge-arrow" d="M 32 282 L 80 320" />
+  <rect x="52" y="294" width="14" height="14" fill="#ffffff"/>
+  <text class="edge-label" x="59" y="305">8</text>
+
+  <!-- Hallway -> Laboratory (8) -->
+  <path class="edge-arrow" d="M 180 242 L 232 250" />
+  <rect x="200" y="238" width="14" height="14" fill="#ffffff"/>
+  <text class="edge-label" x="207" y="249">8</text>
+
+  <!-- Warehouse -> Office (3) -->
+  <path class="edge-arrow" d="M 125 312 L 148 294" />
+  <rect x="131" y="295" width="14" height="14" fill="#ffffff"/>
+  <text class="edge-label" x="138" y="306">3</text>
+
+  <!-- Warehouse -> Lobby (9) -->
+  <path class="edge-arrow" d="M 157 329 L 190 329" />
+  <rect x="168" y="322" width="14" height="14" fill="#ffffff"/>
+  <text class="edge-label" x="175" y="333">9</text>
+
+  <!-- Office -> Lobby (4) -->
+  <path class="edge-arrow" d="M 200 294 L 225 312" />
+  <rect x="207" y="296" width="14" height="14" fill="#ffffff"/>
+  <text class="edge-label" x="214" y="307">4</text>
+
+  <!-- Laboratory -> Lobby (7) -->
+  <path class="edge-arrow" d="M 255 274 L 255 312" />
+  <rect x="248" y="286" width="14" height="14" fill="#ffffff"/>
+  <text class="edge-label" x="255" y="297">7</text>
+
+  <!-- Laboratory -> Roof Access (6) -->
+  <path class="edge-arrow" d="M 320 256 L 435 270" />
+  <rect x="373" y="255" width="14" height="14" fill="#ffffff"/>
+  <text class="edge-label" x="380" y="266">6</text>
+
+  <!-- Lobby -> Auditorium (9) -->
+  <path class="edge-arrow" d="M 305 322 L 328 302" />
+  <rect x="311" y="304" width="14" height="14" fill="#ffffff"/>
+  <text class="edge-label" x="318" y="315">9</text>
+
+  <!-- Lobby -> Exit (Goal) (6) -->
+  <path class="edge-arrow" d="M 292 346 L 330 350" />
+  <rect x="306" y="341" width="14" height="14" fill="#ffffff"/>
+  <text class="edge-label" x="313" y="352">6</text>
+
+  <!-- Auditorium -> Roof Access (7) -->
+  <path class="edge-arrow" d="M 405 285 L 435 285" />
+  <rect x="413" y="278" width="14" height="14" fill="#ffffff"/>
+  <text class="edge-label" x="420" y="289">7</text>
+
+  <!-- Auditorium -> Exit (Goal) (5) -->
+  <path class="edge-arrow" d="M 360 302 L 372 336" />
+  <rect x="361" y="312" width="14" height="14" fill="#ffffff"/>
+  <text class="edge-label" x="368" y="323">5</text>
+
+  <!-- Roof Access -> Exit (Goal) (6) -->
+  <path class="edge-arrow" d="M 478 289 L 478 353 L 425 353" />
+  <rect x="471" y="325" width="14" height="14" fill="#ffffff"/>
+  <text class="edge-label" x="478" y="336">6</text>
+
+
+  <!-- TABLE SECTION -->
+  <g transform="translate(535, 205)">
+    <!-- Outer Table Border -->
+    <rect class="table-border" x="0" y="0" width="215" height="168" />
+    
+    <!-- Table Header Title -->
+    <text class="table-text-center-bold" x="107.5" y="15">h(n) values</text>
+    <line class="table-line" x1="0" y1="20" x2="215" y2="20" />
+    
+    <!-- Column Header -->
+    <text class="table-text-center-bold" x="90" y="34">Node</text>
+    <text class="table-text-center-bold" x="185" y="34">h(n)</text>
+    <line class="table-line" x1="155" y1="20" x2="155" y2="168" />
+    <line class="table-line" x1="0" y1="40" x2="215" y2="40" />
+
+    <!-- Rows -->
+    <!-- Row 1: Entrance (Start) -->
+    <text class="table-text-center" x="90" y="54">Entrance (Start)</text>
+    <text class="table-text-center" x="185" y="54">40</text>
+    <line class="table-line-dashed" x1="0" y1="58" x2="215" y2="58" />
+
+    <!-- Row 2: Hallway -->
+    <text class="table-text-center" x="90" y="72">Hallway</text>
+    <text class="table-text-center" x="185" y="72">36</text>
+    <line class="table-line-dashed" x1="0" y1="76" x2="215" y2="76" />
+
+    <!-- Row 3: Laboratory -->
+    <text class="table-text-center" x="90" y="90">Laboratory</text>
+    <text class="table-text-center" x="185" y="90">30</text>
+    <line class="table-line-dashed" x1="0" y1="94" x2="215" y2="94" />
+
+    <!-- Row 4: Roof Access -->
+    <text class="table-text-center" x="90" y="108">Roof Access</text>
+    <text class="table-text-center" x="185" y="108">12</text>
+    <line class="table-line-dashed" x1="0" y1="112" x2="215" y2="112" />
+
+    <!-- Row 5: Office -->
+    <text class="table-text-center" x="90" y="126">Office</text>
+    <text class="table-text-center" x="185" y="126">32</text>
+    <line class="table-line-dashed" x1="0" y1="130" x2="215" y2="130" />
+
+    <!-- Row 6: Auditorium -->
+    <text class="table-text-center" x="90" y="144">Auditorium</text>
+    <text class="table-text-center" x="185" y="144">18</text>
+    <line class="table-line-dashed" x1="0" y1="148" x2="215" y2="148" />
+
+    <!-- Row 7: Lobby -->
+    <text class="table-text-center" x="90" y="162">Lobby</text>
+    <text class="table-text-center" x="185" y="162">8</text>
+  </g>
+</svg>

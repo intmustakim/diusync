@@ -137,11 +137,60 @@ export async function uploadImageSafe(file: File): Promise<UploadResult> {
         ? "Upload rate limit reached. Please wait a minute and try again."
         : "Failed to upload image. Please try again or use another file.");
 
+    // Resilient fallback: Try client-side direct ImgBB upload if server returned an error
+    const clientApiKey = process.env.NEXT_PUBLIC_IMGBB_API_KEY;
+    if (clientApiKey) {
+      try {
+        const fallbackForm = new FormData();
+        fallbackForm.append("image", processedFile);
+        const directRes = await fetch(`https://api.imgbb.com/1/upload?key=${clientApiKey}`, {
+          method: "POST",
+          body: fallbackForm,
+        });
+        if (directRes.ok) {
+          const directData = await directRes.json();
+          if (directData?.status === 200 && directData?.data?.url) {
+            return {
+              success: true,
+              url: directData.data.url,
+            };
+          }
+        }
+      } catch {
+        // Fall through to error
+      }
+    }
+
     return {
       success: false,
       error: errorMsg,
     };
   } catch (err: any) {
+    // Ultimate network recovery fallback
+    const clientApiKey = process.env.NEXT_PUBLIC_IMGBB_API_KEY;
+    if (clientApiKey) {
+      try {
+        const processedFile = await compressImage(file);
+        const fallbackForm = new FormData();
+        fallbackForm.append("image", processedFile);
+        const directRes = await fetch(`https://api.imgbb.com/1/upload?key=${clientApiKey}`, {
+          method: "POST",
+          body: fallbackForm,
+        });
+        if (directRes.ok) {
+          const directData = await directRes.json();
+          if (directData?.status === 200 && directData?.data?.url) {
+            return {
+              success: true,
+              url: directData.data.url,
+            };
+          }
+        }
+      } catch {
+        // Fall through
+      }
+    }
+
     return {
       success: false,
       error:

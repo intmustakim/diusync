@@ -1,0 +1,105 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computing and Information System (CIS)",
+    "examTitle": "Final Exam, Spring 2025",
+    "courseCode": "CIS 312",
+    "courseTitle": "Big Data Analytics & Applications",
+    "sectionsAndTeachers": "Section: 17_A",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "You need to answer all of the following questions",
+    "instructions": "The figure of the right margin indicates the marks"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "text": "A health-tech startup is developing a smart wearable device that collects real-time data such as heart rate, sleep patterns, and physical activity. The company aims to use this data to provide personalized health insights and early detection of health issues. The data is continuously streamed from thousands of users across the country, generating large volumes of structured and unstructured data (e.g., sensor logs, audio sleep recordings, textual feedback). As a Big Data analyst, you are asked to design a high-level data strategy to manage and analyze this incoming data effectively. Based on your understanding of Big Data and its characteristics:",
+          "subQuestions": [
+            {
+              "subNum": "a",
+              "text": "Identify three major challenges that the startup might face in handling such data.",
+              "marks": "3",
+              "clo": "CLO1"
+            },
+            {
+              "subNum": "b",
+              "text": "Explain how the 5 V's of Big Data apply to this scenario.",
+              "marks": "5",
+              "clo": "CLO1"
+            },
+            {
+              "subNum": "c",
+              "text": "Suggest two types of data analytics that could be applied to derive valuable health insights from the data, and briefly justify your choices.",
+              "marks": "2",
+              "clo": "CLO1"
+            }
+          ]
+        },
+        {
+          "mainNum": "2",
+          "text": "A large dataset of 2 TB is to be processed using the Hadoop Distributed File System (HDFS). Each block in HDFS is 128 MB in size, and the default replication factor is 3.",
+          "subQuestions": [
+            {
+              "subNum": "a",
+              "text": "Calculate the number of HDFS blocks that will be created to store the 2 TB file.",
+              "marks": "5",
+              "clo": "CLO4"
+            },
+            {
+              "subNum": "b",
+              "text": "Compute the total storage required in the Hadoop cluster to store the replicated blocks.",
+              "marks": "5",
+              "clo": "CLO4"
+            }
+          ]
+        },
+        {
+          "mainNum": "3",
+          "text": "A large e-commerce company, ShopTrend, processes massive amounts of customer transaction data daily to generate real-time sales reports and customer behavior analytics. The company initially used Hadoop 1.0 for data processing but faced scalability issues as their data volume grew beyond 4000 nodes. To address this, they plan to upgrade to Hadoop 2.0 with YARN and MapReduce for better resource management and scalability. The company wants to implement a MapReduce job to count the frequency of product purchases across different regions, similar to the word count example discussed in the class, and leverage YARN for efficient job execution.",
+          "subQuestions": [
+            {
+              "subNum": "a",
+              "text": "Explain the limitations of Hadoop 1.0 (MR 1) that ShopTrend might have encountered, and how Hadoop 2.0 with YARN addresses these issues.",
+              "marks": "5",
+              "clo": "CLO2"
+            },
+            {
+              "subNum": "b",
+              "text": "Illustrate the YARN application workflow for executing this MapReduce job in Hadoop 2.0, highlighting the roles of the Resource Manager, Node Manager, and Application Master.",
+              "marks": "5",
+              "clo": "CLO2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "4",
+          "text": "TechTrend Innovations, a rapidly growing e-commerce company, has accumulated vast amounts of data from its online sales platform, customer feedback on social media, inventory management systems, and third-party logistics providers. The company aims to leverage this data to optimize inventory, predict customer demand, and enhance marketing strategies. However, the data is stored across multiple heterogeneous systems, including relational databases, CSV files, and unstructured social media logs. The management has decided to implement a data warehouse to consolidate this data for advanced analytics and is considering whether to use an ETL or ELT process for data integration.",
+          "subQuestions": [
+            {
+              "subNum": "a",
+              "text": "Explain the key differences between ETL and ELT processes in the context of TechTrend's requirements, highlighting which approach would be more suitable for their diverse data sources. Justify your recommendation regarding data compatibility, speed, and transformation needs.",
+              "marks": "5",
+              "clo": "CLO3"
+            },
+            {
+              "subNum": "b",
+              "text": "Discuss how a Star Schema could be designed for TechTrend's data warehouse to support analysis of sales and customer behavior. Specify at least two dimensions and one fact table, including relevant attributes, and explain why this schema is appropriate for their analytics goals.",
+              "marks": "5",
+              "clo": "CLO3"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

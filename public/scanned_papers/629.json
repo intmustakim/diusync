@@ -1,0 +1,82 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health & Life Sciences",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Final Examination, Summer 2025",
+    "courseCode": "0232-111",
+    "courseTitle": "Bangla Language & Literature",
+    "sectionsAndTeachers": "Section: A,B,C | Level-Term: L1,T1 | Teacher's Initial: HMH",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "সকল প্রশ্নের উত্তর দাও। ডান পাশের সংখ্যা পূর্ণমান জ্ঞাপক",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "১",
+          "subNum": null,
+          "text": "ভুল বানানগুলো শুদ্ধ করে অনুচ্ছেদটি লেখ\nবাংলাদেশের স্বাধিনতা যুদ্ধ বা মুক্তিযুদ্ধ ১৯৭১ খ্রিষ্টাব্দে তৎকালীন পশ্চিম পাকিস্তানের বিরুদ্ধে পূর্ব পাকিস্তানে সংঘটিত একটি বিপ্লব ও সসস্ত্র সংগ্রাম। পূর্ব পাকিস্তানে বাঙালি জাতীয়তাবাদের উত্থান ও স্বাধিকার আন্দোলনের ধারাবাহিকতায় এবং বাঙালি গণহত্যার প্রেক্ষিতে এই জনযুদ্ধ সংঘটিত হয়। এতে বাংলাদেশের সামরিক সদস্য ছাড়াও সাধারণ মানুষ থেকে শুরু করে অনেক ছাত্র, শিক্ষক, সাংবাদিক, লেখক, বুদ্ধিজীবী শহীদ হন। এই যুদ্ধে বিজয় লাভের মাধ্যমে স্বাধীন ও সার্বভৌম গণপ্রজাতন্ত্রী বাংলাদেশ রাষ্ট্রের অভ্যুদয় ঘটে।",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO1,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "২",
+          "subNum": null,
+          "text": "নয়নচারা গল্পের আমু চরিত্রের সাথে তেতাল্লিশের দুর্ভিক্ষ ও বিশ্বযুদ্ধের সংশ্লিষ্টতা আলোচনা কর।",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CLO2,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "৩",
+          "subNum": null,
+          "text": "সাম্রাজ্যবাদ ও যন্ত্রসভ্যতার বিরুদ্ধে রবীন্দ্রনাথ ঠাকুরের রক্তকরবী নাটকে প্রতিফলিত রূপক, উপমা, প্রতীক ও গানগুলোর বিশেষত্ব নিরূপণ কর।",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO2,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "৪",
+          "subNum": null,
+          "text": "২৪এর জুলাই আন্দোলনকে মুখ্য উপজীব্য করে পত্রিকায় প্রকাশ উপযোগী একটি সাধারণ প্রতিবেদন লেখ।",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CLO3,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "৫",
+          "subNum": null,
+          "text": "কবর নাটকের জাতীয় চেতনার মধ্যেই লুকায়িত আছে জুলাই আন্দোলনের বীজ উক্তিটির যথার্থতা ব্যাখ্যা কর।",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CLO2,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "৬",
+          "subNum": null,
+          "text": "ব্যাখ্যা কর যেকোনো ২ টি\nক. আত্রজা ও একটি করবীগাছ\nখ. মাইকেল মধুসূদন দত্ত\nগ. চর্যাপদ",
+          "displayMath": null,
+          "marks": "3+3=6",
+          "clo": "CLO4,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

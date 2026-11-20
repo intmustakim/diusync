@@ -1,0 +1,72 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": "Department of CSE",
+    "examTitle": "Quiz - 02",
+    "courseCode": "CSE411",
+    "courseTitle": "Computer Graphics",
+    "sectionsAndTeachers": null,
+    "time": "50 Minutes",
+    "marks": "15",
+    "answerAll": "Answer ALL Questions",
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "A design company creates digital images using computer software and views them on high-quality display monitors. However, when these images are sent for printing, the final printed output appears less vibrant and does not exactly match the original digital version. The design team realizes that the issue is related to differences in color representation between display systems and printing systems.\n• Analyze this situation and explain the differences between additive and subtractive color models and how they affect color reproduction.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "A game development team is creating a detailed digital forest environment. One developer is assigned the task of animating a flowing river and a campfire efficiently without manually drawing each frame. Another developer is tasked with creating a group of birds that fly through the forest, avoid trees, and react on their own to the environment based on a set of goals.\n• Explain the underlying principles and working mechanisms of these two techniques, and discuss why they are efficient for their respective tasks.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "A student is assigned to create a short animation of a car moving on a road for a magazine advertisement. Before starting, he carefully plans the animation sequence step by step. Since the final output will be printed in a magazine that only supports black ink.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "List and Explain the steps for designing an animation sequence?",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Identify which technique is being used for printing?",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

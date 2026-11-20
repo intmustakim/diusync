@@ -1,62 +1,74 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { GraduationCap, Bell, Settings, LayoutGrid, CalendarClock, Map, Settings2, UserCheck, LayoutDashboard, MessageSquare, FileQuestion } from "lucide-react";
-import Image from "next/image";
+import { useTheme } from "next-themes";
 import { useSiteConfig, useBroadcasts } from "@/lib/db";
-import { usePreferences } from "@/lib/preferences";
-import { useLanguage } from "@/lib/i18n/context";
 import { usePersonalization } from "@/hooks/use-personalization";
+import { useMenuSheet } from "@/context/menu-sheet-context";
 import { NotificationsDrawer } from "./NotificationsDrawer";
 import { SettingsDrawer } from "./SettingsDrawer";
-import { cn } from "@/lib/utils";
+import { CRAccessModal } from "@/components/academic/CRAccessModal";
 import { auth, db } from "@/lib/firebase";
 import { onAuthStateChanged } from "firebase/auth";
 import { ref, onValue } from "firebase/database";
-import { 
-  Drawer, 
-  DrawerContent, 
-  DrawerTitle, 
-  DrawerClose
+import {
+  Drawer,
+  DrawerContent,
+  DrawerTitle,
+  DrawerClose,
 } from "@/components/ui/drawer";
-import { CRAccessModal } from "@/components/academic/CRAccessModal";
-import { ShieldCheck } from "lucide-react";
+import { UserCheck, ShieldCheck, Settings } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 export function SiteHeader() {
   const { config } = useSiteConfig();
   const { broadcasts } = useBroadcasts();
-  const { minimalMode } = usePreferences();
-  const { t } = useLanguage();
   const { savedRoutine, savedTeacher, facultyTeacherId } = usePersonalization();
   const pathname = usePathname();
-  
-  const activeBroadcasts = broadcasts.filter(b => b.active);
+  const { resolvedTheme, setTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+  const { isOpen: isMenuOpen, close: closeMenu } = useMenuSheet();
+
+  const activeBroadcasts = broadcasts.filter((b) => b.active);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
-
   const [crStatus, setCrStatus] = useState<"none" | "pending" | "approved">("none");
   const [isOuterDrawerOpen, setIsOuterDrawerOpen] = useState(false);
   const [isCRModalOpen, setIsCRModalOpen] = useState(false);
 
   useEffect(() => {
-    let unsubscribeDb: () => void;
+    setMounted(true);
+    let unsubscribeDb: (() => void) | undefined;
     const unsubscribeAuth = onAuthStateChanged(auth, (user) => {
+      if (unsubscribeDb) {
+        unsubscribeDb();
+        unsubscribeDb = undefined;
+      }
       if (user) {
-        const requestsRef = ref(db, 'crRequests');
-        unsubscribeDb = onValue(requestsRef, (snapshot) => {
-          if (snapshot.exists()) {
-            const data = snapshot.val();
-            const reqs = Object.values(data) as any[];
-            const myReq = reqs.find((r) => r.userEmail === user.email);
-            if (myReq) {
-              setCrStatus(myReq.status);
+        const requestsRef = ref(db, "crRequests");
+        unsubscribeDb = onValue(
+          requestsRef,
+          (snapshot) => {
+            if (snapshot.exists()) {
+              const data = snapshot.val();
+              const reqs = Object.values(data) as any[];
+              const myReq = reqs.find((r) => r.userEmail === user.email);
+              if (myReq) {
+                setCrStatus(myReq.status);
+              } else {
+                setCrStatus("none");
+              }
             } else {
               setCrStatus("none");
             }
+          },
+          (err) => {
+            console.warn("SiteHeader crRequests listener error:", err);
           }
-        });
+        );
       } else {
         setCrStatus("none");
       }
@@ -67,262 +79,230 @@ export function SiteHeader() {
     };
   }, []);
 
-  const routineHref = savedRoutine 
+  const routineHref = savedRoutine
     ? `/routine/my-routine`
     : savedTeacher
       ? `/teacher/${encodeURIComponent(savedTeacher.department || "all")}/${encodeURIComponent(savedTeacher.initials)}`
       : "/batches";
 
-  const renderDesktopLoginButton = () => {
+  const isRoutineActive =
+    pathname?.startsWith("/routine") ||
+    pathname?.startsWith("/teacher/") ||
+    pathname === "/batches" ||
+    pathname?.startsWith("/exams/") ||
+    pathname?.startsWith("/exam/");
+
+  const isAcademicActive = pathname === "/academic" || pathname?.startsWith("/academic/");
+  const isRoomsActive = pathname === "/empty-rooms" || pathname?.startsWith("/empty-rooms/");
+  const isMenuActive = pathname === "/menu" || pathname?.startsWith("/menu");
+
+  const renderLoginButton = () => {
     if (facultyTeacherId) {
-      const isActive = pathname?.startsWith("/faculty");
       return (
-        <Link 
-          href="/faculty/dashboard"
-          className={cn(
-            "px-3 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 flex items-center gap-1.5 shrink-0 select-none shadow-xs active:scale-95",
-            isActive
-              ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 font-bold"
-              : "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/20 border border-emerald-500/20"
-          )}
-        >
-          <LayoutDashboard className="w-3.5 h-3.5 shrink-0" strokeWidth={2} />
-          <span>{t('facultyPortal')}</span>
+        <Link href="/faculty/dashboard" className="btn p text-[14px] h-[36px] px-3.5">
+          Portal
         </Link>
       );
     }
-    
+
     if (crStatus === "approved") {
-      const isActive = pathname === "/profile";
       return (
-        <Link 
-          href="/profile"
-          className={cn(
-            "px-3 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 flex items-center gap-1.5 shrink-0 select-none shadow-xs active:scale-95",
-            isActive
-              ? "bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 border border-indigo-500/30 font-bold"
-              : "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-500/20 border border-indigo-500/20"
-          )}
-        >
-          <ShieldCheck className="w-3.5 h-3.5 shrink-0 text-indigo-500" strokeWidth={2} />
-          <span>Profile</span>
+        <Link href="/profile" className="btn p text-[14px] h-[36px] px-3.5">
+          Profile
         </Link>
       );
     }
 
     if (crStatus === "pending") {
       return (
-        <button 
+        <button
           onClick={() => setIsCRModalOpen(true)}
-          className="px-3 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 flex items-center gap-1.5 shrink-0 select-none bg-amber-500/10 text-amber-600 dark:text-amber-400 hover:bg-amber-500/20 border border-amber-500/20 shadow-xs active:scale-95"
+          className="btn p text-[14px] h-[36px] px-3.5"
         >
-          <ShieldCheck className="w-3.5 h-3.5 shrink-0 text-amber-500" strokeWidth={2} />
-          <span>Status</span>
+          Status
         </button>
       );
     }
 
     return (
-      <button 
+      <button
         onClick={() => setIsOuterDrawerOpen(true)}
-        className="px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 flex items-center gap-1.5 shrink-0 select-none bg-primary/10 hover:bg-primary/20 text-primary dark:bg-primary/15 dark:hover:bg-primary/25 border border-primary/25 hover:border-primary/40 shadow-xs active:scale-95"
+        className="btn p text-[14px] h-[36px] px-3.5"
       >
-        <UserCheck className="w-3.5 h-3.5 shrink-0" strokeWidth={2} />
-        <span>Login</span>
+        Log in
       </button>
     );
   };
 
   return (
     <>
-      <header className={`sticky top-0 z-40 transition-all duration-300 ${minimalMode ? 'bg-background border-b border-border' : 'border-b border-border/50 bg-background/80 dark:bg-[#0c1017]/80 backdrop-blur-2xl shadow-xs supports-[backdrop-filter]:bg-background/65'}`}>
+      <header className="sticky top-0 z-[60] w-full flex flex-col items-center bg-[var(--bg)] border-b border-[var(--border)] pt-[env(safe-area-inset-top,0px)]">
         {config.announcement ? (
-          <div className="bg-primary px-4 py-1.5 text-center text-[11px] font-bold tracking-wider text-primary-foreground uppercase shadow-xs">
+          <div className="w-full bg-[var(--primary)] text-[var(--on-primary)] px-4 py-1.5 text-center text-[12px] font-semibold tracking-wide">
             {config.announcement}
           </div>
         ) : null}
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-3 sm:px-6 gap-2 sm:gap-4">
-          {/* Logo & University Brand */}
-          <Link href="/" className="group flex items-center gap-2.5 sm:gap-3 shrink-0 select-none">
-            <div className="relative flex items-center justify-center h-9 w-9 sm:h-10 sm:w-10 shrink-0 transition-transform duration-300 group-hover:scale-105">
-              <Image
-                src="/icon-512x512.png"
-                alt={`${config.branding.university || "DIU Sync"} logo`}
-                width={40}
-                height={40}
-                priority
-                className="h-full w-full object-contain drop-shadow-xs"
-              />
-            </div>
-            <div className="flex flex-col leading-tight">
-              <span className="text-xs sm:text-sm font-extrabold tracking-tight text-foreground transition-colors group-hover:text-primary">
-                {config.branding.siteName}
-              </span>
-              <span className="inline-flex items-center gap-1 text-[9px] sm:text-[10px] font-semibold tracking-wider text-muted-foreground uppercase">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 ring-2 ring-emerald-500/20" />
-                {config.branding.department || "All Departments"}
-              </span>
-            </div>
+        <div className="w nav">
+          {/* Logo Left */}
+          <Link href="/" className="lg">
+            <Image
+              src="/icon-192x192.png"
+              alt="DIU Sync Logo"
+              width={28}
+              height={28}
+              unoptimized
+              priority
+              className="w-7 h-7 rounded-[7px] object-contain shrink-0"
+            />
+            <span>{config.branding?.siteName || "DIU Sync"}</span>
           </Link>
 
-          {/* Desktop Navigation - Ultra-minimal Floating Capsule */}
-          <nav className="hidden md:flex items-center gap-0.5 lg:gap-1 bg-muted/40 dark:bg-card/40 p-1 rounded-full border border-border/70 dark:border-white/10 shadow-[0_2px_12px_rgba(0,0,0,0.03)] dark:shadow-[0_4px_24px_rgba(0,0,0,0.25)] backdrop-blur-md shrink-0">
-            <Link 
+          {/* Desktop Navigation Links */}
+          <nav className="links" id="nv" aria-label="Main">
+            <Link
               href="/"
-              className={cn(
-                "px-2.5 lg:px-3 py-1.5 rounded-full text-xs lg:text-[13px] transition-all duration-200 flex items-center gap-1.5 shrink-0 select-none",
-                (pathname === "/" || pathname === "/exams")
-                  ? "bg-background dark:bg-white/[0.09] text-foreground dark:text-white font-bold shadow-xs border border-border/70 dark:border-white/10" 
-                  : "text-muted-foreground hover:text-foreground hover:bg-muted/60 dark:hover:bg-white/[0.04] font-medium"
-              )}
+              className={cn((pathname === "/" || pathname === "/exams") && "on")}
             >
-              <LayoutGrid className={cn("w-3.5 h-3.5 shrink-0 transition-colors", (pathname === "/" || pathname === "/exams") ? "text-primary" : "opacity-80")} strokeWidth={2} />
-              <span>{t('dashboard')}</span>
+              Dashboard
             </Link>
-            
-            <Link 
-              href={routineHref}
-              className={cn(
-                "px-2.5 lg:px-3 py-1.5 rounded-full text-xs lg:text-[13px] transition-all duration-200 flex items-center gap-1.5 shrink-0 select-none",
-                pathname?.startsWith("/routine") || pathname?.startsWith("/teacher/") || pathname?.startsWith("/exams/") || pathname?.startsWith("/exam/")
-                  ? "bg-background dark:bg-white/[0.09] text-foreground dark:text-white font-bold shadow-xs border border-border/70 dark:border-white/10" 
-                  : "text-muted-foreground hover:text-foreground hover:bg-muted/60 dark:hover:bg-white/[0.04] font-medium"
-              )}
-            >
-              <CalendarClock className={cn("w-3.5 h-3.5 shrink-0 transition-colors", (pathname?.startsWith("/routine") || pathname?.startsWith("/teacher/") || pathname?.startsWith("/exams/") || pathname?.startsWith("/exam/")) ? "text-primary" : "opacity-80")} strokeWidth={2} />
-              <span>{t('routine')}</span>
+            <Link href={routineHref} className={cn(isRoutineActive && "on")}>
+              Routine
             </Link>
-
-            <Link 
-              href="/academic"
-              className={cn(
-                "px-2.5 lg:px-3 py-1.5 rounded-full text-xs lg:text-[13px] transition-all duration-200 flex items-center gap-1.5 shrink-0 select-none",
-                pathname === "/academic" 
-                  ? "bg-background dark:bg-white/[0.09] text-foreground dark:text-white font-bold shadow-xs border border-border/70 dark:border-white/10" 
-                  : "text-muted-foreground hover:text-foreground hover:bg-muted/60 dark:hover:bg-white/[0.04] font-medium"
-              )}
-            >
-              <GraduationCap className={cn("w-3.5 h-3.5 shrink-0 transition-colors", pathname === "/academic" ? "text-primary" : "opacity-80")} strokeWidth={2} />
-              <span>Academic</span>
+            <Link href="/academic" className={cn(isAcademicActive && "on")}>
+              Academic
             </Link>
-
-            <Link 
-              href="/empty-rooms"
-              className={cn(
-                "px-2.5 lg:px-3 py-1.5 rounded-full text-xs lg:text-[13px] transition-all duration-200 flex items-center gap-1.5 shrink-0 select-none",
-                pathname === "/empty-rooms" 
-                  ? "bg-background dark:bg-white/[0.09] text-foreground dark:text-white font-bold shadow-xs border border-border/70 dark:border-white/10" 
-                  : "text-muted-foreground hover:text-foreground hover:bg-muted/60 dark:hover:bg-white/[0.04] font-medium"
-              )}
-            >
-              <Map className={cn("w-3.5 h-3.5 shrink-0 transition-colors", pathname === "/empty-rooms" ? "text-primary" : "opacity-80")} strokeWidth={2} />
-              <span>{t('rooms')}</span>
+            <Link href="/notes" className={cn(pathname?.startsWith("/notes") && "on")}>
+              Notes
             </Link>
-
-            <Link 
-              href="/questionbank"
-              className={cn(
-                "px-2.5 lg:px-3 py-1.5 rounded-full text-xs lg:text-[13px] transition-all duration-200 flex items-center gap-1.5 shrink-0 select-none",
-                pathname?.startsWith("/questionbank") 
-                  ? "bg-background dark:bg-white/[0.09] text-foreground dark:text-white font-bold shadow-xs border border-border/70 dark:border-white/10" 
-                  : "text-muted-foreground hover:text-foreground hover:bg-muted/60 dark:hover:bg-white/[0.04] font-medium"
-              )}
-            >
-              <FileQuestion className={cn("w-3.5 h-3.5 shrink-0 transition-colors", pathname?.startsWith("/questionbank") ? "text-primary" : "opacity-80")} strokeWidth={2} />
-              <span>Q. Bank</span>
+            <Link href="/empty-rooms" className={cn(isRoomsActive && "on")}>
+              Rooms
             </Link>
-
-            <Link 
+            <Link
               href="/menu"
-              className={cn(
-                "px-2.5 lg:px-3 py-1.5 rounded-full text-xs lg:text-[13px] transition-all duration-200 flex items-center gap-1.5 shrink-0 select-none",
-                pathname === "/menu" 
-                  ? "bg-background dark:bg-white/[0.09] text-foreground dark:text-white font-bold shadow-xs border border-border/70 dark:border-white/10" 
-                  : "text-muted-foreground hover:text-foreground hover:bg-muted/60 dark:hover:bg-white/[0.04] font-medium"
-              )}
+              className={cn(isMenuActive && "on")}
+              onClick={() => {
+                if (isMenuOpen) closeMenu();
+              }}
             >
-              <Settings2 className={cn("w-3.5 h-3.5 shrink-0 transition-colors", pathname === "/menu" ? "text-primary" : "opacity-80")} strokeWidth={2} />
-              <span>{t('menu')}</span>
+              Menu
             </Link>
-
-            <div className="w-px h-4 bg-border/80 dark:bg-white/15 mx-0.5 lg:mx-1 shrink-0" />
-
-            {renderDesktopLoginButton()}
           </nav>
 
-          {/* Right Action Icons Cluster */}
-          <div className="flex items-center gap-1 bg-muted/40 dark:bg-card/40 p-1 rounded-full border border-border/70 dark:border-white/10 shadow-xs backdrop-blur-md shrink-0">
+          {/* Right Action Icons & Login */}
+          <div className="rt">
             <button
-              onClick={() => setNotificationsOpen(true)}
+              type="button"
+              className="btn ic relative"
               aria-label="Notifications"
-              className="relative flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground hover:text-foreground hover:bg-background/80 dark:hover:bg-white/10 transition-all active:scale-95"
+              onClick={() => setNotificationsOpen(true)}
             >
-              <Bell className="h-4 w-4" strokeWidth={2} />
+              <svg className="i" viewBox="0 0 24 24">
+                <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21a2 2 0 0 0 4 0" />
+              </svg>
               {activeBroadcasts.length > 0 && (
-                <span className="absolute top-1.5 right-1.5 flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-500 ring-2 ring-background"></span>
+                <span className="absolute top-2 right-2 flex h-2 w-2">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[var(--ok)] opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[var(--ok)]" />
                 </span>
               )}
             </button>
-            <div className="w-px h-3.5 bg-border/80 dark:bg-white/15 shrink-0" />
+
             <button
-              onClick={() => setSettingsOpen(true)}
-              aria-label="Settings"
-              className="flex h-8 w-8 items-center justify-center rounded-full text-muted-foreground hover:text-foreground hover:bg-background/80 dark:hover:bg-white/10 transition-all active:scale-95 active:rotate-45 duration-300"
+              type="button"
+              className="btn ic"
+              id="th"
+              aria-label="Toggle theme"
+              onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
             >
-              <Settings className="h-4 w-4" strokeWidth={2} />
+              {mounted && resolvedTheme === "dark" ? (
+                <svg className="i" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="5" />
+                  <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+                </svg>
+              ) : (
+                <svg className="i" viewBox="0 0 24 24">
+                  <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+                </svg>
+              )}
             </button>
+
+            <button
+              type="button"
+              className="btn ic"
+              id="settings-btn"
+              aria-label="Settings"
+              title="Settings"
+              onClick={() => setSettingsOpen(true)}
+            >
+              <Settings className="w-[18px] h-[18px]" strokeWidth={1.7} />
+            </button>
+
+            {renderLoginButton()}
           </div>
         </div>
       </header>
-      
-      <NotificationsDrawer 
-        isOpen={notificationsOpen} 
-        onClose={() => setNotificationsOpen(false)} 
+
+      {/* Notifications Drawer */}
+      <NotificationsDrawer
+        isOpen={notificationsOpen}
+        onClose={() => setNotificationsOpen(false)}
       />
+
+      {/* Settings Drawer */}
       <SettingsDrawer
         isOpen={settingsOpen}
         onClose={() => setSettingsOpen(false)}
       />
 
-      {/* Modals outside conditional render tree */}
+      {/* Login Portal Drawer */}
       <Drawer open={isOuterDrawerOpen} onOpenChange={setIsOuterDrawerOpen}>
-        <DrawerContent className="bg-card border-t border-border/70 text-foreground p-6 max-w-sm mx-auto w-full outline-none rounded-t-3xl shadow-2xl">
-          <DrawerTitle className="text-lg font-extrabold mb-1 text-center tracking-tight">Login Portal</DrawerTitle>
-          <p className="text-xs text-muted-foreground text-center mb-5">Select your role to continue</p>
-          <div className="flex flex-col gap-3">
-            <Link 
-              href="/faculty/login" 
-              onClick={() => setIsOuterDrawerOpen(false)} 
-              className="bg-primary/10 hover:bg-primary/15 text-primary border border-primary/25 p-3.5 rounded-2xl flex items-center gap-3.5 transition-all shadow-xs active:scale-[0.98]"
+        <DrawerContent className="bg-[var(--card)] border-t border-[var(--border)] text-[var(--fg)] p-6 sm:p-7 max-w-[420px] mx-auto w-full outline-none rounded-t-[24px] shadow-2xl">
+          <DrawerTitle className="text-xl font-bold mb-1.5 text-center tracking-tight font-display">
+            Login Portal
+          </DrawerTitle>
+          <p className="text-xs text-[var(--muted)] text-center mb-6">
+            Select your role to access management tools
+          </p>
+          <div className="flex flex-col gap-3.5">
+            <Link
+              href="/faculty/login"
+              onClick={() => setIsOuterDrawerOpen(false)}
+              className="bg-[var(--sub)] hover:border-[var(--muted)] border border-[var(--border)] p-4 rounded-[16px] flex items-center gap-4 transition-colors group"
             >
-              <div className="h-9 w-9 rounded-xl bg-primary/20 flex items-center justify-center shrink-0">
-                <UserCheck className="w-5 h-5 text-primary" strokeWidth={2.2} />
+              <div className="h-10 w-10 rounded-[12px] bg-[var(--card)] border border-[var(--border)] flex items-center justify-center shrink-0">
+                <UserCheck className="w-5 h-5 text-[var(--fg)]" strokeWidth={2} />
               </div>
               <div className="text-left">
-                <span className="block text-sm font-bold text-foreground">Login as Faculty</span>
-                <span className="block text-[11px] text-muted-foreground">Manage schedules and classes</span>
+                <span className="block text-sm font-bold text-[var(--fg)]">
+                  Login as Faculty
+                </span>
+                <span className="block text-xs text-[var(--muted)] mt-0.5">
+                  Manage schedules and counselling hours
+                </span>
               </div>
             </Link>
-            
-            <button 
+
+            <button
               onClick={() => {
                 setIsOuterDrawerOpen(false);
                 setTimeout(() => setIsCRModalOpen(true), 150);
               }}
-              className="bg-indigo-500/10 hover:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 border border-indigo-500/25 p-3.5 rounded-2xl flex items-center gap-3.5 transition-all text-left w-full shadow-xs active:scale-[0.98]"
+              className="bg-[var(--sub)] hover:border-[var(--muted)] border border-[var(--border)] p-4 rounded-[16px] flex items-center gap-4 transition-colors text-left w-full group cursor-pointer"
             >
-              <div className="h-9 w-9 rounded-xl bg-indigo-500/20 flex items-center justify-center shrink-0">
-                <ShieldCheck className="w-5 h-5 text-indigo-500" strokeWidth={2.2} />
+              <div className="h-10 w-10 rounded-[12px] bg-[var(--card)] border border-[var(--border)] flex items-center justify-center shrink-0">
+                <ShieldCheck className="w-5 h-5 text-[var(--fg)]" strokeWidth={2} />
               </div>
               <div className="text-left">
-                <span className="block text-sm font-bold text-foreground">Login as CR</span>
-                <span className="block text-[11px] text-muted-foreground">Post class announcements and notices</span>
+                <span className="block text-sm font-bold text-[var(--fg)]">
+                  Login as CR
+                </span>
+                <span className="block text-xs text-[var(--muted)] mt-0.5">
+                  Post class announcements and notices
+                </span>
               </div>
             </button>
           </div>
-          <DrawerClose className="mt-4 p-2.5 w-full border border-border/80 rounded-2xl text-muted-foreground font-semibold text-xs hover:bg-muted hover:text-foreground transition-colors">
+          <DrawerClose className="btn mt-5 w-full cursor-pointer">
             Cancel
           </DrawerClose>
         </DrawerContent>

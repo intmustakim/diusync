@@ -1,0 +1,67 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Summer 2026",
+    "courseCode": "SE 111",
+    "courseTitle": "Computer Fundamentals",
+    "sectionsAndTeachers": "Sections & Teachers: A,B,C(DMH), D,E(WNI), F,G(SI), H,I,J(MIS), K,L,M(SD), N(RRB)",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Lionel Messi has signed a performance-based bonus contract with Barcelona. After every match, the club calculates his bonus based on his performance. The bonus policy is as follows:\n• Messi earns 5,000 BDT for each goal he scores.\n• He earns 3,000 BDT for each assist.\n• If Messi scores 2 or more goals in the match, he receives an additional 10,000 BDT as a performance bonus.\n• If the team loses the match, 5,000 BDT is deducted from his total bonus.\n\ni. Construct an algorithm to find the total bonus Messi will get.\nii. Draw a flowchart based on your algorithm.",
+          "displayMath": null,
+          "marks": "10+10",
+          "clo": "CLO-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Solve errors in the following C code, update it after correcting the errors and then write down the corrected version. Also, trace the exact expected output.\n1. #include <stdio.h>\n2. int main[]\n3. float x = 50 y = 15 z = 2;\n4. x = x + y;\n5. y = x / 5;\n6. z = z * y;\n7. x = x - z;\n8. y = y + z;\n9. z = x / y;\n10. print(\"x = %d, y = %d, z = %d x, y, z\")\n11. return 0;",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Scenario-1: In the Software Engineering Department, all devices are connected through a single central cable that acts as the communication backbone. Data sent from one device travels along the cable and is accessible by all other devices. If the main cable fails, the entire network stops functioning.\n\nScenario-2: In the Business Studies Department, the network is set up to provide local connectivity across a single building. Devices are placed within a close physical range, and they are connected to each other. But this is costly as compared to the other network topologies.\n\nDetermine the network topology or network type based on the given descriptions for the both scenarios. Provide your reasoning and a diagram for each.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Cristiano Ronaldo is a brand ambassador for a global bank and frequently uses its online banking portal to manage his finances. One afternoon, he logs into his bank account to check his balance and leaves the session active while browsing other websites in another browser tab. During this time, he visits a seemingly harmless sports news website that has been compromised by attackers. Without Ronaldo's knowledge, the malicious website automatically sends a hidden request to the bank's server, instructing it to transfer $10,000 from his account to the attacker's account. Since Ronaldo is already authenticated and his banking session is still active, the bank's server trusts the request and processes the transaction without asking for additional verification or confirmation. As a result, the unauthorized transfer is completed, putting Ronaldo's account and financial information at risk.\n\nDetect the type of vulnerability mentioned in the above scenario briefly and explain the steps (at least 5) that Cristiano Ronaldo should follow to prevent such vulnerabilities.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CLO-4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

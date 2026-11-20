@@ -1,0 +1,112 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": "Computer Science Department",
+    "examTitle": "Lab Final (OS) (Batch 18)",
+    "courseCode": null,
+    "courseTitle": "Operating Systems Lab",
+    "sectionsAndTeachers": null,
+    "time": null,
+    "marks": "40",
+    "answerAll": null,
+    "instructions": "Date: 11-12-2024"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "You are managing a Student Management System for your university's Computer Science department. The system needs to handle student records, grade calculation, for university super shop you need to manage fruits shop and handle the process. Directory Structure and File Management (15 marks)",
+          "displayMath": null,
+          "marks": "15",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Create a directory structure:\n/university/CS/\n- students/\n- courses/\n- attendance/\n- backups/",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Create a file \"student_records.txt\" with following student information (one per line):\nID, Name, CGPA\n(Add at least 5 students)",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Create a backup directory and copy student_records.txt there",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Change permissions of student_records.txt to allow read-write for owner, read for group, and no access for others",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Display the contents of student_records.txt",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Shell Script - Grade Calculator (15 marks)\nCreate a script named \"grade_calculator.sh\" that:\n- Prompts user to enter marks (0-100)\n- Calculates and displays grade based on:\n  - 90-100: A+\n  - 80-89: A\n  - 70-79: B\n  - 60-69: C\n  - Below 60: F\n- Stores results in \"grade_report.txt\"\n- Make script executable and demonstrate its working",
+          "displayMath": null,
+          "marks": "15",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Fruit Shop Inventory\nCreate a script named \"fruit_shop.sh\" that:\n- Creates an array of fruits: \"Apple\" \"Banana\" \"Orange\" \"Mango\" \"Grape\"\n- Creates an array of prices: 2 1 3 4 2\n- Using a loop, display both array like below:\n1. Apple\n2. Banana\nand\n1. $2\n2. $1",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Write an FCFS Scheduling Program in C to determine the average waiting time and average turnaround time given n processes and their burst times. (10 marks)",
+          "displayMath": null,
+          "marks": "10",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Table containing Process (P1, P2, P3), Arrival Time (0, 0, 0), and Burst Time (5, 11, 11)"
+        }
+      ]
+    }
+  ]
+}

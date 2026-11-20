@@ -1,0 +1,82 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Quiz-2",
+    "courseCode": "CSE445",
+    "courseTitle": "Natural Language Processing",
+    "sectionsAndTeachers": "Semester: Fall 2025",
+    "time": "50 min",
+    "marks": null,
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Consider the corpus:\nD1: \"data data science is fun\";\nD2: \"science is fun fun\";\nD3: \"data science is boring\";\nD4: \"data data data is science\";\nD5: \"fun is fun\".",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Compute term frequencies for each document and inverse document frequencies for the corpus vocabulary.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Compute the TF-IDF vector of each document.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Identify the most informative term(s) in each document.",
+          "displayMath": null,
+          "marks": "7.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "The film \"Jawan\" released in 2024. The following training set contains reviews with labels. Apply Laplace smoothing with $\\alpha = 1$.",
+          "displayMath": null,
+          "marks": "7.5",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Table containing reviews and their corresponding labels (Good, Bad, Neutral)."
+        },
+        {
+          "mainNum": null,
+          "subNum": null,
+          "text": "A new review appears: \"Jawan is not a great movie\". Determine the predicted label. Show the full calculation steps.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

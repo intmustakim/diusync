@@ -1,0 +1,77 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Examination, Fall 2025",
+    "courseCode": "CSE328",
+    "courseTitle": "Introduction to Data Science",
+    "sectionsAndTeachers": "Level: 3 Term: 2 Batch: 64",
+    "time": "02:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Scenario 1",
+          "subNum": null,
+          "text": "Two data scientists aim to predict whether a mango will have Good Sales or Poor Sales based on its physical and qualitative attributes. Each mango is described by a set of features collected at harvest. As a Data Scientist, your Task is to help them.\n\n| Sweetness (in 1000s) | Skin Defects (in %) | Sales |\n| :--- | :--- | :--- |\n| 7.2 | 3 | Good |\n| 5.9 | 12 | Poor |\n| 8.5 | 2 | Good |\n| 15.11 | 42 | Poor |\n| 7.9 | 5 | Good |\n| 6.1 | 10 | Poor |\n| 8.1 | 4 | Good |",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Apply the necessary data preprocessing techniques to transform the given mango dataset into a clean, consistent, and analysis-ready form and select suitable rows for further investigation.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Find the value of Skin Defects(%) given the Sweetness(1000s) is 5.2 for a new mango based on the preprocessed dataset.\n\nUse this value of Skin Defects(%) to calculate if the mango will have Good Sales or Poor Sales considering the threshold of 0.5 (Poor < 0.5 <= Good).",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Based on the preprocessed dataset we observe the frequency of Good Sales vs Poor Sales for the samples. Now determine the probability of a mango having Good Sales for the given samples. Also, calculate the probability that if a new batch of 5 mangoes is harvested exactly 3 of them will have Good Sales.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Skin defects in a shipment of mangoes follow a normal distribution with mean $\\mu = 12\\%$ and standard deviation $\\sigma = 4\\%$. Management is considering rejecting mangoes with more than 20 percent defects.\n\nAnalyze whether the threshold of 20 percent skin defects is a reasonable rejection rule by using the basic properties of the normal distribution. Explain your reasoning without using any statistical tables.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

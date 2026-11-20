@@ -1,0 +1,107 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Summer 2025",
+    "courseCode": "SE 223",
+    "courseTitle": "Database System",
+    "sectionsAndTeachers": "Sections & Teachers: NJ(A), SS(B,K), KRA(C, F), ZZZ(D), AR(E, G,H), FM(I), AAM(J)",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Solve these SQL queries for the given question:\na. Retrieve the names and cities of all salesmen who are based in Paris.\nb. Find the average commission of all salesmen.\nc. List the customer names and their corresponding salesmen's names.\nd. Display all salesmen and their customers, including salesmen who are have no customers.\ne. Show the total number of customers handled by each salesman.\nf. List salesmen who handle more than 1 customer.\ng. Find the names of customers served by salesmen from New York. (Nested Query)\nh. Display the names of customers whose names start with the letter B.\ni. Retrieve the names of customers whose grade is between 200 and 300.\nj. Find the names of salesmen who serve customers with a grade higher than the average grade of all customers. (Nested Query)",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": true,
+          "figureDescription": "Two tables: Salesman (salesman_id, name, city, commision) and Customer (cust_id, cust_name, city, grade, salesman_id)"
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Examine the given BookStore table and show step by step how it can be normalized from 1NF to 3NF, explaining clearly what happens at each stage.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO-4 Level-4",
+          "hasFigure": true,
+          "figureDescription": "BookStore table containing columns: CustomerID, CustomerName, CustomerPhone, CustomerAddress, ISBN, BookTitle, AuthorName, AuthorCountry, OrderID, OrderDate, PublisherName, PublisherAddress, Genre, Price, Quantity, TotalAmount, PaymentMethod"
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Differentiate between full functional dependency and partial dependency using the tables above.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-4 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Analyze the given Student table and identify its current normal form (UNF, 1NF, 2NF, or 3NF), justifying your answer.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-4 Level-4",
+          "hasFigure": true,
+          "figureDescription": "Student table with columns: StudentID, StudentName, CourseID, CourseName, Instructor, InstructorPhone, Grade"
+        },
+        {
+          "mainNum": "2",
+          "subNum": "d",
+          "text": "Explain four anomalies that may exist in the above tables.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-4 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Illustrate an ER diagram from the tables in question 2, showing attribute types, cardinality, and relationships.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-2 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Describe each ACID property and explain how it helps keep database transactions reliable, accurate, and well-coordinated.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-5 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Visualize the stages of the transaction with a proper explanation.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-5 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

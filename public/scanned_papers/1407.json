@@ -1,0 +1,117 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Business & Entrepreneurship",
+    "department": "Department of Business Administration (BBA)",
+    "examTitle": "Midterm Examination, Summer 2025",
+    "courseCode": "0613-114",
+    "courseTitle": "Programming for Business Analytics",
+    "sectionsAndTeachers": "Sections & Teachers: 68(A-D), All",
+    "time": "1 Hour 30 Mins",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Explain the different types of arithmetic and conditional operators used in programming, and illustrate their usage with relevant examples.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-1 L-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Mina is trying to learn Python programming but is having difficulty understanding how to define a variable. As a fellow learner, explain to Mina how to properly declare and use a variable in Python with an appropriate example.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-1 L-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Explain the various data types that Python supports. Provide examples to illustrate each type.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-1 L-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Construct a Python program that takes input for a product's name and its price from the user. Then, display the output in a formatted string as shown below.\nSample Input: Product: Chocolate, Price: 50.00\nSample Output: Product: Chocolate | Price: 50.00 BDT",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-2 L-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "There are N children in a classroom, and the teacher has K chocolates to distribute equally among them so that each child receives the same number of chocolates. If the chocolates cannot be divided evenly, the remaining chocolates will stay with the teacher. Construct a Python program that reads two integers N (number of children) and K (number of chocolates), then calculates and prints how many chocolates each child will get and how many will remain with the teacher.\nSample Input: 6, 20\nSample Output: 3 2",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-2 L-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "As a shop manager, you want to track the performance of each sale. Construct a Python program that takes the cost price and the selling price of an item as input, and then determines whether the transaction resulted in a profit, loss, or no gain/loss. Print an appropriate message based on the result.\nSample Input: Cost Price: 100, Selling Price: 120\nSample Output: Profit of 20",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-2 L-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "d",
+          "text": "You receive a sales value as a string input from a software system (e.g., \"5500\"). Construct a Python program that converts this string to a numeric value, calculates a 27% discount, and displays the final price after the discount. This type of calculation is frequently used in sales and marketing applications.\nSample Input: 5000\nSample Output: Final Price after 27% discount: 3650.0",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-2 L-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "e",
+          "subNum": null,
+          "text": "A public library charges different fees based on the visitor's category. Construct a Python program that takes the visitor's number representing their category and prints the corresponding fee in BDT according to the following rules:\n- Category number less than 10: Fee is free\n- Category number between 10 and 17: 50 BDT\n- Category number between 18 and 59: 150 BDT\n- Category number 60 or more: 70 BDT\nSample Input: 65\nSample Output: Fee: 70 BDT",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "The following Python code is intended to assign grades based on marks but contains several syntax errors. Identify and fix the errors to ensure the program runs correctly and prints the appropriate grade.\nmarks = input()\nelif marks >= 90\nprini(\"A+ Grade\")\nelif marks > 80\nprint(\"A Grade\")\nelse:\nprint(\"Below A Grade\")",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

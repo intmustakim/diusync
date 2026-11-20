@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health & Life Sciences",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Mid-term Examination, Spring 2026",
+    "courseCode": "0813-2103",
+    "courseTitle": "Soil Science-I (Introductory Soil Science)",
+    "sectionsAndTeachers": "Section: A&B, Level-2 Term-I, Teacher's Initial: MFB&DMI",
+    "time": "1 Hour 30 Minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": "Split answering is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define the terms soil and soil science.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1PLOC1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "List the major components of soil and briefly describe the role of liquid phase and gaseous phase of soil.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2PLOC2&C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Classify rocks on the basis of genesis (origin) and silica content.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1PLOC2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Describe the rock cycle with a neat, labelled schematic diagram.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1PLOC3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Define rock and mineral.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2PLOC1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Classify minerals with suitable examples on the basis of: i) Amount of occurrence ii) Mode of origin iii) Specific gravity iv) Chemical composition",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2PLOC2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Define weathering and list the agents of weathering.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1PLOC1&C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Analyze the effects of temperature and water as agents of physical weathering.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1PLOC4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Analyze Jenny's soil forming equation to explain the relative role of different soil forming factors.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1PLOC4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Describe the role of climate and biosphere as the active soil forming factor.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1PLOC2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

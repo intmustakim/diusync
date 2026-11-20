@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Agricultural Science",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Practical Final Examination - Summer 2026",
+    "courseCode": "0816-1208",
+    "courseTitle": "Agricultural Extension - I (Extension Teaching Methods and Aids Practical)",
+    "sectionsAndTeachers": "Level: L1, T3; Section: 253 B1; Course Teacher Initials: MRR",
+    "time": "1 Hour 30 Minutes",
+    "marks": "100",
+    "answerAll": null,
+    "instructions": "Splitting any answer is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Write down the uses, advantages, and limitations of agricultural poster.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "PLO1, CLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "What do you mean by 'color contrast' and 'color harmony'?",
+          "displayMath": null,
+          "marks": null,
+          "clo": "PLO2, CLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "What points are to be considered by the facilitators/trainers in using flash cards in a training/discussion session?",
+          "displayMath": null,
+          "marks": null,
+          "clo": "PLO4, CLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "Write down the objectives, advantages, and limitations of leaflet.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "PLO2, CLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "e",
+          "text": "In a farm, there are 60 hectares of crop cultivation area, 20 hectares of livestock production area and 10 hectares of fisheries production area. Prepare a pie-graph by using the data. Or Prepare a bar-graph on the following data of quarterly rainfall in 2025 Bangladesh: Jan-Mar - 7 cm, Apr-Jun - 30 cm, Jul-Sep - 25 cm and Oct-Dec - 32 cm",
+          "displayMath": null,
+          "marks": null,
+          "clo": "PLO5, CLO1, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Mention the steps of Philips 66 method for small group discussion.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "PLO4, CLO2, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Prepare a Poster/Leaflet/Folder/Lecture script depicting on an ideal agricultural issue.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "PLO7, CLO3, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Viva-voce",
+          "subNum": null,
+          "text": "Viva-voce",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Lab report",
+          "subNum": null,
+          "text": "Lab report",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Class attendance",
+          "subNum": null,
+          "text": "Class attendance",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

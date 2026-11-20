@@ -1,0 +1,298 @@
+/* ============================================================== */
+/* DEDICATED SCOPED STYLES: DIU Sync – Promotion.html */
+/* Scoped under: .promotion-page */
+/* ============================================================== */
+
+/* promotion page */
+.promotion-page .ph {
+padding:15px 0 0
+}
+
+.promotion-page .ph h1 {
+font-family:"Bricolage Grotesque",Geist,sans-serif;font-weight:800;font-size:clamp(36px,8vw,76px);line-height:1.02;letter-spacing:-.045em;margin:14px 0 0
+}
+
+.promotion-page .ph h1 span {
+display:block
+}
+.promotion-page .ph h1 span+span {
+color:var(--mut)
+}
+
+.promotion-page .ph p {
+color:var(--mut);margin-top:16px;max-width:54ch;font-size:16px
+}
+
+.promotion-page .ey {
+display:inline-flex;align-items:center;gap:8px;color:var(--mut);font-size:14px
+}
+
+.promotion-page .bt {
+display:flex;flex-wrap:wrap;gap:10px;margin-top:24px
+}
+.promotion-page .bt .btn {
+height:44px
+}
+
+.promotion-page .st4 {
+display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--bd);border:1px solid var(--bd);border-radius:18px;overflow:hidden;margin-top:40px
+}
+
+.promotion-page .st4>div {
+background:var(--card);padding:20px 22px
+}
+
+.promotion-page .st4 .lb2 {
+display:flex;align-items:center;gap:6px;color:var(--mut);font-size:13px;margin-bottom:12px
+}
+.promotion-page .st4 .lb2 svg {
+width:15px;height:15px
+}
+
+.promotion-page .st4 b {
+display:block;font:800 clamp(26px,5.4vw,40px)/1 "Bricolage Grotesque",Geist,sans-serif;letter-spacing:-.045em
+}
+
+.promotion-page .st4 small {
+display:block;margin-top:6px;color:var(--mut);font-size:13px
+}
+
+.promotion-page .sec {
+padding-top:80px
+}
+
+.promotion-page .sh {
+max-width:720px;margin-bottom:28px
+}
+.promotion-page .sh .ey {
+margin-bottom:12px
+}
+.promotion-page .sh p {
+color:var(--mut);margin-top:12px;max-width:60ch
+}
+
+.promotion-page .g {
+display:grid;gap:12px
+}
+
+.promotion-page .cd {
+padding:22px;border:1px solid var(--bd);border-radius:18px;background:var(--card);display:flex;flex-direction:column
+}
+
+.promotion-page .cd .ic {
+width:44px;height:44px;border-radius:12px;background:var(--sub);display:grid;place-items:center;margin-bottom:22px;flex:none
+}
+
+.promotion-page .cd h3 {
+font-size:18px;font-weight:600;letter-spacing:-.02em;margin-bottom:6px
+}
+.promotion-page .cd p {
+color:var(--mut);font-size:14px
+}
+
+.promotion-page .cd .sb {
+color:var(--mut);font-size:13px;margin-bottom:2px
+}
+
+.promotion-page .ls {
+list-style:none;padding:0;display:grid;gap:10px;margin-top:16px
+}
+
+.promotion-page .ls li {
+display:grid;grid-template-columns:18px 1fr;gap:10px;font-size:14px;line-height:1.45
+}
+.promotion-page .ls svg {
+width:16px;height:16px;margin-top:2px
+}
+.promotion-page .ls.mu li {
+color:var(--mut)
+}
+
+.promotion-page .pill {
+display:inline-flex;align-items:center;height:26px;padding:0 11px;border-radius:99px;border:1px solid var(--bd);background:var(--sub);font-size:12.5px;color:var(--mut);font-weight:500
+}
+
+.promotion-page .pk {
+padding:26px
+}
+
+.promotion-page .pk .tp {
+display:flex;justify-content:space-between;align-items:center;min-height:26px;margin-bottom:18px
+}
+
+.promotion-page .pk h3 {
+font-size:22px;margin-bottom:6px
+}
+
+.promotion-page .pr {
+font:800 46px/1 "Bricolage Grotesque",Geist,sans-serif;letter-spacing:-.045em;margin:20px 0 4px
+}
+.promotion-page .pr small {
+font:500 14px Geist,sans-serif;letter-spacing:0;color:var(--mut);margin-left:6px
+}
+
+.promotion-page .pk .ls {
+border-top:1px solid var(--bd);padding-top:20px;margin:20px 0 24px
+}
+
+.promotion-page .pk .btn {
+margin-top:auto;height:44px
+}
+
+.promotion-page .pk.hot {
+background:var(--pri);border-color:var(--pri);color:var(--onpri)
+}
+
+.promotion-page .pk.hot p, .promotion-page .pk.hot .pr small {
+color:color-mix(in srgb,var(--onpri) 72%,transparent)
+}
+
+.promotion-page .pk.hot .ls {
+border-color:color-mix(in srgb,var(--onpri) 25%,transparent)
+}
+
+.promotion-page .pk.hot .pill {
+background:var(--onpri);color:var(--pri);border-color:var(--onpri);font-weight:600
+}
+
+.promotion-page .pk.hot .btn {
+background:var(--onpri);color:var(--pri);border-color:var(--onpri)
+}
+
+.promotion-page .nm2 {
+font:800 40px/1 "Bricolage Grotesque",Geist,sans-serif;letter-spacing:-.05em;color:var(--mut);margin-bottom:22px
+}
+
+.promotion-page .bs {
+display:grid;gap:12px
+}
+
+.promotion-page .cd.sub {
+background:var(--sub)
+}
+
+.promotion-page .kv {
+display:grid;gap:14px;margin-top:18px
+}
+.promotion-page .kv div {
+font-size:14px;color:var(--mut)
+}
+.promotion-page .kv b {
+color:var(--fg);font-weight:600
+}
+
+.promotion-page .hp {
+align-items:flex-start
+}
+
+.promotion-page .tp2 {
+display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:22px
+}
+.promotion-page .tp2 .ic {
+margin:0
+}
+.promotion-page .tp2 span:last-child {
+font-size:12.5px;color:var(--mut)
+}
+
+.promotion-page .tm2 {
+margin-top:12px;padding:24px;border:1px solid var(--bd);border-radius:18px;background:var(--sub)
+}
+
+.promotion-page .tm2 h3 {
+display:flex;align-items:center;gap:10px;font-size:18px;font-weight:600;letter-spacing:-.02em;margin-bottom:16px
+}
+
+.promotion-page .tm2 ul {
+list-style:none;padding:0;display:grid;gap:10px
+}
+
+.promotion-page .tm2 li {
+display:grid;grid-template-columns:18px 1fr;gap:12px;padding:14px;border:1px solid var(--bd);border-radius:12px;background:var(--card);font-size:14px;color:var(--mut)
+}
+.promotion-page .tm2 li svg {
+width:16px;height:16px;margin-top:2px;color:var(--fg)
+}
+
+.promotion-page .sup {
+margin-top:12px;padding:24px;border:1px solid var(--bd);border-radius:18px;background:var(--card);display:grid;gap:20px
+}
+
+.promotion-page .sup .on2 {
+display:flex;align-items:center;gap:8px;color:var(--mut);font-size:13px;margin-bottom:10px
+}
+
+.promotion-page .sup .on2 i {
+width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 20%,transparent)
+}
+
+.promotion-page .sup h3 {
+font-size:22px;letter-spacing:-.025em;font-weight:600;margin-bottom:8px;max-width:30ch
+}
+.promotion-page .sup p {
+color:var(--mut);font-size:14px;max-width:56ch
+}
+
+.promotion-page .sup .r {
+display:flex;flex-wrap:wrap;gap:10px
+}
+.promotion-page .sup .btn {
+height:44px
+}
+
+.promotion-page .qs .an {
+padding-left:18px
+}
+
+.promotion-page .cta .nt2 {
+display:block;margin-top:14px;font-size:13px;opacity:.65
+}
+
+@media(min-width:700px){.promotion-page .st4 {
+grid-template-columns:repeat(4,1fr)
+}
+.promotion-page .g2, .promotion-page .g4, .promotion-page .pol {
+grid-template-columns:1fr 1fr
+}
+.promotion-page .pol .w {
+grid-column:1/-1
+}
+.promotion-page .tm2 {
+padding:32px
+}
+.promotion-page .tm2 ul {
+grid-template-columns:1fr 1fr
+}
+.promotion-page .sup {
+grid-template-columns:1fr auto;align-items:center;padding:32px
+}
+}
+@media(min-width:900px){.promotion-page .g3 {
+grid-template-columns:repeat(3,1fr)
+}
+.promotion-page .g4 {
+grid-template-columns:repeat(4,1fr)
+}
+.promotion-page .pol {
+grid-template-columns:repeat(6,1fr)
+}
+.promotion-page .pol .cd {
+grid-column:span 2
+}
+.promotion-page .pol .w {
+grid-column:span 4
+}
+.promotion-page .bs {
+grid-template-columns:1.4fr 1fr
+}
+.promotion-page .ph {
+padding-top:15px
+}
+.promotion-page .sec {
+padding-top:96px
+}
+}
+@media(prefers-reduced-motion:reduce){.promotion-page * {
+transition:none!important;scroll-behavior:auto!important
+}
+}

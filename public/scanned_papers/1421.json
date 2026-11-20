@@ -1,0 +1,52 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": null,
+    "examTitle": "Quiz: 03",
+    "courseCode": null,
+    "courseTitle": "Statistics and Probability",
+    "sectionsAndTeachers": "Section: 65_D",
+    "time": null,
+    "marks": null,
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "The scenario investigates the relationship between a system's primary resource (RAM) and its computational output (Benchmark Score) across 10 CSE student workstations.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "A table with 10 rows containing Student ID, X: RAM (GB), and Y: CPU Benchmark Score (Single-Core Index). The table contains variables M and N where M is the last two digits and N is the last three digits of the student's ID."
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "M is the last two digits and N is the last three digits of your ID.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Find Coefficient of Variation and Correlation of RAM and CPU Benchmark Score.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

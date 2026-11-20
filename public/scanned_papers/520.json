@@ -1,0 +1,87 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Spring 2024",
+    "courseCode": "SE 232",
+    "courseTitle": "Operating System & System Programming",
+    "sectionsAndTeachers": "Sections & Teachers: 38(A,B), 39(A,B,C,D); SSD, BH, IS",
+    "time": "1 Hour 30 Minutes",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define the characteristic and hierarchical structure of the traditional Unix system with the diagram.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO1, PO2, L1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "State the factors which contribute to a process transitioning from the ready state to the running state in an operating system.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO1, PO2, L1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Consider the following set of processes, with the length of the CPU burst is given in milliseconds.",
+          "displayMath": "\\begin{array}{|c|c|c|} \\hline \\text{Process ID} & \\text{Arrival Time} & \\text{Burst Time} \\\\ \\hline P1 & 5 & 10 \\\\ \\hline P2 & 4 & 6 \\\\ \\hline P3 & 3 & 7 \\\\ \\hline P4 & 1 & 9 \\\\ \\hline P5 & 2 & 2 \\\\ \\hline P6 & 6 & 3 \\\\ \\hline \\end{array}",
+          "marks": null,
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Table containing Process ID, Arrival Time, and Burst Time for P1 through P6."
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Apply the Round Robin CPU Scheduling algorithm (quantum=3) considering the scenario and calculate the average waiting time and average turnaround time with the gantt chart.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2, PO1, L3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Apply the non-preemptive version of scheduling algorithm (which focuses on the burst time) for the above scenario to find out average waiting time and average turnaround time with the gantt chart. Compare the average value and identify the better algorithm for above processes.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2, PO1, L3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Explain the benefits of using multi thread and classify the best multithreading model used in the operating system.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2, PO1, L3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

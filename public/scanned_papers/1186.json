@@ -1,0 +1,127 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Examination, Fall 2025",
+    "courseCode": "STA101",
+    "courseTitle": "Statistics and Probability",
+    "sectionsAndTeachers": "Level:3 Term:2 Batch: 65",
+    "time": "02:00 Hours",
+    "marks": "40",
+    "answerAll": "Answer All the Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "State the conditions for applying the addition rule and multiplication rule of probability.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "A company uses an antivirus program to detect malware in users' computers. Case I: The software does not flag a file, but it is actually infected. Case II: The software flags a file as malware, but it is actually safe. i) Clarify which case is a Type I error and which is a Type II error. ii) Estimate, what the power of the test means in the context of antivirus detection.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "A data scientist records dataset size (thousands of samples) and model training time (minutes) for 11 experiments: \nDataset size (X1000 samples): 5, 8, 10, 13, 15, 18, 20, 23, 25, 28, 30 \nModel training time (minutes): 12, 18, 25, 31, 37, 44, 49, 56, 61, 69, 73",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Calculate the prediction error (residual) for the dataset of size 15 thousand samples. Also interpret the regression parameter.",
+          "displayMath": null,
+          "marks": "5+1",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Compute the coefficient of determination and comment on its meaning in terms of the model's explanatory power.",
+          "displayMath": null,
+          "marks": "3+1",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "At a DIU job fair, 200 students are evaluated for interviews at Company A and Company B. The data collected is as follows: Attain the probability of \nTable: \n| | B Shortlisted | B Not Shortlisted | \n|---|---|---| \n| A Shortlisted | 24 | 36 | \n| A Not Shortlisted | 40 | 140 | \ni. a student is shortlisted by at least one company. \nii. a student is shortlisted by B given shortlisted by A. \niii. Also attain whether being shortlisted by Company A and Company B are independent events; justify your answer.",
+          "displayMath": null,
+          "marks": "1+2+2",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "A cybersecurity operations center monitors how often malware intrusion attempts occur. Historical records show that, on average, 3 intrusion attempts occur per hour, and the attempts happen independently of one another at a steady rate. Construct the probabilities \ni. that exactly 5 intrusion attempts occur in the next hour? \nii. that at least 2 intrusion attempts occur in the next 30 minutes? \niii. On average, how many hours would you expect to pass before seeing 10 total intrusion attempts?",
+          "displayMath": null,
+          "marks": "1+2+2",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "The time (in minutes) between consecutive cash withdrawals at an ATM follows an exponential distribution with a mean of 5 minutes. \ni) Detect the probability of occurring the next withdrawal within 8 minutes. \nii) Identify the probability that the next withdrawal takes more than 12 minutes.",
+          "displayMath": null,
+          "marks": "2+2",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "A laptop manufacturer claims that the average boot-up time of its new laptops is 30 seconds. A quality control engineer tests a sample of 20 laptops and finds a sample mean boot-up time of 31.5 seconds with a variance of 4 second^2. \ni) Detect the probability that a randomly selected laptop boots up between 29 and 33 seconds. \nii) Using the sample data, perform a hypothesis test at the 5% significance level to examine the manufacturer's claim that the average boot-up time is more than 30 seconds. Diagnose whether the test supports the claim.",
+          "displayMath": null,
+          "marks": "1+5",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "c",
+          "text": "Investigate whether there is a significant relationship between Dataset size and Model training time (using data from Question 2) at the 5% significance level. Conclude your findings and justify your conclusion using the provided tabulated values.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Textile Engineering",
+    "examTitle": "Final Examination, Semester: Spring-2026",
+    "courseCode": "0531-121",
+    "courseTitle": "Chemistry II",
+    "sectionsAndTeachers": "Level & Term: L1T3, Sections: H1,H2,H3,H4, Course Teacher: Dr. ABM Nazmul Islam (DNI), Assistant Professor",
+    "time": "02 hours.",
+    "marks": "40",
+    "answerAll": "Answer all the questions:",
+    "instructions": "Form Number: OBE/TE/Spring-2026"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Analyze the diagram in terms of emulsification of surfactants",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO 2, PO 2, C/L 4",
+          "hasFigure": true,
+          "figureDescription": "Two-part diagram showing oil and water separation without surfactant (top) and the formation of stable oil-in-water emulsion with surfactant (bottom)."
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Appraise the specialty of saponin and beta cyclodextrin as a biosurfactant.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO2, PO 2, C/L 4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Explain the following: synthetic detergents and their classification.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO 2, PO 2, C/L 2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Sketch the structural formulas of the following amino acids: lysine, valine, phenylalanine, and serine. Additionally, prepare one dipeptide and one tripeptide using any combination of these amino acids.",
+          "displayMath": null,
+          "marks": "4+2",
+          "clo": "CO 3 PO 1, C/L 2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "\"Glycine acts as a zwitterion\"- explain. Illustrate its behavior in basic solution.",
+          "displayMath": null,
+          "marks": "2+4",
+          "clo": "CO 3, PO 1, C/L 2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Elaborate your understanding on chromophore. Discuss in detail the following classification of textile dyes: Disperse dye, vat dye, and mordant dye.",
+          "displayMath": null,
+          "marks": "4+9",
+          "clo": "CO 3, PO 1, C/L 2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

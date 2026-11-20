@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40" fill="none">
+  <rect width="40" height="40" rx="10" fill="#0e0e0c"/>
+  <g transform="translate(6, 6) scale(0.7)">
+    <!-- Graduation Cap / Diamond Top -->
+    <path d="M20 5 L36 13 L20 21 L4 13 Z" fill="url(#diuGradTop)" filter="drop-shadow(0 1px 2px rgba(0,0,0,0.3))"/>
+    <!-- Cap Rim -->
+    <path d="M10 16.5 L10 24 C10 28.5 15 31 20 31 C25 31 30 28.5 30 24 L30 16.5 L20 21.5 Z" fill="url(#diuGradBody)"/>
+    <!-- Styled Sync Ribbon / Flow (D shape) -->
+    <path d="M20 9 C26 9 31 13.5 31 19.5 C31 25.5 25.5 29.5 20 29.5 C16 29.5 13 27 11.5 24 C12 23 13 22 14.5 22 C15.5 24 17.5 25.5 20 25.5 C23.5 25.5 27 23 27 19.5 C27 16 23.5 13.5 20 13.5 C17 13.5 15 15 14 17 L10 15 C11.5 11.5 15.5 9 20 9 Z" fill="url(#diuGradSync)"/>
+    <!-- Tassel -->
+    <path d="M34 14.5 L36.5 19 L36.5 27 L34.5 27 L34.5 19 Z" fill="#38bdf8"/>
+    <circle cx="35.5" cy="27" r="1.5" fill="#38bdf8"/>
+  </g>
+  <defs>
+    <linearGradient id="diuGradTop" x1="4" y1="5" x2="36" y2="21" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#0369a1"/>
+    </linearGradient>
+    <linearGradient id="diuGradBody" x1="10" y1="16.5" x2="30" y2="31" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#075985"/>
+    </linearGradient>
+    <linearGradient id="diuGradSync" x1="10" y1="9" x2="31" y2="29.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7dd3fc"/>
+      <stop offset="100%" stop-color="#0ea5e9"/>
+    </linearGradient>
+  </defs>
+</svg>

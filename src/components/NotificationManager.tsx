@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useCallback } from "react";
 import { getToken, onMessage, getMessaging } from "firebase/messaging";
 import { getFirebaseApp } from "@/lib/firebase";
 import { toast } from "sonner";
@@ -11,6 +11,7 @@ import { usePersonalization } from "@/hooks/use-personalization";
 export function NotificationManager() {
   const [permission, setPermission] = useState<NotificationPermission>("default");
   const [showPrompt, setShowPrompt] = useState(false);
+  const { savedRoutine } = usePersonalization();
   
   useEffect(() => {
     if (typeof window !== "undefined" && "Notification" in window) {
@@ -18,110 +19,129 @@ export function NotificationManager() {
       
       if (Notification.permission === "default") {
         const lastDismissed = localStorage.getItem("notification_prompt_dismissed");
-        // Show prompt if never dismissed, or if dismissed more than 7 days ago
-        if (!lastDismissed || Date.now() - parseInt(lastDismissed) > 7 * 24 * 60 * 60 * 1000) {
+        // Show prompt if never dismissed, or if dismissed more than 3 days ago, or if forced via query
+        const forceShow = window.location.search.includes("notifications=1");
+        if (forceShow || !lastDismissed || Date.now() - parseInt(lastDismissed) > 3 * 24 * 60 * 60 * 1000) {
           setShowPrompt(true);
         }
       }
     }
   }, []);
 
-  const { savedRoutine } = usePersonalization();
+  const initFCM = useCallback(async () => {
+    if (typeof window === "undefined" || !("Notification" in window)) return;
+    if (Notification.permission !== "granted") return;
 
-  // Set up Firebase Cloud Messaging (For Admin Updates / Routine Updates)
-  useEffect(() => {
-    let unsubscribeMessage: (() => void) | undefined;
+    if (!("serviceWorker" in navigator)) {
+      console.warn("FCM: Service Workers are not supported in this browser.");
+      return;
+    }
 
-    if (permission === "granted" && typeof window !== "undefined") {
-      try {
-        const app = getFirebaseApp();
-        const messaging = getMessaging(app);
+    try {
+      const app = getFirebaseApp();
+      const messaging = getMessaging(app);
 
-        const vapidKey = process.env.NEXT_PUBLIC_FIREBASE_VAPID_KEY;
-        if (!vapidKey) {
-          console.warn("FCM: NEXT_PUBLIC_FIREBASE_VAPID_KEY is not set. Push notification subscription skipped.");
-          return;
+      const vapidKey = process.env.NEXT_PUBLIC_FIREBASE_VAPID_KEY;
+      if (!vapidKey) {
+        console.warn("FCM: NEXT_PUBLIC_FIREBASE_VAPID_KEY is not set. Push notification subscription skipped.");
+        return;
+      }
+
+      // 1. Explicitly register service worker at root scope '/'
+      const registration = await navigator.serviceWorker.register("/firebase-messaging-sw.js", {
+        scope: "/",
+      });
+      await navigator.serviceWorker.ready;
+
+      // 2. Request FCM Token with active service worker registration
+      const token = await getToken(messaging, {
+        vapidKey,
+        serviceWorkerRegistration: registration,
+      });
+
+      if (token) {
+        console.log("FCM: Token retrieved successfully. Subscribing to topics...");
+
+        const topics = ["all_users"];
+        if (savedRoutine?.department) {
+          topics.push(`dept_${savedRoutine.department.toLowerCase().replace(/[^a-z0-9_]/g, "")}`);
+        }
+        if (savedRoutine?.batch) {
+          topics.push(`batch_${savedRoutine.batch.toLowerCase().replace(/[^a-z0-9_]/g, "")}`);
         }
 
-        getToken(messaging, {
-          vapidKey,
-        }).then(async (token) => {
-          if (token) {
-            console.log("FCM Token retrieved. Subscribing to topics...");
-            
-            const topics = ['all_users'];
-            if (savedRoutine?.department) {
-              topics.push(`dept_${savedRoutine.department.toLowerCase().replace(/[^a-z0-9_]/g, '')}`);
-            }
-            if (savedRoutine?.batch) {
-              topics.push(`batch_${savedRoutine.batch.toLowerCase().replace(/[^a-z0-9_]/g, '')}`);
-            }
-
-            try {
-              const res = await fetch("/api/fcm/register", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ token, topics }),
-              });
-
-              if (!res.ok) {
-                const text = await res.text();
-                try {
-                  const data = JSON.parse(text);
-                  console.warn("FCM subscription notice:", data.error);
-                } catch {
-                  console.warn("FCM subscription notice:", text);
-                }
-              } else {
-                console.log(`Successfully subscribed to topics: ${topics.join(', ')}`);
-              }
-            } catch (error) {
-              console.warn("FCM fetch error:", error);
-            }
-          } else {
-            console.warn("No registration token available. Request permission to generate one.");
-          }
-        }).catch((err) => {
-          console.warn("FCM Token subscription error (check if VAPID key matches current project):", err.message || err);
-        });
-        
-        unsubscribeMessage = onMessage(messaging, (payload) => {
-          console.log("Message received. ", payload);
-          
-          // Set App Badge if supported
-          if ('setAppBadge' in navigator && typeof navigator.setAppBadge === 'function') {
-            navigator.setAppBadge(1).catch(console.error);
-          }
-          
-          toast(payload.notification?.title || "New Update", {
-            description: payload.notification?.body,
-            duration: 10000,
-            action: payload.data?.link ? {
-              label: "View",
-              onClick: () => window.open(payload.data?.link, "_blank"),
-            } : undefined,
+        try {
+          const res = await fetch("/api/fcm/register", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ token, topics }),
           });
-          
-          if (payload.notification) {
-            triggerLocalNotification(payload.notification.title || "New Update", {
-              body: payload.notification.body,
-              data: payload.data,
-              icon: '/icon-192x192.png',
-              badge: '/icon-192x192.png'
-            });
+
+          if (!res.ok) {
+            const text = await res.text();
+            console.warn("FCM subscription notice:", text);
+          } else {
+            console.log(`FCM: Successfully registered & subscribed to topics: ${topics.join(", ")}`);
           }
-        });
-      } catch (error: any) {
-        console.error("FCM Error:", error);
+        } catch (error) {
+          console.warn("FCM register fetch error:", error);
+        }
+      } else {
+        console.warn("FCM: No registration token available.");
       }
+
+      // 3. Listen for foreground notifications
+      return onMessage(messaging, (payload) => {
+        console.log("FCM: Foreground message received:", payload);
+
+        // Set App Badge if supported
+        if ("setAppBadge" in navigator && typeof navigator.setAppBadge === "function") {
+          navigator.setAppBadge(1).catch(console.error);
+        }
+
+        const title = payload.notification?.title || payload.data?.title || "New Update";
+        const body = payload.notification?.body || payload.data?.body || payload.data?.description || "You have a new university notice.";
+        const link = payload.data?.link || payload.data?.url || payload.fcmOptions?.link;
+
+        toast(title, {
+          description: body,
+          duration: 10000,
+          action: link
+            ? {
+                label: "View",
+                onClick: () => window.open(link, "_blank"),
+              }
+            : undefined,
+        });
+
+        triggerLocalNotification(title, {
+          body,
+          data: payload.data,
+          icon: "/icon-192x192.png",
+          badge: "/icon-192x192.png",
+        });
+      });
+    } catch (err: any) {
+      console.warn("FCM Token subscription error (check if VAPID key matches current project):", err.message || err);
+    }
+  }, [savedRoutine?.department, savedRoutine?.batch]);
+
+  // Set up Firebase Cloud Messaging
+  useEffect(() => {
+    let unsubscribeMessage: (() => void) | undefined;
+    let isMounted = true;
+
+    if (permission === "granted") {
+      initFCM().then((unsub) => {
+        if (isMounted) unsubscribeMessage = unsub;
+      });
     }
 
     return () => {
-      if (unsubscribeMessage) {
-        unsubscribeMessage();
-      }
+      isMounted = false;
+      if (unsubscribeMessage) unsubscribeMessage();
     };
-  }, [permission, savedRoutine?.department, savedRoutine?.batch]);
+  }, [permission, initFCM]);
 
   // Clear App Badge when app is focused/opened
   useEffect(() => {
@@ -139,11 +159,22 @@ export function NotificationManager() {
 
   const requestPermission = async () => {
     try {
+      if (!("Notification" in window)) {
+        toast.error("This browser does not support notifications.");
+        return;
+      }
       const perm = await Notification.requestPermission();
       setPermission(perm);
       setShowPrompt(false);
       if (perm === "granted") {
         toast.success("Notifications enabled successfully!");
+        triggerLocalNotification("DIUSync Notifications Active", {
+          body: "You will receive real-time class routine and university alerts.",
+          icon: "/icon-192x192.png",
+          badge: "/icon-192x192.png",
+        });
+      } else if (perm === "denied") {
+        toast.error("Notifications are blocked in your browser. Please allow them from the address bar icon.");
       }
     } catch (e) {
       console.error(e);
@@ -157,14 +188,18 @@ export function NotificationManager() {
 
   if (showPrompt && permission === "default") {
     return (
-      <div className="fixed bottom-20 left-4 right-4 md:left-auto md:right-4 md:w-96 z-50 bg-card border border-border shadow-2xl p-4 rounded-2xl flex flex-col gap-3">
+      <div className="fixed bottom-20 left-4 right-4 md:left-auto md:right-4 md:w-96 z-50 bg-card border border-border shadow-2xl p-4 rounded-2xl flex flex-col gap-3 text-foreground animate-in fade-in slide-in-from-bottom-4">
         <div>
-          <h3 className="font-bold">Enable Notifications</h3>
-          <p className="text-sm text-muted-foreground">Receive important university notices and routine updates.</p>
+          <h3 className="font-bold text-foreground flex items-center gap-2">
+            🔔 Enable Push Notifications
+          </h3>
+          <p className="text-sm text-muted-foreground mt-1">
+            Get instant alerts when class routines change or new university announcements are published.
+          </p>
         </div>
         <div className="flex gap-2 justify-end">
-          <Button variant="ghost" size="sm" onClick={dismissPrompt}>Not Now</Button>
-          <Button variant="default" size="sm" onClick={requestPermission}>Enable</Button>
+          <Button variant="ghost" size="sm" onClick={dismissPrompt} className="text-foreground hover:bg-muted">Not Now</Button>
+          <Button variant="default" size="sm" onClick={requestPermission} className="bg-primary text-primary-foreground hover:opacity-90 font-semibold">Enable</Button>
         </div>
       </div>
     );

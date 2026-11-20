@@ -1,0 +1,82 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computing and Information System",
+    "examTitle": "Final Examination, Spring-2026",
+    "courseCode": "CIS-216L",
+    "courseTitle": "OBJECT ORIENTED PROGRAMMING Lab",
+    "sectionsAndTeachers": "Level: 2 Term: 1",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "Develop a Student Management Web Application using Spring Boot and Thymeleaf with a MySQL database. The system should allow users to perform full CRUD operations through web pages (or REST API)."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Project Setup- Create project using Spring Initializr Add dependencies: Spring Web, Spring Data JPA, Thymeleaf, H2, Lombok",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Entity Class: Create Student entity with id (Primary Key), name, email, course, age. Use JPA annotations (@Entity, @Id, etc.)",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Repository Layer Create interface:",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Service Layer (8 Marks) Implement: Save student, Get all students, Get student by ID, Update student,",
+          "displayMath": null,
+          "marks": "10",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "Controller Layer (7 Marks) Create MVC controller: URL mapping and functions: /students (Show all students), /students/new (Show form), /students/save (Save student), /students/edit/{id} (Edit form), /students/delete/{id} (Delete student)",
+          "displayMath": null,
+          "marks": "10",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Table containing URL and Function mappings for the Controller Layer"
+        },
+        {
+          "mainNum": null,
+          "subNum": null,
+          "text": "Test it UI",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

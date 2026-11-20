@@ -1,0 +1,62 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Summer-2025",
+    "courseCode": "SE 321",
+    "courseTitle": "Software Engineering Web Application",
+    "sectionsAndTeachers": "Sections: A,B,C,D,E,F,G,H,I & Teachers: PAS,DB,MI,MMMH,AG,AAM,AMR",
+    "time": "1 Hour 30 Mins",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "You are developing a global food delivery web application that must perform well across devices, support user preferences, and allow fast menu and pricing updates. Figure out the key software quality attributes that would make this application both reliable and user-friendly.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Demonstrate with HTML form examples how 'GET' is used for product search and 'POST' for user login.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "After years of hard work, you finally reach the final interview at Meta. Suddenly, the panel informs you the Facebook sign-up page is broken—and it's your task to fix it. This is your moment to shine, to stay calm under pressure and prove your skills. Now, Develop a responsive web page using HTML and CSS that accurately replicates the layout and design depicted in the provided image.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CLO-3 Level-6",
+          "hasFigure": true,
+          "figureDescription": "Facebook sign-up page layout"
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Develop a JavaScript function processAndConcat(arg1, arg2) that takes two strings (str1, str2) as arguments, trim leading and trailing spaces, convert str1 to uppercase, str2 to lowercase, replace all internal spaces in both strings with underscores _, then concatenate them with a hyphen -. Sample Input: \" Hello World\" \" GOOD Morning \" Sample Output: HELLO_WORLD-good_morning",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-4 Level-6",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

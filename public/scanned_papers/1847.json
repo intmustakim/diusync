@@ -1,0 +1,97 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "MID Examination, Fall 2026",
+    "courseCode": "SE 411",
+    "courseTitle": "Software Project Management & Documentation",
+    "sectionsAndTeachers": "Sections & Teachers: (AE: A-D), (PC: E,F), (JK: G-J), (AHR-K)",
+    "time": "1 Hour 30 Minutes",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "text": "A corporate company plans to develop a Payroll Management System to calculate employee salaries, bonuses, and tax deductions. The HR and Finance departments have different requirements, the budget is limited, and the company expects the system to be delivered within a short deadline.",
+          "marks": null,
+          "clo": "CLO-4 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Construct a Requirements Traceability Matrix (RTM) for the given project.",
+          "marks": "3",
+          "clo": "CLO-4 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Determine the major challenges the project team may face in completing the project successfully.",
+          "marks": "3",
+          "clo": "CLO-4 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "text": "The network diagram is provided as follows: A: Plan (8) -> B: (3) -> C: Requirement Analysis (10) -> D: (8); E: Design (12) -> H: (17) -> J: System Development (46); F: Procurement (15) -> I: Prepare Development Environment (9) -> J: System Development (46); G: (7) -> J: System Development (46); K: Testing (37) -> L: System Integration (21); M: User Acceptance Testing (16) -> O: (6) -> P: Deployment (8); L: System Integration (21) -> N: (10).",
+          "marks": null,
+          "clo": "CLO-2 Level-4",
+          "hasFigure": true,
+          "figureDescription": "A PERT chart network diagram showing dependencies between tasks A through P with durations in parentheses."
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Analyze the given network diagram to complete the PERT chart by determining the duration and predecessor relationships of each activity. After completing the table, identify the parallel tasks and explain shortly why they can be performed simultaneously. Note: All durations are given in days.",
+          "marks": "6",
+          "clo": "CLO-2 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Illustrate the network diagram based on your answer to Question 2(a). Identify all possible paths and highlight the critical path.",
+          "marks": "5",
+          "clo": "CLO-2 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "A company plans to invest in a new software development project. The initial investment and additional yearly investments, estimated income, and interest rates are given below. Identify cash flow for the following information and Continue until the cash flow becomes positive.",
+          "marks": "4",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "A table with columns for Year (0, 1, 2, 3, 4), Investment, Income, Net Income/Net Cash flow, Interest Rate, Discount Factor, Discounted Net Income/Discounted Net Cash flow, and Cumulative Cash flow/Cash flow."
+        },
+        {
+          "mainNum": "4",
+          "subNum": "d",
+          "text": "Problem Statement: The Smart Healthcare Coordination System fails to dispatch an ambulance immediately after receiving an emergency request, resulting in delayed emergency response as well as increased risk to patients. Select the quality issue from the given problem statement and analyze the issue considering the cause-and-effect quality improvement technique. Mention at least 2 possible causes under each category. Note: Ignore duplicate root case issue, which is suitable for 2/3 category. If yes (duplicate listed), then write the solution way for each category.",
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

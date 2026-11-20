@@ -1,0 +1,177 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science and Engineering",
+    "examTitle": "Midterm Examination, Summer-2026",
+    "courseCode": "CSE432",
+    "courseTitle": "Natural Language Processing",
+    "sectionsAndTeachers": "Level: 4 Term: 2 Batch: 64",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Stemming and lemmatization are two preprocessing techniques used in NLP. Discuss their advantages and limitations with proper example.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Consider the following two documents:\nD1: Chelsea Beats Barcelona but lost to Madrid.\nD2: Barcelona Beats Madrid but lost to Chelsea.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b(i)",
+          "text": "BoW (Using unigram) model is used for finding similarity between documents. Is it possible to apply here? If possible then find similarity to these documents.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b(ii)",
+          "text": "Does this approach reflect the context of the sentence? If not, propose a model that can help to overcome the limitations of previous model with proof.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "A Naïve Bayes classifier is developed to classify short text descriptions into two classes: Food and Technology.\nThe training dataset is shown below:\n| Description | Class |\n| :--- | :--- |\n| Sweet Juicy Apple | Food |\n| Fresh Banana Juice | Food |\n| Smart handy Phone | Technology |\n| Fast Computer | Technology |\nTest string: \"Blue Phone\"",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Calculate prior probabilities and likelihood for the given problem.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Determine the predicted class for the document using Naïve Bayes.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Consider the following training dataset:\n| Description | Class |\n| :--- | :--- |\n| Furry, Tail | Animal |\n| Engine, Wheels | Vehicle |\n| Sweet, Juicy | Fruit |\nThe test sentence is: \"Furry, Sweet\".",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": null,
+          "subNum": null,
+          "text": "Consider the weight and bias matrix for the hidden layer:",
+          "displayMath": "W^{(1)} = \\begin{bmatrix} 0.5 & 0.4 & -0.3 & -0.2 & 0.6 & 0.1 \\\\ 0.2 & 0.3 & 0.5 & 0.4 & -0.1 & 0.2 \\end{bmatrix}, b^{(1)} = \\begin{bmatrix} 0.1 \\\\ 0.2 \\end{bmatrix}",
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": null,
+          "subNum": null,
+          "text": "Consider the following weight and bias matrix for output layer.",
+          "displayMath": "W^{(2)} = \\begin{bmatrix} 0.6 & 0.2 \\\\ 0.3 & 0.7 \\\\ 0.5 & 0.4 \\end{bmatrix}, b^{(2)} = \\begin{bmatrix} 0.1 \\\\ 0.1 \\\\ 0.2 \\end{bmatrix}",
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": null,
+          "subNum": null,
+          "text": "The actual class of the test sample is:",
+          "displayMath": "y = \\begin{bmatrix} 1 \\\\ 0 \\\\ 0 \\end{bmatrix}",
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Draw the architecture of the ANN network that can be used to solve the given problem highlighting minimum input nodes, hidden layers, nodes in the hidden layers and output layers with necessary nodes. Complete the necessary tasks prior to the designing.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Calculate the values of the nodes of the hidden layer using sigmoid function.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "Compute the final output probabilities using the Softmax function and predict the class.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "d",
+          "text": "Compute the Cross-Entropy Loss of the prediction.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

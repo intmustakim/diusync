@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Final Examination Spring 2026",
+    "courseCode": "0611-1209",
+    "courseTitle": "Computer Fundamentals and Computational Biology",
+    "sectionsAndTeachers": "Level and Term: L-1, T-2 | Section: 253 (A+B) | Course Teacher Initials: MAR",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define MS Word, Excel and PowerPoint with application.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Briefly describe how to type a text in MS Word.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO1, PLO4, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Explain the types of biological databases.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO2, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Analyze the scope of bioinformatics in the biological sciences.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO1, PLO4, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "How can 3D structure of a protein be predicted. Distinguish between PyMol and NumPy.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO1, PLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "What is Python? State the applications of Python in bioinformatics.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO1, PLO9, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Explain the role of bioinformatics in biotechnology.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Briefly describe the role bioinformatics in molecular medicine and personalized medicine.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO1, PLO4, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Name shortcut keys used in MS word with their function.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3, PLO10, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "How can you construct a PowerPoint slide using Microsoft PowerPoint.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO3, PLO10, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

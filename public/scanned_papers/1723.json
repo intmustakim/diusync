@@ -1,0 +1,82 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Department of CIS",
+    "department": "Department of CIS",
+    "examTitle": "Quiz 1 (Set B1), Fall-2026",
+    "courseCode": "CIS211",
+    "courseTitle": "Computer Networks",
+    "sectionsAndTeachers": null,
+    "time": "25 minutes",
+    "marks": "15",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Design a computer network for an organization with 100 users across four departments using switches and a router. The network should provide file sharing, internet access, wireless connectivity and printing facilities.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Identify and explain the components required to establish a network connection between two computers.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "A",
+          "text": "What is CSMA/CD and where is it mainly used?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "B",
+          "text": "What is the main function of DHCP?",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "C",
+          "text": "What are the full forms of TCP and UDP?",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "D",
+          "text": "Which of the following is an IPv4 address? (A) 192.168.1 (B) 2001:db8::1 (C) 255.255.255.255.255 (D) 172.32.1.10",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

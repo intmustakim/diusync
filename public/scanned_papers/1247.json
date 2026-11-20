@@ -1,0 +1,72 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Mid Examination, Fall 2025",
+    "courseCode": "AOL101",
+    "courseTitle": "Art of Living",
+    "sectionsAndTeachers": "Level: 2 Term: 1 Batch: 67",
+    "time": "01:30 Hrs",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Nusrat notices that some parents always support and guide their children with love and understanding, while others often shout or ignore their children's feelings. She starts to think about what makes a parent \"good\" or \"poor\" in raising a child. Based on your understanding of Parents, Life, and Living, illustrate the main differences between good parenting and poor parenting, and how these affect a child's growth and happiness.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Arif is a university student who dreams of becoming a successful entrepreneur. However, he often feels pressured to follow the career path his parents have chosen for him. While his friends urge him to \"chase success,\" Arif wonders whether success without inner satisfaction truly leads to happiness! He decides to reflect on his life goals and values before making a final decision. Using the concepts of Universal Human Values, explain how Arif can apply self-awareness, communication, and adaptability to align his personal goals with his core values and lead a fulfilling life.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Mitul, a brilliant first-year engineering student, scored only 32% in his first programming midterm because he didn't practice enough. After seeing the result, he realized his poor performance was due to a lack of hands-on practice. Now, Construct an alignment between Mitul's realization and Learning to Learn process.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "You are part of a new project team in your internship. During your first meeting, one team member repeatedly interrupts others, checks their phone while others are speaking, and dismisses your ideas. You feel frustrated and disrespected, but you also want to maintain professionalism and a positive working relationship. Based on your understanding of workplace professionalism and personal etiquette, identify the techniques of handling this situation to maintain professionalism while addressing the issue.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "Sara is a young woman who often faces sudden changes in her life. Sometimes things don't go as she plans, and she starts to lose confidence in herself. Later, she learns that life is always uncertain, and to stay happy and confident, she must believe in herself and take care of her thoughts and emotions. Based on Sara's story, Compare a life with self-esteem and self-care to a life without them.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

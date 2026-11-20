@@ -1,0 +1,87 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Summer-2025",
+    "courseCode": "GE-235",
+    "courseTitle": "Principles of Accounting, Business & Economics",
+    "sectionsAndTeachers": "SK(41-A,B,C,D,M),DAR(41-I),AGN(41-J),SAS(41-E,F,G,H,N),SYA(41-K,L)",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer All the questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Mr. Tapan started his own delivery service, Tapan Deliveries on June 1, 2024. Following transactions occurred in his business during the month of June 2024:\nJune 1: Mr. Tapan invested Tk. 50,000 cash in the business.\nJune 2: Purchased a furniture for Tk. 12,000. Paid Tk. 2000 cash and signed a note payable for the remaining balance.\nJune 3: Paid Tk. 5000 for office rent of the month.\nJune 5: Performed Tk. 4,800 of services on account.\nJune 9: Withdrew Tk. 2000 cash for personal use.\nJune 12: Purchased supplies for Tk. 1500 on account.\nJune 15: Received a cash payment of Tk. 1,200 for services provided on June 5.\nJune 30: Made cash payment Tk. 6000 on the note payable.\nInstructions: Summarize the above transactions by preparing a tabular summary.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Mr. Alam opened his consulting business \"Alam consulting firm\" on 1st January 2025. During January, the following transactions were completed in his business:\nJan 1: Mr. Alam invested Tk 10,000 cash in the business\nJan 3: Purchased equipment for $6,000, paying Tk 2,000 cash and the balance on account\nJan 7: Paid Tk 1,200 cash for a one year insurance policy effective from January 1\nJan 10: Services provided for Tk 12,000. One-third of the amount is received in cash now and the remaining amount is due.\nJan 15: Paid Tk 2,000 for the equipment purchased on January 3, 2025\nJan 20: A cash payment of Tk 2,500 was made for employee salaries\nJan 25: Received Tk 1,000 from customer billed on January 10\nJan 30: Withdrew Tk 500 for personal purpose\nInstructions: Generalize the above transactions by journalizing them.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "On December-2023 the Trial balance of Mishel Consulting Firm as follows:\n[Table: Mishel Consulting Firm Trial Balance December 31, 2023]\n1. Cash (Debit: 50,300)\n2. Supplies (Debit: 3,600)\n3. Prepaid Insurance (Debit: 12,000)\n4. Land (Debit: 1,25,000)\n5. Furniture (Debit: 31,000)\n6. Account Payable (Credit: 17,500)\n7. Unearned Revenue (Credit: 12,400)\n8. Mortgage Payable (Credit: 80,000)\n9. Owner's Capital (Credit: 100,000)\n10. Owner's Drawing (Debit: 5,000)\n11. Service Revenue (Credit: 80,000)\n12. Repair Expense (Debit: 3,600)\n13. Salaries Expense (Debit: 45,000)\n14. Utility Expense (Debit: 14,400)\nTotal (Debit: 289,900, Credit: 289,900)\n\nThe following adjustments are pertaining to the Mishel Consulting Firm:\n(a) An inventory count shows Tk 250 of unused supplies at December 31.\n(b) Insurance Premium expired during the period Tk. 2500.\n(c) Depreciation of furniture is Tk. 3,600 per year.\n(d) Interest rate on Mortgage payable is 12% dated from September 1.\n(e) Tk. 10,500 of unearned revenue remains unearned at the end of the month.\nInstructions:\na) Generate a worksheet for the period (August 1, 2023 to December 31, 2023).\nb) Discover closing journal for the entries.\nc) Construct the post closing trial balance.",
+          "displayMath": null,
+          "marks": "7+2+3",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Explain merger. Elaborate the activities without performing those any business organizations won't be able to earn profit.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Why do opportunity cost is called the next best alternative cost? Explain. Discriminate between positive and normative economics with example.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-4 Level-5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "How would you explain market equilibrium? Briefly explain how change in cost of input, improvement of technology and government policy influence the market supply of any commodity.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-4 Level-5",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Lab Final, Summer 2026",
+    "courseCode": "SE215",
+    "courseTitle": "Algorithm Design & Analysis Lab",
+    "sectionsAndTeachers": "Sections & Teachers: 44I2 (AF)",
+    "time": "35 Minutes",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "You are given $n$ items, each with weight and value, and a knapsack with capacity $W$. You must solve the Fractional Knapsack problem using a greedy approach.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Special Condition:",
+          "subNum": null,
+          "text": "• Take the last two digits of your student ID\n• If their sum is even $\\rightarrow$ use Insertion Sort\n• If their sum is odd $\\rightarrow$ use Selection Sort\nto sort items based on value/weight ratio (descending) before applying greedy selection.\n• Show the calculation in the word file",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Input:",
+          "subNum": null,
+          "text": "• First line: Integer $n$\n• Second line: $n$ weights\n• Third line: $n$ values\n• Fourth line: Capacity $W$",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Output:",
+          "subNum": null,
+          "text": "• Maximum obtainable value (fraction allowed)",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Requirements:",
+          "subNum": null,
+          "text": "• Must implement the specified sorting algorithm manually",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "A student will enter their full student ID as an array of digits.\n• If the sum of last 2 digits of the student ID is even, sort the array in ascending order using the Insertion Sort algorithm.\n• If the last digit is odd, sort the array in descending order using the Insertion Sort algorithm.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Input",
+          "subNum": null,
+          "text": "• The digits of the student's ID as an integer array.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Output",
+          "subNum": null,
+          "text": "• Print the original array.\n• Print the sorted array.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

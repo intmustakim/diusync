@@ -1,0 +1,142 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Final Term Examination, Spring-2025",
+    "courseCode": "0713-227",
+    "courseTitle": "Transmission and Distribution of Electrical Power",
+    "sectionsAndTeachers": "Section: A, B & C | Level-Term: L2-T2 | Teacher's Initial: KA",
+    "time": "2.0 Hours",
+    "marks": "40",
+    "answerAll": "Notes: Question No. 1 & 2 are Compulsory. Answer any 1 (One) from Question No. 3 & 4",
+    "instructions": "The figures in the right margin indicate the full marks and corresponding course outcomes."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Discuss the effect of low power factor on power system. Explain the power factor improvement by using capacitor using necessary diagram.",
+          "displayMath": null,
+          "marks": "04",
+          "clo": "CO-1, C-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Describe the importance of voltage control in the modern power system. Demonstrate a suitable voltage control equipment to minimize the variations of voltage at the consumer's terminals by maintaining uninterruptable supply to the load.",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "CO-1, C-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "A single phase 240 V 50 Hz a.c. generator supplies the following loads:\n1. Induction motor load of 250 h.p. at p.f. 0.75 lagging, efficiency 93%;\n2. Synchronous condenser load of 70 kW at p.f. 0.9 leading;\n3. Lighting load of 25 kW at unity power factor.\nA bank of capacitors is connected across the supply terminals and power factor raised to 0.96 lagging. Calculate the capacitance of each capacitor of the capacitor bank if the capacitance unit is built with 4 similar 60V series connected capacitors.",
+          "displayMath": null,
+          "marks": "06",
+          "clo": "CO-3, C-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Evaluate the generalized circuit constants for medium transmission line using nominal T method.",
+          "displayMath": null,
+          "marks": "04",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "A 66 kV, 50 Hz, 3-phase transmission line delivers a load of 30 MW at 0.8 p.f. lagging at the receiving end. The generalized constants of the transmission line are: $A = D = 0.79 \\angle 2.1^{\\circ}$; $B = 80 \\angle 80^{\\circ} \\text{ ohm}$; $C = 0.002 \\angle 90^{\\circ} \\text{ siemens}$. Find the regulation of the line and charging current. Use Nominal-T method.",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "CO-2, C-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "A 3-phase, 50 Hz, 100 km transmission line has the following constants;\nResistance/phase/km = $0.1 \\Omega$\nReactance/phase/km = $0.5 \\Omega$\nSusceptance/phase/km = $10^{-5} \\text{ siemens}$\nThe line supplies a load of 20 MW at 0.9 lagging at 66 kV at the receiving end. By using nominal $\\pi$ method, Determine\ni) Sending end Power Factor\nii) Transmission efficiency",
+          "displayMath": null,
+          "marks": "06",
+          "clo": "CO-2, C-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "With a neat diagram, show the various parts of a high voltage single-core underground cable.",
+          "displayMath": null,
+          "marks": "03",
+          "clo": "CO-1, C-2",
+          "hasFigure": true,
+          "figureDescription": "Diagram of high voltage single-core underground cable"
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Compare the relative merits and demerits of underground and overhead transmission line.",
+          "displayMath": null,
+          "marks": "03",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "Categorized the connection schemes of distribution system with necessary layout.",
+          "displayMath": null,
+          "marks": "04",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Define feeder and substation? Classify substation on basis of service requirement.",
+          "displayMath": null,
+          "marks": "03",
+          "clo": "CO-1, C-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Identify the main components of smart grid architecture. Summarize the potential benefits of smart grid.",
+          "displayMath": null,
+          "marks": "03",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "c",
+          "text": "Both ends of a two-wire DC distributor AB are fed, 240 V at point A and 250 V at feeding point B. The distributor is 180 meters long overall, and loads are tapped off as follows: 30 A at 25 meters, 25 A at 75 meters, 50 A at 100 meters, and 30 A at 150 meters from point A. One conductor has a resistance of $0.4 \\Omega$ per meter. Determine the lowest voltage location and its value.",
+          "displayMath": null,
+          "marks": "04",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

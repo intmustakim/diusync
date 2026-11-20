@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Midterm Examination Summer 2026",
+    "courseCode": "0512-2203",
+    "courseTitle": "Plant Physiology",
+    "sectionsAndTeachers": "Level and Term: L2, T2; Section: 251 (A+B); Course Teacher Initials: AR",
+    "time": "1 Hour 30 Minutes",
+    "marks": "25",
+    "answerAll": "Answer the Following Questions:",
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define colloid. Classify colloidal states in plants.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO3, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Differentiate between diffusion and osmosis.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO3, PLO1, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "What is apoplastic pathway? Mention the external factors affecting water absorption.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO3, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Distinguish between transpiration and guttation.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO3, PLO1, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Define transpiration. Classify transpiration with examples.",
+          "displayMath": null,
+          "marks": "3.0",
+          "clo": "CLO3, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Describe the structure of stomata with figure.",
+          "displayMath": null,
+          "marks": "2.0",
+          "clo": "CLO3, PLO2, C5",
+          "hasFigure": true,
+          "figureDescription": "Structure of stomata"
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Mention the source, functions and deficiency symptoms of two macronutrients.",
+          "displayMath": null,
+          "marks": "2.0",
+          "clo": "CLO3, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Explain the Lundegardh's Theory of active mineral absorption.",
+          "displayMath": null,
+          "marks": "3.0",
+          "clo": "CLO3, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Define photosynthesis. Write the components of photosynthesis.",
+          "displayMath": null,
+          "marks": "2.0",
+          "clo": "CLO1, PLO2, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Discuss how C4 plants assimilate $CO_2$ to produce carbohydrate.",
+          "displayMath": null,
+          "marks": "3.0",
+          "clo": "CLO1, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

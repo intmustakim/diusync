@@ -1,0 +1,147 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computing and Information System",
+    "examTitle": "Final Examination, Spring-2024",
+    "courseCode": "CIS131",
+    "courseTitle": "Computer Architecture and Organization",
+    "sectionsAndTeachers": "Level: 1 Term: 2",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Describes different types of computer components with a proper diagram. How to compare performance of different CPUs?",
+          "displayMath": null,
+          "marks": "4+3",
+          "clo": "CO1, L-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Summarize the eight great ideas of Computer Architecture.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Consider three different processors, P1, P2 and P3, executing the same instruction set with the following Clock Rates and CPI's:",
+          "displayMath": "\\begin{array}{|c|c|c|} \\hline \\text{Processor} & \\text{Clock Rate} & \\text{CPI} \\\\ \\hline \\text{P1} & 3 & 1.5 \\\\ \\hline \\text{P2} & 2.5 & 1 \\\\ \\hline \\text{P3} & 4 & 2.2 \\\\ \\hline \\end{array}",
+          "marks": "5",
+          "clo": "CO2, L-5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a-I",
+          "text": "Which processor has the highest performance expressed in million instructions per second?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a-II",
+          "text": "If the processors each execute a program in 15 seconds, find the number of cycles and the number of instructions.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a-III",
+          "text": "We are trying to reduce the execution time by 30% but this leads to an increase of 20% in the CPI. What clock rate should we have to get this time reduction?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Why Computers use 2's complement in representing signed integers?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Convert $(-5XX.80)_{10}$ in IEEE-754 32-bit floating point number with your final answer represented in hexadecimal. [XX = Last two digits of your Student ID]",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "List out the steps of designing the combinational circuit.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO4, L-5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "In class, Mr. Abdullah is hardly trying to design a circuit that converts Four bits binary code to gray code. But he noticed that some conversions provide wrong answers. After that, he is going to Mr. Mehedi to discuss the issues. Besides, two friends are deeply studying where there is something wrong. Finally, find out the problems and successfully design the corresponding circuit. Now, Visualize the designed circuit (Simplification is done by K-Map) that is made by Mr. Abdullah using different logic gates.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "Design a circuit with four inputs and an output that is to be HIGH only when input A (A is a MSB) is LOW at the same time that exactly two other inputs are LOW.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "What is the purpose of pipeline techniques in computer architecture? Due to 4 stage pipelining used a processor executes 6 instructions within 9 units of time. Suppose, one of the students (say Mr. Sisir) can execute the above instructions in which each stage is completed in 3 seconds. Now, Can you visualize the systems that are executed by Mr. Sisir? If yes, then demonstrate each stage. Besides, also show how much (%) execution time is saved owing to using pipelining technique.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO3, L-2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

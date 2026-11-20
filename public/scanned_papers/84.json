@@ -1,0 +1,117 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Final Examination, Summer-2026",
+    "courseCode": "0713-121",
+    "courseTitle": "Electrical Circuits II",
+    "sectionsAndTeachers": "Section: A, B; Teacher's Initial: MSA, KNA; Level-Term: L1-T2",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Question no. 1 is COMPULSORY. Answer ANY FOUR from the remaining Questions.",
+    "instructions": "The figures in the right margin indicate the full marks and corresponding course outcomes."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1",
+          "subNum": null,
+          "text": "The switch in the circuit of Fig. 1 closes at $t = 0$, after being open for a long time. Calculate the transient current $i_3(t)$, if $V_s = 120\\sqrt{2} \\sin(100\\pi t + 30^\\circ) \\text{ V}$.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CO-3 C(3)",
+          "hasFigure": true,
+          "figureDescription": "Circuit diagram showing a voltage source $100\\sqrt{2} \\sin(120\\pi t) \\text{ V}$ in series with a $10\\Omega$ resistor, connected to a parallel branch containing $R_2=10\\Omega$ and $C=250\\mu\\text{F}$, followed by a switch and a branch with $R_3=10\\Omega$."
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": null,
+          "text": "The energy stored in the coupled inductors of the circuit diagram shown in Fig. 2 is given by $\\frac{1}{2}L_1i_1^2 + \\frac{1}{2}L_2i_2^2 - Mi_1i_2$. Derive an expression for the maximum possible value of $M$ from the limiting value of the energy, and define coupling coefficient ($k$) from your derived expression. What is the range of coupling coefficient?",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CO-2 C(2)",
+          "hasFigure": true,
+          "figureDescription": "Circuit diagram of two coupled inductors $L_1$ and $L_2$ with mutual inductance $M$."
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": null,
+          "text": "Explain mathematically what type of filter the circuit in Fig. 3 works as. Illustrate the ideal and actual frequency response of this filter, labeling important point(s).",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CO-2 C(2)",
+          "hasFigure": true,
+          "figureDescription": "Circuit diagram showing a voltage source $v_{in}$ in series with a resistor $R$ and an inductor $L$ with output voltage $v_{out}$ taken across the inductor."
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "Q4",
+          "subNum": "a",
+          "text": "Resonant frequency and quality factor of a RLC series resonant circuit is $10 \\text{ rad/s}$ and $20$, respectively. Determine $R$, $L$, and $C$. Also, determine the amplitude of the currents at $\\omega_0$ and $\\omega_1, \\omega_2$.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-2 C(3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4",
+          "subNum": "b",
+          "text": "A parallel resonant circuit has $R = 100\\text{k}\\Omega$, $L = 20\\text{mH}$, and $C = 5\\text{nF}$. Calculate $\\omega_0$ and $\\omega_1, \\omega_2, Q$ and $B$.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-2 C(3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q5",
+          "subNum": "a",
+          "text": "For the Y-$\\Delta$ circuit in Fig. 5(a), determine the line currents, and average power delivered to the load.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-2 C(3)",
+          "hasFigure": true,
+          "figureDescription": "Three-phase Y-connected source with $220\\text{V}$ rms voltages connected to a $\\Delta$-load with $9-j6\\Omega$ impedance per phase."
+        },
+        {
+          "mainNum": "Q5",
+          "subNum": "b",
+          "text": "A three-phase $\\Delta$-connected motor draws $10 \\text{ kVA}$ at a power factor of $0.8$ lagging. If the three-phase system has an effective line voltage of $400 \\text{ V}$ with $abc$ phase sequence, find the line current.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-2 C(3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q6",
+          "subNum": null,
+          "text": "Determine the currents $i_1$, and $i_2$ in the circuit of Fig. 6. Calculate the energy stored in the coupled coils at time $t = 1\\text{s}$, if $v_s = 120 \\cos 10t \\text{ V}$.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CO-2 C(3)",
+          "hasFigure": true,
+          "figureDescription": "Circuit with a voltage source $v_s$ connected to two coupled coils ($0.5\\text{H}$, $1\\text{H}$ with $M=0.2\\text{H}$), a $25\\text{mF}$ capacitor, and a $5\\Omega$ resistor."
+        },
+        {
+          "mainNum": "Q7",
+          "subNum": null,
+          "text": "The unbalanced $\\Delta$-load of Fig. 7 is supplied by balanced line-to-line voltages of $230 \\text{ V}$ in the positive sequence. Find: (i) the line currents $I_a, I_b, I_c$, and (ii) the total power absorbed by the load.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CO-2 C(3)",
+          "hasFigure": true,
+          "figureDescription": "Unbalanced $\\Delta$-load with impedances $10-j5\\Omega$, $8+j6\\Omega$, and $16\\Omega$."
+        }
+      ]
+    }
+  ]
+}

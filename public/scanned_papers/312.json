@@ -1,0 +1,87 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Fall 2024",
+    "courseCode": "SE222",
+    "courseTitle": "Computer Architecture",
+    "sectionsAndTeachers": "Sections & Teachers: KBB, SUP, SS, MS, SR, SSD",
+    "time": "1 Hour 30 Mins",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Describe the program flow of control without and with the use of interrupts when performing an I/O operation.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "A 2 GHz processor was used to execute on a program with the following instruction mix and clock cycle counts: \n\n| Instruction Type | Frequency | CPI |\n| :--- | :--- | :--- |\n| Integer ALU operation | 10% | 1 |\n| Floating point Operation | 40% | 17 |\n| Loads & Stores | 30% | 5 |\n| Branches | 20% | 3 |\n\nCompute the effective CPI, MIPS rate from the table to execute program delivery.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": true,
+          "figureDescription": "Table showing instruction mix and clock cycle counts"
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Convert the Hypothetical Processor Instructions from the generated figure.\n\n| Memory | | |\n| :--- | :--- | :--- |\n| 101 | 3606 | Here, |\n| 102 | 6607 | 0011 -> load AC from memory 3 |\n| 103 | 7608 | 0100 -> store AC from memory 4 |\n| 104 | 4609 | 0110 -> Subtract to AC from memory 6 |\n| | | 0111 -> Multiply to AC from memory 7 |\n| 606 | 0007 | |\n| 607 | 0005 | |\n| 608 | 0003 | |\n| 609 | 0008 | |",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Table showing memory addresses and hypothetical processor instructions"
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "Assume that your processor is working with 9 I/O devices: a keyboard, a portable disk, a headphone, a mouse, an audio system, a DVD-ROM, a printer, and a scanner. The priorities of these devices are 1, 2, 3, 4, 5, 6, 7, 8, and 9, respectively.\n\nDescribe the multiple interrupt handling with proper diagrams using the following cases:\n\nCases:\n1. The processor first receives a signal from the pen drive at time t = 13 units.\n2. It then receives a signal from the headphone at time t = 14 units.\n3. After that, the processor receives a third signal from the mouse at time t = 15 units.\n4. The processor next receives a signal from the portable disk at time t = 16 units.\n5. Then, it receives a signal from the audio system at time t = 17 units.\n6. The processor receives the sixth signal from the keyboard at time t = 19 units.\n7. At time t = 21 units, the processor receives a signal from the DVD-ROM.\n8. Afterward, the processor receives a signal from the printer at time t = 22 units.\n9. Finally, the processor receives a signal from the scanner at time t = 23 units.\n\n-> NB: Each task is continuous and can only be completed after handling the interrupts in accordance with their respective priorities.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Characterize the principles of cache memory organization along with a proper diagram.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Differentiate the logical and physical cache diagram with explanations.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

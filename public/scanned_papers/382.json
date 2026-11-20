@@ -1,0 +1,107 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Examination, Fall 2025",
+    "courseCode": "CSE313",
+    "courseTitle": "Compiler Design",
+    "sectionsAndTeachers": "Level: 3 Term: 1 Batch: 65",
+    "time": "02:00 Hrs.",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Consider the following grammar to produce LR(0) parser and Canonical Table.\n$A \\rightarrow B \\mid AB$\n$B \\rightarrow i \\mid k \\mid (A)$\n$C \\rightarrow j \\mid kD$\n$D \\rightarrow m$",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Considering the following code segment: Identify and explain which code optimization technique can be applied to optimize this code. Clearly state the reason for applying the optimization.\n$c = a * b$\n$x = a$\n...\n$d = x * b + 4$",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Develop FIRST and FOLLOW functions for the following production rules and determine the LL(1) Parsing Table:\n$X \\rightarrow XSb \\mid Sa \\mid b$\n$S \\rightarrow Sb \\mid Xa \\mid a$",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Apply the Left Factoring technique to the grammar below to remove ambiguity and make it suitable for a predictive parser.\n$D \\rightarrow \\text{declaration} \\mid \\text{declaration list; declaration}$",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Consider the following expression and answer the questions.\nif $a < b$ and $x > z$ then $x = y + z$\nelse goto L12\nL12: -12\ni. Represent the expression using Three Address Code (TAC).\nii. Represent the expression using Quadruples.\niii. Implement a Triples data structure to represent the expression.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Consider the following arithmetic expression:\n$a + a + a + a - a + a + a + b$\ni. Construct the Syntax Tree for the expression.\nii. Construct a Directed Acyclic Graph (DAG) for the expression.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Consider the following three address codes and answer the following questions:\n[Table of 60 lines of code provided in the image]\ni. Which lines in the code qualify as leaders by leader selection rule 2?\nii. Is / Are there any instruction(s) designated as leaders more than twice?\niii. What is the total number of basic blocks identified in the code?",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "A table containing 60 lines of three-address code instructions."
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Draw the flow graph for the above mentioned instructions.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

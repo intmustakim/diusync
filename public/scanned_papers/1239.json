@@ -1,0 +1,152 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Agricultural Sciences",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Final Examination, Semester: Spring 2026",
+    "courseCode": "0813-2103",
+    "courseTitle": "Soil Science-I (Introductory Soil Science)",
+    "sectionsAndTeachers": "Level-2 Term-1, Section: A&B, Course Teacher: MFB&DMI",
+    "time": "2 Hrs",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": "\"Split answering is strictly prohibited\""
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Classify soil forming processes.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "PLO1 CLO1 C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Compare the laterization and podzolization soil forming processes.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "PLO4 CLO1 C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Design a typical soil profile diagram and describe the master soil horizons.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "PLO4 CLO1 C6&C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Classify soil water and explain its importance.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "PLO5 CLO2 C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Evaluate the role of soil temperature in crop production.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "PLO4 CLO2 C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Define soil pH. Classify soils based on pH values.",
+          "displayMath": null,
+          "marks": "1-3",
+          "clo": "PLO2 CLO3 C1&C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Analyze the effect of soil pH on nutrient availability.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "PLO5 CLO3 C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Describe major functions and deficiency symptoms of N, P, and K.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO1 CLO5 C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Explain available forms and supplying sources of plant nutrients in soil.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO2 CLO5 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "c",
+          "text": "Differentiate between soil fertility and soil productivity.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "PLO3 CLO5 C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Describe the physiological classification of bacteria based on their metabolic activities, with suitable examples.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "PLO4 CLO4 C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Analyze the scope and applications of microbiology in agriculture, highlighting its role in sustainable crop production.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "PLO6 CLO4 C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "c",
+          "text": "Evaluate the importance of fungi in agriculture, considering both beneficial and harmful effects with examples.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "PLO7 CLO4 C6",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

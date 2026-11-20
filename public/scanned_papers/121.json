@@ -1,0 +1,117 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Summer 2026",
+    "courseCode": "SE123",
+    "courseTitle": "Discrete Mathematics",
+    "sectionsAndTeachers": "Sections & Teachers: A,B,C,D (MSM), E,FG (MSI), H,I,J,K (AR), L,M(KNA), N,O (MIH)",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Analyze the following set $X$ and relation $R$ provided below:\n$X = \\{2, 3, 4, 5\\}$ and $R = \\{(2, 2), (2, 3), (3, 2), (3, 4), (4, 4), (2, 4), (4, 5)\\}$.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Implement the relation using a directed graph, a tabular array, and an arrow graph.",
+          "displayMath": null,
+          "marks": "4+6",
+          "clo": "CLO-3 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Determine if the relation $R$ is reflexive, symmetric, and transitive. If yes, analyze why. If not, analyze which properties are not satisfied.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Demonstrate the component and your understanding of its function in the following context:\n1. Range\n2. Co-Domain\n3. Image\n4. Preimages",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-3 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Examine the following function, and find out the injective, surjective and bijective function from $f1, f2, f3, f4$. Consider the functions $f1: A \\to B, f2: B \\to C, f3: C \\to D$ and $f4: D \\to E$",
+          "displayMath": null,
+          "marks": "6",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "A series of five sets A, B, C, D, E with mappings f1, f2, f3, f4 between them. Set A contains {a, b, c}, B contains {1, 2, 3, 4}, C contains {r, s, t, u}, D contains {v, w}, and E contains {x, y, z}. Arrows indicate specific mappings between elements."
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Investigate the following hierarchy of Product Classification System. In a company:\nAn e-commerce company organizes its products using a hierarchical classification system.\n- The main category is Electronic Products (EP).\n- Electronic Products have two major categories: Computing Devices (CD) and Smart Home Devices (SHD).\n- Computing Devices are divided into two sub-categories: Laptops (LP) and Desktop Computers (DC).\n- Smart Home Devices have one sub-category: Home Automation (HA).\n- Home Automation contains two sub-types: Smart Lighting (SL) and Smart Security Systems (SS).",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Sketch the tree structure of product dependencies and Identify the parent node, child nodes, leaf nodes, and root node in the structure.",
+          "displayMath": null,
+          "marks": "4+6",
+          "clo": "CLO-4 Level-5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Compare the Pre-order, In-order, and Post-order traversal sequences and which one is better for fast searching.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Analyze every steps of the Dijkstra algorithm to find the shortest path in the graph shown below.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CLO-4 Level-5",
+          "hasFigure": true,
+          "figureDescription": "An undirected weighted graph with nodes A, B, C, D, E, F. Edges and weights: (A,B)=2, (A,D)=8, (B,D)=5, (B,E)=6, (D,E)=3, (D,F)=2, (E,F)=1, (E,C)=9, (F,C)=3."
+        }
+      ]
+    }
+  ]
+}

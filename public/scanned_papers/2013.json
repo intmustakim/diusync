@@ -1,0 +1,147 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Fall 2026",
+    "courseCode": "SE214",
+    "courseTitle": "Algorithm Design and Analysis",
+    "sectionsAndTeachers": "Sections & Teachers: AS (A, B, C), MMSI (D, E, H), MK (F, G), AAS (I, J), ABS (K), DP (L)",
+    "time": "1 Hour 30 Mins",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Consider the following pseudocode for sorting an array of (n) integers in ascending order.\nAlgorithm Sort (A, n)\nfor i ← 1 to n - 1 do\nkey ← A[i]\nj ← i - 1\nwhile j ≥ 0 AND A[j] > key do\nA[j + 1] ← A[j]\nj ← j - 1\nend while\nA[j + 1] ← key\nend for\nEnd Algorithm",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO-1 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "i",
+          "text": "Identify the sorting algorithm represented by the pseudocode.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "ii",
+          "text": "Trace the algorithm for the input array [77, 44, 55, 22, 66] by showing the states of the array after completion of each loop.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "iii",
+          "text": "Analyze the best-case and worst-case time complexities of the algorithm and give a brief justification for each.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Suzuki and Fujimoto are two undergraduate students taking an Algorithm course in their second year of study. Both students have been asked to sort the following array in ascending alphabetical order.\n| B | O | O | K | M | A | R | K | E | D |\nSuzuki uses an iterative sorting technique that places one element in its correct position during each pass. Fujimoto uses a recursive sorting technique that selects the first element as a pivot and divides the remaining elements into two groups. While analyzing their algorithms, they observe that Suzuki's algorithm has quadratic time complexity in all cases, whereas Fujimoto's algorithm may have quadratic time complexity when the array is already sorted.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO-2 Level-2",
+          "hasFigure": true,
+          "figureDescription": "Table showing the array [B, O, O, K, M, A, R, K, E, D]"
+        },
+        {
+          "mainNum": "2",
+          "subNum": "i",
+          "text": "Classify the sorting algorithms used by Suzuki and Fujimoto.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "ii",
+          "text": "Visualize the steps performed by Suzuki's algorithm to sort the given array.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "iii",
+          "text": "Express the pseudocode for the sorting algorithm used by Fujimoto.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "iv",
+          "text": "Compare the two algorithms in terms of time and space complexity, and explain which algorithm is more suitable for the given situation.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "A delivery company has a truck with a maximum capacity of 50 kg and wants to maximize the total profit from the goods transported. The company can take fractions of any item. The available items are listed below.\n| Item | Weight(Kg) | Profit |\n| A | 10 | 130 |\n| B | 15 | 165 |\n| C | 12 | 120 |\n| D | 20 | 140 |\n| E | 18 | 90 |\n| F | 25 | 100 |\nCompute the profit-to-weight ratio of each item and the optimal selection of items, including any fractions, to maximize the total profit within the truck's capacity. Describe the algorithm design strategy used in this problem.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Table of items with weights and profits"
+        },
+        {
+          "mainNum": "3",
+          "subNum": "i",
+          "text": "A file contains only colon, spaces, newlines, commas, and digits in the following frequency: colon (100), space (605), newline (100), comma (705), 0 (431), 1 (242), 2 (176), 3 (59). Illustrate the Huffman tree and identify the Huffman code for each symbol.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-3 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "ii",
+          "text": "Explain why Huffman coding is used for data compression and how symbol frequencies influence code lengths.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-3 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

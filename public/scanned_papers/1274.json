@@ -1,0 +1,72 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": null,
+    "examTitle": "Quiz-2",
+    "courseCode": "Web Engineering",
+    "courseTitle": "Web Engineering",
+    "sectionsAndTeachers": "Section: 63_J, Teacher Initial: IST",
+    "time": "45 minutes",
+    "marks": "15",
+    "answerAll": null,
+    "instructions": "Answer this question (each requires reasoning / analysis, not just definition):"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Section-1",
+          "subNum": "1",
+          "text": "How does JavaScript update webpage content dynamically?",
+          "displayMath": null,
+          "marks": "6",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Section-1",
+          "subNum": "2",
+          "text": "A web form validates user input using JS before submission. Discuss how this improves user experience and server efficiency",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Section-1",
+          "subNum": "3",
+          "text": "Can you visualize how JavaScript interacts with HTML and CSS to make a static web page dynamic?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Section-2",
+          "subNum": "a",
+          "text": "Design a Student GPA Calculator web page using HTML, CSS, and JavaScript that: 1. Allows a student to input marks for 3 courses. 2. Calculates GPA when a button is clicked. 3. Displays a message and changes background color based on result: - Green $\\rightarrow$ GPA $\\ge 3.50$ (Excellent) - Yellow $\\rightarrow 2.50 \\le$ GPA $< 3.50$ (Average) - Red $\\rightarrow$ GPA $< 2.50$ (Poor) 4. The interface must include a header, a styled form, and a footer.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Section-2",
+          "subNum": "b",
+          "text": "A school wants a web form where teachers input marks, and the system automatically shows the grade. Make an HTML form with a number input for marks (0-100). When the user clicks \"Show Grade,\" display the grade using: A: 80-100, B: 60-79, C: 40-59, F: Below 40",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

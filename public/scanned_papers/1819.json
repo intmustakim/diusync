@@ -1,0 +1,142 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Mid Examination, Fall 2026",
+    "courseCode": "CSE113",
+    "courseTitle": "Programming and Problem Solving",
+    "sectionsAndTeachers": "Level: 1 Term: 2 Batch: 72",
+    "time": "01:30 Hrs",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Analyze the following C program and answer the questions below-\n1. #include <stdio.h>\n2. int main()\n3. {\n4. int N=5,sum=0;\n5. for(int i=1;i<=N;i++)\n6. {\n7. sum = sum + i;\n8. }\n9. printf(\"Sum = %d\",sum);\n10. }",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Classify all the tokens in the given C program into keywords, operators, constants, and identifiers into an organized structural table.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Modify the program to find the factorial of the number N.\n[Factorial is a mathematical operation where you multiply a positive whole number by every whole number below it down to 1. Formula: $(n! = n * (n - 1) * (n - 2) * ... * 1)$]",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "1. #include. <studio.h>\n2. int main()\n3. {\n4. float total = 100.0;\n5. int discount = 10;\n6. int price = total - discount;\n7. if (price = 90);\n8. {\n9. printf(\"ok.\\n\");\n10. }\n11. else{\n12. Printf(\"Not ok.\\n\");\n13. }\n14. return 0;\n15. }",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Debug the given C program by correcting the coding errors, and justify each change based on standard C compilation.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Write the corrected version of the above program.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Write down the output of the following program written in C.\n1. #include <stdio.h>\n2. int main()\n3. {\n4. int scores[] = {55, 82, 45, 90, 71};\n5. int total_elements = 5;\n6. int sum = 0;\n7. int pass_count = 0;\n8. printf(\"--- Student Results ---\\n\");\n9. for (int i = 0; i < total_elements; i++)\n10. {\n11. printf(\"Student %d scored: %d\\n\", i + 1, scores[i]);\n12. sum = sum + scores[i];\n13. if (scores[i] >= 50)\n14. {\n15. pass_count++;\n16. }\n17. }\n18. float average = (float)sum / total_elements;\n19. printf(\"---------------------------\\n\");\n20. printf(\"Average Score: %.1f\\n\", average);\n21. printf(\"Total Students Passed: %d\\n\", pass_count);\n22. return 0;\n23. }",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Construct a complete C program for each of the specific problem scenarios provided below\nA factory wants to calculate how much water a cylindrical tank can hold. The tank's radius and height are measured in meters. Write a program that takes the radius r and height h as input and calculates the volume of the tank.\nThe volume of a cylinder is calculated using the formula-\n$v = \\pi r^2 h$\nUse $\\pi = 3.1416$\nInput:\n- Two integers r and h, representing the radius and height of the cylindrical tank, respectively.\nOutput:\n- Print the volume of the tank up to 3 decimal places.",
+          "displayMath": "$v = \\pi r^2 h$",
+          "marks": "3",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "A laboratory is conducting an experiment to study the growth of a particular species of cells. Initially, there are n cells in the laboratory sample. The cells are observed to grow exponentially, such that after t time units, the total number of cells becomes $n^t$. Write a program that takes the initial number of cells n and the time period t as input and calculates the total number of cells after t time units.\nN.B. You can't use a built-in standard library function.\nInput:\n- The input consists of two integers, n $(1 <= n <= 10)$ and t $(1 <= t <= 10)$, representing the initial number of cells and the elapsed time period, respectively.\nOutput:\n- Print a single integer representing the total number of cells after t time units.",
+          "displayMath": "$n^t$",
+          "marks": "3",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 3,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "A gas distribution company calculates the monthly gas bill for its customers based on the amount of gas consumed. The company applies different rates per unit according to the monthly consumption range. Now you have to write a program to calculate and display the total monthly gas bill based on the following rates.\nGas Consumed (Unit) | Rate per Unit (BDT)\n1 to 50 | 4\n51 to 100 | 6\n101 to 200 | 8\nAbove 200 | 12\nNote:\n- If the consumed units are less than or equal to 0, display \"Invalid Input\".\n- A fixed service charge of 75 BDT is added to every valid monthly bill.\nInput: A single integer representing the total gas consumption in units for the month.\nOutput: Display the total monthly gas bill in the format shown in the sample output.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "d",
+          "text": "A contest is held where students receive marks in the first round. Students who score greater than or equal to the average marks of all participants will qualify for the second round. Write a program to determine how many students will advance to the next round.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

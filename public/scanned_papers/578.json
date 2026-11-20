@@ -1,0 +1,87 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science and Information Technology (FSIT)",
+    "department": "Department of CIS",
+    "examTitle": "Quiz 2 & Quiz 3, Spring-2026",
+    "courseCode": "CN 211 / CIS211",
+    "courseTitle": "Computer Network / Computer Networks",
+    "sectionsAndTeachers": "N/A",
+    "time": "30 minutes",
+    "marks": "15",
+    "answerAll": "N/A",
+    "instructions": "N/A"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Explain the functions of the first three layers of the OSI Model with appropriate real-world examples.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Describe the structure of the Ethernet 802.3 frame format. Identify its main fields and explain the purpose of each field briefly.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Given the IP address 192.168.10.0/26, perform subnetting and determine the subnet mask, number of subnets, and valid host range.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "Q.1",
+          "subNum": null,
+          "text": "Briefly describe the issues that need to be considered while designing a wireless network.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO 1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q.2",
+          "subNum": null,
+          "text": "Briefly explain how VPN provides secure communication over a public network, along with a diagram.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO 3",
+          "hasFigure": true,
+          "figureDescription": "Diagram of VPN secure communication"
+        },
+        {
+          "mainNum": "Q.3",
+          "subNum": null,
+          "text": "Explain IPsec Transport mode and Tunnel mode. Differentiate between them with respect to data protection and usage scenarios.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO 3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

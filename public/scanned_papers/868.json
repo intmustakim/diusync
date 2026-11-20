@@ -1,0 +1,147 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Spring 2025",
+    "courseCode": "SE223",
+    "courseTitle": "Database System",
+    "sectionsAndTeachers": "Sections & Teachers: NJ(A), TRT(B), KRA(C, D), MMSI(F), AR(G,H,N), SAN(J,K), LA(I,L), KMH(E, M)",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Consider the following Schema and Solve with SQL for the following questions:\nProject (P_ID, Project_Name, Manager, Budget)\nEmployee (E_ID, Employee_Name, Address, Department_No)\nDepartment (Department_No, Department_Name, Location)\nEmp_Timehour (P_ID, E_ID, Hour_Rate)",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Retrieve project names and the names of employees working on them.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Show the project name, employee name, and hour rate for projects managed by 'Alice'.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "List all employees working on projects with budgets over 5,000,000.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "Find the total budget of projects managed by each manager.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "e",
+          "text": "Find projects where the total payment to employees (hour rate sum) exceeds 10,000.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Imagine you want to withdraw money from an ATM. You provide all the required details, and the system asks for the withdrawal amount. You input the amount and confirm the process. However, during this process, an error occurs, and the transaction does not complete. Consider the above situation. Explain the states of the transaction by drawing a state diagram. Also, explain how the system maintains consistency in this case.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-5 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Apply the concepts of insert, update, and delete anomalies to justify the need for normalization with relevant examples.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO-4 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": null,
+          "subNum": null,
+          "text": "Consider the given schema and answer the following questions:\n| CustNo | CustName | Address | Phone | AccNo | Branch | BranchID | Balance | Branchcity | BranchManager | CustType |\n|---|---|---|---|---|---|---|---|---|---|---|\n| C-11 | Ali | Mouchak | 7114345 | A-21 | Dhanmondi | B-41 | 50000 | Dhaka | Ahad | Depositor |\n| C-11 | Ali | Mouchak | 7114345 | A-31 | Dhanmondi | B-42 | 5000 | Dhaka | Forhad | Borrower |\n| C-12 | Mou | Gulshan | 7114446 | A-22 | Syamoli | B-49 | 500000 | Dhaka | Bashir | Depositor |\n| C-13 | Robi | LamaBazar | 7124345 | A-23 | LamaBazar | B-57 | 30000 | Chittagong | Moyez | Depositor |\n| C-14 | Saif | LamaBazar | 7114845 | A-24 | LamaBazar | B-57 | 28000 | Chittagong | Moyez | Depositor |\n| C-15 | Suny | Kamarpara | 7114645 | A-32 | Kamarpara | B-72 | 2000 | Sylhet | Feroz | Borrower |",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Table showing customer, account, and branch details."
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "List the normalization rules sequentially",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-4 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "Normalize the table from 1NF up to 3NF, examining every step of the process with a proper explanation.",
+          "displayMath": null,
+          "marks": "11",
+          "clo": "CLO-4 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Outline ERD from the result of Normalization that you solved in Q. 3. c.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

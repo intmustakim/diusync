@@ -1,137 +1,103 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
 import {
-  ChevronDown,
-  HelpCircle,
-  Sparkles,
-  BookOpen,
-  CalendarClock,
-  Bus,
+  Zap,
   Search,
-  ShieldCheck,
+  BookOpen,
+  Bus,
+  DoorClosed,
   Calculator,
-  ArrowRight,
-  ExternalLink,
+  GraduationCap,
+  ShieldCheck,
+  Plus,
 } from "lucide-react";
 
 interface FAQItem {
-  id: string;
+  category: string;
   question: string;
-  shortAnswer: string;
-  fullAnswer: string;
-  badge: string;
+  answer: string;
   linkText?: string;
   linkHref?: string;
+  icon: typeof Zap;
 }
 
 const FAQS: FAQItem[] = [
   {
-    id: "routine-fetch",
-    badge: "Deterministic Engine",
-    question: "How does DIUSync fetch and update DIU class routines?",
-    shortAnswer:
-      "Our deterministic parsing engine algorithmically reads official university schedule spreadsheets, verifying times, teacher initials, and rooms before live deployment.",
-    fullAnswer:
-      "Whenever department coordination teams release updated schedule spreadsheets (Excel/PDF), our deterministic routine engine analyzes each cell, normalizes teacher initials (e.g., SD, AAN, MMR), extracts classroom numbers, and cross-references schedule conflicts. Updates reflect on DIUSync within minutes of publication.",
-    linkText: "Browse Batches & Departments",
+    category: "Routine engine",
+    question: "How does DIU Sync fetch and update class routines?",
+    answer:
+      "Whenever department coordination teams release updated schedule spreadsheets (Excel/PDF), our engine analyzes each cell, normalizes teacher initials (e.g. SD, AAN, MMR), extracts classroom numbers, and cross-references schedule conflicts. Updates reflect on DIU Sync within minutes of publication.",
+    linkText: "Browse batches & departments",
     linkHref: "/batches",
+    icon: Zap,
   },
   {
-    id: "quick-search",
-    badge: "Instant Search",
-    question: "How do I find my specific batch and section routine in seconds?",
-    shortAnswer:
-      "Simply type your batch number (e.g., 48, 49, 62) or teacher initial in the search bar on the homepage.",
-    fullAnswer:
-      "You can search by batch number (e.g. '48'), section identifier (e.g. '48_K'), or teacher abbreviation. Once you view your routine, click the Bookmark icon or 'Save to My Routine' to save your schedule directly in your browser's local storage. From then on, your routine loads instantly with zero clicks.",
-    linkText: "My Saved Routine",
+    category: "Instant search",
+    question: "How do I find my batch and section routine in seconds?",
+    answer:
+      "Search by batch number (e.g. 48), section (e.g. 48_K) or teacher abbreviation. Once you view your routine, click the bookmark icon to save it to My Routine in your browser's local storage. From then on, your routine loads instantly with one click.",
+    linkText: "Open my saved routine",
     linkHref: "/routine/my-routine",
+    icon: Search,
   },
   {
-    id: "question-bank",
-    badge: "Past Exam Papers",
+    category: "Past exam papers",
     question: "What is the DIU Question Bank and which semesters are covered?",
-    shortAnswer:
-      "A comprehensive student archive containing past Midterm, Final, and Quiz questions across CSE, SWE, EEE, and all university departments.",
-    fullAnswer:
-      "The DIU Question Bank is an organized repository of previous semester examination papers contributed by high-achieving students and class representatives (CRs). Questions are categorized by course code, department, semester (Spring, Summer, Fall), and exam tier (Midterm / Final) to help students revise effectively.",
-    linkText: "Open DIU Question Bank",
+    answer:
+      "A searchable archive of quiz, midterm and final papers from across all university departments contributed by high-achieving students and CRs.",
+    linkText: "Explore question bank",
     linkHref: "/questionbank",
+    icon: BookOpen,
   },
   {
-    id: "bus-schedule",
-    badge: "Campus Transit",
+    category: "Campus transit",
     question: "How do I check DIU bus routes and campus shuttle schedules?",
-    shortAnswer:
-      "Access the DIU Transport portal for live morning departures, evening returns, and bus route stoppages across Dhaka.",
-    fullAnswer:
-      "Our transport section provides complete timetables for DIU student buses connecting Ashulia Smart City Campus with Uttara, Mirpur, Dhanmondi, Motijheel, and Gazipur. We display departure slots, return trips, route maps, and transport officer hotlines.",
-    linkText: "Check Bus Timetables",
+    answer:
+      "Open Transport Schedules to see every route, departure time, stoppage location, and transport officer contacts across Dhaka.",
+    linkText: "View bus schedules",
     linkHref: "/transport",
+    icon: Bus,
   },
   {
-    id: "empty-rooms",
-    badge: "Campus Life",
+    category: "Campus life",
     question: "How does the Empty Classroom Finder work during breaks?",
-    shortAnswer:
-      "It cross-references every department's live schedules in real time to locate vacant classrooms and laboratories for study groups.",
-    fullAnswer:
-      "Need a quiet space for team discussions, club meetings, or project coding? The Empty Room Finder checks all classroom bookings across all departmental routines for the current time slot and shows available rooms campus-wide.",
-    linkText: "Find Empty Classrooms",
+    answer:
+      "It checks the live routine across all departments and lists rooms and labs with no class in the current slot for quiet self-study or group discussion.",
+    linkText: "Find empty classrooms",
     linkHref: "/empty-rooms",
+    icon: DoorClosed,
   },
   {
-    id: "cgpa-calculator",
-    badge: "Academic Tracking",
+    category: "Academic tracking",
     question: "How does the DIU CGPA & SGPA Calculator work?",
-    shortAnswer:
-      "It calculates your Grade Point Average based on official DIU credit weighting and grading scales (4.00 max).",
-    fullAnswer:
-      "The CGPA module follows Daffodil International University's official credit system (A+, A, A-, B+, B, B-, C+, C, D, F). You can calculate individual semester SGPA or aggregate cumulative CGPA, forecast required target grades, and export calculation summaries.",
-    linkText: "Calculate Your CGPA",
+    answer:
+      "Enter course grades and credits on the official DIU 4.00 scale to calculate semester SGPA, cumulative CGPA, and target honors projections.",
+    linkText: "Calculate your CGPA",
     linkHref: "/cgpa",
+    icon: Calculator,
   },
   {
-    id: "platform-affiliation",
-    badge: "Student Initiative",
+    category: "Student initiative",
     question: "Is DIUSync officially affiliated with Daffodil International University?",
-    shortAnswer:
-      "DIUSync is an independent, non-profit community project built by engineering students, not an official administrative service.",
-    fullAnswer:
-      "DIUSync was conceived, designed, and maintained entirely by university students to solve the daily frustration of opening massive PDF routines on mobile phones. All routines are converted from publicly distributed documents under academic fair use. For official administrative notices and grade transcripts, students should refer to the university's official student portal.",
-    linkText: "Learn About the Project",
+    answer:
+      "No. DIU Sync is an independent, non-profit community project built by students to make schedules fast and accessible on any device.",
+    linkText: "Learn about the project",
     linkHref: "/about",
+    icon: GraduationCap,
   },
   {
-    id: "ads-and-privacy",
-    badge: "AdSense & Privacy",
+    category: "Ads & privacy",
     question: "How does DIUSync protect student privacy and why are ads shown?",
-    shortAnswer:
-      "We store your routine selections locally on your device without tracking personal data. Non-intrusive ads help fund server and parsing costs.",
-    fullAnswer:
-      "DIUSync does not require student login to view class schedules. Your selected batch and routine theme stay strictly within your browser's localStorage. To keep the service 100% free and cover cloud hosting and real-time database servers, we display compliant, non-intrusive Google AdSense advertisements.",
-    linkText: "Read Privacy Policy",
-    linkHref: "/privacy",
+    answer:
+      "Your saved routine stays strictly in your browser's local storage. Non-intrusive advertisements help cover server hosting and parser maintenance costs.",
+    linkText: "Read privacy policy",
+    linkHref: "/privacy-policy",
+    icon: ShieldCheck,
   },
 ];
 
 export function AcademicFaqSection() {
-  const [openIds, setOpenIds] = useState<Record<string, boolean>>({
-    "routine-fetch": true,
-    "quick-search": true,
-  });
-
-  const toggle = (id: string) => {
-    setOpenIds((prev) => ({
-      ...prev,
-      [id]: !prev[id],
-    }));
-  };
-
-  // Structured Data (Schema.org FAQPage) for Google Search Rich Snippets & AdSense Review
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -140,148 +106,58 @@ export function AcademicFaqSection() {
       "name": faq.question,
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": `${faq.shortAnswer} ${faq.fullAnswer}`,
+        "text": `${faq.answer} ${faq.linkText ? `Visit ${faq.linkHref}` : ""}`,
       },
     })),
   };
 
-  const col1 = FAQS.filter((_, i) => i % 2 === 0);
-  const col2 = FAQS.filter((_, i) => i % 2 === 1);
-
-  const renderCard = (faq: FAQItem, index: number) => {
-    const isOpen = Boolean(openIds[faq.id]);
-    return (
-      <motion.div
-        key={faq.id}
-        initial={{ opacity: 0, y: 10 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ delay: index * 0.03 }}
-        className={`rounded-2xl border transition-all duration-200 overflow-hidden ${
-          isOpen
-            ? "bg-card border-primary/40 shadow-sm"
-            : "bg-card/60 border-border/60 hover:border-border hover:bg-card/90"
-        }`}
-      >
-        <button
-          type="button"
-          onClick={() => toggle(faq.id)}
-          className="w-full p-4 sm:p-5 text-left flex items-start justify-between gap-4 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-          aria-expanded={isOpen}
-        >
-          <div className="space-y-1.5 flex-1 min-w-0">
-            <div className="flex items-center gap-2">
-              <span className="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20">
-                {faq.badge}
-              </span>
-            </div>
-            <h3 className="text-sm sm:text-base font-bold text-foreground tracking-tight pt-0.5">
-              {faq.question}
-            </h3>
-          </div>
-          <div
-            className={`h-8 w-8 rounded-xl flex items-center justify-center shrink-0 border transition-transform duration-200 ${
-              isOpen
-                ? "bg-primary text-primary-foreground border-primary rotate-180"
-                : "bg-secondary text-muted-foreground border-border/80"
-            }`}
-          >
-            <ChevronDown className="h-4 w-4" />
-          </div>
-        </button>
-
-        <AnimatePresence initial={false}>
-          {isOpen && (
-            <motion.div
-              key="content"
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: "auto", opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.22, ease: "easeInOut" }}
-              className="overflow-hidden"
-            >
-              <div className="px-4 pb-5 sm:px-5 sm:pb-6 pt-1 border-t border-border/40 text-xs sm:text-sm text-muted-foreground leading-relaxed space-y-3">
-                <p>{faq.fullAnswer}</p>
-                {faq.linkText && faq.linkHref && (
-                  <div className="pt-1">
-                    <Link
-                      href={faq.linkHref}
-                      className="inline-flex items-center gap-1.5 font-semibold text-primary hover:underline text-xs"
-                    >
-                      <span>{faq.linkText}</span>
-                      <ArrowRight className="h-3 w-3" />
-                    </Link>
-                  </div>
-                )}
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </motion.div>
-    );
-  };
-
   return (
-    <section className="relative mx-auto max-w-6xl px-4 py-16 sm:py-24 border-t border-border/60">
+    <section id="faq">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
-
-      {/* Header */}
-      <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-semibold uppercase tracking-wider mb-4 border border-primary/20 shadow-xs">
-          <BookOpen className="h-3.5 w-3.5" />
-          <span>Academic Knowledge Base & FAQs</span>
+      <div className="w fq">
+        <div className="hd">
+          <div>
+            <h2>Frequently asked questions</h2>
+            <p>
+              Everything you need to know about DIU Sync routines, the question bank and campus transport.
+            </p>
+          </div>
         </div>
-        <h2 className="text-2xl xs:text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground">
-          Frequently Asked Questions & Platform Guide
-        </h2>
-        <p className="mt-3 text-sm sm:text-base text-muted-foreground leading-relaxed">
-          Everything you need to know about DIUSync routines, question bank archives, campus bus transit schedules, and academic fair use policies.
-        </p>
-      </div>
 
-      {/* Mobile view (< md): sequential single column */}
-      <div className="flex flex-col gap-4 md:hidden">
-        {FAQS.map((faq, index) => renderCard(faq, index))}
-      </div>
-
-      {/* Desktop view (>= md): 2 balanced independent columns */}
-      <div className="hidden md:grid md:grid-cols-2 gap-5 items-start max-w-6xl mx-auto">
-        <div className="flex flex-col gap-5">
-          {col1.map((faq, index) => renderCard(faq, index * 2))}
-        </div>
-        <div className="flex flex-col gap-5">
-          {col2.map((faq, index) => renderCard(faq, index * 2 + 1))}
-        </div>
-      </div>
-
-      {/* Bottom Knowledge Callout */}
-      <div className="mt-12 sm:mt-16 p-6 sm:p-8 rounded-3xl border border-border/80 bg-gradient-to-br from-secondary/50 via-card to-card text-center max-w-4xl mx-auto shadow-xs space-y-3">
-        <div className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-primary/10 text-primary border border-primary/20 mx-auto">
-          <HelpCircle className="h-5 w-5" />
-        </div>
-        <h4 className="text-base sm:text-lg font-bold text-foreground">
-          Have a Question Not Listed Here?
-        </h4>
-        <p className="text-xs sm:text-sm text-muted-foreground max-w-lg mx-auto">
-          Our student maintainers are continuously improving routine parsers and question bank archives. Let us know if you find an issue or need assistance.
-        </p>
-        <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-          <Link
-            href="/contact"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-primary text-primary-foreground font-semibold text-xs hover:bg-primary/90 transition-all shadow-xs"
-          >
-            <span>Contact Maintainers</span>
-            <ArrowRight className="h-3 w-3" />
-          </Link>
-          <Link
-            href="/feedback"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-border bg-card text-foreground font-semibold text-xs hover:bg-secondary transition-all shadow-xs"
-          >
-            <span>Community Feedback</span>
-          </Link>
+        <div className="qs" id="qs">
+          {FAQS.map((faq, index) => {
+            const Icon = faq.icon;
+            return (
+              <details key={faq.category} name="faq" open={index === 0}>
+                <summary>
+                  <span className="fi">
+                    <Icon className="i" strokeWidth={1.7} />
+                  </span>
+                  <span className="tx">
+                    <small>{faq.category}</small>
+                    {faq.question}
+                  </span>
+                  <span className="pl">
+                    <Plus className="i" strokeWidth={1.7} />
+                  </span>
+                </summary>
+                <div className="an">
+                  {faq.answer}
+                  {faq.linkHref && (
+                    <>
+                      <br />
+                      <Link className="u" href={faq.linkHref}>
+                        {faq.linkText}
+                      </Link>
+                    </>
+                  )}
+                </div>
+              </details>
+            );
+          })}
         </div>
       </div>
     </section>

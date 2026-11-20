@@ -1,0 +1,107 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health & Life Sciences",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Final Examination, Semester:",
+    "courseCode": "0231-111",
+    "courseTitle": "Basic English",
+    "sectionsAndTeachers": "Level & Term: L-1, T-1 Section: All Course Teacher: MRS",
+    "time": "2 Hrs",
+    "marks": "40",
+    "answerAll": "Split answering is strictly prohibited",
+    "instructions": "The figures in the right margin indicate the full marks and corresponding course outcomes."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Summarize the following passage.\n\nClimate change is reshaping global agriculture, creating both immediate and long-term challenges. Rising temperatures and shifting rainfall patterns have disrupted traditional growing seasons; while extreme weather events such as droughts and floods threaten crop yields. Farmers also face new risks from pests and diseases that thrive in warmer conditions. These pressures jeopardize food security worldwide, particularly in regions already vulnerable to hunger. Experts argue that climate-smart practices - such as improved irrigation, resilient crop varieties, and sustainable land management, are essential to adapt farming systems to a changing climate (Sigma Earth, 2024).",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO2 CLO5 C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Paraphrase the following passage.\n\n\"Deforestation in tropical regions is accelerating due to logging, agriculture, and urban expansion. This loss of forests contributes significantly to climate change by reducing carbon storage and threatening biodiversity. Scientists warn that without stronger conservation policies, many species could face extinction and global warming could intensify\" (World Resources Institute, 2023).",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO2 CLO5 C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "For each of the following words, select the correct synonym and antonym from the word bank.\n\nWord Bank: Profound, Halt, Seclude, Vague, Cultured, Shallow, Prominent, Impress, Socialize, Uncivilized\n\na) Obscure\nb) Persuade\nc) Quarantine\nd) Refined\ne) Superficial",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO3 CLO3 C5",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Write the meaning of the Idiom and make a meaningful sentence with it.\n\na) Bite the bullet\nb) Cup of tea\nc) A piece of cake\nd) Once bitten, twice shy\ne) No pain no gain",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO3 CLO3 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "Transform the sentences as instructed based on structure.\n\na) He worked hard; he achieved success. (Change into a complex sentence)\nb) Although she was ill, she attended the seminar. (Change into a compound sentence)\nc) The book that you lent me is fascinating. (Change into a simple sentence)\nd) The scientist explained the theory, and the students took notes. (Change into a complex sentence)\ne) If you practice regularly, you will improve your writing skills. (Change into a simple sentence)",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO1 CLO4 C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "6",
+          "subNum": null,
+          "text": "Transform the sentences as instructed based on function and degree.\n\na) The scientist presented her findings clearly. (Change into an interrogative sentence)\nb) How inspiring the leader's speech was! (Change into a declarative sentence)\nc) This painting is beautiful. (Change into superlative degree)\nd) He is wiser than many of his colleagues. (Change into positive degree)\ne) No other athlete in the country is as skilled as Kalam. (Change into comparative degree)",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO1 CLO4 C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "7",
+          "subNum": null,
+          "text": "What are the benefits of learning picture description?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO1 CLO4 C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "8",
+          "subNum": null,
+          "text": "Describe the picture with details.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO2 CLO5 C2",
+          "hasFigure": true,
+          "figureDescription": "A line drawing showing two children fishing by a river with trees and a small house in the background."
+        }
+      ]
+    }
+  ]
+}

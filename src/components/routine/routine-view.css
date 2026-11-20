@@ -1,0 +1,1185 @@
+/* Routine View Styles — Exact match with diu-sync-routine-view.html */
+.rt-hd {
+  margin-top: 28px;
+  display: grid;
+  gap: 26px;
+  padding: 28px;
+  border: 1px solid var(--bd);
+  border-radius: 32px;
+  background: var(--card);
+}
+
+.rt-br {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.rt-lg {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: var(--pri);
+  color: var(--onpri);
+  display: grid;
+  place-items: center;
+  font: 800 22px "Bricolage Grotesque", Georgia, serif;
+  flex: none;
+}
+
+.rt-br b {
+  display: block;
+  font-size: 15.5px;
+  color: var(--fg);
+}
+
+.rt-br small {
+  display: block;
+  color: var(--mut);
+  font-size: 13.5px;
+  margin-top: 2px;
+}
+
+.rt-hd h1 {
+  font: 800 clamp(40px, 8.5vw, 92px) / 0.95 "Bricolage Grotesque", Geist, sans-serif;
+  letter-spacing: -0.06em;
+  margin: 0;
+  color: var(--fg);
+}
+
+.rt-hd h1 em {
+  font-style: normal;
+  color: var(--mut);
+}
+
+.rt-ch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.rt-c {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 15px;
+  border-radius: 999px;
+  background: var(--sub);
+  color: var(--fg);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.rt-c.k {
+  background: var(--pri);
+  color: var(--onpri);
+  font-weight: 700;
+}
+
+.rt-c .i {
+  width: 16px;
+  height: 16px;
+}
+
+/* Next Class Card */
+.rt-nx {
+  display: grid;
+  gap: 18px;
+  margin-top: 12px;
+  padding: 26px;
+  border-radius: 30px;
+  background: var(--pri);
+  color: var(--onpri);
+  --k: #2563eb;
+}
+
+.rt-nx[hidden] {
+  display: none !important;
+}
+
+.rt-nx .lb {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+.rt-nx .lb i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--k);
+  animation: rtp 1.6s ease-in-out infinite;
+}
+
+@keyframes rtp {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.rt-nx h2 {
+  font: 800 clamp(34px, 6vw, 60px) / 1 "Bricolage Grotesque", Geist, sans-serif;
+  letter-spacing: -0.055em;
+  margin: 12px 0 0;
+  color: var(--onpri);
+}
+
+.rt-nx p {
+  margin-top: 8px;
+  font-size: 16px;
+  opacity: 0.75;
+}
+
+.rt-nx .mt {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.rt-nx .mt span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--onpri) 14%, transparent);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.rt-nx .mt .i {
+  width: 16px;
+  height: 16px;
+}
+
+.rt-nx .tm {
+  font: 800 clamp(44px, 9vw, 92px) / 1 "Geist Mono", ui-monospace, monospace;
+  letter-spacing: -0.07em;
+  font-variant-numeric: tabular-nums;
+  align-self: center;
+}
+
+.rt-nx .tm small {
+  display: block;
+  font: 700 12px Geist, system-ui, sans-serif;
+  text-transform: uppercase;
+  opacity: 0.65;
+  margin-top: 8px;
+  letter-spacing: 0.16em;
+}
+
+/* Action Bar */
+.rt-ab {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.rt-ab .sp {
+  flex: 1;
+}
+
+.rt-b {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  height: 46px;
+  padding: 0 17px;
+  border: 1px solid var(--bd);
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--fg);
+  font: 700 14px Geist, system-ui, sans-serif;
+  cursor: pointer;
+  transition: background 0.12s, opacity 0.12s;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.rt-b:hover {
+  background: var(--sub);
+}
+
+.rt-b .i {
+  width: 17px;
+  height: 17px;
+}
+
+.rt-b.p {
+  background: var(--pri);
+  color: var(--onpri);
+  border-color: var(--pri);
+}
+
+.rt-b.p:hover {
+  opacity: 0.88;
+}
+
+.rt-b[aria-pressed="true"] {
+  background: var(--pri);
+  color: var(--onpri);
+  border-color: var(--pri);
+}
+
+/* View Switcher */
+.rt-vw {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  margin-top: 26px;
+  border-radius: 16px;
+  background: var(--sub);
+}
+
+.rt-vw button {
+  height: 42px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--mut);
+  font: 700 14.5px Geist, system-ui, sans-serif;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.rt-vw button[aria-pressed="true"] {
+  background: var(--pri);
+  color: var(--onpri);
+}
+
+/* Week Grid View */
+.rt-gw {
+  margin-top: 14px;
+  overflow-x: auto;
+  border: 1px solid var(--bd);
+  border-radius: 28px;
+  background: var(--card);
+}
+
+.rt-g {
+  display: grid;
+  grid-template-columns: 118px repeat(7, minmax(138px, 1fr));
+  grid-template-rows: auto;
+  grid-auto-rows: 140px;
+  gap: 6px;
+  padding: 14px;
+  min-width: 1084px;
+}
+
+.rt-dh {
+  padding: 12px 6px;
+  text-align: center;
+  border-radius: 14px;
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--fg);
+}
+
+.rt-dh small {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--mut);
+  font-weight: 600;
+}
+
+.rt-dh.td {
+  background: var(--pri);
+  color: var(--onpri);
+}
+
+.rt-dh.td small {
+  color: inherit;
+  opacity: 0.7;
+}
+
+.rt-tc {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 6px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--fg);
+  height: 100%;
+}
+
+.rt-e {
+  border-radius: 16px;
+  background: var(--sub);
+  height: 100%;
+  min-height: 140px;
+  box-sizing: border-box;
+  border: 1px solid transparent;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.rt-e:hover {
+  background: color-mix(in srgb, var(--fg) 5%, var(--sub));
+}
+
+.rt-e.td {
+  background: color-mix(in srgb, var(--fg) 9%, transparent);
+  border-color: color-mix(in srgb, var(--fg) 14%, transparent);
+}
+
+.rt-cl {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 12px 12px 11px 16px;
+  border-radius: 16px;
+  background: var(--sub);
+  height: 100%;
+  min-height: 140px;
+  box-sizing: border-box;
+  border: 1px solid var(--bd);
+  transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s, background 0.15s;
+}
+
+.rt-cl:hover {
+  border-color: var(--fg);
+  transform: translateY(-1px);
+}
+
+.rt-cl::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 12px;
+  bottom: 12px;
+  width: 4px;
+  border-radius: 0 4px 4px 0;
+  background: var(--k, #2563eb);
+}
+
+.rt-cl b {
+  font: 800 15px "Bricolage Grotesque", Geist, sans-serif;
+  letter-spacing: -0.03em;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  color: var(--fg);
+}
+
+.rt-cl p {
+  font-size: 12px;
+  line-height: 1.3;
+  color: var(--mut);
+  margin: 0;
+}
+
+.rt-cl .f {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  padding-top: 6px;
+  color: var(--fg);
+}
+
+.rt-cl .f span:first-child {
+  color: var(--mut);
+  flex-shrink: 0;
+}
+
+.rt-cl .f span:last-child {
+  color: inherit;
+  white-space: nowrap;
+}
+
+.rt-lab {
+  display: inline-flex;
+  align-items: center;
+  height: 19px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--k, #2563eb) 16%, transparent);
+  color: color-mix(in srgb, var(--k, #2563eb) 70%, var(--fg));
+  font: 800 10px Geist, system-ui, sans-serif;
+  letter-spacing: 0.08em;
+}
+
+/* Week List / Today List View */
+.rt-ls {
+  display: grid;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.rt-dy {
+  display: grid;
+  border: 1px solid var(--bd);
+  border-radius: 26px;
+  background: var(--card);
+  overflow: hidden;
+}
+
+.rt-dy.td {
+  border-color: var(--fg);
+}
+
+.rt-dn {
+  padding: 20px 22px;
+  background: var(--sub);
+}
+
+.rt-dn b {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 800 22px "Bricolage Grotesque", Geist, sans-serif;
+  letter-spacing: -0.04em;
+  color: var(--fg);
+}
+
+.rt-dn small {
+  display: block;
+  margin-top: 6px;
+  color: var(--mut);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.rt-tb {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: var(--pri);
+  color: var(--onpri);
+  font: 800 11px Geist, system-ui, sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.rt-rw {
+  --k: #2563eb;
+  display: grid;
+  gap: 10px;
+  padding: 18px 22px;
+  border-top: 1px solid var(--bd);
+}
+
+.rt-rw:first-of-type {
+  border-top: 0;
+}
+
+.rt-rw>.tm {
+  grid-column: auto;
+  grid-area: auto !important;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--fg);
+}
+
+.rt-rw>.tm .i {
+  width: 16px;
+  height: 16px;
+  color: var(--mut);
+}
+
+.rt-rw>.cs {
+  grid-column: auto;
+  grid-area: auto !important;
+  display: flex !important;
+  gap: 12px;
+}
+
+.rt-rw>.cs i {
+  width: 5px;
+  border-radius: 3px;
+  background: var(--k);
+  flex: none;
+}
+
+.rt-rw>.cs b {
+  display: flex !important;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font: 800 18px "Bricolage Grotesque", Geist, sans-serif !important;
+  letter-spacing: -0.035em;
+  color: var(--fg);
+}
+
+.rt-rw>.cs p {
+  color: var(--mut);
+  font-size: 14.5px;
+  margin-top: 3px;
+  margin-bottom: 0;
+}
+
+.rt-rw>.cs small {
+  display: block;
+  margin-top: 4px;
+  color: var(--mut);
+  font-size: 13px;
+}
+
+.rt-rm {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 13px;
+  border-radius: 11px;
+  background: var(--sub);
+  font-size: 14px;
+  font-weight: 700;
+  width: max-content;
+  color: var(--fg);
+}
+
+.rt-rm .i {
+  width: 16px;
+  height: 16px;
+  color: var(--mut);
+}
+
+.rt-rw.now {
+  background: color-mix(in srgb, var(--fg) 6%, transparent);
+}
+
+/* Empty State */
+.rt-em {
+  text-align: center;
+  padding: 54px 16px;
+  border-radius: 28px;
+  background: var(--sub);
+  color: var(--mut);
+}
+
+.rt-em b {
+  display: block;
+  font: 800 26px "Bricolage Grotesque", Geist, sans-serif;
+  color: var(--fg);
+  letter-spacing: -0.04em;
+  margin-bottom: 6px;
+}
+
+/* Responsive */
+@media (min-width: 700px) {
+  .rt-hd {
+    padding: 36px;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+
+  .rt-hd .full {
+    grid-column: 1 / -1;
+  }
+
+  .rt-meta {
+    display: grid;
+    justify-items: end;
+    gap: 10px;
+  }
+
+  .rt-nx {
+    grid-template-columns: 1fr auto;
+    padding: 34px;
+  }
+
+  .rt-nx .tm {
+    text-align: right;
+  }
+
+  .rt-dy {
+    grid-template-columns: 230px 1fr;
+  }
+
+  .rt-rw {
+    grid-template-columns: 200px 1fr auto;
+    align-items: center;
+    padding: 18px 24px;
+  }
+
+  .rt-rw>.tm {
+    grid-column: 1;
+    grid-area: auto !important;
+  }
+
+  .rt-rw>.cs {
+    grid-column: 2;
+    grid-area: auto !important;
+  }
+
+  .rt-rw>.rt-rm {
+    grid-column: 3;
+    grid-area: auto !important;
+    justify-self: end;
+    margin-left: auto;
+  }
+}
+
+@media (max-width: 699px) {
+  .rt-ab {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  .rt-ab .sp {
+    display: none;
+  }
+
+  .rt-ab .rt-b {
+    justify-content: center;
+    height: 50px;
+    padding: 0 10px;
+    font-size: 13.5px;
+    white-space: nowrap;
+    min-width: 0;
+  }
+
+  .rt-ab #asv,
+  .rt-ab .rt-b-save {
+    grid-column: 1 / -1;
+    order: -1;
+    height: 54px;
+    font-size: 15px;
+  }
+}
+
+@media (min-width: 700px) and (max-width: 1099px) {
+  .rt-ab .sp {
+    flex-basis: 100%;
+    height: 0;
+  }
+
+  .rt-ab #amt,
+  .rt-ab .rt-b-matcher {
+    margin-left: auto;
+  }
+}
+
+@media print {
+
+  header,
+  footer,
+  .rt-ab,
+  .rt-vw,
+  .rt-ts,
+  .tb,
+  nav {
+    display: none !important;
+  }
+
+  .rt-gw {
+    display: none !important;
+  }
+
+  .rt-ls {
+    display: grid !important;
+  }
+
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  .rt-nx {
+    display: none !important;
+  }
+}
+
+/* ==========================================================================
+   Dark Mode Shading & Depth Enhancements for Routine Timetable Boxes
+   Matches user requirements for distinct boxes, elevation, and contrast
+   ========================================================================== */
+
+/* Dark Mode: Week Grid, Class Cards, Day Cards & Rows */
+html.dark .rt-hd,
+.dark .rt-hd,
+:root[data-theme="dark"] .rt-hd {
+  background: #131312;
+  border-color: #282825;
+  box-shadow: 0 4px 20px -4px rgba(0, 0, 0, 0.45);
+}
+
+html.dark .rt-b,
+.dark .rt-b,
+:root[data-theme="dark"] .rt-b {
+  background: #171715;
+  border-color: #2b2b27;
+  color: #f3f3f0;
+}
+
+html.dark .rt-b:hover,
+.dark .rt-b:hover,
+:root[data-theme="dark"] .rt-b:hover {
+  background: #20201d;
+  border-color: #3b3b36;
+}
+
+html.dark .rt-b.p,
+.dark .rt-b.p,
+:root[data-theme="dark"] .rt-b.p {
+  background: #f3f3f0;
+  color: #0e0e0d;
+  border-color: #f3f3f0;
+}
+
+html.dark .rt-vw,
+.dark .rt-vw,
+:root[data-theme="dark"] .rt-vw {
+  background: #171715;
+  border: 1px solid #282825;
+}
+
+/* 1. Week Grid Container */
+html.dark .rt-gw,
+.dark .rt-gw,
+:root[data-theme="dark"] .rt-gw {
+  background: #121211;
+  border-color: #282825;
+  box-shadow: 0 4px 24px -6px rgba(0, 0, 0, 0.55);
+}
+
+/* 2. Grid Day Header */
+html.dark .rt-dh,
+.dark .rt-dh,
+:root[data-theme="dark"] .rt-dh {
+  background: #191917;
+  border: 1px solid #2a2a26;
+  color: #f3f3f0;
+}
+
+html.dark .rt-dh small,
+.dark .rt-dh small,
+:root[data-theme="dark"] .rt-dh small {
+  color: #9b9b95;
+}
+
+html.dark .rt-dh.td,
+.dark .rt-dh.td,
+:root[data-theme="dark"] .rt-dh.td {
+  background: #f3f3f0;
+  color: #0e0e0d;
+  border-color: #f3f3f0;
+  box-shadow: 0 2px 10px rgba(255, 255, 255, 0.15);
+}
+
+html.dark .rt-dh.td small,
+.dark .rt-dh.td small,
+:root[data-theme="dark"] .rt-dh.td small {
+  color: rgba(14, 14, 13, 0.7);
+}
+
+/* 3. Grid Time Slot Column */
+html.dark .rt-tc,
+.dark .rt-tc,
+:root[data-theme="dark"] .rt-tc {
+  color: #a0a09a;
+}
+
+/* 4. Grid Empty Slots (Shaded Box) */
+html.dark .rt-e,
+.dark .rt-e,
+:root[data-theme="dark"] .rt-e {
+  background: #181816;
+  border: 1px solid #262622;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+html.dark .rt-e:hover,
+.dark .rt-e:hover,
+:root[data-theme="dark"] .rt-e:hover {
+  background: #1e1e1b;
+  border-color: #34342f;
+}
+
+html.dark .rt-e.td,
+.dark .rt-e.td,
+:root[data-theme="dark"] .rt-e.td {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* 5. Grid Class Cards (Elevated Shaded Box) */
+html.dark .rt-cl,
+.dark .rt-cl,
+:root[data-theme="dark"] .rt-cl {
+  background: #1d1d1a;
+  border: 1px solid #33332f;
+  box-shadow: 0 4px 14px -3px rgba(0, 0, 0, 0.5), 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+html.dark .rt-cl:hover,
+.dark .rt-cl:hover,
+:root[data-theme="dark"] .rt-cl:hover {
+  background: #242421;
+  border-color: #484844;
+  box-shadow: 0 6px 20px -3px rgba(0, 0, 0, 0.65);
+  transform: translateY(-1px);
+}
+
+html.dark .rt-cl b,
+.dark .rt-cl b,
+:root[data-theme="dark"] .rt-cl b {
+  color: #f3f3f0;
+}
+
+html.dark .rt-cl p,
+.dark .rt-cl p,
+:root[data-theme="dark"] .rt-cl p {
+  color: #a2a29b;
+}
+
+html.dark .rt-cl .f,
+.dark .rt-cl .f,
+:root[data-theme="dark"] .rt-cl .f {
+  color: #f3f3f0;
+}
+
+html.dark .rt-cl .f span:first-child,
+.dark .rt-cl .f span:first-child,
+:root[data-theme="dark"] .rt-cl .f span:first-child {
+  color: #9b9b95;
+}
+
+html.dark .rt-cl .f span:last-child,
+.dark .rt-cl .f span:last-child,
+:root[data-theme="dark"] .rt-cl .f span:last-child {
+  color: #f3f3f0;
+  background: transparent;
+  border: none;
+  padding: 0;
+  border-radius: 0;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* 6. Week List / Today Day Card */
+html.dark .rt-dy,
+.dark .rt-dy,
+:root[data-theme="dark"] .rt-dy {
+  background: #141413;
+  border: 1px solid #282825;
+  box-shadow: 0 4px 18px -4px rgba(0, 0, 0, 0.5);
+}
+
+html.dark .rt-dy.td,
+.dark .rt-dy.td,
+:root[data-theme="dark"] .rt-dy.td {
+  border-color: #585852;
+  box-shadow: 0 6px 24px -4px rgba(0, 0, 0, 0.65), 0 0 0 1px #585852;
+}
+
+/* 7. Day Header Sidebar (Left Column) */
+html.dark .rt-dn,
+.dark .rt-dn,
+:root[data-theme="dark"] .rt-dn {
+  background: #191917;
+  border-right: 1px solid #272724;
+}
+
+@media (max-width: 699px) {
+
+  html.dark .rt-dn,
+  .dark .rt-dn,
+  :root[data-theme="dark"] .rt-dn {
+    border-right: 0;
+    border-bottom: 1px solid #272724;
+  }
+}
+
+html.dark .rt-dn b,
+.dark .rt-dn b,
+:root[data-theme="dark"] .rt-dn b {
+  color: #f3f3f0;
+}
+
+html.dark .rt-dn small,
+.dark .rt-dn small,
+:root[data-theme="dark"] .rt-dn small {
+  color: #9b9b95;
+}
+
+html.dark .rt-tb,
+.dark .rt-tb,
+:root[data-theme="dark"] .rt-tb {
+  background: #f3f3f0;
+  color: #0e0e0d;
+}
+
+/* 8. Class Rows */
+html.dark .rt-rw,
+.dark .rt-rw,
+:root[data-theme="dark"] .rt-rw {
+  border-top-color: #242421;
+}
+
+html.dark .rt-rw:hover,
+.dark .rt-rw:hover,
+:root[data-theme="dark"] .rt-rw:hover {
+  background: rgba(255, 255, 255, 0.025);
+}
+
+html.dark .rt-rw.now,
+.dark .rt-rw.now,
+:root[data-theme="dark"] .rt-rw.now {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+html.dark .rt-rw>.tm,
+.dark .rt-rw>.tm,
+:root[data-theme="dark"] .rt-rw>.tm {
+  color: #e4e4e0;
+}
+
+html.dark .rt-rw>.tm .i,
+.dark .rt-rw>.tm .i,
+:root[data-theme="dark"] .rt-rw>.tm .i {
+  color: #9b9b95;
+}
+
+html.dark .rt-rw>.cs b,
+.dark .rt-rw>.cs b,
+:root[data-theme="dark"] .rt-rw>.cs b {
+  color: #f3f3f0;
+}
+
+html.dark .rt-rw>.cs p,
+.dark .rt-rw>.cs p,
+:root[data-theme="dark"] .rt-rw>.cs p {
+  color: #a2a29b;
+}
+
+html.dark .rt-rw>.cs small,
+.dark .rt-rw>.cs small,
+:root[data-theme="dark"] .rt-rw>.cs small {
+  color: #7e7e78;
+}
+
+/* 9. Room Pill */
+html.dark .rt-rm,
+.dark .rt-rm,
+:root[data-theme="dark"] .rt-rm {
+  background: #1e1e1b;
+  border: 1px solid #33332f;
+  color: #f3f3f0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+html.dark .rt-rm .i,
+.dark .rt-rm .i,
+:root[data-theme="dark"] .rt-rm .i {
+  color: #9b9b95;
+}
+
+/* 10. Lab Badge */
+html.dark .rt-lab,
+.dark .rt-lab,
+:root[data-theme="dark"] .rt-lab {
+  background: rgba(59, 130, 246, 0.2);
+  color: #93c5fd;
+  border: 1px solid rgba(59, 130, 246, 0.35);
+}
+
+/* Also support media query when no explicit theme class is placed on html */
+@media (prefers-color-scheme: dark) {
+  html:not(.light) .rt-hd {
+    background: #131312;
+    border-color: #282825;
+    box-shadow: 0 4px 20px -4px rgba(0, 0, 0, 0.45);
+  }
+
+  html:not(.light) .rt-b {
+    background: #171715;
+    border-color: #2b2b27;
+    color: #f3f3f0;
+  }
+
+  html:not(.light) .rt-b:hover {
+    background: #20201d;
+    border-color: #3b3b36;
+  }
+
+  html:not(.light) .rt-b.p {
+    background: #f3f3f0;
+    color: #0e0e0d;
+    border-color: #f3f3f0;
+  }
+
+  html:not(.light) .rt-vw {
+    background: #171715;
+    border: 1px solid #282825;
+  }
+
+  html:not(.light) .rt-gw {
+    background: #121211;
+    border-color: #282825;
+    box-shadow: 0 4px 24px -6px rgba(0, 0, 0, 0.55);
+  }
+
+  html:not(.light) .rt-dh {
+    background: #191917;
+    border: 1px solid #2a2a26;
+    color: #f3f3f0;
+  }
+
+  html:not(.light) .rt-dh small {
+    color: #9b9b95;
+  }
+
+  html:not(.light) .rt-dh.td {
+    background: #f3f3f0;
+    color: #0e0e0d;
+    border-color: #f3f3f0;
+    box-shadow: 0 2px 10px rgba(255, 255, 255, 0.15);
+  }
+
+  html:not(.light) .rt-dh.td small {
+    color: rgba(14, 14, 13, 0.7);
+  }
+
+  html:not(.light) .rt-tc {
+    color: #a0a09a;
+  }
+
+  html:not(.light) .rt-e {
+    background: #181816;
+    border: 1px solid #262622;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.2);
+  }
+
+  html:not(.light) .rt-e:hover {
+    background: #1e1e1b;
+    border-color: #34342f;
+  }
+
+  html:not(.light) .rt-e.td {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+
+  html:not(.light) .rt-cl {
+    background: #1d1d1a;
+    border: 1px solid #33332f;
+    box-shadow: 0 4px 14px -3px rgba(0, 0, 0, 0.5), 0 1px 3px rgba(0, 0, 0, 0.3);
+  }
+
+  html:not(.light) .rt-cl:hover {
+    background: #242421;
+    border-color: #484844;
+    box-shadow: 0 6px 20px -3px rgba(0, 0, 0, 0.65);
+    transform: translateY(-1px);
+  }
+
+  html:not(.light) .rt-cl b {
+    color: #f3f3f0;
+  }
+
+  html:not(.light) .rt-cl p {
+    color: #a2a29b;
+  }
+
+  html:not(.light) .rt-cl .f {
+    color: #f3f3f0;
+  }
+
+  html:not(.light) .rt-cl .f span:first-child {
+    color: #9b9b95;
+  }
+
+  html:not(.light) .rt-cl .f span:last-child {
+    color: #f3f3f0;
+    background: transparent;
+    border: none;
+    padding: 0;
+    border-radius: 0;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  html:not(.light) .rt-dy {
+    background: #141413;
+    border: 1px solid #282825;
+    box-shadow: 0 4px 18px -4px rgba(0, 0, 0, 0.5);
+  }
+
+  html:not(.light) .rt-dy.td {
+    border-color: #585852;
+    box-shadow: 0 6px 24px -4px rgba(0, 0, 0, 0.65), 0 0 0 1px #585852;
+  }
+
+  html:not(.light) .rt-dn {
+    background: #191917;
+    border-right: 1px solid #272724;
+  }
+
+  html:not(.light) .rt-rw {
+    border-top-color: #242421;
+  }
+
+  html:not(.light) .rt-rw:hover {
+    background: rgba(255, 255, 255, 0.025);
+  }
+
+  html:not(.light) .rt-rw.now {
+    background: rgba(255, 255, 255, 0.06);
+  }
+
+  html:not(.light) .rt-rw>.tm {
+    color: #e4e4e0;
+  }
+
+  html:not(.light) .rt-rw>.tm .i {
+    color: #9b9b95;
+  }
+
+  html:not(.light) .rt-rw>.cs b {
+    color: #f3f3f0;
+  }
+
+  html:not(.light) .rt-rw>.cs p {
+    color: #a2a29b;
+  }
+
+  html:not(.light) .rt-rw>.cs small {
+    color: #7e7e78;
+  }
+
+  html:not(.light) .rt-rm {
+    background: #1e1e1b;
+    border: 1px solid #33332f;
+    color: #f3f3f0;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  }
+
+  html:not(.light) .rt-rm .i {
+    color: #9b9b95;
+  }
+
+  html:not(.light) .rt-lab {
+    background: rgba(59, 130, 246, 0.2);
+    color: #93c5fd;
+    border: 1px solid rgba(59, 130, 246, 0.35);
+  }
+}

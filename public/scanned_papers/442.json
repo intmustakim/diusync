@@ -1,0 +1,257 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Fall 2024",
+    "courseCode": "SE131",
+    "courseTitle": "Data Structure",
+    "sectionsAndTeachers": "Level: 2, Term: 1, Sections & Teachers: A, B, C, D, E, F, G, H, I, J, K, L, M, N. Instructor: AB, DMA, MSP, FRR, AAM, MJ, AAS, SAM",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "A library has a book management system where books are organized in a database based on the year they were published. To optimize search operations, they decide to sort the books in a Binary Search Tree (BST), using the publication year as the key (elements). Below is the list of books along with their publication years: A Study in Scarlet(1887) (Root), The Warden(1855), Moondyne(1879), Laughter in the Dark(1932), White Oleander(1999), Himur Moddho Dupur(2009), Clarissa(1747), War and Peace(1867), Shesher Kabita(1929)",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO-4, Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Sketch the BST. Show the difference between a Binary Tree and a Binary Search Tree?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-4, Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "The admin of the system wants to see the books in sorted manner. We have pre order, in-order, post-order method for the traversing. Examine which traversal should they deploy, and show the output?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-4, Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "In November, a new book named Kuhelika(1931) was added, Show the BST to reflect this addition. In December, A Study in Scarlet(1887) was sold out. Show the BST again to reflect this removal.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-4, Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Suppose you have this scenario, Moon wants to travel to Cox Bazar. For that reason, she started the journey in these directions with the following weight. At First, she started her journey from her Home to Bus Stand which cost 50 TK. Then, 'Bus Stand' to 'Comilla' cost 200 TK. After that, 'Comilla' to 'Feni' cost 220 TK. Then, 'Feni' to 'Chattrogram' which cost 250 TK. Finally, 'Chattrogram' to 'Cox Bazar' cost 350 TK. On the other hand, Moon can directly travel from 'Bus Stand' to 'Chattrogram' which costs 550 TK and from 'Home' to 'Feni' which costs 400 TK. After finishing her trip, she decided to come back with these directions from 'Cox Bazar' to 'Chattrogram' which cost 300 TK. Then, 'Chattrogram' to 'Home' which cost 600 TK. On the other hand, she can come back from 'Cox Bazar' to 'Comilla' which costs 700 TK then 'Comilla' to 'Home' which costs 220 TK. Besides that, she can directly come back to home from 'Cox Bazar' to 'Home' via a private car which costs 5000 TK.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO-4, Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Draw the Directed graph by mentioning its types.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-4, Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Show the Adjacency Matrix representation of the graph which you have just drawn in the previous question.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-4, Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Show the Adjacency List representation of the graph which you have just drawn in the first question.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-4, Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "d",
+          "text": "Illustrate the BSF Traversal 'Bus Stand' to 'Feni'.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-4, Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Consider this as an Empty Queue, initially Front and Rear values set to be as \"-1\".",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO-3, Level-3",
+          "hasFigure": true,
+          "figureDescription": "Circular queue diagram"
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Sketch the Queue after Enquiring the elements S, H, A, H, R, I, A and R. Show the front and rear values accordingly.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CLO-3, Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Now illustrate the Queue after performing a delete operation for three elements. Update the front and rear values accordingly.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CLO-3, Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "Show the front and rear values after inserting M, G, O and N to the queue.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CLO-3, Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "d",
+          "text": "Demonstrate the final state of the Queue after a delete operation for four elements. Update the front and rear values accordingly.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CLO-3, Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "e",
+          "text": "Illustrate a Priority Queue and a Double-Ended Queue with relevant examples.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-3, Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "f",
+          "text": "Simulate the basic part of the C program that demonstrates the Queue operations step by step, including Insert, Delete, along with handling Overflow and Underflow situation.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-3, Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "You are developing a memory management system for a real-time multiplayer gaming platform. The system needs to efficiently manage a dynamic list of player Names connected to a game server. The Player Names are: Alice, Bob, Charli, David. The memory cells available for storing scores are: 3001, 3002, 3003, 3004, 3005",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO-3, Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Construct a double-way linked list using the available memory cells and store data elements in the list following the above instructions, and sketch the available linked lists.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-3, Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "After constructing the double-way linked list, as done in question 'a', insert \"Tina\" as the 1st element and \"Mina\" as the 3rd element and \"Rina\" as the last element of the list, and sketch the resulting linked list.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-3, Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "c",
+          "text": "After constructing the double-way linked list, as done in question 'b', delete \"Bob\" from the linked list, Sketch the resulting linked list.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CLO-3, Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "d",
+          "text": "Construct a circular linked list with sentinel value using the available memory cells and store data elements in the list following the above instructions, and sketch the available linked lists.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CLO-3, Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "e",
+          "text": "After constructing a circular linked list with sentinel value in the question number \"d\", insert \"Woe\" as the last element. Sketch the resulting linked list.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CLO-3, Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "f",
+          "text": "Construct a circular linked list with flags using the available memory cells and store data elements in the list following the above instructions, and sketch the available linked lists.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CLO-3, Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Midterm Examination, Fall – 2026",
+    "courseCode": "0541-131",
+    "courseTitle": "Coordinate Geometry and Vector Analysis",
+    "sectionsAndTeachers": "Section: A, B; Level-Term: L1-T3; Teacher's Initial: IJM",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": "*** Answer all the following questions sequentially.",
+    "instructions": "[The second right most column indicates the course outcomes (COs) with respective Bloom's level and the right most column indicates the allocated marks.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1.",
+          "subNum": "a",
+          "text": "Describe the relation between 3-D system.",
+          "displayMath": null,
+          "marks": "02",
+          "clo": "CO-1 (C2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1.",
+          "subNum": "b",
+          "text": "Convert the following cylindrical coordinates $(4\\sqrt{3}, 45^\\circ, 60^\\circ)$ into rectangular coordinates.",
+          "displayMath": null,
+          "marks": "02",
+          "clo": "CO-1 (C2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2.",
+          "subNum": "a",
+          "text": "Explain homogeneous equation and Demonstrate the equation of the bisectors of an angle produced by the pair of straight line represented by the equation $8x^2 - 42xy - 11y^2 = 0$ at origin.",
+          "displayMath": null,
+          "marks": "03",
+          "clo": "CO-1 (C2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2.",
+          "subNum": "b",
+          "text": "Interpret the equation to the standard form",
+          "displayMath": "32x^2 + 52xy - 7y^2 - 64x - 52y - 148 = 0",
+          "marks": "05",
+          "clo": "CO-1 (C3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3.",
+          "subNum": "a",
+          "text": "Remove the first degree term in $2x^2 + 5y^2 - 12x + 10y - 7 = 0$.",
+          "displayMath": null,
+          "marks": "03",
+          "clo": "CO-1 (C2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3.",
+          "subNum": "b",
+          "text": "Determine the equation of the Parabola $x^2 - 2xy + y^2 + 2x - 4y + 3 = 0$ after rotating of axes through $45^\\circ$.",
+          "displayMath": null,
+          "marks": "03",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4.",
+          "subNum": "a",
+          "text": "Interpret the equation of the plane passing through the lines of intersection of the plane $2x - y = 0$ and $3z - y = 0$ and perpendicular to the plane $4x + 5y - 3z + 1 = 0$.",
+          "displayMath": null,
+          "marks": "03",
+          "clo": "CO-1 (C2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4.",
+          "subNum": "b",
+          "text": "Illustrate the equation of the plane which is parallel to the plane $4x-4y+7z-3=0$ and distance 4 units from the points $(3, 1, -2)$.",
+          "displayMath": null,
+          "marks": "04",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

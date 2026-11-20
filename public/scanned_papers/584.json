@@ -1,0 +1,77 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computing and Information System (CIS)",
+    "examTitle": "Final Exam, Spring-2024",
+    "courseCode": "CIS 133",
+    "courseTitle": "Website Development Essential",
+    "sectionsAndTeachers": "Batch 19: Section A",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "You need to answer all of the following question",
+    "instructions": "(The figure of the right margin indicates the marks)"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Construct the following form by using HTML and CSS.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO3",
+          "hasFigure": true,
+          "figureDescription": "Registration form with fields for personal information, email, password, gender, address, and a sign-up button."
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Build the following output using HTML text formatting markup. The formula of water is H$_{2}$O, and the formula of alcohol is C$_{2}$H$_{5}$OH. E = mc$^{2}$, where E — kinetic energy, m — mass, c — the speed of light. She likes <del>violets</del> snowdrops. WWF's goal is to: \"Build a future where people live in harmony with nature.\"",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Demonstrate the different types of ways to link CSS files into HTML with necessary code example.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Design the following output using the CSS position property.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Visual representation of text with position property applied: 'This heading is moved left according to its normal position' and 'This heading is moved right according to its normal position'."
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "b",
+          "subNum": null,
+          "text": "Show the following output using HTML text formatting markup. i. My favorite book is \"The Great Gatsby\" by F. Scott Fitzgerald. ii. The copyright notice appears as &copy; 2025 All rights reserved. iii. He said he would arrive at <del>10PM</del> 9 PM instead. iv. <b>Warning:</b> Do not turn off the system during the update. <i>I really love learning web development!</i> v. The chemical formula of an Acid is H$_{2}$SO$_{4}$. Albert Einstein's famous equation is E = mc$^{2}$.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Textile Engineering",
+    "examTitle": "Final Examination; Spring-2026",
+    "courseCode": "0223-221",
+    "courseTitle": "Art of Living and Engineering Ethics",
+    "sectionsAndTeachers": "Level & Term: L2T3, Section: F1, F2, F3, Course Teacher: Maksuda Akter Rubi (MAR), Assistant Professor, Taofir Ibne Tas Shuvo (TS), Lecturer",
+    "time": "2 hours",
+    "marks": "40",
+    "answerAll": "Answer all the questions sequentially:",
+    "instructions": "Form Number: OBE/TE/Spring-2026"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Amina is a business student who often faces challenges when presented with complex problems. She notices that her classmates quickly analyze situations, but she feels unsure how to approach decision-making logically. Demonstrate Critical Thinking, Problem Solving and steps to develop critical thinking and problem solving skills.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3, PO-1, CL-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Demonstrate emotional intelligence and state how to apply emotional intelligence during collaboration.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3, PO-1, CL-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Daniel recently launched his own online clothing brand, and he knows that how he presents himself online influences potential customers. He wonders how his digital image could impact trust and sales. Investigate why impression management matters and how to practice effective impression management.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CLO-3, PO-1, CL-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Liam, a mid-level marketing professional, often feels overwhelmed by his long to-do list. Despite working long hours, he realizes he never saves enough and struggles to stay organized. Discuss some strategies for effective time management and essential financial habits for wealth management.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CLO-5, PO-1, CL-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Sana is a recent graduate who is about to attend a highly competitive interview at a tech company. As she prepares, she also thinks about the growing role of AI in hiring decisions and its ethical implications. Explain how to structure you answer during a job interview and ethical challenges of AI in this era.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CLO-5, PO-1, CL-2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

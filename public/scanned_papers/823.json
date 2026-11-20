@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Midterm Examination Spring 2026",
+    "courseCode": "0517-2103",
+    "courseTitle": "Cytology",
+    "sectionsAndTeachers": "Level and Term: L-2, T-1, Section: 251 (A+B), Course Teacher Initials: DSR",
+    "time": "1 Hour 30 Minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Outline the historical development of cell theory, mentioning the key contributions of Robert Hooke, Matthias Schleiden, Theodor Schwann, and Rudolf Virchow.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO1, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Identify and list the cellular organelles common to all cells, including both prokaryotic and eukaryotic cells.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO1, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Describe the structure and function of ribosomes.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO1, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Explain the structure and functions of the endoplasmic reticulum (ER) and support your answer with a properly labeled diagram.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO3, PLO1, C2",
+          "hasFigure": true,
+          "figureDescription": "properly labeled diagram"
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "List five diseases caused by chromosomal abnormalities with causes.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO3, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "The Golgi apparatus is often referred to as the \"traffic police\" of the cell. Analyze why the Golgi apparatus is given this title and explain how its structure supports its functional role in intracellular transport.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO1, PLO1, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "A patient is diagnosed with a chromosomal abnormality involving either a deletion, duplication, or translocation. Evaluate which of these structural chromosomal mutations is most likely to produce severe phenotypic consequences and justify your answer with appropriate genetic reasoning.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO2, PLO1, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Define karyogram and chromosome banding. Briefly state their importance in cytogenetics.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO4, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Construct a label diagram of DNA and RNA molecules.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO3, PLO1, C6",
+          "hasFigure": true,
+          "figureDescription": "label diagram of DNA and RNA molecules"
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Clearly indicate the structural differences, and bonding patterns of nucleic acids.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO1, PLO1, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

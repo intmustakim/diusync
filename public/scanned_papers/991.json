@@ -1,0 +1,92 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Spring 2026",
+    "courseCode": "SE222",
+    "courseTitle": "Computer Architecture",
+    "sectionsAndTeachers": "Sections & Teachers: 44A to 44K (AS, HKN, HT, AJE)",
+    "time": "1 Hour 30 Mins",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "A 2 GHz processor was used to execute on a program with the following instruction mix and clock cycle counts: Compute the effective CPI, MIPS rate and Execution Time for this program.",
+          "displayMath": "\\begin{array}{|c|c|c|} \\hline \\text{Instruction Type} & \\text{Frequency} & \\text{CPI} \\\\ \\hline \\text{Integer ALU operation} & 10\\% & 1 \\\\ \\hline \\text{Floating point Operation} & 40\\% & 7 \\\\ \\hline \\text{Loads & Stores} & 30\\% & 5 \\\\ \\hline \\text{Branches} & 20\\% & 3 \\\\ \\hline \\end{array}",
+          "marks": "5",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Explain Moore's Law and its significance for processor performance. Then, using the exponential growth model, calculate how many transistors a processor will have after 8 years if it initially contains 2 million transistors and the doubling time is 2 years.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Clarify the fetch and execute instruction of GP processor along with diagram.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "Suppose that a task makes extensive use of floating-point operations, with 45% of the time is consumed by floating-point operations. With a new hardware design, the floating-point module is speedup by a factor of 12. Compute the speedup using Amdahl's Law.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Explain the execution steps of Hypothetical Processor for the given scenario. Here memory contents are represented in hexadecimal. 0011---Load AC from Memory, 0110---Subtract AC from Memory, 0100---Store AC to Memory Location, 0111---Multiply AC to memory.",
+          "displayMath": "\\begin{array}{|c|c|} \\hline \\text{Memory} & \\text{CPU Register} \\\\ \\hline 101 & 3606 & 101 & \\text{PC} \\\\ \\hline 102 & 6607 & & \\text{AC} \\\\ \\hline 103 & 7608 & & \\text{IR} \\\\ \\hline 104 & 4609 & \\\\ \\hline \\end{array} \\quad \\begin{array}{|c|c|} \\hline 606 & 000A \\\\ \\hline 607 & 0005 \\\\ \\hline 608 & 000C \\\\ \\hline 609 & 0000 \\\\ \\hline \\end{array}",
+          "marks": "4",
+          "clo": "CLO-2 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Explain the concept of an interrupt handler in a computer system. Describe the steps that occur from the moment an interrupt is generated until the CPU resumes the interrupted program.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Demonstrate the cache read operational diagram of computer system.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

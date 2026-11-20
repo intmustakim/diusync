@@ -34,11 +34,17 @@ export function NotificationsDrawer({ isOpen, onClose }: NotificationsDrawerProp
       document.body.style.overflow = "hidden";
       // Listen to notice views
       const viewsRef = ref(db, "noticeViews");
-      const unsub = onValue(viewsRef, (snapshot) => {
-        if (snapshot.exists()) {
-          setFirebaseViews(snapshot.val());
+      const unsub = onValue(
+        viewsRef,
+        (snapshot) => {
+          if (snapshot.exists()) {
+            setFirebaseViews(snapshot.val());
+          }
+        },
+        (err) => {
+          console.warn("Notice views listener error:", err);
         }
-      });
+      );
       return () => {
         unsub();
         document.body.style.overflow = "unset";
@@ -161,13 +167,13 @@ export function NotificationsDrawer({ isOpen, onClose }: NotificationsDrawerProp
           />
 
           {/* Positioning Container */}
-          <div className="fixed inset-0 z-[101] flex flex-col items-center justify-end md:justify-center pointer-events-none p-0 md:p-6">
+          <div className="fixed inset-0 z-[101] flex flex-col items-center justify-center pointer-events-none p-3 sm:p-6">
             <motion.div
-              initial={{ y: "100%", opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              exit={{ y: "100%", opacity: 0 }}
-              transition={{ type: "spring", damping: 25, stiffness: 200 }}
-              className="pointer-events-auto relative flex w-full h-full md:h-auto md:max-h-[85vh] md:max-w-xl flex-col bg-background text-foreground md:border border-border shadow-2xl md:rounded-[28px] overflow-hidden"
+              initial={{ scale: 0.95, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.95, opacity: 0 }}
+              transition={{ type: "spring", damping: 25, stiffness: 220 }}
+              className="pointer-events-auto relative flex w-full h-auto max-h-[90vh] sm:max-h-[85vh] max-w-xl flex-col bg-background text-foreground border border-border shadow-2xl rounded-[24px] overflow-hidden"
             >
               {/* Detail View */}
               <AnimatePresence>

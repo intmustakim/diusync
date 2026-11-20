@@ -1,0 +1,197 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Examination, Summer 2026",
+    "courseCode": "CSE431",
+    "courseTitle": "Machine Learning",
+    "sectionsAndTeachers": "Level: 4 Term: 2 Batch: 64",
+    "time": "02:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "A machine learning model classifies ECG signals into three classes: N (Normal), A (Arrhythmia), and M (Myocardial Infarction). The test dataset is imbalanced, where most samples belong to the Normal class. The test results are:\n$Y = [N, N, N, N, N, A, A, M, M]$\n$\\hat{Y} = [N, N, N, A, N, N, N, A, N, M]$\nTo improve the ECG classification model, three different models were trained. Three models produced the following performance:",
+          "displayMath": "\\begin{array}{|c|c|c|c|} \\hline \\text{Model} & \\text{Train} & \\text{Validation} & \\text{AUC} \\\\ \\hline A & 99\\% & 81\\% & 0.74 \\\\ \\hline B & 91\\% & 89\\% & 0.92 \\\\ \\hline C & 76\\% & 74\\% & 0.69 \\\\ \\hline \\end{array}",
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Construct the confusion matrix.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Evaluate the performance of the Myocardial Infarction (M) class using the given test results by calculating the Accuracy, Precision, Recall, and F1-score, and identifying the evaluation metric(s) that should be prioritized for this ECG classification problem.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Evaluate the performance of the three models in terms of underfitting, overfitting, generalization, bias-variance trade-off, AUC, model performance, and an appropriate validation technique before deployment.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Analyze the robot's behavior based on the given reward function.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Based on the concept of an optimal policy, explain what policy the robot should learn to maximize cumulative reward. Justify your answer.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "A smart healthcare company is developing two AI-based systems. The first system continuously monitors a patient's heart rate, body temperature, blood pressure, and oxygen saturation over several days to estimate the patient's hidden health condition, which cannot be observed directly. The system analyzes the sequence of observations to determine whether the patient is in a Healthy, Mild Illness, or Critical state.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Identify the most appropriate technique for determining the hidden health condition.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Explain the role of the input layer, hidden layer, and output layer in developing the heart disease prediction system.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "A city transportation authority wants to identify traffic accident hotspot regions from historical accident locations. The analysts prefer a clustering approach that groups densely populated regions, automatically identifies isolated locations as outliers, and does not require the number of clusters to be specified in advance.\nThe accident locations are:\n$A(1,1), B(1,2), C(2,1), D(8,8), E(8,9)$\nThe clustering parameters are $\\epsilon = 1.5$ and $\\text{MinPts} = 3$. A new accident location is recorded at $P(9,9)$.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Classify each point as a core point, border point, or noise point by applying the most appropriate clustering algorithm for the above scenario.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Using the identified clustering technique, determine the clusters formed and whether the new point $P(9,9)$ belongs to an existing cluster or remains as noise.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "An e-commerce company wants to classify new customers into two loyalty groups: Premium (P) and Regular (R), based on purchasing behavior. Consider the customer data have already been standardized.",
+          "displayMath": "\\begin{array}{|c|c|c|c|c|c|} \\hline \\text{Customer} & \\text{Purchase} & \\text{Average} & \\text{Website Visit} & \\text{Product Reviews} & \\text{Class} \\\\ & \\text{Frequency } (X_1) & \\text{Spending } (X_2) & \\text{Time } (X_3) & (X_4) & \\\\ \\hline C_1 & 3 & 2 & 1 & 2 & P \\\\ \\hline C_2 & 2 & 3 & 2 & 1 & P \\\\ \\hline C_3 & 1 & 2 & 3 & 2 & P \\\\ \\hline C_4 & -2 & -1 & -2 & -3 & R \\\\ \\hline C_5 & -3 & -2 & -1 & -2 & R \\\\ \\hline \\end{array}",
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "A new customer has the feature vector: $X_{new} = [2, 1, 2, 1]$\nAfter applying PCA, the following eigenvalues are obtained:\n$\\lambda_1 = 2.6, \\lambda_2 = 1.1, \\lambda_3 = 0.2, \\lambda_4 = 0.1$\nThe feature vector matrix for the first two principal components is:\n$W = \\begin{bmatrix} 0.65 & 0.43 \\\\ 0.43 & -0.65 \\\\ 0.54 & 0.32 \\\\ 0.32 & -0.54 \\end{bmatrix}$",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Determine the minimum number of principal components required to preserve at least 90% of the total variance using the necessary calculations.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Calculate the PCA-transformed coordinates (PC_1, PC_2) for each training customer and the new customer using the given feature vector matrix.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "c",
+          "text": "Predict the class of the new customer using k-Nearest Neighbors (k = 3) based on the Euclidean distances between its transformed coordinates and those of each training customer.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

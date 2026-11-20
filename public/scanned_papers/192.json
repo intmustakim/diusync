@@ -1,0 +1,52 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Midterm Examination",
+    "courseCode": "Data Communication",
+    "courseTitle": "Data Communication",
+    "sectionsAndTeachers": "Shared by Md. Ferdous Foysal Hridoy",
+    "time": "N/A",
+    "marks": "N/A",
+    "answerAll": "N/A",
+    "instructions": "N/A"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "We need to send $265$ kbps over a noiseless channel with a bandwidth of $20$ kHz. How many signal levels do we need?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "A signal with $200$ milliwatts power passes through $10$ devices, each with an average noise of $2$ microwatts. What is the SNR? What is the SNR in dB?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "What is the total delay (latency) for a frame of size $5$ million bits that is being sent on a link with $10$ routers each having a queuing time of $2$ $\\mu$s and a processing time of $1$ $\\mu$s? The length of the link is $2000$ Km. The speed of light inside the link is $2 \\times 10^8$ m/s. The link has a bandwidth of $5$ Mbps.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

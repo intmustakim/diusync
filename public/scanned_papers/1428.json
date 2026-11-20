@@ -1,0 +1,97 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Final Examination, Fall - 2025",
+    "courseCode": "0531-111",
+    "courseTitle": "Chemistry",
+    "sectionsAndTeachers": "Section: A, B, C, D, E, F, G, H | Level-Term: L1-T1 | Teacher's Initial: AAA, SRA",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer Any 5 Questions, you must maintain the order while answering",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1.",
+          "subNum": null,
+          "text": "Define Exothermic & Endothermic reactions with example. Describe the effect of changing temperature and pressure at equilibrium for the following reaction.",
+          "displayMath": "N_2 + 3 H_2 \\rightleftharpoons 2 NH_3 \\quad \\Delta H = -98 \\text{ KJ}",
+          "marks": "2+6",
+          "clo": "CO-1, C(1)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2.",
+          "subNum": null,
+          "text": "What is the difference between Molarity & Molality? What is the mole fraction of HCl in a solution of Hydrochloric acid in water containing 12% HCl by weight? Determine the pH of a buffer composed of 0.1M acetic acid (CH_3COOH) and 0.6M acetate (CH_3COO-) knowing that the acid dissociation constant Ka is 1.8 x 10^{-5}.",
+          "displayMath": null,
+          "marks": "2+2+4",
+          "clo": "CO-1, C(1)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3.",
+          "subNum": null,
+          "text": "Differentiate between Homogeneous Mixture & Heterogeneous Mixture. Calculate the molality of a solution prepared by dissolving 10g of Toluene (C_6H_5CH_3) in 250g of Benzene (C_6H_6). Calculate the mass percentage of glucose in a solution prepared by dissolving 10g of glucose into 100g of water.",
+          "displayMath": null,
+          "marks": "3+3+2",
+          "clo": "CO-2, C(2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4.",
+          "subNum": null,
+          "text": "What are Acids and Bases according to Arhenius theory? Write down its limitations. Determine the pH and pOH for the following entities. 0.5% H_2SO_4, 0.2% CH_3COOH. Describe why Ca(OH)_2 is weaker base than KOH.",
+          "displayMath": null,
+          "marks": "3+3+2",
+          "clo": "CO-2, C(1)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q5.",
+          "subNum": null,
+          "text": "Establish the relation between Kp & Kc with the help of the law of mass action. Some nitrogen and hydrogen gases are pumped into an empty five-litre glass bulb at 500°C. When equilibrium is established, 3.00 moles of N_2, 2.10 moles of H_2 and 0.298 mole of NH_3 are found to be present.",
+          "displayMath": null,
+          "marks": "4+4",
+          "clo": "CO-3, C(4)",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "Q5 (cont.)",
+          "subNum": null,
+          "text": "Estimate the value of Kc for the reaction.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q6.",
+          "subNum": null,
+          "text": "Explain hydrocarbons with examples. Illustrate the preparation of toluene by Friedel- Craft alkylation. Illustrate the mechanism of S_N1 reaction.",
+          "displayMath": null,
+          "marks": "1+3+4",
+          "clo": "CO-3, C(4)",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

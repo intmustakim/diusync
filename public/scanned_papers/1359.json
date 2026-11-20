@@ -1,0 +1,147 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Examination, Spring 2026",
+    "courseCode": "328",
+    "courseTitle": "Introduction to Data Science",
+    "sectionsAndTeachers": "Level: 3 Term: 3 Batch: 65",
+    "time": "02:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Discuss one preprocessing technique to handle any identified issue (e.g., outlier, scaling, skewness). Justify your choice.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Describe appropriate visualization techniques to understand:\n• The relationship between Age and Salary\n• The distribution of Salary\n• The relationship between Department and Projects\n• Device usage\nFor each selected visualization:\n1. Name the visualization technique\n2. Justify why it is appropriate",
+          "displayMath": null,
+          "marks": "8",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "3. Describe one meaningful pattern, trend, or insight that can be observed from the above dataset.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Dataset table containing columns: Employee, Age, Salary, Department, Projects, Device"
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "As a friend of Noman, which technique would you suggest him to apply to complete his task? Illustrate pros and cons of the technique.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Apply the technique visually and show how the updated dataset looks like?",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Arman was asked to keep the age attribute in the range of 1 to 7. Apply appropriate method to convert the data for Employee A and D mentioning the name of the method chosen by you.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Interpret whether predicting Salary from Age and Projects is a classification or regression task, with justification. Illustrate the dependent and independent variables for this prediction task.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "The company defines a new categorical variable based on Salary:\nSalary > 50,000 → High Salary (1)\nSalary ≤ 50,000 → Low Salary (0)\nInterpret the new column named Class and update the dataset accordingly.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "A new employee F has the attributes, Age = 30 and Projects = 4. Apply K-Nearest Neighbors (K = 3) to predict whether Employee F belongs to the High Salary (1) or Low Salary (0) group with justification. Consider only Age and Projects to find the three nearest employees (show distance comparison).",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Analyze why relying solely on the high Accuracy scores (91.0% and 97.8%) is misleading for this specific real-world problem, and explain why it gives a false sense of security.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Analyze the specific meaning of Precision and Recall strictly in the context of detecting credit card fraud. Using these metrics, compare how effectively Model X and Model Y isolate the actual fraudulent transactions.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "c",
+          "text": "In the banking industry, a False Negative (missing a fraudulent transaction) leads to direct financial loss, while a False Positive (blocking a legitimate user's card) leads to severe customer dissatisfaction. Evaluate both models against these competing business constraints. Deduce which model the bank should deploy and justify your decision.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

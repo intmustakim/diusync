@@ -1,0 +1,112 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Department of Computing and Information System",
+    "department": "Department of Computing and Information System",
+    "examTitle": "Quiz 2 (Fall 2026), Section: A",
+    "courseCode": "CIS313",
+    "courseTitle": "Artificial Intelligence",
+    "sectionsAndTeachers": null,
+    "time": "30 minutes",
+    "marks": "15",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Informed search differs from uninformed search because it:",
+          "displayMath": "(i) Explores nodes in a random order (ii) Uses problem-specific knowledge to search more efficiently\n(iii) Always uses a stack as the frontier (iv) Never needs a goal test",
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "A* search expands the node with the lowest value of [h(n) is heuristic funcion][g(n) = cost to reach node]:",
+          "displayMath": "(i) h(n) (ii) g(n) (iii) g(n) + h(n) (iv) g(n) - h(n)",
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "In propositional logic, the implication $P \\rightarrow Q$ is false only when:",
+          "displayMath": "(i) P is false, Q is false (ii) P is false, Q is true (iii) P is true, Q is false (iv) P is true, Q is true",
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "Which statement about greedy best-first search is correct?",
+          "displayMath": "(i) It always finds the optimal path (ii) It uses no heuristic\n(iii) It expands the deepest node first (iv) It uses only h(n) and may not find the optimal path",
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "e",
+          "text": "In Minimax, the goal of the MIN player is to:",
+          "displayMath": "(i) Maximize the score (ii) Pick moves randomly (iii) Minimize the score (iv) Always move first",
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "What is a heuristic function? Give one example of a heuristic for finding a path in a maze.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Name the six components used to define a game in adversarial search formally.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Let P = true, Q = false and R = false. Find the truth value of $(P \\lor Q) \\rightarrow R$ (implication)",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "Use model checking to determine whether KB $\\vDash$ S. Complete the KB column and state your conclusion. M: It is a Wednesday. N: It is cloudy.. S: Tamim will go for a walk. KB: $(M \\land \\neg N) \\rightarrow S$, M, $\\neg N$ Query: S",
+          "displayMath": "Table: | M | N | S | KB |\n|---|---|---|---|\n| false | false | false | |\n| false | false | true | |\n| false | true | false | |\n| false | true | true | |\n| true | false | false | |\n| true | false | true | |\n| true | true | false | |\n| true | true | true | |",
+          "marks": "3",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Truth table for model checking"
+        }
+      ]
+    }
+  ]
+}

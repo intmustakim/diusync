@@ -1,0 +1,127 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Information Technology & Management",
+    "examTitle": "Final Examination, Summer 2025",
+    "courseCode": "ITM 322",
+    "courseTitle": "Software and Web Security",
+    "sectionsAndTeachers": "Sections & Teachers: A (AR)",
+    "time": "2:00 Hours",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define Honeypot? Outline different types of database security controls with brief description?",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-1 Level-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "You are given a plaintext and a keyword. Perform encryption using the \"Autokey Cipher\" and find the final ciphertext. Plaintext: DAFFODILITM Key: 9 (As you are from 9th batch)",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "State the term digital signature. Demonstrate how blockchain works with a diagram with brief description.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-4 Level-3",
+          "hasFigure": true,
+          "figureDescription": "Diagram showing blockchain working process"
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "You are given plaintext and a keyword. Perform encryption using the \"Playfair Cipher\" method and find the final ciphertext. Plaintext: YELLOWBUDS Keyword: DAFFODIL",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Explain any five common web application vulnerabilities caused by bad design with example for each.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Analyze the working process of nonrepudiation using a trusted third party based on the provided diagram.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-4 Level-4",
+          "hasFigure": true,
+          "figureDescription": "Diagram showing Alice, Bob, and a Trusted Center involved in signing and verifying messages."
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Illustrate the working principle of CMAC (also known as CBCMAC) with a proper diagram.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-3 Level-4",
+          "hasFigure": true,
+          "figureDescription": "Diagram illustrating CMAC/CBCMAC working principle"
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "A website has a login form where users enter their usernames and password. The server processes this input using an insecure SQL query: $Semail = \\$_POST['email'];$ $Spass = \\$_POST['pass'];$ $Ssql = \"SELECT * FROM accounts WHERE email = '$Semail' AND pass = '$Spass'\";$ $Sresult = mysqli_query($conn, $Ssql);$ Interpret how SQL Injection can occur in this login system and explain how an attacker could exploit it to bypass authentication using malicious input.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Summarize how Cross-Site Request Forgery (CSRF) attacks are executed in web applications and present a few effective prevention techniques to mitigate such attacks.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Formulate example for each - Insecure Direct Object Reference and Insecure Cryptographic Storage with brief justification.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-1 Level-5",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

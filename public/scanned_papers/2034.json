@@ -1,0 +1,117 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Fall 2026",
+    "courseCode": "SE222",
+    "courseTitle": "Computer Architecture",
+    "sectionsAndTeachers": "Sections & Teachers: DMH(A-B,F-G), HT(C-E,L), AAA(H-K), AAAS(M-N), FMD(O)",
+    "time": "1 Hour 30 Mins",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "A program consists of 40% arithmetic instructions at CPI 1, 20% load/store instructions at CPI 4, and 30% branch instructions at CPI 6. All other instructions have a CPI of 8. Use the information above to answer questions 1(a) - 1(c).",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Compute the average CPI of the program.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "A processor modification reduces the overall CPI to 3.4 by changing only the load/store instruction CPI. Estimate the modified CPI of the load/store instructions.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Considering that only the branch instructions of the original program can be parallelized, compute the minimum number of processors required to achieve an overall speedup of at least 1.25\\times using Amdahl's Law.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "A processor chip initially contains 20 million transistors. Assuming the transistor count doubles every three years, estimate the time required to reach at least 5 billion transistors using Moore's Law.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "A processor is connected to two I/O devices: Printer and Scanner, with interrupt priorities 2 and 1, respectively, where 1 represents the highest priority. While executing a program, the processor receives the following interrupt requests:\n- At t = 5s, the Printer generates an interrupt requiring 6s to complete.\n- At t = 7s, the Scanner generates an interrupt requiring 4s to complete.\nVisualize the complete interrupt execution sequence under nested interrupt handling, specifying the execution order and corresponding start and end times, including any interrupted and resumed operations.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Describe the functions of the major functional units of a computer and visualize the flow of data among these units when a computer operates as a data storage device.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Trace the step-by-step execution of the hypothetical processor using the given memory contents, initial CPU register values, and opcode definitions. Illustrate the changes in the Program Counter (PC), Instruction Register (IR), Accumulator (AC), and relevant memory locations after each instruction.\n\nMemory Table:\n| Memory | Value |\n|---|---|\n| 101 | 5670 |\n| 102 | 4673 |\n| 103 | 2672 |\n| 104 | 1671 |\n| 105 | 3672 |\n| 670 | 005 |\n| 671 | 006 |\n| 672 | 003 |\n| 673 | 007 |\n\nInitial CPU Register Table:\n| Register | Value |\n|---|---|\n| AC | 010 |\n| PC | 101 |\n| IR | | \n\nList of opcodes in binary:\n0001---Load AC from memory value\n0010---Store AC to memory value\n0011---Multiply AC by memory value\n0100---AC = max(AC, memory value)\n0101---Divide AC by memory value",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Illustrate the cache memory read operation using a flowchart, clearly distinguishing between cache hit and cache miss.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Final Examination Summer 2026",
+    "courseCode": "0512-2201",
+    "courseTitle": "Biofertilizer and Renewable Energy",
+    "sectionsAndTeachers": "Level: L-2, T-2, Section: 251 (A+B), Course Teacher's Initial: KMH + MAR",
+    "time": "02 Hours",
+    "marks": "40",
+    "answerAll": "Answer the following questions:",
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Compare the organization and regulation of nif genes in Klebsiella, Rhizobium, and Anabaena, highlighting the key regulatory proteins and mechanisms of oxygen sensing in each system.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO2, PLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Classify the major biofertilizer microorganisms according to their principal functions and briefly outline the general workflow for their isolation and identification.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO1, PLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Illustrate diagrammatically the major steps involved in the mass production of Rhizobium.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO2, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "List the major functions of Azotobacter and illustrate its multifunctional roles with a suitable diagram.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO3, PLO2, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Describe the major types of Azospirillum inoculants and their methods of application, and briefly discuss the crop responses following inoculation.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO3, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Compare Rhizobium and Frankia with respect to their major biological characteristics, and illustrate the principal infection pathways of Frankia in actinorhizal plants.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO2, PLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Illustrate the key benefits of mycorrhizal fungi and discuss the major methods of mycorrhizal inoculum production.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO3, PLO2, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Define Azolla and composting, and state their major benefits. Illustrate the mechanism of phosphate solubilization.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO3, PLO2, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Describe the major types and methods of application of Rhizobium inoculants, and briefly explain the factors that determine their effectiveness under field condition.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO2, PLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Write short notes on the followings: (i) Symbiotic Nitrogen Fixation (ii) Functions of Azospirillum",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CLO2, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

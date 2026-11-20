@@ -1,0 +1,42 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": null,
+    "examTitle": "Lab Final Examination: Summer-2025",
+    "courseCode": "CIS 122L (Batch: 21_A)",
+    "courseTitle": "Data Structure Lab",
+    "sectionsAndTeachers": "Date: 01/09/2025",
+    "time": "1 Hour",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Suppose a linked list contains 7 elements. Write a program to skip printing any repeated occurrences of the first element if it appears later in the list.\n\nFor Example:\n- Input: 10 20 30 10 40 10 50\n- Output: 10 20 30 40 50",
+          "displayMath": null,
+          "marks": "21",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Suppose an array M contains 15 elements, with indices starting from 0. Now, implement a C program that updates all odd elements by multiplying them by 5.",
+          "displayMath": null,
+          "marks": "19",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

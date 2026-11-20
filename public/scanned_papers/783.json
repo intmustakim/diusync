@@ -1,0 +1,142 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science and Engineering",
+    "examTitle": "Midterm Examination, Spring 2026",
+    "courseCode": "PHY101",
+    "courseTitle": "Physics I",
+    "sectionsAndTeachers": "Level: 1 Term: 2 Batch: 70",
+    "time": "1.5 Hours (90 Min.)",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Recall the key differences between progressive wave and stationary waves.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "List the characteristics of simple harmonic motion.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Define the centripetal and centrifugal force.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "Write down the different types of electromagnetic waves.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "e",
+          "text": "State the principle of conservation of linear momentum.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "A gymnastics bar can be modeled as a thin rod rotating about its centre. Interpret the moment of inertia and radius of gyration of a thin uniform rod about an axis passing through its centre and perpendicular to its length.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "A ball is projected with an initial velocity $u$ at an angle $\\theta$ with the horizontal. Using the equations of motion, derive expressions for: (i) Time of flight (T) (ii) Maximum height (H) (iii) Horizontal range (R).",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "A sound wave propagating in air is modeled as a plane progressive wave. Demonstrate the mathematical expression for a plane progressive wave traveling along the positive x-axis. Explain the physical meaning of each term in the wave equation.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "A motorcycle starts from rest and accelerates uniformly along a straight road. After traveling a distance of 800 meters, it reaches a speed of 36 m/s. (i) Calculate the acceleration of the motorcycle, (ii) determine the total time it takes to reach this final speed, and (iii) find its speed after it has traveled 500 meters.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "A cannon is placed on top of a cliff that is 30 m above the ocean. It is fired horizontally with an initial speed of 1000 m/s. Considering the effects of gravity and assuming no air resistance, (i) determine how long it takes for the cannonball to hit the water. (ii) Calculate the horizontal distance from the base of the cliff where the cannonball lands.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "A particle oscillates in simple harmonic motion with the equation: $x = 10 \\cos(6\\pi t + \\frac{\\pi}{3}) \\text{ m}$, i) Determine the amplitude, time period, and frequency of the motion. ii) Calculate the displacement, velocity, and acceleration of the particle at $t = 3 \\text{ s}$. (iii) Explain the physical meaning of each term in the SHM equation.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "d",
+          "text": "A 35 kg box is pull by a 500 N force at an angle of $35^\\circ$ to the horizontal. The box accelerates from rest to a velocity of 4 m/s in 5 seconds. Find the coefficient of friction between the box and the floor.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "A diagram showing a box being pulled by a rope at an angle, with a weight label of 35 kg."
+        }
+      ]
+    }
+  ]
+}

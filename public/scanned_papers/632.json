@@ -1,0 +1,92 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Summer 2025",
+    "courseCode": "MAT101",
+    "courseTitle": "Mathematics I",
+    "sectionsAndTeachers": "Batch: 44; Section: A-L; Teachers Initial: MMH, DMMK, MIA, GRS",
+    "time": "1 Hour 30 Minutes",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a, b, c",
+          "text": "Explain the following with a suitable example\na. Relation\nb. Bijective Function\nc. Homogeneous Function",
+          "displayMath": null,
+          "marks": "3x1=3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Compute the domain and range of the following function",
+          "displayMath": "f(x) = \\frac{2x^2 + 3x + 17}{x^2 - x - 2}",
+          "marks": "3",
+          "clo": "CLO-1 L-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Express the following function graphically and write a comment on its domain and range from the graph",
+          "displayMath": "f(x) = |x - 2| - |x + 3| + |x|",
+          "marks": "4",
+          "clo": "CLO-1 L-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Calculate the non-zero value of $k$ that makes the following function continuous at $x = 0$, then also determine whether the function is differentiable or not at the same point by using the non-zero value of $k$",
+          "displayMath": "f(x) = \\begin{cases} \\frac{\\tan kx}{x}, & x < 0 \\\\ 3x + k^2, & x \\geq 0 \\end{cases}",
+          "marks": "5",
+          "clo": "CLO-2 L-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "If $u = \\tan^{-1} \\left( \\frac{y+x}{\\sqrt{y}+\\sqrt{x}} \\right)$ then show that $x \\frac{\\partial u}{\\partial x} + y \\frac{\\partial u}{\\partial y} = \\frac{1}{4} \\sin 2u$",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-2 L-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "Compute the derivative of $x^{\\sin(\\ln(\\tan^{-1} \\sqrt{ax}))}$ with respect to $a^{bx} \\sin^m(rx) + a^m$",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-2 L-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "d",
+          "text": "If $y = \\ln(a^n x + b^n)$ then calculate the $n$-th derivative $(y_n)$ of $y$",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-2 L-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

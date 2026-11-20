@@ -1,0 +1,107 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Examination, Summer 2026",
+    "courseCode": "CSE313",
+    "courseTitle": "Compiler Design",
+    "sectionsAndTeachers": "Level: 3 Term: 1 Batch: 67",
+    "time": "02:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Consider the following grammar to produce an LR(0) parser and canonical table and identify any shift-reduce conflicts, if present.\n$S \\rightarrow W X = Y Z$\n$X \\rightarrow \\text{id} \\mid \\text{var}$\n$Y \\rightarrow W \\text{ num} \\mid \\text{num} \\mid W$\n$W \\rightarrow \\text{int} \\mid \\text{float} \\mid \\text{char}$\n$Z \\rightarrow ; \\mid ,$",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Apply the left- factoring technique to the following grammar to remove ambiguity and make it suitable for a predictive parser.\n$\\text{Statement} \\rightarrow \\text{id} = \\text{Expression} ; \\mid \\text{id} = \\text{FunctionCall} ;$\n$\\text{FunctionCall} \\rightarrow \\text{id} ( \\text{Arguments} )$",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Given the following grammar, use predictive parsing techniques to determine the FIRST() and FOLLOW() sets of each non-terminal. Then, use these sets to build the LL(1) parsing table.\n$S \\rightarrow AC \\mid BC$\n$A \\rightarrow S c \\mid d$\n$B \\rightarrow c \\mid f$\n$C \\rightarrow m \\mid n$",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Consider the following code segment:\n$a = b + c;$\n$d = b + c;$\n$e = d * 2;$\n$f = e;$\n$\\text{if} (2 > 1)$\n$\\quad a = a + 5;$\n$\\text{else}$\n$\\quad a = a - 5;$\nApply appropriate code optimization techniques to optimize the given code and rewrite the optimized code using suitable methods and justify the applied techniques.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Consider the following code and answer the questions.\n$\\text{int main()}$\n${\n\\quad \\text{int i, sum;}$\n$\\quad \\text{sum} = 0;$\n$\\quad \\text{for (i = 1; i <= 5; i++)}$\n$\\quad {$\n$\\quad \\quad \\text{sum} = \\text{sum} + i * 2;$\n$\\quad }$\n$\\quad \\text{sum=sum+sum+sum-sum+sum+sum+i;}$\n$}$\n\ni. Convert the above code into three address codes (TAC) except the last statement.\nii. Represent the TAC into quadruples and triples.",
+          "displayMath": null,
+          "marks": "2+4",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Consider the following arithmetic expression:\n$x - y * (-z) + w \\wedge x - y * (-z) * w \\wedge x - y * (-z)$\ni. Construct the Syntax Tree for the expression\nii. Construct a Directed Acyclic Graph (DAG) for the expression",
+          "displayMath": null,
+          "marks": "2+2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Consider the following Three Address Code:\n1: i = 0 | 15: A[i] = t3 | 29: z = z + 1\n2: s = 0 | 16: goto L2 | 30: s = s * 2\n3: x = 10 | 17: L5: t3 = t1 - t2 | 31: C[j] = z\n4: y = 20 | 18: x = x + 2 | 32: j = j + 1\n5: z = 30 | 19: y = y - 2 | 33: goto L2\n6: L1: if i >= 100 goto L4 | 20: B[i] = t3 | 34: L3: i = i + 1\n7: t1 = x * 2 | 21: goto L2 | 35: x = x + z\n8: t2 = y / 2 | 22: L2: if j >= 10 goto L3 | 36: y = y - z\n9: j = 0 | 23: t4 = C[j] | 37: goto L1\n10: k = i + 5 | 24: t5 = t4 * x | 38: L4: res = s + x\n11: if k > 50 goto L5 | 25: s = s + t5 | 39: res = res - y\n12: t3 = t1 + t2 | 26: t6 = s - y | 40: return res\n13: x = x + 1 | 27: D[j] = t6\n14: y = y - 1 | 28: if t6 < 0 goto L3\n\nAnswer the following question:\ni. Which lines in the code qualify as leaders by leader selection rules?\nii. Is / Are any instruction(s) designated as leaders more than twice?\niii. What is the total number of basic blocks identified in the code?",
+          "displayMath": null,
+          "marks": "3*2",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Draw the flow graph for the above-mentioned instructions.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

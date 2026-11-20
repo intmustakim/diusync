@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Nutrition and Food Engineering",
+    "examTitle": "Midterm Examination Summer 2025",
+    "courseCode": "0531-1103",
+    "courseTitle": "Physical, Inorganic and Analytical Chemistry",
+    "sectionsAndTeachers": "Level: L-1,T-1, Section: 252 All, Course Teacher Initials: DNU, DMR, DFR",
+    "time": "1 hour 30 minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": "Splitting any answer is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Write the symbol, Latin name and electronic configuration of Copper and Potassium.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1; PLO1; C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Explain why atomic radius decreases from Li to F in period 2.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1; PLO1; C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Give examples of Group-1 and Group-18 elements. Write down the common characteristics of Group-1 and Group-18.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1; PLO1; C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Explain the Hund's rule with example.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1; PLO1; C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Illustrate hydrogen bond with example.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1; PLO1; C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Explain the bond type of the following compounds: i) $CO_2$ ii) $MgCl_2$ iii) $H_2O$",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1; PLO1; C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Calculate the number of molecules of $CO_2$ present in 8L $CO_2$?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2; PLO1; C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "80g Chlorine gas is mixed with 6g hydrogen gas. Which is the limiting reactant here? How much hydrogen is left over?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2; PLO1; C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Find out the molarity of the solution when 5g NaOH in a 500mL solution",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO2; PLO1; C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "2g metallic magnesium reacts with necessary amount of oxygen and yields 3.25g magnesium oxide. What is the percentage of the yield?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO2; PLO1; C3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

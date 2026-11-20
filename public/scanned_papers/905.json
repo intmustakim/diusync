@@ -1,0 +1,90 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science and Engineering",
+    "examTitle": "Midterm Examination, Spring2023",
+    "courseCode": "CSE498",
+    "courseTitle": "Social and Professional Issues in Computing",
+    "sectionsAndTeachers": "Level: 4 Term: 2 Batch: 54",
+    "time": "1.5 Hrs.",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "text": "The shortage of agricultural labor supply has been a global challenge. Agricultural labor has declined in its appeal for several reasons including low wages, physically demanding work, urbanization, and aging populations. Automation in the agricultural sector can help alleviate these labor and demand challenges and has been in development. Automated technologies bring the benefits of greater efficiency and reliability to improve crop yields over longer working hours. However, this process is more costly and it is very difficult to capable for mis level income customers. More production can be a good solution to bear the cost.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Do you think agriculture automation is the best solution for the problem in cropping? Give five arguments for your opinion.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Mention some uses of computing in agriculture sectors for high yielding with cost effective plan.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "text": "Everyone has the right to freedom of opinion and expression; However, sometimes this freedom misused and raise difficulties. Therefore, it is important to understand the proper definition of Freedom of speech. Now, answer the following questions:",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Does freedom of speech apply to everything? Explain your thoughts.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "What is freedom of expression in internet? Give some examples on it.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "What are some effective strategies individuals can use to protect their privacy online in an era of ubiquitous data collection and surveillance?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

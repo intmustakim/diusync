@@ -1,0 +1,67 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Fall 2026",
+    "courseCode": "SE 111",
+    "courseTitle": "Computer Fundamentals",
+    "sectionsAndTeachers": "Sections & Teachers: MTE (A,B), WNI (C,D), MIS (E), MIR (F), SD (G), AAAS (H), MHM(I)",
+    "time": "1 Hour 30 Mins",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "NOVA Systems is setting up a new computer lab for a university. When a lab computer is switched on, a special software is the first to be loaded into memory; it manages all the hardware parts, files and running programs so that the machine works properly. Students write programs in C++ and Java, and the lab uses a tool that translates a complete program into machine-readable form at one go, while another tool executes a Python program by converting it line by line. A tool that converts assembly-level programs into machine-level programs is also installed. When a new printer and a scanner are connected, small programs are installed so that the computer can control and monitor each specific device. Students then use a word processor to prepare their reports, a task-specific program that performs only a single job. Finally, the lab technician runs antivirus, backup and disk management tools to assist the main system software in keeping the lab computers healthy. Based on the scenario, classify the types of software described and explain each briefly along with its function.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO-1 C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "i) Convert $2C9_{16}$ to its Base 7 equivalent Number.\nii) Convert $10110.01101_{2}$ to its Base 10 equivalent Number.\niii) Convert $1011101101.101_{2}$ to its Octal and Hexadecimal equivalent Numbers using the shortcut method.",
+          "displayMath": null,
+          "marks": "9",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "DIU Robotics Lab uses a safety interlock on its conveyor motor. The system is connected to two inputs: the start button (A) and the guard-door sensor (B). A red warning LED is designed with a strict rule: the LED turns OFF only when the start button is pressed and the guard door is fully closed at the same time. In all other situations, whether one condition is missing or both are missing, the red warning LED stays ON to indicate that the machine is not safe to run. Identify the logic gate used in the above scenario, write its truth table and illustrate its implementation using only NOR gates with a diagram.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-2 C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "DIU Robotics Lab has an automatic charging dock for its mobile robots. The dock controller reads three sensors and drives a charging relay and a fault alarm. Inputs: $A = 1$ if the robot is docked; $B = 1$ if the battery is low; $C = 1$ if the charger is faulty. Outputs: $Y$ (charging relay ON), $Z$ (fault alarm ON). 1. The charging relay turns ON if the robot is docked and the battery is low, or if the robot is docked, the battery is not low and the charger is not faulty. 2. The alarm sounds if the charger is faulty and the robot is docked, or if the charger is faulty, the robot is docked and the battery is low. Derive the Boolean expression for each output, and then: i) Minimize each expression using the laws of Boolean algebra, identifying the law used in each step. ii) Diagram the logic circuit of the minimized expressions using AND, OR and NOT gates as required.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

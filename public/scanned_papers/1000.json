@@ -1,0 +1,137 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Midterm Examination, Spring-2026",
+    "courseCode": "0713-121",
+    "courseTitle": "Electrical Circuits II",
+    "sectionsAndTeachers": "Section: A,B,C,D,E,F,G | Level-Term: L1-T2 | Teacher's Initial: MSA,KMT,KNA",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": "Question no. 1 is Compulsory. Answer ANY FOUR from the remaining Questions.",
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1",
+          "subNum": null,
+          "text": "Derive the relationship between load impedance and thevenin equivalent impedance for maximum average power transfer through a load impedance $Z_L$ in Fig. 1.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-1",
+          "hasFigure": true,
+          "figureDescription": "Fig. 1: Circuit diagram showing $V_{Th}$ in series with $Z_{Th}$ connected to load $Z_L$."
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": null,
+          "text": "A current source $i(t)$ has the waveform shown in Fig. 2.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-1",
+          "hasFigure": true,
+          "figureDescription": "Fig. 2: A square wave current source $i(t)$ oscillating between 10 and -10 with a period of 4 units."
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "a",
+          "text": "Determine the RMS value of current source $i(t)$.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "b",
+          "text": "Calculate the average value of the current source $i(t)$.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": "a",
+          "text": "Apply an appropriate circuit analysis technique and find the value of $i_o$ in Fig. 3.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-2",
+          "hasFigure": true,
+          "figureDescription": "Fig. 3: Circuit with a $6 \\sin(10t) V$ source, a $4 \\Omega$ resistor, a dependent voltage source $v_o/3$, a dependent current source $4i_o$, a $1/20 F$ capacitor, and a $1 H$ inductor."
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "Q4",
+          "subNum": null,
+          "text": "In an R-L-C series circuit, $R = 100 \\Omega$, $L = 67 mH$ and $C = 33 \\mu F$. If the supply voltage, $v(t) = 35 \\sin(150t) V$, compute",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4",
+          "subNum": "a",
+          "text": "Real and Reactive power of the circuit.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4",
+          "subNum": "b",
+          "text": "The expression of instantaneous power of the circuit.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q5",
+          "subNum": null,
+          "text": "Find the equivalent impedance of the following circuit, when $\\omega = 10^3 rad/s$ in the Fig 5.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-1",
+          "hasFigure": true,
+          "figureDescription": "Fig. 5: Complex network of resistors ($6 k\\Omega, 6 k\\Omega, 2 k\\Omega$), capacitors ($3.3 \\mu F, 1 \\mu F, 4.7 \\mu F$), and an inductor ($1 mH$)."
+        },
+        {
+          "mainNum": "Q6",
+          "subNum": null,
+          "text": "Determine the Thevenin equivalent of the circuit seen from terminal a-b in the Fig 6.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-2",
+          "hasFigure": true,
+          "figureDescription": "Fig. 6: Circuit with an $8 \\Omega$ resistor, $j4 \\Omega$ inductor, $-j2 \\Omega$ capacitor, $4 \\Omega$ resistor, $20 \\angle 0^\\circ A$ current source, and a dependent voltage source $0.2v_o$."
+        },
+        {
+          "mainNum": "Q7",
+          "subNum": null,
+          "text": "Given the parallel circuit shown in Fig. 7, calculate $I, I_1, I_2$. Also determine the power factor and complex power supplied by the source. Consider $f = 50 Hz$.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-1",
+          "hasFigure": true,
+          "figureDescription": "Fig. 7: Parallel circuit with a $100 \\angle 30^\\circ V$ source, an $8 \\Omega$ resistor in series with a $50 mH$ inductor, and a $4 \\Omega$ resistor in series with a $40 \\mu F$ capacitor."
+        }
+      ]
+    }
+  ]
+}

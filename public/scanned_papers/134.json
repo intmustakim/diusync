@@ -1,0 +1,132 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Textile Engineering",
+    "examTitle": "Final Examination, Semester: Summer-2026",
+    "courseCode": "0723-225",
+    "courseTitle": "Yarn Manufacturing-II",
+    "sectionsAndTeachers": "Name & Designation of the Examiner: Md. Mashud Raihan(MR), Assistant Professor",
+    "time": "2 hours",
+    "marks": "40",
+    "answerAll": "Answer any Eight (8) of the following Nine",
+    "instructions": "[Answer the questions sequentially] [CO-1, PO-1, C/L-2] 8x4 = 32"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Relate the equation with increasing bobbin dia, bobbin speed will be decreases by mentioning their principles.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Classify drafting systems with different aspects for ring spinning system.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Summarize the features of roving frame technology and explain their impact on the spinning process.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "Outline the Uster Classimat yarn faults with necessary diagram.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "e",
+          "text": "Draw and sketch a spindle, and state the recommended traveler numbers for various yarn counts.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "f",
+          "text": "Demonstrate the principles of Servo Motor Drives for Drafting Rollers, and Flyers Work in a Speed Frame.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "g",
+          "text": "Explain the necessity of using a speed frame between the draw frame and ring frame.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "h",
+          "text": "Explain how yarn count, spindle speed and ring diameter affect the selection of a traveller.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "i",
+          "text": "Describe the major components of an auto-coner and explain their functions in the winding process.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "A speed frame has 144 flyers running at 1250 rpm with 88% efficiency. It produces 1.8 Ne roving with a twist multiplier of 1.0. Calculate its production in kg per 8-hour shift.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "In a Ring frame 36 Ne carded knit yarn is to be spun in which spindle speed is 16000 rpm and there are 1200 working spindles. If the machine runs at 92% efficiency and the twist multiplier is 3.68 Finds out its production in grams per spindle (GPS) per hour.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO-2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

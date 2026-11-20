@@ -1,0 +1,82 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science and Engineering",
+    "examTitle": "Midterm Examination, Summer 2022",
+    "courseCode": "CSE333",
+    "courseTitle": "Software Engineering",
+    "sectionsAndTeachers": "Level: 3, Term: 3",
+    "time": "1:30",
+    "marks": "25",
+    "answerAll": "Answer all the following questions",
+    "instructions": "ourdiu.com | Shared by Abdullah Tawsif (CSE-232)"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Case Study",
+          "subNum": null,
+          "text": "\"Tour Group BD-TGB\" is a web-based industry visit tour system which is developed and managed by students of Daffodil International University. This Industry Visit Tour System is a specific web-based reservation system designed to make it easier for people or college or university to book industrial tour packages online.\n\nThe most important part of the Industry Visit tour project is its database. The database is full of Buses, Trains, Airplane timings and availability. Online travel agency is a web-based project where a user may search and apply for a travel service or package. The system allows the user to check various travel destinations and choose his destination accordingly. The software system checks for the database for various available mediums to travel to that destination. The system then loads all that data and puts those choices in front of the user.\n\nThe user can now choose various ways to reach his destination. When the user chooses the Bus, train or Airplane option, the system also allows the user to book tickets to the destination for the desire day and timings. Thus, this software system automates the working of a travel agency and allows users to check and book his holidays online through this website. One more important functionality available in this project if needed is that the receipt of holiday booking is sent to the user's mobile phone on successful booking of his holiday. This feature is optional and can be provided in the project if needed.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Which software development model will be suited best for the above scenario and why? Write down the functional and Non-functional requirements for given scenario.",
+          "displayMath": null,
+          "marks": "7.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Draw the Use Case diagram of the case study described by you.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Provide Use Case description for \"Apply Travel Package\" process.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Draw the activity diagram for the \"Booking Tickets\" process.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "Draw the Sequence diagram for \"Apply Travel Package\" process and GUI for \"Booking Tickets\" process.",
+          "displayMath": null,
+          "marks": "7.5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

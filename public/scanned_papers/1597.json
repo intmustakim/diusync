@@ -1,0 +1,102 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science and Engineering",
+    "examTitle": "Mid Semester Examination, Spring-2024",
+    "courseCode": "CSE335/CSE411",
+    "courseTitle": "Computer Architecture and Organization",
+    "sectionsAndTeachers": "Level & Term: L3-T1, L4-T1, L4-T2",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "You are aware of the distinction between two fundamental aspects of computer systems, often combined but with distinct roles in computer design and implementation. If so, could you clarify the difference between \"Computer Architecture\" and \"Computer Organization\" by highlighting their respective roles in the realm of computing with support of the relevant diagram and examples?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "A level of the design processes communicates by word-oriented buses which may be controlled by a subsystem called an interconnection network. Show the connection network in a visual manner.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Visual representation of an interconnection network"
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Suppose, you are a computer architecture instructor preparing a lesson on instruction formats and program execution for your students. The lesson covers topics such as fixed versus variable-length instruction formats, addressing modes, speedup techniques, and instruction pipelining.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Apply the 1-operand and 3-operand instruction operation technique in the computer architectures for the following instruction: $w \\leftarrow q + g * h$. Assume that all data are in registers.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Illustrate the concept of instruction pipelining and its role in improving CPU performance by providing a diagram of instruction processing in a two-stage instruction pipeline.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Diagram of a two-stage instruction pipeline"
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Apply the addressing techniques if you want to store a hexadecimal number \"67839534\" into \"A1EFCE\" address in a computer memory.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Computer's data representation is mainly connected with number system. A list of different types of numbers are given below: (i) -159 (ii) 2AE78 (iii) 777 (iv) 1111010110010001. Convert number (ii) in binary and subtract it from number (iv). Represent the number (i) in binary.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Assume, you are designing a digital circuit for a control unit in a microprocessor. The control unit requires several logic gates to implement its functionality with limited space and power constraints. How would you optimize the design of a full adder to minimize the number of gates while maintaining the required functionality?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

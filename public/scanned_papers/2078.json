@@ -1,0 +1,72 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Business & Entrepreneurship",
+    "department": "Department of F&B",
+    "examTitle": "Midterm Examination, Fall 2026",
+    "courseCode": "0311-202",
+    "courseTitle": "Macroeconomics",
+    "sectionsAndTeachers": "Teachers' Initial: SKH",
+    "time": "90 minutes",
+    "marks": "25",
+    "answerAll": "Answer all the following questions sequentially:",
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Due to a global financial slowdown, exports of a country fall sharply. Manufacturing output declines, factories reduce working hours, and unemployment rises significantly. Consumer confidence also weakens. Which phase of the business cycle is described here? Identify two macroeconomic objectives affected negatively.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO 1, Level 2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "\"GDP is not a well measure in the context of social welfare\" - Do you agree with the statement? Explain with example and logical support for your answer.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO 3, Level 5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Suppose Bangladesh produces only three goods: Rice, Fish and Shirts. For simplicity, suppose that the prices and quantities sold in 2023 and 2024 were as follows: Determine the values of: (i) Nominal GDP for both the years 2023 and 2024 (ii) Considering base-year 2023, GDP deflator for each year and interpret your result.",
+          "displayMath": "Year | Rice Price (Taka/KG) | Rice Quantity (in KG) | Fish Price (Taka/KG) | Fish Quantity (in KG) | Shirt Price (Taka/piece) | Shirt Quantity (in number) \\\\ \\hline 2023 | 60 | 500 | 1000 | 400 | 700 | 800 \\\\ 2024 | 70 | 520 | 1200 | 450 | 750 | 950",
+          "marks": "6",
+          "clo": "CLO 3, Level 5",
+          "hasFigure": true,
+          "figureDescription": "Table containing price and quantity data for Rice, Fish, and Shirts for the years 2023 and 2024."
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "In a growing economy, household and firms are working, where, households save part of their income in banks. Banks then lend this money to firms for investment. Analyze the following situation: (i) Leakages and injections using the case mentioned. (ii) The condition for equilibrium in the circular flow model.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO 2, Level 4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Consider that a country has no government and no export. People's consumption expenditure is Taka 700 when they have no income. When their income increases by Taka 100, their consumption increases by Taka 80. Investment level is Taka 50. In such a two-sector economy, how can you estimate GDP of this country?",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO 2, Level 4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

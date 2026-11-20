@@ -1,0 +1,117 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Spring 2024",
+    "courseCode": "SE232",
+    "courseTitle": "Operating System & System Programming",
+    "sectionsAndTeachers": "Sections & Teachers: All",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Consider the set of 6 processes whose arrival time and burst time is given",
+          "displayMath": "\\begin{array}{|l|l|l|} \\hline \\text{Process ID} & \\text{Arrival Time} & \\text{Burst Time} \\\\ \\hline \\text{P1} & 1 & 7 \\\\ \\hline \\text{P2} & 2 & 5 \\\\ \\hline \\text{P3} & 0 & 3 \\\\ \\hline \\text{P4} & 3 & 1 \\\\ \\hline \\text{P5} & 4 & 2 \\\\ \\hline \\text{P6} & 5 & 1 \\\\ \\hline \\end{array}",
+          "marks": null,
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Table containing process arrival and burst times"
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Apply the algorithm that has the minimum average waiting time to find out the average waiting time and turn-around time.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Demonstrate the concept of solving the mutual exclusion problem in a critical section using semaphores.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Illustrate the segmentation concept with the diagram in detail.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "A system has 4 processes and 5 allocable resources. The current allocation and maximum needs are as follows. total number of resources A, B, C, D, and E are 11, 7, 3, 6, 4. Identify if the system is in a safe state or not with the sequence.",
+          "displayMath": "\\begin{array}{|l|l|l|l|l|l|l|l|l|l|l|} \\hline & \\multicolumn{5}{c|}{\\text{Allocated}} & \\multicolumn{5}{c|}{\\text{Maximum Needs}} \\\\ \\hline \\text{P1} & 0 & 1 & 0 & 1 & 0 & 2 & 1 & 0 & 1 & 0 \\\\ \\hline \\text{P2} & 2 & 0 & 0 & 0 & 1 & 3 & 3 & 1 & 2 & 2 \\\\ \\hline \\text{P3} & 3 & 0 & 2 & 1 & 0 & 4 & 1 & 1 & 1 & 1 \\\\ \\hline \\text{P4} & 2 & 1 & 1 & 1 & 1 & 2 & 2 & 1 & 2 & 1 \\\\ \\hline \\end{array}",
+          "marks": "6",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Table showing allocation and maximum needs for processes P1-P4"
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Analyze If a request from process P3 arrives for (1, 1, 1, 1), can the request be granted immediately?",
+          "displayMath": "\\begin{array}{|l|l|l|} \\hline & \\text{Allocation} & \\text{Max} & \\text{Available} \\\\ & \\text{A B C D} & \\text{A B C D} & \\text{A B C D} \\\\ \\text{P1} & 0\\ 0\\ 1\\ 2 & 0\\ 0\\ 1\\ 2 & 3\\ 3\\ 1\\ 2 \\\\ \\text{P2} & 1\\ 0\\ 0\\ 0 & 1\\ 4\\ 5\\ 0 & \\\\ \\text{P3} & 1\\ 3\\ 5\\ 4 & 2\\ 3\\ 5\\ 6 & \\\\ \\hline \\end{array}",
+          "marks": "4",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Table showing allocation, max, and available resources"
+        },
+        {
+          "mainNum": "2",
+          "subNum": "d",
+          "text": "Consider six memory partitions of size 200 KB, 400 KB, 600 KB, 500 KB, 300 KB 310 KB, and 250 KB. These partitions need to be allocated to five processes of sizes 357 KB, 210 KB, 468 KB, 300 KB, and 491 KB in that order. Apply the contiguous memory allocation of processes using- i. First Fit Algorithm ii. Best Fit Algorithm iii. Worst Fit Algorithm",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Identify the advantages and disadvantages of RAID in operating systems.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-4 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Apply SCAN algorithm to calculate the total seek time using for the given scenario: Request sequence = {176, 79, 34, 60, 92, 11, 41, 114} Disk range (2-250) Initial head position = 50; Direction = right",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

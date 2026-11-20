@@ -1,0 +1,142 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Nutrition and Food Engineering",
+    "examTitle": "Final Examination-Summer 2026",
+    "courseCode": "0511-1105",
+    "courseTitle": "Basic Human Nutrition",
+    "sectionsAndTeachers": "Level and Term: L-1, T-1 Section: 262 All Course Teacher Initials: AS,SIS,MS,TA,FKS,MRH",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": "Maintaining the order of the questions is highly encouraged"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define dietary fiber. Explain any three health benefits of a high-fiber diet.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3,PLO1,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Briefly describe the health benefits of dietary fiber.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3,PLO1,C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Why are dietary fibers considered non-digestible by humans?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO3,PLO1,C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Briefly explain the classification of proteins with examples considering their nutritional aspects.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO3,PLO1,C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "A 22-year-old man weighs 65 Kg and consumes 40g of protein per day. He presents with muscle weakness and delayed wound healing. Apply your knowledge to determine whether his daily protein intake is adequate based on the DRI. Justify your answer and explain the role of adequate protein intake in wound healing.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO3,PLO1,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Illustrate and explain the conversion of cis-fatty acids into saturated and trans-fatty acids.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3,PLO1,C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Evaluate the importance of HDL in maintaining cardiovascular health.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3,PLO1,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "Differentiate between saturated and unsaturated fatty acids.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO3,PLO1,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Describe the mechanism of vitamin A in the visual cycle.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO4,PLO1,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Discuss the physiological functions of Iodine and Iron.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO4,PLO1,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Explain the movement of water across the cell membrane in isotonic, hypotonic and hypertonic solutions.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO4,PLO1,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Discuss the physiological functions of water in the human body.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO4,PLO1,C5",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

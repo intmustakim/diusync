@@ -1,0 +1,172 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Nutrition and Food Engineering",
+    "examTitle": "Final Examination Fall 2025",
+    "courseCode": "0531-1103",
+    "courseTitle": "Physical, Inorganic and Analytical Chemistry",
+    "sectionsAndTeachers": "Level and Term: L-1, T-1 Section: 253 All Course Teacher Initials: DNU, DAMR, DZI",
+    "time": "2 hours",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": "Splitting any answer is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "What are the Lewis acid and Bases? Give example for each of them.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO3,PLO1,C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "What is pH of a solution? Determine the relationship between pH and pOH.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3,PLO1,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "What is pH scale? If a solution has a pH of 5.50 at 25°C, calculate its $[OH^-]$?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3,PLO1,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "What is buffer solution? Explain the mechanism of an acid buffer with an example.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO3,PLO1,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "The $K_a$ of propionic acid is $1.34 \\times 10^{-5}$. What is the pH of a solution containing 0.5 M propionic acid, $C_2H_5COOH$, and 0.5 sodium propionate, $C_2H_5COONa$. What happens to the pH of this solution when volume is doubled by the addition of water?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3,PLO1,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "The value of $K_a$ at 25°C for the reaction $2NO(g) + Cl_2(g) \\rightleftharpoons 2NOCl(g)$ is $1.9 \\times 10^3 \\text{ atm}^{-1}$. Calculate the value of $K_c$ at the same temperature.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3,PLO1,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Briefly explain the Equilibrium constant expression or Equilibrium law.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO3,PLO1,C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "At equilibrium for the reaction, $2SO_2(g) + O_2(g) \\rightleftharpoons 2SO_3(g)$. The concentrations of reactants and products at 727°C were found to be: $SO_2 = 0.27 \\text{ mol L}^{-1}$; $O_2 = 0.40 \\text{ mol L}^{-1}$; and $SO_3 = 0.33 \\text{ mol L}^{-1}$. What is the value of the equilibrium constant, $K_c$, at this temperature?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3,PLO1,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "$N_2(g) + 3H_2(g) \\rightleftharpoons 2NH_3(g) + 22.4 \\text{ Kcal/mol}$. Write down the effect of the following stresses of the above reaction: for (i) Concentration, (ii) Pressure, and (iii) Temperature.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3,PLO1,C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "What is reaction rate? Express the rate of reaction giving an example.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO4,PLO1,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Prove that, $x = k_0t$ for zero order reaction.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO4,PLO1,C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "c",
+          "text": "The half-life of a substance in a first order reaction is 15 minutes. Calculate the rate constant.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO4,PLO1,C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Write down the comparison of Lyophilic sols and Lyophobic sols?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO4,PLO1,C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "What are gels? Classify it with examples. Mention the properties of the gels.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO4,PLO1,C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "c",
+          "text": "Name the types of colloids with examples for each of them.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO4,PLO1,C1",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Mid Term Examination, Fall – 2025",
+    "courseCode": "0714- 221",
+    "courseTitle": "Electronics II",
+    "sectionsAndTeachers": "Section: A, B, C | Level-Term: L2-T2 | Teacher's Initial: SR",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": "Answer all the following questions",
+    "instructions": "[Notes: Answer all the following questions]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1",
+          "subNum": null,
+          "text": "Determine the output voltage $v_o$ in the Op-Amp circuit of below Fig. 1.",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "CO-1 (C3)",
+          "hasFigure": true,
+          "figureDescription": "Circuit diagram showing a multi-stage Op-Amp configuration with input voltages of 2V and 3V, and various resistors (5kΩ, 20kΩ, 10kΩ, 40kΩ, 80kΩ, 100kΩ, 20kΩ, 30kΩ, 50kΩ)."
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": null,
+          "text": "Design a temperature threshold alarm using an LM741 as a comparator.\n• A sensor provides $10\\text{ mV/°C}$ output ($0\\text{ V}$ at $0\\text{ °C}$).\n• The system should trigger (output goes HIGH) when the temperature exceeds $40\\text{ °C}$.\n• The LM741 is powered from $\\pm 12\\text{ V}$.\n• Assume the sensor output goes to the non-inverting input.\n• Use a resistor divider from the $+12\\text{ V}$ supply to generate the reference voltage.\\nTasks:\n1. Draw the comparator circuit with LM741.\n2. Calculate the reference voltage that corresponds to $40\\text{ °C}$.\n3. Choose suitable resistor values ($\\ge 10\\text{ kΩ}$) for the divider to generate this reference voltage.\n4. Show the output condition when the temperature is:\n   o (a) $35\\text{ °C}$\n   o (b) $45\\text{ °C}$",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "CO-1 (C4)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": "I",
+          "text": "If an Op-Amp differential amplifier has Common-Mode Rejection Ratio (CMRR) = $80\\text{ dB}$ and differential gain ($A_d$)=200, determine the common-mode gain ($A_{cm}$).",
+          "displayMath": null,
+          "marks": "02",
+          "clo": "CO-1 (C4)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": "II",
+          "text": "Design a circuit to amplify the difference between two input signal by 2. (a) Use only one op amp. (b) Use two op amps. All resistances must be $\\ge 10\\text{kΩ}$ in your design.",
+          "displayMath": null,
+          "marks": "03",
+          "clo": "CO-1 (C4)",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "Q4",
+          "subNum": null,
+          "text": "The waveform in Fig. (b) is applied to the input of the op amp differentiator in Fig. (a). Calculate the output and show the output waveform.",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "CO-1 (C3)",
+          "hasFigure": true,
+          "figureDescription": "Op-amp differentiator circuit with a 0.2µF capacitor and 5kΩ resistor, and a triangular input waveform."
+        },
+        {
+          "mainNum": "Q5",
+          "subNum": null,
+          "text": "A zero-crossing detector (ZCD) in the below Fig. 2 is designed using an LM741 op-amp with $\\pm 15\\text{ V}$ supply. The input is a sine wave: $V_{in} = 5\\sin(2\\pi * 10\\text{kHz} * t)\\text{ volt}$. The op-amp is configured as a comparator (open-loop ZCD) with no feedback resistor. The LM741 has a typical slew rate of $0.5\\text{ V/µs}$.\n• Draw the expected input and output waveforms of the zero-crossing detector assuming the op-amp is ideal (infinite slew rate).\n• Now consider the real LM741 with slew rate = $0.5\\text{ V/µs}$. Calculate the minimum transition time (rise/fall time) for the output swing. Sketch the actual (non-ideal) output waveform of the ZCD considering the finite slew rate. Clearly show how the output edges appear sloped instead of perfectly vertical.",
+          "displayMath": null,
+          "marks": "05",
+          "clo": "CO-1 (C3)",
+          "hasFigure": true,
+          "figureDescription": "Circuit diagram of a zero-crossing detector (ZCD) using an op-amp."
+        }
+      ]
+    }
+  ]
+}

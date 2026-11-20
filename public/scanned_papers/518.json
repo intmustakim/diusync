@@ -1,0 +1,102 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Textile Engineering",
+    "examTitle": "Midterm Examination, Semester: Summer-2026",
+    "courseCode": "0723-311",
+    "courseTitle": "Fabric Manufacturing – II",
+    "sectionsAndTeachers": "Level & Term: L3T1, Section: F1, F2, F3, Name & Designation of the Course Teacher: Subrata Majumder (SM2), Lecturer",
+    "time": "1.5 hours",
+    "marks": "25",
+    "answerAll": "Answer all the questions:",
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Compare tappet and dobby shedding mechanisms based on design capacity.",
+          "displayMath": null,
+          "marks": "1.5",
+          "clo": "CO-2, PO-2, C/L-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Define throw and fly shuttle.",
+          "displayMath": null,
+          "marks": "2.0",
+          "clo": "CO-1, PO-1, C/L-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Write short notes on bottom closed shed and center closed shed.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CO-1, PO-1, C/L-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "Illustrate the passage diagram of loom with proper labeling and Identify different basic machine parts with their major functions.",
+          "displayMath": null,
+          "marks": "5.0",
+          "clo": "CO-1, PO-1, C/L-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Explain the idea of loom cycle with respect to primary loom motions.",
+          "displayMath": null,
+          "marks": "1.5",
+          "clo": "CO-2, PO-2, C/L-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Write down the conditions of a good shed.",
+          "displayMath": null,
+          "marks": "2.0",
+          "clo": "CO-1, PO-1, C/L-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Explain different positions of fixing shedding tappets on loom.",
+          "displayMath": null,
+          "marks": "4.0",
+          "clo": "CO-1, PO-1, C/L-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "d",
+          "text": "Describe the Dobby Shedding mechanism with schematic diagram.",
+          "displayMath": null,
+          "marks": "5.0",
+          "clo": "CO-1, PO-1, C/L-2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

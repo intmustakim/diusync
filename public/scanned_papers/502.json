@@ -1,0 +1,142 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health & Life Sciences",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Final Examination, Fall 2025",
+    "courseCode": "0811-1101",
+    "courseTitle": "Agronomy-I (Principles of Agronomy)",
+    "sectionsAndTeachers": "Section: All, Level-Term: L-1, T-1, Teacher's Initial: MTA, SB",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": "Split answering is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define bio-fertilizer and List down the bio-fertilizer with examples",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "PLO4 CLO6 C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Discuss the benefits of bio-fertilizers",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "PLO3 CLO6 C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Explain INM and write down the principles of INM",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "PLO4 CLO6 C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Identify of different field preparation techniques, such as conventional tillage and no-tillage, impact on long-term soil health, crop yield, and environmental sustainability?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO1 CLO5 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Define soil fertility and product. A soil may be fertile but may not be productive - explain.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO4 CLO6 C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Compare between broadcasting and transplanting methods of seed sowing.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO5 CLO4 C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Identify the tillage practices affect the physical, chemical, and biological properties of soil, and what implications do these changes have for long-term soil health and crop productivity?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO1 CLO5 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Define fertilizer and make a list of nitrogenous fertilizers with chemical formula.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO4 CLO6 C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Distinguish between broadcasting and deep placement of fertilizer.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO4 CLO6 C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Outline the criteria did Arnon (1954) lay down for the essentiality of elements in plants?",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "PLO3 CLO6 C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Assess the work of Liebig and other nineteenth-century scientists contribute to the understanding of essential elements for plant growth?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "PLO4 CLO6 C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "c",
+          "text": "List down the primary nutrient elements and explain their deficiency symptoms.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO4 CLO6 C4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

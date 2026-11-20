@@ -1,0 +1,97 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Examination, Fall 2025",
+    "courseCode": "CSE 323",
+    "courseTitle": "Operating Systems",
+    "sectionsAndTeachers": "Level: 3 Term: 2 Batch: 64",
+    "time": "02:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "In a design studio, five graphic designers are working around a round table. To complete a task, each designer needs two shared resources at the same time:\n• a graphics tablet on the left\n• a color calibration device on the right\nBoth devices are shared between neighboring designers in a circular arrangement. At one point, all designers pick up the device on their left side and then try to pick up the one on their right side, which is already in use. As a result, everyone is waiting and no one can continue.\ni) Identify the problem shown here.\nii) Suggest a semaphore-based solution to prevent it.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Consider the following resource allocation graph.\nDo the following problems:\ni) Convert it to the matrix representation (i.e., Allocation, request and Available).\nii) Apply Banker's Algorithm to the matrix. And find if there is a deadlock? If there is a deadlock, which processes are involved? If not, share the safe sequence.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "Resource allocation graph showing processes P1, P2, P3, P4, P5 and resources R1, R2, R3, R4."
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "A system uses fixed partitioning to allocate memory to jobs. The following 7 jobs are waiting for memory allocation. Each job must be placed in a single memory block.\nApply First-Fit memory allocation and show which job is placed in which block.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Determine the internal fragmentation in each block and justify one effective solution to minimize this memory wastage.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Given the following page reference string: 4, 2, 1, 0, 2, 3, 0, 5, 2, 1, 4, 3\nApply the FIFO (First-In-First-Out) page replacement algorithm using 4 and 3 frames and calculate the total number of page faults for both.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Simulate the same reference string using: 2 frames\nAnalyze the results and identify whether Belady's Anomaly occurs or not. Illustrate the outcome using a comparison graph",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "Consider the following disk request sequence for a disk: 38, 192, 10, 275, 145, 87, 220, 5, 160, 260, 95, 40, 180.\nThe read/write head is currently at track 150. The time required to move the head across one track is 2 ns.\ni. Calculate the total number of head movements using the following algorithms: SSTF and C-LOOK\nii. Compare the seek time of SSTF and C-LOOK and justify which scheduling policy performs better in this scenario.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

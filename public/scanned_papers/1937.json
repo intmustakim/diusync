@@ -1,0 +1,127 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Midterm Examination, Fall 2026",
+    "courseCode": "CSE215",
+    "courseTitle": "Electronic Devices and Circuits",
+    "sectionsAndTeachers": "Level: 2 Term: 2 Batch: 69",
+    "time": "01:30 Hrs",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define Semiconductor.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Describe the temperature effect on Semiconductor.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Recall potential barrier in a $pn$ junction.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "Draw the circuit for common base connection of transistor.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "e",
+          "text": "Draw the symbol of $npn$ and $pnp$ transistor and specify the leads.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Show that, $\\beta = \\frac{\\alpha}{1-\\alpha}$",
+          "displayMath": "\\beta = \\frac{\\alpha}{1-\\alpha}",
+          "marks": "4",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Explain the working principle of a full wave diode rectifier.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Identify the maximum and minimum of Zener diode current for the given circuit below in fig.01.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "Circuit diagram showing a voltage source 80-120V, a 5kΩ resistor, a Zener diode with 50V, and a 10kΩ load resistor."
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Construct a voltage stabilizer for varying load using two Zener diodes of 13V, which are connected in series. Series and load resistance are 3kΩ and 5kΩ respectively and the supply voltage is 40 V. Solve the problem for (i) the output voltage (ii) the voltage drop across series resistance and (iii) the current through the Zener diode.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "For the common base circuit shown in fig.02, solve for, $I_C$ and $V_{CB}$. Assume the transistor to be of silicon.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "Common base transistor circuit diagram with VEE=8V, RE=1.5kΩ, RC=1.2kΩ, and VCC=18V."
+        }
+      ]
+    }
+  ]
+}

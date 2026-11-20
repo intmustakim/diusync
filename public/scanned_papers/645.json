@@ -1,0 +1,72 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Agricultural Sciences",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Midterm Examination-Summer 2026",
+    "courseCode": "0232-111",
+    "courseTitle": "বাংলা ভাষা ও সাহিত্য",
+    "sectionsAndTeachers": "Level and Term: L1-T1, Section: A, B, C, D, Course Teacher Initials: HMH/MAU",
+    "time": "1 hour and 30 minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": "Splitting any answer is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "বাংলা সাহিত্যের মধ্যযুগের প্রধান প্রধান সাহিত্যিক ধারা সম্পর্কে ধারণা দাও।",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO4, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "সংক্ষেপে লিখ:\n১. বাংলা সাহিত্যের প্রথম নিদর্শন কী?\n২. মধ্যযুগের প্রথম মহিলা কবি কে?\n৩. বাংলা সাহিত্যের প্রথম মুসলিম কবি কে?\n৪. রোমান্টিক প্রণয়োপাখ্যান কোন সময়ের সাহিত্যিক নিদর্শন?\n৫. যুগ সন্ধিক্ষণের কবি কে?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO3, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "সংক্ষেপে বর্ণনা কর:\n১. গীতি কবিতা\n২. ছোটগল্প\n৩. উপন্যাস\n৪. ট্র্যাজেডি\n৫. প্রবন্ধ",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO3, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "মানিক বন্দ্যোপাধ্যায়ের প্রাগৈতিহাসিক গল্প অবলম্বনে মানব-মানবীর আদিম সত্তা সম্পর্কে আলোচনা কর।",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "প্রেমেন্দ্র মিত্রের সংসার সীমান্তে গল্পের আলোকে প্রান্তিক মানুষের সংসার পাতার আকাঙ্ক্ষা ও বাস্তবতা ব্যাখ্যা কর।",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

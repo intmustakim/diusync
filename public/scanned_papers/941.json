@@ -1,0 +1,82 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Business and Entrepreneurship (FBE)",
+    "department": "Department of Business Administration",
+    "examTitle": "Mid-Term Examination",
+    "courseCode": "0414-222",
+    "courseTitle": "Marketing Management",
+    "sectionsAndTeachers": "Section: 67-All, Teacher's Initial: FN, AH, GR, HS",
+    "time": "1 Hour and 30 Minutes",
+    "marks": "25",
+    "answerAll": "Answer all the following questions",
+    "instructions": "Semester: Spring 2026, Program: BBA"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "In the context of today's dynamic business environment, explain Holistic marketing, influencing marketing decisions, illustrating its implications in emerging market realities.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO 1, Level II",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Make use of consumer decision making process in buying a product with highly risk such as buying a laptop.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO 2, Level III",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Construct differentiation between business-to-business (B2B) markets and consumer markets, highlighting the key factors that distinguishing organizational buying behavior from individual consumer behavior.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO 2, Level III",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Carefully review the case and critically address the questions below, supporting your answers with insights drawn from the text. Stellar Tech, a global consumer electronics company, offers a variety of products including smartphones, tablets, smartwatches, and smart home devices. After analyzing its product portfolio, the company finds:\n- Its flagship smartphone dominates a rapidly growing market.\n- Its tablet line has a strong market presence but the overall market is growing slowly.\n- Its smartwatch is in a fast-growing market but holds a small share.\n- Its smart home devices have low market share in a stagnant market.\nThe management wants to make strategic decisions about investment, growth, and divestment.",
+          "displayMath": null,
+          "marks": "5+5=10",
+          "clo": "CLO 3, Level IV",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Analyze the categories of BCG matrix of Stellar Tech's products and the reasons of each product falls into that category.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Categorize the strategic actions Stellar Tech should take for each product based on the BCG-Matrix.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

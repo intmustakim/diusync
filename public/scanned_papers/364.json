@@ -1,0 +1,32 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science and Engineering",
+    "examTitle": "Quiz summer-2025",
+    "courseCode": "AOL101",
+    "courseTitle": "Art of living.",
+    "sectionsAndTeachers": null,
+    "time": "30 min",
+    "marks": "15",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Arif is a university student who has been invited to speak at a student leadership seminar. He knows this is a great chance to build his reputation among faculty members and peers. He plans to wear a neat formal outfit, arrive early, and prepare an engaging 5-minute speech. However, on the event day, he gets caught up chatting with friends at the cafeteria and forgets to check the time. He arrives at the venue just as his name is being called, looking slightly out of breath. His speech is still good, but the audience notices he seems unprepared.\n\nIdentify two mistakes Arif made that affected both his time management and impression management. Suggest one practical solution for each mistake.",
+          "displayMath": null,
+          "marks": "15",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

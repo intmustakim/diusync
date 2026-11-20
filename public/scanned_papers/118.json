@@ -1,0 +1,97 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Final Examination, Summer - 2026",
+    "courseCode": "0714-217",
+    "courseTitle": "Continuous Signals & Linear Systems",
+    "sectionsAndTeachers": "Section: A, B, C, D, E, F, G | Level-Term: L2-T1 | Teacher's Initial: MFI, SRH",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer all the following Questions",
+    "instructions": "The figures in the right margin indicate the full marks and corresponding course outcomes."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Determine the Laplace transform $X(s)$ and illustrate the pole-zero plot with the ROC for the signal $x(t) = e^{-3t}u(t) + e^{2t}u(-t)$.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-2, C(3)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Consider the RC circuit shown in Fig. 1. The switch is closed at $t = 0$. Assume that there is no initial voltage on the capacitor. Using Laplace transform determine the step response of the following circuit.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-2, C(4)",
+          "hasFigure": true,
+          "figureDescription": "RC circuit diagram with a voltage source $v$, a switch at $t=0$, a resistor $R$, and a capacitor $C$ with voltage $v_c(t)$ and current $i(t)$."
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "The output $y(t)$ of a continuous time LTI system is found to be $2e^{-3t}u(t)$ when the input is a unit step function. Using Laplace transform Determine the output $y(t)$ when the input $x(t)$ is changed to $e^{-t}u(t)$.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-2, C(4)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Consider the periodic square wave $x(t)$ shown in Fig. 2. Determine the complex exponential Fourier series and the trigonometric Fourier series of $x(t)$.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-2, C(5)",
+          "hasFigure": true,
+          "figureDescription": "Periodic square wave plot with amplitude $A$ and time intervals marked at $-2T_0, -T_0, -T_0/4, T_0/4, T_0, 2T_0$."
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "If $h_1 = e^{-2t}u(t)$ and $h_2 = 2e^{-t}u(t)$ then determine the overall impulse response $h(t)$ for the continuous time LTI system given in Fig. 3.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-2, C(4)",
+          "hasFigure": true,
+          "figureDescription": "Block diagram showing $x(t)$ entering $h_1(t)$ then $h_2(t)$ to produce $y(t)$, and an equivalent system $x(t)$ entering $h(t)$ to produce $y(t)$."
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "6",
+          "subNum": null,
+          "text": "Consider a continuous-time LTI system described by $\\frac{dy(t)}{dt} + 2y(t) = x(t) + \\frac{dx(t)}{dt}$. Determine the: (i) transfer function (ii) frequency response (iii) impulse response of this system.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-2, C(4)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "7",
+          "subNum": null,
+          "text": "Find the Fourier transform of the rectangular pulse signal $x(t)$ given in Fig. 4. Then using duality property determine the Fourier transform of the signal $x(t) = \\frac{\\sin(at)}{\\pi t}$.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO-2, C(4)",
+          "hasFigure": true,
+          "figureDescription": "Rectangular pulse signal plot centered at 0 with width from $-a$ to $a$ and height 1."
+        }
+      ]
+    }
+  ]
+}

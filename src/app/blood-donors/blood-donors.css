@@ -1,0 +1,562 @@
+/* ============================================================== */
+/* DEDICATED SCOPED STYLES: DIU Sync – Blood Donors               */
+/* Scoped under: .bd-page & .bd-modal                             */
+/* ============================================================== */
+
+.bd-page,
+.bd-modal {
+  --bg: #fbfbfa;
+  --fg: #141413;
+  --mut: #6c6c67;
+  --card: #ffffff;
+  --bd: #e4e4e0;
+  --sub: #f2f2ef;
+  --pri: #141413;
+  --onpri: #ffffff;
+  --ok: #1f9d55;
+  --fld: #f7f7f5;
+  --fbd: #d6d6d1;
+  font-family: Geist, "Noto Sans Bengali", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--fg);
+}
+
+:root[data-theme="dark"] .bd-page,
+[data-theme="dark"] .bd-page,
+.dark .bd-page,
+html.dark .bd-page,
+:root[data-theme="dark"] .bd-modal,
+[data-theme="dark"] .bd-modal,
+.dark .bd-modal,
+html.dark .bd-modal {
+  --bg: #0e0e0d;
+  --fg: #f3f3f0;
+  --mut: #9b9b95;
+  --card: #161615;
+  --bd: #2a2a28;
+  --sub: #151514;
+  --pri: #f3f3f0;
+  --onpri: #0e0e0d;
+  --ok: #1f9d55;
+  --fld: #1f1f1d;
+  --fbd: #3a3a36;
+}
+
+:root[data-theme="light"] .bd-page,
+[data-theme="light"] .bd-page,
+.light .bd-page,
+html.light .bd-page,
+html:not(.dark) .bd-page,
+:root[data-theme="light"] .bd-modal,
+[data-theme="light"] .bd-modal,
+.light .bd-modal,
+html.light .bd-modal,
+html:not(.dark) .bd-modal {
+  --bg: #fbfbfa;
+  --fg: #141413;
+  --mut: #6c6c67;
+  --card: #ffffff;
+  --bd: #e4e4e0;
+  --sub: #f2f2ef;
+  --pri: #141413;
+  --onpri: #ffffff;
+  --ok: #1f9d55;
+  --fld: #f7f7f5;
+  --fbd: #d6d6d1;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not(.light):not([data-theme="light"]) .bd-page,
+  html:not(.light):not([data-theme="light"]) .bd-modal {
+    --bg: #0e0e0d;
+    --fg: #f3f3f0;
+    --mut: #9b9b95;
+    --card: #161615;
+    --bd: #2a2a28;
+    --sub: #151514;
+    --pri: #f3f3f0;
+    --onpri: #0e0e0d;
+    --ok: #1f9d55;
+    --fld: #1f1f1d;
+    --fbd: #3a3a36;
+  }
+}
+
+.bd-page .w {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.bd-page .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 8px;
+  border: 1px solid var(--bd);
+  background: var(--card);
+  font-weight: 500;
+  white-space: nowrap;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.15s, opacity 0.15s, background 0.15s, color 0.15s;
+}
+
+.bd-page .btn:hover {
+  border-color: var(--mut);
+}
+
+.bd-page .btn.p {
+  background: var(--pri);
+  border-color: var(--pri);
+  color: var(--onpri);
+}
+
+.bd-page .btn.p:hover {
+  opacity: 0.92;
+}
+
+.bd-page .btn.ic {
+  width: 40px;
+  padding: 0;
+}
+
+/* blood donors page */
+.bd-page .ph {
+  padding: 15px 0 0;
+  display: grid;
+  gap: 22px;
+}
+
+.bd-page .ph h1 {
+  font-family: "Bricolage Grotesque", Geist, sans-serif;
+  font-weight: 800;
+  font-size: clamp(32px, 7.5vw, 68px);
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+  margin: 14px 0 0;
+  color: var(--fg);
+}
+
+.bd-page .ph p {
+  color: var(--mut);
+  margin-top: 12px;
+  max-width: 48ch;
+  font-size: 15.5px;
+  line-height: 1.5;
+}
+
+.bd-page .ey {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--mut);
+  font-size: 14px;
+}
+
+.bd-page .bt {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.bd-page .bt .btn {
+  height: 46px;
+  padding: 0 18px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 12px;
+}
+
+.bd-page .tl {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.bd-page .fl {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 48px;
+  padding: 0 14px;
+  border-radius: 12px;
+  background: var(--fld);
+  border: 1px solid var(--fbd);
+  color: var(--mut);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.bd-page .fl:hover {
+  border-color: var(--mut);
+}
+
+.bd-page .fl:focus-within {
+  border-color: var(--fg);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--fg) 14%, transparent);
+}
+
+.bd-page .fl input,
+.bd-page .fl select {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--fg);
+  height: 100%;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.bd-page .fl input::placeholder {
+  color: var(--mut);
+  opacity: 0.85;
+}
+
+.bd-page .sel {
+  position: relative;
+}
+
+.bd-page .sel select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 32px;
+  cursor: pointer;
+}
+
+.bd-page .sel select option {
+  background: var(--card);
+  color: var(--fg);
+}
+
+.bd-page .sel > svg {
+  position: absolute;
+  right: 14px;
+  pointer-events: none;
+  color: var(--mut);
+}
+
+.bd-page .cnt {
+  margin: 20px 0 12px;
+  color: var(--mut);
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.bd-page .dg {
+  display: grid;
+  gap: 14px;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  overflow: visible !important;
+}
+
+.bd-page .dc {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+  border: 1px solid var(--bd);
+  border-radius: 18px;
+  background: var(--card);
+  box-shadow: 0 2px 10px color-mix(in srgb, var(--fg) 3%, transparent);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.bd-page .dc:hover {
+  border-color: var(--fg);
+  box-shadow: 0 8px 24px -10px color-mix(in srgb, var(--fg) 10%, transparent);
+}
+
+.bd-page .dc .top {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.bd-page .bg {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  font: 800 19px "Bricolage Grotesque", Geist, sans-serif;
+  letter-spacing: -0.03em;
+  background: var(--pri);
+  color: var(--onpri);
+  border: 1px solid var(--pri);
+}
+
+.bd-page .dc.off .bg {
+  background: var(--sub);
+  color: var(--fg);
+  border-color: var(--bd);
+}
+
+.bd-page .nm3 {
+  flex: 1;
+  min-width: 0;
+}
+
+.bd-page .nm3 b {
+  display: block;
+  font-size: 16.5px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  color: var(--fg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bd-page .mt4 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--mut);
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+.bd-page .mt4 svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.bd-page .sp {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 10px;
+  border: 1px solid var(--bd);
+  border-radius: 99px;
+  background: var(--sub);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--mut);
+}
+
+.bd-page .sp i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--mut);
+  opacity: 0.7;
+}
+
+.bd-page .sp.on {
+  color: var(--fg);
+}
+
+.bd-page .sp.on i {
+  background: var(--ok);
+  opacity: 1;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 20%, transparent);
+}
+
+.bd-page .ld {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--sub);
+  font-size: 12.5px;
+  color: var(--mut);
+}
+
+.bd-page .ld svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.bd-page .ld b {
+  color: var(--fg);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.bd-page .dc .btn {
+  margin-top: auto;
+  height: 44px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 12px;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.bd-page .dc .btn.p {
+  background: var(--pri);
+  border-color: var(--pri);
+  color: var(--onpri);
+}
+
+.bd-page .dc:not(.off) .btn.p:hover {
+  opacity: 0.9;
+}
+
+.bd-page .dc.off .btn {
+  background: var(--sub);
+  border-color: var(--bd);
+  color: var(--fg);
+}
+
+.bd-page .dc.off .btn:hover {
+  border-color: var(--mut);
+  background: var(--card);
+}
+
+.bd-page .em {
+  padding: 56px 20px;
+  text-align: center;
+  color: var(--mut);
+  border: 1px dashed var(--bd);
+  border-radius: 18px;
+}
+
+/* Modal Dialog Styling */
+.bd-modal {
+  background: var(--card) !important;
+  border: 1px solid var(--bd) !important;
+  color: var(--fg) !important;
+  box-shadow: 0 20px 48px -12px color-mix(in srgb, var(--fg) 20%, transparent) !important;
+}
+
+.bd-modal input,
+.bd-modal select {
+  background: var(--fld) !important;
+  border: 1px solid var(--fbd) !important;
+  color: var(--fg) !important;
+  font-family: inherit;
+}
+
+.bd-modal input:focus,
+.bd-modal select:focus {
+  border-color: var(--fg) !important;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--fg) 14%, transparent) !important;
+}
+
+.bd-modal select option {
+  background: var(--card);
+  color: var(--fg);
+}
+
+.bd-modal .btn.p {
+  background: var(--pri) !important;
+  border-color: var(--pri) !important;
+  color: var(--onpri) !important;
+}
+
+/* Responsive queries */
+@media (max-width: 640px) {
+  .bd-page .w {
+    padding: 0 16px;
+  }
+  .bd-page .ph h1 {
+    font-size: clamp(28px, 7.5vw, 42px);
+    line-height: 1.08;
+    letter-spacing: -0.04em;
+  }
+  .bd-page .ph p {
+    font-size: 14.5px;
+    margin-top: 10px;
+  }
+  .bd-page .bt {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    width: 100%;
+  }
+  .bd-page .bt .btn {
+    height: 44px;
+    padding: 0 10px;
+    font-size: 13px;
+    border-radius: 10px;
+    gap: 6px;
+    justify-content: center;
+  }
+  .bd-page .tl {
+    margin-top: 20px;
+    gap: 8px;
+  }
+  .bd-page .fl {
+    height: 44px;
+    border-radius: 11px;
+    padding: 0 12px;
+  }
+  .bd-page .fl input,
+  .bd-page .fl select {
+    font-size: 13.5px;
+  }
+  .bd-page .dc {
+    padding: 16px;
+    border-radius: 16px;
+    gap: 14px;
+  }
+  .bd-page .bg {
+    width: 48px;
+    height: 48px;
+    font-size: 17px;
+    border-radius: 12px;
+  }
+  .bd-page .nm3 b {
+    font-size: 15.5px;
+  }
+  .bd-page .sp {
+    height: 24px;
+    padding: 0 8px;
+    font-size: 11.5px;
+  }
+  .bd-page .dc .btn {
+    height: 42px;
+    font-size: 13.5px;
+    border-radius: 10px;
+  }
+}
+
+@media (min-width: 700px) {
+  .bd-page .tl {
+    flex-direction: row;
+  }
+  .bd-page .tl .q {
+    flex: 1;
+  }
+  .bd-page .tl .sel {
+    width: 230px;
+  }
+  .bd-page .dg {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 900px) {
+  .bd-page .ph {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    padding-top: 15px;
+  }
+  .bd-page .dg {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bd-page * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Examination, Spring 2026",
+    "courseCode": "CSE228",
+    "courseTitle": "Theory of Computation",
+    "sectionsAndTeachers": "Level: 2 Term: 2 Batch: 67",
+    "time": "02:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Consider the following CFG:\n$S \\to S-S | S(S) | ID | S+S$\n$ID \\to a | b | c | ID2 | ID3$\nGiven string $(a2-b3)/(c+a23)$\ni. Perform (LMD and RMD) for the given string.\nii. Construct the parse tree for the string.\niii. Determine whether the grammar is ambiguous or not.",
+          "displayMath": null,
+          "marks": "2+2+1",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "A company stores logs where:\ni. Every login (L) must have a matching logout (O)\nAny number of error messages (E) may appear in between\nConstruct CFG and Show derivation of: LLEEOO\nii. Derive the following regular expression into CFG: $10 (10 + 1)^* (0 + 11)^*$",
+          "displayMath": null,
+          "marks": "3+2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Consider the following CFG:\n$S \\to Aba | bB | \\epsilon$\n$A \\to aA | BC | CD$\n$B \\to bB | \\epsilon | b$\n$C \\to D | Ab | \\epsilon$\n$D \\to d | S$\nPerform the following steps:\ni) Eliminate null productions($\\epsilon$) from the grammar.\nii) Remove unit productions from the grammar.\niii) Eliminate useless symbols from the grammar.\niv) Convert the resulting grammar into Chomsky Normal Form (CNF).",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Suppose You are designing a syntax checker for a programming language.\nThe language allows expressions of the form:\n$id^n \\$ \\$ id^n$\nWhere: id = identifier (a,b) $ = separator\n*Number of identifiers before and after $ must be equal\nIllustrate the Pushdown Automata for this language",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Transition Function ($\\delta$):\n1. $\\delta(q0, a, Z0) = (q0, AZ0)$\n2. $\\delta(q0, a, A) = (q0, AA)$\n3. $\\delta(q0, b, A) = (q1, \\epsilon)$\n4. $\\delta(q1, b, A) = (q1, \\epsilon)$\n5. $\\delta(q1, b, Z_0) = (q2, BZ0)$\n6. $\\delta(q2, b, B) = (q2, BB)$\n7. $\\delta(q2, c, B) = (q3, \\epsilon)$\n8. $\\delta(q3, c, B) = (q3, \\epsilon)$\n9. $\\delta(q3, \\epsilon, Z0) = (qf, Z0)$\ni) Analyze the language accepted by the PDA.\nii) Verify whether the following string is accepted or rejected. Show all steps using Instantaneous Descriptions (ID):\n( w = aaabbbbcc , aaabbbccc)",
+          "displayMath": null,
+          "marks": "2+3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Use Pumping Lemma for CFL to prove:\n$L = \\{ a^i b^j c^k | i < j < k \\}$ is not a CFL.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Illustrate Turing machine to recognize the language, $L = \\{ 0^n 1^{3n} 2^{3n}, n \\ge 1 \\}$.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

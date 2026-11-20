@@ -1,0 +1,52 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Multimedia and Creative Technology (MCT)",
+    "examTitle": "Quiz 2- Spring 2026",
+    "courseCode": "0613-121",
+    "courseTitle": "Structured programming",
+    "sectionsAndTeachers": "Level: 1 Term: 2 Batch: 39 Course Teacher: Si",
+    "time": "35 min.",
+    "marks": "15",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "Set: D"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "A man goes to a computer shop to buy some hardware components. He buys 2 SSDs, 2 RAM sticks, and 5 keyboards. The price of one SSD is 5000 BDT, one RAM is 3200 BDT, and one keyboard is 800 BDT. 15% VAT is added only on the total price of SSDs. The shop offers a discount on the total bill (for example, 10% discount on the total purchase amount). After applying the discount on the total bill, Write a C program to calculate and display the total price of SSDs, RAMs, and keyboards, the total bill before discount, the discount amount on the total bill, the subtotal after discount, the VAT amount on SSDs, and the final payable amount.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "A school is developing a simple typing practice software for students. When a student presses a key on the keyboard, the system needs to identify whether the entered character is a vowel or a consonant. This feature will help students improve their understanding of English alphabets while practicing typing. Write a C program that takes a character input from the user and checks whether the entered character is a vowel or a consonant using the if-else statement. The program should display an appropriate message based on the condition. If the entered character is not an alphabet, the program should display an error message.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "A digital management system in a school stores monthly reports based on the month number entered by the user. The system accepts a number from 1 to 12, where each number represents a specific month of the year (1 for January, 2 for February, and so on). To make the system user-friendly, it must display the correct month name and the number of days in that month according to the entered month number. Write a C program that takes a month number (1-12) as input from the user and prints the corresponding month name along with the total number of days using the switch statement. If the user enters an invalid number, the program should display an appropriate message.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Nutrition and Food Engineering",
+    "examTitle": "Midterm Examination Summer 2026",
+    "courseCode": "0711-2101",
+    "courseTitle": "Food Chemistry",
+    "sectionsAndTeachers": "Section: 252 All, Course Teacher Initials: JR, MSZ, DMAU, Level and Term: L-2, T-1",
+    "time": "1 hour 30 minutes",
+    "marks": "25",
+    "answerAll": "Maintaining the order of the questions is highly appreciated",
+    "instructions": "The figures in the right margin indicate the full marks and corresponding course outcomes."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define food chemistry with two importance in food safety.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Suppose you are the quality control officer of Amar Food. As a quality control officer, identify the determinants of quality foods.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO1, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Discuss the physical properties of water.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Calculate the water activity of milk powder at $25^{\\circ}C$ temperature. The partial vapor pressure of water from the milk powder (P) is $15.47\\text{ mmHg}$, and the saturated vapor pressure of pure water ($P_o$) at $25^{\\circ}C$ is $23.8\\text{ mmHg}$. Draw a conclusion on your answer whether the milk powder is in the category of low, intermediate, or high-moisture foods.",
+          "displayMath": "a_w = \\frac{P}{P_o} = \\frac{15.47}{23.8}",
+          "marks": "3",
+          "clo": "CLO1, PLO1, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Construct the water activity and reaction rate relationship graph for food stability.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO1, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "How does hydrogenation occur in vegetable oils, and how does it change the texture and shelf stability of food products?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO1, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "What is saturated and unsaturated fatty acids?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Identify the significance of the following tests in fats: (i) Acid Value (ii) Peroxide Value (iii) Saponification Value",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO1, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Define carbohydrates with example.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CLO1, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "What do you understand by epimer and isomer of sugar? Provide one example each of an epimer and an isomer of sugar, and draw their structures.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO1, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "c",
+          "text": "Differentiate between amylose and amylopectin based on their structural properties.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO1, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

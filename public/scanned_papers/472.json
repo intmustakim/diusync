@@ -1,0 +1,141 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Midterm Examination, Summer 2026",
+    "courseCode": "CSE113",
+    "courseTitle": "Programming and Problem Solving",
+    "sectionsAndTeachers": "Level: 1 Term: 2 Batch: 71",
+    "time": "01:30 Hrs",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "text": "Analyze the following C program and answer the questions below:\n#include <stdio.h>\nint main() {\nint arr[5] = {4, 7, 2, 9, 5};\nint sum = 0;\nfor(int i = 0; i < 5; i++) {\nsum += arr[i];\n}\nprintf(\"Sum = %d\\n\", sum);\nreturn 0;\n}",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Identify and list all operators and identifiers used in the given C program.",
+          "displayMath": null,
+          "marks": "02",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Modify the program to calculate the sum of odd numbers in the array",
+          "displayMath": null,
+          "marks": "02",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Identify the syntax errors in the following code snippet. Write down each error with the line number and why you think this is an error:\n1 #include <stdio.h>\n2 int main() {\n3 int arr[6] = {10, 25, 25, 18, 7, 15};\n4 int largest = arr[0];\n5 int secondLargest = arr[-1];\n6 for(i = 1; i < 6; i++) {\n7 if(arr[i] > largest) {\n8 secondlargest = largest;\n9 largest = arr[i];\n10 } else if(arr[i] => secondLargest && arr[i] != largest) {\n11 secondLargest = arr[i];\n12 }\n13 }\n14 printf(\"Second Largest Element = %d\\n\", secondLargest);\n15 return 0;\n16 }",
+          "displayMath": null,
+          "marks": "02",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Write a corrected version of the above program.",
+          "displayMath": null,
+          "marks": "02",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Generate the output of given code below (write only the output segment in a box):\n#include <stdio.h>\nint main()\n{\nfor (int i = 0; i < 5; i++)\n{\nif (i % 4 == i / 3) {\nprintf(\"#\");\n}else {\nprintf(\".\");\n}\nif (i % 3 == 0) {\nprintf(\"\\n\");\n}\n}\nreturn 0;\n}",
+          "displayMath": null,
+          "marks": "02",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "A small juice shop named \"Fresh Sip\" sells fruit juice bottles. A customer buys some bottles and wants to share them equally among friends. Your task is to write a C program that finds how many bottles each friend gets and how many bottles are left.\nInput:\n- Total number of juice bottles (Must Integer)\n- Number of friends (Must Integer)\nOutput:\n- Bottles each friend gets\n- Remaining bottles",
+          "displayMath": null,
+          "marks": "03",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "A power company named \"Daffodil Light Energy\" supplies electricity to both residential houses and commercial buildings. Every month, customers receive a bill based on how much electricity they use. The billing system depends on following measurement.\n- 0-100 units -> 5 taka per unit\n- 101-200 units -> 7 taka per unit for extra units above 100\n- Above 200 units -> 10 taka per unit for extra units above 200 + previous charges\nInput:\n- Total units consumed\nOutput:\n- Total Bill",
+          "displayMath": null,
+          "marks": "03",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "A small digital quiz system is being developed for a coding practice lab. In his system, the user enters two integers, N and K, and the system processes numbers from 1 to N one by one. For each number, it calculates its square and checks whether the square is divisible by K. If it is divisible, the system displays its square value; otherwise, it prints a message saying that \"DIU CSE 71 Batch\". Write a C program to implement this statement.\nInput:\n- Input two integers N and K.\nOutput:\n- Print each line from 1 to N with a given statement and don't forget about the newline.",
+          "displayMath": null,
+          "marks": "03",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 3,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "d",
+          "text": "You are given a number N. Write a C program to print a square grid with N rows and N columns. The grid must be filled by alternating between 0 and the next positive even number (2, 4, 6, 8, ...).\nFollow these simple rules:\n- The very first number at the top-left must be 0.\n- Keep alternating: 0, even number, 0, even number... all the way to the end.\n- Every time you print an even number, increase it by 2 for the next time. Do not reset this count when you start a new row.\nInput:\n- Input N\nOutput:\n- The Display Grid",
+          "displayMath": null,
+          "marks": "03",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "e",
+          "text": "A small data processing system is being developed for a coding lab. The system stores N integers in an array. The user then provides another integer K. The system checks each element of the array and selects only those numbers that are divisible by K. It then prints those divisible numbers and also calculates the average of those selected numbers. Write a C program to implement this task.\nInput:\n- First line two integer N and K\n- Second line N integer using space separate in an array\nOutput:\n- First line prints their average and second line prints divisible number by k.",
+          "displayMath": null,
+          "marks": "03",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

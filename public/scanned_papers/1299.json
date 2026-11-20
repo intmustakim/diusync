@@ -1,0 +1,111 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Examination, Summer 2025",
+    "courseCode": "317",
+    "courseTitle": "Microprocessor and Micro-controller",
+    "sectionsAndTeachers": "Level: 3 Term: 1 Batch: 64",
+    "time": "02:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions [Optional]",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "A temperature monitoring system uses a microcontroller to read data from a temperature sensor and display it on an LCD screen. Show the concepts of Microcontroller to answer the following question. What basic components are typically involved in a microcontroller? How does the microcontroller operate with these components?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "You are working on a portable medical device that uses an STM32L4 microcontroller to process sensor data and display results on an LCD. The device must run on battery power for long periods, yet respond quickly to real-time events. Illustrate the processor organization and explain the process.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Why is the Harvard architecture of the Cortex-M4 beneficial in this application?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "You are designing a security system using an STM32 microcontroller. A motion sensor is connected to one of the GPIO pins configured to generate an external interrupt when motion is detected. When the interrupt occurs, the system should immediately turn on an alarm LED and log the event. Analyse the following task one by one.\n1. How would you configure the GPIO pin connected to the motion sensor to generate an interrupt on the STM32?\n2. What are the advantages of using an interrupt instead of continuously polling the sensor state?\n3. Briefly describe what happens inside the microcontroller when the motion sensor triggers the interrupt.\n4. How would you write the interrupt service routine (ISR) to handle turning on the alarm LED?",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "You want to build:\n• Device A: A laptop computer that can run programs like web browsers and games.\n• Device B: A digital wristwatch that shows time and controls alarms\n1. Which device should use a microprocessor and which should use a microcontroller?\n2. Give two simple differences between a microprocessor and a microcontroller.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "You are programming an 8-bit microcontroller. The AL register contains a status byte where each bit represents a sensor's state (1 = active, 0 = inactive):\nS7 S6 S5 S4 S3 S2 S1 S0\nCurrently, AL = 10110010b. Use the result of AL for each task.\n1. Write the result of performing (SAR AL, 1) on this byte. Explain what happens to each bit.\n2. After the shift, perform (ROR AL, 1) instruction. What will the new value be? Explain how bits move during this operation.\n3. You need to check if the most significant bit and least significant bit were set before the shift.\n4. If you want to rotate the bits circularly to the left by 3 positions, what instruction would you use and what is the resulting binary?\n5. Write the instruction if, Bits 4, 5, and 6 were inverted (bit-flipped).\nAnalyze the results of SAR, ROR, and ROL on the original byte",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "mov ax, 0x1111\nmov bx, 0x2222\ncall sub1\nmov cx, ax\n; End of program\nsub1:\npush bx\nmov bx, 0x3333\ncall sub2\npop bx\nRet\nsub2:\npush ax\nadd ax, bx\npop ax\nret\nEvaluate the final values of AX, BX, and CX after all calls and returns?",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "i, ii, iii",
+          "text": "i. You are given a null-terminated ASCII string stored in memory starting at label STR1. Your task is to write assembly instructions to perform the following operation. Count the number of vowels (A, E, I, O, U) in the resulting string.\nii. You have a string stored at SOURCE: \"ASSEMBLY\" Find the first occurrence of 'M'\niii. A string is stored at STR: \"ASM\" Write an assembly routine to reverse the string",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 3,
+      "questions": []
+    }
+  ]
+}

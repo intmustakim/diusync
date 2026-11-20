@@ -1,0 +1,97 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Mid Examination, Summer 2025",
+    "courseCode": "CSE112",
+    "courseTitle": "Computer Fundamentals",
+    "sectionsAndTeachers": "Level: 1 Term: 1 Batch: 69",
+    "time": "01:30 Hrs",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Divide $(321230)_4$ by $(123)_4$. Show the whole process.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "A construction project has three phases. Phase 1 costs $(2203)_4$ dollars, while Phase 2 costs $(124.2)_8$ dollars. Phase 3 has been operating for $(110)_5$ days, each day costs $(5.43)_6$ dollars. How much more money will be needed for Phase 3 to match the total cost of Phases 1 and 2 combined? (Show the answer in decimal, show the conversion procedures in detail)",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Draw the circuit diagram of the following function using required logic gates: $F(A,B,C) = (AB'C' + AC + (B+C'))$",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "You are tasked with assigning appropriate processing units to two different computational tasks:\n• Task A: A real-time fraud detection system that processes one transaction at a time and must respond within milliseconds.\n• Task B: A data mining operation that analyzes billions of social media posts simultaneously to detect emerging trends.\nYou have access to both high-performance CPUs and GPUs.\nI. Identify which task is better suited for a CPU and which for a GPU.\nII. Justify your choices by comparing the capabilities of CPUs and GPUs in terms of:\n1. Primary Function and Core Count\n2. Memory Access and Task Optimization",
+          "displayMath": null,
+          "marks": "1+2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "A major hospital has implemented an AI system to help doctors prioritize emergency patients based on urgency. The system uses historical patient data to predict which cases need immediate attention. After several months, concerns arise that the AI may be giving lower urgency scores to certain groups of patients based on race or income level. Additionally, patients were not informed that an AI system was part of their diagnosis process.\ni) What ethical issues are present in this scenario, and how might they impact patient care?\nii) How can bias in the training data lead to unfair treatment in AI-driven healthcare decisions?\niii) What steps should the hospital take to ensure the AI system is used ethically, with fairness, transparency, and patient consent in mind?",
+          "displayMath": null,
+          "marks": "2+2+2",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Digital collaboration is the process of working together with others using digital tools and technologies. How can you use Google Doc as a digital collaboration platform?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Suppose you have three friends, Tanjim, Raisa, and Arif, working on different projects related to a smart campus:\n• Tanjim is building a model that predicts student grades using labeled data such as attendance and past scores.\n• Raisa is analyzing campus Wi-Fi data to find patterns in student movement across different areas without any labeled outcomes.\n• Arif is developing a system where a campus robot learns to navigate efficiently by interacting with its environment, receiving feedback based on its actions.\nI. Identify the type of machine learning each friend is using.\nII. Compare these three machine learning approaches based on the type of data they use, the features they consider, and their main objectives.\nIII. Suggest one real-life application of each type of machine learning in a smart campus.",
+          "displayMath": null,
+          "marks": "1.5+2+1.5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

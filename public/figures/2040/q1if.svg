@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 550 480" width="100%" height="100%">
+  <defs>
+    <!-- Arrowhead markers -->
+    <marker id="axis-arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#000000"/>
+    </marker>
+    <marker id="line-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#000000"/>
+    </marker>
+  </defs>
+
+  <style>
+    .label-text { font-family: 'Times New Roman', Times, serif; font-size: 22px; font-style: italic; }
+    .bold-text { font-family: 'Times New Roman', Times, serif; font-size: 22px; font-weight: bold; font-style: normal; }
+    .normal-text { font-family: 'Times New Roman', Times, serif; font-size: 22px; font-style: normal; }
+    .angle-text { font-family: 'Times New Roman', Times, serif; font-size: 20px; font-style: italic; }
+    .fig-text { font-family: 'Times New Roman', Times, serif; font-size: 22px; font-style: normal; }
+    .stroke-main { stroke: #000000; stroke-width: 2.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .stroke-dashed { stroke: #000000; stroke-width: 1.8; stroke-dasharray: 6,4; fill: none; stroke-linecap: round; }
+    .stroke-thin { stroke: #000000; stroke-width: 1.2; fill: none; }
+  </style>
+
+  <g transform="translate(40, -20)">
+    <!-- Main Coordinates Setup:
+         Origin O = (120, 340)
+         Scale r=2 -> 80px (R2=80), r=5 -> 200px (R5=200)
+         x-axis: rightward
+         y-axis: upward
+         Angles:
+         30 deg: x = 120 + R*cos(30) = 120 + R*0.8660, y = 340 - R*sin(30) = 340 - R*0.5
+         60 deg: x = 120 + R*cos(60) = 120 + R*0.5,    y = 340 - R*sin(60) = 340 - R*0.8660
+
+         Points:
+         O: (120, 340)
+         a (2, 60 deg): (120 + 40, 340 - 69.28) = (160.0, 270.72)
+         b (2, 30 deg): (120 + 69.28, 340 - 40) = (189.28, 300.0)
+         c (5, 30 deg): (120 + 173.21, 340 - 100) = (293.21, 240.0)
+         d (5, 60 deg): (120 + 100, 340 - 173.21) = (220.0, 166.79)
+    -->
+
+    <!-- Axes -->
+    <!-- y-axis -->
+    <line x1="120" y1="340" x2="120" y2="40" class="stroke-main" marker-end="url(#axis-arrow)" />
+    <!-- x-axis -->
+    <line x1="120" y1="340" x2="380" y2="340" class="stroke-main" marker-end="url(#axis-arrow)" />
+
+    <!-- Dashed origin-to-angle lines for angle sweeps -->
+    <line x1="120" y1="340" x2="160.0" y2="270.72" class="stroke-dashed" />
+    <line x1="120" y1="340" x2="189.28" y2="300.0" class="stroke-dashed" />
+
+    <!-- Dashed arcs extending to axes -->
+    <!-- Arc r=2 from y-axis (0, 80) to 60 deg -->
+    <!-- y-intercept of r=2 is (120, 260) -->
+    <path d="M 120 260 A 80 80 0 0 1 160.0 270.72" class="stroke-dashed" />
+    <!-- Arc r=2 from 30 deg to x-axis (200, 340) -->
+    <path d="M 189.28 300.0 A 80 80 0 0 1 200 340" class="stroke-dashed" />
+
+    <!-- Arc r=5 from y-axis (120, 140) to 60 deg (220, 166.79) -->
+    <path d="M 120 140 A 200 200 0 0 1 220.0 166.79" class="stroke-dashed" />
+    <!-- Arc r=5 from 30 deg (293.21, 240) to x-axis (320, 340) -->
+    <path d="M 293.21 240.0 A 200 200 0 0 1 320 340" class="stroke-dashed" />
+
+    <!-- SOLID CONTOUR (a -> b -> c -> d -> a) -->
+    <!-- Path segment a -> b (arc r=2 from 60 deg to 30 deg, clockwise) -->
+    <path d="M 160.0 270.72 A 80 80 0 0 1 189.28 300.0" class="stroke-main" />
+
+    <!-- Path segment b -> c (straight line along 30 deg radial) -->
+    <line x1="189.28" y1="300.0" x2="293.21" y2="240.0" class="stroke-main" />
+
+    <!-- Path segment c -> d (arc r=5 from 30 deg to 60 deg, counter-clockwise along path direction d to c) -->
+    <!-- Contour direction: a -> b -> c -> d -> a -->
+    <path d="M 293.21 240.0 A 200 200 0 0 0 220.0 166.79" class="stroke-main" />
+
+    <!-- Path segment d -> a (straight line along 60 deg radial) -->
+    <line x1="220.0" y1="166.79" x2="160.0" y2="270.72" class="stroke-main" />
+
+    <!-- ARROWS ON CONTOUR -->
+    <!-- Arrow on a -> b -->
+    <path d="M 174 286 L 176 288" class="stroke-thin" marker-end="url(#line-arrow)" />
+    <!-- Arrow on b -> c -->
+    <path d="M 235 273.5 L 243 269" class="stroke-thin" marker-end="url(#line-arrow)" />
+    <!-- Arrow on c -> d (pointing towards c or d? In original image, arrow on arc L points counter-clockwise towards c/down-right: from d to c) -->
+    <path d="M 252 195 L 258 201" class="stroke-thin" marker-end="url(#line-arrow)" />
+    <!-- Arrow on d -> a -->
+    <path d="M 194 212 L 189 220" class="stroke-thin" marker-end="url(#line-arrow)" />
+
+    <!-- Angle arcs -->
+    <!-- Outer angle arc (60 deg): radius R = 55 -->
+    <path d="M 175 340 A 55 55 0 0 0 147.5 292.4" class="stroke-thin" />
+    <path d="M 144 298.5 L 147.5 292.4 L 153.5 295.5" class="stroke-thin" /> <!-- Arrowhead at end of 60 deg arc -->
+
+    <!-- Inner angle arc (30 deg): radius R = 40 -->
+    <path d="M 160 340 A 40 40 0 0 0 154.6 320" class="stroke-thin" />
+    <path d="M 150 325 L 154.6 320 L 159 324" class="stroke-thin" /> <!-- Arrowhead at end of 30 deg arc -->
+
+    <!-- Vertices (Dots) -->
+    <circle cx="160.0" cy="270.72" r="2.5" fill="#000000" />
+    <circle cx="189.28" cy="300.0" r="2.5" fill="#000000" />
+    <circle cx="293.21" cy="240.0" r="2.5" fill="#000000" />
+    <circle cx="220.0" cy="166.79" r="2.5" fill="#000000" />
+
+    <!-- LABELS -->
+    <!-- Origin label '0' -->
+    <text x="105" y="352" class="normal-text">0</text>
+
+    <!-- Axis variables -->
+    <text x="115" y="32" class="label-text">y</text>
+    <text x="390" y="348" class="label-text">x</text>
+
+    <!-- Axis tick values -->
+    <!-- y-axis ticks -->
+    <text x="100" y="265" class="normal-text">2</text>
+    <text x="100" y="145" class="normal-text">5</text>
+    <!-- x-axis ticks -->
+    <text x="195" y="365" class="normal-text">2</text>
+    <text x="315" y="365" class="normal-text">5</text>
+
+    <!-- Vertex Labels: a, b, c, d -->
+    <text x="145" y="262" class="label-text">a</text>
+    <text x="196" y="312" class="label-text">b</text>
+    <text x="300" y="242" class="label-text">c</text>
+    <text x="218" y="155" class="label-text">d</text>
+
+    <!-- Contour Label L -->
+    <text x="272" y="180" class="label-text">L</text>
+
+    <!-- Angle Labels -->
+    <text x="146" y="288" class="angle-text">60°</text>
+    <text x="160" y="328" class="angle-text">30°</text>
+
+    <!-- Figure Caption -->
+    <text x="220" y="420" class="fig-text">Fig. 1</text>
+  </g>
+</svg>

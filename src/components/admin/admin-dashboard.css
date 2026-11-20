@@ -1,0 +1,3437 @@
+/* DIU Sync Admin Shell & Dashboard 1:1 Reference CSS */
+
+/* LIGHT MODE (Default and explicitly .light / data-theme="light") */
+.diu-admin-app,
+:root:not(.dark) .diu-admin-app,
+html.light .diu-admin-app,
+html[data-theme="light"] .diu-admin-app,
+:root[data-theme="light"] .diu-admin-app,
+[data-theme="light"] .diu-admin-app {
+  --bg: #f2f1ec;
+  --card: #ffffff;
+  --fg: #0e0e0c;
+  --mut: #5e5d57;
+  --muted: #5e5d57;
+  --sub: #f0efe9;
+  --bd: #e3e1da;
+  --border: #e3e1da;
+  --primary: #0e0e0c;
+  --on-primary: #ffffff;
+  --acc: #2563eb;
+  --ok: #059669;
+  --scrim: rgba(14, 14, 12, 0.45);
+  color-scheme: light;
+}
+
+/* DARK MODE (When .dark class or data-theme="dark" is present) */
+html.dark .diu-admin-app,
+.dark .diu-admin-app,
+html[data-theme="dark"] .diu-admin-app,
+:root[data-theme="dark"] .diu-admin-app,
+[data-theme="dark"] .diu-admin-app {
+  --bg: #0b0b0a;
+  --card: #141412;
+  --fg: #f4f3ee;
+  --mut: #a8a7a0;
+  --muted: #a8a7a0;
+  --sub: #222220;
+  --bd: #2b2b28;
+  --border: #2b2b28;
+  --primary: #f4f3ee;
+  --on-primary: #0b0b0a;
+  --acc: #60a5fa;
+  --ok: #34d399;
+  --scrim: rgba(0, 0, 0, 0.6);
+  color-scheme: dark;
+}
+
+/* Base App Container */
+.diu-admin-app {
+  font-family: var(--font-sans), Geist, system-ui, sans-serif;
+  color: var(--fg);
+  background: var(--bg);
+  min-height: 100vh;
+  width: 100%;
+  max-width: 100%;
+  display: grid;
+  grid-template-columns: 1fr;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.diu-admin-app * {
+  box-sizing: border-box;
+}
+
+.diu-admin-app a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.diu-admin-app button {
+  font: inherit;
+  color: inherit;
+}
+
+/* Sidebar */
+.diu-admin-sb {
+  position: fixed;
+  z-index: 50;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 280px;
+  background: var(--card);
+  border-right: 1px solid var(--bd);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(-100%);
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.15s, border-color 0.15s;
+}
+
+.diu-admin-sb.on {
+  transform: none;
+}
+
+.diu-admin-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  background: var(--scrim);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+
+.diu-admin-scrim.on {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Brand Header */
+.diu-admin-bh {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 20px 12px;
+  flex-shrink: 0;
+}
+
+.diu-admin-lg {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--fg);
+  color: var(--card);
+  display: grid;
+  place-items: center;
+  font: 800 20px var(--font-display), "Bricolage Grotesque", Georgia, serif;
+  flex: none;
+  overflow: hidden;
+  position: relative;
+  transition: background 0.15s, color 0.15s;
+}
+
+.diu-admin-lg img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+.diu-admin-lg-fallback {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+
+.diu-admin-bh b {
+  display: block;
+  font: 800 17px/1.1 var(--font-display), "Bricolage Grotesque", Geist, sans-serif;
+  letter-spacing: -0.03em;
+  color: var(--fg);
+}
+
+.diu-admin-bh small {
+  display: block;
+  color: var(--mut);
+  font-size: 12.5px;
+  margin-top: 2px;
+  max-width: 190px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Navigation List */
+.diu-admin-nv {
+  flex: 1;
+  overflow-y: auto;
+  padding: 4px 12px 12px;
+  scrollbar-width: thin;
+}
+
+.diu-admin-gl {
+  padding: 18px 10px 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--mut);
+}
+
+.diu-admin-ni {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 12px;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--mut);
+  transition: background 0.12s, color 0.12s;
+  cursor: pointer;
+  user-select: none;
+}
+
+.diu-admin-ni:hover {
+  background: var(--sub);
+  color: var(--fg);
+}
+
+.diu-admin-ni[aria-current="page"] {
+  background: var(--fg);
+  color: var(--card);
+}
+
+.diu-admin-ni .diu-admin-i {
+  width: 18px;
+  height: 18px;
+  stroke-width: 2px;
+  flex: none;
+}
+
+.diu-admin-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: auto;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--sub);
+  color: var(--fg);
+}
+
+.diu-admin-ni[aria-current="page"] .diu-admin-badge {
+  background: var(--card);
+  color: var(--fg);
+}
+
+/* Bottom Footer Actions */
+.diu-admin-bf {
+  padding: 12px;
+  border-top: 1px solid var(--bd);
+  display: grid;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.diu-admin-bf a,
+.diu-admin-bf button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 42px;
+  padding: 0 12px;
+  border-radius: 12px;
+  font-size: 14.5px;
+  font-weight: 600;
+  border: 0;
+  background: none;
+  color: var(--mut);
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+  transition: background 0.12s, color 0.12s;
+}
+
+.diu-admin-bf a:hover,
+.diu-admin-bf button:hover {
+  background: var(--sub);
+  color: var(--fg);
+}
+
+.diu-admin-bf .diu-admin-i {
+  width: 18px;
+  height: 18px;
+  stroke-width: 2px;
+  flex: none;
+}
+
+/* Main Content Column */
+.diu-admin-mn {
+  min-width: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Top Sticky Header - Full Width Spanning Right */
+.diu-admin-tp {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  width: 100%;
+  background: color-mix(in srgb, var(--bg) 98%, transparent);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  border-bottom: 1px solid var(--bd);
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.diu-admin-ib {
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--sub);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex: none;
+  color: var(--fg);
+  transition: background 0.12s, color 0.12s;
+}
+
+.diu-admin-ib:hover {
+  background: var(--bd);
+}
+
+.diu-admin-ib .diu-admin-i {
+  width: 18px;
+  height: 18px;
+  stroke-width: 2px;
+}
+
+.diu-admin-live {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  height: 42px;
+  padding: 0 15px;
+  border-radius: 12px;
+  background: var(--sub);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--fg);
+}
+
+.diu-admin-live i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ok);
+  animation: diu-admin-pu 1.6s ease-in-out infinite;
+}
+
+@keyframes diu-admin-pu {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+/* Page Wrapper - Exactly matching reference file (.wrap: max-width: 1120px; margin: 0 auto) */
+.diu-admin-wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 32px 20px 64px;
+  width: 100%;
+  box-sizing: border-box;
+  flex: 1;
+}
+
+.diu-admin-wrap h1 {
+  font: 800 clamp(34px, 6vw, 54px)/1 var(--font-display), "Bricolage Grotesque", Geist, sans-serif;
+  letter-spacing: -0.055em;
+  color: var(--fg);
+  margin: 0;
+}
+
+.diu-admin-wrap .lead,
+.diu-admin-wrap p.diu-doc-lead {
+  color: var(--mut);
+  margin-top: 10px;
+  font-size: 15.5px;
+  max-width: 640px;
+}
+
+/* Dashboard specific elements */
+.diu-dash-wrap {
+  width: 100%;
+}
+
+.diu-dash-title {
+  font: 800 clamp(34px, 6vw, 54px)/1 var(--font-display), "Bricolage Grotesque", Geist, sans-serif;
+  letter-spacing: -0.055em;
+  color: var(--fg);
+  margin: 0;
+}
+
+.diu-dash-lead {
+  color: var(--mut);
+  margin-top: 10px;
+  font-size: 15.5px;
+}
+
+/* Department chips */
+.diu-dash-ch {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  margin: 26px -20px 0;
+  padding: 2px 20px;
+  scrollbar-width: none;
+}
+
+.diu-dash-ch::-webkit-scrollbar {
+  display: none;
+}
+
+.diu-dash-ch button {
+  flex: none;
+  height: 42px;
+  padding: 0 18px;
+  border: 1px solid var(--bd);
+  border-radius: 999px;
+  background: var(--sub);
+  color: var(--mut);
+  font: 700 14px var(--font-sans), Geist, system-ui, sans-serif;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: background 0.12s, color 0.12s, border-color 0.12s;
+}
+
+.diu-dash-ch button:hover {
+  background: var(--bd);
+  color: var(--fg);
+}
+
+.diu-dash-ch button[aria-pressed="true"],
+.diu-dash-ch button[aria-selected="true"],
+.diu-dash-ch button.active {
+  background: var(--fg) !important;
+  color: var(--card) !important;
+  border-color: var(--fg) !important;
+  box-shadow: 0 4px 14px -3px rgba(0, 0, 0, 0.2);
+}
+
+.diu-dash-dn {
+  margin-top: 12px;
+  color: var(--mut);
+  font-size: 14px;
+}
+
+.diu-dash-dn b {
+  color: var(--fg);
+}
+
+/* 4-Column Stat Grid */
+.diu-dash-g4 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.diu-dash-st {
+  background: var(--card);
+  border: 1px solid var(--bd);
+  border-radius: 24px;
+  padding: 22px;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.diu-dash-st .diu-dash-n {
+  font: 800 clamp(34px, 5vw, 50px)/1 var(--font-display), "Bricolage Grotesque", Geist, sans-serif;
+  letter-spacing: -0.055em;
+  font-variant-numeric: tabular-nums;
+  color: var(--fg);
+}
+
+.diu-dash-st .diu-dash-l {
+  margin-top: 8px;
+  color: var(--mut);
+  font-size: 14px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Delta badge */
+.diu-dash-dl {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--sub);
+}
+
+.diu-dash-dl.up {
+  color: var(--ok);
+}
+
+.diu-dash-dl.dn2 {
+  color: #d1242f;
+}
+
+@media (prefers-color-scheme: dark) {
+  .diu-dash-dl.dn2 {
+    color: #ff737d;
+  }
+}
+
+:root[data-theme="dark"] .diu-dash-dl.dn2,
+.dark .diu-dash-dl.dn2 {
+  color: #ff737d;
+}
+
+/* Card container */
+.diu-dash-cd {
+  background: var(--card);
+  border: 1px solid var(--bd);
+  border-radius: 26px;
+  padding: 24px;
+  margin-top: 12px;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.diu-dash-cdh {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.diu-dash-cdh h2 {
+  font: 800 22px/1.1 var(--font-display), "Bricolage Grotesque", Geist, sans-serif;
+  letter-spacing: -0.04em;
+  color: var(--fg);
+  margin: 0;
+}
+
+.diu-dash-cdh p {
+  color: var(--mut);
+  font-size: 14px;
+  margin-top: 6px;
+}
+
+/* Legend */
+.diu-dash-lgd {
+  display: flex;
+  gap: 16px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mut);
+}
+
+.diu-dash-lgd span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.diu-dash-lgd i {
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+}
+
+/* 7-Day Chart Bars */
+.diu-dash-bars {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: clamp(6px, 2vw, 18px);
+  align-items: end;
+  height: 240px;
+  margin-top: 26px;
+}
+
+.diu-dash-col {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  outline: none;
+}
+
+.diu-dash-col .diu-dash-v {
+  text-align: center;
+  font: 700 13px var(--font-mono), "Geist Mono", ui-monospace, monospace;
+  margin-bottom: 8px;
+  color: var(--fg);
+}
+
+.diu-dash-col .diu-dash-vw {
+  display: flex;
+  align-items: flex-end;
+  border-radius: 12px 12px 5px 5px;
+  background: color-mix(in srgb, var(--fg) 13%, transparent);
+  transition: background 0.15s;
+}
+
+.diu-dash-col .diu-dash-pp {
+  width: 100%;
+  border-radius: 12px 12px 5px 5px;
+  background: var(--fg);
+  transition: background 0.15s;
+}
+
+.diu-dash-col.today .diu-dash-vw {
+  background: color-mix(in srgb, var(--acc) 20%, transparent);
+}
+
+.diu-dash-col.today .diu-dash-pp {
+  background: var(--acc);
+}
+
+.diu-dash-col:hover .diu-dash-vw,
+.diu-dash-col:focus-visible .diu-dash-vw {
+  background: color-mix(in srgb, var(--fg) 22%, transparent);
+}
+
+.diu-dash-col.today:hover .diu-dash-vw {
+  background: color-mix(in srgb, var(--acc) 30%, transparent);
+}
+
+.diu-dash-col .diu-dash-d {
+  margin-top: 10px;
+  text-align: center;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--mut);
+  white-space: nowrap;
+}
+
+.diu-dash-col.today .diu-dash-d {
+  color: var(--fg);
+}
+
+/* Tooltip on bar hover */
+.diu-dash-col::after {
+  content: attr(data-tip);
+  position: absolute;
+  left: 50%;
+  top: -6px;
+  transform: translate(-50%, -100%);
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: var(--fg);
+  color: var(--card);
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.12s;
+  z-index: 3;
+}
+
+.diu-dash-col:hover::after,
+.diu-dash-col:focus-visible::after {
+  opacity: 1;
+}
+
+/* Small 4 stats grid */
+.diu-dash-sm4 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.diu-dash-st.sm {
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.diu-dash-st.sm .diu-dash-ic {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--sub);
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: var(--fg);
+  transition: background 0.15s, color 0.15s;
+}
+
+.diu-dash-st.sm .diu-dash-ic svg {
+  width: 20px;
+  height: 20px;
+  stroke-width: 2px;
+}
+
+.diu-dash-st.sm .diu-dash-n {
+  font-size: 30px;
+}
+
+.diu-dash-st.sm .diu-dash-l {
+  margin-top: 4px;
+}
+
+/* Live Routine Banner Card */
+.diu-dash-lr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.diu-dash-lr .diu-dash-t {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.diu-dash-lr .diu-dash-ic {
+  width: 48px;
+  height: 48px;
+  border-radius: 15px;
+  background: var(--sub);
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: var(--fg);
+  transition: background 0.15s, color 0.15s;
+}
+
+.diu-dash-lr .diu-dash-ic svg {
+  width: 22px;
+  height: 22px;
+  stroke-width: 2px;
+}
+
+.diu-dash-lr h2 {
+  font: 800 20px/1.1 var(--font-display), "Bricolage Grotesque", Geist, sans-serif;
+  letter-spacing: -0.04em;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  color: var(--fg);
+  margin: 0;
+}
+
+.diu-dash-lr .diu-dash-pill {
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ok) 16%, transparent);
+  color: var(--ok);
+  font: 800 11px var(--font-sans), Geist, system-ui, sans-serif;
+  letter-spacing: 0.1em;
+  display: inline-flex;
+  align-items: center;
+  text-transform: uppercase;
+}
+
+.diu-dash-lr p {
+  color: var(--mut);
+  font-size: 14px;
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+}
+
+.diu-dash-lr .diu-dash-acts {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.diu-dash-bt {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--sub);
+  color: var(--fg);
+  font-weight: 700;
+  font-size: 14.5px;
+  cursor: pointer;
+  transition: background 0.15s, opacity 0.15s;
+  text-decoration: none;
+}
+
+.diu-dash-bt:hover {
+  background: var(--bd);
+}
+
+.diu-dash-bt.p {
+  background: var(--fg);
+  color: var(--card);
+}
+
+.diu-dash-bt.p:hover {
+  opacity: 0.88;
+}
+
+/* Skeleton loader */
+.diu-dash-sk {
+  animation: diu-dash-sk 1.2s linear infinite;
+  background: linear-gradient(90deg, var(--sub), var(--bd), var(--sub));
+  background-size: 200% 100%;
+  color: transparent !important;
+  border-radius: 8px;
+}
+
+@keyframes diu-dash-sk {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* Responsive queries matching reference */
+@media (min-width: 700px) {
+  .diu-admin-tp {
+    padding: 14px 32px;
+  }
+  .diu-admin-wrap {
+    padding: 40px 32px 80px;
+  }
+  .diu-dash-ch {
+    margin-left: 0;
+    margin-right: 0;
+    padding: 2px 0;
+  }
+  .diu-dash-g4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .diu-dash-sm4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (min-width: 1000px) {
+  .diu-admin-app {
+    grid-template-columns: 280px minmax(0, 1fr);
+    width: 100%;
+  }
+  .diu-admin-sb {
+    transform: none;
+    position: sticky;
+    height: 100vh;
+    grid-column: 1;
+    width: 280px;
+  }
+  .diu-admin-mn {
+    grid-column: 2;
+    min-width: 0;
+    width: 100%;
+  }
+  .diu-admin-ib.diu-admin-mb {
+    display: none;
+  }
+  .diu-admin-scrim {
+    display: none;
+  }
+}
+
+/* Generic Admin inputs and tables in light and dark mode */
+.diu-admin-app input:not([type="checkbox"]):not([type="radio"]):not(.slm-input):not(.slm-sf input),
+.diu-admin-app select:not(.slm-modal select),
+.diu-admin-app textarea:not(.slm-modal textarea) {
+  background: var(--card);
+  color: var(--fg);
+  border: 1px solid var(--bd);
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.diu-admin-app input:not(.slm-input):not(.slm-sf input):focus,
+.diu-admin-app select:not(.slm-modal select):focus,
+.diu-admin-app textarea:not(.slm-modal textarea):focus {
+  outline: none;
+  border-color: var(--acc);
+}
+
+/* ==========================================================================
+   SHARED ADMIN UI (Buttons, Cards, Badges, Icons)
+   ========================================================================== */
+.diu-card {
+  background: var(--card);
+  border: 1px solid var(--bd);
+  border-radius: 26px;
+  padding: 24px;
+  margin-top: 12px;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.diu-bt {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--sub);
+  color: var(--fg);
+  font-weight: 700;
+  font-size: 14.5px;
+  cursor: pointer;
+  transition: background 0.12s, opacity 0.12s, color 0.12s;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.diu-bt:hover {
+  background: var(--bd);
+}
+.diu-bt.p {
+  background: var(--fg);
+  color: var(--card);
+}
+.diu-bt.p:hover {
+  opacity: 0.88;
+}
+.diu-bt.cf {
+  background: #d1242f;
+  color: #fff;
+}
+.diu-bt[disabled] {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* ==========================================================================
+   DOCUMENTS PANEL (1:1 Reference from diu-sync-admin-documents.html)
+   ========================================================================== */
+.diu-doc-lead {
+  color: var(--mut);
+  margin-top: 10px;
+  font-size: 15.5px;
+  max-width: 640px;
+}
+
+.diu-doc-fr {
+  display: grid;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.diu-doc-fg label {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.diu-doc-sel {
+  position: relative;
+}
+
+.diu-doc-sel select {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: 50px;
+  padding: 0 44px 0 16px;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  background: var(--sub);
+  color: var(--fg);
+  font: 600 15px Geist, system-ui, sans-serif;
+  cursor: pointer;
+  transition: border-color 0.12s, background 0.12s;
+}
+
+.diu-doc-sel select:focus {
+  outline: none;
+  border-color: var(--fg);
+}
+
+.diu-doc-sel svg {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--mut);
+  width: 18px;
+  height: 18px;
+}
+
+.diu-doc-hn {
+  margin-top: 14px;
+  color: var(--mut);
+  font-size: 13.5px;
+}
+
+.diu-doc-dz {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  padding: 44px 20px;
+  border: 2px dashed var(--bd);
+  border-radius: 24px;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.diu-doc-dz:hover,
+.diu-doc-dz:focus-visible,
+.diu-doc-dz.on {
+  border-color: var(--fg);
+  background: var(--sub);
+  outline: none;
+}
+
+.diu-doc-dz .diu-doc-ic {
+  width: 58px;
+  height: 58px;
+  border-radius: 18px;
+  background: var(--sub);
+  display: grid;
+  place-items: center;
+  margin-bottom: 8px;
+}
+
+.diu-doc-dz:hover .diu-doc-ic,
+.diu-doc-dz.on .diu-doc-ic {
+  background: var(--card);
+}
+
+.diu-doc-dz .diu-doc-ic svg {
+  width: 26px;
+  height: 26px;
+}
+
+.diu-doc-dz b {
+  font: 800 20px var(--font-display), "Bricolage Grotesque", Geist, sans-serif;
+  letter-spacing: -0.035em;
+}
+
+.diu-doc-dz small {
+  color: var(--mut);
+  font-size: 14px;
+}
+
+.diu-doc-er {
+  margin-top: 12px;
+  color: #d1242f;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: color-mix(in srgb, #d1242f 10%, transparent);
+}
+@media (prefers-color-scheme: dark) {
+  .diu-doc-er { color: #ff737d; }
+}
+.dark .diu-doc-er {
+  color: #ff737d;
+}
+
+.diu-doc-lh {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.diu-doc-lh h2 {
+  font: 800 22px/1.1 var(--font-display), "Bricolage Grotesque", Geist, sans-serif;
+  letter-spacing: -0.04em;
+  margin-right: auto;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.diu-doc-lh h2 span {
+  font: 700 14px Geist, sans-serif;
+  letter-spacing: 0;
+  color: var(--mut);
+}
+
+.diu-doc-sf {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 12px;
+  background: var(--sub);
+  width: 100%;
+}
+
+.diu-doc-sf input {
+  flex: 1;
+  min-width: 0;
+  border: 0 !important;
+  background: none !important;
+  color: var(--fg);
+  font: inherit;
+  font-size: 14.5px;
+  outline: none;
+}
+
+.diu-doc-sf input::placeholder {
+  color: var(--mut);
+}
+
+.diu-doc-dl2 {
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+}
+
+.diu-doc-dr {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 14px;
+  padding: 12px;
+  border-radius: 18px;
+  cursor: pointer;
+  transition: background 0.12s;
+}
+
+.diu-doc-dr:hover,
+.diu-doc-dr[aria-expanded="true"] {
+  background: var(--sub);
+}
+
+.diu-doc-dr:focus-visible {
+  outline: 2px solid var(--fg);
+}
+
+.diu-doc-ft {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font: 800 11px Geist, system-ui, sans-serif;
+  letter-spacing: 0.06em;
+  color: var(--k);
+  background: color-mix(in srgb, var(--k) 14%, transparent);
+  flex: none;
+}
+
+.diu-doc-tx {
+  flex: 1;
+  min-width: 0;
+}
+
+.diu-doc-tx b {
+  display: block;
+  font-size: 15.5px;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.diu-doc-tx small {
+  display: block;
+  margin-top: 3px;
+  color: var(--mut);
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.diu-doc-rt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.diu-doc-pl {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 9px;
+  background: var(--bd);
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--fg);
+}
+
+.diu-doc-pl.ok {
+  color: var(--ok);
+  background: color-mix(in srgb, var(--ok) 15%, transparent);
+}
+
+.diu-doc-pl.wn {
+  color: #b45309;
+  background: color-mix(in srgb, #d97706 16%, transparent);
+}
+
+.diu-doc-pl.bd {
+  color: #d1242f;
+  background: color-mix(in srgb, #d1242f 14%, transparent);
+}
+
+@media (prefers-color-scheme: dark) {
+  .diu-doc-pl.wn { color: #fbbf24; }
+  .diu-doc-pl.bd { color: #ff737d; }
+}
+.dark .diu-doc-pl.wn { color: #fbbf24; }
+.dark .diu-doc-pl.bd { color: #ff737d; }
+
+.diu-doc-sp {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2.2px solid currentColor;
+  border-right-color: transparent;
+  animation: diu-doc-sp 0.8s linear infinite;
+  display: inline-block;
+}
+
+@keyframes diu-doc-sp {
+  to { transform: rotate(360deg); }
+}
+
+.diu-doc-dx {
+  height: 40px;
+  min-width: 40px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--mut);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font: 700 13.5px Geist, system-ui, sans-serif;
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s;
+}
+
+.diu-doc-dx:hover {
+  background: color-mix(in srgb, #d1242f 14%, transparent);
+  color: #d1242f;
+}
+
+.diu-doc-dx.cf {
+  background: #d1242f;
+  color: #fff;
+}
+
+.diu-doc-dt {
+  margin: 4px 0 10px;
+  padding: 22px;
+  border: 1px solid var(--bd);
+  border-radius: 22px;
+  background: var(--bg);
+}
+
+.diu-doc-dth {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  justify-content: space-between;
+}
+
+.diu-doc-dth h3 {
+  font: 800 20px/1.15 var(--font-display), "Bricolage Grotesque", Geist, sans-serif;
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+
+.diu-doc-dth p {
+  color: var(--mut);
+  font-size: 13.5px;
+  margin-top: 6px;
+}
+
+.diu-doc-fa4 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.diu-doc-fa {
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--sub);
+}
+
+.diu-doc-fa small {
+  display: block;
+  color: var(--mut);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.diu-doc-fa b {
+  display: block;
+  margin-top: 5px;
+  font-size: 16px;
+}
+
+.diu-doc-tl {
+  list-style: none;
+  padding: 0;
+  margin-top: 14px;
+}
+
+.diu-doc-tl li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 7px 0;
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+.diu-doc-tl li::before {
+  content: "";
+  position: absolute;
+  left: 13px;
+  top: -13px;
+  height: 26px;
+  width: 2px;
+  background: var(--bd);
+}
+
+.diu-doc-tl li:first-child::before {
+  display: none;
+}
+
+.diu-doc-tl .c {
+  position: relative;
+  z-index: 1;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--sub);
+  color: var(--mut);
+  flex: none;
+}
+
+.diu-doc-tl .c svg {
+  width: 15px;
+  height: 15px;
+  stroke-width: 2.6;
+}
+
+.diu-doc-tl li.d .c {
+  background: var(--ok);
+  color: var(--bg);
+}
+
+.diu-doc-tl li.d::before {
+  background: var(--ok);
+}
+
+.diu-doc-tl li.a .c {
+  background: var(--sub);
+}
+
+.diu-doc-dtf {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--bd);
+  font-size: 13.5px;
+  color: var(--mut);
+}
+
+.diu-doc-dtf code {
+  font: 700 12.5px "Geist Mono", ui-monospace, monospace;
+  color: var(--fg);
+  background: var(--sub);
+  padding: 4px 9px;
+  border-radius: 8px;
+  margin-left: 6px;
+}
+
+.diu-doc-em {
+  text-align: center;
+  padding: 44px 12px;
+  color: var(--mut);
+}
+
+.diu-doc-em b {
+  display: block;
+  font: 800 20px var(--font-display), "Bricolage Grotesque", Geist, sans-serif;
+  color: var(--fg);
+  letter-spacing: -0.03em;
+  margin-bottom: 4px;
+}
+
+@media (min-width: 700px) {
+  .diu-doc-fr { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .diu-doc-sf { width: 280px; }
+  .diu-doc-fa4 { grid-template-columns: repeat(4, 1fr); }
+  .diu-doc-dz { padding: 56px 20px; }
+}
+
+@media (max-width: 699px) {
+  .diu-doc-rt { width: 100%; margin-left: 60px; }
+  .diu-doc-dr { padding: 12px 8px; }
+}
+
+/* ==========================================================================
+   AI REVIEW PANEL (1:1 Reference from diu-sync-admin-ai-review.html)
+   ========================================================================== */
+.diu-rev-rh {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.diu-rev-ab {
+  position: sticky;
+  top: 70px;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin: 22px 0 0;
+  padding: 12px 20px;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--bd);
+  border-radius: 20px;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.diu-rev-pr {
+  flex: 1;
+  min-width: 180px;
+}
+
+.diu-rev-pr small {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mut);
+  margin-bottom: 7px;
+}
+
+.diu-rev-pr small b {
+  color: var(--fg);
+}
+
+.diu-rev-pb {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--bd);
+  overflow: hidden;
+  display: flex;
+}
+
+.diu-rev-pb i {
+  display: block;
+  height: 100%;
+  transition: width 0.25s;
+}
+
+.diu-rev-pb .a {
+  background: var(--ok);
+}
+
+.diu-rev-pb .r {
+  background: #d1242f;
+}
+
+.diu-rev-abtn {
+  display: flex;
+  gap: 8px;
+}
+
+.diu-rev-cov {
+  display: grid;
+  gap: 20px;
+  align-items: center;
+}
+
+.diu-rev-ring {
+  position: relative;
+  width: 104px;
+  height: 104px;
+  flex: none;
+}
+
+.diu-rev-ring svg {
+  width: 104px;
+  height: 104px;
+  transform: rotate(-90deg);
+}
+
+.diu-rev-ring circle {
+  fill: none;
+  stroke-width: 9;
+}
+
+.diu-rev-ring .t {
+  stroke: var(--bd);
+}
+
+.diu-rev-ring .v {
+  stroke: var(--ok);
+  stroke-linecap: round;
+  stroke-dasharray: 276.5;
+  transition: stroke-dashoffset 0.4s;
+}
+
+.diu-rev-ring b {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font: 800 24px var(--font-display), "Bricolage Grotesque", Geist, sans-serif;
+  letter-spacing: -0.04em;
+}
+
+.diu-rev-cvh {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.diu-rev-cvh h2 {
+  font: 800 22px/1.1 var(--font-display), "Bricolage Grotesque", Geist, sans-serif;
+  letter-spacing: -0.04em;
+}
+
+.diu-rev-cvh p {
+  color: var(--mut);
+  font-size: 14px;
+  margin-top: 6px;
+}
+
+.diu-rev-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.diu-rev-tl2 {
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--sub);
+}
+
+.diu-rev-tl2 b {
+  display: block;
+  font: 800 26px/1 var(--font-display), "Bricolage Grotesque", Geist, sans-serif;
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+}
+
+.diu-rev-tl2 small {
+  display: block;
+  margin-top: 6px;
+  color: var(--mut);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.diu-rev-tl2.bad {
+  background: color-mix(in srgb, #d1242f 13%, transparent);
+}
+
+.diu-rev-tl2.bad b {
+  color: #d1242f;
+}
+
+@media (prefers-color-scheme: dark) {
+  .diu-rev-tl2.bad b { color: #ff737d; }
+}
+.dark .diu-rev-tl2.bad b {
+  color: #ff737d;
+}
+
+.diu-rev-mf {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.diu-rev-fg label {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 700;
+  margin-bottom: 7px;
+}
+
+.diu-rev-in,
+.diu-rev-sl {
+  width: 100%;
+  height: 46px;
+  padding: 0 14px;
+  border: 2px solid transparent !important;
+  border-radius: 12px;
+  background: var(--sub) !important;
+  color: var(--fg) !important;
+  font: 600 14.5px Geist, system-ui, sans-serif;
+  transition: border-color 0.12s;
+}
+
+.diu-rev-in:focus,
+.diu-rev-sl:focus {
+  outline: none;
+  border-color: var(--fg) !important;
+}
+
+.diu-rev-in::placeholder {
+  color: var(--mut);
+}
+
+.diu-rev-in.mi {
+  background: color-mix(in srgb, #d1242f 11%, var(--sub)) !important;
+}
+
+.diu-rev-sw {
+  position: relative;
+}
+
+.diu-rev-sw select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 38px;
+  cursor: pointer;
+}
+
+.diu-rev-sw svg {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: var(--mut);
+  width: 18px;
+  height: 18px;
+}
+
+.diu-rev-tg {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 46px;
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.diu-rev-tg input {
+  position: absolute;
+  opacity: 0;
+}
+
+.diu-rev-tg i {
+  position: relative;
+  display: block;
+  width: 46px;
+  height: 28px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--mut) 40%, var(--bd));
+  transition: background 0.15s;
+  flex: none;
+}
+
+.diu-rev-tg i::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.15s;
+}
+
+.diu-rev-tg input:checked + i {
+  background: var(--ok);
+}
+
+.diu-rev-tg input:checked + i::after {
+  transform: translateX(18px);
+}
+
+.diu-rev-tg input:focus-visible + i {
+  outline: 2px solid var(--fg);
+  outline-offset: 2px;
+}
+
+.diu-rev-tabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.diu-rev-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.diu-rev-tabs button {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--sub);
+  font: 700 14px Geist, system-ui, sans-serif;
+  cursor: pointer;
+  transition: background 0.12s;
+  color: var(--fg);
+}
+
+.diu-rev-tabs button:hover {
+  background: var(--bd);
+}
+
+.diu-rev-tabs button[aria-pressed="true"] {
+  background: var(--fg);
+  color: var(--card);
+}
+
+.diu-rev-tabs em {
+  font-style: normal;
+  font-size: 12.5px;
+  opacity: 0.65;
+}
+
+.diu-rev-fl2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.diu-rev-bar2 {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+  align-items: center;
+}
+
+.diu-rev-bar2 small {
+  margin-left: auto;
+  color: var(--mut);
+  font-size: 13.5px;
+}
+
+.diu-rev-cc {
+  border: 1px solid var(--bd);
+  border-radius: 24px;
+  background: var(--card);
+  padding: 18px;
+  margin-top: 12px;
+  transition: border-color 0.15s, opacity 0.15s;
+}
+
+.diu-rev-cc.ap {
+  border-color: var(--ok);
+}
+
+.diu-rev-cc.rj {
+  opacity: 0.6;
+  border-color: var(--bd);
+}
+
+.diu-rev-chd {
+  display: flex;
+  align-items: center;
+  gap: 10px 12px;
+  flex-wrap: wrap;
+}
+
+.diu-rev-chd h3 {
+  font: 800 19px/1.1 var(--font-display), "Bricolage Grotesque", Geist, sans-serif;
+  letter-spacing: -0.04em;
+}
+
+.diu-rev-chd .sm {
+  color: var(--mut);
+  font-size: 13.5px;
+  font-weight: 500;
+  flex: 1;
+  min-width: 160px;
+}
+
+.diu-rev-ff {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.diu-rev-ff label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--mut);
+  margin-bottom: 6px;
+}
+
+.diu-rev-ff .diu-rev-in {
+  height: 42px;
+}
+
+.diu-rev-dbg {
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--mut);
+}
+
+.diu-rev-dbg summary {
+  cursor: pointer;
+  font-weight: 600;
+  width: max-content;
+}
+
+.diu-rev-dbg pre {
+  margin-top: 8px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--sub);
+  font: 600 12.5px/1.6 "Geist Mono", ui-monospace, monospace;
+  color: var(--fg);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.diu-rev-dec {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.diu-rev-dec button {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--sub);
+  font: 700 14.5px Geist, system-ui, sans-serif;
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s;
+  color: var(--fg);
+}
+
+.diu-rev-dec button:hover {
+  background: var(--bd);
+}
+
+.diu-rev-dec .a[aria-pressed="true"] {
+  background: var(--ok);
+  color: #fff;
+}
+
+.diu-rev-dec .r[aria-pressed="true"] {
+  background: #d1242f;
+  color: #fff;
+}
+
+.diu-rev-mr {
+  display: block;
+  margin: 16px auto 0;
+  height: 48px;
+  padding: 0 24px;
+}
+
+@media (min-width: 700px) {
+  .diu-rev-tiles { grid-template-columns: repeat(4, 1fr); }
+  .diu-rev-mf { grid-template-columns: repeat(4, 1fr); }
+  .diu-rev-ff { grid-template-columns: repeat(4, 1fr); }
+  .diu-rev-fl2 { grid-template-columns: repeat(2, minmax(0, 280px)); }
+  .diu-rev-cov { grid-template-columns: auto 1fr; }
+  .diu-rev-dec button { flex: none; min-width: 130px; }
+}
+
+@media (min-width: 1180px) {
+  .diu-rev-tiles { grid-template-columns: repeat(7, 1fr); }
+}
+
+/* ==========================================================================
+   ROUTINE MANAGER PANEL (1:1 Unified Admin Aesthetics)
+   ========================================================================== */
+.diu-rtn-lead {
+  color: var(--mut);
+  margin-top: 10px;
+  font-size: 15.5px;
+  max-width: 680px;
+}
+
+.diu-rtn-dept-bar {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  margin: 24px 0 0;
+  padding: 2px 0;
+  scrollbar-width: none;
+}
+.diu-rtn-dept-bar::-webkit-scrollbar {
+  display: none;
+}
+.diu-rtn-dept-bar button {
+  flex: none;
+  height: 42px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--sub);
+  color: var(--fg);
+  font: 700 14px Geist, system-ui, sans-serif;
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s;
+}
+.diu-rtn-dept-bar button:hover {
+  background: var(--bd);
+}
+.diu-rtn-dept-bar button[aria-pressed="true"] {
+  background: var(--fg);
+  color: var(--card);
+}
+
+.diu-rtn-dn {
+  margin-top: 12px;
+  color: var(--mut);
+  font-size: 14px;
+}
+.diu-rtn-dn b {
+  color: var(--fg);
+}
+
+.diu-rtn-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 18px;
+}
+@media (min-width: 700px) {
+  .diu-rtn-stat-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.diu-rtn-stat-card {
+  background: var(--card);
+  border: 1px solid var(--bd);
+  border-radius: 20px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transition: background 0.15s, border-color 0.15s;
+}
+.diu-rtn-stat-card .val {
+  font: 800 clamp(22px, 3.2vw, 30px)/1 var(--font-display), "Bricolage Grotesque", Geist, sans-serif;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  color: var(--fg);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.diu-rtn-stat-card .lbl {
+  margin-top: 6px;
+  color: var(--mut);
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.diu-rtn-pill-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 4px 0;
+}
+.diu-rtn-pill-group::-webkit-scrollbar {
+  display: none;
+}
+.diu-rtn-pill-btn {
+  flex: none;
+  height: 38px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--sub);
+  color: var(--fg);
+  font: 700 13.5px Geist, system-ui, sans-serif;
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s;
+  white-space: nowrap;
+}
+.diu-rtn-pill-btn:hover {
+  background: var(--bd);
+}
+.diu-rtn-pill-btn[aria-pressed="true"] {
+  background: var(--fg);
+  color: var(--card);
+}
+
+.diu-rtn-section-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+.diu-rtn-section-input {
+  height: 38px;
+  width: 130px;
+  padding: 0 14px;
+  border-radius: 12px;
+  background: var(--sub) !important;
+  border: 2px solid transparent !important;
+  color: var(--fg) !important;
+  font: 700 13px Geist, system-ui, sans-serif;
+  text-transform: uppercase;
+}
+.diu-rtn-section-input:focus {
+  outline: none;
+  border-color: var(--fg) !important;
+}
+
+.diu-rtn-class-card {
+  border: 1px solid var(--bd);
+  border-radius: 20px;
+  background: var(--card);
+  padding: 16px 20px;
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  transition: background 0.12s, border-color 0.12s;
+}
+.diu-rtn-class-card:hover {
+  background: color-mix(in srgb, var(--card) 95%, var(--sub));
+}
+.diu-rtn-class-card.has-conflict {
+  border-color: #d1242f;
+  background: color-mix(in srgb, #d1242f 5%, var(--card));
+}
+
+.diu-rtn-class-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 1;
+  min-width: 240px;
+}
+
+.diu-rtn-day-badge {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font: 800 12px Geist, system-ui, sans-serif;
+  letter-spacing: 0.05em;
+  background: var(--sub);
+  color: var(--fg);
+  flex: none;
+  text-transform: uppercase;
+}
+
+.diu-rtn-class-info b {
+  display: block;
+  font-size: 15.5px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.diu-rtn-class-info small {
+  display: block;
+  margin-top: 3px;
+  color: var(--mut);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.diu-rtn-class-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.diu-rtn-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 10px;
+  background: var(--sub);
+  color: var(--fg);
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.diu-rtn-tag.teacher {
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.diu-rtn-tag.room {
+  background: color-mix(in srgb, var(--acc) 12%, transparent);
+  color: var(--acc);
+}
+.diu-rtn-tag.conflict {
+  background: color-mix(in srgb, #d1242f 14%, transparent);
+  color: #d1242f;
+}
+@media (prefers-color-scheme: dark) {
+  .diu-rtn-tag.conflict { color: #ff737d; }
+}
+.dark .diu-rtn-tag.conflict {
+  color: #ff737d;
+}
+
+/* ==========================================================================
+   VERSIONS PANEL (.diu-ver-*)
+   ========================================================================== */
+
+.diu-ver-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.diu-ver-item {
+  background: var(--card);
+  border: 1px solid var(--bd);
+  border-radius: 24px;
+  padding: 24px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.diu-ver-item:hover {
+  border-color: color-mix(in srgb, var(--bd) 60%, var(--fg));
+}
+
+.diu-ver-item.is-live {
+  border-color: color-mix(in srgb, var(--ok) 45%, var(--bd));
+}
+
+.diu-ver-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.diu-ver-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--fg);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  letter-spacing: -0.015em;
+}
+
+.diu-ver-meta {
+  font-size: 13px;
+  color: var(--mut);
+  margin-top: 5px;
+  line-height: 1.5;
+}
+
+.diu-ver-tags {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.diu-ver-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.diu-ver-confirm {
+  margin-top: 16px;
+  padding: 16px 20px;
+  border-radius: 18px;
+  background: color-mix(in srgb, #d1242f 8%, var(--card));
+  border: 1px solid color-mix(in srgb, #d1242f 35%, transparent);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.diu-ver-confirm p {
+  font-size: 14px;
+  color: var(--fg);
+  font-weight: 500;
+}
+
+.diu-ver-editor-box {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--bd);
+}
+
+/* ==========================================================================
+   PARSER LIBRARY (.diu-psr-*)
+   ========================================================================== */
+
+.diu-psr-arch-box {
+  background: var(--card);
+  border: 1px solid var(--bd);
+  border-radius: 24px;
+  padding: 24px;
+  margin-top: 16px;
+  margin-bottom: 20px;
+}
+
+.diu-psr-tree {
+  background: var(--sub);
+  border: 1px solid var(--bd);
+  border-radius: 18px;
+  padding: 18px 22px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13px;
+  color: var(--fg);
+  line-height: 1.65;
+  overflow-x: auto;
+}
+
+.diu-psr-tabs {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+  margin-bottom: 16px;
+}
+
+.diu-psr-tab-btn {
+  padding: 10px 20px;
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: 600;
+  background: var(--sub);
+  color: var(--mut);
+  border: 1px solid var(--bd);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.15s ease;
+}
+
+.diu-psr-tab-btn:hover {
+  color: var(--fg);
+  border-color: color-mix(in srgb, var(--bd) 60%, var(--fg));
+}
+
+.diu-psr-tab-btn[aria-selected="true"],
+.diu-psr-tab-btn.active {
+  background: var(--fg);
+  color: var(--card);
+  border-color: var(--fg);
+  box-shadow: 0 4px 14px -3px rgba(0, 0, 0, 0.2);
+}
+
+.diu-psr-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+@media (max-width: 640px) {
+  .diu-psr-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.diu-psr-card {
+  background: var(--card);
+  border: 1px solid var(--bd);
+  border-radius: 24px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.diu-psr-card:hover {
+  border-color: color-mix(in srgb, var(--bd) 60%, var(--fg));
+}
+
+.diu-psr-meter-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.diu-psr-meter-bar {
+  flex: 1;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--sub);
+  overflow: hidden;
+}
+
+.diu-psr-meter-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--ok);
+  transition: width 0.3s ease;
+}
+
+.diu-psr-path-badge {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 11.5px;
+  background: var(--sub);
+  border: 1px solid var(--bd);
+  padding: 4px 10px;
+  border-radius: 8px;
+  color: var(--mut);
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   MODAL DIALOGS (.diu-modal-*)
+   ========================================================================== */
+
+.diu-modal-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.diu-modal-box {
+  background: var(--card);
+  border: 1px solid var(--bd);
+  border-radius: 26px;
+  width: 100%;
+  box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.45);
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.diu-modal-header {
+  padding: 22px 24px;
+  border-bottom: 1px solid var(--bd);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.diu-modal-body {
+  padding: 24px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.diu-modal-footer {
+  padding: 18px 24px;
+  border-top: 1px solid var(--bd);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+/* ==========================================================================
+   FACULTY INFORMATION PANEL (.diu-fac-*) 1:1 MATCH
+   ========================================================================== */
+
+.diu-fac-lay {
+  display: grid;
+  gap: 12px;
+  margin-top: 26px;
+  align-items: start;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.diu-fac-side {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 1180px) {
+  .diu-fac-lay {
+    grid-template-columns: 340px minmax(0, 1fr) !important;
+  }
+  .diu-fac-side {
+    position: sticky;
+    top: 86px;
+  }
+}
+
+@media (max-width: 1179px) {
+  .diu-fac-side {
+    order: 2;
+  }
+}
+
+.diu-fac-cd {
+  background: var(--card);
+  border: 1px solid var(--bd);
+  border-radius: 26px;
+  padding: 24px;
+  margin-top: 12px;
+}
+
+@media (max-width: 699px) {
+  .diu-fac-cd {
+    padding: 18px;
+  }
+}
+
+.diu-fac-cd h2 {
+  font: 800 20px/1.1 "Bricolage Grotesque", Geist, sans-serif;
+  letter-spacing: -0.04em;
+  color: var(--fg);
+  margin: 0;
+}
+
+.diu-fac-cd p.diu-fac-d {
+  color: var(--mut);
+  font-size: 14px;
+  margin-top: 8px;
+  line-height: 1.5;
+  margin-bottom: 0;
+}
+
+.diu-fac-ic2 {
+  width: 48px;
+  height: 48px;
+  border-radius: 15px;
+  background: var(--sub);
+  display: grid;
+  place-items: center;
+  margin-bottom: 14px;
+  color: var(--fg);
+}
+
+.diu-fac-fg {
+  margin-top: 16px;
+}
+
+.diu-fac-fg label {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 700;
+  margin-bottom: 7px;
+  color: var(--fg);
+}
+
+.diu-fac-in,
+.diu-fac-sl,
+select.diu-fac-sl,
+input.diu-fac-in {
+  width: 100% !important;
+  height: 46px !important;
+  padding: 0 14px !important;
+  border: 2px solid transparent !important;
+  border-radius: 12px !important;
+  background: var(--sub) !important;
+  background-color: var(--sub) !important;
+  color: var(--fg) !important;
+  font: 600 14.5px Geist, system-ui, sans-serif !important;
+  transition: border-color 0.12s !important;
+  box-shadow: none !important;
+  -webkit-box-shadow: none !important;
+  outline: none !important;
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  appearance: none !important;
+}
+
+.diu-fac-tx {
+  width: 100% !important;
+  padding: 12px 14px !important;
+  border: 2px solid transparent !important;
+  border-radius: 12px !important;
+  background: var(--sub) !important;
+  background-color: var(--sub) !important;
+  color: var(--fg) !important;
+  font: 500 13.5px "Geist Mono", ui-monospace, monospace !important;
+  transition: border-color 0.12s !important;
+  box-shadow: none !important;
+  outline: none !important;
+  resize: vertical;
+  line-height: 1.5 !important;
+}
+
+.diu-fac-tx:focus {
+  outline: none !important;
+  border-color: var(--fg) !important;
+  box-shadow: none !important;
+}
+
+.diu-fac-tx::placeholder {
+  color: var(--mut) !important;
+  font-family: inherit !important;
+}
+
+.diu-fac-sw select,
+.diu-fac-sw select.diu-fac-sl {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  padding-right: 38px !important;
+  cursor: pointer !important;
+  background: var(--sub) !important;
+  background-color: var(--sub) !important;
+  color: var(--fg) !important;
+  border: 2px solid transparent !important;
+}
+
+.diu-fac-sw select option {
+  background: var(--card) !important;
+  background-color: var(--card) !important;
+  color: var(--fg) !important;
+}
+
+.diu-fac-in:focus,
+.diu-fac-sl:focus,
+select.diu-fac-sl:focus,
+input.diu-fac-in:focus {
+  outline: none !important;
+  border-color: var(--fg) !important;
+  box-shadow: none !important;
+  -webkit-box-shadow: none !important;
+}
+
+.diu-fac-in::placeholder {
+  color: var(--mut) !important;
+  font-weight: 500 !important;
+}
+
+.diu-fac-in[aria-invalid="true"],
+input.diu-fac-in[aria-invalid="true"] {
+  border-color: #d1242f !important;
+}
+
+.diu-fac-sw {
+  position: relative;
+  width: 100%;
+}
+
+.diu-fac-sw svg {
+  position: absolute !important;
+  right: 12px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  pointer-events: none !important;
+  color: var(--mut) !important;
+  width: 18px !important;
+  height: 18px !important;
+}
+
+.diu-fac-dz {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+  padding: 26px 14px;
+  border: 2px dashed var(--bd) !important;
+  border-radius: 18px;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.diu-fac-dz:hover,
+.diu-fac-dz:focus-visible,
+.diu-fac-dz.on {
+  border-color: var(--fg) !important;
+  background: var(--sub) !important;
+  outline: none !important;
+}
+
+.diu-fac-dz b {
+  font-size: 14.5px;
+  color: var(--fg);
+}
+
+.diu-fac-dz small {
+  color: var(--mut);
+  font-size: 13px;
+}
+
+.diu-fac-fc {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--sub);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.diu-fac-fc span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.diu-fac-fc button {
+  border: 0;
+  background: none;
+  color: var(--mut);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  padding: 4px;
+  border-radius: 6px;
+  transition: background 0.12s, color 0.12s;
+}
+
+.diu-fac-fc button:hover {
+  background: var(--bd);
+  color: var(--fg);
+}
+
+.diu-fac-fc[hidden] {
+  display: none;
+}
+
+.diu-fac-er {
+  color: #d1242f;
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 6px;
+}
+
+html.dark .diu-fac-er,
+[data-theme="dark"] .diu-fac-er {
+  color: #ff737d;
+}
+
+.diu-fac-er[hidden] {
+  display: none;
+}
+
+.diu-fac-bt {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 16px;
+  border: 0 !important;
+  border-radius: 12px !important;
+  background: var(--sub) !important;
+  font: 700 14px Geist, system-ui, sans-serif !important;
+  cursor: pointer;
+  transition: background 0.12s, opacity 0.12s, color 0.12s;
+  color: var(--fg) !important;
+  white-space: nowrap;
+  box-shadow: none !important;
+}
+
+.diu-fac-bt:hover {
+  background: var(--bd) !important;
+}
+
+.diu-fac-bt.p {
+  background: var(--fg) !important;
+  color: var(--card) !important;
+}
+
+.diu-fac-bt.p:hover {
+  opacity: 0.88;
+}
+
+.diu-fac-bt.w {
+  width: 100% !important;
+  height: 48px !important;
+  margin-top: 16px;
+}
+
+.diu-fac-bt:disabled,
+.diu-fac-bt[disabled] {
+  opacity: 0.35 !important;
+  cursor: not-allowed !important;
+}
+
+.diu-fac-bt.cf {
+  background: #d1242f !important;
+  color: #fff !important;
+}
+
+.diu-fac-bt svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+}
+
+.diu-fac-map {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--sub);
+}
+
+.diu-fac-map .diu-fac-ci {
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: var(--fg);
+  color: var(--card);
+  font: 700 13px "Geist Mono", ui-monospace, monospace;
+}
+
+.diu-fac-map .diu-fac-nm {
+  font-weight: 700;
+  font-size: 14.5px;
+  color: var(--fg);
+}
+
+.diu-fac-map svg {
+  color: var(--mut);
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.diu-fac-tb {
+  display: grid;
+  gap: 10px;
+}
+
+@media (min-width: 700px) {
+  .diu-fac-tb {
+    grid-template-columns: 1fr 240px;
+  }
+}
+
+@media (max-width: 699px) {
+  .diu-fac-tb {
+    grid-template-columns: 1fr;
+  }
+}
+
+.diu-fac-sf {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  height: 46px !important;
+  padding: 0 14px !important;
+  border-radius: 12px !important;
+  background: var(--sub) !important;
+  background-color: var(--sub) !important;
+  border: 2px solid transparent !important;
+  cursor: text !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  transition: border-color 0.12s !important;
+}
+
+.diu-fac-sf:focus-within {
+  border-color: var(--fg) !important;
+}
+
+.diu-fac-sf svg {
+  color: var(--mut) !important;
+  width: 17px !important;
+  height: 17px !important;
+  flex: none !important;
+}
+
+.diu-fac-sf input,
+.diu-fac-sf input[type="search"],
+.diu-fac-sf input[type="text"] {
+  flex: 1 !important;
+  min-width: 0 !important;
+  border: 0 !important;
+  border-width: 0 !important;
+  border-style: none !important;
+  outline: none !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  color: var(--fg) !important;
+  font: inherit !important;
+  font-size: 14.5px !important;
+  font-weight: 500 !important;
+  box-shadow: none !important;
+  -webkit-box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  height: 100% !important;
+  line-height: inherit !important;
+  border-radius: 0 !important;
+  -webkit-appearance: none !important;
+  appearance: none !important;
+}
+
+.diu-fac-sf input:focus,
+.diu-fac-sf input[type="search"]:focus {
+  outline: none !important;
+  box-shadow: none !important;
+  -webkit-box-shadow: none !important;
+  border: 0 !important;
+}
+
+.diu-fac-sf input::placeholder {
+  color: var(--mut) !important;
+  font-weight: 500 !important;
+  opacity: 1 !important;
+}
+
+.diu-fac-sf input::-webkit-search-decoration,
+.diu-fac-sf input::-webkit-search-cancel-button,
+.diu-fac-sf input::-webkit-search-results-button,
+.diu-fac-sf input::-webkit-search-results-decoration {
+  display: none !important;
+  -webkit-appearance: none !important;
+}
+
+.diu-fac-ac {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  align-items: center;
+}
+
+.diu-fac-ac .diu-fac-ck {
+  margin-left: auto;
+}
+
+@media (max-width: 699px) {
+  .diu-fac-ac {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .diu-fac-ac .diu-fac-add-btn {
+    grid-column: 1/-1;
+    height: 48px;
+  }
+  .diu-fac-ac .diu-fac-ck {
+    grid-column: 1/-1;
+    margin-left: 0;
+    padding: 6px 2px;
+  }
+  .diu-fac-lgx {
+    display: none;
+  }
+  .diu-fac-smx {
+    display: inline;
+  }
+}
+
+@media (min-width: 700px) {
+  .diu-fac-lgx {
+    display: inline;
+  }
+  .diu-fac-smx {
+    display: none;
+  }
+}
+
+.diu-fac-ck {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--mut);
+  cursor: pointer;
+  user-select: none;
+}
+
+.diu-fac-cb {
+  width: 20px !important;
+  height: 20px !important;
+  border-radius: 6px !important;
+  border: 2px solid var(--mut) !important;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  display: grid !important;
+  place-items: center !important;
+  cursor: pointer !important;
+  flex: none !important;
+  background: none !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  transition: background 0.1s, border-color 0.1s;
+}
+
+.diu-fac-cb:checked {
+  background: var(--fg) !important;
+  background-color: var(--fg) !important;
+  border-color: var(--fg) !important;
+}
+
+.diu-fac-cb:checked::after {
+  content: "" !important;
+  width: 5px !important;
+  height: 9px !important;
+  border: solid var(--card) !important;
+  border-width: 0 2px 2px 0 !important;
+  transform: rotate(45deg) translate(-1px, -1px) !important;
+  display: block !important;
+}
+
+.diu-fac-cb:indeterminate {
+  background: var(--fg) !important;
+  background-color: var(--fg) !important;
+  border-color: var(--fg) !important;
+}
+
+.diu-fac-cb:indeterminate::after {
+  content: "" !important;
+  width: 9px !important;
+  height: 2px !important;
+  background: var(--card) !important;
+  display: block !important;
+}
+
+.diu-fac-cb:focus-visible {
+  outline: 2px solid var(--fg) !important;
+  outline-offset: 2px !important;
+}
+
+.diu-fac-lh {
+  display: none;
+  grid-template-columns: 44px minmax(0, 1fr) 90px 80px 150px;
+  gap: 12px;
+  padding: 10px 12px;
+  margin-top: 16px;
+  border-bottom: 1px solid var(--bd);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mut);
+}
+
+@media (min-width: 900px) {
+  .diu-fac-lh {
+    display: grid;
+  }
+}
+
+.diu-fac-row {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 4px 12px;
+  align-items: center;
+  padding: 14px 12px;
+  border-bottom: 1px solid var(--bd);
+  border-radius: 0;
+  transition: background 0.1s;
+}
+
+.diu-fac-row:hover {
+  background: var(--sub);
+}
+
+.diu-fac-row.sel {
+  background: color-mix(in srgb, var(--fg) 7%, transparent);
+}
+
+.diu-fac-row:last-of-type {
+  border-bottom: 0;
+}
+
+.diu-fac-pn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.diu-fac-av {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--dc, #64748b);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 13.5px;
+  font-weight: 800;
+  flex: none;
+  user-select: none;
+}
+
+.diu-fac-pn b {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 15.5px;
+  line-height: 1.25;
+  color: var(--fg);
+}
+
+.diu-fac-des {
+  display: inline-flex;
+  height: 22px;
+  align-items: center;
+  padding: 0 8px;
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--fg) 9%, transparent);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--mut);
+}
+
+.diu-fac-row:hover .diu-fac-des {
+  background: color-mix(in srgb, var(--fg) 12%, transparent);
+}
+
+.diu-fac-des.wn,
+.diu-fac-pl.wn {
+  background: color-mix(in srgb, #d97706 16%, transparent);
+  color: #b45309;
+}
+
+html.dark .diu-fac-des.wn,
+html.dark .diu-fac-pl.wn,
+[data-theme="dark"] .diu-fac-des.wn,
+[data-theme="dark"] .diu-fac-pl.wn {
+  color: #fbbf24;
+}
+
+.diu-fac-pn small {
+  display: block;
+  margin-top: 4px;
+  color: var(--mut);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.diu-fac-pl {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.diu-fac-pl svg {
+  width: 12px;
+  height: 12px;
+}
+
+.diu-fac-ini {
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: var(--sub);
+  font: 700 13px "Geist Mono", ui-monospace, monospace;
+  width: max-content;
+  color: var(--fg);
+}
+
+.diu-fac-dp {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--fg);
+}
+
+.diu-fac-dp i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--dc, #64748b);
+  display: inline-block;
+}
+
+.diu-fac-rm {
+  grid-column: 2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.diu-fac-rm .diu-fac-ac2 {
+  margin-left: auto;
+  display: flex;
+  gap: 6px;
+}
+
+.diu-fac-rb {
+  height: 40px;
+  min-width: 40px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--fg) 9%, transparent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font: 700 13.5px Geist, system-ui, sans-serif;
+  cursor: pointer;
+  color: var(--fg);
+  flex: none;
+  white-space: nowrap;
+  transition: background 0.12s, color 0.12s;
+}
+
+.diu-fac-rb:hover {
+  background: color-mix(in srgb, var(--fg) 15%, transparent);
+}
+
+.diu-fac-rb.rd:hover {
+  background: color-mix(in srgb, #d1242f 18%, transparent);
+  color: #d1242f;
+}
+
+.diu-fac-rb.cf {
+  background: #d1242f !important;
+  color: #fff !important;
+}
+
+.diu-fac-rb svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+}
+
+.diu-fac-sel-bar {
+  position: sticky;
+  bottom: 16px;
+  z-index: 12;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: var(--fg);
+  color: var(--card);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+}
+
+.diu-fac-sel-bar b {
+  margin-right: auto;
+  font-size: 14.5px;
+}
+
+.diu-fac-sel-bar button {
+  height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--card) 18%, transparent);
+  color: var(--card);
+  font: 700 13.5px Geist, system-ui, sans-serif;
+  cursor: pointer;
+  transition: background 0.12s;
+}
+
+.diu-fac-sel-bar button:hover {
+  background: color-mix(in srgb, var(--card) 26%, transparent);
+}
+
+.diu-fac-sel-bar button.d {
+  background: #d1242f;
+  color: #fff;
+}
+
+.diu-fac-sel-bar button.d:hover {
+  background: #b91c1c;
+}
+
+.diu-fac-sel-bar[hidden] {
+  display: none;
+}
+
+.diu-fac-em {
+  text-align: center;
+  padding: 48px 12px;
+  color: var(--mut);
+}
+
+.diu-fac-em b {
+  display: block;
+  font: 800 20px "Bricolage Grotesque", Geist, sans-serif;
+  color: var(--fg);
+  letter-spacing: -0.03em;
+  margin-bottom: 4px;
+}
+
+.diu-fac-mr {
+  display: block;
+  margin: 16px auto 0;
+}
+
+.diu-fac-mo {
+  position: fixed;
+  z-index: 81;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-height: 94vh;
+  overflow: auto;
+  background: var(--card);
+  border: 1px solid var(--bd);
+  border-radius: 26px 26px 0 0;
+  padding: 24px 22px calc(24px + env(safe-area-inset-bottom, 0px));
+  box-shadow: 0 -20px 40px rgba(0, 0, 0, 0.3);
+}
+
+@media (min-width: 700px) {
+  .diu-fac-mo {
+    left: 50%;
+    right: auto;
+    bottom: auto;
+    top: 50%;
+    width: 520px;
+    border-radius: 26px;
+    padding: 30px 32px;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.5);
+  }
+}
+
+.diu-fac-msc {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: var(--scrim);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.diu-fac-mo h2 {
+  font: 800 24px/1.1 "Bricolage Grotesque", Geist, sans-serif;
+  letter-spacing: -0.045em;
+  color: var(--fg);
+  margin: 0 0 16px 0;
+}
+
+.diu-fac-g2 {
+  display: grid;
+  gap: 0 14px;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 700px) {
+  .diu-fac-g2 {
+    grid-template-columns: 1fr 1fr;
+  }
+  .diu-fac-g2 .full {
+    grid-column: 1/-1;
+  }
+}
+
+.diu-fac-mf {
+  display: flex;
+  gap: 8px;
+  margin-top: 22px;
+}
+
+.diu-fac-mf .diu-fac-bt {
+  flex: 1;
+  height: 48px;
+}
+
+@media (min-width: 900px) {
+  .diu-fac-row {
+    grid-template-columns: 44px minmax(0, 1fr) 90px 80px 150px;
+    gap: 12px;
+  }
+  .diu-fac-row > .diu-fac-ini,
+  .diu-fac-row > .diu-fac-dp {
+    grid-column: auto;
+    display: inline-flex;
+  }
+  .diu-fac-rm {
+    display: contents;
+  }
+  .diu-fac-rm .diu-fac-mob {
+    display: none;
+  }
+  .diu-fac-rm .diu-fac-ac2 {
+    margin-left: 0;
+    justify-content: flex-end;
+  }
+}
+
+@media (max-width: 899px) {
+  .diu-fac-row {
+    grid-template-columns: 28px minmax(0, 1fr);
+    align-items: start;
+    gap: 0 12px;
+    padding: 18px 2px;
+  }
+  .diu-fac-row > .diu-fac-ini,
+  .diu-fac-row > .diu-fac-dp {
+    display: none;
+  }
+  .diu-fac-row > .diu-fac-cb {
+    margin-top: 12px;
+  }
+  .diu-fac-pn {
+    align-items: flex-start;
+  }
+  .diu-fac-pn b {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    font-size: 16px;
+  }
+  .diu-fac-pn small {
+    margin-top: 8px;
+    line-height: 1.55;
+  }
+  .diu-fac-rm {
+    grid-column: 1/-1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 14px;
+    padding-left: 40px;
+  }
+  .diu-fac-rm .diu-fac-ac2 {
+    margin-left: auto;
+  }
+  .diu-fac-rb {
+    height: 42px;
+    min-width: 42px;
+  }
+  .diu-fac-rm .diu-fac-mob.diu-fac-dp {
+    margin-left: 2px;
+  }
+}
+
+@media (max-width: 699px) {
+  .diu-fac-sel-bar {
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  }
+  .diu-fac-sel-bar b {
+    flex: 1 0 100%;
+    margin: 0;
+  }
+  .diu-fac-sel-bar button {
+    flex: 1;
+  }
+}
+
+@media (max-width: 380px) {
+  .diu-fac-rm {
+    padding-left: 0;
+  }
+  .diu-fac-pn b {
+    font-size: 15.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .diu-admin-app * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

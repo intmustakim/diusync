@@ -1,0 +1,117 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Examination, Fall 2025",
+    "courseCode": "411",
+    "courseTitle": "Artificial Intelligence",
+    "sectionsAndTeachers": "Level:4 Term:1 Batch: 62",
+    "time": "02:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Simulate your known memory efficient gaming algorithm to find the result state for the following game tree of a tic-tac-toe game.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO2",
+          "hasFigure": true,
+          "figureDescription": "A game tree diagram with nodes and leaf values."
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Consider the game tree of question 1(a). Will the game tree and final state be same if we change the algorithm? Justify your answer by executing the alternate gaming algorithm that you mentioned in question 1a. Compare the performance measures of the two algorithms.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Explain how to design good static board evaluator functions?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "The full joint distribution on the following table describes the probabilities of the combinations of vehicle types and vehicle owners. Applying these probabilities analyze the following questions.\n\n| Usage | Intensity | Fails |\n| :--- | :--- | :--- |\n| Low | 0.02 | 0.28 |\n| Medium | 0.08 | 0.32 |\n| High | 0.15 | 0.15 |\n\ni) Find the probability that a device is used at High intensity.\nii) Compute $P(Fail | Usage = High)$.\niii) Determine $P(Usage = Low \\lor Device = Fail)$.\niv) Check whether \"Device Status\" and \"Usage Intensity\" are independent.\nv) Calculate the probability that a device Works given that usage is not Low.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "Probability table for vehicle usage, intensity, and failure."
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "At a carnival there is a prize wheel with three colored sectors: Red, Blue and Green. The carnival operator reports the following probabilities for a single spin: $P(Red)=0.45, P(Blue)=0.30, P(Green)=0.20$.\n\ni) Demonstrate Uncertainty, is this a valid probability model under Kolmogorov's axioms?\nii) If not valid, explain which axiom(s) fail; if valid, compute $P(not Green)$.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Suppose, Abdullah is planning a weekend trip. He has three conditions for deciding whether she will go on the trip.\n1. If the weather is good, then she will go hiking or visit the lake.\n2. If she does not go hiking, she will visit her grandmother.\n3. She will go on the trip only if she visits the lake.\nNow, Convert all the above statements into propositional logic formulas and also Construct a truth table for the combined knowledge base.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Does the knowledge base entail the statement: $\\alpha = (T \\land W) \\to L$. Use the truth table to determine whether $KB \\vDash \\alpha$.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "A robotics company is designing a custom command language to control a fleet of robots in a warehouse. The robots can move forward, backward, turn left or right, and perform pick-and-place operations. The grammar for the command language is defined as follows:\n$Commands \\to Command \\ Commands \\ | \\ \\epsilon$\n$Command \\to Move \\ | \\ Turn \\ | \\ Action$\n$Move \\to Forward \\ Move \\ | \\ Backward \\ Move \\ | \\ Forward \\ | \\ Backward$\n$Forward \\to f$\n$Backward \\to b$\n$Turn \\to Left \\ Turn \\ | \\ Right \\ Turn \\ | \\ Left \\ | \\ Right$\n$Left \\to l$\n$Right \\to r$\n$Action \\to Pick \\ | \\ Place$\n$Pick \\to p$\n$Place \\to q$\nConvert the grammar into Chomsky Normal Form (CNF). Examine the language remains unchanged.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Analyze the robotic command language from Question 4(a) to multilayer perceptron design on advanced architecture for input encoding.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Business & Entrepreneurship",
+    "department": "Department of Accounting",
+    "examTitle": "Final Examination",
+    "courseCode": "0414-101",
+    "courseTitle": "Marketing Management",
+    "sectionsAndTeachers": "Section: All, Course Teachers: DMSS",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer all the questions:",
+    "instructions": "Semester: Summer- 2026, Program: BBA in Accounting"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Different customers have different needs and preferences. Explain the major types of market segmentation and illustrate each type with suitable examples.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO-1, L-II: Understanding",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Assume you are a marketing manager. Develop and explain the Five Levels of Product Model for any specific product of your choice, showing how customer value is created at each level.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLC-2, L-III: Applying",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Examine the stages of the New Product Development (NPD) process and analyze how each stage contributes to the successful launch of a new product. Use appropriate examples to support your answer.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO-3, L-IV: Analyzing",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Compare market skimming pricing, market penetration pricing, competitive pricing, and value-based pricing. Highlight the differences among these pricing strategies and provide suitable examples for each.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO-1, L-II: Understanding",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "Suppose your company is going to introduce a new Bath Soap in the market. Design an appropriate distribution channel for the product and justify why the selected channel structure would be effective in reaching the target customers.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO-2, L-VI: Creating",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

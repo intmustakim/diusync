@@ -1,0 +1,143 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computing and Information System",
+    "examTitle": "Final Examination, Summer-2025",
+    "courseCode": "CIS221",
+    "courseTitle": "Information System Engineering",
+    "sectionsAndTeachers": "Level: 2 Term: 1",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "text": "\"KIOSK\": A retail store at Daffodil Smart City (DSC) has been successfully managing daily sales, customer satisfaction, and inventory levels in its physical outlets now plans to launch an e-commerce website named \"E-KIOSK\". The management needs to track online sales trends, customer purchase behavior, inventory levels across both online and offline channels, and delivery performance. They also aim to analyze marketing campaign effectiveness, identify fast and slow-moving products, and ensure compliance with online transaction security standards. To develop the e-commerce platform, the store hires a software company and begins by identifying the core objectives and possible risks of the project. Instead of fixing all requirements upfront, the team works in repeated cycles, including planning, designing, prototyping, testing, and receiving feedback. At the end of every cycle, the client reviews progress, suggests improvements, and decides on the next set of features to focus on. This iterative approach helps the team reduce risks, adapt to changes, and gradually refine the system until a complete and reliable e-commerce platform is delivered.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Explain how different types of information help the retail store make better decisions for its e-commerce operations.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Identify the System Development Life Cycle (SDLC) model used in the scenario and explain why it is suitable.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "text": "A bank maintains information about its branches, customers, loans, employees, and accounts. The following entities and their attributes are identified:\n- Entities\n- Branch (branch-name, branch-city, assets)\n- Customer (customer-id, customer-name, customer-street, customer-city)\n- Loan (loan-number, amount)\n- Employee (employee-id, employee-name, telephone number, start-date)\n- Account (account-number, balance)\n- Savings-account (account-number, interest-rate)\n- Checking-account (account-number, overdraft-amount)\nNow answer the following questions-",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Sketch an Entity-Relationship (ER) Diagram for the above banking system.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Discuss three security measures that should be implemented in the database to ensure the CIA of customer financial data.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "text": "A city-based startup wants to develop an \"Online Food Delivery System\" that allows customers to browse restaurant menus, place orders, and make online payments through web and mobile apps. Restaurants can receive orders, update menu items, and confirm order status. Delivery personnel can view assigned orders, update delivery status, and notify customers upon delivery. Administrators can manage users, restaurants, and delivery personnel, as well as generate reports on orders, revenue, and delivery performance. The system must handle high traffic during peak hours, ensure secure payment transactions, provide real-time tracking of deliveries, and maintain fast response times.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "List the functional and non-functional requirements of the Online Food Delivery System.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Draw a Level 1 Data Flow Diagram (DFD) for the above scenario.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CLO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "text": "CIS Club is developing a \"Library Management System\". The system allows students and faculty to search for books, register as users, borrow and return books, and view borrowing history. Librarians can add or update book details, manage user accounts, and generate reports. Before deployment, the System Quality Assurance (SQA) team ensures that the system works correctly, performs efficiently under heavy usage, and is secure from unauthorized access. The SQA team prepares test cases, executes tests, logs defects, and generates test reports, while the SQA manager oversees the process and approves results. Developers fix any reported defects",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Design a Use Case Diagram for the above mentioned Library Management System.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Suggest factors that should be considered for the quality assurance of this system and justify their importance.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

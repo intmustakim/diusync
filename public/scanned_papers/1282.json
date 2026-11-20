@@ -1,0 +1,117 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Spring 2026",
+    "courseCode": "SE 223",
+    "courseTitle": "Database System",
+    "sectionsAndTeachers": "Sections & Teachers: NJ (A), SS (B), TRT (C, D, K), KRA (E, F), CP (G, H), AUA (I), AR (J)",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Solve SQL queries for the given question:\na. Retrieve the total order amount for each customer.\nb. Find all customers who have placed more than 2 orders.\nc. Find all customers who have placed orders.\nd. Count the number of orders by status category.\ne. Get the details of customers who are from \"Dhaka\" city.\nf. Find all orders that do not have a \"Completed\" status.\ng. Get the customer information whose name contains \"a\" (case insensitive).\nh. Find the order ID of those orders that were placed between 15th March 2024 and 12th April 2024.\ni. List all orders with customer details (show Order_ID, Order_Date, Amount, Customer_Name, and City).\nj. Find the customer name whose total ordered amount is greater than any amount ordered in 2024-04-12.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CLO-3 Level-3",
+          "hasFigure": true,
+          "figureDescription": "Two tables: Customer (Customer_ID, Customer_Name, City, Country) and Orders (Order_ID, Customer_ID, Order_Date, Amount, Status)"
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Analyze the given table and normalize it from 1NF to 3NF, examining every step for the tables given in question 2, with a proper explanation.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO-4 Level-4",
+          "hasFigure": true,
+          "figureDescription": "University Library System table with columns: Borrow_ID, Borrow_Date, Student_ID, Student_Name, Dept, Book_ID, Book_Title, Author, Price, Category"
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Distinguish between transitive dependency and multivalued dependency.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-4 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Outline the normalization rules and explain why we need normalization to design efficient databases based on question 2.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-4 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "d",
+          "text": "Identify anomalies that may exist in the unnormalized table and explain with proper justification based on question 2.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-4 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "e",
+          "text": "Project table (Project_ID, Project_Name, Employee_ID, Employee_Name, Role, Hours_Worked). Explain the current normalization level of the given table.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-4 Level-4",
+          "hasFigure": true,
+          "figureDescription": "Project table with one row: P01, Website Dev, E01, Ahmed, Developer, 40"
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Illustrate an Entity-Relationship (ER) Diagram for the normalized university library system from Question 2, with appropriate attribute types, cardinality constraints, and relationships between entities.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Explain the transaction properties, and also elaborate on the three states of transaction execution (Active, Partially Committed, Aborted) based on the question Table 2 (Library System).",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-5 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Describe each component of ACID properties and explain how they ensure reliability, integrity, and concurrency control in database transactions based on the question Table 2 (Library System).",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-5 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

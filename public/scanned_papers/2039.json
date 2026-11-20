@@ -1,0 +1,72 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Textile Engineering",
+    "examTitle": "Mid-Term Examination, Semester: Fall-2026",
+    "courseCode": "0031-321",
+    "courseTitle": "Fundamentals of Research Methodology",
+    "sectionsAndTeachers": "Level & Term: L3T2, Sections: F1, F2, F3. Course Teachers: Maksuda Akter Rubi (MAR), Assistant Professor, Sabina Yesmin (SY), Lecturer",
+    "time": "1.5 hours",
+    "marks": "25",
+    "answerAll": "Answer all the questions:",
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Explain research. Explain Deductive approach and Inductive approach in research reasoning with steps using example.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO1, PO-1, C/L-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Briefly explain the concept of a \"Research Gap\". Differentiate between Qualitative Research and Quantitative Research.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO1, PO-1, C/L-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Outline the 10 steps of doing a literature review, and explain how to search papers smartly using keywords and Boolean operators.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2, PO-1, C/L-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Identify and briefly explain the independent and dependent variables in a textile experiment of your choice. Also, list the control variables that should be kept constant throughout the experiment.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2, PO-1, C/L-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "Compare between Experimental, Non-experimental, and Simulation research designs with suitable textile engineering examples. Explain when a researcher should choose a Simulation design over an Experimental design.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2, PO-1, C/L-2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

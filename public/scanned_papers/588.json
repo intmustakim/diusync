@@ -1,0 +1,152 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Quiz Examination, Summer-2025",
+    "courseCode": "CIS 212",
+    "courseTitle": "Algorithm",
+    "sectionsAndTeachers": "Batch: 20",
+    "time": "30 Minutes",
+    "marks": "15",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "The figures in the right margin indicate the full marks."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "What is complexity? Determine the time complexity of the following code using Big-O notation.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "A",
+          "text": "for (int i = 0; i < m; i++) { for (int j = 0; j < n; j++) { for (int k = 0; k < 1000; k++) { cout << i * j * k << endl; } } }",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "B",
+          "text": "for (int i = n; i > 0; i /= 2) { for (int j = 0; j < n; j++) { cout << i + j << endl; } }",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Trace the steps to sort [38, 27, 43, 3, 9, 82, 10] using Merge Sort. Show the recursion tree for splitting and merging.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Is Merge Sort an InPlace algorithm? Give a comparative analysis of Insertion, Merge & Quick Sort for: A. Best Case. B. Worst Case.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "A binary tree T has 9 nodes. The inorder and preorder traversals of T yield the following sequences of nodes: Inorder: E A C K F H D B G, Preorder: F A E K C D H G B",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "I-V",
+          "text": "I. Draw the tree T. II. Find the order of tree T. III. Listed the leaf nodes of tree T. IV. Listed the siblings of node K. V. Show the internal vertices of the tree.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Define DAG(Directed Acyclic Graph). Construct an adjacency matrix and adjacency list for the directed graph.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Directed graph with nodes 1, 2, 3, 4, 5"
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Apply Breadth First Search (BFS) and Depth First Search(DFS) algorithm and find the order of visiting nodes. Start Node= A.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Graph with nodes A, B, C, D, E, F"
+        }
+      ]
+    },
+    {
+      "pageNumber": 3,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Compute the initial matrices $A^{(0)}$ and final matrices $A^{(k)}$ to determine the all pair shortest paths using Floyd Warshall Algorithm.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Directed graph with nodes 1, 2, 3 and weighted edges"
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "How does the Bellman-Ford algorithm detect negative-weight cycles? Explain the condition used for this check. What do you mean by Relaxation? Write the pseudocode for Relaxation.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Apply Dijkstra algorithm on the given graph. Source node=A. Show the Queue states and Order of visiting nodes.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Graph with nodes A, B, C, D, E and weighted edges"
+        }
+      ]
+    }
+  ]
+}

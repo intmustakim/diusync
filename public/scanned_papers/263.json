@@ -1,0 +1,167 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computing and Information System",
+    "examTitle": "Final Examination, Spring-2026",
+    "courseCode": "STA101",
+    "courseTitle": "Statistics-I",
+    "sectionsAndTeachers": "Level: 2 Term: 3",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Distinguish between correlation and regression analysis.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO- 1 Level- 1,2,3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Interpreter: $r = -0.02$, $r = +0.94$",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CLO- 1 Level- 1,2,3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Calculate the five-number summary for the following dataset representing the daily high temperatures (in degrees Fahrenheit) recorded over two weeks: $62, 65, 68, 70, 72, 72, 75, 78, 80, 82, 85, 88, 90, 95$",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO- 1 Level- 1,2,3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Using the following data:",
+          "displayMath": "\\begin{array}{|l|l|l|l|l|l|l|l|} \\hline \\text{Daily wages} & 20-30 & 30-40 & 40-50 & 50-60 & 60-70 & 70-80 & 80-90 \\\\ \\hline \\text{Factory A} & 15 & 30 & 44 & 60 & 30 & 14 & 7 \\\\ \\hline \\text{Factory B} & 25 & 40 & 60 & 35 & 20 & 15 & 5 \\\\ \\hline \\end{array}",
+          "marks": null,
+          "clo": "CLO-2 Level- 4,3,2",
+          "hasFigure": true,
+          "figureDescription": "Table showing daily wages and frequency for Factory A and Factory B."
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Which factory pays higher average wages?",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-2 Level- 4,3,2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Calculate wages of that factory which have higher variability.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CLO-2 Level- 4,3,2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Data table:",
+          "displayMath": "\\begin{array}{|l|l|l|l|l|l|} \\hline \\text{Capital (X)} & 5 & 10 & 15 & 20 & 25 \\\\ \\hline \\text{Profit (Y)} & 3 & 4 & 8 & 12 & 18 \\\\ \\hline \\end{array}",
+          "marks": null,
+          "clo": "CLO-3 Level- 3,4",
+          "hasFigure": true,
+          "figureDescription": "Table showing Capital (X) and Profit (Y)."
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Construct two regression equations.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CLO-3 Level- 3,4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Demonstrate the co-efficient of co-relation between capital and profit and also interpret the result.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-3 Level- 3,4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Define type I error and type II error.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-3 Level- 1,3,4,5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "A bag contains 5 apples and 3 oranges. 3 fruits are selected at random without replacement. Find the probability of getting- (a) at least a apple (b) 2 apples and an orange.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-3 Level- 1,3,4,5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "c",
+          "text": "The mean lifetime of a sample of 100 tubelights produced by a company is found to be 1570 hours with standard deviation of 80 hours. Is there enough evidence to support the mean lifetime of the tubes produced by the company is 1600 hours. (At 5% significance level the critical value is 1.96)",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-4 Level- 3,4,5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "You are given the following data about the lives of two brands of bulbs to answer the question below:",
+          "displayMath": "\\begin{array}{|l|l|l|l|} \\hline & \\text{Mean life} & \\text{Standard deviation} & \\text{Sample size} \\\\ \\hline \\text{Brand A} & 2230 \\text{ hrs} & 300 \\text{ hrs} & 15 \\\\ \\hline \\text{Brand B} & 2000 \\text{ hrs} & 250 \\text{ hrs} & 12 \\\\ \\hline \\end{array}",
+          "marks": null,
+          "clo": "CLO-4 Level- 3,4,5",
+          "hasFigure": true,
+          "figureDescription": "Table showing Mean life, Standard deviation, and Sample size for Brand A and Brand B."
+        },
+        {
+          "mainNum": "4",
+          "subNum": "d",
+          "text": "Evaluate whether there is a significant difference in the quality of two brands of bulbs at 1% level of significance? (At 1% significance level the critical value is 2.779)",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-4 Level- 3,4,5",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

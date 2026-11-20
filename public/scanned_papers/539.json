@@ -1,0 +1,92 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Examination, Summer 2025",
+    "courseCode": "MAT101",
+    "courseTitle": "Mathematics I",
+    "sectionsAndTeachers": "Level: 01 Term: 01 Batch: 69",
+    "time": "02:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Construct the following rational fraction into the partial fraction",
+          "displayMath": "\\frac{2x^3}{x^2-x-30}",
+          "marks": "4",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Construct the following rational fraction into the partial fraction",
+          "displayMath": "\\frac{x-2}{(x^2+1)(x-3)^2}",
+          "marks": "6",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "A manufacturer produces a certain product, and the profit (in thousands of dollars) from selling x units of the product is modeled by the function: $f(x) = 4x^5 - 5x^4 - 20x^3 + 50x^2 - 40x$. Where x represents the number of units (in hundreds) sold. 1. List the critical points of the profit function. 2. Examine the maximum and minimum profit values using the derivative test.",
+          "displayMath": "f(x) = 4x^5 - 5x^4 - 20x^3 + 50x^2 - 40x",
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Simplify the following integrals (i) $\\int \\frac{2x^3}{18x+2x^3} dx$ (ii) $\\int e^{-4x} \\cos 3x dx$",
+          "displayMath": null,
+          "marks": "5+5",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Consider the circle given by the equation $x^2 + y^2 = a^2$ and the vertical line $y = c$ ($-a < c < 0$). Examine the largest area of the region bounded by the circle and the line.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "Examine the total accumulated value of $f(x) = \\frac{\\cos^3 x}{\\sin x + \\cos x}$ from $x = 0$ to $x = \\frac{\\pi}{2}$",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Assume the Scalar $\\varphi(x,y,z) = x^3y - y^3z + z^3x$ then conclusion that $\\nabla.(\\nabla\\varphi) = \\nabla^2\\varphi$.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

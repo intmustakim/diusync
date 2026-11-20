@@ -1,0 +1,126 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Spring 2024",
+    "courseCode": "SE 223",
+    "courseTitle": "Database systems",
+    "sectionsAndTeachers": "Sections & Teachers: All",
+    "time": "1:30-3:00PM",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "text": "A Video Rental Company has several branches throughout Bangladesh. Each branch has the branch address made up of a branch number, street, city, state, and zip code, and the telephone number. Each branch is allocated a staff or Manager. The Manager or staff is responsible for the day-to-day running of a given branch. Each staff member is given a staff number, name, position, and salary. Each branch has a stock of videos. The data held on a video is the catalog number, video number, title, category, daily rental cost, status, and the names of the main actors, and the director. However, in most cases, there are several copies of each video at a branch, and the individual copies are identified using the video number. The status indicates whether a specific copy of a video is available for rent. Before hiring a video from the company, a customer must first register as a member of a local branch. The data held on a member is the member number, first and last name, address, and the date that the member registered at a branch. Once registered, a member is free to rent videos, up to a maximum of ten at any time. The data held on each video rented is the rental number, the full name and number of the member, the video number, title, and daily rental, and the dates the video is rented out and date returned. The rental number is unique throughout the company.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CLO-1, Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Describe relational database and tables for the above system.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Explain data abstraction for the above mentioned system.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Distinguish between schema & instance for the above management system.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "Clarify at least four functions of database administrator.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Consider the question 1's scenario. Generate an ERD identifying their entity, attributes & relationship.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-2, Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "From this schema, choose candidate key, primary key, alternate key, foreign key, and Composite key with explanation.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Tables: Customer and Order"
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Consider the relation for Question b. Solve relational algebra for the following questions.\na. Find all customer name who yet not give any order,\nb. Find the customer name who gives the order on 2017-07-29.\nc. Find the customer information who lives in Savar.\nd. Find all customer IDs who are ordered.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Show the results of inner join, full outer join for the table Student and Course",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-3, Level-3",
+          "hasFigure": true,
+          "figureDescription": "Tables: Student and Course"
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Solve SQL command to express each of the following queries:\nI. Create those two tables using constraints\nII. Insert data into those dates.\nIII. Add a new column credit in the course table using the alter command.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

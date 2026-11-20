@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Nutrition and Food Engineering",
+    "examTitle": "Midterm Examination Fall 2026",
+    "courseCode": "0721-1203",
+    "courseTitle": "Unit Operation in Food Industries I",
+    "sectionsAndTeachers": "Level: L-1, T-2 Section: 262 All | Course Teacher Initials: JR/ZF/MMM/NMIIH",
+    "time": "1 hour 30 minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": "Maintaining the order of the questions are highly appreciated"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Why do you call pasteurization is an example of unit operation? Justify with suitable example.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO1, PLO2, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Discuss magnetic cleaning with proper illustration.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO1, PLO2, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Explain the second law of thermodynamics with an example.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO1, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Suppose you have milk sample having a density value of $(520 + R) \\text{ lb/ft}^3$. You have to convert the value to $\\text{kg/mm}^3$. Apply the conversion formula to convert the value. (Where, R is the last one digit of your ID No.)",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO1, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Bangladesh is one of the largest wheat producers in the world. As a Food Engineer, which cleaning method would you choose for raw wheat cleaning? Explain the most suitable method for cleaning wheat and provide justification for your choice.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO1, PLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Differentiate between exothermic and endothermic reaction with suitable diagram.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO1, PLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Describe the principle of mass conservation and draw a schematic block diagram representing the overall mass balance and component balance for a system with two inputs and three outputs.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO1, PLO2, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Draw and label the symbol of rotary pump, evaporator, condenser, belt conveyor, and storage tank.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO1, PLO2, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "If 35,000kg of whole milk containing 4% fat is to be separated in a 6 hour period into skim milk with 0.45% fat and cream with 45% fat, what are the flow rates of the two output streams from a continuous centrifuge which accomplishes this separation?",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO1, PLO2, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Potatoes are dried in a dryer. Initial moisture content of raw potatoes 14% and final moisture content after drying 7%. What is the Drying yield of potatoes from each 1000 kg of raw potatoes? Assume that 8% of the original potatoes is lost in peeling by weight. Drying yield of potatoes.",
+          "displayMath": null,
+          "marks": "2.5",
+          "clo": "CLO1, PLO2, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Information Technology & Management",
+    "examTitle": "Final Examination, Summer 2025",
+    "courseCode": "ITM213",
+    "courseTitle": "Object Oriented Concepts",
+    "sectionsAndTeachers": "Sections & Teachers: MA",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Design an UML class diagram for the above scenario. Design the classes and relationship among the classes properly and justify your choice.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO-4 Level-6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Implement the Person, customer and Employee classes in python. Implement constructor chaining, method overriding properly. Create objects of each class, call the methods and show the output",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Consider the Bill class. Implement method overloading using dispatcher module.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Consider the Product class, implement it as an abstract class. Derive a class \"S_product\" from the abstract class with specific method implementation.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Differentiate between method overloading and method overriding in your own words. Explain the role of method resolution order (MRO) in method overriding concept.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-1 Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Define polymorphism and encapsulation in your own words. Explain different types of access modifiers with scope of each access modifiers",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-1 Level-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "In a Student Result Management System, the program stores student marks in a list. When a user tries to access the marks of a student by providing an index, there is a possibility that the entered index is outside the valid range of the list. To handle this situation, the system applies a try block for accessing the mark, an except block to catch invalid index access, an else block to display the mark when the index is valid, and a finally block to show a closing message like \"Operation Completed. Closing Result System.\". Now implement the above scenario in python.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO-3 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

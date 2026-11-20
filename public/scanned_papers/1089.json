@@ -1,0 +1,97 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Summer 2026",
+    "courseCode": "SE 223",
+    "courseTitle": "Database Systems",
+    "sectionsAndTeachers": "Sections & Teachers: NJN(A,C,H),TRT(B,D,G),KRA(E),MKH(F,I,J),ZNM(K),FT(L)",
+    "time": "1:30 Hrs",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "Answer ALL Questions"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Consider the following scenario: An online retail company currently manages its business data, including Customer records, Orders, Order Details, Products, and Product Categories, using a traditional File Processing System (FPS). Each department (Sales, Inventory, and Billing) maintains its own separate files. For example, the Sales department stores customer and order data in a flat file, the Inventory department keeps product and category details in a separate spreadsheet file, and the Billing department duplicates customer and order information in yet another file for invoice generation. Analyze this scenario and identify any three major problems that would arise from managing this retail data using a File Processing System.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-1, Level-4",
+          "hasFigure": true,
+          "figureDescription": "Database schema diagram showing tables: Customer, OrderDetail, Order, Product, and Category with their respective fields and relationships."
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Using the database schema as your scenario, explain the THREE levels of data abstraction. Justify how each level hides complexity from the level above it.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-1, Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Identify which database architecture is most appropriate for this schema and provide a detailed justification.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-1, Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Illustrate a complete Entity-Relationship (ER) Diagram based on the provided schema image.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-2, Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Using the schema, figure out the relational algebra expressions for each of the following operations: i. Retrieve all products with a price greater than 500. ii. Display only the FirstName, LastName, and Email of all customers. iii. Retrieve order information along with corresponding customer details. iv. Join OrderDetail and Product tables where the quantity ordered is greater than 2. v. List all ProductIDs that appear in OrderDetail OR that belong to a specific category. vi. Find CustomerIDs that have placed at least two different orders on the same date. vii. Find all CustomerIDs who have registered but have NOT yet placed any order.",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CLO-2, Level-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Show the Candidate key and Foreign key types with reference to the schema diagram.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-3, Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Complete the following SQL operations. You must write and execute each SQL statement: i. Create the Product and Category tables with appropriate data types and key constraints as defined in the schema. ii. Insert at least FOUR rows of realistic sample data into each table. iii. Add a new column StockQuantity (integer, NOT NULL, default 0) to the Product table using an ALTER TABLE statement.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO-3, Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

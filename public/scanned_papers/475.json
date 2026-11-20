@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Final Examination Summer 2025",
+    "courseCode": "GEB 0512-1103",
+    "courseTitle": "Introduction to Animal Sciences",
+    "sectionsAndTeachers": "Level and Term: L-1, T-1, Section: 252 (A+B), Course Teacher Initial: KMH",
+    "time": "02 Hours",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": "Splitting any answer is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Discuss the habitat and biotechnological significance of Aves (Gallus domesticus).",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO1, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "State external morphology and biotechnological significance of Mammalia.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO1, PLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Elaborate apiculture farming including their technical, commercial and financial aspects.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO1, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Describe sericulture farming including their technical, commercial and financial aspects.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO5, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Discuss in brief the technical and commercial aspects of dairy and poultry farming.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO1, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "State two major viral diseases of dairy animals mentioning their causal agents, aetiology, pathogenesis, clinical symptoms, diagnosis, treatment and control measures.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO3, PLO2, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Demonstrate two major bacterial diseases of dairy animals with their causal agents, aetiology, pathogenesis, clinical symptoms, diagnosis, treatment and control measures.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO1, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Describe two major bacterial diseases of poultry mentioning their causal agents, aetiology, pathogenesis, clinical symptoms, diagnosis, treatment and control measures.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO1, PLO2, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Discuss two major viral diseases of poultry with their causal agents, aetiology, pathogenesis, clinical symptoms, diagnosis, treatment and control measures.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO1, PLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Elaborate two major protozoan diseases of dairy animals mentioning their causal agents, aetiology, pathogenesis, clinical symptoms, diagnosis, treatment and control measures.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO1, PLO2, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

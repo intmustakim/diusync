@@ -1,0 +1,142 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Textile Engineering",
+    "examTitle": "Final Examination; Spring-2026",
+    "courseCode": "722-721",
+    "courseTitle": "Materials and Manufacturing",
+    "sectionsAndTeachers": "Engineering Level & Term: L2T3, Section: F1, F2, F3, Name & Designation of the Course Teacher: Dr. Md. Abdul Gafur (MAG) and Professor",
+    "time": "02 hours.",
+    "marks": "40",
+    "answerAll": "Answer all the questions:",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "How can you prove $a_0 = \\frac{4r}{\\sqrt{3}}$ and APP = 0.68 for BCC crystal.",
+          "displayMath": null,
+          "marks": "4+3+3",
+          "clo": "CLO1, PO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "i",
+          "text": "List in a table i) no of atoms per unit cell, ii) coordination number and iii) atomic packing factor for SC, BCC and FCC crystals.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "ii",
+          "text": "Define Rock salt structure.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Distinguish between brittle and ductile fracture?",
+          "displayMath": null,
+          "marks": "3+4+3",
+          "clo": "CLO2, PO1, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "i",
+          "text": "Examine stress-strain curve for brittle and ductile materials.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "ii",
+          "text": "Analyze the steps of ductile fracture",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Compare between electronic and ionic conduction.",
+          "displayMath": null,
+          "marks": "3+2+5",
+          "clo": "CLO4, PO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "i",
+          "text": "Metals are strong electrical conductors-Explain?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "ii",
+          "text": "An Al-8%Si alloy rod is heated from 20 to 220°C. The liner thermal expansion co. is 20.5/°C. Show the compressive stress developed if the rod is not allowed to free move. Given elastic modulus of Al-8% Si alloy is 80 GPa.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Illustrate B-H loop. Interpret Coercivity (Hc) and Remanence (Br).",
+          "displayMath": null,
+          "marks": "3+2+5",
+          "clo": "CLO4, PO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Relate magnetic field, H and Magnetic flux density, B.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "c",
+          "text": "A magnetic material is placed inside a solenoid. The magnetic field intensity is H = 2000 A/m, and the magnetization of the material is M = 500 A/m. Show the value of B.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

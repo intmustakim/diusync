@@ -1,0 +1,87 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Spring 2026",
+    "courseCode": "SE321",
+    "courseTitle": "Software Engineering Web Application",
+    "sectionsAndTeachers": "Sections & Teachers: 41 (A,B - SSA), (C,D - DDK), (E - ARN), (F,G,H - MNA), (I,J - SSR), (K,L,M - MRD), (N - PS)",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Your development team has been assigned to redesign an outdated online ticket booking system. The system is difficult to maintain due to tightly coupled code. In this context, illustrate how MVC works and explain the responsibilities of Model, View, and Controller.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\">\n<title>Double Click Event</title>\n</head>\n<body>\n<button class=\"btn\">Button One</button>\n<button class=\"btn\">Button Two</button>\n<p id=\"message\"></p>\n<script> // TODO </script>\n</body>\n</html>\nConstruct a JavaScript function that attaches a double click event listener to all buttons with the class btn. When any button is double clicked:\nI. Change the text color of the clicked button to green.\nII. Display the message \"Have a nice day!\" on the screen.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3 Level-6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Construct a JavaScript array data with 3 patient objects. Each object should have:\n- patientId: a unique number\n- appointments: an array of objects, each with:\n  - doctorName\n  - date\n- disease: string\n- isAdmitted\nInstructions:\na. Each patient must have at least 2 appointments\nb. Use both true and false for isAdmitted",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-3 Level-6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "<?php\nfunction findmax($nums) {\n// Solution code will go here\n}\n// Example Usage\n$nums1 = [10, 20, 5, 40];\n$nums2 = [3, 8, 1];\necho findmax($nums1); // Output: 40\necho findmax($nums2); // Output: 8\n?>\nConstruct the solution using PHP.\nExplanation: Given an array of numbers, you need to determine the maximum (largest) element present in the array. You are not allowed to use the built-in max() function.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO-4 Level-6",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Design a system using PHP OOP concepts:\n1. Create a class Employee with a method calculateSalary() returning 0 by default.\n2. Extend the Employee class to create a FullTimeEmployee class, with a monthlySalary attribute initialized through the constructor. Override the calculateSalary() method to calculate the final salary after deducting 5% tax from the monthly salary.\n3. Instantiate the FullTimeEmployee class with an initial salary, and print the final salary using the calculateSalary() method.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "c",
+          "text": "In a Product Inventory System, the system should allow an administrator to perform the following operations:\nAdd New Product Records:\n- The system should allow the administrator to add new product records, including details such as the product's name, price, and product code.\nUpdate a Product Record:\n- The system should allow the administrator to update an existing product record in the database by providing the product's unique identifier (e.g., product code) and modifying details such as the name or price.\nConstruct a PHP application using MySQL for database interaction to implement the Add and Update functionality that allows an administrator to:\nI. Add a new product record to the database.\nII. Update an existing product record in the database based on the product's unique product code.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

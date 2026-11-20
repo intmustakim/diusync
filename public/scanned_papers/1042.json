@@ -1,0 +1,257 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science and Information Technology",
+    "department": "Department of Computer Science and Engineering",
+    "examTitle": "Final Examination, Fall 2018",
+    "courseCode": "STA 133",
+    "courseTitle": "Statistics and Probability",
+    "sectionsAndTeachers": null,
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer any 3 questions including question # 1",
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "A study was made by a retail merchant to determine the relationship between Weekly advertising expenditure and sales. The recorded data are as follows:",
+          "displayMath": "\\begin{array}{|c|c|c|c|c|c|c|c|c|c|c|c|c|} \\hline \\text{Expenditure($)} & 40 & 20 & 27 & 20 & 30 & 50 & 40 & 20 & 50 & 40 & 25 & 50 \\\\ \\hline \\text{Sales($)} & 385 & 400 & 395 & 365 & 475 & 440 & 490 & 420 & 560 & 525 & 480 & 510 \\\\ \\hline \\end{array}",
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a.i",
+          "text": "Define dependent and independent variable. For the given data identify dependent and independent variable.",
+          "displayMath": null,
+          "marks": "02",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a.ii",
+          "text": "Determine the coefficient of correlation and comment on that.",
+          "displayMath": null,
+          "marks": "03",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a.iii",
+          "text": "Find the equation of the regression line to predict weekly sales from advertising expenditures and interpret the Intercept and Slope co-efficient.",
+          "displayMath": null,
+          "marks": "03",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a.iv",
+          "text": "Calculate co-efficient of determination and interpret the result.",
+          "displayMath": null,
+          "marks": "01",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a.v",
+          "text": "Find out residual when the expenditure is 27.",
+          "displayMath": null,
+          "marks": "01",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a.vi",
+          "text": "Draw scatter diagram and regression equation. Also comment on them.",
+          "displayMath": null,
+          "marks": "04",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Write the function, mean and variance of Binomial and Poisson distribution",
+          "displayMath": null,
+          "marks": "02",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Write a note on kurtosis.",
+          "displayMath": null,
+          "marks": "02",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "Marginal probability of traffic congestion and attending in a meeting on time is 0.72 and 0.65 respectively. In addition, the probability of traffic congestion and attending in a meeting on time 0.55. What is the probability that in a confirm traffic congestion day you will attend in a meeting on time?",
+          "displayMath": null,
+          "marks": "03",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Interpret $r_{xy} = 0.58$, $r_{yx} = -0.87$, $b_{xy} = -1.25$, $b_{yx} = 1.25$, $b_0 = 0.85$ and $MD=1.5$. The notations are usual.",
+          "displayMath": null,
+          "marks": "03",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Two cricketers scored the following runs in randomly selected 10 one-day matches:",
+          "displayMath": "\\begin{array}{|c|c|c|c|c|c|c|c|c|c|c|} \\hline \\text{Player A} & 42 & 32 & 40 & 45 & 17 & 83 & 59 & 64 & 76 & 72 \\\\ \\hline \\text{Player B} & 95 & 3 & 28 & 70 & 31 & 14 & 82 & 0 & 59 & 108 \\\\ \\hline \\end{array}",
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b.i",
+          "text": "Who is the consistent player?",
+          "displayMath": null,
+          "marks": "06",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b.ii",
+          "text": "Suppose you are in the selection board, which player you will choose for next match? Why?",
+          "displayMath": null,
+          "marks": "01",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Write the model of simple and multiple linear regression.",
+          "displayMath": null,
+          "marks": "02",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Consumers were surveyed on the relative number of visits to a store (Often, Occasional, Never) and if the store was located in an enclosed mall (Yes, No). The results of the survey are given below:",
+          "displayMath": "\\begin{array}{|c|c|c|c|c|} \\hline & & \\multicolumn{2}{c|}{\\text{Enclosed Mall}} & \\multirow{2}{*}{\\text{Total}} \\\\ \\cline{3-4} & & \\text{Yes} & \\text{No} & \\\\ \\hline \\multirow{3}{*}{\\text{Visits}} & \\text{Often} & & 20 & 80 \\\\ \\cline{2-5} & \\text{Occasional} & 25 & / & 60 \\\\ \\cline{2-5} & \\text{Never} & 5 & 50 & \\\\ \\hline & \\text{Total} & 90 & 105 & 195 \\\\ \\hline \\end{array}",
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b.i",
+          "text": "Are the number of visits and enclosed mall variables independent? Why?",
+          "displayMath": null,
+          "marks": "02",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b.ii",
+          "text": "Find out the probability of a consumer often visits or store is enclosed mall.",
+          "displayMath": null,
+          "marks": "02",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b.iii",
+          "text": "Find out the probability that consumers occasionally visit the store given that it is not enclosed mall.",
+          "displayMath": null,
+          "marks": "02",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b.iv",
+          "text": "What is the probability of a consumer never visit a mall?",
+          "displayMath": null,
+          "marks": "02",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "What are the differences between correlation and regression",
+          "displayMath": null,
+          "marks": "02",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Discuss the type of skewness.",
+          "displayMath": null,
+          "marks": "02",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "c",
+          "text": "Show sample space for tossing a coin three times. Find the probability of getting (i) exact 1 head and 2 tails (ii) at most 3 heads or 3 tails (iii) at least 1 head",
+          "displayMath": null,
+          "marks": "05",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

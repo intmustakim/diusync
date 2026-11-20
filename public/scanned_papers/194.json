@@ -1,0 +1,72 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": null,
+    "examTitle": "Quiz-1",
+    "courseCode": "CSE115",
+    "courseTitle": "Introduction to Biology and Chemistry for Computation",
+    "sectionsAndTeachers": "Level: L1 Term: T1 Batch: 71 Section: 71_K",
+    "time": "25mins",
+    "marks": "15",
+    "answerAll": "Answer ALL Questions",
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "You are working as a bioinformatics analyst in a pharmaceutical research lab. Your team is investigating a drug-resistant bacterial strain to understand how mutations have altered a critical gene. To analyze the mutation pattern, you are asked to perform a global sequence alignment between the original gene and the mutated gene so that every nucleotide from start to end of both sequences is considered.\n\nGiven DNA sequences:\nS1 = ATGACG\nS2 = AGTACG\n\nScoring Scheme:\nMatch = +2 Mismatch = -1 Gap = -2\n\nApply a suitable algorithm to construct the optimal end-to-end alignment for these two sequences and calculate the final alignment score.",
+          "displayMath": null,
+          "marks": "11",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "What is the main purpose of Computational Fluid Dynamics (CFD)?\na. Monitoring environmental pollution\nb. Modeling fluid and gas flow\nc. Sequencing DNA\nd. Developing distributed systems",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "What is chromatography used for in research?\na. DNA sequencing\nb. Separating mixtures into components\nc. Monitoring pollution\nd. Analyzing quantum behavior",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Which industry uses chromatography to identify pesticide content?\na. Pharmaceutical\nb. Food and beverage\nc. Diagnostic labs\nd. Chemical plants",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "Thermodynamics focuses on the rate of reactions and how quickly reactants are converted into products. While Kinetics tells us whether a reaction is possible (spontaneous), kinetics tells us how fast it will happen.\na. True\nb. False",
+          "displayMath": null,
+          "marks": "1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

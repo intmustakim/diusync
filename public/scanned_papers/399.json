@@ -1,0 +1,137 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Examination, Summer 2025",
+    "courseCode": "STA101",
+    "courseTitle": "Statistics and Probability",
+    "sectionsAndTeachers": "Level: 3 Term: 2 Batch: 64",
+    "time": "02:00 Hours",
+    "marks": "40",
+    "answerAll": "Answer All the Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define the conditions under which you can apply the Positive correlation and the Negative Correlation.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "A group of computer science students is working on a project management tool. They want to help developers estimate how long a software module will take to build based on certain known factors. Where the independent variables are Lines of Code (LOC), Number of Functions, Developer Experience (in years). Explain the appropriate regression model from the above case in details.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "The following data shows daily bandwidth usage (MB) and corresponding system latency (milliseconds) collected over 7 days:\n\n| Daily Bandwidth Usage (MB) | 6.5 | 5 | 7 | 9.5 | 8 | 11 | 10.5 |\n| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |\n| Processing Time (in milliseconds) | 25 | 20 | 28 | 36 | 31 | 41 | 38 |",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO2",
+          "hasFigure": true,
+          "figureDescription": "Table containing bandwidth usage and processing time data."
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Construct the strength and direction of the relationship between daily bandwidth usage and processing time. Interpret the result as well.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Build a regression model using the given dataset. Developed the estimated coefficients represent in the given context with proper interpretation.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Identify the prediction error (residual) when the daily bandwidth usage is 11 GB.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "d",
+          "text": "Construct the coefficient of determination and comment on its meaning in terms of the model's explanatory power.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "In a software company's code review system, 60 submissions are pending for review, with 40 correct and 20 containing errors. Two submissions are selected randomly one after another without replacement. Examine the probabilities of selecting:\ni) a second submission that contains errors, given the first submission also has errors.\nii) two consecutive submissions that contain errors.\niii) two consecutive submissions that are correct.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "During the DIU Job Fair, several digital systems operate simultaneously. The career portal receives approximately 20 user requests per minute during peak hours. The CSE online judge handles about 6 code submissions every 10 minutes. The placement office email receives around 10 job applications per hour. Simplify the probabilities of\na. receiving exactly 25 user requests per minute.\nb. no code submissions in the next 5 minutes\nc. receiving more than 7 job applications between 2 PM and 7 PM.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "A company produces laptop batteries whose lifetimes are approximately normally distributed with a mean of 1000 hours and a standard deviation of 80 hours.\ni) Inspect the probability that a randomly selected battery lasts more than 1180 hours.\nii) Assume the probability that a randomly selected laptop battery lasts between 890 and 1180 hours.\niii) A quality control engineer tests a sample of 50 batteries with a sample mean lifetime of 970 hours. Assuming the population standard deviation is known to be 80 hours. Test for the 5% significance level to examine the validity of the company's claim that the average lifetime is at least 1000 hours. Conclude whether the test supports the claim.",
+          "displayMath": null,
+          "marks": "11",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Investigate whether there is a significant relationship between data usage and response time (using data from Question 2) at the 5% significance level. Evaluate your findings and justify your conclusion using the provided tabulated values.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

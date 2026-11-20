@@ -1,0 +1,132 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Final Examination, Fall - 2025",
+    "courseCode": "0713-111",
+    "courseTitle": "Electrical Circuit I",
+    "sectionsAndTeachers": "Section: A, B, C, D, E, F, G, H | Level-Term: L1-T1 | Teacher's Initial: MRK, FHT",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer all questions.",
+    "instructions": "[Figures in the right margin indicates full marks.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1",
+          "subNum": "a",
+          "text": "State superposition theorem. Use superposition to find $V_x$ in the circuit of Fig. 1.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO2, C(3)",
+          "hasFigure": true,
+          "figureDescription": "Circuit diagram showing a 20V source, 20 ohm resistor, 4A current source, 4 ohm resistor, and a 0.1Vx dependent current source."
+        },
+        {
+          "mainNum": "Q1",
+          "subNum": "b",
+          "text": "Find $i_o$ in the circuit of Fig. 2 using source transformation.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO2, C(3)",
+          "hasFigure": true,
+          "figureDescription": "Circuit diagram with multiple resistors, a 5V voltage source, 5A and 3A current sources."
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "a",
+          "text": "State and prove the Maximum Power Transfer Theorem for a DC circuit.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2, C(2)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": "b",
+          "text": "Determine the value of resistor connected across terminals a-b which will absorb maximum power from the circuit shown in Fig.3. Determine that power.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2, C(3)",
+          "hasFigure": true,
+          "figureDescription": "Circuit diagram with a 5A source, 4 ohm resistor, 2 ohm resistor, 2 ohm resistor, and a 2Ix dependent voltage source."
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "Q3",
+          "subNum": "a",
+          "text": "Explain the transient charging behavior of a capacitor in an RC network, and sketch the corresponding voltage and current waveforms.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO3, C(4)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": "b",
+          "text": "i) Find the mathematical expression for the transient behavior of the voltage across the capacitor and current through the capacitor of Fig. 4 if the switch is thrown into position 1 at $t = 0$ s.\nii) Find the mathematical expressions for the response of $v_c$ and $i_c$ if the switch is thrown into position 2 at 32 ms (assuming that the leakage resistance of the capacitor is infinite ohms).\niii) Find the mathematical expressions for the voltage $v_c$ and current $i_c$ if the switch is thrown into position 3 at $t = 52$ ms.\niv) Plot the waveforms obtained in parts (i) through (iii) on the same time axis for the voltage $v_c$ and the current $i_c$ using the defined polarity and current direction of Fig.4.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO3, C(4)",
+          "hasFigure": true,
+          "figureDescription": "RC circuit diagram with a switch connecting to three positions."
+        },
+        {
+          "mainNum": "Q4",
+          "subNum": "a",
+          "text": "Determine $v_c$, $i_c$ and the energy stored in the capacitor and inductor in the circuit of Fig. 5 under dc conditions.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Circuit with a 4A source, 6H inductor, 6 ohm and 2 ohm resistors, and a 4F capacitor."
+        },
+        {
+          "mainNum": "Q4",
+          "subNum": "b",
+          "text": "Define the terms permeability and magnetizing force as used in magnetic circuits.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4",
+          "subNum": "c",
+          "text": "Determine the secondary current $I_2$ for the transformer of Fig. 6 if the resultant clockwise flux in the core is $02 \\times 10^{-5}$ Wb.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Magnetic core diagram with two coils, $N_1=60$ turns and $N_2=30$ turns."
+        }
+      ]
+    },
+    {
+      "pageNumber": 3,
+      "questions": [
+        {
+          "mainNum": "N/A",
+          "subNum": "N/A",
+          "text": "B-H Curve: Normal magnetization curve for three ferromagnetic materials (Sheet steel, Cast steel, Cast iron).",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Graph showing B(T) vs H(At/m) for three materials."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of ITM",
+    "examTitle": "Quiz-1, Fall 2026",
+    "courseCode": "ITM 302",
+    "courseTitle": "Business and Web Analytics",
+    "sectionsAndTeachers": "Batch: th, Section: A, Instructor: IM",
+    "time": "30 Minutes",
+    "marks": "15",
+    "answerAll": null,
+    "instructions": "Set B:"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1",
+          "subNum": null,
+          "text": "Develop a complete Business Model Canvas (BMC) for Grameenphone",
+          "displayMath": null,
+          "marks": "10",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": null,
+          "text": "Design a Digital Dashboard for Grameenphone management (Atleast 5 Diagram).",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Final Examination, Summer- 2026",
+    "courseCode": "0714- 221",
+    "courseTitle": "Electronics II",
+    "sectionsAndTeachers": "Section: A, B, C, D; Level-Term: L2-T2; Teacher's Initial: SR, MH",
+    "time": "2.00 Hours",
+    "marks": "40",
+    "answerAll": "Answer all the following questions",
+    "instructions": "[The second right most column indicates the course outcomes with respective Bloom's level and right most column indicates the allocated marks]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1",
+          "subNum": null,
+          "text": "A series-tuned antenna circuit consists of a variable capacitor (60 pF to 380 pF) and a 200-µH antenna coil that has a dc resistance of 10 Ω.\n• Find the frequency range of radio signals to which the radio is tunable.\n• Determine the value of Quality Factor, Q at each end of the frequency range",
+          "displayMath": null,
+          "marks": "04",
+          "clo": "CO-3 C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": null,
+          "text": "A biomedical signal acquisition system needs to pass only a specific frequency band of interest and suppress all other frequencies. The design requires a first-order active band-pass filter formed by cascading first-order high-pass and low-pass stages.\nDesign specifications:\n• Lower cutoff frequency: 100 Hz\n• Upper cutoff frequency: 1 kHz\n• Overall gain: 20\n• Select capacitor values: High-pass stage: 0.3 µF & Low-pass stage: 0.01 µF\nDetermine:\na. Resistor values for both stages\nb. The center frequency and bandwidth\nc. Design the final band pass filter circuit for the required specifications.",
+          "displayMath": null,
+          "marks": "04",
+          "clo": "CO-3 C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": "(i)",
+          "text": "Explain the working principle of 555 timer in astable mode.",
+          "displayMath": null,
+          "marks": "04",
+          "clo": "CO-3 C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q3",
+          "subNum": "(ii)",
+          "text": "Design a multivibrator with 555 timer in astable mode which produces a square wave of 2 MHz and duty cycle will be 60%.",
+          "displayMath": null,
+          "marks": "04",
+          "clo": "CO-3 C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4",
+          "subNum": "(i)",
+          "text": "Explain, with mathematics and graphical illustration, how positive feedback enables an oscillator to produce an undamped sinusoidal oscillation without any external input, explain based on the Barkhausen criterion.",
+          "displayMath": null,
+          "marks": "04",
+          "clo": "CO-3 C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4",
+          "subNum": "(ii)",
+          "text": "Explain the circuit operation of Colpitt's Oscillator. Focus how feedback circuit can produce a phase shift of 180° and show the frequency of oscillation and feedback fraction.",
+          "displayMath": null,
+          "marks": "04",
+          "clo": "CO-3 C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q4",
+          "subNum": "(iii)",
+          "text": "Design a Hartley oscillator to produce a sine wave of frequency 96 MHz, use Capacitors of LC tank circuit C=12 pF. And consider the feedback fraction mᵥ=0.1 (Find the parameter values and Draw the Complete Designed Circuit)",
+          "displayMath": null,
+          "marks": "04",
+          "clo": "CO-3 C4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "Q5",
+          "subNum": null,
+          "text": "Analyze and find the transfer function and pass band gain (as a function corner frequency of low pass and high pass filter) of the below filter circuit given in Fig. 1. What kind of filter is it?",
+          "displayMath": null,
+          "marks": "04",
+          "clo": "CO-3 C4",
+          "hasFigure": true,
+          "figureDescription": "Circuit diagram showing two op-amps with resistors and capacitors in a filter configuration."
+        },
+        {
+          "mainNum": "Q5",
+          "subNum": "(i)",
+          "text": "Analyze that the Voltage gain with negative feedback of an amplifier is $A_{vf} = \\frac{A_v}{1+A_v m_v}$ where the gain of the amplifier without feedback is $A_v$ and feedback fraction is $m_v$. And Discuss the advantages of Negative Voltage Feedback.",
+          "displayMath": null,
+          "marks": "04",
+          "clo": "CO-2 C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q5",
+          "subNum": "(ii)",
+          "text": "An amplifier has a voltage amplification $A_v$ and a fraction $m_v$ of its output is feedback in opposition to the input. If $m_v=0.1$ and $A_v= 300$, calculate the percentage change in the gain of the system if $A_v$ falls 8 db due to ageing.",
+          "displayMath": null,
+          "marks": "04",
+          "clo": "CO-2 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

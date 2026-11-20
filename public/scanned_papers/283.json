@@ -1,0 +1,52 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": null,
+    "examTitle": "Class Test (1) Examination: Spring-2025",
+    "courseCode": "CIS 133",
+    "courseTitle": "Website Development Essential",
+    "sectionsAndTeachers": null,
+    "time": "30 Minutes",
+    "marks": "15",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Explain WWW and web server.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "What is HTML? Write about HTML attributes with necessary examples.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Show the below output to use HTML markup\n1. Ordered list\nd) RAM\ne) ROM\nf) CPU\n2. Unordered list\n◦ RAM\n◦ ROM\n◦ CPU\n3. Definition list\n-My birthday is on the 15th of June 1997. Getting 200Tk 500Tk as a gift.\n-If a^2 is 4, a must equal 2 or -2.\n-Sucrose chemical formula is C12H22O12",
+          "displayMath": "1. Ordered list\n<ol type=\"d\">\n  <li>RAM</li>\n  <li>ROM</li>\n  <li>CPU</li>\n</ol>\n2. Unordered list\n<ul>\n  <li>RAM</li>\n  <li>ROM</li>\n  <li>CPU</li>\n</ul>\n3. Definition list\n<dl>\n  <dd>My birthday is on the 15<sup>th</sup> of June 1997. Getting <del>200Tk</del> 500Tk as a gift.</dd>\n  <dd>If a<sup>2</sup> is 4, a must equal 2 or -2.</dd>\n  <dd>Sucrose chemical formula is C<sub>12</sub>H<sub>22</sub>O<sub>12</sub></dd>\n</dl>",
+          "marks": "9",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

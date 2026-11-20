@@ -1,0 +1,77 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Midterm Examination, Summer 2026",
+    "courseCode": "SE 232",
+    "courseTitle": "Operating System & System Programming",
+    "sectionsAndTeachers": "Sections & Teachers: 43(A-O), IS(A-C), SSR(D), HBM(E,N), SAM(F), MAS(G,H), FJT(I,J), FRN(K,L,M), TR(O)",
+    "time": "1 Hour 30 Mins",
+    "marks": "25",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Describe the system structure and the mechanism type of the above operating system mentioning the scenarios.",
+          "displayMath": null,
+          "marks": "4+4",
+          "clo": "CLO-1 Level-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "State the Dual mode of an operating system.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO-1 Level-1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Demonstrate the transition of state of the process \"compilation\" from the above scenario.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Apply the SRTF and Preemptive Priority Scheduling (Low value = High Priority) algorithms considering the scenario and calculate the average waiting time. Determine the best performed algorithm for this scenario. | PID | Arrival Time | Burst Time | Priority | | :--- | :--- | :--- | :--- | | P1 | 4 | 6 | 2 | | P2 | 0 | 2 | 6 | | P3 | 5 | 5 | 0 | | P4 | 3 | 7 | 4 | | P5 | 6 | 3 | 1 |",
+          "displayMath": null,
+          "marks": "7",
+          "clo": "CLO-2 Level-3",
+          "hasFigure": true,
+          "figureDescription": "Table containing PID, Arrival Time, Burst Time, and Priority for processes P1 through P5."
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Apply the scheduling algorithm for the above scenario to find out the average waiting time and turnaround time, where the processor will get a maximum 2 second at a stretch. | PID | Arrival Time | Burst Time | | :--- | :--- | :--- | | P1 | 4 | 8 | | P2 | 2 | 6 | | P3 | 1 | 7 | | P4 | 4 | 5 | | P5 | 3 | 7 |",
+          "displayMath": null,
+          "marks": "4",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Table containing PID, Arrival Time, and Burst Time for processes P1 through P5."
+        }
+      ]
+    }
+  ]
+}

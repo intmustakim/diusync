@@ -1,0 +1,72 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health & Life Sciences",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Mid-term Examination, Spring 2026",
+    "courseCode": "0222-111",
+    "courseTitle": "History of Emergence of Independent Bangladesh",
+    "sectionsAndTeachers": "Section: Spring 2026, Level-Term: L1-T3, Teacher's Initial: MSI",
+    "time": "1 Hour 30 Minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": "Split answering is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Explain the SWOT Analysis of Bangladesh's Geography.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO3, CLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Define Topography & name the major river networks of Bangladesh, List the types of the natural resources that Bangladesh have.",
+          "displayMath": null,
+          "marks": "2+3",
+          "clo": "PLO3, CLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Construct a logical explanation that \"If victory in liberation war is a sweet fruit, then what could language movement be?\"",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO4, CLO2, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Compare the Six Point Program and Legal Framework Order. Analyse how discrimination was a contributing factor to the popularity of six-point demand.",
+          "displayMath": null,
+          "marks": "3+2",
+          "clo": "PLO4, CLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "Identify the Key Geopolitical Factors in the Birth of Bangladesh and explain the role of different countries.",
+          "displayMath": null,
+          "marks": "3+2",
+          "clo": "PLO4, CLO2, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

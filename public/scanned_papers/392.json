@@ -1,0 +1,137 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Semester Examination, Spring 2025",
+    "courseCode": "CSE 323",
+    "courseTitle": "Operating Systems",
+    "sectionsAndTeachers": "Level: 3 Term: 1 Batch: 63",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "A university library has M study rooms and N students (N > M) who need a room for studying. Each student waits for an available room and must release it after finishing study. If all rooms are occupied, some students must wait (starvation possibility). If every student checks a room at the same time, a race condition may occur. Outline a semaphore-based solution to manage study room access.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "A cloud provider CloudX offers CPU cores (C), Virtual Memory (M), and Storage (S) to different clients running machine learning workloads. The total available resources are: C=12, M=8, S=10. The Maximum Need and Allocated Resource Table are given below:",
+          "displayMath": "\\begin{array}{|l|c|c|} \\hline \\text{Client} & \\text{Max (C, M, S)} & \\text{Allocation (C, M, S)} \\\\ \\hline \\text{A} & 7 \\quad 4 \\quad 3 & 2 \\quad 2 \\quad 2 \\\\ \\hline \\text{B} & 8 \\quad 3 \\quad 6 & 3 \\quad 1 \\quad 3 \\\\ \\hline \\text{C} & 3 \\quad 3 \\quad 2 & 2 \\quad 1 \\quad 1 \\\\ \\hline \\text{D} & 5 \\quad 2 \\quad 4 & 1 \\quad 1 \\quad 2 \\\\ \\hline \\end{array}",
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "Table showing Max and Allocated resources for clients A, B, C, and D."
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b.I",
+          "text": "Identify whether the system is in a safe state or not. If so, then provide the safe sequence.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b.II",
+          "text": "If Client A requests additional resources (6, 1, 2), identify whether it can be granted immediately or not.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "The following data is observed for multiprogramming system with a set of 20 processes:",
+          "displayMath": "\\begin{array}{|l|l|l|} \\hline \\text{Allocation Method} & \\text{Fragmentation (%)} & \\text{Turnaround (ms)} \\\\ \\hline \\text{Contiguous} & \\text{External (22%)} & 240 \\\\ \\hline \\text{Paging} & \\text{Internal (20%)} & 210 \\\\ \\hline \\text{Segmentation} & \\text{External (10%)} & 200 \\\\ \\hline \\end{array}",
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "Table comparing memory allocation methods."
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a (continued)",
+          "text": "Based on the above data, analyze the trade-offs between contiguous and non contiguous memory allocation methods in terms of systems performance.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "The following jobs are loaded into memory following a certain memory allocation method: Apply Best Fit Memory allocation method in order to fit all the processes in memory. At each cycle 5 Jobs can be allocated.",
+          "displayMath": "\\begin{array}{|l|l|l|l|l|} \\hline \\text{Job} & \\text{Size(k)} & \\text{Turnaround} & \\text{Block} & \\text{Size(k)} \\\\ \\hline \\text{Job 1} & 50 & 2 & \\text{Block 1} & 45 \\\\ \\hline \\text{Job 2} & 20 & 1 & \\text{Block 2} & 100 \\\\ \\hline \\text{Job 3} & 40 & 3 & \\text{Block 3} & 80 \\\\ \\hline \\text{Job 4} & 10 & 1 & \\text{Block 4} & 60 \\\\ \\hline \\text{Job 5} & 30 & 2 & \\text{Block 5} & 40 \\\\ \\hline \\text{Job 6} & 60 & 2 & & \\\\ \\hline \\text{Job 7} & 35 & 3 & & \\\\ \\hline \\text{Job 8} & 80 & 3 & & \\\\ \\hline \\text{Job 9} & 90 & 1 & & \\\\ \\hline \\text{Job 10} & 25 & 2 & & \\\\ \\hline \\end{array}",
+          "marks": "5",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "Table of jobs and memory blocks."
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Given a system with 3 frames of physical memory and the following page reference string: P1, P2, P3, P6, P1, P3, P4, P5, P6, P1, P2, P3, P4, P5, P7, P2, P8. Apply Optimal Page Replacement Algorithm and determine the page fault rate.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Compare between FIFO, LRU and Optimal Page Replacement Algorithm.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Consider the following disk request sequence for a disk with 90 tracks (12, 34, 52, 14, 25, 68, 39). R/W head is starting at 53. Identify the total number of head movements using SSTF, C-SCAN and LOOK scheduling.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Consider a system using a magnetic disk with the following characteristics: i. Disk rotational speed: 7200 RPM (Revolutions Per Minute). ii. Seek time: 1 ms (milliseconds). iii. Average seek time: 8 ms (milliseconds). iv. Disk transfer rate: 100 MB/s (Megabytes per second). v. Number of sectors per track: 200. vi. Head Position: Track 20. vii. Sector size: 512 bytes. A process requires accessing a sector at track 50 on the disk. Identify the total time required to read these sectors, including seek time, rotational latency, and data transfer time.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

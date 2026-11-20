@@ -1,0 +1,72 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Agricultural Sciences",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Final Examination, Semester: Spring 2026",
+    "courseCode": "0222-111",
+    "courseTitle": "History of Emergence of independent Bangladesh",
+    "sectionsAndTeachers": "Level & Term: L-1, T-3; Section: 252 - A,B,C; Course Teacher: MSI",
+    "time": "2 Hrs",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": "Split answering is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Compare the main disparities between the parts of Pakistan providing statistical data. Examine how these inequalities between East & West Pakistan Contributed to the rise in the demand of self governance through 6 point demand. What were the outcomes of 6 Point Movement from the Government of Pakistan?",
+          "displayMath": null,
+          "marks": "3+3+2",
+          "clo": "PLO4 CLO2 C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Develop a detailed explanation why the significance and aftermath of Language Movement intersects with the background and reasons of Liberation War.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "PLO4 CLO4 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Explain any 4 of the following During the liberation war:\nA. National election of 1970.\nB. Historical 7th march speech.\nC. Formation of \"Muktibahini\".\nD. Mention the role of UN, USA, USSR & China.\nE. How India supported Bangladesh during the war?",
+          "displayMath": null,
+          "marks": "2+2+2+2",
+          "clo": "PLO4 CLO5 C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Briefly discuss The historical background of Bangladesh Constitution Mentioning the major historical dates related to forming the constitution. Mention & discuss the fundamental principles which have been stated in Article-8.",
+          "displayMath": null,
+          "marks": "4+4",
+          "clo": "PLO4 CLO6 C6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "Mention the common features of Bangladesh Constitution. Find out the shortcomings of Bangladesh Constitution. How to amend or change the constitution?",
+          "displayMath": null,
+          "marks": "3+3+2",
+          "clo": "PLO4 CLO6 C5",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

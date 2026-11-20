@@ -1,0 +1,127 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Examination, Spring 2026",
+    "courseCode": "CSE413",
+    "courseTitle": "Mobile Application Design",
+    "sectionsAndTeachers": "Level: 4 Term: 2 Batch: 63",
+    "time": "02:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Dunder Mifflin is building a mobile app called \"Dunder Mifflin Mobile\" for employees to view sales data, submit paper orders, and manage customer information. The app communicates with a backend server via REST APIs.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Explain what a REST API is and describe the purposes of any four common HTTP methods used in REST APIs.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Interpret the given paper order details and construct a JSON object representing the order of Dwight Schrute:\n\nOrder ID: 202\nProduct: \"Schrute Farms Beets Specialty Paper\"\nQuantity: 1000 reams\nStatus: \"Processing\"\nShipping address: 123 Beet Farm Road, Honesdale, PA",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "Discuss any three design considerations for ensuring secure mobile data transfer in the Dunder Mifflin Mobile app.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "In The Office, the Dunder Mifflin Scranton branch is building a Voice-Activated Sales Log App to help the sales team record spoken notes during client meetings and paper sales calls. The app must convert speech into text using Flutter and the speech_to_text package.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Implement a Flutter code snippet that shows how to start or stop speech recognition, display the recognized text, and toggle the microphone icon based on listening state.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Identify major design challenges developers may face when integrating emerging technologies (AR/VR, advanced sensors, etc.) into mobile apps. For each challenge, provide one practical solution.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "In Flutter, Michael Scott from Dunder Mifflin wants to create a mobile app feature that displays his \"World's Best Boss\" mug. The mug starts small and pulsates on the screen:\n\n• The mug container starts with width = 50 and height = 50\n• Expands smoothly to width = 150 and height = 150 over 3 seconds\n• Then shrinks back to 50x50 over the next 3 seconds\n• This animation repeats continuously (expand and shrink forever)\n• The container should be coffee brown color and centered on the screen\n• Inside the container, display the text \"World's Best Boss\" in white color and bold\n• The app should have an AppBar with title \"Michael's Mug\"\n\nAnalyze the animation requirements, implement the complete Flutter code, and clearly explain how each major part of your code (e.g., widget type, animation controller, tween, repeat logic, etc.) contributes to achieving the required behavior.",
+          "displayMath": null,
+          "marks": "10",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "In The Office, Dwight Schrute is hoarding beetroot jars in his desk. He starts with 10 jars on day 1. Each day he follows a strange rule:\n\n• If the number of jars is even, he gives away half of them to Jim (as a prank revenge).\n• If the number of jars is odd, he steals 5 more jars from the office kitchen.\n\nWrite a function beetJars(int days) that returns the number of jars Dwight has after the given number of days, starting from day 1 applying the rule repeatedly. Write unit tests to verify correctness for days 1 through 6.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "A client wants a cross-platform mobile app with a highly consistent UI across all devices, support for custom UI components, and a fast development cycle with features like hot reload. Analyze the requirements and propose a suitable cross-platform framework and implement a code snippet using it to display two funny quotes \"I declare bankruptcy!\" and \"Ryan started the fire!\", each on a new line, in bold with a font size of 20.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

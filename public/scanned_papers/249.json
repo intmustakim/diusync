@@ -1,0 +1,112 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Agriculture Sciences",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Midterm Examination-Summer 2026",
+    "courseCode": "0811-1101",
+    "courseTitle": "Principles of Agronomy",
+    "sectionsAndTeachers": "Level and Term: L1 T1, Section: All, Course Teacher Initials: SA,SB,DRA",
+    "time": "1hr 30min",
+    "marks": "25",
+    "answerAll": "Splitting any answer is strictly prohibited",
+    "instructions": "The figures in the right margin indicate the full marks and corresponding course outcomes."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define agriculture and mention two stages in the historical development of agriculture.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "PLO1, CLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Discuss the importance of agriculture in the socio-economic development of Bangladesh.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO1, CLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Explain the technological developments in Bangladesh agriculture and their role in increasing crop productivity.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO2, CLO1, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Analyze the importance of Agro-Ecological Zones (AEZs) in crop planning and sustainable agricultural development in Bangladesh",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO2, CLO1, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "How does AEZ classification help farmers select suitable crops and management practices?",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "PLO2, CLO1, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Classify crops based on their life cycle with suitable examples.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "PLO2, CLO2, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Explain the scope of Agronomy in relation to crop production.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "PLO2, CLO2, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Name one national and one international agricultural research institute related to crop production.",
+          "displayMath": null,
+          "marks": "1",
+          "clo": "PLO2, CLO3, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Discuss the factors affecting plant growth and explain how quality seed and vegetative propagation contribute to successful crop establishment.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "PLO2, CLO4, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

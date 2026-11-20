@@ -1,0 +1,42 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": null,
+    "department": null,
+    "examTitle": "Class Test (3) Examination: Summer-2026",
+    "courseCode": "CIS 122 (Batch: 24)",
+    "courseTitle": "Data Structure",
+    "sectionsAndTeachers": "Date: 13/08/2026",
+    "time": "30 Minutes",
+    "marks": "15",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "If Depth-First Search (DFS) starts from vertex A in the following graph, what will be the sequence of vertices visited? Assume that when multiple adjacent vertices are available, they are selected in alphabetical order.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "A graph with vertices A, B, C, D, E, F and edges connecting them."
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Find the minimum travel distance from A to E in the following diagram. Also, identify the corresponding shortest path.",
+          "displayMath": null,
+          "marks": "9",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "A directed weighted graph with vertices A, B, C, D, E and weighted edges."
+        }
+      ]
+    }
+  ]
+}

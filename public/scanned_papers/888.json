@@ -1,0 +1,107 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Computer Science & Engineering",
+    "examTitle": "Final Semester Examination, Spring 2025",
+    "courseCode": "CSE212",
+    "courseTitle": "Discrete Mathematics",
+    "sectionsAndTeachers": "Level 2: Term: 1 Batch: 66",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL the Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Conjecture a formula for $\\frac{1}{2} + \\frac{1}{4} + \\frac{1}{8} + \\dots + \\frac{1}{2^n}$ where $n$ is a positive integer and prove the formula using Mathematical Induction.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Identify the properties of the relation $R$ on $A = \\{1, 2, 3, 4\\}$ if $R$ is $\\{(a, b) \\mid a = b + 1\\}$.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Consider the following undirected weighted graph. Apply Dijkstra on this graph to simulate the shortest path from A to F.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "An undirected weighted graph with nodes A, B, C, D, E, F. Edges: (A,B) weight 4, (A,C) weight 5, (B,C) weight 11, (B,D) weight 9, (B,E) weight 7, (C,E) weight 3, (D,F) weight 2, (D,E) weight 13, (E,F) weight 6."
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Justify whether the graph is Bipartite graph or not.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "A complex undirected graph with nodes labeled a, b, c, d, e, f, g, h, i, j, k, l, m, n, o."
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Prove whether the graphs are isomorphic or not.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "Two graphs labeled Graph:- G and Graph:- H. Graph G has vertices 1, 2, 3, 4, 5. Graph H has vertices A, B, C, D, E."
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Justify whether the following graph has Euler Cycle, Euler Path or none of them.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "Two graphs labeled Graph:- G and Graph:- H. Graph G has vertices A, B, C, D, E. Graph H is a complex planar graph with vertices A through K."
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "The city of Graphville is planning to lay down fiber-optic cables to connect its 9 administrative zones. Each zone is represented as a node in the map below. The roads between the zones (edges) are already established, and the cost of laying fiber along each road (weight) is known and shown on the map.\n\\nAs the chief network engineer of Graphville, your goal is to ensure that every zone is connected to the fiber-optic network directly or indirectly, but you must minimize the total cost of laying the cables. Redundant paths are to be avoided to save budget, so no cycles should be present in the final layout.\n\\nYou are asked to:\n1. Identify the set of roads (edges) you will choose to lay fiber such that all zones are connected with minimum total cost (i.e. Minimum Spanning Tree) using Prim's Algorithm.\n2. Calculate the total cost of laying the cables using your selected connections.",
+          "displayMath": null,
+          "marks": "6",
+          "clo": "CO3",
+          "hasFigure": true,
+          "figureDescription": "A weighted undirected graph representing zones a through i. Weights: (a,b)=10, (a,g)=9, (a,h)=6, (b,c)=8, (b,h)=12, (c,d)=13, (c,i)=4, (c,h)=8, (d,e)=10, (d,i)=8, (e,f)=6, (e,i)=8, (f,g)=5, (f,h)=8, (g,h)=7, (h,i)=14."
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Consider the following scenario:\n\\nA Job Fair is organized by DIU. There are two distinct groups attending the event. Group A (Students) consist of 4 final-year computer science students - Ramit, Alo, Mustahid and Foysal. Group B (Companies) consist of 3 tech companies - Innovix, CodeCraft, and NexaSoft. Each student is required to connect with every company for interviews, and each company wants to interview every student. This creates a situation where every student must be connected to every company, but students do not connect with other students, and companies do not connect with other companies.\n\\ni) Represent this phenomena with an undirected graph\\nii) Define the type of graph\\niii) Prove handshaking theorem of that graph.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CO3",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

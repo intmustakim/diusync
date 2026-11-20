@@ -1,0 +1,61 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Spring 2026",
+    "courseCode": "ENG 101",
+    "courseTitle": "English-1",
+    "sectionsAndTeachers": "Sections & Teachers: (A-G), JC & JR.",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": []
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Select the most suitable headings for the given paragraphs from the list of ten headings below. Write the appropriate number I-X with paragraph list i-v in your script. There are more headings than the number of paragraphs, so you will not use them all. For example: Paragraph G= IV. List of headings: i) Urban Planning and Road Infrastructure, ii) Issues, failures and defects, iii) Legacy and future of steam cars, iv) Government Regulations on Early Automobiles, v) Success and superiority of model over gas-run automobiles, vi) The rise and fall of steam-run vehicles, vii) Military Uses of Steam Technology, viii) Fuel Prices and Economic Policy, ix) The Invention of the Electric Car Industry, x) The Enduring Legacy of the Model E. Paragraph A: ___, Paragraph C: ___, Paragraph D: ___, Paragraph E: ___, Paragraph F: ___",
+          "displayMath": null,
+          "marks": "5x1=5",
+          "clo": "CLO-3 Level-C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Identify the correct answer to the following questions. I. When building their first steam car, the Doble brothers- A. constructed all the parts themselves. B. made written notes at each stage of the construction. C. needed several attempts to achieve a competitive model. D. sought the advice of experienced people in the car industry. II. What was the issue Doble brothers faced with their first prototype? A. Its success was short-lived. B. Not enough cars were made. C. Car companies found them hard to sell. D. It did not run well.",
+          "displayMath": null,
+          "marks": "5x1=5",
+          "clo": "CLO-3 Level-C4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 3,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "b (continued)",
+          "text": "III. In order to produce the Model C, the Doble brothers A. moved production to a different city. B. raised financial capital. C. employed an additional worker. D. abandoned their earlier designs. IV. Why were early buyers of the Doble cars disappointed in 1918? A. The cars were too expensive for most people. B. The cars were sluggish and sometimes went in reverse. C. The cars produced excessive emissions. D. The cars lacked a key-based ignition. V. What performance feature of the Model E impressed testers in New York? A. It could start and reach operating pressure in forty seconds. B. It used an internal combustion engine instead of steam. C. It could travel over 500 miles without refueling. D. It was smaller and lighter than previous models.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

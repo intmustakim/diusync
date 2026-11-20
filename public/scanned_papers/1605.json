@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Information Technology & Management",
+    "examTitle": "Final Examination, Spring 2026",
+    "courseCode": "ITM 202",
+    "courseTitle": "Business Communication",
+    "sectionsAndTeachers": "Sections: A Teacher's Initial: AUA",
+    "time": "2 Hr",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Using the \"Iceberg\" analogy, why is it a mistake for a consultant to focus only on visible symptoms (like low productivity) instead of looking below the water for the root problem?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO 3 L-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "ITM graduates need to know both business well and technology. Why ITM graduates must be proficient in both Business Reports (The Architect) and Social Media (The Connector)",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "If you are in an interview and you are asked a question you don't know the answer to, why is it safer to admit it clearly rather than getting flustered or guessing poorly?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO 2 L-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "In a Group Discussion, why is it considered more mature to use \"Constructive\" language (like \"I think differently\") instead of \"Aggressive\" language (like \"You are wrong\")?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "In the world of Web 2.0, you are not just a reader but also a creator of content. How does this change the way a company has to listen to its customers compared to the old days?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO 3 L-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Why is social media described as a \"Double-Edged Sword\" for a business if one unhappy customer's public feedback can instantly reach millions of people?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "If you are writing a report for a manager who needs to make a quick decision, why would you use numbered headings and observed facts instead of writing a personal, continuous story like an academic essay?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO 3 L-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Since executives are very busy, why is the Executive Summary placed at the absolute beginning of a report, even though it is usually the last part you write?",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Negotiation is a complex process and there are many things to work at together if you are to make it go well. Explain the key Do's and Don'ts for better negotiation.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO 1 L-4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Distinguish between Theoretical and Factual cases with their purposes and nature with proper example.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

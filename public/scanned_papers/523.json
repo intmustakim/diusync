@@ -1,0 +1,107 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health & Life Sciences",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Mid-term Examination, Summer 2025",
+    "courseCode": "0231-111",
+    "courseTitle": "Basic English",
+    "sectionsAndTeachers": "Section: A, B and C; Level-Term: 1; Teacher's Initial: NC & SML",
+    "time": "1 Hour 30 Minutes",
+    "marks": "25",
+    "answerAll": "Split answering is strictly prohibited",
+    "instructions": "The figures in the right margin indicate the full marks and corresponding course outcomes."
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Fill in the blanks with the right form of verbs:",
+          "displayMath": null,
+          "marks": "0.5x10=5",
+          "clo": "PLO4, CLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "i-x",
+          "text": "i. We look forward __________ a response from you.\nii. He will not let me __________ there.\niii. I wish I __________ a bike.\niv. I __________ go to Khulna tomorrow.\nv. Monika __________ completed her Post-graduation in Drawing and Painting.\nvi. My father __________ Al Quran every morning.\nvii. I __________ my cousin, Shiti Yesterday.\nviii. No sooner had he __________ his teacher, he left.\nix. The poet __________ the recitation before I came.\nx. Dip wants to __________ outside.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Complete the conditional sentences:",
+          "displayMath": null,
+          "marks": "1x5=5",
+          "clo": "PLO4, CLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "i-v",
+          "text": "i. If I had come earlier........................................................\nii. If I were a singer........................................................\niii. ........................................................Mita will go.\niv. If you visit the village........................................................\nv. ........................................................I would go to UK.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "What do you understand by the fluency and coherence of speaking? How could you use these in interviews? Explain.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "PLO1, CLO2, C2, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Read the following text carefully: Bangladesh has remained largely agricultural, with nearly half the population employed in this sector in the early 21st century. Rice is the predominant agricultural product, but jute and tea, both of which are key sources of foreign exchange, are also important. Indeed, the country is one of the world's leading suppliers of raw jute; oilseeds and spices of various kinds; sugarcane; tobacco; and fruits, such as bananas, mangoes, and pineapples. The country also is a leading producer of goat milk and goat meat. Agriculture was at one time wholly dependent upon the vagaries of the monsoon; a poor monsoon always meant poor harvests and the threat of famine. To reduce the risk of crop failure as a result of such adverse weather conditions, a number of irrigation projects—including the construction of dams—have been undertaken to control floods and to conserve rainwater for use in the dry months.",
+          "displayMath": null,
+          "marks": null,
+          "clo": "PLO1, CLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "A",
+          "subNum": "i-v",
+          "text": "Answer the following questions:\ni. What is the text about? Explain your idea.\nii. What is the main agricultural product?\niii. In the case of which product is Bangladesh a leading supplier?\niv. What are the major agricultural products of Bangladesh?\nv. Which steps are undertaken to minimize the crop failure?",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "B",
+          "subNum": "1-5",
+          "text": "Choose the correct option (MCQ):\n1. What is the antonym of the word predominant?\ni) main ii) ignore iii) unimportant iv) ugly\n2. Exchange means?\ni) implied ii) conversation iii) interchange iv) use\n3. The synonym of the word supplier is?\ni) loser ii) buyer iii) thinker iv) provider\n4. The word harvest of this text indicates?\ni) hamper ii) produce iii) cut iv) abundance\n5. According to the text, reduce means?\ni) lessen ii) excellent iii) increase iv) comfortable.",
+          "displayMath": null,
+          "marks": null,
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

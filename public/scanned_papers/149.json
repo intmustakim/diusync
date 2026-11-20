@@ -1,0 +1,97 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Summer 2026",
+    "courseCode": "SE214",
+    "courseTitle": "Algorithm Design and Analysis",
+    "sectionsAndTeachers": "Sections & Teachers: AS (A, B, C), MMSI (D, E), AAS (F, G), AF (H, I), SA (J)",
+    "time": "2:00 Hrs",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Analyze the given graph and illustrate its linked (adjacency list) and sequential (adjacency matrix) representations.",
+          "displayMath": null,
+          "marks": "1.5+1.5",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "A graph with vertices A, B, C, D, E. Edges: (A,B), (A,C), (A,D), (B,C), (C,D), (D,E)."
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "An emergency relief drone can carry a maximum of 9 kg of supplies. The available items are:\n\n| Item | Emergency Supply | Weight (kg) | Priority Value |\n| :--- | :--- | :--- | :--- |\n| A | Medicine Kit | 2 | 30 |\n| B | Food Pack | 3 | 40 |\n| C | Water Pack | 4 | 45 |\n| D | Rescue Equipment | 5 | 80 |\n\nThe relief coordinator plans to load items A, B, and C, claiming that their combined priority value of 115 makes this the best possible selection.\n(i) Optimize the selection of emergency supplies using the 0/1 Knapsack approach and identify the combination that provides the maximum priority value.\n(ii) Compare the optimal solution obtained in part (i) with the coordinator's proposed selection of A, B, and C, and explain whether the coordinator's decision is optimal based on the total weight and priority value.",
+          "displayMath": null,
+          "marks": "5+2",
+          "clo": "CLO 3 Level 4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "c",
+          "text": "A digital publishing company is comparing two product names after a branding update to determine the longest sequence of unchanged characters. Since the names have been partially modified, the system uses the Longest Common Subsequence (LCS) algorithm to identify the shared pattern. The two names are\nX = PLATFORM\nY = PLASTRON\n(i) Identify the common subsequence with the maximum possible length, showing the approach and traceback path.\n(ii) Analyze how the dynamic programming table helps avoid redundant computations compared to a recursive solution.",
+          "displayMath": null,
+          "marks": "4+1",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "d",
+          "text": "A vending machine is programmed to dispense change using the minimum number of coins to reduce dispensing time and improve efficiency. The machine has an unlimited supply of coins with the following denominations: [1, 2, 5, 8]\nA customer needs to receive 10 units of change.\nAnalyze how dynamic programming can be used to determine the minimum number of coins required to dispense the change, assuming each coin denomination can be used multiple times.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "A warehouse needs to pack the following items into bins of capacity 10 units:\n\n| Item | Size |\n| :--- | :--- |\n| A | 8 |\n| B | 3 |\n| C | 6 |\n| D | 4 |\n| E | 7 |\n| F | 2 |\n\nEvaluate the First-Fit and First-Fit Decreasing approaches for the given items and determine which provides the more optimized solution.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": null,
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Consider the weighted graph shown below.\n\nA student applies Kruskal's algorithm and selects the following edges to construct a minimum spanning tree (MST):\n(n02, n03), (n04, n01), (s, n04), (n00, t), (n03, t), (n00, n04)\nThe student claims that the resulting tree is the minimum spanning tree. Evaluate whether the selected edges form a valid minimum spanning tree (MST). If any selected edge is incorrect, identify the error(s), construct the correct MST, and calculate its total weight. Justify your answer with appropriate reasoning.",
+          "displayMath": null,
+          "marks": "2+5",
+          "clo": "CLO 4 Level 5",
+          "hasFigure": true,
+          "figureDescription": "A complex weighted graph with nodes s, n00, n01, n02, n03, n04, t and various weighted edges."
+        },
+        {
+          "mainNum": "2",
+          "subNum": "c",
+          "text": "Determine the shortest paths from the given source vertex (S) to all other vertices using the Bellman-Ford algorithm.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": null,
+          "hasFigure": true,
+          "figureDescription": "A directed graph with nodes S, A, B, C, D, t and weighted edges."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Science & Information Technology",
+    "department": "Department of Software Engineering",
+    "examTitle": "Final Examination, Spring-2025",
+    "courseCode": "BNS 101",
+    "courseTitle": "Bangladesh Studies",
+    "sectionsAndTeachers": "Sections and Teachers: A-D & M (MSI), E-H & L (DEH), I-K (TS)",
+    "time": "2 Hours",
+    "marks": "40",
+    "answerAll": "Answer ALL Questions",
+    "instructions": "[The figures in the right margin indicate the full marks and corresponding course outcomes. All portions of each question must be answered sequentially.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": null,
+          "text": "Explain the natures of Bangladesh's economy as well as the obstacles to transforming a linear economy into a circular economy.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO-4 L-6",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Examine ICT sector's contribution to the industrialization process in Bangladesh. What are the key challenges in leveraging AI technology for further economic development?",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO-5 L-3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": null,
+          "text": "Interpret the global initiatives for environment protection as well as key challenges for implementing national initiatives for conserving environment from degradation in Bangladesh.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO-4 L-5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Elaborate how economic, political, and cultural discrimination by West Pakistan against East Pakistan contributed to the outbreak of the 1971 Liberation War of Bangladesh.",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO-3 L-2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": null,
+          "text": "Clarify how the 1966 Six-Point Movement contributed to raising political awareness in East Pakistan. Can you relate the 1966 Six-point movement with the July 2024?",
+          "displayMath": null,
+          "marks": "8",
+          "clo": "CLO-3 L-2",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

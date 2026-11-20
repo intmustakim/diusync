@@ -1,0 +1,87 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Engineering",
+    "department": "Department of Electrical and Electronic Engineering",
+    "examTitle": "Mid-Term Examination, Fall – 2025",
+    "courseCode": "0713-111",
+    "courseTitle": "Electrical Circuit I",
+    "sectionsAndTeachers": "Section: A, B, C, D, E, F, G, H | Level-Term: L1-T1 | Teacher's Initial: MRK, FHT",
+    "time": "1.5 Hours",
+    "marks": "25",
+    "answerAll": "Answer all questions.",
+    "instructions": "[Figures in the right margin indicates full marks.]"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "Q1",
+          "subNum": "a",
+          "text": "State and explain KCL and KVL.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CO1 C(1)",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "Q1",
+          "subNum": "b",
+          "text": "Calculate the $I$ and $V_{ab}$ for the circuit shown in Fig.1.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CO1 C(2)",
+          "hasFigure": true,
+          "figureDescription": "Circuit diagram with a 30V source, 3 ohm resistor, 10V source, terminals a and b, 5 ohm resistor, and 8V source."
+        },
+        {
+          "mainNum": "Q2",
+          "subNum": null,
+          "text": "Find $v_1$ and $v_2$ in the circuit shown in Fig. 2. Also, calculate $i_1$ and $i_2$ and the power dissipated in the 12- $\\Omega$ and 40-$\\Omega$ resistors.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO1 C(2)",
+          "hasFigure": true,
+          "figureDescription": "Circuit diagram with a 15V source, 12 ohm resistor, 6 ohm resistor, 10 ohm resistor, 40 ohm resistor, and labeled voltages v1, v2 and currents i1, i2."
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "questions": [
+        {
+          "mainNum": "Q3",
+          "subNum": null,
+          "text": "Obtain the equivalent resistance for the circuit in Fig. 3 and use it to find current $i$.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO1 C(2)",
+          "hasFigure": true,
+          "figureDescription": "Bridge circuit with 220V source, 12.5 ohm, 10 ohm, 5 ohm, 15 ohm, 20 ohm, and 30 ohm resistors."
+        },
+        {
+          "mainNum": "Q4",
+          "subNum": null,
+          "text": "Using nodal analysis, find $v$ and $i$ in the circuit shown of following Fig.4.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2 C(3)",
+          "hasFigure": true,
+          "figureDescription": "Circuit with 21V source, 4 ohm, 3 ohm, 9V source, 2 ohm, and 6 ohm resistors."
+        },
+        {
+          "mainNum": "Q5",
+          "subNum": null,
+          "text": "Apply mesh analysis to find the current $i_o$ in the circuit shown in Fig.5.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CO2 C(3)",
+          "hasFigure": true,
+          "figureDescription": "Circuit with 20V source, 4 ohm, 6 ohm, 8 ohm, 2 ohm resistors, and a dependent source 10i_o."
+        }
+      ]
+    }
+  ]
+}

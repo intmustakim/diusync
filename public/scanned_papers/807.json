@@ -1,0 +1,122 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Health and Life Sciences",
+    "department": "Department of Genetic Engineering and Biotechnology",
+    "examTitle": "Midterm Examination Spring 2026",
+    "courseCode": "0611-1209",
+    "courseTitle": "Computer Fundamentals and Computational Biology",
+    "sectionsAndTeachers": "Level: L-1, T-2, Section: 253 (A+B), Course Teacher Initials: MAR",
+    "time": "1 Hour 30 Minutes",
+    "marks": "25",
+    "answerAll": null,
+    "instructions": null
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Define a computer in your own words with short history",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO1, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "Explain the IPO cycle of computer.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO4, C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "a",
+          "text": "Name two Input devices and two Output devices used in a computer",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO2, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": "b",
+          "text": "Analyze why a computer is considered \"Diligent\" compared to a human when performing a repetitive task like calculating 1,000 math problems.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO4, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Distinguish between system software and application software based on their primary functions.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO2, C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Explain one specific application software mentioned in your slides for data management and analytics.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO9, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "a",
+          "text": "Explain the role of the Central Processing Unit (CPU) as the \"brain\" of the computer.",
+          "displayMath": null,
+          "marks": "2",
+          "clo": "CLO1, PLO2, C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": "b",
+          "text": "Compare between hardware and software",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO, PLO4, C5",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Name software tools used for content creation and design from your course material.",
+          "displayMath": null,
+          "marks": "1.5",
+          "clo": "CLO3, PLO10, C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "Design a workstation setup for a student who needs to browse the internet, write reports, and manage data. Select 3 hardware components and 2 types of application software, explaining why they are necessary.",
+          "displayMath": null,
+          "marks": "3.5",
+          "clo": "CLO3, PLO10, C6",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}

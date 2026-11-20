@@ -1,0 +1,102 @@
+{
+  "header": {
+    "university": "Daffodil International University",
+    "faculty": "Faculty of Agricultural Science",
+    "department": "Department of Agricultural Science",
+    "examTitle": "Final Examination, Spring 2026",
+    "courseCode": "0812-1203",
+    "courseTitle": "Horticulture-I (Fundamentals of Horticulture)",
+    "sectionsAndTeachers": "Level and Term: 1-1, Section: 261 A, Course Teacher Initials: DMM",
+    "time": "2 hours",
+    "marks": "40",
+    "answerAll": null,
+    "instructions": "Split answering is strictly prohibited"
+  },
+  "pages": [
+    {
+      "pageNumber": 1,
+      "questions": [
+        {
+          "mainNum": "1",
+          "subNum": "a",
+          "text": "Write short note on Unfruitfulness.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO1, PLO3 C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "1",
+          "subNum": "b",
+          "text": "List the potential reasons of unfruitfulness, considering related to the internal factors.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO1, PLO3 C4",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "2",
+          "subNum": null,
+          "text": "Develop a short note on the training and pruning of fruit plants and briefly describe the different pruning methods commonly used in fruit trees.",
+          "displayMath": null,
+          "marks": "3+5=8",
+          "clo": "CLO3, PLO3 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "a",
+          "text": "Define fruit drop and briefly discuss about the abscission process in fruit stalks.",
+          "displayMath": null,
+          "marks": "5",
+          "clo": "CLO4, PLO4 C1",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "3",
+          "subNum": "b",
+          "text": "Demonstrate a management plan to help the grower control the fruit drop.",
+          "displayMath": null,
+          "marks": "3",
+          "clo": "CLO4, PLO3 C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "4",
+          "subNum": null,
+          "text": "Organize your idea and present shorty on Modified central leader, Bower systems of training, Polyembryony and Parthenocarpy.",
+          "displayMath": null,
+          "marks": "4x2=8",
+          "clo": "CLO3, PLO4 C3",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "a",
+          "text": "Explain rejuvenation and discuss the advantages of the rejuvenation.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO4, PLO5 C2",
+          "hasFigure": false,
+          "figureDescription": null
+        },
+        {
+          "mainNum": "5",
+          "subNum": "b",
+          "text": "List the steps of rejuvenation commonly practiced in Mango orchards.",
+          "displayMath": null,
+          "marks": "4",
+          "clo": "CLO5, PLO3 C4",
+          "hasFigure": false,
+          "figureDescription": null
+        }
+      ]
+    }
+  ]
+}
