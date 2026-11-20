@@ -363,10 +363,12 @@ export function MyRoutineView({
         <div className="top">
           <div className="top-title-col">
             <span className="pill">
-              <span className="pill-desktop">{subtitle}</span>
+              <span className="pill-desktop">
+                {subtitle}
+                {semester ? ` · ${semester}` : ""}
+                {isExam && examLabel ? ` · ${examLabel}` : ""}
+              </span>
               <span className="pill-mobile">{mobileSubtitle}</span>
-              {semester ? ` · ${semester}` : ""}
-              {isExam && examLabel ? ` · ${examLabel}` : ""}
             </span>
             <h1>
               {isExam
@@ -391,7 +393,7 @@ export function MyRoutineView({
               title="Sync routine"
               onClick={handleSync}
             >
-              <RefreshCw className="i" strokeWidth={1.7} />
+              <RefreshCw size={18} className="i" strokeWidth={1.7} />
               <span className="lb">Sync</span>
             </button>
             <Link
@@ -400,7 +402,7 @@ export function MyRoutineView({
               aria-label="Switch section"
               title="Switch section"
             >
-              <Users className="i" strokeWidth={1.7} />
+              <Users size={18} className="i" strokeWidth={1.7} />
               <span className="lb">Section</span>
             </Link>
             <button
@@ -412,9 +414,9 @@ export function MyRoutineView({
               disabled={isDownloading}
             >
               {isDownloading ? (
-                <RefreshCw className="i animate-spin" strokeWidth={1.7} />
+                <RefreshCw size={18} className="i animate-spin" strokeWidth={1.7} />
               ) : (
-                <Download className="i" strokeWidth={1.7} />
+                <Download size={18} className="i" strokeWidth={1.7} />
               )}
               <span className="lb">Download</span>
             </button>

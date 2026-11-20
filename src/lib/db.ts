@@ -13,6 +13,7 @@ import {
 import { db, firebaseConfig } from "./firebase";
 import { getFriendlyErrorMessage } from "./friendly-errors";
 import { DEFAULT_SITE_CONFIG } from "./defaults";
+import { normalizeMediaUrl } from "./utils";
 import type {
   ClassEntry,
   RoutineVersion,
@@ -1331,7 +1332,7 @@ export const dbWrite = {
     // Immediately apply to active homepage banner
     await update(ref(db, "siteConfig/promotion"), {
       enabled: true,
-      imageUrl: req.imageUrl || "",
+      imageUrl: normalizeMediaUrl(req.imageUrl || req.bannerImageUrl || ""),
       title: req.brandName,
       description: req.notes || `Official promotion for ${req.brandName}`,
       buttonText: "Visit " + req.brandName,

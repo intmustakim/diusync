@@ -6,6 +6,7 @@ import { ref, update } from "firebase/database";
 import { X, Upload, Loader2, Save, Image as ImageIcon, Crop as CropIcon } from "lucide-react";
 import { uploadImageSafe } from "@/lib/image-upload";
 import { ImageCropperModal } from "@/components/ui/ImageCropperModal";
+import { normalizeMediaUrl } from "@/lib/utils";
 
 interface EditProfileModalProps {
   isOpen: boolean;
@@ -51,7 +52,7 @@ export default function EditProfileModal({ isOpen, onClose, faculty }: EditProfi
     try {
       const res = await uploadImageSafe(croppedFile);
       if (res.success && res.url) {
-        setImageUrl(res.url);
+        setImageUrl(normalizeMediaUrl(res.url));
       } else {
         alert(res.error || "Failed to upload image.");
       }
@@ -71,7 +72,7 @@ export default function EditProfileModal({ isOpen, onClose, faculty }: EditProfi
       const teacherRef = ref(db, `teachers/${faculty.id}`);
       await update(teacherRef, {
         number: phone,
-        imageUrl: imageUrl,
+        imageUrl: normalizeMediaUrl(imageUrl),
       });
       onClose();
     } catch (error) {
@@ -154,7 +155,7 @@ export default function EditProfileModal({ isOpen, onClose, faculty }: EditProfi
                       {isUploading ? (
                         <Loader2 className="w-6 h-6 animate-spin text-muted-foreground" />
                       ) : imageUrl ? (
-                        <img src={imageUrl} alt="Profile preview" className="w-full h-full object-cover" />
+                        <img src={normalizeMediaUrl(imageUrl)} alt="Profile preview" className="w-full h-full object-cover" />
                       ) : (
                         <ImageIcon className="w-8 h-8 text-muted-foreground" />
                       )}

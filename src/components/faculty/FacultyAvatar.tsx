@@ -2,6 +2,7 @@ import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { useFacultyImage } from "@/hooks/use-faculty-image";
 import { User } from "lucide-react";
 import type { Teacher } from "@/lib/types";
+import { normalizeMediaUrl } from "@/lib/utils";
 
 interface FacultyAvatarProps {
   teacher: Partial<Teacher>;
@@ -18,10 +19,12 @@ export function FacultyAvatar({ teacher, className, fallbackClassName, iconClass
     teacher.designation
   );
 
+  const resolvedUrl = normalizeMediaUrl(teacher.imageUrl || imageUrl) || undefined;
+
   return (
     <Avatar className={className}>
       <AvatarImage 
-        src={teacher.imageUrl || imageUrl || undefined} 
+        src={resolvedUrl} 
         alt={teacher.name || "Faculty Member"} 
         className={`object-cover ${loading ? 'animate-pulse bg-muted' : ''}`} 
       />

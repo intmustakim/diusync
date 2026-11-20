@@ -1,3 +1,5 @@
+import { normalizeMediaUrl } from "@/lib/utils";
+
 /**
  * Safe client-side image processing and upload helper.
  * - Auto-compresses high-res camera/phone photos before uploading using HTML5 Canvas.
@@ -119,10 +121,7 @@ export async function uploadImageSafe(file: File): Promise<UploadResult> {
 
     if (res.ok && data?.success && (data?.data?.url || data?.url)) {
       let finalUrl = (data?.data?.url || data?.url) as string;
-      // If server returned a relative path, resolve it with base URL
-      if (finalUrl.startsWith("/") && typeof window !== "undefined") {
-        finalUrl = `${window.location.origin}${finalUrl}`;
-      }
+      finalUrl = normalizeMediaUrl(finalUrl);
       return {
         success: true,
         url: finalUrl,

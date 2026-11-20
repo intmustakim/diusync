@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Teacher } from "@/lib/types";
 import { Edit2, Mail, Phone, Building } from "lucide-react";
 import EditProfileModal from "./EditProfileModal";
+import { normalizeMediaUrl } from "@/lib/utils";
 
 export default function FacultyProfileCard({ faculty }: { faculty: Teacher }) {
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
@@ -13,7 +14,7 @@ export default function FacultyProfileCard({ faculty }: { faculty: Teacher }) {
           <div className="w-20 h-20 rounded-[12px] overflow-hidden bg-secondary border border-border shrink-0">
             {faculty.imageUrl ? (
               <img 
-                src={faculty.imageUrl} 
+                src={normalizeMediaUrl(faculty.imageUrl)} 
                 alt={faculty.name} 
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover"

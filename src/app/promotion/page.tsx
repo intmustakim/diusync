@@ -3,6 +3,7 @@
 import { useState, useRef, useMemo } from "react";
 import Link from "next/link";
 import { uploadImageSafe } from "@/lib/image-upload";
+import { normalizeMediaUrl } from "@/lib/utils";
 import {
   Megaphone,
   CheckCircle2,
@@ -959,7 +960,7 @@ export default function PromotionPage() {
                             }}
                           >
                             <img
-                              src={bannerImageUrl}
+                              src={normalizeMediaUrl(bannerImageUrl)}
                               alt="Banner Preview"
                               style={{ width: "100%", height: "100%", objectFit: "cover" }}
                             />

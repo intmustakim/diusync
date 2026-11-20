@@ -6,7 +6,7 @@ export const maxDuration = 30;
 
 function getAllowedOrigin(request: Request): string {
   const origin = request.headers.get("origin");
-  if (!origin) return "https://diusync.com";
+  if (!origin) return "*";
 
   try {
     const parsed = new URL(origin);
@@ -15,13 +15,14 @@ function getAllowedOrigin(request: Request): string {
       hostname === "diusync.com" ||
       hostname === "www.diusync.com" ||
       hostname.endsWith(".diusync.com") ||
+      hostname.endsWith(".vercel.app") ||
       hostname === "localhost" ||
       hostname === "127.0.0.1"
     ) {
       return origin;
     }
   } catch {}
-  return "https://diusync.com";
+  return origin || "*";
 }
 
 function getCorsHeaders(request: Request) {
@@ -246,8 +247,8 @@ export async function POST(request: NextRequest) {
         createdAt: Date.now(),
       });
 
-      const currentOrigin = getAllowedOrigin(request);
-      const url = `${currentOrigin}/api/community-image?id=${imageId}`;
+      // Root-relative URL: completely portable across localhost, Vercel preview domains, and production
+      const url = `/api/community-image?id=${imageId}`;
 
       return NextResponse.json(
         {

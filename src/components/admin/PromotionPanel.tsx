@@ -4,6 +4,7 @@ import { useEffect, useState, useRef, useMemo } from "react";
 import Image from "next/image";
 import { toast } from "sonner";
 import { uploadImageSafe } from "@/lib/image-upload";
+import { normalizeMediaUrl } from "@/lib/utils";
 import {
   Save,
   Loader2,
@@ -131,7 +132,12 @@ export function PromotionPanel() {
 
   const savePromotionConfig = async () => {
     try {
-      await dbWrite.setSiteSection("promotion", promotion);
+      const sanitizedPromotion = {
+        ...promotion,
+        imageUrl: normalizeMediaUrl(promotion.imageUrl),
+      };
+      await dbWrite.setSiteSection("promotion", sanitizedPromotion);
+      setPromotion(sanitizedPromotion);
       setDirty(false);
       toast.success("Promotion settings saved successfully!");
     } catch {
@@ -674,7 +680,7 @@ export function PromotionPanel() {
               {promotion.imageUrl ? (
                 <div className="relative rounded-2xl overflow-hidden border border-[var(--bd)] bg-[var(--sub)] aspect-[16/7]">
                   <Image
-                    src={promotion.imageUrl}
+                    src={normalizeMediaUrl(promotion.imageUrl)}
                     alt={promotion.title || "Banner preview"}
                     fill
                     className="object-cover"
@@ -1354,7 +1360,7 @@ export function PromotionPanel() {
               {selectedRequest.bannerImageUrl && (
                 <div className="relative rounded-2xl overflow-hidden border border-[var(--bd)] aspect-[16/7] bg-[var(--sub)]">
                   <Image
-                    src={selectedRequest.bannerImageUrl}
+                    src={normalizeMediaUrl(selectedRequest.bannerImageUrl)}
                     alt="Banner submission"
                     fill
                     className="object-cover"

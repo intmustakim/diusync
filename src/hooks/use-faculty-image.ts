@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { ref, onValue, set } from 'firebase/database';
 import { db } from '@/lib/firebase';
+import { normalizeMediaUrl } from '@/lib/utils';
 
 // Global cache to prevent duplicate concurrent network requests for the same faculty image
 const resolutionCache = new Map<string, Promise<string | null>>();
@@ -28,7 +29,7 @@ export function useFacultyImage(
       imageRef,
       (snapshot) => {
         if (snapshot.exists()) {
-          const url = snapshot.val();
+          const url = normalizeMediaUrl(snapshot.val());
           if (isMounted) {
             setImageUrl(url);
             setLoading(false);

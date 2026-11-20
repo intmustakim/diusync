@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { Teacher } from "@/lib/types";
 import { useFacultyImage } from "@/hooks/use-faculty-image";
+import { normalizeMediaUrl } from "@/lib/utils";
 
 interface FacultyCardProps {
   teacher: Teacher;
@@ -34,7 +35,7 @@ export function FacultyCard({ teacher }: FacultyCardProps) {
     teacher.designation
   );
 
-  const rawPhoto = teacher.imageUrl || imageUrl;
+  const rawPhoto = normalizeMediaUrl(teacher.imageUrl || imageUrl);
   const isComingSoon = rawPhoto?.toLowerCase().includes("coming_soon");
   const hasPhoto = Boolean(rawPhoto) && !isComingSoon && !imgError;
   const initials = getFacultyInitials(teacher.name);

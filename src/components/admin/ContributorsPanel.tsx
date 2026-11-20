@@ -25,6 +25,7 @@ import {
 } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { uploadImageSafe } from "@/lib/image-upload";
+import { normalizeMediaUrl } from "@/lib/utils";
 import { ImageCropperModal } from "@/components/ui/ImageCropperModal";
 import "./admin-dashboard.css";
 
@@ -122,7 +123,7 @@ export function ContributorsPanel() {
     try {
       const res = await uploadImageSafe(croppedFile);
       if (res.success && res.url) {
-        setFormData((prev) => ({ ...prev, imageUrl: res.url! }));
+        setFormData((prev) => ({ ...prev, imageUrl: normalizeMediaUrl(res.url!) }));
         toast.success("1:1 Cropped image uploaded to ImgBB successfully.");
       } else {
         toast.error(res.error || "Failed to upload image. Please try another file.");
@@ -146,7 +147,10 @@ export function ContributorsPanel() {
 
     setSaving(true);
     try {
-      await dbWrite.saveContributor(formData);
+      await dbWrite.saveContributor({
+        ...formData,
+        imageUrl: normalizeMediaUrl(formData.imageUrl),
+      });
       toast.success("Contributor saved successfully.");
       setModalOpen(false);
     } catch (err: any) {
@@ -303,7 +307,7 @@ export function ContributorsPanel() {
                       <div className="relative h-12 w-12 rounded-full overflow-hidden border border-[var(--bd)] bg-[var(--sub)] shrink-0 flex items-center justify-center">
                         {c.imageUrl ? (
                           <Image
-                            src={c.imageUrl}
+                            src={normalizeMediaUrl(c.imageUrl)}
                             alt={c.name}
                             fill
                             className="object-cover"
@@ -479,7 +483,7 @@ export function ContributorsPanel() {
                   {formData.imageUrl ? (
                     <div className="relative h-11 w-11 rounded-xl border border-[var(--bd)] overflow-hidden shrink-0 bg-[var(--sub)]">
                       <img
-                        src={formData.imageUrl}
+                        src={normalizeMediaUrl(formData.imageUrl)}
                         alt="Contributor Preview"
                         className="h-full w-full object-cover"
                       />

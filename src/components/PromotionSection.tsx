@@ -1,6 +1,10 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
 import type { SiteConfig } from "@/lib/types";
 import { usePreferences } from "@/lib/preferences";
+import { normalizeMediaUrl } from "@/lib/utils";
 
 export function PromotionSection({
   promotion,
@@ -8,6 +12,7 @@ export function PromotionSection({
   promotion: Required<SiteConfig>["promotion"];
 }) {
   const { minimalMode } = usePreferences();
+  const [imageFailed, setImageFailed] = useState(false);
 
   if (!promotion || !promotion.enabled || minimalMode) return null;
 
@@ -17,6 +22,8 @@ export function PromotionSection({
   const headline =
     promotion.title || "DIUSync - DIU routine and academic dashboard";
   const ctaText = promotion.buttonText || "Explore";
+  const normalizedImageUrl = normalizeMediaUrl(promotion.imageUrl);
+  const showImage = Boolean(normalizedImageUrl && !imageFailed);
 
   return (
     <section className="sp diu-promo-section" aria-label="Sponsored">
@@ -29,14 +36,15 @@ export function PromotionSection({
             rel="sponsored noopener"
             aria-label={`${headline} (opens in a new tab)`}
           >
-            {promotion.imageUrl ? (
+            {showImage ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
-                src={promotion.imageUrl}
+                src={normalizedImageUrl}
                 width={1200}
                 height={450}
                 alt={headline}
                 loading="lazy"
+                onError={() => setImageFailed(true)}
               />
             ) : (
               <span className="ph diu-promo-ph" aria-hidden="true">
