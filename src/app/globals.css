@@ -1501,9 +1501,9 @@ footer {
 
 .gt {
   display: grid;
-  grid-template-columns: 110px repeat(7, minmax(124px, 1fr));
+  grid-template-columns: 110px repeat(7, minmax(175px, 1fr));
   gap: 8px;
-  min-width: 1030px;
+  min-width: 1390px;
 }
 
 .gh2,

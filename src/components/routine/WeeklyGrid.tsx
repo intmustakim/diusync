@@ -100,7 +100,9 @@ export function WeeklyGrid({ classes, isTeacherView = false }: WeeklyGridProps) 
                           {entry.courseName && <p>{entry.courseName}</p>}
                           <div className="f">
                             <span>{subInfo}</span>
-                            <span>{entry.room || "—"}</span>
+                            <span title={entry.room || entry.rawRoom || undefined}>
+                              {entry.room || entry.rawRoom || "—"}
+                            </span>
                           </div>
                         </div>
                       );

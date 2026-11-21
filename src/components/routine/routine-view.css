@@ -268,12 +268,12 @@
 
 .rt-g {
   display: grid;
-  grid-template-columns: 118px repeat(7, minmax(138px, 1fr));
+  grid-template-columns: 120px repeat(7, minmax(185px, 1fr));
   grid-template-rows: auto;
   grid-auto-rows: 140px;
   gap: 6px;
   padding: 14px;
-  min-width: 1084px;
+  min-width: 1470px;
 }
 
 .rt-dh {
@@ -389,22 +389,28 @@
   margin-top: auto;
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
-  gap: 4px;
-  font-size: 12px;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
   font-weight: 700;
   padding-top: 6px;
   color: var(--fg);
+  min-width: 0;
 }
 
 .rt-cl .f span:first-child {
   color: var(--mut);
   flex-shrink: 0;
+  font-size: 11.5px;
 }
 
 .rt-cl .f span:last-child {
   color: inherit;
   white-space: nowrap;
+  font-size: 11.5px;
+  letter-spacing: -0.01em;
+  text-align: right;
+  margin-left: auto;
 }
 
 .rt-lab {

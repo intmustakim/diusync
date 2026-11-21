@@ -20,8 +20,8 @@ export function RoutineGrid({
 
   return (
     <div className="overflow-x-auto rounded-[18px] border border-[var(--border)] bg-[var(--card)] p-3 shadow-xs">
-      <div className="min-w-[900px] sm:min-w-[1200px] lg:min-w-[1400px]">
-        <div className="grid grid-cols-[100px_repeat(7,minmax(110px,1fr))] gap-2 sm:grid-cols-[120px_repeat(7,minmax(140px,1fr))] sm:gap-2.5 lg:grid-cols-[140px_repeat(7,minmax(180px,1fr))]">
+      <div className="min-w-[1100px] sm:min-w-[1380px] lg:min-w-[1540px]">
+        <div className="grid grid-cols-[100px_repeat(7,minmax(140px,1fr))] gap-2 sm:grid-cols-[120px_repeat(7,minmax(175px,1fr))] sm:gap-2.5 lg:grid-cols-[140px_repeat(7,minmax(195px,1fr))]">
           <div className="sticky left-0 z-10 flex items-center justify-center gap-1.5 rounded-[8px] border border-[var(--border)] bg-[var(--sub)] px-2 py-2.5 text-xs font-bold text-[var(--fg)]">
             <Clock className="h-3.5 w-3.5 text-[var(--fg)]" />
             Time

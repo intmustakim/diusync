@@ -190,8 +190,8 @@ export function ExamRoutineGrid({
         <div
           className="gt"
           style={{
-            gridTemplateColumns: `110px repeat(${dateColumns.length}, minmax(140px, 1fr))`,
-            minWidth: `${Math.max(1030, 110 + dateColumns.length * 140)}px`,
+            gridTemplateColumns: `110px repeat(${dateColumns.length}, minmax(175px, 1fr))`,
+            minWidth: `${Math.max(1200, 110 + dateColumns.length * 175)}px`,
           }}
         >
           {/* Header Row: Time Cell */}
