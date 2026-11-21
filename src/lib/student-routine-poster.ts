@@ -104,11 +104,13 @@ function normalizeDay(day: string): string {
 }
 
 const LAB_ICON =
-  '<span class="rt-lab"><svg viewBox="0 0 24 24"><path d="M10 2v7.5a2 2 0 0 1-.2.9L4.7 20.5a1 1 0 0 0 .9 1.5h12.8a1 1 0 0 0 .9-1.5l-5.1-10.1a2 2 0 0 1-.2-.9V2M8.5 2h7M7 16h10"/></svg>LAB</span>';
+  '<span class="psr-lab"><svg viewBox="0 0 24 24"><path d="M10 2v7.5a2 2 0 0 1-.2.9L4.7 20.5a1 1 0 0 0 .9 1.5h12.8a1 1 0 0 0 .9-1.5l-5.1-10.1a2 2 0 0 1-.2-.9V2M8.5 2h7M7 16h10"/></svg>LAB</span>';
 
 /**
  * Generates an exact 1600x900 pixel canvas for the Student Class Routine,
  * matching C:\Users\nursa\Downloads\diu-sync-routine-export.html down to every pixel.
+ * Uses completely scoped and isolated psr-* classes with !important rules to prevent
+ * any global CSS or dark mode styles from leaking into the exported image.
  */
 export async function renderStudentRoutinePoster(
   input: PosterInput & { logoUrl?: string }
@@ -130,12 +132,12 @@ export async function renderStudentRoutinePoster(
   // Build grid items
   let gridHtml = "<div></div>";
   for (const day of STUDENT_DAYS) {
-    gridHtml += `<div class="rt-dh"><b>${day[0]}</b><small>${day[1]}</small></div>`;
+    gridHtml += `<div class="psr-dh"><b>${day[0]}</b><small>${day[1]}</small></div>`;
   }
 
   for (let r = 0; r < times.length; r++) {
     const t = times[r];
-    gridHtml += `<div class="rt-t"><b>${t.start}</b><span>to ${t.end}</span></div>`;
+    gridHtml += `<div class="psr-t"><b>${t.start}</b><span>to ${t.end}</span></div>`;
 
     for (let d = 0; d < STUDENT_DAYS.length; d++) {
       const dayName = STUDENT_DAYS[d][0];
@@ -147,7 +149,7 @@ export async function renderStudentRoutinePoster(
       });
 
       if (matchingClasses.length === 0) {
-        gridHtml += `<div class="rt-e"></div>`;
+        gridHtml += `<div class="psr-e"></div>`;
       } else if (matchingClasses.length === 1) {
         const x = matchingClasses[0];
         const code = x.courseCode || "—";
@@ -169,7 +171,7 @@ export async function renderStudentRoutinePoster(
         const teacher = x.teacherInitials || x.facultyCode || x.teacher || "—";
         const room = x.room || x.rawRoom || "—";
 
-        gridHtml += `<article class="rt-c" style="--k:${color}"><h3><span>${code}${
+        gridHtml += `<article class="psr-c" style="--k:${color}"><h3><span>${code}${
           tag ? `<i>${tag}</i>` : ""
         }</span>${isLab ? LAB_ICON : ""}</h3><p>${name}</p><div><span>${teacher}</span><span>${room}</span></div></article>`;
       } else {
@@ -191,7 +193,7 @@ export async function renderStudentRoutinePoster(
           const teacher = x.teacherInitials || x.facultyCode || x.teacher || "—";
           const room = x.room || x.rawRoom || "—";
 
-          gridHtml += `<article class="rt-c" style="--k:${color};flex:1;padding:6px 10px 5px 14px;"><h3 style="font-size:17px;"><span>${code}${
+          gridHtml += `<article class="psr-c" style="--k:${color};flex:1;padding:6px 10px 5px 14px;"><h3 style="font-size:17px;"><span>${code}${
             tag ? `<i>${tag}</i>` : ""
           }</span>${isLab ? LAB_ICON : ""}</h3><p style="font-size:11px;line-height:1.2;">${name}</p><div style="font-size:12px;padding-top:2px;"><span>${teacher}</span><span>${room}</span></div></article>`;
         }
@@ -202,8 +204,10 @@ export async function renderStudentRoutinePoster(
 
   const logoSrc = input.logoUrl?.startsWith("data:") ? input.logoUrl : DIUSYNC_LOGO_DATA_URL;
 
-  // Create isolated offscreen container
+  // Create isolated offscreen container with forced light mode
   const container = document.createElement("div");
+  container.className = "light";
+  container.setAttribute("data-theme", "light");
   container.style.position = "fixed";
   container.style.left = "-99999px";
   container.style.top = "0";
@@ -211,65 +215,290 @@ export async function renderStudentRoutinePoster(
   container.style.height = "900px";
   container.style.zIndex = "-99999";
   container.style.pointerEvents = "none";
+  container.style.colorScheme = "light";
 
   container.innerHTML = `
 <style>
 ${ROUTINE_FONTS_CSS}
-#diu-student-sheet * { box-sizing: border-box; margin: 0; padding: 0; }
-#diu-student-sheet { width: 1600px; height: 900px; background: #f7f6f2; padding: 30px 48px 26px; display: flex; flex-direction: column; gap: 16px; overflow: hidden; font-family: Geist, system-ui, sans-serif; color: #0e0e0c; }
-#diu-student-sheet .rt-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; background: transparent; }
-#diu-student-sheet .rt-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
-#diu-student-sheet .rt-logo { width: 38px; height: 38px; object-fit: contain; flex: none; display: block; }
-#diu-student-sheet .rt-brand b { display: block; font-size: 17px; font-weight: 700; letter-spacing: -0.01em; color: #0e0e0c; white-space: nowrap; }
-#diu-student-sheet .rt-brand div span { font-size: 11.5px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #6d6c66; white-space: nowrap; }
-#diu-student-sheet h1 { font: 800 76px/0.9 "Bricolage Grotesque", Geist, sans-serif; letter-spacing: -0.05em; color: #0e0e0c; margin: 0; white-space: nowrap; }
-#diu-student-sheet .rt-meta { display: flex; flex-direction: row; gap: 38px; padding-bottom: 4px; }
-#diu-student-sheet .rt-meta div { padding-left: 18px; border-left: 2px solid #0e0e0c; white-space: nowrap; }
-#diu-student-sheet .rt-meta small { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #6d6c66; margin-bottom: 5px; white-space: nowrap; }
-#diu-student-sheet .rt-meta b { font: 800 38px/1 "Bricolage Grotesque", Geist, sans-serif; letter-spacing: -0.04em; color: #0e0e0c; white-space: nowrap; }
-#diu-student-sheet .rt-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: 116px repeat(7, minmax(0, 1fr)); grid-template-rows: auto repeat(${times.length}, minmax(0, 1fr)); gap: 6px; }
-#diu-student-sheet .rt-dh { padding: 0 4px 8px; border-bottom: 3px solid #0e0e0c; margin-bottom: 2px; }
-#diu-student-sheet .rt-dh b { display: inline; font-size: 17px; font-weight: 700; letter-spacing: -0.02em; color: #0e0e0c; }
-#diu-student-sheet .rt-dh small { margin-left: 6px; font-size: 10.5px; font-weight: 600; letter-spacing: 0.18em; color: #8a8982; }
-#diu-student-sheet .rt-t { display: flex; flex-direction: column; justify-content: center; padding: 0 4px; }
-#diu-student-sheet .rt-t b { font: 800 18px/1.1 "Bricolage Grotesque", Geist, sans-serif; letter-spacing: -0.03em; color: #0e0e0c; }
-#diu-student-sheet .rt-t span { font-size: 12px; color: #6d6c66; margin-top: 2px; }
-#diu-student-sheet .rt-c { position: relative; display: flex; flex-direction: column; gap: 3px; padding: 10px 11px 9px 17px; border-radius: 12px; background: #fff; border: 1px solid #e6e4dd; min-height: 0; }
-#diu-student-sheet .rt-c::before { content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: 5px; border-radius: 0 5px 5px 0; background: var(--k); }
-#diu-student-sheet .rt-c h3 { display: flex; align-items: center; justify-content: space-between; gap: 6px; font: 800 22px/1 "Bricolage Grotesque", Geist, sans-serif; letter-spacing: -0.035em; color: #0e0e0c; }
-#diu-student-sheet .rt-c h3 i { font: 600 14px Geist, sans-serif; font-style: normal; letter-spacing: 0; color: #8a8982; margin-left: 5px; }
-#diu-student-sheet .rt-lab { display: inline-flex; align-items: center; gap: 4px; height: 20px; padding: 0 7px 0 5px; border-radius: 999px; font: 700 10px Geist, sans-serif; letter-spacing: 0.1em; color: color-mix(in srgb, var(--k) 62%, #000); background: color-mix(in srgb, var(--k) 15%, #fff); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--k) 30%, #fff); }
-#diu-student-sheet .rt-lab svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-#diu-student-sheet .rt-c p { font-size: 12.5px; line-height: 1.25; color: #5e5d57; }
-#diu-student-sheet .rt-c div { margin-top: auto; padding-top: 4px; display: flex; justify-content: space-between; gap: 8px; font-size: 14px; font-weight: 700; }
-#diu-student-sheet .rt-c div span:first-child { color: #6d6c66; }
-#diu-student-sheet .rt-c div span:last-child { color: #0e0e0c; }
-#diu-student-sheet .rt-e { border-radius: 12px; background: #efeee9; }
-#diu-student-sheet .rt-ft { display: flex; justify-content: space-between; align-items: center; padding-top: 14px; border-top: 3px solid #0e0e0c; }
-#diu-student-sheet .rt-ft b { font-size: 17px; letter-spacing: -0.02em; color: #0e0e0c; }
-#diu-student-sheet .rt-ft span { display: block; font-size: 13px; color: #6d6c66; margin-top: 2px; }
-#diu-student-sheet .rt-ft strong { font: 800 22px "Bricolage Grotesque", Geist, sans-serif; letter-spacing: -0.04em; color: #0e0e0c; }
+#diu-student-sheet * {
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+#diu-student-sheet {
+  width: 1600px !important;
+  height: 900px !important;
+  background: #f7f6f2 !important;
+  padding: 30px 48px 26px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 16px !important;
+  overflow: hidden !important;
+  font-family: Geist, system-ui, sans-serif !important;
+  color: #0e0e0c !important;
+  color-scheme: light !important;
+}
+#diu-student-sheet .psr-top {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: flex-end !important;
+  gap: 40px !important;
+  background: transparent !important;
+}
+#diu-student-sheet .psr-brand {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  margin-bottom: 14px !important;
+  background: transparent !important;
+}
+#diu-student-sheet .psr-logo {
+  width: 38px !important;
+  height: 38px !important;
+  object-fit: contain !important;
+  flex: none !important;
+  display: block !important;
+}
+#diu-student-sheet .psr-brand b {
+  display: block !important;
+  font-size: 17px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.01em !important;
+  color: #0e0e0c !important;
+  white-space: nowrap !important;
+}
+#diu-student-sheet .psr-brand div span {
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.16em !important;
+  text-transform: uppercase !important;
+  color: #6d6c66 !important;
+  white-space: nowrap !important;
+}
+#diu-student-sheet h1 {
+  font: 800 76px/0.9 "Bricolage Grotesque", Geist, sans-serif !important;
+  letter-spacing: -0.05em !important;
+  color: #0e0e0c !important;
+  margin: 0 !important;
+  white-space: nowrap !important;
+}
+#diu-student-sheet .psr-meta {
+  display: flex !important;
+  flex-direction: row !important;
+  gap: 38px !important;
+  padding-bottom: 4px !important;
+  background: transparent !important;
+}
+#diu-student-sheet .psr-meta div {
+  padding-left: 18px !important;
+  border-left: 2px solid #0e0e0c !important;
+  white-space: nowrap !important;
+  background: transparent !important;
+}
+#diu-student-sheet .psr-meta small {
+  display: block !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.16em !important;
+  text-transform: uppercase !important;
+  color: #6d6c66 !important;
+  margin-bottom: 5px !important;
+  white-space: nowrap !important;
+}
+#diu-student-sheet .psr-meta b {
+  font: 800 38px/1 "Bricolage Grotesque", Geist, sans-serif !important;
+  letter-spacing: -0.04em !important;
+  color: #0e0e0c !important;
+  white-space: nowrap !important;
+}
+#diu-student-sheet .psr-grid {
+  flex: 1 !important;
+  min-height: 0 !important;
+  display: grid !important;
+  grid-template-columns: 116px repeat(7, minmax(0, 1fr)) !important;
+  grid-template-rows: auto repeat(${times.length}, minmax(0, 1fr)) !important;
+  gap: 6px !important;
+  background: transparent !important;
+}
+#diu-student-sheet .psr-dh {
+  padding: 0 4px 8px !important;
+  border: none !important;
+  border-bottom: 3px solid #0e0e0c !important;
+  margin-bottom: 2px !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+#diu-student-sheet .psr-dh b {
+  display: inline !important;
+  font-size: 17px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.02em !important;
+  color: #0e0e0c !important;
+}
+#diu-student-sheet .psr-dh small {
+  margin-left: 6px !important;
+  font-size: 10.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.18em !important;
+  color: #8a8982 !important;
+}
+#diu-student-sheet .psr-t {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  padding: 0 4px !important;
+  background: transparent !important;
+}
+#diu-student-sheet .psr-t b {
+  font: 800 18px/1.1 "Bricolage Grotesque", Geist, sans-serif !important;
+  letter-spacing: -0.03em !important;
+  color: #0e0e0c !important;
+}
+#diu-student-sheet .psr-t span {
+  font-size: 12px !important;
+  color: #6d6c66 !important;
+  margin-top: 2px !important;
+}
+#diu-student-sheet .psr-c {
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 3px !important;
+  padding: 10px 11px 9px 17px !important;
+  border-radius: 12px !important;
+  background: #ffffff !important;
+  border: 1px solid #e6e4dd !important;
+  min-height: 0 !important;
+  box-shadow: none !important;
+}
+#diu-student-sheet .psr-c::before {
+  content: "" !important;
+  position: absolute !important;
+  left: 0 !important;
+  top: 12px !important;
+  bottom: 12px !important;
+  width: 5px !important;
+  border-radius: 0 5px 5px 0 !important;
+  background: var(--k) !important;
+}
+#diu-student-sheet .psr-c h3 {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 6px !important;
+  font: 800 22px/1 "Bricolage Grotesque", Geist, sans-serif !important;
+  letter-spacing: -0.035em !important;
+  color: #0e0e0c !important;
+  margin: 0 !important;
+}
+#diu-student-sheet .psr-c h3 i {
+  font: 600 14px Geist, sans-serif !important;
+  font-style: normal !important;
+  letter-spacing: 0 !important;
+  color: #8a8982 !important;
+  margin-left: 5px !important;
+}
+#diu-student-sheet .psr-lab {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  height: 20px !important;
+  padding: 0 7px 0 5px !important;
+  border-radius: 999px !important;
+  font: 700 10px Geist, sans-serif !important;
+  letter-spacing: 0.1em !important;
+  color: color-mix(in srgb, var(--k) 62%, #000) !important;
+  background: color-mix(in srgb, var(--k) 15%, #fff) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--k) 30%, #fff) !important;
+}
+#diu-student-sheet .psr-lab svg {
+  width: 12px !important;
+  height: 12px !important;
+  fill: none !important;
+  stroke: currentColor !important;
+  stroke-width: 2.2 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+}
+#diu-student-sheet .psr-c p {
+  font-size: 12.5px !important;
+  line-height: 1.25 !important;
+  color: #5e5d57 !important;
+  margin: 0 !important;
+}
+#diu-student-sheet .psr-c div {
+  margin-top: auto !important;
+  padding-top: 4px !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  gap: 8px !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  background: transparent !important;
+}
+#diu-student-sheet .psr-c div span:first-child {
+  color: #6d6c66 !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+}
+#diu-student-sheet .psr-c div span:last-child {
+  color: #0e0e0c !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+}
+#diu-student-sheet .psr-e {
+  border-radius: 12px !important;
+  background: #efeee9 !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+#diu-student-sheet .psr-ft {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  padding-top: 14px !important;
+  border: none !important;
+  border-top: 3px solid #0e0e0c !important;
+  background: transparent !important;
+}
+#diu-student-sheet .psr-ft b {
+  font-size: 17px !important;
+  letter-spacing: -0.02em !important;
+  color: #0e0e0c !important;
+}
+#diu-student-sheet .psr-ft span {
+  display: block !important;
+  font-size: 13px !important;
+  color: #6d6c66 !important;
+  margin-top: 2px !important;
+}
+#diu-student-sheet .psr-ft strong {
+  font: 800 22px "Bricolage Grotesque", Geist, sans-serif !important;
+  letter-spacing: -0.04em !important;
+  color: #0e0e0c !important;
+}
 </style>
 <div id="diu-student-sheet">
-  <div class="rt-top">
+  <div class="psr-top">
     <div>
-      <div class="rt-brand">
-        <img class="rt-logo" src="${logoSrc}" alt="DIU Sync Logo" />
+      <div class="psr-brand">
+        <img class="psr-logo" src="${logoSrc}" alt="DIU Sync Logo" />
         <div><b>${university}</b><span>${department}</span></div>
       </div>
       <h1>Class Routine</h1>
     </div>
-    <div class="rt-meta">
+    <div class="psr-meta">
       <div><small>Section</small><b>${section}</b></div>
       <div><small>Batch</small><b>${batch}</b></div>
       <div><small>Term</small><b>${semester}</b></div>
       <div><small>Effective from</small><b>${effectiveFrom}</b></div>
     </div>
   </div>
-  <main class="rt-grid" aria-label="Weekly class routine">
+  <main class="psr-grid" aria-label="Weekly class routine">
     ${gridHtml}
   </main>
-  <footer class="rt-ft">
+  <footer class="psr-ft">
     <div><b>Official class routine</b><span>Batch ${batch} · Section ${section} · ${semester}</span></div>
     <strong>DIUSync.com</strong>
   </footer>
@@ -282,7 +511,7 @@ ${ROUTINE_FONTS_CSS}
     if (document.fonts?.ready) {
       await document.fonts.ready;
     }
-    const imgEl = container.querySelector(".rt-logo") as HTMLImageElement | null;
+    const imgEl = container.querySelector(".psr-logo") as HTMLImageElement | null;
     if (imgEl && !imgEl.complete) {
       await new Promise((resolve) => {
         imgEl.onload = resolve;
