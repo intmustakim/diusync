@@ -88,7 +88,7 @@ const nextConfig: NextConfig = {
       }
     ],
   },
-  serverExternalPackages: ['@napi-rs/canvas', 'sharp', 'pdfjs-dist'],
+  serverExternalPackages: ['@napi-rs/canvas', 'sharp', 'pdfjs-dist', 'firebase-admin'],
   experimental: {
     proxyClientMaxBodySize: '100mb',
     serverActions: {

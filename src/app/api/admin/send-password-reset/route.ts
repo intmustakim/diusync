@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { adminAuth, adminDb } from "@/lib/firebase-admin";
+import { getAdminByEmail, generatePasswordResetLink } from "@/lib/server-admin";
 import { sendPasswordResetEmail, getClientIpFromRequest } from "@/lib/email";
 import { checkRateLimit } from "@/lib/rate-limit";
 
@@ -19,7 +19,14 @@ export async function POST(request: Request) {
       );
     }
 
-    const { email } = await request.json();
+    let body: any = {};
+    try {
+      body = await request.json();
+    } catch {
+      return NextResponse.json({ error: "Invalid JSON request body." }, { status: 400 });
+    }
+
+    const { email } = body;
 
     if (!email || typeof email !== "string" || !email.includes("@")) {
       return NextResponse.json(
@@ -30,47 +37,23 @@ export async function POST(request: Request) {
 
     const cleanEmail = email.toLowerCase().trim();
 
-    if (!adminAuth || !adminDb) {
-      return NextResponse.json(
-        { error: "Firebase Admin is not initialized." },
-        { status: 500 }
-      );
-    }
-
-    // 2. Verify that the user exists in Firebase Auth
-    let userRecord;
-    try {
-      userRecord = await adminAuth.getUserByEmail(cleanEmail);
-    } catch (err: any) {
-      if (err.code === "auth/user-not-found") {
-        return NextResponse.json(
-          { error: "No administrative account exists with this email address." },
-          { status: 404 }
-        );
-      }
-      throw err;
-    }
-
-    // 3. Verify admin authorization in database
-    const adminSnap = await adminDb.ref(`admins/${userRecord.uid}`).once("value");
-    if (!adminSnap.exists() || adminSnap.val() === false) {
+    // 2. Verify that the user is an authorized admin
+    const adminRecord = await getAdminByEmail(cleanEmail);
+    if (!adminRecord) {
       return NextResponse.json(
         { error: "Access denied. Only registered administrators can request a password reset." },
         { status: 403 }
       );
     }
 
-    // 4. Generate secure Firebase password reset link with ActionCodeSettings
-    const resetLink = await adminAuth.generatePasswordResetLink(cleanEmail, {
-      url: `${process.env.NEXT_PUBLIC_APP_URL || "https://www.diusync.com"}/main/system`,
-      handleCodeInApp: false,
-    });
+    // 3. Generate secure Firebase password reset link via Identity Toolkit REST
+    const resetLink = await generatePasswordResetLink(cleanEmail);
 
-    // 5. Send email via custom DIUSync template
+    // 4. Send email via custom DIUSync template
     const emailResult = await sendPasswordResetEmail({
       to: cleanEmail,
       resetLink,
-      userName: userRecord.displayName || undefined,
+      userName: adminRecord.displayName || undefined,
       appName: "DIU Sync",
     });
 

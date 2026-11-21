@@ -1,5 +1,9 @@
 import { NextResponse } from "next/server";
-import { adminAuth, adminDb } from "@/lib/firebase-admin";
+import {
+  getAdminByEmail,
+  rtdbGet,
+  createFirebaseCustomToken,
+} from "@/lib/server-admin";
 import { verifyTotpCode } from "@/lib/totp";
 import {
   sendLoginAlertEmail,
@@ -9,7 +13,14 @@ import {
 
 export async function POST(request: Request) {
   try {
-    const { email, code } = await request.json();
+    let body: any = {};
+    try {
+      body = await request.json();
+    } catch {
+      return NextResponse.json({ error: "Invalid JSON request body." }, { status: 400 });
+    }
+
+    const { email, code } = body;
 
     if (!email || !code) {
       return NextResponse.json(
@@ -21,28 +32,18 @@ export async function POST(request: Request) {
     const cleanEmail = email.toLowerCase().trim();
     const cleanCode = String(code).trim().replace(/\s+/g, "");
 
-    if (!adminAuth || !adminDb) {
-      return NextResponse.json(
-        { error: "Firebase Admin is not initialized." },
-        { status: 500 }
-      );
-    }
-
-    let userRecord;
-    try {
-      userRecord = await adminAuth.getUserByEmail(cleanEmail);
-    } catch {
+    const adminRecord = await getAdminByEmail(cleanEmail);
+    if (!adminRecord) {
       return NextResponse.json(
         { error: "No administrator found with this email." },
         { status: 404 }
       );
     }
 
-    const uid = userRecord.uid;
+    const uid = adminRecord.uid;
 
     // Check TOTP secret
-    const securitySnap = await adminDb.ref(`admin_security/${uid}`).once("value");
-    const securityData = securitySnap.val() || {};
+    const securityData = (await rtdbGet(`admin_security/${uid}`)) || {};
 
     if (!securityData.totpEnabled || !securityData.totpSecret) {
       return NextResponse.json(
@@ -60,7 +61,7 @@ export async function POST(request: Request) {
     }
 
     // Success! Generate custom token
-    const customToken = await adminAuth.createCustomToken(uid, {
+    const customToken = createFirebaseCustomToken(uid, {
       admin: true,
       authMethod: "google_authenticator",
     });

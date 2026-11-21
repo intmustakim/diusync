@@ -78,7 +78,13 @@ export function AdminLogin({ denied, uid }: { denied?: boolean; uid?: string }) 
         body: JSON.stringify({ email: cleanEmail, action: "Administrative Login" }),
       });
 
-      const data = await res.json();
+      const text = await res.text();
+      let data: any = {};
+      try {
+        data = text ? JSON.parse(text) : {};
+      } catch {
+        data = { error: `Server communication error (${res.status}). Please try again.` };
+      }
 
       if (!res.ok) {
         // If account not found or error, revert back to input step
@@ -117,7 +123,13 @@ export function AdminLogin({ denied, uid }: { denied?: boolean; uid?: string }) 
         body: JSON.stringify({ email: cleanEmail, password }),
       });
 
-      const data = await res.json();
+      const text = await res.text();
+      let data: any = {};
+      try {
+        data = text ? JSON.parse(text) : {};
+      } catch {
+        data = { error: `Server communication error (${res.status}). Please try again.` };
+      }
 
       if (!res.ok) {
         throw new Error(data.error || "Login failed.");
@@ -170,7 +182,13 @@ export function AdminLogin({ denied, uid }: { denied?: boolean; uid?: string }) 
         body: JSON.stringify(payload),
       });
 
-      const data = await res.json();
+      const text = await res.text();
+      let data: any = {};
+      try {
+        data = text ? JSON.parse(text) : {};
+      } catch {
+        data = { error: `Server communication error (${res.status}). Please try again.` };
+      }
 
       if (!res.ok) {
         throw new Error(data.error || "Verification failed.");

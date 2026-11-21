@@ -1,6 +1,11 @@
 import { NextResponse } from "next/server";
 import crypto from "crypto";
-import { adminAuth, adminDb } from "@/lib/firebase-admin";
+import {
+  getAdminOtp,
+  updateAdminOtp,
+  deleteAdminOtp,
+  createFirebaseCustomToken,
+} from "@/lib/server-admin";
 import { checkRateLimit } from "@/lib/rate-limit";
 import {
   sendLoginAlertEmail,
@@ -23,7 +28,15 @@ export async function POST(request: Request) {
         { status: 429 }
       );
     }
-    const { email, otp, actionOnly } = await request.json();
+
+    let body: any = {};
+    try {
+      body = await request.json();
+    } catch {
+      return NextResponse.json({ error: "Invalid JSON request body." }, { status: 400 });
+    }
+
+    const { email, otp, actionOnly } = body;
 
     if (!email || typeof email !== "string" || !email.includes("@")) {
       return NextResponse.json(
@@ -40,30 +53,19 @@ export async function POST(request: Request) {
       );
     }
 
-    if (!adminAuth || !adminDb) {
-      return NextResponse.json(
-        { error: "Firebase Admin is not initialized." },
-        { status: 500 }
-      );
-    }
-
     const cleanEmail = email.toLowerCase().trim();
-    const emailKey = Buffer.from(cleanEmail).toString("base64url");
-    const otpRef = adminDb.ref(`admin_otps/${emailKey}`);
-    const otpSnap = await otpRef.once("value");
+    const record = await getAdminOtp(cleanEmail);
 
-    if (!otpSnap.exists()) {
+    if (!record || typeof record !== "object") {
       return NextResponse.json(
         { error: "No pending verification code found. Please request a new code." },
         { status: 400 }
       );
     }
 
-    const record = otpSnap.val();
-
     // 1. Check expiration (5 minutes)
     if (Date.now() > (record.expiresAt || 0)) {
-      await otpRef.remove();
+      await deleteAdminOtp(cleanEmail);
       return NextResponse.json(
         { error: "Verification code has expired. Please request a new code." },
         { status: 400 }
@@ -72,7 +74,7 @@ export async function POST(request: Request) {
 
     // 2. Check maximum attempts (5 attempts limit)
     if ((record.attempts || 0) >= (record.maxAttempts || 5)) {
-      await otpRef.remove();
+      await deleteAdminOtp(cleanEmail);
       return NextResponse.json(
         { error: "Too many failed attempts. For security, please request a new code." },
         { status: 429 }
@@ -88,14 +90,14 @@ export async function POST(request: Request) {
       const remaining = Math.max(0, (record.maxAttempts || 5) - nextAttempts);
 
       if (remaining === 0) {
-        await otpRef.remove();
+        await deleteAdminOtp(cleanEmail);
         return NextResponse.json(
           { error: "Invalid code. Maximum attempts reached. Please request a new code." },
           { status: 400 }
         );
       }
 
-      await otpRef.update({ attempts: nextAttempts });
+      await updateAdminOtp(cleanEmail, { attempts: nextAttempts });
       return NextResponse.json(
         { error: `Invalid verification code. ${remaining} attempt${remaining === 1 ? "" : "s"} remaining.` },
         { status: 400 }
@@ -103,7 +105,7 @@ export async function POST(request: Request) {
     }
 
     // 4. Success! Delete used OTP to prevent replay attacks
-    await otpRef.remove();
+    await deleteAdminOtp(cleanEmail);
 
     if (actionOnly) {
       return NextResponse.json({
@@ -115,7 +117,7 @@ export async function POST(request: Request) {
     }
 
     // 5. Generate Firebase Custom Auth Token for the authenticated admin
-    const customToken = await adminAuth.createCustomToken(record.uid, {
+    const customToken = createFirebaseCustomToken(record.uid, {
       admin: true,
       authMethod: "email_otp",
     });
@@ -126,7 +128,7 @@ export async function POST(request: Request) {
     void resolveLocation(request, ip)
       .then((loc) => {
         return sendLoginAlertEmail({
-          to: record.email,
+          to: record.email || cleanEmail,
           ip,
           userAgent,
           location: loc,
