@@ -34,13 +34,13 @@
 .bd-ch{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
 .bd-ch small{display:block;color:var(--mut);font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
 .bd-ch b{display:block;font:800 clamp(40px,7vw,54px)/.95 "Bricolage Grotesque",Geist,sans-serif;letter-spacing:-.06em;margin-top:4px}
-.bd-n{display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:999px;background:var(--sub);font-size:13px;font-weight:700;white-space:nowrap}
+.bd-n{display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:999px;background:var(--sub);font-size:13px;font-weight:700;white-space:nowrap;border:1px solid transparent}
 .bd-lt{display:inline-flex;align-items:center;height:22px;padding:0 9px;margin-left:8px;border-radius:999px;background:var(--pri);color:var(--onpri);font:800 10.5px Geist,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;vertical-align:middle}
 .bd-rw{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
 .bd-rw+.bd-rw{margin-top:8px}
-.bd-s{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:42px;padding:0 13px;border-radius:12px;background:var(--sub);color:var(--fg);font:700 14px "Geist Mono",ui-monospace,monospace;transition:background .12s,color .12s}
-.bd-s:hover{background:var(--pri);color:var(--onpri)}
-.bd-s.hit{background:#16a34a;color:#fff}
+.bd-s{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:42px;padding:0 13px;border-radius:12px;background:var(--sub);color:var(--fg);font:700 14px "Geist Mono",ui-monospace,monospace;border:1px solid transparent;transition:background .12s,color .12s,border-color .12s}
+.bd-s:hover{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
+.bd-s.hit{background:#16a34a!important;color:#fff!important;border-color:#16a34a!important}
 .bd-em{grid-column:1/-1;padding:60px 20px;border-radius:30px;background:var(--sub);text-align:center;color:var(--mut)}
 .bd-em b{display:block;font:800 26px "Bricolage Grotesque",Geist,sans-serif;color:var(--fg);letter-spacing:-.04em;margin-bottom:8px}
 .bd-t{margin-top:92px}
@@ -53,8 +53,8 @@
 .bd-lg b{font:800 22px "Bricolage Grotesque",Geist,sans-serif;letter-spacing:-.04em;width:28px}
 .bd-lg i{flex:1;height:1px;background:var(--bd)}
 .bd-lg span{color:var(--mut);font-size:13px;font-weight:600}
-.bd-ti{display:inline-flex;align-items:center;justify-content:center;min-width:52px;height:44px;padding:0 14px;border-radius:13px;background:var(--sub);color:var(--fg);font:700 14px "Geist Mono",ui-monospace,monospace;transition:background .12s,color .12s}
-.bd-ti:hover{background:var(--pri);color:var(--onpri)}
+.bd-ti{display:inline-flex;align-items:center;justify-content:center;min-width:52px;height:44px;padding:0 14px;border-radius:13px;background:var(--sub);color:var(--fg);font:700 14px "Geist Mono",ui-monospace,monospace;border:1px solid transparent;transition:background .12s,color .12s,border-color .12s}
+.bd-ti:hover{background:var(--pri);color:var(--onpri);border-color:var(--pri)}
 .bd-gd{margin-top:96px;padding-top:52px;border-top:1px solid var(--bd)}
 .bd-gd small{color:var(--mut);font-size:14px;font-weight:600}
 .bd-gd h2{font:800 clamp(30px,5.5vw,52px)/1.02 "Bricolage Grotesque",Geist,sans-serif;letter-spacing:-.055em;margin:12px 0 0;max-width:20ch}
@@ -79,3 +79,49 @@
 @media(prefers-reduced-motion:reduce){
   *{transition:none!important}
 }
+
+/* Dark mode button tile contrast enhancement */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not(.light) .bd-s,
+  :root:not([data-theme="light"]):not(.light) .bd-ti {
+    background: #242422;
+    border-color: #383834;
+    color: var(--fg);
+  }
+  :root:not([data-theme="light"]):not(.light) .bd-n {
+    background: #242422;
+    border-color: #383834;
+  }
+  :root:not([data-theme="light"]):not(.light) .bd-s:hover,
+  :root:not([data-theme="light"]):not(.light) .bd-ti:hover {
+    background: var(--pri);
+    color: var(--onpri);
+    border-color: var(--pri);
+  }
+}
+
+:root[data-theme="dark"] .bd-s,
+:root[data-theme="dark"] .bd-ti,
+.dark .bd-s,
+.dark .bd-ti {
+  background: #242422;
+  border-color: #383834;
+  color: var(--fg);
+}
+
+:root[data-theme="dark"] .bd-n,
+.dark .bd-n {
+  background: #242422;
+  border-color: #383834;
+}
+
+:root[data-theme="dark"] .bd-s:hover,
+:root[data-theme="dark"] .bd-ti:hover,
+.dark .bd-s:hover,
+.dark .bd-ti:hover {
+  background: var(--pri);
+  color: var(--onpri);
+  border-color: var(--pri);
+}
+
+
