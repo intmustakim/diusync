@@ -179,7 +179,7 @@ export default function Batches() {
               >
                 {departments.map((dept) => (
                   <option key={dept.id} value={dept.id}>
-                    {dept.id.toUpperCase()} — {formatDeptName(dept)}
+                    {formatDeptName(dept)}
                   </option>
                 ))}
               </select>
@@ -195,7 +195,7 @@ export default function Batches() {
               <input
                 id="bq"
                 autoComplete="off"
-                placeholder="Find your section, e.g. 48 K or 45 ST-A"
+                placeholder="Find section, e.g. 48 K"
                 aria-label="Find your section"
                 value={sectionQuery}
                 onChange={(e) => setSectionQuery(e.target.value)}
