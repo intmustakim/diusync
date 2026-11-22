@@ -229,16 +229,16 @@ export default function CustomRoutineBuilder() {
                 />
               </div>
 
-              <div className="relative">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-[var(--muted)]" />
+              <label className="flex items-center gap-2.5 w-full bg-[var(--sub)] border-2 border-transparent rounded-[14px] px-3 h-11 focus-within:border-[var(--fg)] transition-colors cursor-text">
+                <Search className="h-4 w-4 text-[var(--mut)] shrink-0" />
                 <input 
                   type="text" 
                   placeholder="Search code, name, teacher..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full bg-[var(--card)] border border-[var(--fbd)] rounded-[10px] pl-9 pr-3 py-2 text-xs focus:border-[var(--fg)] outline-none transition-all font-medium text-[var(--fg)] placeholder:text-[var(--muted)]"
+                  className="flex-1 min-w-0 bg-transparent text-xs focus:outline-none font-medium text-[var(--fg)] placeholder:text-[var(--mut)]"
                 />
-              </div>
+              </label>
             </div>
 
             <div className="flex-1 overflow-y-auto p-4 custom-scrollbar bg-[var(--card)]">

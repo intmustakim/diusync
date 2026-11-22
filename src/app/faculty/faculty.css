@@ -24,10 +24,6 @@ color:var(--mut);margin-top:12px;max-width:54ch
 display:flex;flex-direction:column;gap:10px;margin:28px 0 14px
 }
 
-.faculty-page .tb2 .fl {
-height:48px
-}
-
 .faculty-page .cnt {
 font-size:13px;color:var(--mut);margin-bottom:14px
 }

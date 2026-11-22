@@ -51,16 +51,16 @@ export default function NotesPage() {
 
           {/* Search Bar */}
           <div className="mt-6">
-            <div className="relative">
-              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[var(--muted)] pointer-events-none" />
+            <label className="fl q">
+              <Search className="i" strokeWidth={1.7} />
               <input
                 type="text"
-                className="w-full h-11 rounded-[12px] border border-[var(--fbd)] bg-[var(--fld)] pl-10 pr-4 text-sm text-[var(--fg)] placeholder:text-[var(--muted)] outline-none focus:border-[var(--fg)] transition-colors"
                 placeholder="Search your notes by title or content..."
+                aria-label="Search notes"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
               />
-            </div>
+            </label>
           </div>
 
           {/* Notes Grid */}

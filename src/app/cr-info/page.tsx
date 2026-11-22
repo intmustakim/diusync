@@ -159,18 +159,16 @@ export default function CRInfoPage() {
         </div>
 
         {/* Search Bar */}
-        <div className="relative w-full max-w-md mx-auto mb-6">
-          <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
-            <Search className="h-4 w-4 text-[var(--muted)]" />
-          </div>
+        <label className="fl q max-w-xl mx-auto mb-6">
+          <Search className="i" strokeWidth={1.7} />
           <input
             type="text"
             placeholder="Search CR name..."
-            className="w-full bg-[var(--fld)] border border-[var(--fbd)] text-[var(--fg)] placeholder:text-[var(--muted)] text-sm rounded-[12px] pl-10 pr-4 h-11 focus:outline-none focus:border-[var(--fg)] transition-all font-medium"
+            aria-label="Search CR name"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
           />
-        </div>
+        </label>
 
         {/* Filters */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-[var(--card)] p-4 rounded-[18px] border border-[var(--border)] mb-8 shadow-xs">

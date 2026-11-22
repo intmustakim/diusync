@@ -51,7 +51,7 @@ export function FacultyToolbar({
           icon={<Building2 className="w-4 h-4 text-[var(--mut)]" strokeWidth={1.7} />}
           placeholder="All departments"
           searchPlaceholder="Search departments..."
-          triggerClassName="h-[48px] rounded-[12px] bg-[var(--fld)] border-[var(--fbd)] font-normal text-[14px]"
+          triggerClassName="h-[52px] sm:h-[58px] rounded-[16px] sm:rounded-[18px] bg-[var(--sub)] border-2 border-transparent text-[var(--fg)] font-semibold text-[15px]"
         />
       </div>
     </div>

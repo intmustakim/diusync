@@ -98,21 +98,21 @@ export function QuestionBankHero({
 
           {/* 4. Search Bar with Dropdown */}
           <div className="relative mt-7 w-full" ref={searchContainerRef}>
-            <div className="relative flex items-center w-full rounded-[12px] bg-[var(--card)] border border-[var(--border)] p-1.5 focus-within:border-[var(--fg)] transition-colors">
-              <Search className="w-4 h-4 text-[var(--muted)] ml-3 shrink-0" />
+            <div className="relative flex items-center w-full h-[52px] sm:h-[58px] rounded-[16px] sm:rounded-[18px] bg-[var(--sub)] border-2 border-transparent px-3 sm:px-4 focus-within:border-[var(--fg)] transition-colors">
+              <Search className="w-[18px] h-[18px] text-[var(--mut)] shrink-0 mr-2" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 onFocus={() => setIsFocused(true)}
                 placeholder={`Search ${courseCount} courses (e.g. Mathematics, Algorithm, OOP)`}
-                className="w-full bg-transparent px-3 py-2 text-sm sm:text-base font-medium text-[var(--fg)] placeholder:text-[var(--muted)] outline-none"
+                className="w-full bg-transparent py-2 text-sm sm:text-base font-medium text-[var(--fg)] placeholder:text-[var(--mut)] outline-none"
               />
 
               {searchQuery && (
                 <button
                   onClick={() => setSearchQuery("")}
-                  className="p-1 rounded-full hover:bg-[var(--card-hover)] text-[var(--muted)] mr-1"
+                  className="p-1 rounded-full hover:bg-[var(--card-hover)] text-[var(--mut)] mr-2 shrink-0"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -125,7 +125,7 @@ export function QuestionBankHero({
                     setIsFocused(false);
                   }
                 }}
-                className="px-5 py-2 rounded-[8px] bg-primary hover:opacity-90 text-primary-foreground text-sm font-semibold transition-opacity shrink-0"
+                className="h-[38px] sm:h-[42px] px-4 sm:px-6 rounded-[12px] bg-primary hover:opacity-90 text-primary-foreground text-sm font-semibold transition-opacity shrink-0 ml-1"
               >
                 Search
               </button>

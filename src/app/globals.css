@@ -551,23 +551,32 @@ header .rt .btn.p {
   display: flex;
   align-items: center;
   gap: 10px;
-  height: 48px;
-  padding: 0 14px;
-  border-radius: 12px;
-  background: var(--fld);
-  border: 1px solid var(--fbd);
+  height: 52px;
+  padding: 0 16px;
+  border-radius: 16px;
+  background: var(--sub);
+  border: 2px solid transparent;
   color: var(--mut);
   width: 100%;
   max-width: 100%;
   box-sizing: border-box;
-  transition: border-color .15s, box-shadow .15s;
+  transition: border-color .12s;
+  min-width: 0;
+}
+@media (min-width: 700px) {
+  .fl {
+    height: 58px;
+    padding: 0 18px;
+    border-radius: 18px;
+    gap: 12px;
+  }
 }
 .fl:hover {
-  border-color: var(--mut);
+  border-color: transparent;
 }
 .fl:focus-within {
   border-color: var(--fg);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--fg) 14%, transparent);
+  box-shadow: none;
 }
 .fl input, .fl select {
   flex: 1;
@@ -579,7 +588,22 @@ header .rt .btn.p {
   background: none;
   color: var(--fg);
   height: 100%;
+  font-size: 15px;
   text-overflow: ellipsis;
+}
+@media (min-width: 700px) {
+  .fl input, .fl select {
+    font-size: 16px;
+  }
+}
+.fl input::placeholder {
+  color: var(--mut);
+}
+.fl .i {
+  color: var(--mut);
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
 }
 .fl select option {
   background: var(--card);
@@ -2458,7 +2482,7 @@ footer {
   color: var(--bg);
 }
 .tl .fl {
-  height: 44px;
+  /* inherit height and radius from .fl */
 }
 .gp {
   padding-top: 44px;
