@@ -1,48 +1,165 @@
 "use client";
 
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, useCallback } from "react";
 import Link from "next/link";
-import { 
-  Search, LayoutGrid, CloudUpload, BookOpen, Megaphone, MessageSquare, Plus, X, ClipboardList, Trash2, Pencil, ChevronDown, ChevronUp
-} from "lucide-react";
+import { Plus, X, Megaphone, ClipboardList } from "lucide-react";
 import { auth, db } from "@/lib/firebase";
 import { onAuthStateChanged } from "firebase/auth";
-import { ref, onValue, remove } from "firebase/database";
+import { ref, onValue } from "firebase/database";
 import { AnimatePresence, motion } from "framer-motion";
 import { useTrackVisit } from "@/lib/analytics";
 import { fetchDbRest } from "@/lib/db";
 import { usePersonalization } from "@/hooks/use-personalization";
-import { ExamMascot, DeadlineMascot, AnnouncementMascot, NotesMascot, DoneMascot } from "@/components/academic/Mascots";
-import { CRAccessModal } from "@/components/academic/CRAccessModal";
 import { ExamDeadlineModal } from "@/components/academic/ExamDeadlineModal";
 import { AnnouncementModal } from "@/components/academic/AnnouncementModal";
 import { TaskDetailsModal } from "@/components/academic/TaskDetailsModal";
-import { format, formatDistanceToNow } from "date-fns";
+import { format } from "date-fns";
 import { SiteFooter } from "@/components/SiteFooter";
-import { PageHeader } from "@/components/shared/PageHeader";
+import "./academic.css";
 
-type TabType = "Exams" | "Deadlines" | "CR Announcements" | "Academic Notes";
-type ExamFilterType = "Quizzes & Labs" | "Mid/Final";
+const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const WD = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+const KIND_MAP: Record<string, [string, string]> = {
+  QUIZ: ["Quiz", "#f59e0b"],
+  "LAB ASSESSMENT": ["Lab exam", "#f97316"],
+  "LAB FINAL": ["Lab exam", "#f97316"],
+  "LAB REPORT": ["Lab exam", "#f97316"],
+  "LAB PROJECT": ["Lab exam", "#f97316"],
+  "LAB TASK": ["Lab exam", "#f97316"],
+  MID: ["Midterm", "#2563eb"],
+  MIDTERM: ["Midterm", "#2563eb"],
+  FINAL: ["Final", "#7c3aed"],
+  "MID/FINAL": ["Mid / Final", "#2563eb"],
+};
+
+const CR_MSG = "Hi, could you please post our upcoming quizzes and lab exams on DIU Sync?";
+const DONE_KEY = "diusync-deadlines-done";
+
+function parseDateStr(s: string): Date {
+  if (!s) return new Date();
+  const parts = s.split("-");
+  if (parts.length === 3) {
+    return new Date(+parts[0], +parts[1] - 1, +parts[2]);
+  }
+  return new Date(s);
+}
+
+function getDaysDiff(dateStr: string): number {
+  const d = parseDateStr(dateStr);
+  d.setHours(0, 0, 0, 0);
+  const now = new Date();
+  now.setHours(0, 0, 0, 0);
+  return Math.round((d.getTime() - now.getTime()) / 86400000);
+}
+
+function formatRelativeDays(diff: number): string {
+  if (diff === 0) return "Today";
+  if (diff === 1) return "Tomorrow";
+  if (diff > 1) return `In ${diff} days`;
+  if (diff === -1) return "Yesterday";
+  return `${Math.abs(diff)} days ago`;
+}
+
+function timeStringToMinutes(timeStr?: string): number {
+  if (!timeStr) return 540; // 9:00 AM
+  const m = timeStr.match(/(\d+):(\d+)\s*(AM|PM)?/i);
+  if (!m) return 540;
+  let h = parseInt(m[1], 10) % 12;
+  const isPM = m[3] ? /PM/i.test(m[3]) : false;
+  if (isPM) h += 12;
+  const min = parseInt(m[2], 10);
+  return h * 60 + min;
+}
+
+function generateICS(task: any): string {
+  const d = parseDateStr(task.dueDate);
+  const a = timeStringToMinutes(task.dueTime);
+  const b = a + 90; // 1.5 hr duration
+  const pad = (n: number) => ("0" + n).slice(-2);
+  const ds = `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}`;
+  const tStart = `${pad(Math.floor(a / 60))}${pad(a % 60)}00`;
+  const tEnd = `${pad(Math.floor(b / 60))}${pad(b % 60)}00`;
+  const summary = `${task.courseCode || ""} ${task.title || ""}`.trim().replace(/[,;]/g, " ");
+  const location = (task.room || "").replace(/[,;]/g, " ");
+
+  return [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//DIU Sync//Academic//EN",
+    "BEGIN:VEVENT",
+    `UID:diusync-ex-${task.id}@diusync`,
+    `DTSTAMP:${ds}T000000`,
+    `DTSTART:${ds}T${tStart}`,
+    `DTEND:${ds}T${tEnd}`,
+    `SUMMARY:${summary}`,
+    `LOCATION:${location}`,
+    "END:VEVENT",
+    "END:VCALENDAR",
+  ].join("\r\n");
+}
 
 export default function AcademicHub() {
   useTrackVisit();
-  const { savedRoutine, isLoaded: isPersonalizationLoaded } = usePersonalization();
-  const [activeTab, setActiveTab] = useState<TabType>("Exams");
-  const [examFilter, setExamFilter] = useState<ExamFilterType>("Quizzes & Labs");
+  const { savedRoutine } = usePersonalization();
+
+  const [activeTab, setActiveTab] = useState<"exams" | "dead" | "ann" | "notes">("exams");
+  const [examSub, setExamSub] = useState<"ql" | "mf">("ql");
+
   const [crStatus, setCrStatus] = useState<"none" | "pending" | "approved">("none");
   const [crData, setCrData] = useState<any>(null);
+
   const [isFabOpen, setIsFabOpen] = useState(false);
   const [isExamModalOpen, setIsExamModalOpen] = useState(false);
   const [isAnnouncementModalOpen, setIsAnnouncementModalOpen] = useState(false);
   const [editingTask, setEditingTask] = useState<any>(null);
   const [academicTasks, setAcademicTasks] = useState<any[]>([]);
 
-  // View Task Modal State
+  // Task Details Modal
   const [isViewModalOpen, setIsViewModalOpen] = useState(false);
   const [selectedViewTask, setSelectedViewTask] = useState<any | null>(null);
 
-  const tabs: TabType[] = ["Exams", "Deadlines", "CR Announcements", "Academic Notes"];
+  // Deadlines Done state
+  const [doneDeadlines, setDoneDeadlines] = useState<Record<string, boolean>>({});
 
+  // Toast State
+  const [toastMessage, setToastMessage] = useState<string>("");
+
+  const showToast = useCallback((msg: string) => {
+    setToastMessage(msg);
+  }, []);
+
+  useEffect(() => {
+    if (!toastMessage) return;
+    const t = setTimeout(() => setToastMessage(""), 2600);
+    return () => clearTimeout(t);
+  }, [toastMessage]);
+
+  // Load done deadlines from localStorage
+  useEffect(() => {
+    try {
+      const stored = localStorage.getItem(DONE_KEY);
+      if (stored) {
+        setDoneDeadlines(JSON.parse(stored));
+      }
+    } catch (e) {
+      console.warn("Failed to read done deadlines from localStorage:", e);
+    }
+  }, []);
+
+  const toggleDeadlineDone = useCallback((id: string) => {
+    setDoneDeadlines((prev) => {
+      const next = { ...prev, [id]: !prev[id] };
+      try {
+        localStorage.setItem(DONE_KEY, JSON.stringify(next));
+      } catch (e) {
+        console.warn("Failed to save done deadlines to localStorage:", e);
+      }
+      return next;
+    });
+  }, []);
+
+  // Firebase listener for crRequests and academicTasks
   useEffect(() => {
     let isActive = true;
     let unsubscribeDb: (() => void) | undefined;
@@ -58,7 +175,6 @@ export default function AcademicHub() {
       setAcademicTasks(tasks);
     };
 
-    // Fetch CR status if logged in
     const unsubscribeAuth = onAuthStateChanged(auth, (user) => {
       if (unsubscribeDb) {
         unsubscribeDb();
@@ -109,7 +225,6 @@ export default function AcademicHub() {
       if (!tasksSettled) void tryTasksRestFallback();
     }, 2800);
 
-    // Listen for academic tasks (visible to everyone, logged in or not)
     const tasksRef = ref(db, "academicTasks");
     const unsubscribeTasks = onValue(
       tasksRef,
@@ -135,287 +250,647 @@ export default function AcademicHub() {
     };
   }, []);
 
-  // Filter tasks based on saved routine or CR profile, and separate into active and expired
-  const { filteredTasks, activeTasks, expiredTasks } = useMemo(() => {
-    // Determine the active filter (saved routine or CR data)
+  // Filter tasks based on student routine or CR profile
+  const filteredTasks = useMemo(() => {
     const filterDept = savedRoutine?.department || crData?.department;
     const filterBatch = savedRoutine?.batch || crData?.batch;
     const filterSection = savedRoutine?.section || crData?.section;
-    
+
     if (!filterDept || !filterBatch || !filterSection) {
-      return { filteredTasks: [], activeTasks: [], expiredTasks: [] };
+      // If user has not configured routine yet, show all active tasks or empty
+      return academicTasks;
     }
-    
-    const filtered = academicTasks.filter(
-      (task) => 
+
+    return academicTasks.filter(
+      (task) =>
         task.department?.toLowerCase() === filterDept?.toLowerCase() &&
         task.batch?.toLowerCase() === filterBatch?.toLowerCase() &&
         task.section?.toLowerCase() === filterSection?.toLowerCase()
     );
-
-    const now = new Date();
-    const active: any[] = [];
-    const expired: any[] = [];
-
-    filtered.forEach(task => {
-      // Calculate expiration time (if no time provided, default to end of day)
-      const expiryDate = new Date(`${task.dueDate}T${task.dueTime || "23:59:59"}`);
-      if (expiryDate < now) {
-        expired.push(task);
-      } else {
-        active.push(task);
-      }
-    });
-
-    return { filteredTasks: filtered, activeTasks: active, expiredTasks: expired };
   }, [academicTasks, savedRoutine, crData]);
 
+  // Categorize Tasks
+  const { allExamsList, qlExams, mfExams, deadlinesList, announcementsList, sampleNotesList } =
+    useMemo(() => {
+      const qlTypes = [
+        "QUIZ",
+        "LAB ASSESSMENT",
+        "LAB FINAL",
+        "LAB REPORT",
+        "LAB PROJECT",
+        "LAB TASK",
+      ];
+      const mfTypes = ["MID", "MIDTERM", "FINAL", "MID/FINAL"];
+      const deadlineTypes = ["ASSIGNMENT", "PRESENTATION", "PROJECT"];
+
+      const ql: any[] = [];
+      const mf: any[] = [];
+      const dead: any[] = [];
+      const ann: any[] = [];
+
+      filteredTasks.forEach((t) => {
+        const typeUpper = (t.type || "").toUpperCase().trim();
+        if (t.type === "ANNOUNCEMENT") {
+          ann.push(t);
+        } else if (qlTypes.includes(typeUpper)) {
+          ql.push(t);
+        } else if (mfTypes.includes(typeUpper)) {
+          mf.push(t);
+        } else if (deadlineTypes.includes(typeUpper)) {
+          dead.push(t);
+        } else {
+          // Default to quiz/lab
+          ql.push(t);
+        }
+      });
+
+      const notes = [
+        {
+          id: "note-1",
+          title: "Structured Programming Lecture Slides & Labs",
+          code: "SE121",
+          url: "/handnotes",
+        },
+        {
+          id: "note-2",
+          title: "Mathematics I Formula Sheet & Limits Summary",
+          code: "MAT101",
+          url: "/handnotes",
+        },
+      ];
+
+      return {
+        allExamsList: [...ql, ...mf],
+        qlExams: ql,
+        mfExams: mf,
+        deadlinesList: dead,
+        announcementsList: ann,
+        sampleNotesList: notes,
+      };
+    }, [filteredTasks]);
+
+  // Counts for main tabs
+  const pendingDeadlinesCount = useMemo(() => {
+    return deadlinesList.filter((d) => !doneDeadlines[d.id] && getDaysDiff(d.dueDate) >= 0).length;
+  }, [deadlinesList, doneDeadlines]);
+
+  const counts = {
+    exams: allExamsList.length,
+    dead: pendingDeadlinesCount,
+    ann: announcementsList.length,
+    notes: sampleNotesList.length,
+  };
+
+  // Calendar Download
+  const handleDownloadICS = (task: any) => {
+    try {
+      const icsData = generateICS(task);
+      const blob = new Blob([icsData], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `${(task.courseCode || "exam").toLowerCase()}-exam.ics`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 500);
+      showToast("Calendar file downloaded");
+    } catch (e) {
+      console.warn("Failed to generate .ics file:", e);
+      showToast("Could not download calendar file");
+    }
+  };
+
+  // Copy CR Message
+  const handleCopyCRMessage = () => {
+    if (typeof navigator !== "undefined" && navigator.clipboard) {
+      navigator.clipboard
+        .writeText(CR_MSG)
+        .then(() => {
+          showToast("Message copied. Send it to your CR.");
+        })
+        .catch(() => {
+          showToast("Could not copy the message");
+        });
+    }
+  };
+
+  // Displayed exams based on sub-filter
+  const currentExams = examSub === "ql" ? qlExams : mfExams;
+  const activeExams = currentExams.filter((e) => getDaysDiff(e.dueDate) >= 0);
+  const pastExams = currentExams.filter((e) => getDaysDiff(e.dueDate) < 0);
+
   return (
-    <div className="flex min-h-screen w-full flex-col bg-[var(--bg)] text-[var(--fg)]">
-      <main id="top" className="flex-1 w-full">
+    <div className="min-h-screen w-full flex flex-col bg-[var(--bg)] text-[var(--fg)]">
+      {/* Hidden Inline SVG Icon Sprites for exact matching */}
+      <svg width="0" height="0" style={{ position: "absolute", pointerEvents: "none" }} aria-hidden="true">
+        <defs>
+          <symbol id="book" viewBox="0 0 24 24">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14zM20 17v4H6.5" />
+          </symbol>
+          <symbol id="clock" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 7v5l3 2" />
+          </symbol>
+          <symbol id="door" viewBox="0 0 24 24">
+            <path d="M4 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17M2 21h20M12 12h.01" />
+          </symbol>
+          <symbol id="user" viewBox="0 0 24 24">
+            <circle cx="12" cy="8" r="4" />
+            <path d="M4 21a8 8 0 0 1 16 0" />
+          </symbol>
+          <symbol id="chk2" viewBox="0 0 24 24">
+            <path d="M20 6 9 17l-5-5" />
+          </symbol>
+          <symbol id="pin2" viewBox="0 0 24 24">
+            <path d="M12 17v5M9 10.8V4h6v6.8l2 3.2H7z" />
+          </symbol>
+          <symbol id="cal4" viewBox="0 0 24 24">
+            <rect x="3" y="4" width="18" height="18" rx="2" />
+            <path d="M16 2v4M8 2v4M3 10h18M12 14v4M10 16h4" />
+          </symbol>
+          <symbol id="file" viewBox="0 0 24 24">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M9 13h6M9 17h6" />
+          </symbol>
+          <symbol id="arr" viewBox="0 0 24 24">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </symbol>
+          <symbol id="copy" viewBox="0 0 24 24">
+            <rect x="9" y="9" width="13" height="13" rx="2" />
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+          </symbol>
+        </defs>
+      </svg>
+
+      <main id="top" className="flex-1 w-full pb-16">
         <div className="w">
-          <PageHeader
-            eyebrow="Academic notices"
-            eyebrowIcon={BookOpen}
-            title="Academic Hub"
-            description="Upcoming class tests, quizzes, lab submissions, and official CR announcements."
-          />
-
-          {/* Not saved routine state */}
-          {isPersonalizationLoaded && !savedRoutine && !crData && (
-             <div className="bg-[var(--card)] border border-[var(--border)] rounded-[18px] p-6 mt-6 mb-6 flex flex-col items-center text-center shadow-xs">
-               <div className="w-12 h-12 rounded-[12px] bg-[var(--sub)] border border-[var(--border)] flex items-center justify-center text-[var(--fg)] mb-3">
-                 <BookOpen className="w-6 h-6" />
-               </div>
-               <h3 className="font-bold text-[var(--fg)] text-base font-display">Save your routine first</h3>
-               <p className="text-xs text-[var(--muted)] mt-1 max-w-sm">
-                 To view exams, deadlines, and announcements for your specific section, please save your class routine first.
-               </p>
-             </div>
-          )}
-
-          {/* Segmented Tabs */}
-          <div className="mt-6 flex bg-[var(--fld)] p-1 rounded-[10px] border border-[var(--fbd)] gap-1 mb-6 overflow-x-auto">
-            {tabs.map((tab) => (
-              <button
-                key={tab}
-                onClick={() => setActiveTab(tab)}
-                className={`whitespace-nowrap px-4 py-1.5 rounded-[7px] text-xs font-semibold transition-colors cursor-pointer ${
-                  activeTab === tab
-                    ? "bg-[var(--card)] text-[var(--fg)] shadow-xs"
-                    : "text-[var(--muted)] hover:text-[var(--fg)]"
-                }`}
-              >
-                {tab}
-              </button>
-            ))}
+          {/* Header */}
+          <div className="ah-h">
+            <span className="ah-ey">
+              <svg className="i">
+                <use href="#book" />
+              </svg>
+              Academic notices
+            </span>
+            <h1>
+              Academic <mark>Hub</mark>
+            </h1>
+            <p className="ah-ld">
+              Upcoming class tests, quizzes, lab submissions and official CR announcements.
+            </p>
           </div>
 
-          {/* Tab Content */}
-          <div className="flex-1 flex flex-col">
-            {activeTab === "Exams" && (
-              <div className="flex flex-col flex-1">
-                <div className="flex gap-2 mb-6">
-                  {(["Quizzes & Labs", "Mid/Final"] as ExamFilterType[]).map((filter) => (
-                    <button
-                      key={filter}
-                      onClick={() => setExamFilter(filter)}
-                      className={`px-3.5 py-1.5 rounded-[7px] text-xs font-semibold transition-colors border cursor-pointer ${
-                        examFilter === filter
-                          ? "bg-[var(--primary)] text-[var(--on-primary)] border-transparent shadow-xs"
-                          : "bg-[var(--card)] text-[var(--muted)] border-[var(--border)] hover:bg-[var(--sub)] hover:text-[var(--fg)]"
-                      }`}
-                    >
-                      {filter}
-                    </button>
-                  ))}
-                </div>
+          {/* Main Tabs */}
+          <div className="ah-tabs" role="group" aria-label="Sections">
+            <button
+              type="button"
+              data-t="exams"
+              aria-pressed={activeTab === "exams"}
+              onClick={() => setActiveTab("exams")}
+            >
+              Exams<em>{counts.exams}</em>
+            </button>
+            <button
+              type="button"
+              data-t="dead"
+              aria-pressed={activeTab === "dead"}
+              onClick={() => setActiveTab("dead")}
+            >
+              Deadlines<em>{counts.dead}</em>
+            </button>
+            <button
+              type="button"
+              data-t="ann"
+              aria-pressed={activeTab === "ann"}
+              onClick={() => setActiveTab("ann")}
+            >
+              CR announcements<em>{counts.ann}</em>
+            </button>
+            <button
+              type="button"
+              data-t="notes"
+              aria-pressed={activeTab === "notes"}
+              onClick={() => setActiveTab("notes")}
+            >
+              Academic notes<em>{counts.notes}</em>
+            </button>
+          </div>
 
-              {examFilter === "Quizzes & Labs" ? (
-                activeTasks.filter(t => ["QUIZ", "LAB ASSESSMENT", "LAB FINAL", "LAB REPORT", "LAB PROJECT", "LAB TASK"].includes(t.type)).length > 0 || (crStatus === "approved" && expiredTasks.filter(t => ["QUIZ", "LAB ASSESSMENT", "LAB FINAL", "LAB REPORT", "LAB PROJECT", "LAB TASK"].includes(t.type)).length > 0) ? (
-                  <div className="flex flex-col gap-4 mt-2">
-                    {/* Active Exams */}
-                    {activeTasks.filter(t => ["QUIZ", "LAB ASSESSMENT", "LAB FINAL", "LAB REPORT", "LAB PROJECT", "LAB TASK"].includes(t.type)).map((task) => (
-                      <TaskCard 
-                        key={task.id} 
-                        task={task} 
-                        isCR={crStatus === "approved"} 
-                        onEdit={(t) => { setEditingTask(t); setIsExamModalOpen(true); }}
-                        onClick={(t) => { setSelectedViewTask(t); setIsViewModalOpen(true); }}
-                      />
-                    ))}
-                    
-                    {/* Expired Exams (Only for CR) */}
-                    {crStatus === "approved" && expiredTasks.filter(t => ["QUIZ", "LAB ASSESSMENT", "LAB FINAL", "LAB REPORT", "LAB PROJECT", "LAB TASK"].includes(t.type)).length > 0 && (
-                      <div className="mt-6 opacity-70">
-                        <div className="flex items-center gap-2 mb-4">
-                          <div className="h-px bg-border flex-1" />
-                          <span className="text-xs font-bold text-muted-foreground uppercase tracking-widest">Expired</span>
-                          <div className="h-px bg-border flex-1" />
-                        </div>
-                        <div className="flex flex-col gap-4">
-                          {expiredTasks.filter(t => ["QUIZ", "LAB ASSESSMENT", "LAB FINAL", "LAB REPORT", "LAB PROJECT", "LAB TASK"].includes(t.type)).map((task) => (
-                            <TaskCard 
-                              key={task.id} 
-                              task={task} 
-                              isCR={crStatus === "approved"} 
-                              onEdit={(t) => { setEditingTask(t); setIsExamModalOpen(true); }}
-                              onClick={(t) => { setSelectedViewTask(t); setIsViewModalOpen(true); }}
-                            />
-                          ))}
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                ) : (
-                  <EmptyState
-                    mascot={<ExamMascot />}
-                    title="No Quizzes or Lab Exams"
-                    description="Your CR hasn't posted any upcoming quizzes or lab exams yet. Ask them to add them here."
-                    buttonText="Get CR access"
-                    crStatus={crStatus}
-                  />
-                )
-              ) : (
-                <div className="flex flex-col gap-6">
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                    <FeatureCard icon={BookOpen} title="Exam Guidelines" />
-                    <FeatureCard icon={Megaphone} title="Exam Notices" />
-                    <FeatureCard icon={MessageSquare} title="Exam Assistant" />
-                    <FeatureCard icon={LayoutGrid} title="Apply for Exam" />
-                  </div>
-                  
-                  <div className="mt-8 flex flex-col items-center justify-center text-center p-8 bg-secondary/20 rounded-2xl border border-border/50">
-                    <DoneMascot />
-                    <h3 className="text-lg font-bold">All done for now 😎</h3>
-                    <p className="text-sm text-muted-foreground max-w-sm mt-1">
-                      No upcoming mid or final exams scheduled. Relax and enjoy your free time!
-                    </p>
-                  </div>
-                </div>
-              )}
+          {/* Exam Sub-Tabs (shown only on Exams tab) */}
+          {activeTab === "exams" && (
+            <div className="ah-sub" role="group" aria-label="Exam type">
+              <button
+                type="button"
+                data-s="ql"
+                aria-pressed={examSub === "ql"}
+                onClick={() => setExamSub("ql")}
+              >
+                Quizzes &amp; labs
+              </button>
+              <button
+                type="button"
+                data-s="mf"
+                aria-pressed={examSub === "mf"}
+                onClick={() => setExamSub("mf")}
+              >
+                Mid / Final
+              </button>
             </div>
           )}
 
-          {activeTab === "Deadlines" && (
-            activeTasks.filter(t => ["ASSIGNMENT", "PRESENTATION", "PROJECT"].includes(t.type)).length > 0 || (crStatus === "approved" && expiredTasks.filter(t => ["ASSIGNMENT", "PRESENTATION", "PROJECT"].includes(t.type)).length > 0) ? (
-              <div className="flex flex-col gap-4 mt-2">
-                {/* Active Deadlines */}
-                {activeTasks.filter(t => ["ASSIGNMENT", "PRESENTATION", "PROJECT"].includes(t.type)).map((task) => (
-                  <TaskCard 
-                    key={task.id} 
-                    task={task} 
-                    isCR={crStatus === "approved"} 
-                    onEdit={(t) => { setEditingTask(t); setIsExamModalOpen(true); }}
-                    onClick={(t) => { setSelectedViewTask(t); setIsViewModalOpen(true); }}
-                  />
-                ))}
-                
-                {/* Expired Deadlines (Only for CR) */}
-                {crStatus === "approved" && expiredTasks.filter(t => ["ASSIGNMENT", "PRESENTATION", "PROJECT"].includes(t.type)).length > 0 && (
-                  <div className="mt-6 opacity-70">
-                    <div className="flex items-center gap-2 mb-4">
-                      <div className="h-px bg-border flex-1" />
-                      <span className="text-xs font-bold text-muted-foreground uppercase tracking-widest">Expired</span>
-                      <div className="h-px bg-border flex-1" />
-                    </div>
-                    <div className="flex flex-col gap-4">
-                      {expiredTasks.filter(t => ["ASSIGNMENT", "PRESENTATION", "PROJECT"].includes(t.type)).map((task) => (
-                        <TaskCard 
-                          key={task.id} 
-                          task={task} 
-                          isCR={crStatus === "approved"} 
-                          onEdit={(t) => { setEditingTask(t); setIsExamModalOpen(true); }}
-                          onClick={(t) => { setSelectedViewTask(t); setIsViewModalOpen(true); }}
-                        />
-                      ))}
-                    </div>
+          {/* Tab Content Box */}
+          <div className="ah-box">
+            {/* 1. EXAMS TAB */}
+            {activeTab === "exams" && (
+              <div>
+                {currentExams.length === 0 ? (
+                  <div className="ah-em">
+                    <svg className="il" viewBox="0 0 190 170" aria-hidden="true">
+                      <circle cx="92" cy="88" r="62" fill="#ef4444" fillOpacity=".16" />
+                      <rect x="48" y="38" width="76" height="98" rx="14" fill="#1e2a44" />
+                      <text
+                        x="62"
+                        y="68"
+                        fontFamily="Inter,Arial"
+                        fontWeight="800"
+                        fontSize="15"
+                        fill="#ef4444"
+                      >
+                        EXAM
+                      </text>
+                      <rect x="62" y="80" width="46" height="7" rx="3.5" fill="#14b8a6" />
+                      <rect
+                        x="62"
+                        y="95"
+                        width="46"
+                        height="7"
+                        rx="3.5"
+                        fill="#14b8a6"
+                        fillOpacity=".8"
+                      />
+                      <rect
+                        x="62"
+                        y="110"
+                        width="28"
+                        height="7"
+                        rx="3.5"
+                        fill="#14b8a6"
+                        fillOpacity=".6"
+                      />
+                      <path d="M118 108l14-12 10 12-12 22-12 3z" fill="#fbbf24" />
+                      <circle cx="132" cy="48" r="26" fill="#14b8a6" />
+                      <circle cx="132" cy="48" r="16" fill="none" stroke="#fff" strokeWidth="5" />
+                      <path
+                        d="M132 40v9l6 4"
+                        fill="none"
+                        stroke="#fff"
+                        strokeWidth="5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                    <h2>
+                      {examSub === "ql" ? "No quizzes or lab exams" : "No mid or final exams"}
+                    </h2>
+                    <p>
+                      Your CR hasn&rsquo;t posted any upcoming{" "}
+                      {examSub === "ql" ? "quizzes or lab exams" : "midterm or final exams"} yet. Ask
+                      them to add them here.
+                    </p>
+                    <button type="button" className="ah-bt" onClick={handleCopyCRMessage}>
+                      <svg className="i">
+                        <use href="#copy" />
+                      </svg>
+                      Copy a message for my CR
+                    </button>
+                  </div>
+                ) : (
+                  <div className="ah-ls">
+                    {/* Active Exams */}
+                    {activeExams.map((e) => {
+                      const d = parseDateStr(e.dueDate);
+                      const diff = getDaysDiff(e.dueDate);
+                      const isHot = diff >= 0 && diff <= 2;
+                      const [label, color] = KIND_MAP[(e.type || "").toUpperCase()] || [
+                        "Exam",
+                        "#2563eb",
+                      ];
+
+                      return (
+                        <article
+                          key={e.id}
+                          className="ah-it cursor-pointer"
+                          style={{ "--k": color } as React.CSSProperties}
+                          onClick={() => {
+                            setSelectedViewTask(e);
+                            setIsViewModalOpen(true);
+                          }}
+                        >
+                          <div className="ah-dt">
+                            <b>{d.getDate()}</b>
+                            <span>{MON[d.getMonth()]}</span>
+                            <small>{WD[d.getDay()]}</small>
+                          </div>
+                          <div className="ah-bd">
+                            <div className="ah-tp">
+                              <span className="ah-ty">{label}</span>
+                              <span className="ah-cd">{e.courseCode}</span>
+                              <span className={`ah-rel ${isHot ? "hot" : ""}`}>
+                                {formatRelativeDays(diff)}
+                              </span>
+                            </div>
+                            <h3>{e.title}</h3>
+                            <div className="ah-mt">
+                              <span>
+                                <svg className="i">
+                                  <use href="#clock" />
+                                </svg>
+                                {e.dueTime
+                                  ? format(new Date(`2000-01-01T${e.dueTime}`), "h:mm a")
+                                  : "9:00 AM"}
+                              </span>
+                              {e.room && (
+                                <span>
+                                  <svg className="i">
+                                    <use href="#door" />
+                                  </svg>
+                                  {e.room}
+                                </span>
+                              )}
+                              <span>
+                                <svg className="i">
+                                  <use href="#user" />
+                                </svg>
+                                {e.authorName ? `CR · ${e.authorName}` : `CR Section ${e.section || ""}`}
+                              </span>
+                            </div>
+                          </div>
+                          <div className="ah-ac" onClick={(ev) => ev.stopPropagation()}>
+                            <button
+                              type="button"
+                              className="ah-bt"
+                              onClick={() => handleDownloadICS(e)}
+                            >
+                              <svg className="i">
+                                <use href="#cal4" />
+                              </svg>
+                              Add to calendar
+                            </button>
+                          </div>
+                        </article>
+                      );
+                    })}
+
+                    {/* Past Exams Section */}
+                    {pastExams.length > 0 && (
+                      <>
+                        <div className="ah-gl">Past</div>
+                        {pastExams.map((e) => {
+                          const d = parseDateStr(e.dueDate);
+                          const diff = getDaysDiff(e.dueDate);
+                          const [label, color] = KIND_MAP[(e.type || "").toUpperCase()] || [
+                            "Exam",
+                            "#2563eb",
+                          ];
+
+                          return (
+                            <article
+                              key={e.id}
+                              className="ah-it past cursor-pointer"
+                              style={{ "--k": color } as React.CSSProperties}
+                              onClick={() => {
+                                setSelectedViewTask(e);
+                                setIsViewModalOpen(true);
+                              }}
+                            >
+                              <div className="ah-dt">
+                                <b>{d.getDate()}</b>
+                                <span>{MON[d.getMonth()]}</span>
+                                <small>{WD[d.getDay()]}</small>
+                              </div>
+                              <div className="ah-bd">
+                                <div className="ah-tp">
+                                  <span className="ah-ty">{label}</span>
+                                  <span className="ah-cd">{e.courseCode}</span>
+                                  <span className="ah-rel">{formatRelativeDays(diff)}</span>
+                                </div>
+                                <h3>{e.title}</h3>
+                                <div className="ah-mt">
+                                  <span>
+                                    <svg className="i">
+                                      <use href="#clock" />
+                                    </svg>
+                                    {e.dueTime
+                                      ? format(new Date(`2000-01-01T${e.dueTime}`), "h:mm a")
+                                      : "9:00 AM"}
+                                  </span>
+                                  {e.room && (
+                                    <span>
+                                      <svg className="i">
+                                        <use href="#door" />
+                                      </svg>
+                                      {e.room}
+                                    </span>
+                                  )}
+                                  <span>
+                                    <svg className="i">
+                                      <use href="#user" />
+                                    </svg>
+                                    {e.authorName ? `CR · ${e.authorName}` : `CR Section ${e.section || ""}`}
+                                  </span>
+                                </div>
+                              </div>
+                            </article>
+                          );
+                        })}
+                      </>
+                    )}
                   </div>
                 )}
               </div>
-            ) : (
-              <EmptyState
-                mascot={<DeadlineMascot />}
-                title="No Deadlines Yet"
-                description="Your CR hasn't posted any upcoming deadlines yet. Ask your CR to add them here."
-                buttonText="Get CR access"
-                crStatus={crStatus}
-              />
-            )
-          )}
+            )}
 
-          {activeTab === "CR Announcements" && (
-            filteredTasks.filter(t => t.type === "ANNOUNCEMENT").length > 0 ? (
-              <div className="flex flex-col gap-4 mt-2">
-                {filteredTasks.filter(t => t.type === "ANNOUNCEMENT").sort((a, b) => new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime()).map((task) => (
-                  <TaskCard 
-                    key={task.id} 
-                    task={task} 
-                    isCR={crStatus === "approved"} 
-                    onEdit={(t) => { setEditingTask(t); setIsAnnouncementModalOpen(true); }}
-                    onClick={(t) => { setSelectedViewTask(t); setIsViewModalOpen(true); }}
-                  />
-                ))}
+            {/* 2. DEADLINES TAB */}
+            {activeTab === "dead" && (
+              <div>
+                {deadlinesList.length === 0 ? (
+                  <div className="ah-em">
+                    <h2>No deadlines</h2>
+                    <p>
+                      You are all caught up. New assignments and lab submissions will show up here.
+                    </p>
+                  </div>
+                ) : (
+                  <div className="ah-ls">
+                    {deadlinesList.map((d) => {
+                      const dt = parseDateStr(d.dueDate);
+                      const diff = getDaysDiff(d.dueDate);
+                      const isDone = !!doneDeadlines[d.id];
+                      const isPast = diff < 0;
+                      const isHot = !isDone && diff >= 0 && diff <= 2;
+
+                      return (
+                        <article
+                          key={d.id}
+                          className={`ah-it ah-dl ${isDone ? "done" : ""} ${
+                            isPast && !isDone ? "past" : ""
+                          } cursor-pointer`}
+                          style={{ "--k": isHot ? "#ef4444" : "#2563eb" } as React.CSSProperties}
+                          onClick={() => {
+                            setSelectedViewTask(d);
+                            setIsViewModalOpen(true);
+                          }}
+                        >
+                          <button
+                            type="button"
+                            className="ah-ck"
+                            aria-pressed={isDone}
+                            aria-label="Mark as done"
+                            onClick={(ev) => {
+                              ev.stopPropagation();
+                              toggleDeadlineDone(d.id);
+                            }}
+                          >
+                            <svg className="i">
+                              <use href="#chk2" />
+                            </svg>
+                          </button>
+                          <div className="ah-bd">
+                            <div className="ah-tp">
+                              <span className="ah-cd">{d.courseCode}</span>
+                              <span className={`ah-rel ${isHot ? "hot" : ""}`}>
+                                Due {formatRelativeDays(diff).toLowerCase()}
+                              </span>
+                            </div>
+                            <h3>{d.title}</h3>
+                            {(d.description || d.note) && (
+                              <div className="ah-mt">
+                                <span>{d.description || d.note}</span>
+                              </div>
+                            )}
+                          </div>
+                          <div className="ah-dt" style={{ width: 64 }}>
+                            <b style={{ fontSize: 26 }}>{dt.getDate()}</b>
+                            <span>{MON[dt.getMonth()]}</span>
+                          </div>
+                        </article>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
-            ) : (
-              <EmptyState
-                mascot={<AnnouncementMascot />}
-                title="No Announcements"
-                description="Your CR hasn't sent any important announcements yet. Apply for CR access if you don't have one."
-                buttonText="Get CR access"
-                crStatus={crStatus}
-              />
-            )
-          )}
+            )}
 
-          {activeTab === "Academic Notes" && (
-            <div className="flex flex-col flex-1 relative h-full">
-              <div className="flex items-center gap-3 mb-8">
-                <div className="relative flex-1">
-                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                  <input
-                    type="text"
-                    placeholder="Search academic notes..."
-                    className="w-full pl-9 pr-4 py-2 bg-secondary/50 border border-border/50 rounded-full text-sm focus:outline-none focus:ring-2 focus:ring-primary/20"
-                  />
-                </div>
-                <button className="h-9 w-9 rounded-full bg-secondary/50 border border-border/50 flex items-center justify-center text-muted-foreground hover:text-foreground">
-                  <LayoutGrid className="h-4 w-4" />
-                </button>
+            {/* 3. CR ANNOUNCEMENTS TAB */}
+            {activeTab === "ann" && (
+              <div>
+                {announcementsList.length === 0 ? (
+                  <div className="ah-em">
+                    <h2>No announcements</h2>
+                    <p>Official CR announcements for your section will appear here.</p>
+                  </div>
+                ) : (
+                  <div className="ah-ls">
+                    {announcementsList.map((a) => {
+                      const diff = a.createdAt ? getDaysDiff(a.createdAt) : 0;
+                      const initials = (a.authorName || "CR")
+                        .split(" ")
+                        .map((w: string) => w[0])
+                        .slice(0, 2)
+                        .join("")
+                        .toUpperCase();
+
+                      return (
+                        <article
+                          key={a.id}
+                          className={`ah-an ${a.pinned ? "pin" : ""} cursor-pointer`}
+                          onClick={() => {
+                            setSelectedViewTask(a);
+                            setIsViewModalOpen(true);
+                          }}
+                        >
+                          <div className="ah-ah">
+                            <span className="ah-av">{initials}</span>
+                            <div>
+                              <b>{a.authorName || "Class Representative"}</b>
+                              <small>
+                                CR · Section {a.section || savedRoutine?.section || "All"} ·{" "}
+                                {diff === 0 ? "Today" : formatRelativeDays(diff)}
+                              </small>
+                            </div>
+                            {a.pinned && (
+                              <span className="ah-pn">
+                                <svg className="i">
+                                  <use href="#pin2" />
+                                </svg>
+                                Pinned
+                              </span>
+                            )}
+                          </div>
+                          <p>{a.description || a.title}</p>
+                        </article>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
+            )}
 
-              <EmptyState
-                mascot={<NotesMascot />}
-                title="Register your courses first"
-                description="Shared study material is grouped by course. Add the courses you are taking to see shared materials."
-                buttonText="Manage courses"
-                secondaryButtonText="Browse all notes"
-              />
+            {/* 4. ACADEMIC NOTES TAB */}
+            {activeTab === "notes" && (
+              <div>
+                {sampleNotesList.length === 0 ? (
+                  <div className="ah-em">
+                    <h2>No academic notes</h2>
+                    <p>Notes shared by your CR will appear here.</p>
+                  </div>
+                ) : (
+                  <div className="ah-ls">
+                    {sampleNotesList.map((n) => (
+                      <Link key={n.id} href={n.url} className="ah-nt">
+                        <span className="ic">
+                          <svg className="i">
+                            <use href="#file" />
+                          </svg>
+                        </span>
+                        <div>
+                          <b>{n.title}</b>
+                          <small>{n.code}</small>
+                        </div>
+                        <span className="go">
+                          <svg className="i" style={{ width: 16, height: 16 }}>
+                            <use href="#arr" />
+                          </svg>
+                        </span>
+                      </Link>
+                    ))}
 
-              <Link
-                href="/handnotes"
-                className="fixed bottom-24 right-5 bg-primary text-primary-foreground hover:bg-primary/90 px-5 py-3 rounded-full font-medium shadow-lg flex items-center gap-2 transition-transform hover:scale-105 z-40"
-              >
-                <CloudUpload className="h-5 w-5" />
-                Share Note
-              </Link>
-            </div>
-          )}
-        </div>
+                    <Link href="/handnotes" className="ah-nt">
+                      <span className="ic">
+                        <svg className="i">
+                          <use href="#file" />
+                        </svg>
+                      </span>
+                      <div>
+                        <b>Browse All DIU Handnotes &amp; Formula Sheets</b>
+                        <small>Explore department-wise notes &amp; course documents</small>
+                      </div>
+                      <span className="go">
+                        <svg className="i" style={{ width: 16, height: 16 }}>
+                          <use href="#arr" />
+                        </svg>
+                      </span>
+                    </Link>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
         </div>
       </main>
 
-      <style dangerouslySetInnerHTML={{__html: `
-        .hide-scrollbar::-webkit-scrollbar {
-          display: none;
-        }
-        .hide-scrollbar {
-          -ms-overflow-style: none;
-          scrollbar-width: none;
-        }
-      `}} />
-
-      {crStatus === "approved" && activeTab !== "Academic Notes" && (
+      {/* Floating Action Button for Approved CRs */}
+      {crStatus === "approved" && activeTab !== "notes" && (
         <>
           <AnimatePresence>
             {isFabOpen && (
@@ -425,59 +900,65 @@ export default function AcademicHub() {
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.2 }}
                 onClick={() => setIsFabOpen(false)}
-                className="fixed inset-0 z-30 bg-background/80 backdrop-blur-sm"
+                className="fixed inset-0 z-30 bg-black/60 backdrop-blur-xs"
               />
             )}
           </AnimatePresence>
           <div className="fixed bottom-24 right-5 z-50 flex flex-col items-end gap-3">
-          <AnimatePresence>
-            {isFabOpen && (
-              <motion.div
-                initial={{ opacity: 0, y: 20, scale: 0.8 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: 20, scale: 0.8 }}
-                transition={{ type: "spring", stiffness: 300, damping: 25 }}
-                className="flex flex-col gap-4 items-end mb-4"
-              >
-                <button 
-                  onClick={() => {
-                    setIsFabOpen(false);
-                    setIsAnnouncementModalOpen(true);
-                  }}
-                  className="group flex items-center gap-2.5 bg-[var(--card)] text-[var(--fg)] border border-[var(--border)] px-4 py-2.5 rounded-[8px] font-bold text-xs shadow-md transition-all hover:bg-[var(--sub)]"
+            <AnimatePresence>
+              {isFabOpen && (
+                <motion.div
+                  initial={{ opacity: 0, y: 20, scale: 0.8 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: 20, scale: 0.8 }}
+                  transition={{ type: "spring", stiffness: 300, damping: 25 }}
+                  className="flex flex-col gap-3 items-end mb-3"
                 >
-                  <Megaphone className="h-4 w-4 text-[var(--muted)]" />
-                  Send Announcement
-                </button>
-                <button 
-                  onClick={() => {
-                    setIsFabOpen(false);
-                    setIsExamModalOpen(true);
-                  }}
-                  className="group flex items-center gap-2.5 bg-[var(--card)] text-[var(--fg)] border border-[var(--border)] px-4 py-2.5 rounded-[8px] font-bold text-xs shadow-md transition-all hover:bg-[var(--sub)]"
-                >
-                  <ClipboardList className="h-4 w-4 text-[var(--muted)]" />
-                  Add Exam / Deadline
-                </button>
-              </motion.div>
-            )}
-          </AnimatePresence>
-          <button
-            onClick={() => setIsFabOpen(!isFabOpen)}
-            className="w-12 h-12 rounded-full flex items-center justify-center shadow-lg transition-all border border-[var(--border)] z-50 relative bg-primary text-primary-foreground hover:opacity-90"
-          >
-            <motion.div
-              animate={{ rotate: isFabOpen ? 90 : 0 }}
-              transition={{ type: "spring", stiffness: 300, damping: 20 }}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsFabOpen(false);
+                      setIsAnnouncementModalOpen(true);
+                    }}
+                    className="flex items-center gap-2.5 bg-[var(--card)] text-[var(--fg)] border border-[var(--bd)] px-4 py-2.5 rounded-[12px] font-bold text-xs shadow-md hover:bg-[var(--sub)] cursor-pointer"
+                  >
+                    <Megaphone className="h-4 w-4 text-[var(--mut)]" />
+                    Send Announcement
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsFabOpen(false);
+                      setIsExamModalOpen(true);
+                    }}
+                    className="flex items-center gap-2.5 bg-[var(--card)] text-[var(--fg)] border border-[var(--bd)] px-4 py-2.5 rounded-[12px] font-bold text-xs shadow-md hover:bg-[var(--sub)] cursor-pointer"
+                  >
+                    <ClipboardList className="h-4 w-4 text-[var(--mut)]" />
+                    Add Exam / Deadline
+                  </button>
+                </motion.div>
+              )}
+            </AnimatePresence>
+            <button
+              type="button"
+              onClick={() => setIsFabOpen(!isFabOpen)}
+              className="w-12 h-12 rounded-full flex items-center justify-center shadow-lg border border-[var(--bd)] z-50 relative bg-[var(--pri)] text-[var(--onpri)] hover:opacity-90 cursor-pointer"
+              aria-label="Add notice"
             >
-              {isFabOpen ? <X className="h-5 w-5" /> : <Plus className="h-6 w-6" />}
-            </motion.div>
-          </button>
-        </div>
+              <motion.div
+                animate={{ rotate: isFabOpen ? 90 : 0 }}
+                transition={{ type: "spring", stiffness: 300, damping: 20 }}
+              >
+                {isFabOpen ? <X className="h-5 w-5" /> : <Plus className="h-6 w-6" />}
+              </motion.div>
+            </button>
+          </div>
         </>
       )}
-      <ExamDeadlineModal 
-        isOpen={isExamModalOpen} 
+
+      {/* CR Modals */}
+      <ExamDeadlineModal
+        isOpen={isExamModalOpen}
         onClose={() => {
           setIsExamModalOpen(false);
           setEditingTask(null);
@@ -487,7 +968,7 @@ export default function AcademicHub() {
         section={crData?.section}
         editTask={editingTask}
       />
-      <AnnouncementModal 
+      <AnnouncementModal
         isOpen={isAnnouncementModalOpen}
         onClose={() => {
           setIsAnnouncementModalOpen(false);
@@ -498,229 +979,24 @@ export default function AcademicHub() {
         section={crData?.section}
         editTask={editingTask}
       />
+
+      {/* Task Details Modal */}
       <TaskDetailsModal
         isOpen={isViewModalOpen}
         onClose={() => {
           setIsViewModalOpen(false);
-          setTimeout(() => setSelectedViewTask(null), 300); // Wait for transition
+          setTimeout(() => setSelectedViewTask(null), 300);
         }}
         task={selectedViewTask}
-        renderFormattedText={renderFormattedText}
+        renderFormattedText={(txt: string) => <span>{txt}</span>}
       />
+
+      {/* Toast Notification */}
+      <div className={`ah-ts ${toastMessage ? "on" : ""}`} role="status">
+        {toastMessage}
+      </div>
 
       <SiteFooter />
     </div>
-  );
-}
-
-function renderFormattedText(text: string) {
-  if (!text) return null;
-
-  // Split by links first to avoid formatting inside URLs
-  const linkRegex = /(https?:\/\/[^\s]+)/g;
-  const parts = text.split(linkRegex);
-
-  return parts.map((part, index) => {
-    if (part.match(linkRegex)) {
-      return (
-        <a key={index} href={part} target="_blank" rel="noopener noreferrer" className="text-[var(--fg)] underline hover:opacity-80" onClick={(e) => e.stopPropagation()}>
-          {part}
-        </a>
-      );
-    }
-
-    const regex = /(```[\s\S]*?```|\*[^*]+\*|_[^_]+_|~[^~]+~|=[^=]+=)/g;
-    const tokens = part.split(regex);
-
-    return tokens.map((token, i) => {
-      if (token.startsWith('```') && token.endsWith('```')) {
-        return <code key={i} className="bg-[var(--sub)] border border-[var(--border)] px-1 py-0.5 rounded-[4px] text-[11px] font-mono whitespace-pre-wrap">{token.slice(3, -3)}</code>;
-      }
-      if (token.startsWith('*') && token.endsWith('*')) {
-        return <strong key={i} className="font-bold text-[var(--fg)]">{token.slice(1, -1)}</strong>;
-      }
-      if (token.startsWith('_') && token.endsWith('_')) {
-        return <em key={i} className="italic">{token.slice(1, -1)}</em>;
-      }
-      if (token.startsWith('~') && token.endsWith('~')) {
-        return <del key={i} className="line-through">{token.slice(1, -1)}</del>;
-      }
-      if (token.startsWith('=') && token.endsWith('=')) {
-        return <mark key={i} className="bg-[var(--sub)] border border-[var(--border)] px-1 rounded-[4px] text-[var(--fg)] font-semibold">{token.slice(1, -1)}</mark>;
-      }
-      return token;
-    });
-  });
-}
-
-function TaskCard({ task, isCR, onEdit, onClick }: { task: any, isCR?: boolean, onEdit?: (task: any) => void, onClick?: (task: any) => void }) {
-  const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
-
-  const handleDelete = async () => {
-    setShowDeleteConfirm(false);
-    await remove(ref(db, `academicTasks/${task.id}`));
-  };
-
-  return (
-    <div 
-      className="bg-[var(--card)] border border-[var(--border)] rounded-[18px] p-5 shadow-xs hover:border-[var(--fg)]/30 transition-all relative overflow-hidden group cursor-pointer"
-      onClick={() => onClick?.(task)}
-    >
-      {/* Delete Confirmation Overlay */}
-      <AnimatePresence>
-        {showDeleteConfirm && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[100] bg-[var(--bg)]/80 backdrop-blur-xs flex items-center justify-center p-4"
-          >
-            <motion.div
-              initial={{ scale: 0.95, y: 10 }}
-              animate={{ scale: 1, y: 0 }}
-              exit={{ scale: 0.95, y: 10 }}
-              className="bg-[var(--card)] border border-[var(--border)] rounded-[18px] p-6 shadow-xl text-center w-full max-w-[320px]"
-            >
-              <p className="text-sm font-bold text-[var(--fg)] mb-5">Delete this task?</p>
-              <div className="flex gap-2.5 justify-center">
-                <button 
-                  onClick={() => setShowDeleteConfirm(false)}
-                  className="px-4 py-2 rounded-[8px] bg-[var(--sub)] border border-[var(--border)] text-[var(--fg)] text-xs font-bold flex-1 hover:bg-[var(--border)] transition-colors"
-                >
-                  Cancel
-                </button>
-                <button 
-                  onClick={handleDelete}
-                  className="px-4 py-2 rounded-[8px] bg-red-600 text-white text-xs font-bold flex-1 hover:bg-red-700 transition-colors"
-                >
-                  Delete
-                </button>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-      <div className="flex items-start justify-between gap-4 relative z-10">
-        <div>
-          <div className="flex items-center gap-1.5 mb-2">
-            <span className="px-2 py-0.5 rounded-[4px] border border-[var(--border)] bg-[var(--sub)] text-[var(--fg)] text-[10px] font-bold tracking-wider uppercase">
-              {task.type}
-            </span>
-            <span className="px-2 py-0.5 rounded-[4px] border border-[var(--border)] bg-[var(--card)] text-[var(--muted)] text-[10px] font-bold tracking-wider uppercase">
-              {task.courseCode}
-            </span>
-          </div>
-          {task.type !== "ANNOUNCEMENT" && (
-            <h3 className="text-sm font-bold text-[var(--fg)]">{task.title}</h3>
-          )}
-        </div>
-        <div 
-          className="flex flex-col items-end gap-1.5 shrink-0 text-right"
-          onClick={(e) => e.stopPropagation()}
-        >
-          <div className="flex items-center gap-2">
-            {task.type !== "ANNOUNCEMENT" && (
-              <div className="bg-[var(--sub)] px-2.5 py-1 rounded-[6px] border border-[var(--border)]">
-                <p className="text-xs font-bold text-[var(--fg)]">{format(new Date(task.dueDate), "MMM d, yyyy")}</p>
-              </div>
-            )}
-            {isCR && (
-              <div className="flex items-center -ml-1 gap-1">
-                <button 
-                  onClick={() => onEdit?.(task)}
-                  className="p-1 rounded-[6px] text-[var(--muted)] hover:text-[var(--fg)] hover:bg-[var(--sub)] transition-colors"
-                  title="Edit task"
-                >
-                  <Pencil className="w-3.5 h-3.5" />
-                </button>
-                <button 
-                  onClick={() => setShowDeleteConfirm(true)}
-                  className="p-1 rounded-[6px] text-[var(--muted)] hover:text-red-500 hover:bg-red-500/10 transition-colors"
-                  title="Delete task"
-                >
-                  <Trash2 className="w-3.5 h-3.5" />
-                </button>
-              </div>
-            )}
-          </div>
-          {task.dueTime && (
-            <p className="text-[11px] font-semibold text-[var(--muted)]">
-              {format(new Date(`2000-01-01T${task.dueTime}`), "h:mm a")}
-            </p>
-          )}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function EmptyState({ 
-  mascot, 
-  title, 
-  description, 
-  buttonText,
-  secondaryButtonText,
-  crStatus
-}: { 
-  mascot: React.ReactNode, 
-  title: string, 
-  description: string, 
-  buttonText: string,
-  secondaryButtonText?: string,
-  crStatus?: "none" | "pending" | "approved"
-}) {
-  const hidePrimaryButton = buttonText === "Get CR access" && crStatus === "approved";
-
-  return (
-    <div className="flex flex-col items-center text-center mt-6 p-8 border border-[var(--border)] rounded-[18px] bg-[var(--card)] shadow-xs">
-      <div className="mb-2 transform scale-75 sm:scale-90">
-        {mascot}
-      </div>
-      <h3 className="text-lg font-bold tracking-tight mb-1 text-[var(--fg)]">{title}</h3>
-      <p className="text-xs text-[var(--muted)] max-w-sm mb-5">
-        {description}
-      </p>
-      <div className="flex flex-col sm:flex-row items-center gap-2.5">
-        {!hidePrimaryButton && (
-          buttonText === "Get CR access" ? (
-            <CRAccessModal>
-              <button className="bg-primary text-primary-foreground hover:opacity-90 px-4 py-2 rounded-[8px] font-bold text-xs transition-colors shadow-xs">
-                {buttonText}
-              </button>
-            </CRAccessModal>
-          ) : (
-            <button className="bg-primary text-primary-foreground hover:opacity-90 px-4 py-2 rounded-[8px] font-bold text-xs transition-colors shadow-xs">
-              {buttonText}
-            </button>
-          )
-        )}
-        
-        {secondaryButtonText && (
-          secondaryButtonText === "Browse all notes" ? (
-            <Link
-              href="/handnotes"
-              className="bg-[var(--card)] border border-[var(--border)] text-[var(--fg)] hover:bg-[var(--sub)] px-4 py-2 rounded-[8px] font-bold text-xs transition-colors inline-block"
-            >
-              {secondaryButtonText}
-            </Link>
-          ) : (
-            <button className="bg-[var(--card)] border border-[var(--border)] text-[var(--fg)] hover:bg-[var(--sub)] px-4 py-2 rounded-[8px] font-bold text-xs transition-colors">
-              {secondaryButtonText}
-            </button>
-          )
-        )}
-      </div>
-    </div>
-  );
-}
-
-function FeatureCard({ icon: Icon, title }: { icon: any, title: string }) {
-  return (
-    <button className="flex flex-col items-center justify-center p-5 bg-[var(--card)] border border-[var(--border)] rounded-[18px] hover:border-[var(--fg)]/30 hover:bg-[var(--sub)]/30 transition-all gap-3 shadow-xs">
-      <div className="h-10 w-10 rounded-[12px] bg-[var(--sub)] border border-[var(--border)] flex items-center justify-center text-[var(--fg)]">
-        <Icon className="h-4 w-4" />
-      </div>
-      <span className="text-xs font-bold text-[var(--fg)]">{title}</span>
-    </button>
   );
 }
