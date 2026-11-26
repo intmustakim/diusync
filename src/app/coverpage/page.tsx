@@ -30,6 +30,7 @@ import { toast } from "sonner";
 import { SiteFooter } from "@/components/SiteFooter";
 import { useTeachers, useDepartments, useCourseMappings } from "@/lib/db";
 import coverPresets from "@/data/coverpage-presets.json";
+import courseCatalog from "@/lib/course-catalog.json";
 import {
   exportToPdf,
   exportToWord,
@@ -285,6 +286,18 @@ export default function CoverPageStudio() {
         }
       });
     }
+
+    // 3. Question Bank & Scanned Papers 1,120+ courses catalog
+    const catalog = courseCatalog as Record<string, string>;
+    Object.entries(catalog).forEach(([code, title]) => {
+      if (code && !code.includes(" ") && !seenCodes.has(code.toUpperCase())) {
+        seenCodes.add(code.toUpperCase());
+        list.push({
+          code,
+          name: title,
+        });
+      }
+    });
 
     return list;
   }, [fbCourseMappings, qbCourses, selectedDeptKey]);

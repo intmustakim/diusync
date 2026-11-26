@@ -4,6 +4,7 @@ import { X, Megaphone, ChevronDown, Check, Loader2, Lightbulb } from "lucide-rea
 import { db } from "@/lib/firebase";
 import { ref, push, set, update } from "firebase/database";
 import { useLiveVersionId, useClasses, useCourseMappings } from "@/lib/db";
+import { resolveCourseTitle } from "@/lib/course-catalog";
 
 interface Course {
   courseCode: string;
@@ -38,7 +39,7 @@ export function AnnouncementModal({ isOpen, onClose, department, batch, section,
       if (c.courseCode) {
         unique.set(c.courseCode, {
           courseCode: c.courseCode,
-          courseTitle: mappings[c.courseCode] || c.courseName || "Unknown Course Name",
+          courseTitle: resolveCourseTitle(c.courseCode, mappings, c.courseName),
           section: section || c.section,
           credits: 3,
         });

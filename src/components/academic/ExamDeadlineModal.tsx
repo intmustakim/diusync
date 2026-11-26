@@ -4,6 +4,7 @@ import { X, Calendar, Clock, ChevronDown, Check, Loader2, FileText, MonitorPlay,
 import { db } from "@/lib/firebase";
 import { ref, push, set, update } from "firebase/database";
 import { useLiveVersionId, useClasses, useCourseMappings } from "@/lib/db";
+import { resolveCourseTitle } from "@/lib/course-catalog";
 
 export type ExamDeadlineType = 
   | "QUIZ" 
@@ -87,7 +88,7 @@ export function ExamDeadlineModal({ isOpen, onClose, department, batch, section,
       if (c.courseCode) {
         unique.set(c.courseCode, {
           courseCode: c.courseCode,
-          courseTitle: mappings[c.courseCode] || c.courseName || "Unknown Course Name",
+          courseTitle: resolveCourseTitle(c.courseCode, mappings, c.courseName),
           section: section || c.section,
           credits: 3,
         });

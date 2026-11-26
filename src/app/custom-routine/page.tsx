@@ -10,6 +10,7 @@ import {
   useCourseMappings,
 } from "@/lib/db";
 import { formatDeptName, findDepartment } from "@/lib/departments";
+import { resolveCourseTitle } from "@/lib/course-catalog";
 import { ClassEntry, DayName, DAY_ORDER } from "@/lib/types";
 import {
   Columns3,
@@ -47,6 +48,20 @@ const COURSE_COLORS: Record<string, string> = {
   ACT: "#0891b2",
   ECO: "#db2777",
 };
+
+interface CourseGroup {
+  key: string;
+  courseCode: string;
+  courseName: string;
+  isLab: boolean;
+  color: string;
+  teacher: string;
+  rooms: string[];
+  days: string[];
+  slots: (ClassEntry & { inRoutine: boolean })[];
+  allInRoutine: boolean;
+  someInRoutine: boolean;
+}
 
 function getCourseColor(code?: string | null): string {
   if (!code) return "#2563eb";
@@ -177,42 +192,99 @@ export default function CustomRoutineBuilder() {
     section
   );
 
-  // Mapped and filtered classes
-  const filteredAvailableClasses = useMemo(() => {
-    const mapped = availableClasses.map((c) => ({
-      ...c,
-      dept: deptId,
-      batch: batch,
-      section: section,
-      courseName: mappings[c.courseCode || ""] || c.courseName || "Unknown Course",
-    }));
+  // Group available classes by unique course in this section to prevent duplicates
+  const courseGroups = useMemo(() => {
+    const map = new Map<string, CourseGroup>();
 
-    if (!searchQuery.trim()) return mapped;
+    availableClasses.forEach((raw) => {
+      const c = {
+        ...raw,
+        dept: deptId,
+        batch: batch,
+        section: section,
+        courseName: resolveCourseTitle(raw.courseCode, mappings, raw.courseName),
+      };
+
+      const rawCode = (c.courseCode || "").trim().toUpperCase() || "CLASS";
+      const title = c.courseName || rawCode;
+      const isLab = Boolean(
+        title.toLowerCase().includes("lab") ||
+        (c.room && c.room.toLowerCase().includes("lab")) ||
+        rawCode.endsWith("L")
+      );
+      // Group key unites multiple sessions of the same course in this section
+      const groupKey = `${rawCode}_${isLab ? "LAB" : "THEORY"}`;
+
+      const inRoutine = cart.some((x) => x.id === c.id);
+      const slotWithStatus = { ...c, inRoutine };
+
+      if (!map.has(groupKey)) {
+        map.set(groupKey, {
+          key: groupKey,
+          courseCode: c.courseCode || rawCode,
+          courseName: title,
+          isLab,
+          color: getCourseColor(c.courseCode),
+          teacher: c.teacher || c.teacherInitials || "",
+          rooms: c.room ? [c.room] : [],
+          days: [c.day],
+          slots: [slotWithStatus],
+          allInRoutine: inRoutine,
+          someInRoutine: inRoutine,
+        });
+      } else {
+        const g = map.get(groupKey)!;
+        g.slots.push(slotWithStatus);
+        if (c.room && !g.rooms.includes(c.room)) g.rooms.push(c.room);
+        if (c.day && !g.days.includes(c.day)) g.days.push(c.day);
+        if (!g.teacher && (c.teacher || c.teacherInitials)) {
+          g.teacher = c.teacher || c.teacherInitials || "";
+        }
+      }
+    });
+
+    map.forEach((g) => {
+      g.slots.sort(
+        (a, b) =>
+          DAY_ORDER.indexOf(a.day as DayName) - DAY_ORDER.indexOf(b.day as DayName) ||
+          timeToMinutes(a.startTime) - timeToMinutes(b.startTime)
+      );
+      g.allInRoutine = g.slots.length > 0 && g.slots.every((s) => s.inRoutine);
+      g.someInRoutine = g.slots.some((s) => s.inRoutine);
+    });
+
+    return Array.from(map.values());
+  }, [availableClasses, deptId, batch, section, mappings, cart]);
+
+  // Filtered course groups by search query
+  const filteredCourseGroups = useMemo(() => {
+    if (!searchQuery.trim()) return courseGroups;
     const lowerQ = searchQuery.toLowerCase().trim();
-    return mapped.filter(
-      (c) =>
-        c.courseName?.toLowerCase().includes(lowerQ) ||
-        c.courseCode?.toLowerCase().includes(lowerQ) ||
-        c.teacher?.toLowerCase().includes(lowerQ) ||
-        c.teacherInitials?.toLowerCase().includes(lowerQ) ||
-        c.room?.toLowerCase().includes(lowerQ)
+    return courseGroups.filter(
+      (g) =>
+        g.courseCode.toLowerCase().includes(lowerQ) ||
+        g.courseName.toLowerCase().includes(lowerQ) ||
+        g.teacher.toLowerCase().includes(lowerQ) ||
+        g.rooms.some((r) => r.toLowerCase().includes(lowerQ))
     );
-  }, [availableClasses, searchQuery, mappings, deptId, batch, section]);
+  }, [courseGroups, searchQuery]);
 
-  // Count available classes by day
+  // Count available unique courses by day
   const dayCounts = useMemo(() => {
     const counts: Record<string, number> = {};
-    filteredAvailableClasses.forEach((c) => {
-      counts[c.day] = (counts[c.day] || 0) + 1;
+    filteredCourseGroups.forEach((g) => {
+      g.days.forEach((day) => {
+        counts[day] = (counts[day] || 0) + 1;
+      });
     });
     return counts;
-  }, [filteredAvailableClasses]);
+  }, [filteredCourseGroups]);
 
-  // Displayed classes filtered by selected day
-  const displayedClasses = useMemo(() => {
-    if (selectedDay === "All") return filteredAvailableClasses;
-    return filteredAvailableClasses.filter((c) => c.day === selectedDay);
-  }, [filteredAvailableClasses, selectedDay]);
+  // Displayed course groups filtered by selected day
+  const displayedGroups = useMemo(() => {
+    if (selectedDay === "All") return filteredCourseGroups;
+    return filteredCourseGroups.filter((g) => g.days.includes(selectedDay));
+  }, [filteredCourseGroups, selectedDay]);
 
   // Clash detection in cart
   const { clashes, clashList } = useMemo(() => {
@@ -274,33 +346,58 @@ export default function CustomRoutineBuilder() {
     return Object.keys(groupedCart).filter((d) => groupedCart[d].length > 0).length;
   }, [groupedCart]);
 
-  const handleToggleClass = (cls: ClassEntry) => {
-    const exists = cart.some((c) => c.id === cls.id);
-    if (exists) {
-      setCart((prev) => prev.filter((c) => c.id !== cls.id));
+  const handleToggleCourse = (group: CourseGroup) => {
+    if (group.allInRoutine) {
+      // Remove all slots of this course from cart
+      const slotIds = new Set(group.slots.map((s) => s.id));
+      setCart((prev) => prev.filter((c) => !slotIds.has(c.id)));
       setSavedSuccess(false);
-      toast("Class removed from routine");
+      toast(`Removed ${group.courseCode} from your routine`);
     } else {
-      // Check if this class causes a new clash
-      const cStart = timeToMinutes(cls.startTime);
-      const cEnd = timeToMinutes(cls.endTime);
-      const clash = cart.find((existing) => {
-        if (existing.day !== cls.day) return false;
-        const eStart = timeToMinutes(existing.startTime);
-        const eEnd = timeToMinutes(existing.endTime);
-        return cStart < eEnd && eStart < cEnd;
-      });
-
-      setCart((prev) => [...prev, cls]);
+      // Add all slots of this course to cart
+      const existingIds = new Set(cart.map((c) => c.id));
+      const toAdd = group.slots.filter((s) => !existingIds.has(s.id));
+      setCart((prev) => [...prev, ...toAdd]);
       setSavedSuccess(false);
+
+      // Check for schedule clashes among the added slots
+      const newCart = [...cart, ...toAdd];
+      const clash = toAdd.find((slot) => {
+        const sStart = timeToMinutes(slot.startTime);
+        const sEnd = timeToMinutes(slot.endTime);
+        return newCart.some(
+          (existing) =>
+            existing.id !== slot.id &&
+            existing.day === slot.day &&
+            sStart < timeToMinutes(existing.endTime) &&
+            timeToMinutes(existing.startTime) < sEnd
+        );
+      });
 
       if (clash) {
         toast.warning(
-          `Heads up: this class overlaps with ${clash.courseCode || "another class"} on ${cls.day}`
+          `Schedule clash: ${group.courseCode} overlaps with another class on ${clash.day}`
         );
       } else {
-        toast.success(`Added ${cls.courseCode || "class"} to your routine`);
+        toast.success(
+          `Added ${group.courseCode} (${group.slots.length} ${
+            group.slots.length === 1 ? "class" : "classes"
+          }) to your routine`
+        );
       }
+    }
+  };
+
+  const handleToggleSlot = (slot: ClassEntry, courseCode: string) => {
+    const exists = cart.some((c) => c.id === slot.id);
+    if (exists) {
+      setCart((prev) => prev.filter((c) => c.id !== slot.id));
+      setSavedSuccess(false);
+      toast(`Removed ${courseCode} (${slot.day})`);
+    } else {
+      setCart((prev) => [...prev, slot]);
+      setSavedSuccess(false);
+      toast.success(`Added ${courseCode} (${slot.day})`);
     }
   };
 
@@ -485,7 +582,7 @@ export default function CustomRoutineBuilder() {
                 aria-pressed={selectedDay === "All"}
                 onClick={() => setSelectedDay("All")}
               >
-                All <em>{filteredAvailableClasses.length}</em>
+                All <em>{filteredCourseGroups.length}</em>
               </button>
               {DAY_ORDER.map((day) => {
                 const count = dayCounts[day] || 0;
@@ -502,63 +599,90 @@ export default function CustomRoutineBuilder() {
               })}
             </div>
 
-            {/* Classes List */}
+            {/* Courses List - Unified Course Cards (No Duplicates) */}
             <div className="cr-ls" id="ls">
               {classesLoading ? (
                 <div className="cr-em">
                   <b>Loading classes...</b>
                   <p>Fetching scheduled timetable from DIUSync</p>
                 </div>
-              ) : displayedClasses.length === 0 ? (
+              ) : displayedGroups.length === 0 ? (
                 <div className="cr-em">
                   <b>No classes found</b>
                   <p>Try picking another department, batch or section</p>
                 </div>
               ) : (
-                displayedClasses.map((cls) => {
-                  const inRoutine = cart.some((c) => c.id === cls.id);
-                  const courseColor = getCourseColor(cls.courseCode);
+                displayedGroups.map((group) => {
+                  const isCardIn = group.allInRoutine;
                   return (
                     <div
-                      key={cls.id}
-                      className={`cr-c ${inRoutine ? "in" : ""}`}
-                      style={{ "--k": courseColor } as React.CSSProperties}
+                      key={group.key}
+                      className={`cr-c ${isCardIn ? "in" : ""}`}
+                      style={{ "--k": group.color } as React.CSSProperties}
                     >
+                      {/* Schedule Slot Tags */}
                       <div className="cr-t">
-                        <span className="cr-dd">
-                          {cls.day.slice(0, 3).toUpperCase()}
-                        </span>
-                        <span className="cr-tm">
-                          <Clock className="i" />
-                          {cls.startTime} - {cls.endTime}
-                        </span>
+                        {group.slots.map((s) => {
+                          const isSlotActive = selectedDay === "All" || selectedDay === s.day;
+                          return (
+                            <span
+                              key={s.id}
+                              className={`cr-tm transition-opacity ${s.inRoutine ? "font-bold text-[var(--fg)]" : ""}`}
+                              style={{ opacity: isSlotActive ? 1 : 0.65, cursor: "pointer" }}
+                              title={`Click to ${s.inRoutine ? "remove" : "add"} only ${s.day} session`}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                handleToggleSlot(s, group.courseCode);
+                              }}
+                              role="button"
+                              tabIndex={0}
+                            >
+                              <span className={`cr-dd ${s.inRoutine ? "opacity-100" : "opacity-90"}`}>
+                                {s.day.slice(0, 3).toUpperCase()}
+                              </span>
+                              <Clock className="i" />
+                              {s.startTime} - {s.endTime}
+                              {s.room && ` · ${s.room}`}
+                            </span>
+                          );
+                        })}
                       </div>
-                      <h3>{cls.courseName || cls.courseCode || "Class"}</h3>
+
+                      {/* Official Course Name from Question Bank & Catalog */}
+                      <h3>{group.courseName}</h3>
+
+                      {/* Course Code & Meta Badges */}
                       <div className="cr-cd">
-                        <span className="cd">{cls.courseCode}</span>
-                        {cls.room && (
+                        <span className="cd">{group.courseCode}</span>
+                        {group.rooms.length > 0 && (
                           <span className="cr-ch">
                             <DoorClosed className="i" />
-                            {cls.room}
+                            {group.rooms.join(", ")}
                           </span>
                         )}
-                        {(cls.teacher || cls.teacherInitials) && (
+                        {group.teacher && (
                           <span className="cr-ch">
                             <GraduationCap className="i" />
-                            {cls.teacher || cls.teacherInitials}
+                            {group.teacher}
                           </span>
                         )}
-                        {(cls.courseName?.toLowerCase().includes("lab") || cls.room?.toLowerCase().includes("lab")) && (
-                          <span className="cr-un">LAB</span>
+                        {group.isLab && <span className="cr-un">LAB</span>}
+                        {group.slots.length > 1 && (
+                          <span className="cr-ch" style={{ fontSize: "12px", opacity: 0.85 }}>
+                            {group.slots.length} classes/wk
+                          </span>
                         )}
                       </div>
+
+                      {/* Add/Remove Entire Course Button */}
                       <button
                         type="button"
                         className="cr-ad"
-                        onClick={() => handleToggleClass(cls)}
-                        aria-label={inRoutine ? "Remove class" : "Add class"}
+                        onClick={() => handleToggleCourse(group)}
+                        aria-label={isCardIn ? `Remove ${group.courseCode}` : `Add ${group.courseCode}`}
+                        title={isCardIn ? `Remove ${group.courseCode} from routine` : `Add all ${group.slots.length} sessions to routine`}
                       >
-                        {inRoutine ? (
+                        {isCardIn ? (
                           <Check className="i" />
                         ) : (
                           <Plus className="i" />
