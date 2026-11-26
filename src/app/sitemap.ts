@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Top-tier Landing & Hubs
     { path: '', priority: 1.0, changeFrequency: 'daily' },
     { path: '/routine', priority: 0.95, changeFrequency: 'daily' },
+    { path: '/coverpage', priority: 0.95, changeFrequency: 'daily' },
     { path: '/questionbank', priority: 0.95, changeFrequency: 'daily' },
     { path: '/exams', priority: 0.95, changeFrequency: 'daily' },
     { path: '/my-routine', priority: 0.95, changeFrequency: 'daily' },

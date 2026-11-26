@@ -1,0 +1,522 @@
+/* ============================================================== */
+/* DIU Sync Cover Page Studio - Dedicated Scoped Styles */
+/* ============================================================== */
+
+.cp-container {
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 24px 16px 80px;
+}
+
+@media (min-width: 768px) {
+  .cp-container {
+    padding: 36px 24px 96px;
+  }
+}
+
+/* Header Banner */
+.cp-hero {
+  margin-bottom: 28px;
+}
+
+.cp-hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--mut);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+
+.cp-hero h1 {
+  font: 800 clamp(30px, 4.5vw, 44px) / 1.05 "Bricolage Grotesque", Geist, sans-serif;
+  letter-spacing: -0.04em;
+  color: var(--fg);
+}
+
+.cp-hero h1 mark {
+  background: var(--pri);
+  color: var(--onpri);
+  padding: 0.02em 0.2em;
+  border-radius: 6px;
+  display: inline-block;
+  transform: rotate(-1deg);
+}
+
+.cp-hero p {
+  color: var(--mut);
+  font-size: clamp(15px, 1.8vw, 17px);
+  margin-top: 8px;
+  max-width: 65ch;
+  line-height: 1.5;
+}
+
+/* Main Grid Layout */
+.cp-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .cp-grid {
+    grid-template-columns: 460px 1fr;
+    gap: 36px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .cp-grid {
+    grid-template-columns: 500px 1fr;
+  }
+}
+
+/* Form Panel */
+.cp-form-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.cp-card {
+  background: var(--card);
+  border: 1px solid var(--bd);
+  border-radius: 20px;
+  padding: 22px;
+  transition: border-color 0.15s;
+}
+
+.cp-card-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--fg);
+  margin-bottom: 16px;
+}
+
+.cp-card-title svg {
+  color: var(--mut);
+  width: 18px;
+  height: 18px;
+}
+
+/* Form Controls */
+.cp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.cp-field:last-child {
+  margin-bottom: 0;
+}
+
+.cp-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--mut);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cp-input, .cp-select {
+  width: 100%;
+  height: 48px;
+  padding: 0 14px;
+  border-radius: 14px;
+  background: var(--sub);
+  border: 2px solid transparent;
+  color: var(--fg);
+  font-size: 14.5px;
+  font-family: inherit;
+  font-weight: 500;
+  outline: none;
+  transition: border-color 0.12s;
+}
+
+.cp-input:focus, .cp-select:focus {
+  border-color: var(--fg);
+}
+
+.cp-input::placeholder {
+  color: var(--mut);
+}
+
+.cp-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+/* Quick Chips */
+.cp-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.cp-chip {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--sub);
+  border: 1px solid transparent;
+  color: var(--mut);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.12s;
+  white-space: nowrap;
+}
+
+.cp-chip:hover {
+  color: var(--fg);
+  border-color: var(--bd);
+}
+
+.cp-chip.active {
+  background: var(--pri);
+  color: var(--onpri);
+  border-color: var(--pri);
+}
+
+/* Preview Sticky Wrapper */
+.cp-preview-wrapper {
+  position: relative;
+}
+
+@media (min-width: 1024px) {
+  .cp-preview-wrapper {
+    position: sticky;
+    top: 84px;
+  }
+}
+
+/* Action Floating Toolbar */
+.cp-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 18px;
+  background: var(--card);
+  border: 1px solid var(--bd);
+  border-radius: 18px;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 20px -8px rgba(0, 0, 0, 0.08);
+}
+
+.cp-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 16px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.12s;
+  white-space: nowrap;
+}
+
+.cp-action-btn.primary {
+  background: var(--pri);
+  color: var(--onpri);
+  border: none;
+}
+
+.cp-action-btn.primary:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.cp-action-btn.secondary {
+  background: var(--sub);
+  color: var(--fg);
+  border: 1px solid transparent;
+}
+
+.cp-action-btn.secondary:hover {
+  border-color: var(--bd);
+}
+
+/* Paper Sheet Stage */
+.cp-paper-viewport {
+  width: 100%;
+  overflow-x: auto;
+  padding: 12px 0 24px;
+  display: flex;
+  justify-content: center;
+  background: color-mix(in srgb, var(--sub) 40%, transparent);
+  border-radius: 20px;
+}
+
+/* The A4 Paper Sheet (White Paper with 100% Times New Roman Standard) */
+.cp-paper-sheet {
+  width: 100%;
+  max-width: 794px; /* A4 width at 96 DPI */
+  min-height: 1123px; /* A4 height at 96 DPI */
+  background: #ffffff !important;
+  color: #000000 !important;
+  font-family: "Times New Roman", Times, serif !important;
+  padding: 44px 56px 40px;
+  box-sizing: border-box;
+  box-shadow: 0 14px 40px -10px rgba(0, 0, 0, 0.28), 0 0 0 1px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  text-align: left;
+}
+
+@media (max-width: 640px) {
+  .cp-paper-sheet {
+    padding: 24px 18px 24px;
+    min-height: auto;
+  }
+}
+
+/* Inside Paper Sheet Typography & Components */
+.cp-paper-logo {
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.cp-paper-logo img {
+  max-width: 250px;
+  height: auto;
+  margin: 0 auto;
+  display: block;
+}
+
+.cp-paper-title {
+  font-family: Calibri, "Segoe UI", Arial, sans-serif !important;
+  font-size: 26px !important;
+  font-weight: 400 !important;
+  text-align: center !important;
+  color: #000000 !important;
+  margin: 8px 0 12px !important;
+  line-height: 1.2 !important;
+}
+
+.cp-paper-assignment-meta {
+  text-align: center;
+  margin-bottom: 14px;
+  font-family: Calibri, Arial, sans-serif;
+}
+
+.cp-paper-assignment-no {
+  font-size: 15px;
+  font-weight: bold;
+  color: #000000;
+}
+
+.cp-paper-assignment-topic {
+  font-size: 14px;
+  font-weight: bold;
+  font-style: italic;
+  color: #222222;
+  margin-top: 2px;
+}
+
+/* Rubric Table in Sheet */
+.cp-rubric-table {
+  width: 100% !important;
+  border-collapse: collapse !important;
+  border: 1.5px solid #000000 !important;
+  table-layout: fixed !important;
+  font-family: "Times New Roman", Times, serif !important;
+  background-color: #ffffff !important;
+  margin-bottom: 16px;
+}
+
+.cp-rubric-table th,
+.cp-rubric-table td {
+  border: 1px solid #000000 !important;
+  color: #000000 !important;
+  padding: 3px 4px !important;
+  font-size: 10.5pt !important;
+}
+
+.cp-rubric-head {
+  font-family: Calibri, Arial, sans-serif !important;
+  font-size: 13pt !important;
+  font-weight: bold !important;
+  text-align: center !important;
+  padding: 5px 4px !important;
+}
+
+.cp-rubric-col-title {
+  font-size: 9.5pt !important;
+  font-weight: bold !important;
+  text-align: center !important;
+  line-height: 1.1 !important;
+}
+
+.cp-rubric-percent {
+  font-size: 9.5pt !important;
+  font-weight: bold !important;
+  text-align: center !important;
+}
+
+/* Student & Course Details in Sheet */
+.cp-details-section {
+  margin-top: auto;
+  font-family: "Times New Roman", Times, serif !important;
+  color: #000000 !important;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.cp-detail-line {
+  font-size: 13pt;
+  line-height: 1.35;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.cp-detail-label {
+  font-weight: bold;
+  color: #000000;
+  white-space: nowrap;
+}
+
+.cp-detail-val {
+  color: #000000;
+  font-weight: normal;
+  word-break: break-word;
+}
+
+.cp-detail-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+/* Group Members Table */
+.cp-group-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid #000000;
+  margin: 6px 0 10px;
+}
+
+.cp-group-table th,
+.cp-group-table td {
+  border: 1px solid #000000;
+  padding: 4px 8px;
+  font-size: 11pt;
+  color: #000000;
+}
+
+.cp-group-table th {
+  background: #f1f5f9;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* Mobile Edit/Preview View Switcher */
+.cp-mobile-tabs {
+  display: flex;
+  gap: 6px;
+  padding: 4px;
+  background: var(--sub);
+  border-radius: 14px;
+  margin-bottom: 20px;
+}
+
+@media (min-width: 1024px) {
+  .cp-mobile-tabs {
+    display: none;
+  }
+}
+
+.cp-mobile-tab-btn {
+  flex: 1;
+  height: 40px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--mut);
+  background: transparent;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.12s;
+}
+
+.cp-mobile-tab-btn.active {
+  background: var(--card);
+  color: var(--fg);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* ============================================================== */
+/* PRINT MEDIA QUERY (100% Dedicated to A4 Paper Print) */
+/* ============================================================== */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  body, html {
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Hide entire page shell and app chrome */
+  header, footer, nav, .cp-form-panel, .cp-toolbar, .cp-hero, .cp-mobile-tabs, .no-print, [role="dialog"], #site-announcement {
+    display: none !important;
+    visibility: hidden !important;
+  }
+
+  .cp-container {
+    padding: 0 !important;
+    max-width: none !important;
+    margin: 0 !important;
+  }
+
+  .cp-grid {
+    display: block !important;
+  }
+
+  .cp-paper-viewport {
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .cp-paper-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    width: 210mm !important;
+    height: 297mm !important;
+    min-height: 297mm !important;
+    max-width: 210mm !important;
+    padding: 18mm 20mm 16mm !important;
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    margin: 0 !important;
+    page-break-after: avoid !important;
+    page-break-inside: avoid !important;
+  }
+}

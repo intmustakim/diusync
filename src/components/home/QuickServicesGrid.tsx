@@ -4,6 +4,8 @@ import { useEffect, useRef, type CSSProperties } from "react";
 import Link from "next/link";
 import {
   FileText,
+  FileCheck2,
+  HelpCircle,
   Bus,
   GraduationCap,
   Calculator,
@@ -32,6 +34,24 @@ const SERVICE_CARDS: ServiceCard[] = [
     description:
       "Study materials, lecture slides, lab reports and notes shared by DIU students.",
     tags: ["Class notes", "PDF & docs", "All departments"],
+  },
+  {
+    href: "/coverpage",
+    color: "#6366f1",
+    icon: FileCheck2,
+    title: "Cover page studio",
+    description:
+      "Generate official DIU assignment and lab report cover pages with 1-click Docx, PDF & Print.",
+    tags: ["Assignment & Lab", "DOCX & PDF", "Faculty auto-fill"],
+  },
+  {
+    href: "/questionbank",
+    color: "#0891b2",
+    icon: HelpCircle,
+    title: "Question bank",
+    description:
+      "Access previous semester midterm and final exam question papers across all departments.",
+    tags: ["Mid & Final", "Past papers", "All semesters"],
   },
   {
     href: "/transport",

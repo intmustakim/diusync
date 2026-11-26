@@ -18,6 +18,7 @@ const MENU_GROUPS: MenuGroup[] = [
       { label: "Class routine", href: "/batches" },
       { label: "Question bank", href: "/questionbank" },
       { label: "Exam routine", href: "/exams" },
+      { label: "Cover page studio", href: "/coverpage" },
       { label: "Faculty directory", href: "/faculty" },
       { label: "Empty classrooms", href: "/empty-rooms" },
       { label: "Custom routine maker", href: "/custom-routine" },

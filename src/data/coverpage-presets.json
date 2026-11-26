@@ -1,0 +1,5066 @@
+{
+  "departments": [
+    {
+      "key": "swe",
+      "name": "Department of Software Engineering (SWE)",
+      "shortName": "Software Engineering",
+      "faculty": "Faculty of Science and Information Technology",
+      "facultyShort": "FSIT",
+      "aliases": [
+        "SWE",
+        "Software Engineering",
+        "SE",
+        "Cyber Security",
+        "Data Science",
+        "Software"
+      ],
+      "isFeatured": true
+    },
+    {
+      "key": "cse",
+      "name": "Department of Computer Science and Engineering (CSE)",
+      "shortName": "Computer Science and Engineering",
+      "faculty": "Faculty of Science and Information Technology",
+      "facultyShort": "FSIT",
+      "aliases": [
+        "CSE",
+        "Computer Science",
+        "Computer Engineering",
+        "AI",
+        "Computing"
+      ],
+      "isFeatured": true
+    },
+    {
+      "key": "cis",
+      "name": "Department of Computing and Information System (CIS)",
+      "shortName": "Computing and Information System",
+      "faculty": "Faculty of Science and Information Technology",
+      "facultyShort": "FSIT",
+      "aliases": [
+        "CIS",
+        "Computing",
+        "Information System"
+      ],
+      "isFeatured": true
+    },
+    {
+      "key": "itm",
+      "name": "Department of Information Technology & Management (ITM)",
+      "shortName": "Information Technology & Management",
+      "faculty": "Faculty of Science and Information Technology",
+      "facultyShort": "FSIT",
+      "aliases": [
+        "ITM",
+        "Information Technology",
+        "IT"
+      ]
+    },
+    {
+      "key": "ice",
+      "name": "Department of Information and Communication Engineering (ICE)",
+      "shortName": "Information and Communication Engineering",
+      "faculty": "Faculty of Science and Information Technology",
+      "facultyShort": "FSIT",
+      "aliases": [
+        "ICE",
+        "Communication Engineering",
+        "Telecom"
+      ]
+    },
+    {
+      "key": "mct",
+      "name": "Department of Multimedia & Creative Technology (MCT)",
+      "shortName": "Multimedia & Creative Technology",
+      "faculty": "Faculty of Science and Information Technology",
+      "facultyShort": "FSIT",
+      "aliases": [
+        "MCT",
+        "Multimedia",
+        "Creative Technology",
+        "Animation",
+        "VFX",
+        "AR/VR",
+        "UI/UX"
+      ]
+    },
+    {
+      "key": "esdm",
+      "name": "Department of Environmental Science and Disaster Management (ESDM)",
+      "shortName": "Environmental Science and Disaster Management",
+      "faculty": "Faculty of Science and Information Technology",
+      "facultyShort": "FSIT",
+      "aliases": [
+        "ESDM",
+        "Environmental Science",
+        "Disaster Management",
+        "Environment"
+      ]
+    },
+    {
+      "key": "pess",
+      "name": "Department of Physical Education & Sports Science (PESS)",
+      "shortName": "Physical Education & Sports Science",
+      "faculty": "Faculty of Science and Information Technology",
+      "facultyShort": "FSIT",
+      "aliases": [
+        "PESS",
+        "Physical Education",
+        "Sports Science",
+        "Sports"
+      ]
+    },
+    {
+      "key": "ged",
+      "name": "Department of General Educational Development (GED)",
+      "shortName": "General Educational Development",
+      "faculty": "Faculty of Science and Information Technology",
+      "facultyShort": "FSIT",
+      "aliases": [
+        "GED",
+        "General Education"
+      ]
+    },
+    {
+      "key": "eee",
+      "name": "Department of Electrical and Electronic Engineering (EEE)",
+      "shortName": "Electrical and Electronic Engineering",
+      "faculty": "Faculty of Engineering",
+      "facultyShort": "FE",
+      "aliases": [
+        "EEE",
+        "Electrical Engineering",
+        "Electronic Engineering",
+        "Electrical"
+      ],
+      "isFeatured": true
+    },
+    {
+      "key": "ce",
+      "name": "Department of Civil Engineering (CE)",
+      "shortName": "Civil Engineering",
+      "faculty": "Faculty of Engineering",
+      "facultyShort": "FE",
+      "aliases": [
+        "CE",
+        "Civil Engineering",
+        "Civil",
+        "Structural Engineering"
+      ],
+      "isFeatured": true
+    },
+    {
+      "key": "te",
+      "name": "Department of Textile Engineering (TE)",
+      "shortName": "Textile Engineering",
+      "faculty": "Faculty of Engineering",
+      "facultyShort": "FE",
+      "aliases": [
+        "TE",
+        "Textile Engineering",
+        "Textile",
+        "Apparel"
+      ],
+      "isFeatured": true
+    },
+    {
+      "key": "architecture",
+      "name": "Department of Architecture",
+      "shortName": "Architecture",
+      "faculty": "Faculty of Engineering",
+      "facultyShort": "FE",
+      "aliases": [
+        "Architecture",
+        "Arch",
+        "B.Arch"
+      ]
+    },
+    {
+      "key": "rme",
+      "name": "Department of Robotics and Mechatronics Engineering (RME)",
+      "shortName": "Robotics and Mechatronics Engineering",
+      "faculty": "Faculty of Engineering",
+      "facultyShort": "FE",
+      "aliases": [
+        "RME",
+        "Robotics",
+        "Mechatronics"
+      ]
+    },
+    {
+      "key": "bba",
+      "name": "Department of Business Administration (BBA)",
+      "shortName": "Business Administration",
+      "faculty": "Faculty of Business and Entrepreneurship",
+      "facultyShort": "FBE",
+      "aliases": [
+        "BBA",
+        "MBA",
+        "Business Administration",
+        "Business",
+        "Management"
+      ],
+      "isFeatured": true
+    },
+    {
+      "key": "de",
+      "name": "Department of Innovation & Entrepreneurship (DIE)",
+      "shortName": "Innovation & Entrepreneurship",
+      "faculty": "Faculty of Business and Entrepreneurship",
+      "facultyShort": "FBE",
+      "aliases": [
+        "DIE",
+        "DE",
+        "Innovation",
+        "Entrepreneurship",
+        "Startup"
+      ]
+    },
+    {
+      "key": "bre",
+      "name": "Department of Real Estate (BRE)",
+      "shortName": "Real Estate",
+      "faculty": "Faculty of Business and Entrepreneurship",
+      "facultyShort": "FBE",
+      "aliases": [
+        "BRE",
+        "Real Estate",
+        "Property"
+      ]
+    },
+    {
+      "key": "thm",
+      "name": "Department of Tourism & Hospitality Management (THM)",
+      "shortName": "Tourism & Hospitality Management",
+      "faculty": "Faculty of Business and Entrepreneurship",
+      "facultyShort": "FBE",
+      "aliases": [
+        "THM",
+        "Tourism",
+        "Hospitality Management",
+        "Hotel Management"
+      ]
+    },
+    {
+      "key": "accounting",
+      "name": "Department of Accounting",
+      "shortName": "Accounting",
+      "faculty": "Faculty of Business and Entrepreneurship",
+      "facultyShort": "FBE",
+      "aliases": [
+        "Accounting",
+        "AIS",
+        "Accountancy"
+      ]
+    },
+    {
+      "key": "finance",
+      "name": "Department of Finance & Banking",
+      "shortName": "Finance & Banking",
+      "faculty": "Faculty of Business and Entrepreneurship",
+      "facultyShort": "FBE",
+      "aliases": [
+        "Finance",
+        "Banking",
+        "Fin"
+      ]
+    },
+    {
+      "key": "mgt",
+      "name": "Department of Management",
+      "shortName": "Management",
+      "faculty": "Faculty of Business and Entrepreneurship",
+      "facultyShort": "FBE",
+      "aliases": [
+        "Management",
+        "MGT"
+      ]
+    },
+    {
+      "key": "mkt",
+      "name": "Department of Marketing",
+      "shortName": "Marketing",
+      "faculty": "Faculty of Business and Entrepreneurship",
+      "facultyShort": "FBE",
+      "aliases": [
+        "Marketing",
+        "MKT"
+      ]
+    },
+    {
+      "key": "pharmacy",
+      "name": "Department of Pharmacy",
+      "shortName": "Pharmacy",
+      "faculty": "Faculty of Health and Life Sciences",
+      "facultyShort": "FHLS",
+      "aliases": [
+        "Pharmacy",
+        "B.Pharm",
+        "M.Pharm",
+        "Pharm"
+      ],
+      "isFeatured": true
+    },
+    {
+      "key": "ph",
+      "name": "Department of Public Health",
+      "shortName": "Public Health",
+      "faculty": "Faculty of Health and Life Sciences",
+      "facultyShort": "FHLS",
+      "aliases": [
+        "Public Health",
+        "PH",
+        "MPH"
+      ]
+    },
+    {
+      "key": "nfe",
+      "name": "Department of Nutrition and Food Engineering (NFE)",
+      "shortName": "Nutrition and Food Engineering",
+      "faculty": "Faculty of Health and Life Sciences",
+      "facultyShort": "FHLS",
+      "aliases": [
+        "NFE",
+        "Nutrition",
+        "Food Engineering",
+        "Food Science"
+      ]
+    },
+    {
+      "key": "geb",
+      "name": "Department of Genetic Engineering and Biotechnology (GEB)",
+      "shortName": "Genetic Engineering and Biotechnology",
+      "faculty": "Faculty of Health and Life Sciences",
+      "facultyShort": "FHLS",
+      "aliases": [
+        "GEB",
+        "Genetic Engineering",
+        "Biotechnology",
+        "Genetics"
+      ]
+    },
+    {
+      "key": "ags",
+      "name": "Department of Agricultural Science",
+      "shortName": "Agricultural Science",
+      "faculty": "Faculty of Agriculture Sciences",
+      "facultyShort": "FAS",
+      "aliases": [
+        "AGS",
+        "Agriculture",
+        "Agricultural Science",
+        "Agronomy"
+      ]
+    },
+    {
+      "key": "fisheries",
+      "name": "Department of Fisheries",
+      "shortName": "Fisheries",
+      "faculty": "Faculty of Health and Life Sciences",
+      "facultyShort": "FHLS",
+      "aliases": [
+        "Fisheries",
+        "Aquaculture",
+        "Fish"
+      ]
+    },
+    {
+      "key": "english",
+      "name": "Department of English",
+      "shortName": "English",
+      "faculty": "Faculty of Humanities and Social Sciences",
+      "facultyShort": "FHSS",
+      "aliases": [
+        "English",
+        "ENG",
+        "Literature",
+        "Linguistics"
+      ],
+      "isFeatured": true
+    },
+    {
+      "key": "law",
+      "name": "Department of Law",
+      "shortName": "Law",
+      "faculty": "Faculty of Humanities and Social Sciences",
+      "facultyShort": "FHSS",
+      "aliases": [
+        "Law",
+        "LLB",
+        "LLM",
+        "Legal Studies"
+      ],
+      "isFeatured": true
+    },
+    {
+      "key": "jmc",
+      "name": "Department of Journalism, Media and Communication (JMC)",
+      "shortName": "Journalism, Media and Communication",
+      "faculty": "Faculty of Humanities and Social Sciences",
+      "facultyShort": "FHSS",
+      "aliases": [
+        "JMC",
+        "Journalism",
+        "Media",
+        "Communication",
+        "Mass Communication"
+      ]
+    },
+    {
+      "key": "ds",
+      "name": "Department of Development Studies",
+      "shortName": "Development Studies",
+      "faculty": "Faculty of Humanities and Social Sciences",
+      "facultyShort": "FHSS",
+      "aliases": [
+        "DS",
+        "Development Studies"
+      ]
+    },
+    {
+      "key": "islm",
+      "name": "Department of Information Science and Library Management (ISLM)",
+      "shortName": "Information Science and Library Management",
+      "faculty": "Faculty of Humanities and Social Sciences",
+      "facultyShort": "FHSS",
+      "aliases": [
+        "ISLM",
+        "Library Management",
+        "Information Science",
+        "Library"
+      ]
+    },
+    {
+      "key": "fgs",
+      "name": "Faculty of Graduate Studies",
+      "shortName": "Graduate Studies",
+      "faculty": "Faculty of Graduate Studies",
+      "facultyShort": "FGS",
+      "aliases": [
+        "FGS",
+        "Graduate Studies",
+        "Postgraduate",
+        "M.Sc",
+        "Ph.D",
+        "Masters"
+      ]
+    }
+  ],
+  "faculty": {
+    "swe": {
+      "name": "Department of Software Engineering (SWE)",
+      "faculty": [
+        {
+          "name": "Professor Dr. Md. Fokhray Hossain",
+          "designation": "Dean & Professor"
+        },
+        {
+          "name": "Dr. Fernaz Narin Nur",
+          "designation": "Associate Dean & Professor"
+        },
+        {
+          "name": "Dr. Imran Mahmud",
+          "designation": "Professor & Head"
+        },
+        {
+          "name": "Prof. Dr. A. H. M. Saifullah Sadi",
+          "designation": "Professor & Director, M.Sc in Cyber Security"
+        },
+        {
+          "name": "Prof. Dr. Ismail Rakip Karas",
+          "designation": "Visiting Faculty"
+        },
+        {
+          "name": "Mr. Palash Ahmed",
+          "designation": "Practicing Industry-Academician"
+        },
+        {
+          "name": "Prof. Dr. Mohammad Mobarak Hossain",
+          "designation": "Professor"
+        },
+        {
+          "name": "Mr. S A M Matiur Rahman",
+          "designation": "Associate Professor"
+        },
+        {
+          "name": "Kaushik Sarker",
+          "designation": "Associate Professor"
+        },
+        {
+          "name": "Mr. A.H.M Shahariar Parvez",
+          "designation": "Associate Professor"
+        },
+        {
+          "name": "Dr. Rubaiyat Islam",
+          "designation": "Associate Professor"
+        },
+        {
+          "name": "Dr. S M Hasan Mahmud",
+          "designation": "Associate Professor"
+        },
+        {
+          "name": "Dr. Md. Abdul Kader",
+          "designation": "Associate Professor"
+        },
+        {
+          "name": "Dr. kamrul Islam Shahin",
+          "designation": "Associate Professor"
+        },
+        {
+          "name": "Dr. Md. Fazla Elahe",
+          "designation": "Associate Professor and Associate Head"
+        },
+        {
+          "name": "Mr. Md. Khaled Sohel",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Dr. Shahina Haque",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Mr. Md Fahad Bin Zamal",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Mr. Md. Anwar Hossen",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Afsana Begum",
+          "designation": "Assistant Professor & Coordinator M.Sc"
+        },
+        {
+          "name": "Ms. Farzana Sadia",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Mr. Md. Shohel Arman",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Ms. Tapushe Rabaya Toma",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Mr. Nuruzzaman Faruqui",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Dr. Marzia Ahmed",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Md. Hafizul Imran",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Ms. Nadira Islam",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Mr. Md. Selim Reza",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Dr. Shabnom Mustary",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Dr. Mohammad Kamal Hossain Foraji",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Ms. Ayesha Siddika",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Mr. Uttam Kumar Dey",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Dr. Mohammad Sultan Mahmud",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Dr. Md. Shafikul Islam",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Md. Ashek -Al- Aziz",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Ms. Jinat Ara",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Ms. Raihana Zannat",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Mr. Sheikh Shah Mohammad Motiur Rahman",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Mr. Khalid Been Badruzzaman Biplob",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Ms. Fatama Binta Rafiq",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Mr. Sk. Fazlee Rabby",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Mr. Mahbubul Alam",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Mr. Md Rajib Mia",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Mr. Musabbir Hasan Sammak",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Mr. Md. Suhag Ali",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Ms. Ishrat Sultana",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Mr. Kazi Rifat Ahmed",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Md. Fahad Hossain",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Ms. Rakhi Moni Saha",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Dr. Saiful Islam",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Mr. Debasis Kumar",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Most. Munira Tabassum Mou",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Md. Mahedi Hassan",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Ms. Khadijatul Kobra",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Rubaida Easmin",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Muhammad Younus",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Rayhanul Islam Rumel",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Prianka Mandal",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Khandker M. Qaiduzzaman",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Shariful Islam",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Shah Fahad Hossain",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Md. Julkar Nayeen Mahi",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Md. Kaimujjaman",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Raiyan Janik Monir",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Aditi Dhali",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Biraj Saha Aronya",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Maliha Binte Mukhles",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Md. Mazbaur Rashid",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Adiba Masud",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Masrufa Tasnim",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Md. Abdul Hye Zebon",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Suprove Chandra Sarkar",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Md. Mozammelul Haque",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Ashrafia Esha",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. K. M. Shahriar Islam",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Bibhas Roy Chowdhury Piyas",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Rantu Das",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Nusrat Jahan",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Rifa Tasfia",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Md. Ashikur Rahman",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Fazla Rabby Raihan",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Syeda Sumaia Sultana",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Shahrin Islam",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Jafrin Iqbal Chowdhury",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Maliha Bushra Hoque",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Fatama Jannat Tisha",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Partho Chanda",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Aqib Khan",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Izaz Ahmmed Tuhin",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Khalid Masum",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Ahnaf Mubashshir Mobin",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Quazi Fariha Fairooz",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Mohseu Minhaj Niloy",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Shazzad Hossain",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Dr. Mohammed Nadir Bin Ali",
+          "designation": "Associate Professor"
+        },
+        {
+          "name": "Mr. Tanvir Hasan Zoha",
+          "designation": "Associate Professor"
+        },
+        {
+          "name": "Dr. Md. Kamrul Hossain",
+          "designation": "Associate Professor"
+        },
+        {
+          "name": "Dr. Md. Milan Khan",
+          "designation": "Associate Professor"
+        },
+        {
+          "name": "Dr. Nusrat Jahan",
+          "designation": "Associate Professor"
+        },
+        {
+          "name": "Dr. Ehteshamul Haque",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Dr. Md. Mahbubur Rahman",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Mr. Jul Jalal Al-Mamur Sayor",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Syed Shams Islam",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Mahbubur Rahman",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Nasim Mahmud Likhon",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Sheikh Tonmoy",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Fayazunnesa Chowdhury",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Rashidul Hasan Hridoy",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Tahmina Meem",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Md. Sakib Ali Mazumder",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Md. Shahriar Parvez",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Arif Faisal",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Md. Jaodun Muntasir",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Faruk Ahmed",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Rubaiya Razin Bushra",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Aklema Akter Shorna",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Dipta Dipayan Kar",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Muskaan Ahmed",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Ahnaf Mubashhsir",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Humira Bentay Mahmud",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. S.M Saidur Rahman",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Tahmid Bin Haque",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Himika Tasnim",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Sadia Sultana",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Syed Samin Sadaf",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Md. Rashedul Alam",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Rahat uddin Azad",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Samiul Islam Mugdho",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Fatema Tuz Johora",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Nishat Sadaf Lira",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Fardowsi Rahman",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Md. Mahabul Alom Santo",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Kridita Ray",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Shaswata Bhattacharya",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Fahad Mahmud",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Dewan Ahnaf Tazwar",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Khandoker Nosiba Arifin",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Md. Imtiaj Hossain",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Akash Mollah Santo",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Md. Tashrif Bin Noor",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Md. Shahriar Islam",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Sumona Afroz",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Joya Chakraborty",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Jeba Raisa",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Zarin Tusnim",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Md Syeedul Islam",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Naomi Afrin Jalil",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Salmoon Shefath Tisha",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Md Fahmid-Ul-Alam Juboraj",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Wasema Nooren Islam",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Farah Ulfat Athoi",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Mobassira Islam Shanta",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Rajib Kumar Halder",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Md Minhazul Isalm Royel",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Sayone Dey",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Pranto Saha",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Muskan Ahmed",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Maria Afrin Bindu",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Tahsin Tasnim",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Afrin Jahan Eva",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Zannatun Nayem Vasha",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Fahim Faisal",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Nurun Nabi",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mosammat Tasnia Hoq",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Md. Sagar Hossen",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Md. Saimim Islam Khan Hamim",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Farhan Tanvir",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Tasnim Rahman",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Rony Hossain",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Muiz Shahrear",
+          "designation": "Lecturer"
+        }
+      ]
+    },
+    "cse": {
+      "name": "Department of Computer Science and Engineering (CSE)",
+      "faculty": [
+        {
+          "name": "Professor Dr. Md. Fokhray Hossain",
+          "designation": "Dean & Professor"
+        },
+        {
+          "name": "Dr. Fernaz Narin Nur",
+          "designation": "Associate Dean & Professor"
+        },
+        {
+          "name": "Professor Dr. Sheak Rashed Haider Noori",
+          "designation": "Professor & Head"
+        },
+        {
+          "name": "Dr. Bibhuti Roy",
+          "designation": "Visiting Professor"
+        },
+        {
+          "name": "Dr. Neil Perez Balba",
+          "designation": "Visiting Professor"
+        },
+        {
+          "name": "Dr. S.R.Subramanya",
+          "designation": "Visiting Professor"
+        },
+        {
+          "name": "Dr. Ruslan Isaev",
+          "designation": "Visiting Professor"
+        },
+        {
+          "name": "Dr. Zhyldyzbek Zhakshylykov",
+          "designation": "Visiting Professor"
+        },
+        {
+          "name": "Professor Dr. Mohammad Ali Moni",
+          "designation": "Visiting Professor"
+        },
+        {
+          "name": "Professor Dr. M. Lutfar Rahman",
+          "designation": "Emeritus Professor"
+        },
+        {
+          "name": "Dr. Jamal Uddin",
+          "designation": "Advisor"
+        },
+        {
+          "name": "Prof. Dr. Bimal Chandra Das",
+          "designation": "Professor"
+        },
+        {
+          "name": "Professor Md. Monzur Morshed, PhD",
+          "designation": "Professor"
+        },
+        {
+          "name": "Professor Dr. Md. Adnan Kiber",
+          "designation": "Professor & Advisor"
+        },
+        {
+          "name": "Dr. S. M. Aminul Haque",
+          "designation": "Professor & Associate Head"
+        },
+        {
+          "name": "Dr. Md. Kamrul Hossain",
+          "designation": "Associate Professor"
+        },
+        {
+          "name": "Dr. Md Zahid Hasan",
+          "designation": "Associate Professor"
+        },
+        {
+          "name": "Ms. Nazmun Nessa Moon",
+          "designation": "Associate Professor"
+        },
+        {
+          "name": "Dr. Fizar Ahmed",
+          "designation": "Associate Professor"
+        },
+        {
+          "name": "Mr. Narayan Ranjan Chakraborty",
+          "designation": "Associate Professor and Associate Head"
+        },
+        {
+          "name": "Dr. Naznin Sultana",
+          "designation": "Associate Professor"
+        },
+        {
+          "name": "Dr. Arif Mahmud",
+          "designation": "Associate Professor"
+        },
+        {
+          "name": "Dr. Abdus Sattar",
+          "designation": "Associate Professor and Associate Head"
+        },
+        {
+          "name": "Dr. Md. Ali Hossain",
+          "designation": "Associate Professor"
+        },
+        {
+          "name": "Mr. Anuz Kumar Chakrabarty",
+          "designation": "Associate Professor"
+        },
+        {
+          "name": "Dr. Mohammad Nuruzzaman Bhuiyan",
+          "designation": "Associate Professor"
+        },
+        {
+          "name": "Dr. Md. Akhtaruzzaman",
+          "designation": "Associate Professor"
+        },
+        {
+          "name": "Dr. Masud Rana Rashel",
+          "designation": "Associate Professor"
+        },
+        {
+          "name": "Mr. Mohammad Salek Parvez",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Mr. Anisur Rahman",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Ms. Fariha Tasmin Jaigirdar",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Ms. Masuma Parvin",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Ms. Shirin Sultana",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Ms. Rifat Ara Shams",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Mr. Md. Sadekur Rahman",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Ms. Protima Dash.",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Mr. Mohammad Abdul Halim",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Ms. Fatema Tuz - Zohora",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Mr. Fahad Faisal",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Mr. Shah Md Tanvir Siddiquee",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Ms. Most. Hasna Hena",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Mr. Md. Reduanul Haque",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Mr. Raja Tariqul Hasan Tusher",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Mr. Aniruddha Rakshit",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Mr. Md. Jueal Mia",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Dr. Md. Abbas Ali Khan",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Ms. Samia Nawshin",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Ms. Tania Khatun",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Mr. Md. Sazzadur Ahamed",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Mr. Saiful Islam",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Ms. Taslima Ferdaus Shuva",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Ms. Amatul Bushra Akhi",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Mr. Mohammad Monirul Islam",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Ms. Fatema Tuj Johora",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Mr. Amit Chakraborty",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Mr. Dewan Mamun Raza",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Dr. Md Alamgir Kabir",
+          "designation": "Assistant Professor & Coordinator, MIS"
+        },
+        {
+          "name": "Mr. Mushfiqur Rahman",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Mr. Mohammad Jahangir Alam",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Mr. Shahadat Hossain",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Ms. Sharmin Akter",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Md Masum Billah",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Ms. Sharun Akter Khushbu",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Mr. Amir Sohel",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Mr. Md Assaduzzaman",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Mr. Mayen Uddin Mojumdar",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Ms. Fahiba Farhin",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Mr. Md. Hasanuzzaman Dipu",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Mr. Ala Fahad Aburumman",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Dr. Md. Mosfiqur Rahman",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Mr. Md. Rasedul Islam",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Ms. Sakia Shabnam Kader",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Ms. Shayla Sharmin",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Mr. Md. Safiqul Islam",
+          "designation": "Senior Lecturer"
+        },
+        {
+          "name": "Mr. Mohammed Arif Mazumder",
+          "designation": "Senior Lecturer"
+        },
+        {
+          "name": "Mr. Md. Sarwar Morshedul Haque",
+          "designation": "Senior Lecturer"
+        },
+        {
+          "name": "Mr. Md. Mahmudul Hasan",
+          "designation": "Senior Lecturer"
+        },
+        {
+          "name": "Mr. Mohammad Jabed Morshed Chowdhury",
+          "designation": "Senior Lecturer"
+        },
+        {
+          "name": "Mr. A. B. M .Moniruzzaman",
+          "designation": "Senior Lecturer"
+        },
+        {
+          "name": "Mr. Abdullah Al-Mamun",
+          "designation": "Senior Lecturer"
+        },
+        {
+          "name": "Mr. Seraj Al Mahmud Mostafa",
+          "designation": "Senior Lecturer"
+        },
+        {
+          "name": "Mr. Shaon Bhatta Shuvo",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Ms. Nusrat Jahan",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Mr. Ahmed Al Marouf",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Mr. Md. Azizul Hakim",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Mr. Md. Mahfujur Rahman",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Ms. Zakia Zaman",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Mst. Eshita Khatun",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Mst. Sharmin Akter",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Mr. Md. Sanzidul Islam",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Ms. Tapasy Rabeya",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Ms. Aliza Ahmed Khan",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Ms. Zerin Nasrin Tumpa",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Ms. Zakia Sultana",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Ms. Lamia Rukhsara",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Ms. Johora Akter Polin",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Mr. Afjal Hossan Sarower",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Mr. Md. Firoz Hasan",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Ms. Israt Jahan",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Ms. Nishat Sultana",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Engr. Mosharraf Hossain Khan",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Mr. Muhammed Masum Bakaul",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Mr. Shamim Hossain",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Mr. Md. Shah Jalal",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Mr. Md Umaid Hasan",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Ms. Tanzina Afroz Rimi",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Mr. Abdullah Al Mamun",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Ms. Syada Tasmia Alvi",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Ms. Umme Ayman",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Mr. Md. Mizanur Rahman",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Mr. Rahmatul Kabir Rasel Sarker",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Engr. Golam Rabbany",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Mr. Mahimul Islam Nadim",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Md. Shihab Uddin",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Mr. Muha. Humayet Islam",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Ms. Saida Mahamuda Rahman",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Mr. Md Ashik-E-Elahe",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Mr. Anup Kumar Modak",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Ms. Zannatul Mawa Koli",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Mr. Tanvirul islam",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Ms. Fariha Jahan",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Mr. Md. Shahriar Shakil",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Mr. Md. Jakaria Zobair",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Mr. Mizanur Rahman",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Mr. Syed Ashiqur Rahman",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Rashida Hasan",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Shariful Islam",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Md. Sowgat Ibne Mahmud",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Mohammad Habibur Rahaman",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Mohammad Tafiqur Rahman",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Israt Ferdous",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Tasmia Tasrin",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Masud Rabbani",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Mustakim Al Helal",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Nasrin Akter",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Farhana Irin",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Md. Al Maruf",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Amena Khatun",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Tansin Jahan",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Shoeb Mohammad Shahriar",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Moumita Tabassum",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Nasir Uddin Eisty",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Nadira Anjum Nipa",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Sadat Shahriar",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Md. Nazmul Hoq",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Rabeya Akhter",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Muhammad Muhaiminul Islam",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Tasmin Chowdhury",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Bashira Akter Anima",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Umme Hafsa Billah",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Fahmida Afrin",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Md. Rayhan Amin",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Soumik Das Bibon",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. A. S. M. Farhan Al Haque",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Nafis Neehal",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Umama Dewan",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Ananta chowdhury",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Dhiman Goswami",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Syeda Tanjila Atik",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Shadaab Kawnain Bashir",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Eshtiak Ahmed",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Sejuti Banik",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Tasfia Anika Bushra",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Imtiaz Karim",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Enamul Karim",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Md. Aynul Hasan Nahid",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Md. Mahade Hasan",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Annita Tahsin Priyoti",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Majidur Rahman",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Md. Montasir Bin Shams",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Md. Dilshadur Rahman",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Afia Anjum",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Abu Khalid Mubashshir Mahmud",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Antara Mahmud",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Nur Imtiazul Haque",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Afsana Khan",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Saif Mahmud Parvez",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Shahidullah Kaiser",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Tajim Md. Niamat Ullah Akhund",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Zarintasnim Shejuti",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Hasin Rehana",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Atia Sanjida Talukder",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Saima Afrin",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Shahana Shultana",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Mohammad Kaosain Akbar",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Asif Uz Zaman Asif",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Faisal Ahmed",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Fahmida Hossain",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Tahmina Sultana Priya",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Abu Kaisar Mohammad Masum",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Md. Zabirul Islam",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Nahid Hasan",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Md. Ferdouse Ahmed Foysal",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Chowdhury Abida Anjum Era",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Md. Azharul Islam Tazib",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Tanim Ahmed",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Krishno Dey",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Partha Dip Sarkar",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Md. Moynul Hossain",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Asif Hossain Khan",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Nushrat Jahan Ria",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Shanta Rani Saha",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Md. Mahedi Hassan",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Tasnim Tabassum",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Nasima Islam Bithi",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Md. Ashraful Islam Talukder",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Nusrat Khan",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Md Atik Asif Khan Akash",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Md. Shakhawath Hossain",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Md. Mohammad Asifur Rahim",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Md. Monarul Islam",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Md. Zahim Hassan",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Abdul Muntakim",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Umme Habiba",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Deawan Rakin Ahamed Remal",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Hasnur Jahan",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Lameya Islam",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Afsana Jerin Shayery",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Salma Saba",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Md. Abdullah Al Kafi",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Sakib Mahmood Chowdhury",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Nushrat Jahan Oyshi",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Md. Shohidul Islam Polash",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Asraf Ullah Rahat",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Mehadi Hasan",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Bulbul Ahmed Joy",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Faiza Feroz",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Md. Ashaf Uddaula",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Noor Muhammad",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Abdullah Al Sakib",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Husne Mubarak",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Arpita Ghose Tusi",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Md. Atikul Islam",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Md. Al-Mamun",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Md. Obaidullah",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Mir Safwan Marzouq",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Shahrin Khan",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Mahmudul Islam Rakib",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Chayti Saha",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Abdullah Al-Amin",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Md. Jihan Parvej",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Jawad Hossain",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Tasfia Talukder",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Abir Saha",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Shadman Rabby",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Abdullah Al Shafi",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Md. Alvee Ehsan",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Nishat Tasnim",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Rowzatul Zannat",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Md. Mezbaul Islam Zion",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Shahriar Hossain Shanto",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Jamilul Huq Jami",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Md Hefzul Hossain Papon",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Rimi Akter",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Nafiz Ahmed Emon",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Nahid Sultana",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Tamanna Sultana",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Syed Eftasum Alam",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Monthasir Delwar Afnan",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Shoumik Debnath",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Taslima Akhter",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Mohammed Sami Khan",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Md. Kamrul Hasan Tuhin",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Md. Zami Al Zunaed Farabe",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Pranto Protim Choudhury",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Muhammad Abu Rayan",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Abdullah Ar Rafi",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Md. Shakib Hossain",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Mohiuddin Muhi",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Monju Akter Mou",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Nishat Sadaf Lira",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Fahim Ahsan",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Md. Jubayar Alam Rafi",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Showmick Guha Paul",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Mir Faiyaz Hossain",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Md. Taufik Hasan",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Fardowsi Rahman",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Kridita Ray",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Jotirmoy Roy",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Md. Mahabul Alom Santo",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Md. Jahangir Alam",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Nishat Tasnim Shishir",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Shaswata Bhattacharya",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Shreya Nag Riya",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Nawshin Haque",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Liza Akter",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Indrani Sen Toma",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Md. Aman Ullah",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. S.M. Faisal",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Md. Touhidul Islam Sovon",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Sourav Majumder",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Mushfiqur Rahman Chowdhury",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Most. Sanjida Afrin",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Sadaf M. Anis",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Tanjir Ahmed Anik",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Md Mehefujur Rahman Mubin",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Z N M Zarif Mahmud",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Shahariar Sarkar",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Nazia Nuzhat",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Sayeda Parvin",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Tasmiah Rahman",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Mohammad Rony",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Pallabi Biswas",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Tamanna Akter",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Md. Imtiaj Hossain",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Yamina Islam",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Khandoker Nosiba Arifin",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Subarna Akter Liza",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Md. Ridoy Sarkar",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Najeeb Ahmed Bhuiyan",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Md. Shadman Mostafa",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Md. Emad Hossain Likhon",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Md. Taslim Arif",
+          "designation": "Lecturer"
+        }
+      ]
+    },
+    "accounting": {
+      "name": "Department of Accounting",
+      "faculty": [
+        {
+          "name": "Professor Dr. Mohammad Rokibul Kabir",
+          "designation": "Dean & Professor"
+        },
+        {
+          "name": "Professor Dr. Syed Mizanur Rahman",
+          "designation": "Associate Dean"
+        },
+        {
+          "name": "Mr. Md. Arif Hassan",
+          "designation": "Assistant Professor and Head"
+        },
+        {
+          "name": "Professor Dr. Md. Abdur Rouf",
+          "designation": "Professor"
+        },
+        {
+          "name": "Dr. Ebadul Islam",
+          "designation": "Visiting Faculty"
+        },
+        {
+          "name": "Mr. Md. Rayhanul Islam",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Ms. Sanjida Afroze",
+          "designation": "Lecturer"
+        }
+      ]
+    },
+    "ags": {
+      "name": "Department of Agricultural Science",
+      "faculty": [
+        {
+          "name": "Professor Dr. M A Rahim",
+          "designation": "Professor & Dean"
+        },
+        {
+          "name": "Dr. ATM Majharul Mannan",
+          "designation": "Assistant Professor and Head"
+        },
+        {
+          "name": "Mr. ASM Golam Hafeez",
+          "designation": "Adjunct Faculty"
+        },
+        {
+          "name": "Uswatun Hasana Hashi",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Dr. Deen Mohammad Deepo",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Dr. Md. Arshad Ali",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Mr. Md. Shoaib Arifin",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Mr. Mohammad Ali",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Hasibul Hasan",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Md. Istiak Hossain Joy",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Md. Towkir Ahmed",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Md. Redwanur Rahman",
+          "designation": "Lecturer"
+        }
+      ]
+    },
+    "architecture": {
+      "name": "Department of Architecture",
+      "faculty": [
+        {
+          "name": "Professor Dr. M. Shamsul Alam",
+          "designation": "Professor & Dean"
+        },
+        {
+          "name": "Dr. Miah M. Hussainuzzaman",
+          "designation": "Associate Dean & Associate Professor"
+        },
+        {
+          "name": "Mr. Sheikh Muhammad Rezwan",
+          "designation": "Assistant Professor and Head"
+        },
+        {
+          "name": "Professor Md. Khairul Enam",
+          "designation": "Professor"
+        },
+        {
+          "name": "Mr. Md. Nazmul Hoque Nayeem",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Mr. Asif Ibne Basit Turza",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Ms. Lamiya Fariha",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Ahmed Inzamam Chowdhury",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Shafiul Islam",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Zareen Tasneem Sharif",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Zannatul Fardous",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Esrat Jahan",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Oishi Nur",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Mahmuda Haque Moon",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Ashfia Islam",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Nowshin Lamisa Chowdhury",
+          "designation": "Lecturer"
+        }
+      ]
+    },
+    "bba": {
+      "name": "Department of Business Administration (BBA)",
+      "faculty": [
+        {
+          "name": "Professor Dr. Mohammad Rokibul Kabir",
+          "designation": "Dean"
+        },
+        {
+          "name": "Professor Dr. Syed Mizanur Rahman",
+          "designation": "Associate Dean"
+        },
+        {
+          "name": "Dr. Md. Azizur Rahman",
+          "designation": "Associate Professor and Head"
+        },
+        {
+          "name": "Professor Rafiqul Islam",
+          "designation": "Professor"
+        },
+        {
+          "name": "Professor Dr. A.F.M. Mafizul Islam",
+          "designation": "Distinguished Professor"
+        },
+        {
+          "name": "Professor Dr. Mostafa Kamal",
+          "designation": "Professor & Dean (Academic Affairs)"
+        },
+        {
+          "name": "Prof. Dr. MD. Aminul Islam",
+          "designation": "Visiting Professor"
+        },
+        {
+          "name": "Ms. Turdukan Bekimbetova",
+          "designation": "Visiting Professor"
+        },
+        {
+          "name": "Dr. Md.Tareq Bin Hossain",
+          "designation": "Visiting Researcher"
+        },
+        {
+          "name": "Professor Dr. Mohammed Masum Iqbal",
+          "designation": "Professor"
+        },
+        {
+          "name": "Dr. Mohammad Shibli Shahriar",
+          "designation": "Professor & Director MBA Program"
+        },
+        {
+          "name": "Mr. Abdul Baki",
+          "designation": "Professor of Practice"
+        },
+        {
+          "name": "Prof. Dr. Md Tanvir Fittin Abir",
+          "designation": "Professor"
+        },
+        {
+          "name": "Dr. Mohammad Abul Hasan",
+          "designation": "Professor"
+        },
+        {
+          "name": "Ms. Tanzina Hossain",
+          "designation": "Associate Professor"
+        },
+        {
+          "name": "Mr. Syed Maruf Reza",
+          "designation": "Associate Professor"
+        },
+        {
+          "name": "Dr. Khadiza Rahman Tanchi",
+          "designation": "Associate Professor"
+        },
+        {
+          "name": "Dr. Sayed Farrukh Ahmed",
+          "designation": "Associate Professor"
+        },
+        {
+          "name": "Dr. Sayedul Anam",
+          "designation": "Associate Professor and Associate Head"
+        },
+        {
+          "name": "Dr. Sayma Suraiya",
+          "designation": "Associate Professor and Associate Head"
+        },
+        {
+          "name": "Dr. Farhana Yeasmin Liza",
+          "designation": "Associate Professor"
+        },
+        {
+          "name": "Dr. Mohammad Sahabuddin",
+          "designation": "Associate Professor"
+        },
+        {
+          "name": "Dr. Md Gulam Sharoar Hossain Khan FCMA",
+          "designation": "Associate Professor"
+        },
+        {
+          "name": "Mr. Siddiqur Rahman",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Ms. Shahana Kabir",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Ms. Farhana Noor",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Dr. Munmun Shabnam Bipasha",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Ms. Sharmin Jahan",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Ms. Sabrina Akhter",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Ms. Shah-Noor Rahman",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Ms. Fatema Nusrat Chowdhury",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Ms. Sabiha Matin",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Ms. Rozina Akter",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Ms. Sunjida Khan",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Mr. Anowar Ullah",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Mr. Repon Miah",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Dr. Nuray Akter",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Ms. Nujhat Anjum Ani",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Dr. Pinky Akter",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Dr. Md. Mominul Islam",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Ms. Tamanna Sharmin Chowdhury",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Mr. Md. Mahbobor Rahaman",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Dr. Md. Mahfuzul Islam",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Ms. Sonia Akter",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Ms. Fatema Akter",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Maria Islam",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Ummay Fatema Urmi",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Fariha Karim",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mohammad Osman Goni",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Md. Akbar Hossain",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Rafiul Islam Rakin",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Tonmoy Malaker",
+          "designation": "Lecturer"
+        }
+      ]
+    },
+    "bre": {
+      "name": "Department of Real Estate",
+      "faculty": [
+        {
+          "name": "Professor Dr. Mohammad Rokibul Kabir",
+          "designation": "Dean"
+        },
+        {
+          "name": "Professor Dr. Syed Mizanur Rahman",
+          "designation": "Associate Dean"
+        },
+        {
+          "name": "Dr. Amir Ahmed",
+          "designation": "Associate Professor and Head"
+        },
+        {
+          "name": "Professor Dr. Mostafa Kamal",
+          "designation": "Advisor"
+        },
+        {
+          "name": "Mr. Masud Ibn Rahman",
+          "designation": "Associate Professor"
+        },
+        {
+          "name": "Mr. Shakil Ahmed",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Nafisa Farid Moumi",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Nafisa Binte Momin",
+          "designation": "Lecturer"
+        }
+      ]
+    },
+    "ce": {
+      "name": "Department of Civil Engineering (CE)",
+      "faculty": [
+        {
+          "name": "Professor Dr. M. Shamsul Alam",
+          "designation": "Dean"
+        },
+        {
+          "name": "Dr. Miah M. Hussainuzzaman",
+          "designation": "Associate Dean & Associate Professor"
+        },
+        {
+          "name": "Dr. Mohammad Hannan Mahmud Khan",
+          "designation": "Associate Professor and Head"
+        },
+        {
+          "name": "Professor Dr. M. R. Kabir",
+          "designation": "Professor"
+        },
+        {
+          "name": "Dr. Md. Masud Alom",
+          "designation": "Associate Professor and Associate Head"
+        },
+        {
+          "name": "Mr. Mohammad Mominul Hoque",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Mr. Kazi Obaidur Rahman",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Mr. Saurav Barua",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Ms. Romana Saila",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Mr. Rayhan Md. Faysal",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Mr. Rakibul Hassan",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Mr. Abu Hasan",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Khondhaker Al Momin",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Ms. Rabaka Sultana",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Mardia Mumtaz",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Syeda Marzia",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Md Mehedi Hassan Bhuiyan",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Md. Masud Rana",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. J. M. Raisul Islam Shohag",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Monamy Mustaq",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Md Asaduzzaman Naeem",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Mirza Mahamudul Hassan",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Farjana Islam",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Md. Habibullah Hadiuzzaman",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Sakib Siddique",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Md. Sayem Noor Atul",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Ashna Tasnim",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mst. Tasnim Tamanna Lina",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Safkat Ar Rumman",
+          "designation": "Lecturer"
+        }
+      ]
+    },
+    "cis": {
+      "name": "Department of Computing and Information System (CIS)",
+      "faculty": [
+        {
+          "name": "Professor Dr. Md. Fokhray Hossain",
+          "designation": "Dean & Professor"
+        },
+        {
+          "name": "Dr. Fernaz Narin Nur",
+          "designation": "Associate Dean & Professor"
+        },
+        {
+          "name": "Mr. Md. Sarwar Hossain Mollah",
+          "designation": "Associate Professor and Head"
+        },
+        {
+          "name": "Prof. Dr. Md. Faruque Ahmed",
+          "designation": "Professor"
+        },
+        {
+          "name": "Dr. Mohammed Nadir Bin Ali",
+          "designation": "Associate Professor"
+        },
+        {
+          "name": "Dr. Mohammad Azam Khan",
+          "designation": "Associate Professor"
+        },
+        {
+          "name": "Dr. Syed Mohammed Shamsul Islam",
+          "designation": "Visiting Professor"
+        },
+        {
+          "name": "Dr. Monjur Ahmed",
+          "designation": "Visiting Researcher"
+        },
+        {
+          "name": "Mr. Md. Biplob Hossain",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Mr. Md. Nasimul Kader",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Mr. Bikash Kumar Paul",
+          "designation": "Visiting Researcher"
+        },
+        {
+          "name": "Mr. Md. Mehedi Hassan",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Mr. Md. Faruk Hosen",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Ms. Sonia Nasrin",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Israfil",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Tamanna Akter",
+          "designation": "Lecturer"
+        }
+      ]
+    },
+    "de": {
+      "name": "Department of Innovation & Entrepreneurship",
+      "faculty": [
+        {
+          "name": "Professor Dr. Mohammad Rokibul Kabir",
+          "designation": "Dean"
+        },
+        {
+          "name": "Professor Dr. Syed Mizanur Rahman",
+          "designation": "Associate Dean"
+        },
+        {
+          "name": "Mr. Md. Kamruzzaman",
+          "designation": "Assistant Professor and Head"
+        },
+        {
+          "name": "Mr. Francis Dilip Vasant De Silva",
+          "designation": "Visiting Professor"
+        },
+        {
+          "name": "Mr. Radmir Gumerov",
+          "designation": "Visiting Professor"
+        },
+        {
+          "name": "Dr. Hala Hattab",
+          "designation": "Visiting Professor"
+        },
+        {
+          "name": "Dr. Kabul Mohammad Hasan",
+          "designation": "Associate Professor"
+        },
+        {
+          "name": "Dr. Mohammad Reyad Hossain",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Dr. Salem Abduhu",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Md. Didarul Alam",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Md. Mobasher Kalam",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. H. A. M. Ekram",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Sadman Sharif",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Mirza Mahmuda Ferdous",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Md. Shofiul Alam",
+          "designation": "Adjunct Faculty"
+        },
+        {
+          "name": "Mr. A A Munir Hasan",
+          "designation": "Adjunct Faculty"
+        },
+        {
+          "name": "Mr. Iqbal Bahar",
+          "designation": "Adjunct Faculty"
+        },
+        {
+          "name": "Mr. Md. Ariful Islam",
+          "designation": "Adjunct Faculty"
+        },
+        {
+          "name": "Mr. Md. Tajdin Hassan",
+          "designation": "Adjunct Faculty"
+        }
+      ]
+    },
+    "ds": {
+      "name": "Department of Development Studies",
+      "faculty": [
+        {
+          "name": "Professor Dr. Liza Sharmin",
+          "designation": "Dean"
+        },
+        {
+          "name": "Professor Dr. Kudrat-E-Khuda Babu",
+          "designation": "Associate Dean"
+        },
+        {
+          "name": "Mr. Md. Salman Sohel",
+          "designation": "Assistant Professor and Head"
+        },
+        {
+          "name": "Professor Rafiqul Islam",
+          "designation": "Professor"
+        },
+        {
+          "name": "Dr. Md Iqbal Alam Khan",
+          "designation": "Professor"
+        },
+        {
+          "name": "Dr. Jens-Filip Nycander Stanislawski",
+          "designation": "Professor (Research)"
+        },
+        {
+          "name": "Mohamed Emran Hossain, PhD",
+          "designation": "Associate Professor"
+        },
+        {
+          "name": "Mr. Md. Fouad Hossain Sarker",
+          "designation": "Associate Professor"
+        },
+        {
+          "name": "Dr. Abul Quasem Al-Amin",
+          "designation": "Visiting Professor"
+        },
+        {
+          "name": "Dr. Abu Reza Md. Towfiqul Islam",
+          "designation": "Visiting Professor"
+        },
+        {
+          "name": "Dr. Md. Nazirul Islam Sarker",
+          "designation": "Visiting Professor"
+        },
+        {
+          "name": "Dr. Babul Hossain",
+          "designation": "Visiting Scholar"
+        },
+        {
+          "name": "Dr. Md. Enamul Huq",
+          "designation": "Visiting Professor"
+        },
+        {
+          "name": "Md. Najmur Rahman",
+          "designation": "Visiting Researcher"
+        },
+        {
+          "name": "Md. Obaidullah",
+          "designation": "Visiting Scholar"
+        },
+        {
+          "name": "Ms. Umme Saima Sorna",
+          "designation": "Visiting Researcher"
+        },
+        {
+          "name": "Mr. Rafi Al Mahmud",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Md. Khaled Sifullah",
+          "designation": "Lecturer (Senior Scale)"
+        }
+      ]
+    },
+    "eee": {
+      "name": "Department of Electrical and Electronic Engineering (EEE)",
+      "faculty": [
+        {
+          "name": "Professor Dr. M. Shamsul Alam",
+          "designation": "Dean & Professor"
+        },
+        {
+          "name": "Dr. Miah M. Hussainuzzaman",
+          "designation": "Associate Dean & Associate Professor"
+        },
+        {
+          "name": "Mr. Md. Dara Abdus Satter",
+          "designation": "Associate Professor and Head"
+        },
+        {
+          "name": "Dr. Mohammad Rezaul Karim",
+          "designation": "Professor"
+        },
+        {
+          "name": "Dr. Md. Fokhrul Islam",
+          "designation": "Professor"
+        },
+        {
+          "name": "Dr. Alam Hossain Mondal",
+          "designation": "Professor"
+        },
+        {
+          "name": "Dr. Md Ashiqur Rahman",
+          "designation": "Visiting Faculty"
+        },
+        {
+          "name": "Dr. Md. Rezwanul Ahsan",
+          "designation": "Associate Professor"
+        },
+        {
+          "name": "Dr. Fahmida Hossain Tithi",
+          "designation": "Associate Professor"
+        },
+        {
+          "name": "Dr. Srimanti Roy Choudhury",
+          "designation": "Associate Professor"
+        },
+        {
+          "name": "Dr.Tama Fouzder",
+          "designation": "Associate Professor"
+        },
+        {
+          "name": "Mr. Md. Najmussadat",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Mr. Md. Mahmudur Rahman",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Ms. Arifa Akter",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Ms. Tasmia Baten",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Mr. Saikat Basak",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Ms. Nusrat Chowdhury",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Ms. Kanij Ahmad",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Dr. Md. Shahin Azad",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Mr. Md. Sohel Rana",
+          "designation": "Assistant Professor & Associate Head"
+        },
+        {
+          "name": "Mohammad Sakib Hossain",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Ms. Tasnim Ikra Rahman",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Ms. Sutapa Debnath",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Mr. Md. Rokanuzzaman",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Mr. Sujoy Devnath",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Ms. Tanjum Rahi Akanto",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Engr. Pritom Aich",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Mr. Md. Ramjan Ali Lipu",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Mr. Nazmus Saqib",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Md. Junaed Al Hossain",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Farhan Sadik Sium",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Md. Zakir Hasan",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Md. Rayid Hasan Mojumder",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Md. Rahatul Islam Udoy",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Naimur Rahman",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Sagor Hazra",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Shihab Uddin",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Syeda Rukaiya Hossain",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Nazmul Huda Azad",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Musanna Afrin",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mir. Sabrina Alam",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Md. Hasibur Rahaman Peash",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Md. Abdul Wadud",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Ahmed Imtiaz",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Anjan Kumar Bagchi",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Nayeb Hasin",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Tara Rani Sarkar",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Isfat Jahan Maria",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Anik Biswas",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Sayeed Hossain Sayor",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Sumaya Parvin",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Bijoy Sorker",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Diponkar Bhowmik",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Sudipto Pramanik",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Anan Afsana Azad",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Sarna Sarker",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Md. Mahtabur Rahman",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Khondaker Nafis Ahmed",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Md. Wahiduzzaman",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Juhayer Mahtab Tasin",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Safia Khan Sara",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Md. Rakibul Islam Rakib",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Rupak Sarker",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Abdul Jabber Antor",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Mehedi Hasan",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Junayed Ahmmad",
+          "designation": "Lecturer"
+        }
+      ]
+    },
+    "english": {
+      "name": "Department of English",
+      "faculty": [
+        {
+          "name": "Professor Dr. Liza Sharmin",
+          "designation": "Dean"
+        },
+        {
+          "name": "Professor Dr. Kudrat-E-Khuda Babu",
+          "designation": "Associate Dean"
+        },
+        {
+          "name": "Dr. Ehatasham Ul Hoque Eiten",
+          "designation": "Associate Professor and Head"
+        },
+        {
+          "name": "Jalilollah Faroughi Hendevalan",
+          "designation": "Visiting Professor"
+        },
+        {
+          "name": "Yinping Wang (Sarah)",
+          "designation": "Visiting Professor"
+        },
+        {
+          "name": "Dr. Muhammad Imran",
+          "designation": "Visiting Professor"
+        },
+        {
+          "name": "Professor A. M.M. Hamidur Rahman",
+          "designation": "Professor"
+        },
+        {
+          "name": "Dr. Binoy Barman",
+          "designation": "Professor"
+        },
+        {
+          "name": "Professor Dr. AQM Shafiul Azam",
+          "designation": "Professor"
+        },
+        {
+          "name": "Md. Rakibul Hasan Khan",
+          "designation": "Associate Professor"
+        },
+        {
+          "name": "Ms. Tahsina Yasmin",
+          "designation": "Associate Professor"
+        },
+        {
+          "name": "Dr. Khan Touseef Osman",
+          "designation": "Associate Professor"
+        },
+        {
+          "name": "Mohammad Mustafizur Rahman",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Irina Ishrat",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Mr. Md. Ariful Islam Laskar",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Shampa Iftakhar",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Ms. Asma Alam",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Subrata Chandra Mozumder",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Fatema Begum Laboni",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Mr. Mohammad Elius Hossain",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Sushmita Rani",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Rabeya Binte Habib",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Md. Nuruzzaman Moral",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Ms. Shamsi Ara Huda",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Dr. Mohammad Rahmatullah",
+          "designation": "Assistant Professor & Associate Head"
+        },
+        {
+          "name": "Mr. Mohammad Zahidul Islam",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Ms. Anta Afsana",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Ms. Nahida Akter Poly",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Dr. Nafis Mahmud Khan",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Mr. Md. Rafiz Uddin",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Mr. Emran Khan",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Ms. Raghda Najim Alazzawi",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Israk Zahan Papia",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Tabia Tasmia",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Farjana Yesmin",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Ambia Islam Rumu",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Umme Atia Siddiqua",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms Mahinur Akther",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Mahmudul Hasan",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Afroza Akter",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Khairun Nahar",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Nasif Khalid Swadheen",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Zerin Tohfa Farhat",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Md. Delowar Jahan",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Rubaiaat -E- Tarik Prithwee",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Kallol Bain",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Shadab Sheper",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Kamrunnaher Mou",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Tasfia Tasneem",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Nazmun Nahar Ritu",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Mansura Manzil Choity",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Sayem Raihan",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Nandita Sarkar",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Tabassum Ahmed",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Tasnova Tasnim",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Israt Jahan Supti",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Nahida Newaz Mimi",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Sarbajit Paul Bappy",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Khanam Tamzin Jaha",
+          "designation": "Lecturer"
+        }
+      ]
+    },
+    "esdm": {
+      "name": "Department of Environmental Science and Disaster Management",
+      "faculty": [
+        {
+          "name": "Professor Dr. S.M. Mahbub Ul Haque Majumder",
+          "designation": "Dean"
+        },
+        {
+          "name": "Dr. Mohammed Shafikur Rahman",
+          "designation": "Associate Dean & Professor"
+        },
+        {
+          "name": "Dr. Mahfuza Parveen",
+          "designation": "Associate Professor and Head"
+        },
+        {
+          "name": "Dr. A.B.M. Kamal Pasha",
+          "designation": "Professor"
+        },
+        {
+          "name": "Dr. Mohammad Shawkat Hossain",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Md. Sadril Islam Khan",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Mr. S. M. Mahmudur Rahman",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Mr. Syed Nazmus Sakib",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Mr. Sagar Mozumder",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Shumayta Marzia",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Esrat Sultana",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Anika Nawar",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Mohammad Toha",
+          "designation": "Lecturer"
+        }
+      ]
+    },
+    "finance": {
+      "name": "Department of Finance & Banking",
+      "faculty": [
+        {
+          "name": "Professor Dr. Mohammad Rokibul Kabir",
+          "designation": "Dean"
+        },
+        {
+          "name": "Professor Dr. Syed Mizanur Rahman",
+          "designation": "Associate Dean"
+        },
+        {
+          "name": "Dr. Md. Anhar Sharif Mollah",
+          "designation": "Associate Professor and Head"
+        },
+        {
+          "name": "Dr. Md. Sarowar Khaled",
+          "designation": "Associate Professor"
+        },
+        {
+          "name": "Ms. Farin Sohana",
+          "designation": "Lecturer"
+        }
+      ]
+    },
+    "fisheries": {
+      "name": "Department of Fisheries",
+      "faculty": [
+        {
+          "name": "Professor Dr. M A Rahim",
+          "designation": "Professor & Dean"
+        },
+        {
+          "name": "Prof. Dr. Khandaker Anisul Huq",
+          "designation": "Professor & Head"
+        },
+        {
+          "name": "Dr. Md. Rayhan Ali",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Md. Sakhawat Hossain",
+          "designation": "Lecturer"
+        }
+      ]
+    },
+    "geb": {
+      "name": "Department of Genetic Engineering and Biotechnology",
+      "faculty": [
+        {
+          "name": "Professor Dr. S.M. Mahbub Ul Haque Majumder",
+          "designation": "Dean"
+        },
+        {
+          "name": "Dr. Mohammed Shafikur Rahman",
+          "designation": "Associate Dean & Professor"
+        },
+        {
+          "name": "Professor Dr. Khondoker Moazzem Hossain",
+          "designation": "Professor & Head"
+        },
+        {
+          "name": "Dr. Md. Mahmudul Islam",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Dr. Md. Nazmul Hasan",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Mr. Sourav Biswas Nayan",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Abu Reza",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Asfia Ruhama",
+          "designation": "Lecturer"
+        }
+      ]
+    },
+    "ice": {
+      "name": "Department of Information and Communication Engineering (ICE)",
+      "faculty": [
+        {
+          "name": "Professor Dr. M. Shamsul Alam",
+          "designation": "Dean"
+        },
+        {
+          "name": "Dr. Miah M. Hussainuzzaman",
+          "designation": "Associate Dean & Associate Professor"
+        },
+        {
+          "name": "Dr. Engr. Md. Taslim Arefin",
+          "designation": "Professor & Head"
+        },
+        {
+          "name": "Professor Dr. Engr. A. K. M. Fazlul Haque",
+          "designation": "Professor"
+        },
+        {
+          "name": "Dr. A. F. M. Shahen Shah",
+          "designation": "Visiting Faculty"
+        },
+        {
+          "name": "Engr. Md. Zahirul Islam",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Mr. Md. Mehedi Hasan",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Ms. Sirajum Munira",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Mr. Dipto Biswas",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Mr. Md. Jubayer Al-Mahmod",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Syed Nazmus Sakib",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Ahmed Manavi Alam",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Md. Mushfiqul Islam",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Mohammed Sazzad Yousuf",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Md. Azizul Hakim",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Md. Istakiak Adnan Palash",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Rifah Tasnia",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Tasnia Noshin Orin",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Amit Kumar Paul",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Md. Sakaid Hosain Shakir",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Sameer Khairul",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Prof. Dr. Md. Adnan Kiber",
+          "designation": "Adjunct Faculty"
+        },
+        {
+          "name": "Dr. M Shamim Kaiser",
+          "designation": "Adjunct Faculty"
+        },
+        {
+          "name": "Dr. Saeed Mahmud Ullah",
+          "designation": "Adjunct Faculty"
+        }
+      ]
+    },
+    "itm": {
+      "name": "Department of Information Technology & Management (ITM)",
+      "faculty": [
+        {
+          "name": "Professor Dr. Md. Fokhray Hossain",
+          "designation": "Dean & Professor"
+        },
+        {
+          "name": "Dr. Fernaz Narin Nur",
+          "designation": "Associate Dean & Professor"
+        },
+        {
+          "name": "Dr. Nusrat Jahan",
+          "designation": "Associate Professor and Head"
+        },
+        {
+          "name": "Prof. Dr. Bimal Chandra Das",
+          "designation": "Professor"
+        },
+        {
+          "name": "Dr. Imran Mahmud",
+          "designation": "Professor"
+        },
+        {
+          "name": "Prof. T. Ramayah",
+          "designation": "Visiting Professor"
+        },
+        {
+          "name": "Dr. Tan Cheng Ling",
+          "designation": "Visiting Professor"
+        },
+        {
+          "name": "Dr. Zouhair Elamrani Abou Elassad",
+          "designation": "Visiting Professor"
+        },
+        {
+          "name": "Dr. Ashikur Rahman",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Mr. Nafees Imran",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Md. Masum Billah",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Moni Akter",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mst. Farhana Rahman",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Fahad Mahmud",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Abdullah Raian",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Md. Shariful Islam",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Morshedur Rahman Khan",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Mohammad Ekramul Islam Khan",
+          "designation": "Lecturer"
+        }
+      ]
+    },
+    "jmc": {
+      "name": "Department of Journalism, Media and Communication",
+      "faculty": [
+        {
+          "name": "Professor Dr. Liza Sharmin",
+          "designation": "Dean"
+        },
+        {
+          "name": "Professor Dr. Kudrat-E-Khuda Babu",
+          "designation": "Associate Dean"
+        },
+        {
+          "name": "Dr. Md. Abdul Kabil Khan",
+          "designation": "Associate Professor and Head"
+        },
+        {
+          "name": "Professor Dr. Golam Rahman",
+          "designation": "Professor"
+        },
+        {
+          "name": "Dr. Gregory John Simons",
+          "designation": "Professor"
+        },
+        {
+          "name": "Dr. Aftab Hossain",
+          "designation": "Associate Professor"
+        },
+        {
+          "name": "Mr. Muhammed Rashedul Hasan",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Mr. Md. Rashedul Islam",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Mr. Anayetur Rahman",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Md. Saidur Rahman Khan",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Md. Meherabul Haque",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Md.Tanvir Rahman",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Meherun Nahar",
+          "designation": "Lecturer"
+        }
+      ]
+    },
+    "law": {
+      "name": "Department of Law",
+      "faculty": [
+        {
+          "name": "Professor Dr. Liza Sharmin",
+          "designation": "Dean"
+        },
+        {
+          "name": "Professor Dr. Kudrat-E-Khuda Babu",
+          "designation": "Associate Dean"
+        },
+        {
+          "name": "Dr. S.M. Saiful Hoque",
+          "designation": "Associate Professor and Head"
+        },
+        {
+          "name": "Dr. Md. Riaduzzaman",
+          "designation": "Associate Professor"
+        },
+        {
+          "name": "Mr. Md. Abu Saleh",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Mr. Mohammad Badruzzaman",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Mr. Mohammad Abu Sufian",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Mr. Md. Ahsan Ullah",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Ms. Sidratul Muntaha Trina",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Ms. Sabikunnaher Noni",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Moriom Akter Mou",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Amrin Akter",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Md. Emdadul Haque",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "MS. Afsin Sultana Ami",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Naeema Ruhol",
+          "designation": "Lecturer and Coordinator"
+        },
+        {
+          "name": "Ms. Faria Jahin Auntara",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Sumaia Akther",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Humaira Tausif Surovi",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Taspia Bushra",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Trapa Bosu",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Sanjida Sharif Shoshi",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Ruhul Amin Khan",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Samir Bin Shibbir",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Nabila Akter",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Jannatun Nayem Shuvra",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Soudia Afroz Sinthia",
+          "designation": "Lecturer"
+        }
+      ]
+    },
+    "mct": {
+      "name": "Department of Multimedia & Creative Technology (MCT)",
+      "faculty": [
+        {
+          "name": "Professor Dr. Md. Fokhray Hossain",
+          "designation": "Dean & Professor"
+        },
+        {
+          "name": "Dr. Fernaz Narin Nur",
+          "designation": "Associate Dean & Professor"
+        },
+        {
+          "name": "Mr. Md. Salah Uddin",
+          "designation": "Assistant Professor and Head"
+        },
+        {
+          "name": "Prof. Dr. Md Kabirul Islam",
+          "designation": "Professor & Dean"
+        },
+        {
+          "name": "Dr. Shaikh Muhammad Allayear",
+          "designation": "Professor & Proctor"
+        },
+        {
+          "name": "Mr. Arif Ahmed",
+          "designation": "Professor of Practice"
+        },
+        {
+          "name": "Dr. Md.Samaun Hasan",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Mr. Mizanur Rahman",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Mr. Kazi Jahid Hasan",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Mr. Apurba Ghosh",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Mr. Mirza Mohtashim Alam",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. S M Monowar Kayser",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Md Shafikul Islam",
+          "designation": "Lecturer"
+        }
+      ]
+    },
+    "mgt": {
+      "name": "Department of Management",
+      "faculty": [
+        {
+          "name": "Professor Dr. Mohammad Rokibul Kabir",
+          "designation": "Dean"
+        },
+        {
+          "name": "Professor Dr. Syed Mizanur Rahman",
+          "designation": "Associate Dean"
+        },
+        {
+          "name": "Md. Alamgir Hossan",
+          "designation": "Assistant Professor and Head"
+        },
+        {
+          "name": "Professor Dr. Md. Abul Hossain",
+          "designation": "Professor"
+        },
+        {
+          "name": "Mr. Md. Ali Imran",
+          "designation": "Adjunct Assistant Professor"
+        },
+        {
+          "name": "Ms. Nishat Tasnim",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Ms. Jasia Mustafa",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Ms. Samia Akter Ripa",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Tondra Rahman",
+          "designation": "Lecturer"
+        }
+      ]
+    },
+    "mkt": {
+      "name": "Department of Marketing",
+      "faculty": [
+        {
+          "name": "Professor Dr. Mohammad Rokibul Kabir",
+          "designation": "Dean"
+        },
+        {
+          "name": "Professor Dr. Syed Mizanur Rahman",
+          "designation": "Associate Dean"
+        },
+        {
+          "name": "Dr. Dewan Golam Yazdani Showrav",
+          "designation": "Associate Professor and Head"
+        },
+        {
+          "name": "Mr. Syed Alamgir",
+          "designation": "Professor of Practice"
+        },
+        {
+          "name": "Dr. Md. Mamun Mia",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Dr. Md. Naim Hossain",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Ms. Jannatul Ferdous Himika",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Mohammad Younus",
+          "designation": "Lecturer"
+        }
+      ]
+    },
+    "nfe": {
+      "name": "Department of Nutrition and Food Engineering (NFE)",
+      "faculty": [
+        {
+          "name": "Professor Dr. S.M. Mahbub Ul Haque Majumder",
+          "designation": "Dean"
+        },
+        {
+          "name": "Dr. Mohammed Shafikur Rahman",
+          "designation": "Associate Dean & Professor"
+        },
+        {
+          "name": "Dr. Nizam Uddin",
+          "designation": "Associate Professor and Head"
+        },
+        {
+          "name": "Federico Gómez Galindo, Ph.D",
+          "designation": "Visiting Professor"
+        },
+        {
+          "name": "Dr. Kim,Sunghwan",
+          "designation": "Visiting Professor"
+        },
+        {
+          "name": "Dr. Md. Al-Mamun",
+          "designation": "Visiting Professor"
+        },
+        {
+          "name": "Dr. Wahiduzzaman",
+          "designation": "Visiting Professor"
+        },
+        {
+          "name": "Dr. Tasrina Rabia Choudhury",
+          "designation": "Visiting Researcher"
+        },
+        {
+          "name": "Professor Dr. Md. Bellal Hossain",
+          "designation": "Professor"
+        },
+        {
+          "name": "Professor Dr. Abu Naser Zafar Ullah",
+          "designation": "Professor"
+        },
+        {
+          "name": "Dr. Md. Mahbubur Rahman",
+          "designation": "Associate Professor"
+        },
+        {
+          "name": "Ms. Fouzia Akter",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Mr. A. K. M. Sarwar Inam",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Ms. Tasmia Tasnim",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Mr. Md. Harun-Ar Rashid",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Ms. Effat Ara Jahan",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Mr. Juwel Rana",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Dr. Md. Atiqual Islam",
+          "designation": "Assistant Professor & Associate Head"
+        },
+        {
+          "name": "Dr. Farzana Rahman",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Ms. Syeeda Shiraj-Um-Monira",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Dr. Md. Al Mamunur Rashid",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Dr. Md. Easdani",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Dr. Shabbir Ahammed",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Mr. Md. Shamsur Rahman",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Mr. Abu Saeid",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Ms. Zannatul Ferdoush",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Ms. Arifa Sultana",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Mr. Md. Nawal Sarwer",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Ms. Munmun Akter",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Ms. Farzana Akter",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Mr. Akibul Islam Chowdhury",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Ms. Lipi Rani Mondal",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Mr. Md. Monirujjaman",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Ms. Israth Jahan Rimu",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Ms. Somaiya Islam Shuchy",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Mr. Md. Shakhawat Hossain",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Ms. Marium Sultana",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Ms. Mousumi Akter",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Jannatul Ferdousi",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Nibadita Chowdhury",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Hasin Rahman",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Md. Rashed Islam Shikder",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Md. Naimur Rahman",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Md. Forshed Dewan",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Sabrina Zaman",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Md. Shahadoth Hossain",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Tasniya Akter",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Md. Shahjahan kabir",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Md. Shahedul Islam",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Md. Sakhawat Hossain",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Sumaiya Fatmi",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Antora Sadeque",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Nur Mohammed Imran Hossain",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Rafid Hassan",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Farhana Kabir Sharna",
+          "designation": "Lecturer"
+        }
+      ]
+    },
+    "pess": {
+      "name": "Department of Physical Education & Sports Science (PESS)",
+      "faculty": [
+        {
+          "name": "Professor Dr. S.M. Mahbub Ul Haque Majumder",
+          "designation": "Dean"
+        },
+        {
+          "name": "Dr. Mohammed Shafikur Rahman",
+          "designation": "Associate Dean & Professor"
+        },
+        {
+          "name": "Ms. Sharmin Akter Shanta",
+          "designation": "Lecturer and Head"
+        },
+        {
+          "name": "Dr. Mohammad Sohel",
+          "designation": "Professor"
+        },
+        {
+          "name": "Mr. Abdus Salam",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Mr. Asif Iqbal",
+          "designation": "Lecturer and Coordinator"
+        },
+        {
+          "name": "Ms. Farjana Akter Boby",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Mr. Hannan Mia",
+          "designation": "Lecturer"
+        }
+      ]
+    },
+    "ph": {
+      "name": "Department of Public Health",
+      "faculty": [
+        {
+          "name": "Professor Dr. S.M. Mahbub Ul Haque Majumder",
+          "designation": "Dean"
+        },
+        {
+          "name": "Dr. Mohammed Shafikur Rahman",
+          "designation": "Associate Dean & Professor"
+        },
+        {
+          "name": "Dr. A B M Alauddin Chowdhury",
+          "designation": "Professor & Head"
+        },
+        {
+          "name": "Professor Hafiz T.A. Khan, PhD",
+          "designation": "International Advisor"
+        },
+        {
+          "name": "Dr. Md. Shahjahan",
+          "designation": "Professor"
+        },
+        {
+          "name": "Dr. Salamat Khandker",
+          "designation": "Professor"
+        },
+        {
+          "name": "Professor Dr. Abu Naser Zafar Ullah",
+          "designation": "Professor"
+        },
+        {
+          "name": "Prof. Dr. Gias U. Ahsan",
+          "designation": "Professor"
+        },
+        {
+          "name": "Prof. Dr. M. Nasir Uddin",
+          "designation": "Visiting Professor"
+        },
+        {
+          "name": "Dr. Nadira Mehriban",
+          "designation": "Associate Professor"
+        },
+        {
+          "name": "Mr. Md. Imdadul Haque",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Dr. Arif Chowdhury Apou",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Dr. Mamtaz Mariam Asha",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Mr. Md. Mejbah Uddin Mithu",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Mr. Md. Rakib Hossen",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Dr. Lamia Tahsin Kamal Purnata",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Md. Mahir Faisal Akash",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Abu Hasnat Abdullah",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Md. Biplob Hossain",
+          "designation": "Lecturer"
+        }
+      ]
+    },
+    "pharmacy": {
+      "name": "Department of Pharmacy",
+      "faculty": [
+        {
+          "name": "Professor Dr. S.M. Mahbub Ul Haque Majumder",
+          "designation": "Dean"
+        },
+        {
+          "name": "Dr. Mohammed Shafikur Rahman",
+          "designation": "Associate Dean & Professor"
+        },
+        {
+          "name": "Dr. Sharifa Sultana",
+          "designation": "Professor & Head"
+        },
+        {
+          "name": "Professor Dr. Muniruddin Ahmed",
+          "designation": "Professor"
+        },
+        {
+          "name": "Prof. Mohammad Amjad Kamal, Ph.D",
+          "designation": "Visiting Professor"
+        },
+        {
+          "name": "Abuzar Kabir, Ph.D",
+          "designation": "Visiting Professor"
+        },
+        {
+          "name": "Prof. Nanda Bahadur Singh, PhD",
+          "designation": "Visiting Professor"
+        },
+        {
+          "name": "Dr. Mrinmoy Basak",
+          "designation": "Visiting Professor"
+        },
+        {
+          "name": "Prof. Dr. Hasan Solmaz",
+          "designation": "Visiting Faculty"
+        },
+        {
+          "name": "Mohsin Kazi, PhD, MBA",
+          "designation": "Visiting Faculty"
+        },
+        {
+          "name": "Dr. Zakia Sultana Sathi",
+          "designation": "Associate Professor"
+        },
+        {
+          "name": "Dr. Md. Sarowar Hossain",
+          "designation": "Associate Professor"
+        },
+        {
+          "name": "Ms. Farhana Israt Jahan",
+          "designation": "Associate Professor"
+        },
+        {
+          "name": "Dr. Md. Shafikur Rahman",
+          "designation": "Associate Professor"
+        },
+        {
+          "name": "Mr. Md. Mizanur Rahman",
+          "designation": "Associate Professor"
+        },
+        {
+          "name": "Muhammad Arifur Rahman",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Md. AL- Faruk",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Mr. Md. A.K. Azad",
+          "designation": "Assistant Professor & Coordinator M.pharm"
+        },
+        {
+          "name": "Mr. Md. Anamul Haque",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Dr. Md. Mofizur Rahman",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Ms. Sabreena Chowdhury Raka",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Ms. Farjana Islam Aovi",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Ms. Aklima Akter",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Ms. Tahmina Afroz",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Ms. Nazneen Ahmeda Sultana",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Ms. Sultana Juhara Mannan",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "KH Ahammad Uz Zaman",
+          "designation": "Senior Lecturer"
+        },
+        {
+          "name": "Ms. Nahian Fyrose Fahim",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Mr. Mohammad Touhidul Islam",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Ms. Faria Mannan Mithi",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Ms. Sadia Afruz Ether",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Mr. Pollob Ahmed Shuvo",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Mr. Md. Sadman Hasib",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Mr. Subrato Kumar Barman",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Ms. Arpita Roy",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Mr. Md. Shajib Khan",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Mr. Galib Muhammad Abrar Ishtiaque",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Mr. Shadhan Kumar Mondal",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Mr. Anwar Parvez",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Ms. Most. Sumaiya Khatun Khli",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Md. Mominur Rahman",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Taqiyah Akhtar",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Susmita Roy Lisa",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Syed Ishtiaque Hossain",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Most. Shahina Afroz",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Md.Mahadi Hasan Lavlu",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Bristi Saha",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Najibah Nasrin",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Bithe Saha",
+          "designation": "Lecturer"
+        }
+      ]
+    },
+    "rme": {
+      "name": "Department of Robotics and Mechatronics Engineering (RME)",
+      "faculty": [
+        {
+          "name": "Professor Dr. Md. Fokhray Hossain",
+          "designation": "Dean & Professor"
+        },
+        {
+          "name": "Dr. Fernaz Narin Nur",
+          "designation": "Associate Dean & Professor"
+        },
+        {
+          "name": "Dr. Md. Akhtaruzzaman",
+          "designation": "Associate Professor and Head"
+        },
+        {
+          "name": "Mr. Dewan Ahnaf Tazwar",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Abhirup Sarker",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Maliha Tasnim Chowdhury",
+          "designation": "Lecturer"
+        }
+      ]
+    },
+    "te": {
+      "name": "Department of Textile Engineering (TE)",
+      "faculty": [
+        {
+          "name": "Professor Dr. M. Shamsul Alam",
+          "designation": "Dean"
+        },
+        {
+          "name": "Dr. Miah M. Hussainuzzaman",
+          "designation": "Associate Dean & Associate Professor"
+        },
+        {
+          "name": "Dr. Engr. Tanvir Ahmed Chowdhury",
+          "designation": "Associate Professor and Head"
+        },
+        {
+          "name": "Dr. Md. Mahbubul Haque",
+          "designation": "Professor & Program Director, M.Sc."
+        },
+        {
+          "name": "Prof. Dr. S.M. Mahbub Ul Haque Majumder",
+          "designation": "Founder and Professor"
+        },
+        {
+          "name": "Dr. Md. Abdul Gafur",
+          "designation": "Professor of Practice"
+        },
+        {
+          "name": "Dr. Kazi Md. Elias",
+          "designation": "Professor of Practice"
+        },
+        {
+          "name": "Mr. Abdullah Al Mamun",
+          "designation": "Associate Professor"
+        },
+        {
+          "name": "Mr. Sumon Mozumder",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Mr. Asit Ghosh",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Mr. Md. Mominur Rahman",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Mst. Murshida Khatun",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Mr. Md. Masud Raihan",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Dr. A.B.M. Nazmul Islam",
+          "designation": "Assistant Professor & Associate Head"
+        },
+        {
+          "name": "Ms. Maksuda Akter Rubi",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Mr. Alamgir Hossain",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Ms. Azmary Akter Mukthy",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Md. Morshedur Rahman",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Mr. Subrata Majumder",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Samit Chakraborty",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Md. Farhad Hossain",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Md. Saiful Hoque",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Md. Manik Parvez",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Md. Rezaul Karim",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Pritom Kumar Shaha",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Anik Kumar Das",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Arnob Chowdhury Mithun",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Udoy Chand Pandit",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Rakeya Jannat",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Tasphia Zaman",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Taofir Ibne Tas Shuvo",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Bibi Hajara Khatun",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Sabina Yesmin",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Hasnat Jahan",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Md. Al-Amin",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Ferdous Jahan",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Mr. Shahariar Hossain Shuvo",
+          "designation": "Lecturer"
+        }
+      ]
+    },
+    "thm": {
+      "name": "Department of Tourism & Hospitality Management",
+      "faculty": [
+        {
+          "name": "Professor Dr. Mohammad Rokibul Kabir",
+          "designation": "Dean"
+        },
+        {
+          "name": "Professor Dr. Syed Mizanur Rahman",
+          "designation": "Associate Dean"
+        },
+        {
+          "name": "Dr. Indrajeet Mallick",
+          "designation": "Assistant Professor and Head"
+        },
+        {
+          "name": "Mr. Mohammed Aziz-Ur Rahman",
+          "designation": "Professor of Practice"
+        },
+        {
+          "name": "Mr. Mahbub Parvez",
+          "designation": "Associate Professor"
+        },
+        {
+          "name": "Mr. Md. Golam Mostofa",
+          "designation": "Assistant Professor"
+        },
+        {
+          "name": "Ms. Farhana Yeasmin Lina",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Mr. Md. Mehedi Hasan Sawon",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Mr. Mohammad Nurul Afchar",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Ms. Khadiza Akter",
+          "designation": "Lecturer (Senior Scale)"
+        },
+        {
+          "name": "Mr. Firoj Kabir",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Fairooze Waziha",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Asmaul Husna Megha",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Ms. Moriom Akter",
+          "designation": "Lecturer"
+        },
+        {
+          "name": "Md. Morsalin",
+          "designation": "Lecturer"
+        }
+      ]
+    }
+  }
+}
