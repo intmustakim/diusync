@@ -48,7 +48,7 @@ const COURSE_COLORS: Record<string, string> = {
   ECO: "#db2777",
 };
 
-function getCourseColor(code?: string | null): string {
+function getCourseColor(code?: string): string {
   if (!code) return "#2563eb";
   const prefix = code.replace(/[^A-Za-z]/g, "").toUpperCase();
   for (const [k, c] of Object.entries(COURSE_COLORS)) {
@@ -390,7 +390,7 @@ export default function CustomRoutineBuilder() {
         {/* Main 2-Column Layout */}
         <div className="cr-lay">
           {/* Left Column: Find Classes */}
-          <section className="cr-p" id="pf" hidden={mobilePanel === "routine"}>
+          <section className={`cr-p ${mobilePanel === "routine" ? "max-lg:hidden" : ""}`} id="pf">
             <div className="cr-ph">
               <h2>
                 <BookOpen className="i" />
@@ -410,7 +410,7 @@ export default function CustomRoutineBuilder() {
                   >
                     {departments.map((d) => (
                       <option key={d.id} value={d.id}>
-                        {d.shortName || d.id.toUpperCase()} — {formatDeptName(d)}
+                        {formatDeptName(d)}
                       </option>
                     ))}
                   </select>
@@ -548,9 +548,7 @@ export default function CustomRoutineBuilder() {
                             {cls.teacher || cls.teacherInitials}
                           </span>
                         )}
-                        {(cls.courseName?.toLowerCase().includes("lab") || cls.room?.toLowerCase().includes("lab")) && (
-                          <span className="cr-un">LAB</span>
-                        )}
+                        {cls.isLab && <span className="cr-un">LAB</span>}
                       </div>
                       <button
                         type="button"
@@ -572,7 +570,7 @@ export default function CustomRoutineBuilder() {
           </section>
 
           {/* Right Column: My Routine */}
-          <section className="cr-p cr-r" id="pr" hidden={mobilePanel === "find"}>
+          <section className={`cr-p cr-r ${mobilePanel === "find" ? "max-lg:hidden" : ""}`} id="pr">
             <div className="cr-ph">
               <h2>
                 <CheckCircle2 className="i" />
@@ -601,9 +599,8 @@ export default function CustomRoutineBuilder() {
                     return (
                       <div
                         key={day}
-                        className={`cr-wd ${count > 0 ? "on" : ""} ${
-                          hasClash ? "bad" : ""
-                        }`}
+                        className={`cr-wd ${count > 0 ? "on" : ""} ${hasClash ? "bad" : ""
+                          }`}
                       >
                         <small>{day.slice(0, 3)}</small>
                         <b>{count}</b>
