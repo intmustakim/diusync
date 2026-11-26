@@ -17,13 +17,17 @@ export const DEFAULT_DEPARTMENTS: Department[] = [
 export const DEFAULT_DEPARTMENT: Department = DEFAULT_DEPARTMENTS[0];
 
 export function formatDeptName(dept: Department): string {
-  const short = dept.shortName || dept.id.toUpperCase();
-  const name = dept.name || dept.id;
+  const short = (dept.shortName || dept.id || "").trim().toUpperCase();
+  let name = (dept.name || dept.id || "").trim();
+  if (!short) return name;
+  if (!name) return short;
   if (short.toLowerCase() === name.toLowerCase()) return name;
-  if (name.toLowerCase().startsWith(`${short.toLowerCase()} - `) || 
-      name.toLowerCase().startsWith(`${short.toLowerCase()} — `)) {
-    return name;
-  }
+
+  // Strip any accidental repeated short code prefixes like "SWE — ", "SWE - ", "SWE – "
+  const prefixRegex = new RegExp(`^(${short}\\s*[-—–:]*\\s*)+`, "i");
+  name = name.replace(prefixRegex, "").trim();
+
+  if (!name) return short;
   return `${short} — ${name}`;
 }
 

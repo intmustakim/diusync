@@ -48,7 +48,7 @@ const COURSE_COLORS: Record<string, string> = {
   ECO: "#db2777",
 };
 
-function getCourseColor(code?: string): string {
+function getCourseColor(code?: string | null): string {
   if (!code) return "#2563eb";
   const prefix = code.replace(/[^A-Za-z]/g, "").toUpperCase();
   for (const [k, c] of Object.entries(COURSE_COLORS)) {
@@ -548,7 +548,9 @@ export default function CustomRoutineBuilder() {
                             {cls.teacher || cls.teacherInitials}
                           </span>
                         )}
-                        {cls.isLab && <span className="cr-un">LAB</span>}
+                        {(cls.courseName?.toLowerCase().includes("lab") || cls.room?.toLowerCase().includes("lab")) && (
+                          <span className="cr-un">LAB</span>
+                        )}
                       </div>
                       <button
                         type="button"
