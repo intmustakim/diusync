@@ -891,6 +891,32 @@ export async function exportToWord(data: CoverPageData): Promise<void> {
 }
 
 /**
+ * Generate in-memory Cover Page PDF as ArrayBuffer for merging
+ */
+export async function generateCoverPdfBytes(
+  element: HTMLElement
+): Promise<ArrayBuffer> {
+  const canvas = await html2canvas(element, {
+    scale: 2.5,
+    useCORS: true,
+    logging: false,
+    backgroundColor: "#ffffff",
+  });
+
+  const imgData = canvas.toDataURL("image/jpeg", 0.98);
+  const pdf = new jsPDF({
+    orientation: "portrait",
+    unit: "mm",
+    format: "a4",
+  });
+
+  const pageWidth = 210;
+  const pageHeight = 297;
+  pdf.addImage(imgData, "JPEG", 0, 0, pageWidth, pageHeight);
+  return pdf.output("arraybuffer");
+}
+
+/**
  * Generate and download Cover Page as high-res vector PDF (A4 format)
  */
 export async function exportToPdf(
