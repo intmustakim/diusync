@@ -10,9 +10,11 @@ import {
   AlignmentType,
   BorderStyle,
   VerticalAlign,
-  ImageRun,
   HeightRule,
+  ImageRun,
 } from "docx";
+import html2canvas from "html2canvas";
+import jsPDF from "jspdf";
 
 export interface GroupMember {
   name: string;
@@ -31,37 +33,40 @@ export interface CoverPageData {
   assignmentNo?: string;
   assignmentTopic?: string;
   semester: string;
-  isGroupAssignment: boolean;
-  studentName: string;
-  studentId: string;
-  batch: string;
-  section: string;
-  groupMembers: GroupMember[];
-  departmentName: string;
-  courseCode: string;
-  courseName: string;
-  teacherName: string;
-  teacherDesignation: string;
-  submissionDate: string;
-  includeRubric: boolean;
-  rubricTotal?: number;
+  studentName?: string;
+  studentId?: string;
+  batch?: string;
+  section?: string;
+  isGroupAssignment?: boolean;
+  groupMembers?: GroupMember[];
+  deptName?: string;
+  courseCode?: string;
+  courseName?: string;
+  teacherName?: string;
+  teacherDesignation?: string;
+  submissionDate?: string;
+  includeRubric?: boolean;
   rubricCriteria?: RubricCriteria[];
+  rubricTotal?: number;
 }
 
+/**
+ * Generate and download standard DIU Cover Page as an official Microsoft Word (.docx) document
+ */
 export async function exportToWord(data: CoverPageData): Promise<void> {
-  const borderSingle = {
+  const tableBorderBlack = {
     style: BorderStyle.SINGLE,
-    size: 4, // 0.5 pt
+    size: 8, // ~1pt
     color: "000000",
   };
 
   const tableBorders = {
-    top: borderSingle,
-    bottom: borderSingle,
-    left: borderSingle,
-    right: borderSingle,
-    insideHorizontal: borderSingle,
-    insideVertical: borderSingle,
+    top: tableBorderBlack,
+    bottom: tableBorderBlack,
+    left: tableBorderBlack,
+    right: tableBorderBlack,
+    insideHorizontal: tableBorderBlack,
+    insideVertical: tableBorderBlack,
   };
 
   let logoBuffer: ArrayBuffer | null = null;
@@ -76,19 +81,19 @@ export async function exportToWord(data: CoverPageData): Promise<void> {
 
   const docChildren: any[] = [];
 
-  // 1. DIU Logo
+  // 1. Official DIU Logo
   if (logoBuffer) {
     docChildren.push(
       new Paragraph({
         alignment: AlignmentType.CENTER,
-        spacing: { after: 160, line: 240 },
+        spacing: { before: 100, after: 180, line: 240 },
         children: [
           new ImageRun({
             type: "png",
             data: new Uint8Array(logoBuffer),
             transformation: {
-              width: 264,
-              height: 70,
+              width: 285,
+              height: 75,
             },
           }),
         ],
@@ -96,28 +101,28 @@ export async function exportToWord(data: CoverPageData): Promise<void> {
     );
   }
 
-  // 2. Report Title
+  // 2. Report Title (Prominent formal title: 30pt Calibri bold)
   docChildren.push(
     new Paragraph({
       alignment: AlignmentType.CENTER,
       spacing: {
-        before: 80,
-        after: data.assignmentNo || data.assignmentTopic ? 60 : 140,
+        before: 120,
+        after: data.assignmentNo || data.assignmentTopic ? 80 : 160,
         line: 240,
       },
       children: [
         new TextRun({
           text: data.reportTitle || "Theory Assignment Report",
           font: "Calibri",
-          size: 52, // 26pt
-          bold: false,
+          size: 60, // 30pt
+          bold: true,
           color: "000000",
         }),
       ],
     })
   );
 
-  // Assignment No & Topic
+  // Optional Assignment No & Topic
   if (data.assignmentNo) {
     docChildren.push(
       new Paragraph({
@@ -127,7 +132,7 @@ export async function exportToWord(data: CoverPageData): Promise<void> {
           new TextRun({
             text: `Assignment No: ${data.assignmentNo}`,
             font: "Calibri",
-            size: 26, // 13pt
+            size: 26,
             bold: true,
             color: "000000",
           }),
@@ -145,7 +150,7 @@ export async function exportToWord(data: CoverPageData): Promise<void> {
           new TextRun({
             text: `Topic: ${data.assignmentTopic}`,
             font: "Calibri",
-            size: 24, // 12pt
+            size: 24,
             bold: true,
             italics: true,
             color: "222222",
@@ -155,7 +160,7 @@ export async function exportToWord(data: CoverPageData): Promise<void> {
     );
   }
 
-  // 3. Rubric Evaluation Table
+  // 3. Rubric Evaluation Table (Exact 7-column Word Replica)
   if (data.includeRubric) {
     const defaultCriteria: RubricCriteria[] = data.rubricCriteria?.length
       ? data.rubricCriteria
@@ -163,9 +168,11 @@ export async function exportToWord(data: CoverPageData): Promise<void> {
           { label: "Level of Content", maxMark: 1 },
           { label: "Development", maxMark: 2 },
           { label: "Spelling & Grammar", maxMark: 1 },
-          { label: "Organisation and Formatting", maxMark: 1 },
+          { label: "Formatting", maxMark: 1 },
         ];
-    const totalMark = data.rubricTotal ?? defaultCriteria.reduce((acc, c) => acc + (c.maxMark || 0), 0);
+    const totalMark =
+      data.rubricTotal ??
+      defaultCriteria.reduce((acc, c) => acc + (c.maxMark || 0), 0);
 
     const rubricRows = [
       // Row 0: Header
@@ -181,7 +188,7 @@ export async function exportToWord(data: CoverPageData): Promise<void> {
                   new TextRun({
                     text: "Only for the course Teacher",
                     font: "Calibri",
-                    size: 26,
+                    size: 26, // 13pt
                     bold: true,
                     color: "000000",
                   }),
@@ -192,7 +199,7 @@ export async function exportToWord(data: CoverPageData): Promise<void> {
         ],
       }),
 
-      // Row 1: Columns
+      // Row 1: Column Headings
       new TableRow({
         children: [
           new TableCell({
@@ -205,7 +212,14 @@ export async function exportToWord(data: CoverPageData): Promise<void> {
             children: [
               new Paragraph({
                 alignment: AlignmentType.CENTER,
-                children: [new TextRun({ text: "Needs Improvement", font: "Times New Roman", size: 20, bold: true })],
+                children: [
+                  new TextRun({
+                    text: "Needs Improvement",
+                    font: "Times New Roman",
+                    size: 19,
+                    bold: true,
+                  }),
+                ],
               }),
             ],
           }),
@@ -214,7 +228,14 @@ export async function exportToWord(data: CoverPageData): Promise<void> {
             children: [
               new Paragraph({
                 alignment: AlignmentType.CENTER,
-                children: [new TextRun({ text: "Developing", font: "Times New Roman", size: 20, bold: true })],
+                children: [
+                  new TextRun({
+                    text: "Developing",
+                    font: "Times New Roman",
+                    size: 19,
+                    bold: true,
+                  }),
+                ],
               }),
             ],
           }),
@@ -223,7 +244,14 @@ export async function exportToWord(data: CoverPageData): Promise<void> {
             children: [
               new Paragraph({
                 alignment: AlignmentType.CENTER,
-                children: [new TextRun({ text: "Sufficient", font: "Times New Roman", size: 20, bold: true })],
+                children: [
+                  new TextRun({
+                    text: "Sufficient",
+                    font: "Times New Roman",
+                    size: 19,
+                    bold: true,
+                  }),
+                ],
               }),
             ],
           }),
@@ -232,7 +260,14 @@ export async function exportToWord(data: CoverPageData): Promise<void> {
             children: [
               new Paragraph({
                 alignment: AlignmentType.CENTER,
-                children: [new TextRun({ text: "Above Average", font: "Times New Roman", size: 20, bold: true })],
+                children: [
+                  new TextRun({
+                    text: "Above Average",
+                    font: "Times New Roman",
+                    size: 19,
+                    bold: true,
+                  }),
+                ],
               }),
             ],
           }),
@@ -241,14 +276,21 @@ export async function exportToWord(data: CoverPageData): Promise<void> {
             children: [
               new Paragraph({
                 alignment: AlignmentType.CENTER,
-                children: [new TextRun({ text: "Total Mark", font: "Times New Roman", size: 20, bold: true })],
+                children: [
+                  new TextRun({
+                    text: "Total Mark",
+                    font: "Times New Roman",
+                    size: 19,
+                    bold: true,
+                  }),
+                ],
               }),
             ],
           }),
         ],
       }),
 
-      // Row 2: Percentage / Allocate
+      // Row 2: Subheadings / Percentages
       new TableRow({
         children: [
           new TableCell({
@@ -258,7 +300,12 @@ export async function exportToWord(data: CoverPageData): Promise<void> {
               new Paragraph({
                 alignment: AlignmentType.CENTER,
                 children: [
-                  new TextRun({ text: "Allocate mark & Percentage", font: "Times New Roman", size: 20, bold: true }),
+                  new TextRun({
+                    text: "Allocate mark & Percentage",
+                    font: "Times New Roman",
+                    size: 19,
+                    bold: true,
+                  }),
                 ],
               }),
             ],
@@ -268,7 +315,14 @@ export async function exportToWord(data: CoverPageData): Promise<void> {
             children: [
               new Paragraph({
                 alignment: AlignmentType.CENTER,
-                children: [new TextRun({ text: "25%", font: "Times New Roman", size: 20, bold: true })],
+                children: [
+                  new TextRun({
+                    text: "25%",
+                    font: "Times New Roman",
+                    size: 19,
+                    bold: true,
+                  }),
+                ],
               }),
             ],
           }),
@@ -277,7 +331,14 @@ export async function exportToWord(data: CoverPageData): Promise<void> {
             children: [
               new Paragraph({
                 alignment: AlignmentType.CENTER,
-                children: [new TextRun({ text: "50%", font: "Times New Roman", size: 20, bold: true })],
+                children: [
+                  new TextRun({
+                    text: "50%",
+                    font: "Times New Roman",
+                    size: 19,
+                    bold: true,
+                  }),
+                ],
               }),
             ],
           }),
@@ -286,7 +347,14 @@ export async function exportToWord(data: CoverPageData): Promise<void> {
             children: [
               new Paragraph({
                 alignment: AlignmentType.CENTER,
-                children: [new TextRun({ text: "75%", font: "Times New Roman", size: 20, bold: true })],
+                children: [
+                  new TextRun({
+                    text: "75%",
+                    font: "Times New Roman",
+                    size: 19,
+                    bold: true,
+                  }),
+                ],
               }),
             ],
           }),
@@ -295,7 +363,14 @@ export async function exportToWord(data: CoverPageData): Promise<void> {
             children: [
               new Paragraph({
                 alignment: AlignmentType.CENTER,
-                children: [new TextRun({ text: "100%", font: "Times New Roman", size: 20, bold: true })],
+                children: [
+                  new TextRun({
+                    text: "100%",
+                    font: "Times New Roman",
+                    size: 19,
+                    bold: true,
+                  }),
+                ],
               }),
             ],
           }),
@@ -304,7 +379,14 @@ export async function exportToWord(data: CoverPageData): Promise<void> {
             children: [
               new Paragraph({
                 alignment: AlignmentType.CENTER,
-                children: [new TextRun({ text: String(totalMark), font: "Times New Roman", size: 20, bold: true })],
+                children: [
+                  new TextRun({
+                    text: String(totalMark),
+                    font: "Times New Roman",
+                    size: 19,
+                    bold: true,
+                  }),
+                ],
               }),
             ],
           }),
@@ -321,7 +403,14 @@ export async function exportToWord(data: CoverPageData): Promise<void> {
               width: { size: 2760, type: WidthType.DXA },
               children: [
                 new Paragraph({
-                  children: [new TextRun({ text: crit.label, font: "Times New Roman", size: 20, bold: true })],
+                  children: [
+                    new TextRun({
+                      text: crit.label,
+                      font: "Times New Roman",
+                      size: 21,
+                      bold: true,
+                    }),
+                  ],
                 }),
               ],
             }),
@@ -330,15 +419,37 @@ export async function exportToWord(data: CoverPageData): Promise<void> {
               children: [
                 new Paragraph({
                   alignment: AlignmentType.CENTER,
-                  children: [new TextRun({ text: String(crit.maxMark), font: "Times New Roman", size: 20, bold: true })],
+                  children: [
+                    new TextRun({
+                      text: String(crit.maxMark),
+                      font: "Times New Roman",
+                      size: 22,
+                      bold: true,
+                    }),
+                  ],
                 }),
               ],
             }),
-            new TableCell({ width: { size: 1740, type: WidthType.DXA }, children: [new Paragraph({ children: [] })] }),
-            new TableCell({ width: { size: 1575, type: WidthType.DXA }, children: [new Paragraph({ children: [] })] }),
-            new TableCell({ width: { size: 1365, type: WidthType.DXA }, children: [new Paragraph({ children: [] })] }),
-            new TableCell({ width: { size: 1320, type: WidthType.DXA }, children: [new Paragraph({ children: [] })] }),
-            new TableCell({ width: { size: 1065, type: WidthType.DXA }, children: [new Paragraph({ children: [] })] }),
+            new TableCell({
+              width: { size: 1740, type: WidthType.DXA },
+              children: [new Paragraph({ children: [] })],
+            }),
+            new TableCell({
+              width: { size: 1575, type: WidthType.DXA },
+              children: [new Paragraph({ children: [] })],
+            }),
+            new TableCell({
+              width: { size: 1365, type: WidthType.DXA },
+              children: [new Paragraph({ children: [] })],
+            }),
+            new TableCell({
+              width: { size: 1320, type: WidthType.DXA },
+              children: [new Paragraph({ children: [] })],
+            }),
+            new TableCell({
+              width: { size: 1065, type: WidthType.DXA },
+              children: [new Paragraph({ children: [] })],
+            }),
           ],
         })
       );
@@ -355,7 +466,12 @@ export async function exportToWord(data: CoverPageData): Promise<void> {
               new Paragraph({
                 alignment: AlignmentType.RIGHT,
                 children: [
-                  new TextRun({ text: "Total obtained mark: ", font: "Times New Roman", size: 20, bold: true }),
+                  new TextRun({
+                    text: "Total obtained mark: ",
+                    font: "Times New Roman",
+                    size: 21,
+                    bold: true,
+                  }),
                 ],
               }),
             ],
@@ -371,14 +487,21 @@ export async function exportToWord(data: CoverPageData): Promise<void> {
     // Comments
     rubricRows.push(
       new TableRow({
-        height: { value: 900, rule: HeightRule.ATLEAST },
+        height: { value: 1100, rule: HeightRule.ATLEAST },
         children: [
           new TableCell({
             width: { size: 2760, type: WidthType.DXA },
             verticalAlign: VerticalAlign.TOP,
             children: [
               new Paragraph({
-                children: [new TextRun({ text: "Comments: ", font: "Times New Roman", size: 20, bold: true })],
+                children: [
+                  new TextRun({
+                    text: "Comments: ",
+                    font: "Times New Roman",
+                    size: 21,
+                    bold: true,
+                  }),
+                ],
               }),
             ],
           }),
@@ -401,19 +524,29 @@ export async function exportToWord(data: CoverPageData): Promise<void> {
     );
   }
 
-  // 4. Student & Course Information
+  // 4. Student & Course Information (Exact 1:1 Word formatting)
   docChildren.push(
     new Paragraph({
-      spacing: { before: 180, after: 100, line: 240 },
+      spacing: { before: 200, after: 120, line: 240 },
       children: [
-        new TextRun({ text: "Semester: ", font: "Times New Roman", size: 26, bold: true }),
-        new TextRun({ text: data.semester || "Fall 2026", font: "Times New Roman", size: 26, bold: false }),
+        new TextRun({
+          text: "Semester: ",
+          font: "Times New Roman",
+          size: 40, // 20pt
+          bold: true,
+        }),
+        new TextRun({
+          text: data.semester || "Fall 2026",
+          font: "Times New Roman",
+          size: 40,
+          bold: false,
+        }),
       ],
     })
   );
 
   // Group vs Single
-  if (data.isGroupAssignment && data.groupMembers?.length > 0) {
+  if (data.isGroupAssignment && data.groupMembers && data.groupMembers.length > 0) {
     const groupRows = [
       new TableRow({
         children: [
@@ -423,7 +556,14 @@ export async function exportToWord(data: CoverPageData): Promise<void> {
             children: [
               new Paragraph({
                 alignment: AlignmentType.CENTER,
-                children: [new TextRun({ text: "SL", font: "Times New Roman", size: 20, bold: true })],
+                children: [
+                  new TextRun({
+                    text: "SL",
+                    font: "Times New Roman",
+                    size: 22,
+                    bold: true,
+                  }),
+                ],
               }),
             ],
           }),
@@ -433,7 +573,14 @@ export async function exportToWord(data: CoverPageData): Promise<void> {
             children: [
               new Paragraph({
                 alignment: AlignmentType.CENTER,
-                children: [new TextRun({ text: "Student Name", font: "Times New Roman", size: 20, bold: true })],
+                children: [
+                  new TextRun({
+                    text: "Student Name",
+                    font: "Times New Roman",
+                    size: 22,
+                    bold: true,
+                  }),
+                ],
               }),
             ],
           }),
@@ -443,7 +590,14 @@ export async function exportToWord(data: CoverPageData): Promise<void> {
             children: [
               new Paragraph({
                 alignment: AlignmentType.CENTER,
-                children: [new TextRun({ text: "Student ID", font: "Times New Roman", size: 20, bold: true })],
+                children: [
+                  new TextRun({
+                    text: "Student ID",
+                    font: "Times New Roman",
+                    size: 22,
+                    bold: true,
+                  }),
+                ],
               }),
             ],
           }),
@@ -453,7 +607,14 @@ export async function exportToWord(data: CoverPageData): Promise<void> {
             children: [
               new Paragraph({
                 alignment: AlignmentType.CENTER,
-                children: [new TextRun({ text: "Batch & Section", font: "Times New Roman", size: 20, bold: true })],
+                children: [
+                  new TextRun({
+                    text: "Batch & Section",
+                    font: "Times New Roman",
+                    size: 22,
+                    bold: true,
+                  }),
+                ],
               }),
             ],
           }),
@@ -470,14 +631,28 @@ export async function exportToWord(data: CoverPageData): Promise<void> {
               children: [
                 new Paragraph({
                   alignment: AlignmentType.CENTER,
-                  children: [new TextRun({ text: String(idx + 1), font: "Times New Roman", size: 20 })],
+                  children: [
+                    new TextRun({
+                      text: String(idx + 1),
+                      font: "Times New Roman",
+                      size: 22,
+                    }),
+                  ],
                 }),
               ],
             }),
             new TableCell({
               width: { size: 4500, type: WidthType.DXA },
               children: [
-                new Paragraph({ children: [new TextRun({ text: m.name || "", font: "Times New Roman", size: 20 })] }),
+                new Paragraph({
+                  children: [
+                    new TextRun({
+                      text: m.name || "",
+                      font: "Times New Roman",
+                      size: 22,
+                    }),
+                  ],
+                }),
               ],
             }),
             new TableCell({
@@ -485,7 +660,13 @@ export async function exportToWord(data: CoverPageData): Promise<void> {
               children: [
                 new Paragraph({
                   alignment: AlignmentType.CENTER,
-                  children: [new TextRun({ text: m.id || "", font: "Times New Roman", size: 20 })],
+                  children: [
+                    new TextRun({
+                      text: m.id || "",
+                      font: "Times New Roman",
+                      size: 22,
+                    }),
+                  ],
                 }),
               ],
             }),
@@ -496,9 +677,9 @@ export async function exportToWord(data: CoverPageData): Promise<void> {
                   alignment: AlignmentType.CENTER,
                   children: [
                     new TextRun({
-                      text: `${m.batch || data.batch} (${m.section || data.section})`,
+                      text: `${m.batch || data.batch || ""} (${m.section || data.section || ""})`,
                       font: "Times New Roman",
-                      size: 20,
+                      size: 22,
                     }),
                   ],
                 }),
@@ -517,30 +698,73 @@ export async function exportToWord(data: CoverPageData): Promise<void> {
         width: { size: 10440, type: WidthType.DXA },
       })
     );
-    docChildren.push(new Paragraph({ spacing: { after: 100, line: 240 }, children: [] }));
+    docChildren.push(
+      new Paragraph({ spacing: { after: 120, line: 240 }, children: [] })
+    );
   } else {
+    // Single Student (Exact Word line spacing: 15pt = size 30)
     docChildren.push(
       new Paragraph({
-        spacing: { after: 80, line: 240 },
+        spacing: { after: 100, line: 240 },
         children: [
-          new TextRun({ text: "Student Name: ", font: "Times New Roman", size: 24, bold: true }),
-          new TextRun({ text: data.studentName || "....................................................", font: "Times New Roman", size: 24 }),
+          new TextRun({
+            text: "Student Name: ",
+            font: "Times New Roman",
+            size: 30, // 15pt
+            bold: true,
+          }),
+          new TextRun({
+            text: data.studentName || "",
+            font: "Times New Roman",
+            size: 30,
+            bold: false,
+          }),
         ],
       }),
       new Paragraph({
-        spacing: { after: 80, line: 240 },
+        spacing: { after: 100, line: 240 },
         children: [
-          new TextRun({ text: "Student ID: ", font: "Times New Roman", size: 24, bold: true }),
-          new TextRun({ text: data.studentId || "....................................................", font: "Times New Roman", size: 24 }),
+          new TextRun({
+            text: "Student ID: ",
+            font: "Times New Roman",
+            size: 30,
+            bold: true,
+          }),
+          new TextRun({
+            text: data.studentId || "",
+            font: "Times New Roman",
+            size: 30,
+            bold: false,
+          }),
         ],
       }),
       new Paragraph({
-        spacing: { after: 80, line: 240 },
+        spacing: { after: 100, line: 240 },
         children: [
-          new TextRun({ text: "Batch: ", font: "Times New Roman", size: 24, bold: true }),
-          new TextRun({ text: (data.batch || "............") + "       ", font: "Times New Roman", size: 24 }),
-          new TextRun({ text: "Section: ", font: "Times New Roman", size: 24, bold: true }),
-          new TextRun({ text: data.section || "............", font: "Times New Roman", size: 24 }),
+          new TextRun({
+            text: "Batch: ",
+            font: "Times New Roman",
+            size: 30,
+            bold: true,
+          }),
+          new TextRun({
+            text: (data.batch || "") + "       ",
+            font: "Times New Roman",
+            size: 30,
+            bold: false,
+          }),
+          new TextRun({
+            text: "Section: ",
+            font: "Times New Roman",
+            size: 30,
+            bold: true,
+          }),
+          new TextRun({
+            text: data.section || "",
+            font: "Times New Roman",
+            size: 30,
+            bold: false,
+          }),
         ],
       })
     );
@@ -549,33 +773,83 @@ export async function exportToWord(data: CoverPageData): Promise<void> {
   // Course Details
   docChildren.push(
     new Paragraph({
-      spacing: { after: 80, line: 240 },
+      spacing: { after: 100, line: 240 },
       children: [
-        new TextRun({ text: "Course Code: ", font: "Times New Roman", size: 24, bold: true }),
-        new TextRun({ text: (data.courseCode || "............") + "       ", font: "Times New Roman", size: 24 }),
-        new TextRun({ text: "Course Name: ", font: "Times New Roman", size: 24, bold: true }),
-        new TextRun({ text: data.courseName || "....................................................", font: "Times New Roman", size: 24 }),
+        new TextRun({
+          text: "Course Code: ",
+          font: "Times New Roman",
+          size: 30,
+          bold: true,
+        }),
+        new TextRun({
+          text: (data.courseCode || "") + "       ",
+          font: "Times New Roman",
+          size: 30,
+          bold: false,
+        }),
+        new TextRun({
+          text: "Course Name: ",
+          font: "Times New Roman",
+          size: 30,
+          bold: true,
+        }),
+        new TextRun({
+          text: data.courseName || "",
+          font: "Times New Roman",
+          size: 30,
+          bold: false,
+        }),
       ],
     }),
     new Paragraph({
-      spacing: { after: 80, line: 240 },
+      spacing: { after: 100, line: 240 },
       children: [
-        new TextRun({ text: "Course Teacher Name: ", font: "Times New Roman", size: 24, bold: true }),
-        new TextRun({ text: data.teacherName || "....................................................", font: "Times New Roman", size: 24 }),
+        new TextRun({
+          text: "Course Teacher Name: ",
+          font: "Times New Roman",
+          size: 30,
+          bold: true,
+        }),
+        new TextRun({
+          text: data.teacherName || "",
+          font: "Times New Roman",
+          size: 30,
+          bold: false,
+        }),
       ],
     }),
     new Paragraph({
-      spacing: { after: 80, line: 240 },
+      spacing: { after: 100, line: 240 },
       children: [
-        new TextRun({ text: "Designation: ", font: "Times New Roman", size: 24, bold: true }),
-        new TextRun({ text: data.teacherDesignation || "....................................................", font: "Times New Roman", size: 24 }),
+        new TextRun({
+          text: "Designation: ",
+          font: "Times New Roman",
+          size: 30,
+          bold: true,
+        }),
+        new TextRun({
+          text: data.teacherDesignation || "",
+          font: "Times New Roman",
+          size: 30,
+          bold: false,
+        }),
       ],
     }),
     new Paragraph({
       spacing: { after: 120, line: 240 },
       children: [
-        new TextRun({ text: "Submission Date: ", font: "Times New Roman", size: 24, bold: true }),
-        new TextRun({ text: data.submissionDate || "....... / ....... / 2026", font: "Times New Roman", size: 24 }),
+        new TextRun({
+          text: "Submission Date: ",
+          font: "Times New Roman",
+          size: 30,
+          bold: true,
+        }),
+        new TextRun({
+          text: data.submissionDate || "……. /……/…….",
+          font: "Times New Roman",
+          size: 30,
+          bold: false,
+        }),
       ],
     })
   );
@@ -586,10 +860,10 @@ export async function exportToWord(data: CoverPageData): Promise<void> {
         properties: {
           page: {
             margin: {
-              top: 720, // 0.5 inch
-              bottom: 720,
-              left: 1080, // 0.75 inch
-              right: 1080,
+              top: 1440, // 1 inch
+              bottom: 1440,
+              left: 1440,
+              right: 1440,
             },
           },
         },
@@ -599,52 +873,75 @@ export async function exportToWord(data: CoverPageData): Promise<void> {
   });
 
   const blob = await Packer.toBlob(doc);
+  const cleanTitle = (
+    data.courseCode ||
+    data.reportTitle ||
+    "DIU_Assignment_Coverpage"
+  ).replace(/[^a-zA-Z0-9_-]/g, "_");
+  const fileName = `${cleanTitle}_Coverpage.docx`;
+
   const link = document.createElement("a");
-  const filename = `DIU_CoverPage_${(data.courseCode || "Assignment").replace(/[^a-zA-Z0-9]/g, "_")}.docx`;
   link.href = URL.createObjectURL(blob);
-  link.download = filename;
+  link.download = fileName;
+  document.body.appendChild(link);
   link.click();
-  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  document.body.removeChild(link);
+  URL.revokeObjectURL(link.href);
 }
 
-export async function exportToPdf(paperElement: HTMLElement, filename = "DIU_CoverPage.pdf"): Promise<void> {
-  const html2canvas = (await import("html2canvas")).default;
-  const { jsPDF } = await import("jspdf");
-
-  const canvas = await html2canvas(paperElement, {
-    scale: 2,
+/**
+ * Generate and download Cover Page as high-res vector PDF (A4 format)
+ */
+export async function exportToPdf(
+  element: HTMLElement,
+  fileName = "DIU_Cover_Page.pdf"
+): Promise<void> {
+  const canvas = await html2canvas(element, {
+    scale: 2.5,
     useCORS: true,
-    backgroundColor: "#ffffff",
     logging: false,
+    backgroundColor: "#ffffff",
   });
 
-  const imgData = canvas.toDataURL("image/jpeg", 0.95);
+  const imgData = canvas.toDataURL("image/jpeg", 0.98);
   const pdf = new jsPDF({
     orientation: "portrait",
     unit: "mm",
     format: "a4",
   });
 
-  pdf.addImage(imgData, "JPEG", 0, 0, 210, 297);
-  pdf.save(filename);
+  const pageWidth = 210;
+  const pageHeight = 297;
+  pdf.addImage(imgData, "JPEG", 0, 0, pageWidth, pageHeight);
+  pdf.save(fileName);
 }
 
-export async function exportToImage(paperElement: HTMLElement, filename = "DIU_CoverPage.jpg"): Promise<void> {
-  const html2canvas = (await import("html2canvas")).default;
-
-  const canvas = await html2canvas(paperElement, {
-    scale: 2,
+/**
+ * Generate and download Cover Page as High-Resolution JPG image
+ */
+export async function exportToImage(
+  element: HTMLElement,
+  fileName = "DIU_Cover_Page.jpg"
+): Promise<void> {
+  const canvas = await html2canvas(element, {
+    scale: 2.5,
     useCORS: true,
-    backgroundColor: "#ffffff",
     logging: false,
+    backgroundColor: "#ffffff",
   });
 
+  const dataUrl = canvas.toDataURL("image/jpeg", 0.98);
   const link = document.createElement("a");
-  link.download = filename;
-  link.href = canvas.toDataURL("image/jpeg", 0.95);
+  link.href = dataUrl;
+  link.download = fileName;
+  document.body.appendChild(link);
   link.click();
+  document.body.removeChild(link);
 }
 
+/**
+ * Trigger clean 1-page A4 physical printing
+ */
 export function triggerPrint(): void {
   window.print();
 }

@@ -1,22 +1,122 @@
 "use client";
 
 import { useState, useMemo, useEffect } from "react";
-import { useRouter } from "next/navigation";
 import { usePersonalization } from "@/hooks/use-personalization";
-import { useDepartments, useLiveVersionId, useDirectory, useClasses, useCourseMappings } from "@/lib/db";
-import { formatDeptName } from "@/lib/departments";
+import {
+  useDepartments,
+  useLiveVersionId,
+  useDirectory,
+  useClasses,
+  useCourseMappings,
+} from "@/lib/db";
+import { formatDeptName, findDepartment } from "@/lib/departments";
 import { ClassEntry, DayName, DAY_ORDER } from "@/lib/types";
-import { findDepartment } from "@/lib/departments";
-import { ChevronLeft, Plus, Trash2, Save, Search, BookOpen, Clock, MapPin, User, CheckCircle2, Blocks, LayoutGrid, List } from "lucide-react";
-import { timeToMinutes, formatTime } from "@/lib/normalize";
+import {
+  Columns3,
+  Search,
+  Calendar,
+  BookOpen,
+  CheckCircle2,
+  Clock,
+  DoorClosed,
+  GraduationCap,
+  Plus,
+  Check,
+  Trash2,
+  Save,
+  Download,
+  AlertTriangle,
+  ChevronDown,
+} from "lucide-react";
+import { timeToMinutes } from "@/lib/normalize";
 import { useTrackVisit } from "@/lib/analytics";
 import { useMinLoadingTime } from "@/hooks/use-min-loading-time";
 import { PageLoader } from "@/components/PageLoader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { SearchableDropdown } from "@/components/ui/SearchableDropdown";
+import { toast } from "sonner";
+import "./custom-routine.css";
+
+const COURSE_COLORS: Record<string, string> = {
+  SE: "#2563eb",
+  CSE: "#0d9488",
+  MAT: "#10b981",
+  PHY: "#8b5cf6",
+  ENG: "#f59e0b",
+  AOL: "#f97316",
+  BNS: "#64748b",
+  ACT: "#0891b2",
+  ECO: "#db2777",
+};
+
+function getCourseColor(code?: string | null): string {
+  if (!code) return "#2563eb";
+  const prefix = code.replace(/[^A-Za-z]/g, "").toUpperCase();
+  for (const [k, c] of Object.entries(COURSE_COLORS)) {
+    if (prefix.startsWith(k)) return c;
+  }
+  return "#2563eb";
+}
+
+function exportToIcs(classes: ClassEntry[]) {
+  const DAY_TO_BYDAY: Record<string, string> = {
+    Saturday: "SA",
+    Sunday: "SU",
+    Monday: "MO",
+    Tuesday: "TU",
+    Wednesday: "WE",
+    Thursday: "TH",
+    Friday: "FR",
+  };
+  const DAY_TO_JS_DAY: Record<string, number> = {
+    Saturday: 6,
+    Sunday: 0,
+    Monday: 1,
+    Tuesday: 2,
+    Wednesday: 3,
+    Thursday: 4,
+    Friday: 5,
+  };
+  const pad = (n: number) => ("0" + n).slice(-2);
+  const lines = [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//DIU Sync//Custom routine//EN",
+  ];
+  classes.forEach((c, i) => {
+    const d = new Date();
+    d.setHours(0, 0, 0, 0);
+    const targetDay = DAY_TO_JS_DAY[c.day] ?? 0;
+    d.setDate(d.getDate() + ((targetDay - d.getDay() + 7) % 7));
+    const ds = `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}`;
+    const startMins = timeToMinutes(c.startTime);
+    const endMins = timeToMinutes(c.endTime);
+    const startStr = `${pad(Math.floor(startMins / 60))}${pad(startMins % 60)}00`;
+    const endStr = `${pad(Math.floor(endMins / 60))}${pad(endMins % 60)}00`;
+    lines.push(
+      "BEGIN:VEVENT",
+      `UID:diusync-cr-${i}-${Date.now()}@diusync`,
+      `DTSTAMP:${ds}T000000`,
+      `DTSTART:${ds}T${startStr}`,
+      `DTEND:${ds}T${endStr}`,
+      `RRULE:FREQ=WEEKLY;BYDAY=${DAY_TO_BYDAY[c.day] || "SA"}`,
+      `SUMMARY:${c.courseCode || ""} ${(c.courseName || "").replace(/[,;]/g, " ")}`,
+      `LOCATION:${c.room || ""}`,
+      `DESCRIPTION:Teacher ${c.teacher || c.teacherInitials || ""} - Batch ${c.batch || ""}-${c.section || ""}`,
+      "END:VEVENT"
+    );
+  });
+  lines.push("END:VCALENDAR");
+  const blob = new Blob([lines.join("\r\n")], { type: "text/calendar" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "custom-routine.ics";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 500);
+  toast.success("Calendar file (.ics) downloaded");
+}
 
 export default function CustomRoutineBuilder() {
-  const router = useRouter();
   useTrackVisit();
   const { savedCustomClasses, saveCustomClasses, isLoaded } = usePersonalization();
   const { departments, loading: deptsLoading } = useDepartments();
@@ -26,8 +126,9 @@ export default function CustomRoutineBuilder() {
   const [section, setSection] = useState<string>("");
   const [cart, setCart] = useState<ClassEntry[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
+  const [selectedDay, setSelectedDay] = useState<string>("All");
   const [savedSuccess, setSavedSuccess] = useState(false);
-  const [mobileTab, setMobileTab] = useState<"explorer" | "cart">("explorer");
+  const [mobilePanel, setMobilePanel] = useState<"find" | "routine">("find");
 
   // Initialize cart from saved state
   useEffect(() => {
@@ -37,84 +138,193 @@ export default function CustomRoutineBuilder() {
   }, [isLoaded, savedCustomClasses]);
 
   const department = findDepartment(departments, deptId);
-  const { versionId } = useLiveVersionId(department.id);
+  const { versionId } = useLiveVersionId(department?.id || "swe");
   const { directory, loading: dirLoading } = useDirectory(versionId);
-  const { mappings } = useCourseMappings(department.id);
-  
+  const { mappings } = useCourseMappings(department?.id || "swe");
+
   // Available batches and sections
-  const batches = Object.keys(directory || {});
-  const sections = directory?.[batch] || [];
+  const batches = useMemo(() => {
+    const rawBatches = Object.keys(directory || {});
+    return rawBatches.sort((a, b) => {
+      const numA = parseInt(a, 10);
+      const numB = parseInt(b, 10);
+      if (!isNaN(numA) && !isNaN(numB)) return numB - numA;
+      return b.localeCompare(a);
+    });
+  }, [directory]);
+
+  const sections = useMemo(() => {
+    return directory?.[batch] || [];
+  }, [directory, batch]);
 
   // Automatically select first batch/section when available
   useEffect(() => {
-    if (batches.length > 0 && !batch) {
+    if (batches.length > 0 && (!batch || !batches.includes(batch))) {
       setBatch(batches[0]);
     }
   }, [batches, batch]);
 
   useEffect(() => {
-    if (sections.length > 0 && !section) {
-      setSection(sections[0]);
-    } else if (sections.length > 0 && !sections.includes(section)) {
+    if (sections.length > 0 && (!section || !sections.includes(section))) {
       setSection(sections[0]);
     }
   }, [sections, section]);
 
   // Load classes for selected batch/section
-  const { classes: availableClasses, loading: classesLoading } = useClasses(versionId, batch, section);
+  const { classes: availableClasses, loading: classesLoading } = useClasses(
+    versionId,
+    batch,
+    section
+  );
 
-  // Filter classes by search query
+  // Mapped and filtered classes
   const filteredAvailableClasses = useMemo(() => {
-    const mappedClasses = availableClasses.map(c => ({
+    const mapped = availableClasses.map((c) => ({
       ...c,
-      courseName: mappings[c.courseCode || ""] || c.courseName || "Unknown Course"
+      dept: deptId,
+      batch: batch,
+      section: section,
+      courseName: mappings[c.courseCode || ""] || c.courseName || "Unknown Course",
     }));
-    if (!searchQuery) return mappedClasses;
-    const lowerQ = searchQuery.toLowerCase();
-    return mappedClasses.filter(c => 
-      c.courseName?.toLowerCase().includes(lowerQ) ||
-      c.courseCode?.toLowerCase().includes(lowerQ) ||
-      c.teacher?.toLowerCase().includes(lowerQ) ||
-      c.teacherInitials?.toLowerCase().includes(lowerQ)
-    );
-  }, [availableClasses, searchQuery, mappings]);
 
-  const handleAddClass = (cls: ClassEntry) => {
-    if (!cart.some(c => c.id === cls.id)) {
-      setCart([...cart, cls]);
+    if (!searchQuery.trim()) return mapped;
+    const lowerQ = searchQuery.toLowerCase().trim();
+    return mapped.filter(
+      (c) =>
+        c.courseName?.toLowerCase().includes(lowerQ) ||
+        c.courseCode?.toLowerCase().includes(lowerQ) ||
+        c.teacher?.toLowerCase().includes(lowerQ) ||
+        c.teacherInitials?.toLowerCase().includes(lowerQ) ||
+        c.room?.toLowerCase().includes(lowerQ)
+    );
+  }, [availableClasses, searchQuery, mappings, deptId, batch, section]);
+
+  // Count available classes by day
+  const dayCounts = useMemo(() => {
+    const counts: Record<string, number> = {};
+    filteredAvailableClasses.forEach((c) => {
+      counts[c.day] = (counts[c.day] || 0) + 1;
+    });
+    return counts;
+  }, [filteredAvailableClasses]);
+
+  // Displayed classes filtered by selected day
+  const displayedClasses = useMemo(() => {
+    if (selectedDay === "All") return filteredAvailableClasses;
+    return filteredAvailableClasses.filter((c) => c.day === selectedDay);
+  }, [filteredAvailableClasses, selectedDay]);
+
+  // Clash detection in cart
+  const { clashes, clashList } = useMemo(() => {
+    const bad: Record<string, ClassEntry> = {};
+    const pairs: { a: ClassEntry; b: ClassEntry }[] = [];
+    for (let i = 0; i < cart.length; i++) {
+      for (let j = i + 1; j < cart.length; j++) {
+        const a = cart[i];
+        const b = cart[j];
+        if (a.day !== b.day) continue;
+        const aStart = timeToMinutes(a.startTime);
+        const aEnd = timeToMinutes(a.endTime);
+        const bStart = timeToMinutes(b.startTime);
+        const bEnd = timeToMinutes(b.endTime);
+        if (aStart < bEnd && bStart < aEnd) {
+          bad[a.id] = b;
+          bad[b.id] = a;
+          pairs.push({ a, b });
+        }
+      }
+    }
+    return { clashes: bad, clashList: pairs };
+  }, [cart]);
+
+  // Group cart classes by day
+  const groupedCart = useMemo(() => {
+    const groups: Record<string, ClassEntry[]> = {};
+    cart.forEach((c) => {
+      if (!groups[c.day]) groups[c.day] = [];
+      groups[c.day].push(c);
+    });
+
+    for (const d of Object.keys(groups)) {
+      groups[d].sort(
+        (a, b) => timeToMinutes(a.startTime) - timeToMinutes(b.startTime)
+      );
+    }
+    return groups;
+  }, [cart]);
+
+  // Cart counts per day for week mini-chart
+  const cartDayCounts = useMemo(() => {
+    const counts: Record<string, number> = {};
+    cart.forEach((c) => {
+      counts[c.day] = (counts[c.day] || 0) + 1;
+    });
+    return counts;
+  }, [cart]);
+
+  const dayClashes = useMemo(() => {
+    const badDays: Record<string, boolean> = {};
+    clashList.forEach((p) => {
+      badDays[p.a.day] = true;
+    });
+    return badDays;
+  }, [clashList]);
+
+  const activeDaysCount = useMemo(() => {
+    return Object.keys(groupedCart).filter((d) => groupedCart[d].length > 0).length;
+  }, [groupedCart]);
+
+  const handleToggleClass = (cls: ClassEntry) => {
+    const exists = cart.some((c) => c.id === cls.id);
+    if (exists) {
+      setCart((prev) => prev.filter((c) => c.id !== cls.id));
+      setSavedSuccess(false);
+      toast("Class removed from routine");
+    } else {
+      // Check if this class causes a new clash
+      const cStart = timeToMinutes(cls.startTime);
+      const cEnd = timeToMinutes(cls.endTime);
+      const clash = cart.find((existing) => {
+        if (existing.day !== cls.day) return false;
+        const eStart = timeToMinutes(existing.startTime);
+        const eEnd = timeToMinutes(existing.endTime);
+        return cStart < eEnd && eStart < cEnd;
+      });
+
+      setCart((prev) => [...prev, cls]);
+      setSavedSuccess(false);
+
+      if (clash) {
+        toast.warning(
+          `Heads up: this class overlaps with ${clash.courseCode || "another class"} on ${cls.day}`
+        );
+      } else {
+        toast.success(`Added ${cls.courseCode || "class"} to your routine`);
+      }
     }
   };
 
   const handleRemoveClass = (clsId: string) => {
-    setCart(cart.filter(c => c.id !== clsId));
+    setCart((prev) => prev.filter((c) => c.id !== clsId));
+    setSavedSuccess(false);
+    toast("Class removed from routine");
+  };
+
+  const handleClearCart = () => {
+    if (confirm("Are you sure you want to clear your custom routine?")) {
+      setCart([]);
+      saveCustomClasses([]);
+      setSavedSuccess(false);
+      toast("Routine cleared");
+    }
   };
 
   const handleSave = () => {
     saveCustomClasses(cart);
     setSavedSuccess(true);
+    toast.success("Routine saved on this device!");
     setTimeout(() => setSavedSuccess(false), 3000);
   };
-
-  // Group cart classes by day
-  const groupedCart = useMemo(() => {
-    const groups: Record<string, ClassEntry[]> = {};
-    cart.forEach(c => {
-      if (!groups[c.day]) groups[c.day] = [];
-      groups[c.day].push(c);
-    });
-    
-    // Sort classes within each day
-    for (const d of Object.keys(groups)) {
-      groups[d].sort((a, b) => timeToMinutes(a.startTime) - timeToMinutes(b.startTime));
-      // Map names in the cart
-      groups[d] = groups[d].map(c => ({
-        ...c,
-        courseName: mappings[c.courseCode || ""] || c.courseName || "Unknown Course"
-      }));
-    }
-    
-    return groups;
-  }, [cart, mappings]);
 
   const isLoading = useMinLoadingTime(!isLoaded || deptsLoading);
 
@@ -123,259 +333,373 @@ export default function CustomRoutineBuilder() {
   }
 
   return (
-    <div className="min-h-screen w-full bg-background flex flex-col items-center">
-      {/* Header */}
-      <div className="border-b border-[var(--border)] pb-8 pt-8 px-4 shrink-0 w-full flex justify-center bg-[var(--bg)]">
-        <div className="container mx-auto max-w-6xl flex flex-col md:flex-row md:items-end justify-between gap-4">
+    <div className="w-full bg-[var(--bg)] text-[var(--fg)] pb-24">
+      <div className="w">
+        {/* Top Header */}
+        <div className="cr-h">
           <div>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[var(--card)] border border-[var(--border)] text-[var(--muted)] mb-3 shadow-xs">
-              <Blocks className="h-3.5 w-3.5 text-[var(--fg)]" />
+            <span className="cr-ey">
+              <Columns3 className="i" />
               Timetable builder
             </span>
-            <h1 className="font-['Bricolage_Grotesque',sans-serif] text-3xl font-extrabold sm:text-4xl tracking-tight text-[var(--fg)]">
-              Custom Routine
+            <h1>
+              Custom <mark>routine</mark>
             </h1>
-            <p className="text-[var(--muted)] text-sm max-w-md mt-1 leading-relaxed">
+            <p className="cr-ld">
               Mix and match classes from different batches and sections to build your personalized routine.
             </p>
           </div>
-
-          <button 
+          <button
+            type="button"
             onClick={handleSave}
             disabled={cart.length === 0}
-            className={`flex items-center justify-center gap-2 px-5 py-2.5 rounded-[8px] text-xs font-semibold transition-all shadow-xs cursor-pointer
-              ${cart.length > 0 
-                ? savedSuccess 
-                  ? "bg-[var(--card)] text-[var(--ok)] border border-[var(--border)]" 
-                  : "bg-[var(--fg)] text-[var(--bg)] hover:opacity-90 active:scale-[0.98]" 
-                : "border border-[var(--border)] bg-[var(--fld)] text-[var(--muted)] opacity-40 cursor-not-allowed"}`}
+            className={`cr-sv ${savedSuccess && cart.length > 0 ? "ok" : ""}`}
           >
-            {savedSuccess ? <CheckCircle2 className="h-4 w-4 text-[var(--ok)]" /> : <Save className="h-4 w-4" />}
-            {savedSuccess ? "Routine Saved!" : "Save My Routine"}
+            {savedSuccess && cart.length > 0 ? (
+              <Check className="i" />
+            ) : (
+              <Save className="i" />
+            )}
+            <span>{savedSuccess && cart.length > 0 ? "Saved" : "Save my routine"}</span>
           </button>
         </div>
-      </div>
 
-      {/* Mobile Tabs */}
-      <div className="lg:hidden container mx-auto max-w-6xl w-full px-4 mt-6 shrink-0">
-        <div className="flex bg-[var(--fld)] p-1 rounded-[10px] border border-[var(--fbd)] gap-1">
-          <button 
-            onClick={() => setMobileTab("explorer")}
-            className={`flex-1 flex justify-center items-center gap-2 py-2 rounded-[7px] font-semibold text-xs transition-colors
-              ${mobileTab === "explorer" ? "bg-[var(--card)] text-[var(--fg)] shadow-xs" : "text-[var(--muted)] hover:text-[var(--fg)]"}`}
+        {/* Mobile Panel Toggle Bar */}
+        <div className="cr-mt" role="group" aria-label="Panel">
+          <button
+            type="button"
+            data-p="f"
+            aria-pressed={mobilePanel === "find"}
+            onClick={() => setMobilePanel("find")}
           >
-            <LayoutGrid className="h-4 w-4" /> Explorer
+            <Search className="i" />
+            Find classes
           </button>
-          <button 
-            onClick={() => setMobileTab("cart")}
-            className={`flex-1 flex justify-center items-center gap-2 py-2 rounded-[7px] font-semibold text-xs transition-colors
-              ${mobileTab === "cart" ? "bg-[var(--card)] text-[var(--fg)] shadow-xs" : "text-[var(--muted)] hover:text-[var(--fg)]"}`}
+          <button
+            type="button"
+            data-p="r"
+            aria-pressed={mobilePanel === "routine"}
+            onClick={() => setMobilePanel("routine")}
           >
-            <List className="h-4 w-4" /> My Cart ({cart.length})
+            <Calendar className="i" />
+            My routine
+            <em id="mc">{cart.length}</em>
           </button>
         </div>
-      </div>
 
-      {/* Main Content Workspace */}
-      <div className="flex-1 container mx-auto max-w-6xl w-full px-4 pt-6 pb-28 overflow-hidden">
-        <div className="grid lg:grid-cols-2 gap-8 h-full">
-          
-          {/* Left Column: Explorer */}
-          <div className={`flex-col h-[calc(100vh-320px)] lg:h-[calc(100vh-230px)] border border-[var(--border)] rounded-[18px] bg-[var(--card)] shadow-xs overflow-hidden flex ${mobileTab !== 'explorer' ? 'hidden lg:flex' : ''}`}>
-            <div className="p-5 border-b border-[var(--border)] bg-[var(--fld)] shrink-0">
-              <h2 className="text-sm font-bold mb-3 flex items-center gap-2 text-[var(--fg)]">
-                <BookOpen className="h-4 w-4 text-[var(--muted)]" />
-                Find Classes
+        {/* Main 2-Column Layout */}
+        <div className="cr-lay">
+          {/* Left Column: Find Classes */}
+          <section className="cr-p" id="pf" hidden={mobilePanel === "routine"}>
+            <div className="cr-ph">
+              <h2>
+                <BookOpen className="i" />
+                Find classes
               </h2>
-              
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-3">
-                <SearchableDropdown
-                  label="Dept"
-                  value={deptId}
-                  onChange={(val) => setDeptId(val)}
-                  options={departments.map((d) => ({
-                    value: d.id,
-                    label: formatDeptName(d),
-                  }))}
-                  placeholder="Select Dept"
-                  searchPlaceholder="Search dept..."
-                  triggerClassName="h-[40px] text-xs rounded-[10px]"
-                />
-                <SearchableDropdown
-                  label="Batch"
-                  value={batch}
-                  onChange={(val) => setBatch(val)}
-                  disabled={dirLoading}
-                  options={batches.map((b) => ({
-                    value: b,
-                    label: `Batch ${b}`,
-                  }))}
-                  placeholder={dirLoading ? "Loading..." : "Select Batch"}
-                  searchPlaceholder="Search batch..."
-                  triggerClassName="h-[40px] text-xs rounded-[10px]"
-                />
-                <SearchableDropdown
-                  label="Section"
-                  value={section}
-                  onChange={(val) => setSection(val)}
-                  disabled={dirLoading || !batch}
-                  options={sections.map((s) => ({
-                    value: s,
-                    label: `Sec ${s}`,
-                  }))}
-                  placeholder="Select Section"
-                  searchPlaceholder="Search sec..."
-                  triggerClassName="h-[40px] text-xs rounded-[10px]"
-                />
-              </div>
-
-              <label className="flex items-center gap-2.5 w-full bg-[var(--sub)] border-2 border-transparent rounded-[14px] px-3 h-11 focus-within:border-[var(--fg)] transition-colors cursor-text">
-                <Search className="h-4 w-4 text-[var(--mut)] shrink-0" />
-                <input 
-                  type="text" 
-                  placeholder="Search code, name, teacher..."
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="flex-1 min-w-0 bg-transparent text-xs focus:outline-none font-medium text-[var(--fg)] placeholder:text-[var(--mut)]"
-                />
-              </label>
             </div>
 
-            <div className="flex-1 overflow-y-auto p-4 custom-scrollbar bg-[var(--card)]">
-              {classesLoading ? (
-                <div className="flex items-center justify-center h-32">
-                  <div className="h-6 w-6 animate-spin rounded-full border-2 border-[var(--fg)] border-t-transparent" />
+            {/* Department, Batch, Section Dropdowns */}
+            <div className="cr-fl">
+              <div className="cr-f">
+                <label htmlFor="fd">Dept</label>
+                <div className="cr-sel">
+                  <select
+                    id="fd"
+                    value={deptId}
+                    onChange={(e) => setDeptId(e.target.value)}
+                  >
+                    {departments.map((d) => (
+                      <option key={d.id} value={d.id}>
+                        {d.shortName || d.id.toUpperCase()} — {formatDeptName(d)}
+                      </option>
+                    ))}
+                  </select>
+                  <ChevronDown className="i" />
                 </div>
-              ) : filteredAvailableClasses.length === 0 ? (
-                <div className="text-center py-10 text-[var(--muted)] bg-[var(--fld)] border border-[var(--border)] rounded-[12px] text-xs">
-                  No classes found matching your criteria.
+              </div>
+
+              <div className="cr-f">
+                <label htmlFor="fb">Batch</label>
+                <div className="cr-sel">
+                  <select
+                    id="fb"
+                    value={batch}
+                    disabled={dirLoading}
+                    onChange={(e) => setBatch(e.target.value)}
+                  >
+                    {batches.length === 0 ? (
+                      <option value="">No batches</option>
+                    ) : (
+                      batches.map((b) => (
+                        <option key={b} value={b}>
+                          Batch {b}
+                        </option>
+                      ))
+                    )}
+                  </select>
+                  <ChevronDown className="i" />
+                </div>
+              </div>
+
+              <div className="cr-f">
+                <label htmlFor="fs">Section</label>
+                <div className="cr-sel">
+                  <select
+                    id="fs"
+                    value={section}
+                    disabled={dirLoading || !batch}
+                    onChange={(e) => setSection(e.target.value)}
+                  >
+                    {sections.length === 0 ? (
+                      <option value="">-</option>
+                    ) : (
+                      sections.map((s) => (
+                        <option key={s} value={s}>
+                          Sec {s}
+                        </option>
+                      ))
+                    )}
+                  </select>
+                  <ChevronDown className="i" />
+                </div>
+              </div>
+            </div>
+
+            {/* Search Input */}
+            <label className="cr-sf">
+              <Search className="i" />
+              <input
+                id="fq"
+                autoComplete="off"
+                placeholder="Search code, name or teacher"
+                aria-label="Search classes"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+              />
+            </label>
+
+            {/* Day Filter Pills */}
+            <div className="cr-dy" role="group" aria-label="Day">
+              <button
+                type="button"
+                aria-pressed={selectedDay === "All"}
+                onClick={() => setSelectedDay("All")}
+              >
+                All <em>{filteredAvailableClasses.length}</em>
+              </button>
+              {DAY_ORDER.map((day) => {
+                const count = dayCounts[day] || 0;
+                return (
+                  <button
+                    key={day}
+                    type="button"
+                    aria-pressed={selectedDay === day}
+                    onClick={() => setSelectedDay(day)}
+                  >
+                    {day.slice(0, 3)} <em>{count}</em>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Classes List */}
+            <div className="cr-ls" id="ls">
+              {classesLoading ? (
+                <div className="cr-em">
+                  <b>Loading classes...</b>
+                  <p>Fetching scheduled timetable from DIUSync</p>
+                </div>
+              ) : displayedClasses.length === 0 ? (
+                <div className="cr-em">
+                  <b>No classes found</b>
+                  <p>Try picking another department, batch or section</p>
                 </div>
               ) : (
-                <div className="flex flex-col gap-2.5">
-                  {filteredAvailableClasses.map(cls => {
-                    const inCart = cart.some(c => c.id === cls.id);
-                    return (
-                      <div 
-                        key={cls.id} 
-                        className={`p-3.5 rounded-[14px] border transition-all ${inCart ? 'border-[var(--fg)]/60 bg-[var(--fld)]' : 'border-[var(--border)] bg-[var(--card)] hover:border-[var(--fg)]/40'}`}
+                displayedClasses.map((cls) => {
+                  const inRoutine = cart.some((c) => c.id === cls.id);
+                  const courseColor = getCourseColor(cls.courseCode);
+                  return (
+                    <div
+                      key={cls.id}
+                      className={`cr-c ${inRoutine ? "in" : ""}`}
+                      style={{ "--k": courseColor } as React.CSSProperties}
+                    >
+                      <div className="cr-t">
+                        <span className="cr-dd">
+                          {cls.day.slice(0, 3).toUpperCase()}
+                        </span>
+                        <span className="cr-tm">
+                          <Clock className="i" />
+                          {cls.startTime} - {cls.endTime}
+                        </span>
+                      </div>
+                      <h3>{cls.courseName || cls.courseCode || "Class"}</h3>
+                      <div className="cr-cd">
+                        <span className="cd">{cls.courseCode}</span>
+                        {cls.room && (
+                          <span className="cr-ch">
+                            <DoorClosed className="i" />
+                            {cls.room}
+                          </span>
+                        )}
+                        {(cls.teacher || cls.teacherInitials) && (
+                          <span className="cr-ch">
+                            <GraduationCap className="i" />
+                            {cls.teacher || cls.teacherInitials}
+                          </span>
+                        )}
+                        {(cls.courseName?.toLowerCase().includes("lab") || cls.room?.toLowerCase().includes("lab")) && (
+                          <span className="cr-un">LAB</span>
+                        )}
+                      </div>
+                      <button
+                        type="button"
+                        className="cr-ad"
+                        onClick={() => handleToggleClass(cls)}
+                        aria-label={inRoutine ? "Remove class" : "Add class"}
                       >
-                        <div className="flex justify-between items-start gap-3">
-                          <div className="flex-1 min-w-0">
-                            <div className="flex flex-wrap items-center gap-1.5 mb-1.5">
-                              <span className="text-[10px] font-mono font-bold px-1.5 py-0.5 bg-[var(--fld)] border border-[var(--border)] text-[var(--fg)] rounded-[4px]">
-                                {cls.day}
-                              </span>
-                              <span className="text-xs font-mono font-medium text-[var(--muted)] flex items-center gap-1 tabular-nums">
-                                <Clock className="h-3 w-3" /> {formatTime(cls.startTime)} - {formatTime(cls.endTime)}
-                              </span>
-                            </div>
-                            <h3 className="font-bold text-xs sm:text-sm text-[var(--fg)] leading-tight truncate">
-                              {cls.courseName || "Unknown Course"}
-                            </h3>
-                            <p className="text-xs font-mono text-[var(--muted)] mt-0.5">{cls.courseCode}</p>
-                            
-                            <div className="flex flex-wrap items-center gap-2.5 mt-2">
-                              <div className="flex items-center gap-1 text-xs text-[var(--muted)] bg-[var(--fld)] px-2 py-0.5 rounded-[4px] font-medium">
-                                <User className="h-3 w-3" /> {cls.teacherInitials}
-                              </div>
-                              <div className="flex items-center gap-1 text-xs text-[var(--muted)] font-medium">
-                                <MapPin className="h-3 w-3 text-[var(--muted)]" /> {cls.room}
-                              </div>
-                            </div>
-                          </div>
-                          
-                          <button
-                            onClick={() => inCart ? handleRemoveClass(cls.id) : handleAddClass(cls)}
-                            className={`shrink-0 h-9 w-9 flex items-center justify-center rounded-[8px] border transition-colors cursor-pointer
-                              ${inCart ? 'border-rose-500/30 bg-rose-500/10 text-rose-500 hover:bg-rose-500/20' : 'border-[var(--border)] bg-[var(--fld)] text-[var(--fg)] hover:bg-[var(--fg)] hover:text-[var(--bg)]'}`}
-                            title={inCart ? "Remove from routine" : "Add to routine"}
-                          >
-                            {inCart ? <Trash2 className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
-                          </button>
-                        </div>
+                        {inRoutine ? (
+                          <Check className="i" />
+                        ) : (
+                          <Plus className="i" />
+                        )}
+                      </button>
+                    </div>
+                  );
+                })
+              )}
+            </div>
+          </section>
+
+          {/* Right Column: My Routine */}
+          <section className="cr-p cr-r" id="pr" hidden={mobilePanel === "find"}>
+            <div className="cr-ph">
+              <h2>
+                <CheckCircle2 className="i" />
+                My routine
+              </h2>
+              <span className="cr-cn" id="cn">
+                {cart.length} {cart.length === 1 ? "class" : "classes"}
+              </span>
+            </div>
+
+            {cart.length === 0 ? (
+              <div className="cr-emc">
+                <div className="ic">
+                  <Calendar className="i" />
+                </div>
+                <b>Your routine is empty</b>
+                <p>Add classes from the left panel to build your timetable.</p>
+              </div>
+            ) : (
+              <div id="rb">
+                {/* 7-Day Mini Chart */}
+                <div className="cr-wk">
+                  {DAY_ORDER.map((day) => {
+                    const count = cartDayCounts[day] || 0;
+                    const hasClash = dayClashes[day];
+                    return (
+                      <div
+                        key={day}
+                        className={`cr-wd ${count > 0 ? "on" : ""} ${
+                          hasClash ? "bad" : ""
+                        }`}
+                      >
+                        <small>{day.slice(0, 3)}</small>
+                        <b>{count}</b>
                       </div>
                     );
                   })}
                 </div>
-              )}
-            </div>
-          </div>
 
-          {/* Right Column: Custom Routine Preview */}
-          <div className={`flex-col h-[calc(100vh-320px)] lg:h-[calc(100vh-230px)] border border-[var(--border)] rounded-[18px] bg-[var(--card)] shadow-xs overflow-hidden flex ${mobileTab !== 'cart' ? 'hidden lg:flex' : ''}`}>
-            <div className="p-5 border-b border-[var(--border)] bg-[var(--fld)] shrink-0">
-              <h2 className="text-sm font-bold flex items-center justify-between text-[var(--fg)] gap-2">
-                <span className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-[var(--ok)] shrink-0" />
-                  <span>My Routine Cart</span>
-                </span>
-                <span className="text-xs font-mono font-bold bg-[var(--card)] border border-[var(--border)] text-[var(--fg)] px-2.5 py-1 rounded-full whitespace-nowrap shrink-0 tabular-nums">
-                  {cart.length} {cart.length === 1 ? "Class" : "Classes"}
-                </span>
-              </h2>
-            </div>
-
-            <div className="flex-1 overflow-y-auto p-4 custom-scrollbar">
-              {cart.length === 0 ? (
-                <div className="flex flex-col items-center justify-center h-full text-center space-y-3 opacity-60">
-                  <div className="p-4 bg-[var(--fld)] rounded-full mb-1">
-                    <Blocks className="h-8 w-8 text-[var(--muted)]" />
-                  </div>
-                  <div>
-                    <h3 className="font-['Bricolage_Grotesque',sans-serif] font-bold text-sm text-[var(--fg)]">Your cart is empty</h3>
-                    <p className="text-xs text-[var(--muted)] max-w-[220px] mx-auto mt-1">
-                      Select classes from the Explorer panel to start building your personalized routine.
-                    </p>
-                  </div>
+                {/* Summary Info */}
+                <div className="cr-sm">
+                  <span>
+                    Total <b>{cart.length} classes</b> across{" "}
+                    <b>{activeDaysCount} days</b>
+                  </span>
                 </div>
-              ) : (
-                <div className="flex flex-col gap-4">
-                  {DAY_ORDER.filter(day => groupedCart[day] && groupedCart[day].length > 0).map(day => (
-                    <div key={day} className="space-y-2 bg-[var(--fld)] border border-[var(--border)] p-3.5 rounded-[14px]">
-                      <h3 className="font-['Bricolage_Grotesque',sans-serif] font-bold text-xs text-[var(--fg)] px-1">
-                        {day}
-                      </h3>
-                      <div className="flex flex-col gap-2">
-                        {groupedCart[day].map(cls => (
-                          <div key={cls.id} className="bg-[var(--card)] border border-[var(--border)] p-3 rounded-[10px] relative group/card">
-                            <div className="absolute top-2 right-2">
-                              <button 
-                                onClick={() => handleRemoveClass(cls.id)}
-                                className="p-1 text-[var(--muted)] hover:text-rose-500 rounded transition-colors cursor-pointer"
-                                title="Remove"
-                              >
-                                <Trash2 className="h-3.5 w-3.5" />
-                              </button>
-                            </div>
-                            
-                            <div className="flex items-center gap-2 mb-1 pr-6">
-                              <span className="text-[10px] font-mono font-bold px-1.5 py-0.5 bg-[var(--fld)] border border-[var(--border)] text-[var(--fg)] rounded-[4px]">
-                                {cls.batch}-{cls.section}
-                              </span>
-                              <span className="text-xs font-mono font-medium text-[var(--muted)] flex items-center gap-1 tabular-nums">
-                                <Clock className="h-3 w-3" /> {formatTime(cls.startTime)} - {formatTime(cls.endTime)}
-                              </span>
-                            </div>
-                            <h4 className="font-bold text-xs text-[var(--fg)] leading-tight pr-6">
-                              {cls.courseName || cls.courseCode}
-                            </h4>
-                            <div className="flex items-center gap-3 mt-1.5 text-xs text-[var(--muted)] font-medium">
-                              <span className="flex items-center gap-1"><User className="h-3 w-3" /> {cls.teacherInitials}</span>
-                              <span className="flex items-center gap-1"><MapPin className="h-3 w-3 text-[var(--muted)]" /> {cls.room}</span>
-                            </div>
-                          </div>
-                        ))}
-                      </div>
+
+                {/* Schedule Conflict Warning */}
+                {clashList.length > 0 && (
+                  <div className="cr-wr">
+                    <AlertTriangle className="i shrink-0" />
+                    <div>
+                      <strong>Schedule conflict detected!</strong>
+                      <p className="text-xs mt-0.5">
+                        {clashList[0].a.courseCode} overlaps with{" "}
+                        {clashList[0].b.courseCode} on {clashList[0].a.day} (
+                        {clashList[0].a.startTime} - {clashList[0].a.endTime}).
+                      </p>
                     </div>
-                  ))}
-                </div>
-              )}
-            </div>
-          </div>
+                  </div>
+                )}
 
+                {/* Classes Grouped by Day */}
+                {DAY_ORDER.map((day) => {
+                  const dayClasses = groupedCart[day];
+                  if (!dayClasses || dayClasses.length === 0) return null;
+                  return (
+                    <div key={day}>
+                      <div className="cr-dh">
+                        <b>{day}</b>
+                        <span>{dayClasses.length}</span>
+                        <i />
+                      </div>
+                      {dayClasses.map((cls) => {
+                        const isBad = !!clashes[cls.id];
+                        const courseColor = getCourseColor(cls.courseCode);
+                        return (
+                          <div
+                            key={cls.id}
+                            className={`cr-it ${isBad ? "bad" : ""}`}
+                            style={
+                              { "--k": courseColor } as React.CSSProperties
+                            }
+                          >
+                            <b>
+                              {cls.courseCode}
+                              {cls.courseName && ` · ${cls.courseName}`}
+                            </b>
+                            <small>
+                              {cls.startTime} - {cls.endTime}
+                              {cls.room && ` · ${cls.room}`}
+                              {(cls.teacher || cls.teacherInitials) &&
+                                ` · ${cls.teacher || cls.teacherInitials}`}
+                              {(cls.batch || cls.section) &&
+                                ` · Batch ${cls.batch || ""}-${cls.section || ""}`}
+                            </small>
+                            <button
+                              type="button"
+                              className="rm"
+                              onClick={() => handleRemoveClass(cls.id)}
+                              aria-label={`Remove ${cls.courseCode}`}
+                            >
+                              <Trash2 className="i" />
+                            </button>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  );
+                })}
+
+                {/* Bottom Action Buttons */}
+                <div className="cr-ac">
+                  <button type="button" onClick={() => exportToIcs(cart)}>
+                    <Download className="i" />
+                    Calendar file
+                  </button>
+                  <button type="button" onClick={handleClearCart}>
+                    <Trash2 className="i" />
+                    Clear all
+                  </button>
+                </div>
+              </div>
+            )}
+          </section>
         </div>
       </div>
-
       <SiteFooter />
     </div>
   );

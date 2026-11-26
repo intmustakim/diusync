@@ -1,17 +1,17 @@
 "use client";
 
-import { useState, useMemo, useRef } from "react";
+import { useState, useMemo, useRef, useEffect } from "react";
 import Image from "next/image";
 import {
   FileText,
+  FileCheck2,
   Download,
   Printer,
   Sparkles,
   Users,
   User,
-  BookOpen,
-  Calendar,
   GraduationCap,
+  Calendar,
   Layers,
   RotateCcw,
   Check,
@@ -23,9 +23,12 @@ import {
   Eye,
   Edit3,
   Loader2,
+  Search,
+  BookOpen,
 } from "lucide-react";
 import { toast } from "sonner";
 import { SiteFooter } from "@/components/SiteFooter";
+import { useTeachers, useDepartments, useCourseMappings } from "@/lib/db";
 import coverPresets from "@/data/coverpage-presets.json";
 import {
   exportToPdf,
@@ -40,10 +43,22 @@ import "./coverpage.css";
 const REPORT_TYPES = [
   "Theory Assignment Report",
   "Lab Report",
+  "Lab Assignment Report",
   "Project Report",
-  "Assignment",
+  "Case Study Report",
   "Term Paper",
-  "Case Study",
+  "Assignment 01",
+  "Assignment 02",
+  "Midterm Assignment Report",
+  "Final Assignment Report",
+];
+
+const DESIGNATION_PRESETS = [
+  "Lecturer",
+  "Senior Lecturer",
+  "Assistant Professor",
+  "Associate Professor",
+  "Professor",
 ];
 
 function getCurrentSemester(): string {
@@ -55,7 +70,7 @@ function getCurrentSemester(): string {
   return `Fall ${y}`;
 }
 
-function getFormattedDate(): string {
+function getTodayFormattedDate(): string {
   const d = new Date();
   const months = [
     "January", "February", "March", "April", "May", "June",
@@ -66,14 +81,37 @@ function getFormattedDate(): string {
 
 export default function CoverPageStudio() {
   const paperRef = useRef<HTMLDivElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
 
-  // Form State
+  // Database hooks
+  const { teachers: firebaseTeachers, loading: teachersLoading } = useTeachers();
+  const { departments } = useDepartments();
+
+  // Form State - Report & Semester
   const [reportTitle, setReportTitle] = useState("Theory Assignment Report");
-  const [assignmentNo, setAssignmentNo] = useState("");
-  const [assignmentTopic, setAssignmentTopic] = useState("");
   const [semester, setSemester] = useState(getCurrentSemester());
+  const [customSemester, setCustomSemester] = useState("");
 
-  // Student State
+  // Department State
+  const [selectedDeptKey, setSelectedDeptKey] = useState("swe");
+  const { mappings: fbCourseMappings } = useCourseMappings(selectedDeptKey);
+
+  // Courses state from Question Bank API
+  const [qbCourses, setQbCourses] = useState<{ id: number; name: string; departmentShortName?: string }[]>([]);
+  const [loadingQbCourses, setLoadingQbCourses] = useState(false);
+
+  // Course & Teacher Inputs
+  const [courseCode, setCourseCode] = useState("");
+  const [courseName, setCourseName] = useState("");
+  const [courseSearchQuery, setCourseSearchQuery] = useState("");
+  const [courseDropdownOpen, setCourseDropdownOpen] = useState(false);
+
+  const [teacherName, setTeacherName] = useState("");
+  const [teacherDesignation, setTeacherDesignation] = useState("");
+  const [teacherSearchQuery, setTeacherSearchQuery] = useState("");
+  const [teacherDropdownOpen, setTeacherDropdownOpen] = useState(false);
+
+  // Student Details
   const [isGroupAssignment, setIsGroupAssignment] = useState(false);
   const [studentName, setStudentName] = useState("");
   const [studentId, setStudentId] = useState("");
@@ -84,330 +122,582 @@ export default function CoverPageStudio() {
     { name: "", id: "", batch: "", section: "" },
   ]);
 
-  // Course & Teacher State
-  const [selectedDeptKey, setSelectedDeptKey] = useState("swe");
-  const [courseCode, setCourseCode] = useState("");
-  const [courseName, setCourseName] = useState("");
-  const [teacherName, setTeacherName] = useState("");
-  const [teacherDesignation, setTeacherDesignation] = useState("");
-  const [submissionDate, setSubmissionDate] = useState(getFormattedDate());
+  // Submission Date & Rubric
+  const [submissionDate, setSubmissionDate] = useState(getTodayFormattedDate());
   const [includeRubric, setIncludeRubric] = useState(true);
+  const [contentMark, setContentMark] = useState(1);
+  const [developmentMark, setDevelopmentMark] = useState(2);
+  const [grammarMark, setGrammarMark] = useState(1);
+  const [formattingMark, setFormattingMark] = useState(1);
 
   // UI State
-  const [mobileTab, setMobileTab] = useState<"edit" | "preview">("edit");
+  const [mobilePanel, setMobilePanel] = useState<"edit" | "preview">("edit");
   const [busyExport, setBusyExport] = useState<string | null>(null);
-  const [teacherDropdownOpen, setTeacherDropdownOpen] = useState(false);
+  const [scale, setScale] = useState(1);
 
-  // Departments List
-  const departments = coverPresets.departments || [];
-  const currentDept = useMemo(() => {
-    return departments.find((d) => d.key === selectedDeptKey) || departments[0];
+  // Fetch courses from Question Bank API
+  useEffect(() => {
+    let isCancelled = false;
+    async function loadCourses() {
+      setLoadingQbCourses(true);
+      try {
+        const res = await fetch("/api/questionbank/courses");
+        if (res.ok) {
+          const data = await res.json();
+          if (!isCancelled && Array.isArray(data)) {
+            setQbCourses(data);
+          }
+        }
+      } catch (err) {
+        console.warn("Could not fetch Question Bank courses:", err);
+      } finally {
+        if (!isCancelled) setLoadingQbCourses(false);
+      }
+    }
+    loadCourses();
+    return () => {
+      isCancelled = true;
+    };
+  }, []);
+
+  // Compute responsive zoom scale for mobile/tablet
+  useEffect(() => {
+    function updateScale() {
+      if (containerRef.current) {
+        const availableWidth = containerRef.current.clientWidth - 24;
+        if (availableWidth < 794) {
+          setScale(Math.max(0.42, availableWidth / 794));
+        } else {
+          setScale(1);
+        }
+      }
+    }
+    updateScale();
+    window.addEventListener("resize", updateScale);
+    return () => window.removeEventListener("resize", updateScale);
+  }, []);
+
+  // Combined Teacher Directory (Firebase RTDB + Presets fallback)
+  const combinedTeachers = useMemo(() => {
+    const list: { name: string; designation: string; department?: string; initial?: string }[] = [];
+    const seenNames = new Set<string>();
+
+    // 1. Prioritize real-time teachers from DIUSync Firebase
+    if (firebaseTeachers && Array.isArray(firebaseTeachers)) {
+      firebaseTeachers.forEach((t: any) => {
+        if (t && t.name && !seenNames.has(t.name.toLowerCase().trim())) {
+          seenNames.add(t.name.toLowerCase().trim());
+          list.push({
+            name: t.name.trim(),
+            designation: t.designation || "Faculty",
+            department: t.department,
+            initial: t.initial,
+          });
+        }
+      });
+    }
+
+    // 2. Add preset database teachers
+    const presetDeptTeachers =
+      (coverPresets as any).faculty?.[selectedDeptKey] || [];
+    presetDeptTeachers.forEach((t: any) => {
+      if (t && t.name && !seenNames.has(t.name.toLowerCase().trim())) {
+        seenNames.add(t.name.toLowerCase().trim());
+        list.push({
+          name: t.name.trim(),
+          designation: t.designation || "Lecturer",
+          department: selectedDeptKey,
+        });
+      }
+    });
+
+    return list;
+  }, [firebaseTeachers, selectedDeptKey]);
+
+  // Filtered teachers for combobox
+  const filteredTeachers = useMemo(() => {
+    if (!teacherSearchQuery.trim()) return combinedTeachers.slice(0, 40);
+    const q = teacherSearchQuery.toLowerCase().trim();
+    return combinedTeachers
+      .filter(
+        (t) =>
+          t.name.toLowerCase().includes(q) ||
+          t.designation.toLowerCase().includes(q) ||
+          (t.initial && t.initial.toLowerCase().includes(q))
+      )
+      .slice(0, 40);
+  }, [combinedTeachers, teacherSearchQuery]);
+
+  // Combined Courses List (Question Bank API + Firebase RTDB course mappings)
+  const availableCourses = useMemo(() => {
+    const list: { code: string; name: string }[] = [];
+    const seenCodes = new Set<string>();
+
+    // 1. Firebase RTDB course mappings for current department
+    if (fbCourseMappings) {
+      Object.entries(fbCourseMappings).forEach(([cCode, cName]) => {
+        const cleanCode = cCode.trim();
+        if (cleanCode && !seenCodes.has(cleanCode.toUpperCase())) {
+          seenCodes.add(cleanCode.toUpperCase());
+          list.push({
+            code: cleanCode,
+            name: String(cName).trim(),
+          });
+        }
+      });
+    }
+
+    // 2. Question Bank API courses
+    if (qbCourses && qbCourses.length > 0) {
+      const currentDeptUpper = selectedDeptKey.toUpperCase();
+      qbCourses.forEach((c) => {
+        if (
+          !c.departmentShortName ||
+          c.departmentShortName.toUpperCase() === currentDeptUpper ||
+          c.departmentShortName.toUpperCase() === "GENERAL"
+        ) {
+          // Check if course has code prefix or standard name
+          const codeMatch = c.name.match(/^([A-Z]{2,4}\s*\d{3}[A-Z]?)\s*[-:]?\s*(.*)$/i);
+          let parsedCode = "";
+          let parsedName = c.name;
+          if (codeMatch) {
+            parsedCode = codeMatch[1].trim();
+            parsedName = codeMatch[2].trim() || c.name;
+          }
+
+          if (parsedCode && !seenCodes.has(parsedCode.toUpperCase())) {
+            seenCodes.add(parsedCode.toUpperCase());
+            list.push({
+              code: parsedCode,
+              name: parsedName,
+            });
+          } else if (!codeMatch && !seenCodes.has(c.name.toUpperCase())) {
+            list.push({
+              code: "",
+              name: c.name,
+            });
+          }
+        }
+      });
+    }
+
+    return list;
+  }, [fbCourseMappings, qbCourses, selectedDeptKey]);
+
+  // Filtered courses for combobox
+  const filteredCourses = useMemo(() => {
+    if (!courseSearchQuery.trim()) return availableCourses.slice(0, 40);
+    const q = courseSearchQuery.toLowerCase().trim();
+    return availableCourses
+      .filter(
+        (c) =>
+          c.name.toLowerCase().includes(q) ||
+          (c.code && c.code.toLowerCase().includes(q))
+      )
+      .slice(0, 40);
+  }, [availableCourses, courseSearchQuery]);
+
+  // Total rubric marks
+  const rubricTotal = contentMark + developmentMark + grammarMark + formattingMark;
+
+  // Department name resolver
+  const activeDeptObj = useMemo(() => {
+    return departments.find(
+      (d) => d.id.toLowerCase() === selectedDeptKey.toLowerCase()
+    );
   }, [departments, selectedDeptKey]);
 
-  // Faculty list for selected department
-  const facultyList = useMemo(() => {
-    const facData = (coverPresets.faculty as Record<string, { faculty: Array<{ name: string; designation: string }> }>)[selectedDeptKey];
-    return facData?.faculty || [];
-  }, [selectedDeptKey]);
+  const activeDeptFullName = activeDeptObj
+    ? activeDeptObj.name
+    : (coverPresets as any).departments?.[selectedDeptKey]?.name || "Daffodil International University";
 
-  // Filtered teachers autocomplete
-  const filteredTeachers = useMemo(() => {
-    if (!teacherName.trim()) return facultyList.slice(0, 8);
-    const q = teacherName.toLowerCase();
-    return facultyList
-      .filter((f) => f.name.toLowerCase().includes(q) || f.designation.toLowerCase().includes(q))
-      .slice(0, 10);
-  }, [facultyList, teacherName]);
-
-  // Sample data loader
-  const loadSampleData = () => {
-    setReportTitle("Theory Assignment Report");
-    setAssignmentNo("01");
-    setAssignmentTopic("Binary Search Tree and Graph Traversal");
-    setSemester(getCurrentSemester());
-    setIsGroupAssignment(false);
-    setStudentName("Mustakim Nur Salin");
-    setStudentId("232-35-588");
-    setBatch("60");
-    setSection("A");
-    setSelectedDeptKey("swe");
-    setCourseCode("SWE212");
-    setCourseName("Data Structures & Algorithms");
-    setTeacherName("Dr. Imran Mahmud");
-    setTeacherDesignation("Professor & Head");
-    setSubmissionDate(getFormattedDate());
-    setIncludeRubric(true);
-    toast.success("Loaded sample cover page details!");
-  };
-
-  const clearForm = () => {
-    setReportTitle("Theory Assignment Report");
-    setAssignmentNo("");
-    setAssignmentTopic("");
-    setStudentName("");
-    setStudentId("");
-    setBatch("");
-    setSection("");
-    setCourseCode("");
-    setCourseName("");
-    setTeacherName("");
-    setTeacherDesignation("");
-    setGroupMembers([
-      { name: "", id: "", batch: "", section: "" },
-      { name: "", id: "", batch: "", section: "" },
-    ]);
-    toast.info("Cleared all fields");
-  };
-
-  // Group member helpers
-  const addGroupMember = () => {
-    if (groupMembers.length >= 6) {
-      toast.error("Maximum 6 members allowed in group assignment");
-      return;
-    }
-    setGroupMembers([...groupMembers, { name: "", id: "", batch: "", section: "" }]);
-  };
-
-  const removeGroupMember = (index: number) => {
-    if (groupMembers.length <= 1) {
-      toast.error("At least 1 member is required");
-      return;
-    }
-    setGroupMembers(groupMembers.filter((_, i) => i !== index));
-  };
-
-  const updateGroupMember = (index: number, field: keyof GroupMember, val: string) => {
-    const updated = [...groupMembers];
-    updated[index][field] = val;
-    setGroupMembers(updated);
-  };
-
-  // Export Data payload
-  const coverPagePayload: CoverPageData = {
+  // Data payload for exports
+  const coverData: CoverPageData = useMemo(() => {
+    return {
+      reportTitle,
+      semester: semester === "__custom__" ? customSemester : semester,
+      studentName,
+      studentId,
+      batch,
+      section,
+      isGroupAssignment,
+      groupMembers: groupMembers.filter((m) => m.name.trim() || m.id.trim()),
+      deptName: activeDeptFullName,
+      courseCode,
+      courseName,
+      teacherName,
+      teacherDesignation,
+      submissionDate,
+      includeRubric,
+      rubricCriteria: [
+        { label: "Level of Content", maxMark: contentMark },
+        { label: "Development", maxMark: developmentMark },
+        { label: "Spelling & Grammar", maxMark: grammarMark },
+        { label: "Formatting", maxMark: formattingMark },
+      ],
+      rubricTotal,
+    };
+  }, [
     reportTitle,
-    assignmentNo,
-    assignmentTopic,
     semester,
-    isGroupAssignment,
+    customSemester,
     studentName,
     studentId,
     batch,
     section,
+    isGroupAssignment,
     groupMembers,
-    departmentName: currentDept?.name || "Department of Software Engineering",
+    activeDeptFullName,
     courseCode,
     courseName,
     teacherName,
     teacherDesignation,
     submissionDate,
     includeRubric,
+    contentMark,
+    developmentMark,
+    grammarMark,
+    formattingMark,
+    rubricTotal,
+  ]);
+
+  // Export handlers
+  const handleExportWord = async () => {
+    setBusyExport("word");
+    try {
+      await exportToWord(coverData);
+      toast.success("Microsoft Word (.docx) document downloaded!");
+    } catch (err) {
+      console.error(err);
+      toast.error("Failed to export Word document");
+    } finally {
+      setBusyExport(null);
+    }
   };
 
-  // Export Handlers
   const handleExportPdf = async () => {
     if (!paperRef.current) return;
     setBusyExport("pdf");
     try {
-      const filename = `DIU_CoverPage_${(courseCode || "Assignment").replace(/[^a-zA-Z0-9]/g, "_")}.pdf`;
-      await exportToPdf(paperRef.current, filename);
-      toast.success("PDF cover page downloaded successfully!");
-    } catch (e) {
-      console.error(e);
-      toast.error("Could not generate PDF. Please try again or use Print.");
+      const cleanName = (courseCode || reportTitle).replace(/[^a-zA-Z0-9_-]/g, "_");
+      await exportToPdf(paperRef.current, `${cleanName}_Coverpage.pdf`);
+      toast.success("PDF document downloaded!");
+    } catch (err) {
+      console.error(err);
+      toast.error("Failed to export PDF");
     } finally {
       setBusyExport(null);
     }
   };
 
-  const handleExportWord = async () => {
-    setBusyExport("docx");
-    try {
-      await exportToWord(coverPagePayload);
-      toast.success("Word (.docx) document downloaded successfully!");
-    } catch (e) {
-      console.error(e);
-      toast.error("Could not generate Word document. Please try again.");
-    } finally {
-      setBusyExport(null);
-    }
-  };
-
-  const handleExportImage = async () => {
+  const handleExportJpg = async () => {
     if (!paperRef.current) return;
-    setBusyExport("image");
+    setBusyExport("jpg");
     try {
-      const filename = `DIU_CoverPage_${(courseCode || "Assignment").replace(/[^a-zA-Z0-9]/g, "_")}.jpg`;
-      await exportToImage(paperRef.current, filename);
-      toast.success("JPG Image downloaded successfully!");
-    } catch (e) {
-      console.error(e);
-      toast.error("Could not generate Image. Please try again.");
+      const cleanName = (courseCode || reportTitle).replace(/[^a-zA-Z0-9_-]/g, "_");
+      await exportToImage(paperRef.current, `${cleanName}_Coverpage.jpg`);
+      toast.success("High-res JPG image downloaded!");
+    } catch (err) {
+      console.error(err);
+      toast.error("Failed to export image");
     } finally {
       setBusyExport(null);
+    }
+  };
+
+  const handlePrint = () => {
+    triggerPrint();
+  };
+
+  const handleClearAll = () => {
+    if (confirm("Reset cover page form to default?")) {
+      setReportTitle("Theory Assignment Report");
+      setCourseCode("");
+      setCourseName("");
+      setTeacherName("");
+      setTeacherDesignation("");
+      setStudentName("");
+      setStudentId("");
+      setBatch("");
+      setSection("");
+      setIsGroupAssignment(false);
+      setSubmissionDate(getTodayFormattedDate());
+      setIncludeRubric(true);
+      toast("Form reset to default");
     }
   };
 
   return (
-    <div className="flex-1 w-full flex flex-col items-center">
-      <main className="cp-container">
-        {/* Header Hero */}
+    <div className="w-full bg-[var(--bg)] text-[var(--fg)]">
+      <div className="cp-container">
+        {/* Top Eyebrow & Hero */}
         <div className="cp-hero">
-          <span className="cp-hero-eyebrow">
-            <Sparkles className="w-4 h-4 text-emerald-500" />
-            DIU Academic Studio
-          </span>
-          <h1>
-            DIU <mark>Cover Page</mark> Studio
-          </h1>
-          <p>
-            Generate official, ready-to-print Daffodil International University assignment, lab report,
-            and project cover pages. Export to Word (DOCX), PDF, Image, or Print directly.
-          </p>
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+              <span className="cp-hero-eyebrow">
+                <FileText className="i" />
+                Official Academic Utility
+              </span>
+              <h1>
+                Cover page <mark>studio</mark>
+              </h1>
+              <p>
+                Generate official DIU assignment & lab report cover pages with real faculty and course data, instant Word (.docx), PDF, JPG & Print.
+              </p>
+            </div>
+
+            {/* Quick Actions at Top Right */}
+            <div className="cp-header-actions">
+              <button
+                type="button"
+                onClick={handleClearAll}
+                className="cp-btn secondary"
+                title="Reset all fields"
+              >
+                <RotateCcw className="w-4 h-4" />
+                Clear
+              </button>
+
+              <button
+                type="button"
+                onClick={handleExportWord}
+                disabled={busyExport !== null}
+                className="cp-btn primary"
+              >
+                {busyExport === "word" ? (
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                ) : (
+                  <FileCode className="w-4 h-4" />
+                )}
+                Word (.docx)
+              </button>
+            </div>
+          </div>
         </div>
 
-        {/* Mobile View Switcher */}
-        <div className="cp-mobile-tabs">
+        {/* Mobile Panel Switcher */}
+        <div className="cp-mt" role="group" aria-label="Panel Switcher">
           <button
             type="button"
-            className={`cp-mobile-tab-btn ${mobileTab === "edit" ? "active" : ""}`}
-            onClick={() => setMobileTab("edit")}
+            aria-pressed={mobilePanel === "edit"}
+            onClick={() => setMobilePanel("edit")}
           >
             <Edit3 className="w-4 h-4" />
             Edit Details
           </button>
           <button
             type="button"
-            className={`cp-mobile-tab-btn ${mobileTab === "preview" ? "active" : ""}`}
-            onClick={() => setMobileTab("preview")}
+            aria-pressed={mobilePanel === "preview"}
+            onClick={() => setMobilePanel("preview")}
           >
             <Eye className="w-4 h-4" />
             Live Cover Sheet
           </button>
         </div>
 
-        {/* Studio Grid */}
+        {/* Main 2-Column Grid */}
         <div className="cp-grid">
-          {/* LEFT: Controls Form */}
-          <section className={`cp-form-panel ${mobileTab === "preview" ? "hidden lg:flex" : ""}`}>
-            {/* Quick Actions Header */}
-            <div className="flex items-center justify-between gap-3 mb-1">
-              <span className="text-xs font-bold uppercase tracking-wider text-[var(--mut)]">
-                Form Configuration
-              </span>
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={loadSampleData}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-lg bg-[var(--sub)] hover:bg-[var(--bd)] text-[var(--fg)] transition-colors"
-                >
-                  <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-                  Load Sample
-                </button>
-                <button
-                  type="button"
-                  onClick={clearForm}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-lg bg-[var(--sub)] hover:bg-[var(--bd)] text-[var(--mut)] hover:text-red-500 transition-colors"
-                >
-                  <RotateCcw className="w-3.5 h-3.5" />
-                  Clear
-                </button>
-              </div>
-            </div>
-
-            {/* 1. Document & Semester */}
+          {/* Left Column: Form & Customization Controls */}
+          <div
+            className={`cp-form-panel ${
+              mobilePanel === "preview" ? "hidden lg:flex" : "flex"
+            }`}
+          >
+            {/* Card 1: Report Title & Semester */}
             <div className="cp-card">
-              <div className="cp-card-title">
-                <FileText />
-                1. Report & Semester
+              <h2 className="cp-card-title">
+                <FileText className="i" />
+                Report & Semester
+              </h2>
+
+              <div className="cp-form-group">
+                <label htmlFor="report-title-select">Report Title</label>
+                <div className="cp-select-wrapper">
+                  <select
+                    id="report-title-select"
+                    className="cp-select"
+                    value={reportTitle}
+                    onChange={(e) => setReportTitle(e.target.value)}
+                  >
+                    {REPORT_TYPES.map((title) => (
+                      <option key={title} value={title}>
+                        {title}
+                      </option>
+                    ))}
+                  </select>
+                  <ChevronDown className="i" />
+                </div>
               </div>
 
-              <div className="cp-field">
-                <label className="cp-label">Report Title</label>
-                <div className="cp-chips">
-                  {REPORT_TYPES.map((type) => (
-                    <button
-                      key={type}
-                      type="button"
-                      className={`cp-chip ${reportTitle === type ? "active" : ""}`}
-                      onClick={() => setReportTitle(type)}
-                    >
-                      {type}
-                    </button>
-                  ))}
-                </div>
-                <input
-                  type="text"
-                  className="cp-input"
-                  value={reportTitle}
-                  onChange={(e) => setReportTitle(e.target.value)}
-                  placeholder="Or enter custom report title..."
-                />
-              </div>
-
-              <div className="cp-row-2">
-                <div className="cp-field">
-                  <label className="cp-label">Assignment No (Optional)</label>
-                  <input
-                    type="text"
-                    className="cp-input"
-                    value={assignmentNo}
-                    onChange={(e) => setAssignmentNo(e.target.value)}
-                    placeholder="e.g. 01"
-                  />
-                </div>
-                <div className="cp-field">
-                  <label className="cp-label">Semester</label>
-                  <input
-                    type="text"
-                    className="cp-input"
+              <div className="cp-form-group">
+                <label htmlFor="semester-select">
+                  Semester <span className="req">*</span>
+                </label>
+                <div className="cp-select-wrapper">
+                  <select
+                    id="semester-select"
+                    className="cp-select"
                     value={semester}
                     onChange={(e) => setSemester(e.target.value)}
-                    placeholder="e.g. Fall 2026"
-                  />
+                  >
+                    <option value="Spring 2026">Spring 2026</option>
+                    <option value="Summer 2026">Summer 2026</option>
+                    <option value="Fall 2026">Fall 2026</option>
+                    <option value="Spring 2027">Spring 2027</option>
+                    <option value="Summer 2027">Summer 2027</option>
+                    <option value="Fall 2027">Fall 2027</option>
+                    <option value="__custom__">Other / Custom Semester...</option>
+                  </select>
+                  <ChevronDown className="i" />
                 </div>
-              </div>
-
-              <div className="cp-field">
-                <label className="cp-label">Assignment Topic / Title (Optional)</label>
-                <input
-                  type="text"
-                  className="cp-input"
-                  value={assignmentTopic}
-                  onChange={(e) => setAssignmentTopic(e.target.value)}
-                  placeholder="e.g. Linked List & Queue Implementation"
-                />
-              </div>
-
-              <div className="mt-3 pt-3 border-t border-[var(--bd)] flex items-center justify-between">
-                <div>
-                  <span className="text-sm font-semibold text-[var(--fg)] block">Teacher Rubric Table</span>
-                  <span className="text-xs text-[var(--mut)]">Include marking evaluation table on the cover</span>
-                </div>
-                <label className="relative inline-flex items-center cursor-pointer">
+                {semester === "__custom__" && (
                   <input
-                    type="checkbox"
-                    checked={includeRubric}
-                    onChange={(e) => setIncludeRubric(e.target.checked)}
-                    className="sr-only peer"
+                    type="text"
+                    className="cp-input mt-2"
+                    placeholder="Type custom semester (e.g. Summer 2026)"
+                    value={customSemester}
+                    onChange={(e) => setCustomSemester(e.target.value)}
                   />
-                  <div className="w-11 h-6 bg-[var(--bd)] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[var(--pri)]"></div>
-                </label>
+                )}
               </div>
             </div>
 
-            {/* 2. Student Details */}
+            {/* Card 2: Department & Course (Linked with Question Bank API) */}
+            <div className="cp-card">
+              <h2 className="cp-card-title">
+                <GraduationCap className="i" />
+                Department & Course
+              </h2>
+
+              {/* Department Selector */}
+              <div className="cp-form-group">
+                <label htmlFor="dept-select">DIU Department</label>
+                <div className="cp-select-wrapper">
+                  <select
+                    id="dept-select"
+                    className="cp-select"
+                    value={selectedDeptKey}
+                    onChange={(e) => {
+                      setSelectedDeptKey(e.target.value);
+                      setCourseSearchQuery("");
+                      setTeacherSearchQuery("");
+                    }}
+                  >
+                    {Object.entries((coverPresets as any).departments || {}).map(
+                      ([key, dept]: [string, any]) => (
+                        <option key={key} value={key}>
+                          {dept.shortName || key.toUpperCase()} — {dept.name}
+                        </option>
+                      )
+                    )}
+                  </select>
+                  <ChevronDown className="i" />
+                </div>
+              </div>
+
+              {/* Course Searchable Combobox from Question Bank API */}
+              <div className="cp-form-group">
+                <label>
+                  Select Course (Question Bank & Routine)
+                </label>
+                <div className="relative">
+                  <input
+                    type="text"
+                    className="cp-input"
+                    placeholder={
+                      loadingQbCourses
+                        ? "Loading courses from Question Bank..."
+                        : "Search course code or name..."
+                    }
+                    value={courseSearchQuery}
+                    onFocus={() => setCourseDropdownOpen(true)}
+                    onChange={(e) => {
+                      setCourseSearchQuery(e.target.value);
+                      setCourseDropdownOpen(true);
+                    }}
+                  />
+                  {courseDropdownOpen && (
+                    <>
+                      <div
+                        className="fixed inset-0 z-40"
+                        onClick={() => setCourseDropdownOpen(false)}
+                      />
+                      <div className="cp-combobox-menu">
+                        {filteredCourses.length === 0 ? (
+                          <div className="p-3 text-xs text-center text-[var(--mut)]">
+                            No matching courses found. You can enter details manually below.
+                          </div>
+                        ) : (
+                          filteredCourses.map((c, i) => (
+                            <div
+                              key={`${c.code}-${c.name}-${i}`}
+                              className="cp-combobox-item"
+                              onClick={() => {
+                                if (c.code) setCourseCode(c.code);
+                                setCourseName(c.name);
+                                setCourseSearchQuery(
+                                  c.code ? `${c.code} - ${c.name}` : c.name
+                                );
+                                setCourseDropdownOpen(false);
+                              }}
+                            >
+                              <b>{c.code ? `${c.code} — ${c.name}` : c.name}</b>
+                              <span>{selectedDeptKey.toUpperCase()} Course</span>
+                            </div>
+                          ))
+                        )}
+                      </div>
+                    </>
+                  )}
+                </div>
+              </div>
+
+              <div className="cp-row">
+                <div className="cp-form-group">
+                  <label htmlFor="input-course-code">
+                    Course Code <span className="req">*</span>
+                  </label>
+                  <input
+                    id="input-course-code"
+                    type="text"
+                    className="cp-input"
+                    placeholder="e.g. CSE 221"
+                    value={courseCode}
+                    onChange={(e) => setCourseCode(e.target.value)}
+                  />
+                </div>
+                <div className="cp-form-group">
+                  <label htmlFor="input-course-name">
+                    Course Name <span className="req">*</span>
+                  </label>
+                  <input
+                    id="input-course-name"
+                    type="text"
+                    className="cp-input"
+                    placeholder="e.g. Algorithms"
+                    value={courseName}
+                    onChange={(e) => setCourseName(e.target.value)}
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* Card 3: Student Details */}
             <div className="cp-card">
               <div className="flex items-center justify-between mb-4">
-                <div className="cp-card-title mb-0">
-                  <User />
-                  2. Student Details
-                </div>
-                <div className="flex items-center gap-1 bg-[var(--sub)] p-1 rounded-xl">
+                <h2 className="cp-card-title mb-0">
+                  <User className="i" />
+                  Student Details
+                </h2>
+                {/* Single / Group Toggle */}
+                <div className="flex bg-[var(--sub)] p-1 rounded-xl gap-1">
                   <button
                     type="button"
                     onClick={() => setIsGroupAssignment(false)}
-                    className={`px-3 py-1 text-xs font-bold rounded-lg transition-colors ${
-                      !isGroupAssignment ? "bg-[var(--card)] text-[var(--fg)] shadow-xs" : "text-[var(--mut)]"
+                    className={`px-3 py-1 text-xs font-bold rounded-lg transition-all ${
+                      !isGroupAssignment
+                        ? "bg-[var(--card)] text-[var(--fg)] shadow-xs"
+                        : "text-[var(--mut)]"
                     }`}
                   >
                     Single
@@ -415,8 +705,10 @@ export default function CoverPageStudio() {
                   <button
                     type="button"
                     onClick={() => setIsGroupAssignment(true)}
-                    className={`px-3 py-1 text-xs font-bold rounded-lg transition-colors ${
-                      isGroupAssignment ? "bg-[var(--card)] text-[var(--fg)] shadow-xs" : "text-[var(--mut)]"
+                    className={`px-3 py-1 text-xs font-bold rounded-lg transition-all ${
+                      isGroupAssignment
+                        ? "bg-[var(--card)] text-[var(--fg)] shadow-xs"
+                        : "text-[var(--mut)]"
                     }`}
                   >
                     Group
@@ -426,106 +718,135 @@ export default function CoverPageStudio() {
 
               {!isGroupAssignment ? (
                 <>
-                  <div className="cp-field">
-                    <label className="cp-label">Student Name</label>
+                  <div className="cp-form-group">
+                    <label htmlFor="input-student-name">
+                      Student Name <span className="req">*</span>
+                    </label>
                     <input
+                      id="input-student-name"
                       type="text"
                       className="cp-input"
+                      placeholder="Enter student's full name"
                       value={studentName}
                       onChange={(e) => setStudentName(e.target.value)}
-                      placeholder="e.g. Mustakim Nur Salin"
                     />
                   </div>
-                  <div className="cp-field">
-                    <label className="cp-label">Student ID</label>
+
+                  <div className="cp-form-group">
+                    <label htmlFor="input-student-id">
+                      Student ID <span className="req">*</span>
+                    </label>
                     <input
+                      id="input-student-id"
                       type="text"
                       className="cp-input"
+                      placeholder="e.g. 221-15-5432"
                       value={studentId}
                       onChange={(e) => setStudentId(e.target.value)}
-                      placeholder="e.g. 232-35-588"
                     />
                   </div>
-                  <div className="cp-row-2">
-                    <div className="cp-field">
-                      <label className="cp-label">Batch</label>
+
+                  <div className="cp-row">
+                    <div className="cp-form-group">
+                      <label htmlFor="input-batch">
+                        Batch <span className="req">*</span>
+                      </label>
                       <input
+                        id="input-batch"
                         type="text"
                         className="cp-input"
+                        placeholder="e.g. 60th or 48"
                         value={batch}
                         onChange={(e) => setBatch(e.target.value)}
-                        placeholder="e.g. 60"
                       />
                     </div>
-                    <div className="cp-field">
-                      <label className="cp-label">Section</label>
+                    <div className="cp-form-group">
+                      <label htmlFor="input-section">
+                        Section <span className="req">*</span>
+                      </label>
                       <input
+                        id="input-section"
                         type="text"
                         className="cp-input"
+                        placeholder="e.g. D or K"
                         value={section}
                         onChange={(e) => setSection(e.target.value)}
-                        placeholder="e.g. A"
                       />
                     </div>
                   </div>
                 </>
               ) : (
                 <div className="space-y-3">
-                  <div className="cp-row-2 mb-2">
-                    <div className="cp-field mb-0">
-                      <label className="cp-label">Batch</label>
-                      <input
-                        type="text"
-                        className="cp-input"
-                        value={batch}
-                        onChange={(e) => setBatch(e.target.value)}
-                        placeholder="e.g. 60"
-                      />
-                    </div>
-                    <div className="cp-field mb-0">
-                      <label className="cp-label">Section</label>
-                      <input
-                        type="text"
-                        className="cp-input"
-                        value={section}
-                        onChange={(e) => setSection(e.target.value)}
-                        placeholder="e.g. A"
-                      />
-                    </div>
+                  <div className="text-xs text-[var(--mut)] mb-2 font-medium">
+                    Add group members who contributed to this assignment:
                   </div>
-
-                  <span className="text-xs font-bold text-[var(--mut)] block uppercase tracking-wider">
-                    Group Members ({groupMembers.length}/6)
-                  </span>
-
-                  {groupMembers.map((member, idx) => (
-                    <div key={idx} className="p-3 bg-[var(--sub)] rounded-xl flex flex-col gap-2 relative">
+                  {groupMembers.map((m, idx) => (
+                    <div
+                      key={idx}
+                      className="p-3 bg-[var(--sub)] border border-[var(--bd)] rounded-xl relative space-y-2"
+                    >
                       <div className="flex items-center justify-between">
-                        <span className="text-xs font-bold text-[var(--fg)]">Member #{idx + 1}</span>
+                        <span className="text-xs font-bold text-[var(--fg)]">
+                          Member #{idx + 1}
+                        </span>
                         {groupMembers.length > 1 && (
                           <button
                             type="button"
-                            onClick={() => removeGroupMember(idx)}
-                            className="text-xs text-red-500 hover:text-red-700"
+                            onClick={() =>
+                              setGroupMembers(groupMembers.filter((_, i) => i !== idx))
+                            }
+                            className="text-red-500 hover:text-red-600 p-1"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>
                         )}
                       </div>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                      <div className="grid grid-cols-2 gap-2">
                         <input
                           type="text"
-                          className="h-10 px-3 bg-[var(--card)] border border-[var(--bd)] rounded-lg text-xs text-[var(--fg)] outline-none"
-                          placeholder="Member Name"
-                          value={member.name}
-                          onChange={(e) => updateGroupMember(idx, "name", e.target.value)}
+                          className="cp-input text-xs h-9"
+                          placeholder="Student Name"
+                          value={m.name}
+                          onChange={(e) => {
+                            const updated = [...groupMembers];
+                            updated[idx].name = e.target.value;
+                            setGroupMembers(updated);
+                          }}
                         />
                         <input
                           type="text"
-                          className="h-10 px-3 bg-[var(--card)] border border-[var(--bd)] rounded-lg text-xs text-[var(--fg)] outline-none"
-                          placeholder="Student ID (e.g. 232-35-123)"
-                          value={member.id}
-                          onChange={(e) => updateGroupMember(idx, "id", e.target.value)}
+                          className="cp-input text-xs h-9"
+                          placeholder="Student ID"
+                          value={m.id}
+                          onChange={(e) => {
+                            const updated = [...groupMembers];
+                            updated[idx].id = e.target.value;
+                            setGroupMembers(updated);
+                          }}
+                        />
+                      </div>
+                      <div className="grid grid-cols-2 gap-2">
+                        <input
+                          type="text"
+                          className="cp-input text-xs h-9"
+                          placeholder="Batch (e.g. 48)"
+                          value={m.batch}
+                          onChange={(e) => {
+                            const updated = [...groupMembers];
+                            updated[idx].batch = e.target.value;
+                            setGroupMembers(updated);
+                          }}
+                        />
+                        <input
+                          type="text"
+                          className="cp-input text-xs h-9"
+                          placeholder="Section (e.g. K)"
+                          value={m.section}
+                          onChange={(e) => {
+                            const updated = [...groupMembers];
+                            updated[idx].section = e.target.value;
+                            setGroupMembers(updated);
+                          }}
                         />
                       </div>
                     </div>
@@ -534,143 +855,278 @@ export default function CoverPageStudio() {
                   {groupMembers.length < 6 && (
                     <button
                       type="button"
-                      onClick={addGroupMember}
-                      className="w-full py-2.5 rounded-xl border border-dashed border-[var(--bd)] text-xs font-bold text-[var(--mut)] hover:text-[var(--fg)] hover:border-[var(--fg)] flex items-center justify-center gap-1.5 transition-colors"
+                      onClick={() =>
+                        setGroupMembers([
+                          ...groupMembers,
+                          { name: "", id: "", batch: "", section: "" },
+                        ])
+                      }
+                      className="w-full py-2 border border-dashed border-[var(--bd)] rounded-xl text-xs font-bold text-[var(--mut)] hover:text-[var(--fg)] hover:border-[var(--fg)] flex items-center justify-center gap-1.5 transition-colors"
                     >
-                      <Plus className="w-3.5 h-3.5" />
-                      Add Member
+                      <Plus className="w-3.5 h-3.5" /> Add Member
                     </button>
                   )}
                 </div>
               )}
             </div>
 
-            {/* 3. Course Details */}
+            {/* Card 4: Faculty & Submission (Linked with Firebase Teachers) */}
             <div className="cp-card">
-              <div className="cp-card-title">
-                <BookOpen />
-                3. Course Details
-              </div>
+              <h2 className="cp-card-title">
+                <Users className="i" />
+                Faculty & Submission
+              </h2>
 
-              <div className="cp-field">
-                <label className="cp-label">Department</label>
-                <select
-                  className="cp-select"
-                  value={selectedDeptKey}
-                  onChange={(e) => setSelectedDeptKey(e.target.value)}
-                >
-                  {departments.map((dept) => (
-                    <option key={dept.key} value={dept.key}>
-                      {dept.name}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div className="cp-row-2">
-                <div className="cp-field">
-                  <label className="cp-label">Course Code</label>
+              {/* Searchable Teacher Combobox from Firebase */}
+              <div className="cp-form-group">
+                <label>
+                  Select Faculty / Teacher (Firebase Directory)
+                </label>
+                <div className="relative">
                   <input
                     type="text"
                     className="cp-input"
-                    value={courseCode}
-                    onChange={(e) => setCourseCode(e.target.value.toUpperCase())}
-                    placeholder="e.g. SWE112"
+                    placeholder={
+                      teachersLoading
+                        ? "Loading teachers from Firebase..."
+                        : "Search teacher by name or initial..."
+                    }
+                    value={teacherSearchQuery}
+                    onFocus={() => setTeacherDropdownOpen(true)}
+                    onChange={(e) => {
+                      setTeacherSearchQuery(e.target.value);
+                      setTeacherDropdownOpen(true);
+                    }}
                   />
-                </div>
-                <div className="cp-field">
-                  <label className="cp-label">Submission Date</label>
-                  <input
-                    type="text"
-                    className="cp-input"
-                    value={submissionDate}
-                    onChange={(e) => setSubmissionDate(e.target.value)}
-                    placeholder="e.g. 26 November, 2026"
-                  />
+                  {teacherDropdownOpen && (
+                    <>
+                      <div
+                        className="fixed inset-0 z-40"
+                        onClick={() => setTeacherDropdownOpen(false)}
+                      />
+                      <div className="cp-combobox-menu">
+                        {filteredTeachers.length === 0 ? (
+                          <div className="p-3 text-xs text-center text-[var(--mut)]">
+                            No faculty members found. You can enter details manually below.
+                          </div>
+                        ) : (
+                          filteredTeachers.map((t, i) => (
+                            <div
+                              key={`${t.name}-${i}`}
+                              className="cp-combobox-item"
+                              onClick={() => {
+                                setTeacherName(t.name);
+                                setTeacherDesignation(t.designation);
+                                setTeacherSearchQuery(
+                                  t.initial ? `${t.name} (${t.initial})` : t.name
+                                );
+                                setTeacherDropdownOpen(false);
+                              }}
+                            >
+                              <b>
+                                {t.name}
+                                {t.initial && ` (${t.initial})`}
+                              </b>
+                              <span>
+                                {t.designation}
+                                {t.department && ` · ${t.department.toUpperCase()}`}
+                              </span>
+                            </div>
+                          ))
+                        )}
+                      </div>
+                    </>
+                  )}
                 </div>
               </div>
 
-              <div className="cp-field">
-                <label className="cp-label">Course Name / Title</label>
+              <div className="cp-form-group">
+                <label htmlFor="input-teacher-name">
+                  Course Teacher Name <span className="req">*</span>
+                </label>
                 <input
+                  id="input-teacher-name"
                   type="text"
                   className="cp-input"
-                  value={courseName}
-                  onChange={(e) => setCourseName(e.target.value)}
-                  placeholder="e.g. Structured Programming Lab"
-                />
-              </div>
-            </div>
-
-            {/* 4. Course Teacher */}
-            <div className="cp-card">
-              <div className="cp-card-title">
-                <GraduationCap />
-                4. Course Teacher
-              </div>
-
-              <div className="cp-field relative">
-                <label className="cp-label">Teacher Name (with Auto-Suggestions)</label>
-                <input
-                  type="text"
-                  className="cp-input"
+                  placeholder="Enter teacher's name"
                   value={teacherName}
-                  onChange={(e) => {
-                    setTeacherName(e.target.value);
-                    setTeacherDropdownOpen(true);
-                  }}
-                  onFocus={() => setTeacherDropdownOpen(true)}
-                  placeholder="Search teacher by name..."
+                  onChange={(e) => setTeacherName(e.target.value)}
                 />
-
-                {/* Autocomplete Dropdown */}
-                {teacherDropdownOpen && filteredTeachers.length > 0 && (
-                  <div className="absolute top-[102%] left-0 right-0 z-30 max-h-56 overflow-y-auto bg-[var(--card)] border border-[var(--bd)] rounded-xl shadow-xl p-1.5 custom-scrollbar">
-                    {filteredTeachers.map((t, idx) => (
-                      <button
-                        key={idx}
-                        type="button"
-                        className="w-full text-left px-3 py-2 rounded-lg text-xs hover:bg-[var(--sub)] flex flex-col gap-0.5"
-                        onClick={() => {
-                          setTeacherName(t.name);
-                          setTeacherDesignation(t.designation);
-                          setTeacherDropdownOpen(false);
-                        }}
-                      >
-                        <span className="font-bold text-[var(--fg)]">{t.name}</span>
-                        <span className="text-[11px] text-[var(--mut)]">{t.designation}</span>
-                      </button>
-                    ))}
-                  </div>
-                )}
               </div>
 
-              <div className="cp-field">
-                <label className="cp-label">Designation</label>
+              <div className="cp-row">
+                <div className="cp-form-group">
+                  <label htmlFor="select-designation">Designation Preset</label>
+                  <div className="cp-select-wrapper">
+                    <select
+                      id="select-designation"
+                      className="cp-select"
+                      value={
+                        DESIGNATION_PRESETS.includes(teacherDesignation)
+                          ? teacherDesignation
+                          : ""
+                      }
+                      onChange={(e) => setTeacherDesignation(e.target.value)}
+                    >
+                      <option value="">-- Choose Designation --</option>
+                      {DESIGNATION_PRESETS.map((d) => (
+                        <option key={d} value={d}>
+                          {d}
+                        </option>
+                      ))}
+                    </select>
+                    <ChevronDown className="i" />
+                  </div>
+                </div>
+
+                <div className="cp-form-group">
+                  <label htmlFor="input-designation">
+                    Designation <span className="req">*</span>
+                  </label>
+                  <input
+                    id="input-designation"
+                    type="text"
+                    className="cp-input"
+                    placeholder="e.g. Assistant Professor"
+                    value={teacherDesignation}
+                    onChange={(e) => setTeacherDesignation(e.target.value)}
+                  />
+                </div>
+              </div>
+
+              <div className="cp-form-group">
+                <label htmlFor="input-submission-date">
+                  Submission Date <span className="req">*</span>
+                </label>
                 <input
+                  id="input-submission-date"
                   type="text"
                   className="cp-input"
-                  value={teacherDesignation}
-                  onChange={(e) => setTeacherDesignation(e.target.value)}
-                  placeholder="e.g. Assistant Professor, Lecturer"
+                  placeholder="……. /……/……."
+                  value={submissionDate}
+                  onChange={(e) => setSubmissionDate(e.target.value)}
                 />
+                <div className="flex gap-2 mt-2">
+                  <button
+                    type="button"
+                    onClick={() => setSubmissionDate(getTodayFormattedDate())}
+                    className="cp-chip on"
+                  >
+                    Today
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSubmissionDate("……. /……/…….")}
+                    className="cp-chip"
+                  >
+                    Blank Dotted
+                  </button>
+                </div>
               </div>
             </div>
-          </section>
 
-          {/* RIGHT: Live A4 Preview & Action Toolbar */}
-          <section className={`cp-preview-wrapper ${mobileTab === "edit" ? "hidden lg:block" : ""}`}>
-            {/* Action Bar */}
+            {/* Card 5: Marking Rubric Table Customization */}
+            <div className="cp-card">
+              <div className="flex items-center justify-between mb-3">
+                <h2 className="cp-card-title mb-0">
+                  <Layers className="i" />
+                  Evaluation Rubric
+                </h2>
+                <label className="flex items-center gap-2 cursor-pointer text-xs font-bold text-[var(--fg)]">
+                  <input
+                    type="checkbox"
+                    checked={includeRubric}
+                    onChange={(e) => setIncludeRubric(e.target.checked)}
+                    className="w-4 h-4 rounded text-blue-600 focus:ring-0"
+                  />
+                  Include Table
+                </label>
+              </div>
+
+              {includeRubric && (
+                <div className="space-y-2 mt-3 pt-3 border-t border-[var(--bd)]">
+                  <div className="text-xs text-[var(--mut)] mb-2">
+                    Allocate maximum mark for each criterion (Total: {rubricTotal} Marks):
+                  </div>
+                  <div className="grid grid-cols-2 gap-2 text-xs">
+                    <div>
+                      <span className="text-[var(--mut)] block mb-1">Content:</span>
+                      <input
+                        type="number"
+                        min="1"
+                        max="20"
+                        className="cp-input h-8 text-xs font-bold"
+                        value={contentMark}
+                        onChange={(e) => setContentMark(parseInt(e.target.value, 10) || 1)}
+                      />
+                    </div>
+                    <div>
+                      <span className="text-[var(--mut)] block mb-1">Development:</span>
+                      <input
+                        type="number"
+                        min="1"
+                        max="20"
+                        className="cp-input h-8 text-xs font-bold"
+                        value={developmentMark}
+                        onChange={(e) => setDevelopmentMark(parseInt(e.target.value, 10) || 1)}
+                      />
+                    </div>
+                    <div>
+                      <span className="text-[var(--mut)] block mb-1">Spelling & Grammar:</span>
+                      <input
+                        type="number"
+                        min="1"
+                        max="20"
+                        className="cp-input h-8 text-xs font-bold"
+                        value={grammarMark}
+                        onChange={(e) => setGrammarMark(parseInt(e.target.value, 10) || 1)}
+                      />
+                    </div>
+                    <div>
+                      <span className="text-[var(--mut)] block mb-1">Formatting:</span>
+                      <input
+                        type="number"
+                        min="1"
+                        max="20"
+                        className="cp-input h-8 text-xs font-bold"
+                        value={formattingMark}
+                        onChange={(e) => setFormattingMark(parseInt(e.target.value, 10) || 1)}
+                      />
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* Right Column: Live A4 Paper Sheet Preview & Actions */}
+          <div
+            className={`cp-preview-column ${
+              mobilePanel === "edit" ? "hidden lg:block" : "block"
+            }`}
+          >
+            {/* Action Toolbar */}
             <div className="cp-toolbar">
+              <div className="flex items-center gap-2">
+                <span className="text-xs font-bold uppercase tracking-wider text-[var(--mut)] flex items-center gap-1.5">
+                  <Sparkles className="w-3.5 h-3.5 text-blue-500" />
+                  Live Preview (A4)
+                </span>
+              </div>
+
               <div className="flex items-center gap-2">
                 <button
                   type="button"
                   onClick={handleExportWord}
                   disabled={busyExport !== null}
-                  className="cp-action-btn primary"
-                  title="Download editable Microsoft Word file"
+                  className="cp-btn primary"
+                  title="Download Microsoft Word (.docx)"
                 >
-                  {busyExport === "docx" ? <Loader2 className="w-4 h-4 animate-spin" /> : <FileCode className="w-4 h-4" />}
+                  {busyExport === "word" ? (
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                  ) : (
+                    <FileCode className="w-4 h-4" />
+                  )}
                   Word (.docx)
                 </button>
 
@@ -678,272 +1134,538 @@ export default function CoverPageStudio() {
                   type="button"
                   onClick={handleExportPdf}
                   disabled={busyExport !== null}
-                  className="cp-action-btn secondary"
-                  title="Download PDF document"
+                  className="cp-btn secondary"
+                  title="Download PDF Document"
                 >
-                  {busyExport === "pdf" ? <Loader2 className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}
+                  {busyExport === "pdf" ? (
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                  ) : (
+                    <Download className="w-4 h-4" />
+                  )}
                   PDF
                 </button>
 
                 <button
                   type="button"
-                  onClick={handleExportImage}
+                  onClick={handleExportJpg}
                   disabled={busyExport !== null}
-                  className="cp-action-btn secondary"
+                  className="cp-btn secondary"
                   title="Download High-Res JPG"
                 >
-                  {busyExport === "image" ? <Loader2 className="w-4 h-4 animate-spin" /> : <FileImage className="w-4 h-4" />}
+                  {busyExport === "jpg" ? (
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                  ) : (
+                    <FileImage className="w-4 h-4" />
+                  )}
                   JPG
                 </button>
-              </div>
 
-              <button
-                type="button"
-                onClick={triggerPrint}
-                className="cp-action-btn secondary"
-                title="Print 1-Page A4 directly"
-              >
-                <Printer className="w-4 h-4" />
-                Print A4
-              </button>
+                <button
+                  type="button"
+                  onClick={handlePrint}
+                  className="cp-btn secondary"
+                  title="Direct 1-Page A4 Print Dialog"
+                >
+                  <Printer className="w-4 h-4" />
+                  Print
+                </button>
+              </div>
             </div>
 
-            {/* A4 Paper Viewport */}
-            <div className="cp-paper-viewport">
-              <article ref={paperRef} id="printable-cover-sheet" className="cp-paper-sheet">
-                {/* 1. Official DIU Logo */}
-                <div className="cp-paper-logo">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src="/diu_coverpage_logo.png"
-                    alt="Daffodil International University"
-                    className="doc-logo"
-                  />
-                </div>
-
-                {/* 2. Document Title */}
-                <h1 className="cp-paper-title">{reportTitle || "Theory Assignment Report"}</h1>
-
-                {/* 2.1 Assignment No & Topic */}
-                {(assignmentNo || assignmentTopic) && (
-                  <div className="cp-paper-assignment-meta">
-                    {assignmentNo && (
-                      <div className="cp-paper-assignment-no">Assignment No: {assignmentNo}</div>
-                    )}
-                    {assignmentTopic && (
-                      <div className="cp-paper-assignment-topic">Topic: {assignmentTopic}</div>
-                    )}
-                  </div>
-                )}
-
-                {/* 3. Rubric Evaluation Table */}
-                {includeRubric && (
-                  <table className="cp-rubric-table">
-                    <colgroup>
-                      <col style={{ width: "26.44%" }} />
-                      <col style={{ width: "5.89%" }} />
-                      <col style={{ width: "16.67%" }} />
-                      <col style={{ width: "15.09%" }} />
-                      <col style={{ width: "13.07%" }} />
-                      <col style={{ width: "12.64%" }} />
-                      <col style={{ width: "10.20%" }} />
-                    </colgroup>
-                    <tbody>
-                      <tr>
-                        <th colSpan={7} className="cp-rubric-head">
-                          Only for the course Teacher
-                        </th>
-                      </tr>
-                      <tr>
-                        <td colSpan={2}></td>
-                        <th className="cp-rubric-col-title">
-                          Needs
-                          <br />
-                          Improvement
-                        </th>
-                        <th className="cp-rubric-col-title">Developing</th>
-                        <th className="cp-rubric-col-title">Sufficient</th>
-                        <th className="cp-rubric-col-title">
-                          Above
-                          <br />
-                          Average
-                        </th>
-                        <th className="cp-rubric-col-title">
-                          Total
-                          <br />
-                          Mark
-                        </th>
-                      </tr>
-                      <tr>
-                        <td colSpan={2} className="cp-rubric-percent">
-                          Allocate mark &amp; Percentage
-                        </td>
-                        <td className="cp-rubric-percent">25%</td>
-                        <td className="cp-rubric-percent">50%</td>
-                        <td className="cp-rubric-percent">75%</td>
-                        <td className="cp-rubric-percent">100%</td>
-                        <td className="cp-rubric-percent">5</td>
-                      </tr>
-                      <tr>
-                        <td style={{ fontWeight: "bold", padding: "4px 6px" }}>Level of Content</td>
-                        <td style={{ fontWeight: "bold", textAlign: "center" }}>1</td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                      </tr>
-                      <tr>
-                        <td style={{ fontWeight: "bold", padding: "4px 6px" }}>Development</td>
-                        <td style={{ fontWeight: "bold", textAlign: "center" }}>2</td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                      </tr>
-                      <tr>
-                        <td style={{ fontWeight: "bold", padding: "4px 6px" }}>Spelling &amp; Grammar</td>
-                        <td style={{ fontWeight: "bold", textAlign: "center" }}>1</td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                      </tr>
-                      <tr>
-                        <td style={{ fontWeight: "bold", padding: "4px 6px" }}>Organisation and Formatting</td>
-                        <td style={{ fontWeight: "bold", textAlign: "center" }}>1</td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                        <td></td>
-                      </tr>
-                      <tr>
-                        <td
-                          colSpan={6}
-                          style={{ fontWeight: "bold", textAlign: "right", padding: "4px 8px" }}
-                        >
-                          Total obtained mark
-                        </td>
-                        <td></td>
-                      </tr>
-                      <tr>
-                        <td style={{ fontWeight: "bold", verticalAlign: "top", padding: "4px 6px" }}>
-                          Comments
-                        </td>
-                        <td colSpan={6} style={{ height: "48px" }}></td>
-                      </tr>
-                    </tbody>
-                  </table>
-                )}
-
-                {/* 4. Student & Course Information */}
-                <div className="cp-details-section">
-                  <div className="cp-detail-line">
-                    <span className="cp-detail-label">Semester:</span>
-                    <span className="cp-detail-val">{semester || "Fall 2026"}</span>
+            {/* Paper Sheet Viewport with Scaling */}
+            <div ref={containerRef} className="cp-paper-viewport">
+              <div
+                style={{
+                  transform: `scale(${scale})`,
+                  transformOrigin: "top center",
+                  marginBottom: scale < 1 ? `-${1123 * (1 - scale)}px` : "0px",
+                }}
+              >
+                {/* ============================================================== */}
+                {/* THE AUTHENTIC WORD REPLICA PAPER SHEET (Exact 1:1 replica)     */}
+                {/* ============================================================== */}
+                <article
+                  id="paper-sheet"
+                  ref={paperRef}
+                  className="paper-sheet"
+                >
+                  {/* Daffodil International University Official Logo */}
+                  <div className="doc-logo-container">
+                    <img
+                      src="/diu_coverpage_logo.png"
+                      alt="Daffodil International University"
+                      className="doc-logo"
+                    />
                   </div>
 
-                  {!isGroupAssignment ? (
-                    <>
-                      <div className="cp-detail-line">
-                        <span className="cp-detail-label">Student Name:</span>
-                        <span className="cp-detail-val">
-                          {studentName || "...................................................."}
-                        </span>
-                      </div>
-                      <div className="cp-detail-line">
-                        <span className="cp-detail-label">Student ID:</span>
-                        <span className="cp-detail-val">
-                          {studentId || "...................................................."}
-                        </span>
-                      </div>
-                      <div className="cp-detail-row-2">
-                        <div className="cp-detail-line">
-                          <span className="cp-detail-label">Batch:</span>
-                          <span className="cp-detail-val">{batch || "............"}</span>
+                  {/* Document Title (30pt Calibri bold) */}
+                  <h1 className="doc-title">{reportTitle || "Theory Assignment Report"}</h1>
+
+                  {/* Rubric & Marking Table (Exact 1:1 Word Replica) */}
+                  {includeRubric && (
+                    <div className="rubric-table-wrapper">
+                      <table
+                        className="rubric-table"
+                        border={1}
+                        style={{
+                          width: "100%",
+                          borderCollapse: "collapse",
+                          border: "1.5px solid #000000",
+                          tableLayout: "fixed",
+                          fontFamily: "'Times New Roman', Times, serif",
+                          backgroundColor: "#ffffff",
+                        }}
+                      >
+                        <colgroup>
+                          <col style={{ width: "26.44%" }} />
+                          <col style={{ width: "5.89%" }} />
+                          <col style={{ width: "16.67%" }} />
+                          <col style={{ width: "15.09%" }} />
+                          <col style={{ width: "13.07%" }} />
+                          <col style={{ width: "12.64%" }} />
+                          <col style={{ width: "10.20%" }} />
+                        </colgroup>
+                        <tbody>
+                          {/* Row 0: Header */}
+                          <tr>
+                            <th
+                              colSpan={7}
+                              className="rubric-header-title"
+                              style={{
+                                border: "1px solid #000000",
+                                fontFamily: "Calibri, 'Segoe UI', Arial, sans-serif",
+                                fontSize: "13pt",
+                                fontWeight: "bold",
+                                textAlign: "center",
+                                padding: "5px 6px",
+                              }}
+                            >
+                              Only for the course Teacher
+                            </th>
+                          </tr>
+
+                          {/* Row 1: Column Headings */}
+                          <tr>
+                            <td colSpan={2} style={{ border: "1px solid #000000" }} />
+                            <th
+                              className="rubric-col-heading"
+                              style={{
+                                border: "1px solid #000000",
+                                fontSize: "9.5pt",
+                                fontWeight: "bold",
+                                textAlign: "center",
+                                padding: "4px 2px",
+                              }}
+                            >
+                              Needs
+                              <br />
+                              Improvement
+                            </th>
+                            <th
+                              className="rubric-col-heading"
+                              style={{
+                                border: "1px solid #000000",
+                                fontSize: "9.5pt",
+                                fontWeight: "bold",
+                                textAlign: "center",
+                                padding: "4px 2px",
+                              }}
+                            >
+                              Developing
+                            </th>
+                            <th
+                              className="rubric-col-heading"
+                              style={{
+                                border: "1px solid #000000",
+                                fontSize: "9.5pt",
+                                fontWeight: "bold",
+                                textAlign: "center",
+                                padding: "4px 2px",
+                              }}
+                            >
+                              Sufficient
+                            </th>
+                            <th
+                              className="rubric-col-heading"
+                              style={{
+                                border: "1px solid #000000",
+                                fontSize: "9.5pt",
+                                fontWeight: "bold",
+                                textAlign: "center",
+                                padding: "4px 2px",
+                              }}
+                            >
+                              Above
+                              <br />
+                              Average
+                            </th>
+                            <th
+                              className="rubric-col-heading"
+                              style={{
+                                border: "1px solid #000000",
+                                fontSize: "9.5pt",
+                                fontWeight: "bold",
+                                textAlign: "center",
+                                padding: "4px 2px",
+                              }}
+                            >
+                              Total
+                              <br />
+                              Mark
+                            </th>
+                          </tr>
+
+                          {/* Row 2: Subheadings / Percentages */}
+                          <tr>
+                            <td
+                              colSpan={2}
+                              className="rubric-subheading"
+                              style={{
+                                border: "1px solid #000000",
+                                fontSize: "9.5pt",
+                                fontWeight: "bold",
+                                textAlign: "center",
+                                padding: "4px 2px",
+                              }}
+                            >
+                              Allocate mark &amp; Percentage
+                            </td>
+                            <td
+                              className="rubric-subheading"
+                              style={{
+                                border: "1px solid #000000",
+                                fontSize: "9.5pt",
+                                fontWeight: "bold",
+                                textAlign: "center",
+                                padding: "4px 2px",
+                              }}
+                            >
+                              25%
+                            </td>
+                            <td
+                              className="rubric-subheading"
+                              style={{
+                                border: "1px solid #000000",
+                                fontSize: "9.5pt",
+                                fontWeight: "bold",
+                                textAlign: "center",
+                                padding: "4px 2px",
+                              }}
+                            >
+                              50%
+                            </td>
+                            <td
+                              className="rubric-subheading"
+                              style={{
+                                border: "1px solid #000000",
+                                fontSize: "9.5pt",
+                                fontWeight: "bold",
+                                textAlign: "center",
+                                padding: "4px 2px",
+                              }}
+                            >
+                              75%
+                            </td>
+                            <td
+                              className="rubric-subheading"
+                              style={{
+                                border: "1px solid #000000",
+                                fontSize: "9.5pt",
+                                fontWeight: "bold",
+                                textAlign: "center",
+                                padding: "4px 2px",
+                              }}
+                            >
+                              100%
+                            </td>
+                            <td
+                              className="rubric-subheading"
+                              style={{
+                                border: "1px solid #000000",
+                                fontSize: "9.5pt",
+                                fontWeight: "bold",
+                                textAlign: "center",
+                                padding: "4px 2px",
+                              }}
+                            >
+                              {rubricTotal}
+                            </td>
+                          </tr>
+
+                          {/* Criteria Rows */}
+                          <tr>
+                            <td
+                              className="criteria-title"
+                              style={{
+                                border: "1px solid #000000",
+                                fontSize: "10.5pt",
+                                fontWeight: "bold",
+                                padding: "4px 6px",
+                              }}
+                            >
+                              Level of Content
+                            </td>
+                            <td
+                              className="criteria-mark-max"
+                              style={{
+                                border: "1px solid #000000",
+                                fontSize: "11pt",
+                                fontWeight: "bold",
+                                textAlign: "center",
+                                padding: "4px 2px",
+                              }}
+                            >
+                              {contentMark}
+                            </td>
+                            <td style={{ border: "1px solid #000000" }} />
+                            <td style={{ border: "1px solid #000000" }} />
+                            <td style={{ border: "1px solid #000000" }} />
+                            <td style={{ border: "1px solid #000000" }} />
+                            <td style={{ border: "1px solid #000000" }} />
+                          </tr>
+
+                          <tr>
+                            <td
+                              className="criteria-title"
+                              style={{
+                                border: "1px solid #000000",
+                                fontSize: "10.5pt",
+                                fontWeight: "bold",
+                                padding: "4px 6px",
+                              }}
+                            >
+                              Development
+                            </td>
+                            <td
+                              className="criteria-mark-max"
+                              style={{
+                                border: "1px solid #000000",
+                                fontSize: "11pt",
+                                fontWeight: "bold",
+                                textAlign: "center",
+                                padding: "4px 2px",
+                              }}
+                            >
+                              {developmentMark}
+                            </td>
+                            <td style={{ border: "1px solid #000000" }} />
+                            <td style={{ border: "1px solid #000000" }} />
+                            <td style={{ border: "1px solid #000000" }} />
+                            <td style={{ border: "1px solid #000000" }} />
+                            <td style={{ border: "1px solid #000000" }} />
+                          </tr>
+
+                          <tr>
+                            <td
+                              className="criteria-title"
+                              style={{
+                                border: "1px solid #000000",
+                                fontSize: "10.5pt",
+                                fontWeight: "bold",
+                                padding: "4px 6px",
+                              }}
+                            >
+                              Spelling &amp; Grammar
+                            </td>
+                            <td
+                              className="criteria-mark-max"
+                              style={{
+                                border: "1px solid #000000",
+                                fontSize: "11pt",
+                                fontWeight: "bold",
+                                textAlign: "center",
+                                padding: "4px 2px",
+                              }}
+                            >
+                              {grammarMark}
+                            </td>
+                            <td style={{ border: "1px solid #000000" }} />
+                            <td style={{ border: "1px solid #000000" }} />
+                            <td style={{ border: "1px solid #000000" }} />
+                            <td style={{ border: "1px solid #000000" }} />
+                            <td style={{ border: "1px solid #000000" }} />
+                          </tr>
+
+                          <tr>
+                            <td
+                              className="criteria-title"
+                              style={{
+                                border: "1px solid #000000",
+                                fontSize: "10.5pt",
+                                fontWeight: "bold",
+                                padding: "4px 6px",
+                              }}
+                            >
+                              Formatting
+                            </td>
+                            <td
+                              className="criteria-mark-max"
+                              style={{
+                                border: "1px solid #000000",
+                                fontSize: "11pt",
+                                fontWeight: "bold",
+                                textAlign: "center",
+                                padding: "4px 2px",
+                              }}
+                            >
+                              {formattingMark}
+                            </td>
+                            <td style={{ border: "1px solid #000000" }} />
+                            <td style={{ border: "1px solid #000000" }} />
+                            <td style={{ border: "1px solid #000000" }} />
+                            <td style={{ border: "1px solid #000000" }} />
+                            <td style={{ border: "1px solid #000000" }} />
+                          </tr>
+
+                          {/* Total Obtained Mark */}
+                          <tr>
+                            <td
+                              colSpan={6}
+                              className="total-obtained-title"
+                              style={{
+                                border: "1px solid #000000",
+                                fontSize: "10.5pt",
+                                fontWeight: "bold",
+                                textAlign: "right",
+                                padding: "5px 8px",
+                              }}
+                            >
+                              Total obtained mark
+                            </td>
+                            <td style={{ border: "1px solid #000000" }} />
+                          </tr>
+
+                          {/* Comments */}
+                          <tr>
+                            <td
+                              className="comments-title"
+                              style={{
+                                border: "1px solid #000000",
+                                fontSize: "10.5pt",
+                                fontWeight: "bold",
+                                verticalAlign: "top",
+                                padding: "6px",
+                              }}
+                            >
+                              Comments
+                            </td>
+                            <td
+                              colSpan={6}
+                              className="comments-cell"
+                              style={{
+                                border: "1px solid #000000",
+                                height: "75px",
+                                verticalAlign: "top",
+                              }}
+                            />
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  )}
+
+                  {/* Student & Course Details Section (Exact Word 1:1 Replica) */}
+                  <div className="student-info-section">
+                    {/* Semester */}
+                    <div className="info-semester">
+                      <span className="info-label">Semester:</span>
+                      <span className="info-val">
+                        {semester === "__custom__"
+                          ? customSemester || "Fall 2026"
+                          : semester}
+                      </span>
+                    </div>
+
+                    {/* Single vs Group Student info */}
+                    {!isGroupAssignment ? (
+                      <>
+                        <div className="info-line">
+                          <span className="info-label">Student Name:</span>
+                          <span className="info-val">{studentName}</span>
                         </div>
-                        <div className="cp-detail-line">
-                          <span className="cp-detail-label">Section:</span>
-                          <span className="cp-detail-val">{section || "............"}</span>
+
+                        <div className="info-line">
+                          <span className="info-label">Student ID:</span>
+                          <span className="info-val">{studentId}</span>
                         </div>
-                      </div>
-                    </>
-                  ) : (
-                    <div>
-                      <span className="cp-detail-label block mb-1">Group Members:</span>
+
+                        <div className="info-row-split">
+                          <div className="info-col-left">
+                            <span className="info-label">Batch:</span>
+                            <span className="info-val">{batch}</span>
+                          </div>
+                          <div className="info-col-right">
+                            <span className="info-label">Section:</span>
+                            <span className="info-val">{section}</span>
+                          </div>
+                        </div>
+                      </>
+                    ) : (
                       <table className="cp-group-table">
                         <thead>
                           <tr>
                             <th style={{ width: "8%" }}>SL</th>
-                            <th style={{ width: "52%" }}>Student Name</th>
-                            <th style={{ width: "40%" }}>Student ID</th>
+                            <th style={{ width: "42%" }}>Student Name</th>
+                            <th style={{ width: "26%" }}>Student ID</th>
+                            <th style={{ width: "24%" }}>Batch &amp; Section</th>
                           </tr>
                         </thead>
                         <tbody>
-                          {groupMembers.map((m, idx) => (
-                            <tr key={idx}>
-                              <td style={{ textAlign: "center" }}>{idx + 1}</td>
-                              <td>{m.name || "...................................................."}</td>
-                              <td style={{ textAlign: "center" }}>{m.id || "........................"}</td>
-                            </tr>
-                          ))}
+                          {groupMembers
+                            .filter((m) => m.name.trim() || m.id.trim())
+                            .map((m, idx) => (
+                              <tr key={idx}>
+                                <td style={{ textAlign: "center" }}>{idx + 1}</td>
+                                <td>{m.name}</td>
+                                <td style={{ textAlign: "center" }}>{m.id}</td>
+                                <td style={{ textAlign: "center" }}>
+                                  {m.batch || batch} ({m.section || section})
+                                </td>
+                              </tr>
+                            ))}
                         </tbody>
                       </table>
-                      <div className="cp-detail-row-2">
-                        <div className="cp-detail-line">
-                          <span className="cp-detail-label">Batch:</span>
-                          <span className="cp-detail-val">{batch || "............"}</span>
-                        </div>
-                        <div className="cp-detail-line">
-                          <span className="cp-detail-label">Section:</span>
-                          <span className="cp-detail-val">{section || "............"}</span>
-                        </div>
+                    )}
+
+                    {/* Course Code & Name Split Row */}
+                    <div className="info-row-split">
+                      <div className="info-col-left">
+                        <span className="info-label">Course Code:</span>
+                        <span className="info-val">{courseCode}</span>
+                      </div>
+                      <div className="info-col-right">
+                        <span className="info-label">Course Name:</span>
+                        <span className="info-val" id="preview-course-name">
+                          {courseName}
+                        </span>
                       </div>
                     </div>
-                  )}
 
-                  <div className="cp-detail-row-2">
-                    <div className="cp-detail-line">
-                      <span className="cp-detail-label">Course Code:</span>
-                      <span className="cp-detail-val">{courseCode || "............"}</span>
+                    {/* Teacher Details */}
+                    <div className="info-line">
+                      <span className="info-label">Course Teacher Name:</span>
+                      <span className="info-val">{teacherName}</span>
                     </div>
-                    <div className="cp-detail-line">
-                      <span className="cp-detail-label">Course Name:</span>
-                      <span className="cp-detail-val">
-                        {courseName || "...................................................."}
+
+                    <div className="info-line">
+                      <span className="info-label">Designation:</span>
+                      <span className="info-val">{teacherDesignation}</span>
+                    </div>
+
+                    {/* Submission Date */}
+                    <div className="info-line">
+                      <span className="info-label">Submission Date:</span>
+                      <span className="info-val">
+                        {submissionDate || "……. /……/……."}
                       </span>
                     </div>
                   </div>
-
-                  <div className="cp-detail-line">
-                    <span className="cp-detail-label">Course Teacher Name:</span>
-                    <span className="cp-detail-val">
-                      {teacherName || "...................................................."}
-                    </span>
-                  </div>
-
-                  <div className="cp-detail-line">
-                    <span className="cp-detail-label">Designation:</span>
-                    <span className="cp-detail-val">
-                      {teacherDesignation || "...................................................."}
-                    </span>
-                  </div>
-
-                  <div className="cp-detail-line">
-                    <span className="cp-detail-label">Submission Date:</span>
-                    <span className="cp-detail-val">
-                      {submissionDate || "....... / ....... / 2026"}
-                    </span>
-                  </div>
-                </div>
-              </article>
+                </article>
+              </div>
             </div>
-          </section>
+          </div>
         </div>
-      </main>
+      </div>
       <SiteFooter />
     </div>
   );
