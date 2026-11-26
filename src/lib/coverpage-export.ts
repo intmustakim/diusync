@@ -46,6 +46,7 @@ export interface CoverPageData {
   teacherDesignation?: string;
   submissionDate?: string;
   includeRubric?: boolean;
+  rubricHeader?: string;
   rubricCriteria?: RubricCriteria[];
   rubricTotal?: number;
 }
@@ -186,7 +187,7 @@ export async function exportToWord(data: CoverPageData): Promise<void> {
                 alignment: AlignmentType.CENTER,
                 children: [
                   new TextRun({
-                    text: "Only for the course Teacher",
+                    text: data.rubricHeader || "Only for the course Teacher",
                     font: "Calibri",
                     size: 26, // 13pt
                     bold: true,

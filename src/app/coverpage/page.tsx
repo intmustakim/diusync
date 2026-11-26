@@ -32,6 +32,12 @@ import { useTeachers, useDepartments, useCourseMappings } from "@/lib/db";
 import coverPresets from "@/data/coverpage-presets.json";
 import courseCatalog from "@/lib/course-catalog.json";
 import {
+  OFFICIAL_TEMPLATES,
+  OTHER_REPORT_TYPES,
+  type OfficialCoverPageTemplate,
+  type RubricCriterion,
+} from "@/lib/coverpage-templates";
+import {
   exportToPdf,
   exportToWord,
   exportToImage,
@@ -126,10 +132,67 @@ export default function CoverPageStudio() {
   // Submission Date & Rubric
   const [submissionDate, setSubmissionDate] = useState(getTodayFormattedDate());
   const [includeRubric, setIncludeRubric] = useState(true);
-  const [contentMark, setContentMark] = useState(1);
-  const [developmentMark, setDevelopmentMark] = useState(2);
-  const [grammarMark, setGrammarMark] = useState(1);
-  const [formattingMark, setFormattingMark] = useState(1);
+
+  // Selected Official Template from "DIU All Required Cover pages.docx"
+  const [selectedTemplateId, setSelectedTemplateId] = useState<string>("theory-assignment");
+  const [rubricHeader, setRubricHeader] = useState<string>(OFFICIAL_TEMPLATES[0].rubricHeader);
+  const [rubricCriteria, setRubricCriteria] = useState<RubricCriterion[]>(
+    OFFICIAL_TEMPLATES[0].criteria.map((c) => ({ ...c }))
+  );
+
+  const rubricTotal = useMemo(() => {
+    return rubricCriteria.reduce((sum, c) => sum + (Number(c.maxMark) || 0), 0);
+  }, [rubricCriteria]);
+
+  const handleSelectTemplate = (templateId: string) => {
+    setSelectedTemplateId(templateId);
+    if (templateId === "custom") {
+      setReportTitle("Project Report");
+      return;
+    }
+    const tmpl = OFFICIAL_TEMPLATES.find((t) => t.id === templateId);
+    if (tmpl) {
+      setReportTitle(tmpl.title);
+      setRubricHeader(tmpl.rubricHeader);
+      setRubricCriteria(tmpl.criteria.map((c) => ({ ...c })));
+      setIncludeRubric(true);
+      toast.success(`Loaded ${tmpl.shortTitle} (${tmpl.badge})`);
+    }
+  };
+
+  const handleUpdateCriterion = (idx: number, field: "label" | "maxMark", val: string | number) => {
+    setRubricCriteria((prev) => {
+      const copy = [...prev];
+      if (field === "maxMark") {
+        copy[idx] = { ...copy[idx], maxMark: Math.max(0, Number(val) || 0) };
+      } else {
+        copy[idx] = { ...copy[idx], label: String(val) };
+      }
+      return copy;
+    });
+  };
+
+  const handleAddCriterion = () => {
+    setRubricCriteria((prev) => [
+      ...prev,
+      { id: `crit-${Date.now()}`, label: "New Criterion", maxMark: 5 },
+    ]);
+  };
+
+  const handleRemoveCriterion = (idx: number) => {
+    if (rubricCriteria.length <= 1) {
+      toast.error("At least one criterion is required");
+      return;
+    }
+    setRubricCriteria((prev) => prev.filter((_, i) => i !== idx));
+  };
+
+  const handleResetRubricToTemplate = () => {
+    const tmpl = OFFICIAL_TEMPLATES.find((t) => t.id === selectedTemplateId) || OFFICIAL_TEMPLATES[0];
+    setRubricHeader(tmpl.rubricHeader);
+    setRubricCriteria(tmpl.criteria.map((c) => ({ ...c })));
+    toast.success(`Reset rubric to official ${tmpl.shortTitle} standards`);
+  };
 
   // UI State
   const [mobilePanel, setMobilePanel] = useState<"edit" | "preview">("edit");
@@ -319,9 +382,6 @@ export default function CoverPageStudio() {
       .slice(0, 40);
   }, [availableCourses, courseSearchQuery]);
 
-  // Total rubric marks
-  const rubricTotal = contentMark + developmentMark + grammarMark + formattingMark;
-
   // Department name resolver
   const activeDeptObj = useMemo(() => {
     return departments.find(
@@ -351,12 +411,11 @@ export default function CoverPageStudio() {
       teacherDesignation,
       submissionDate,
       includeRubric,
-      rubricCriteria: [
-        { label: "Level of Content", maxMark: contentMark },
-        { label: "Development", maxMark: developmentMark },
-        { label: "Spelling & Grammar", maxMark: grammarMark },
-        { label: "Formatting", maxMark: formattingMark },
-      ],
+      rubricHeader,
+      rubricCriteria: rubricCriteria.map((c) => ({
+        label: c.label,
+        maxMark: Number(c.maxMark) || 0,
+      })),
       rubricTotal,
     };
   }, [
@@ -376,10 +435,8 @@ export default function CoverPageStudio() {
     teacherDesignation,
     submissionDate,
     includeRubric,
-    contentMark,
-    developmentMark,
-    grammarMark,
-    formattingMark,
+    rubricHeader,
+    rubricCriteria,
     rubricTotal,
   ]);
 
@@ -433,7 +490,7 @@ export default function CoverPageStudio() {
 
   const handleClearAll = () => {
     if (confirm("Reset cover page form to default?")) {
-      setReportTitle("Theory Assignment Report");
+      handleSelectTemplate("theory-assignment");
       setCourseCode("");
       setCourseName("");
       setTeacherName("");
@@ -525,62 +582,134 @@ export default function CoverPageStudio() {
               mobilePanel === "preview" ? "hidden lg:flex" : "flex"
             }`}
           >
-            {/* Card 1: Report Title & Semester */}
+            {/* Card 1: Official Required Templates from docx */}
             <div className="cp-card">
-              <h2 className="cp-card-title">
-                <FileText className="i" />
-                Report & Semester
-              </h2>
+              <div className="flex items-center justify-between mb-2">
+                <h2 className="cp-card-title mb-0">
+                  <FileCheck2 className="i text-blue-500" />
+                  DIU Required Cover Pages
+                </h2>
+                <span className="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[var(--pri)] text-[var(--onpri)]">
+                  Official Standard
+                </span>
+              </div>
+              <p className="text-xs text-[var(--mut)] mb-3">
+                Select an official DIU template from the required student handbook:
+              </p>
 
-              <div className="cp-form-group">
-                <label htmlFor="report-title-select">Report Title</label>
-                <div className="cp-select-wrapper">
-                  <select
-                    id="report-title-select"
-                    className="cp-select"
-                    value={reportTitle}
-                    onChange={(e) => setReportTitle(e.target.value)}
-                  >
-                    {REPORT_TYPES.map((title) => (
-                      <option key={title} value={title}>
-                        {title}
-                      </option>
-                    ))}
-                  </select>
-                  <ChevronDown className="i" />
-                </div>
+              {/* 4 Official Required Cover Pages + Custom */}
+              <div className="cp-templates-grid">
+                {OFFICIAL_TEMPLATES.map((tmpl) => {
+                  const isSelected = selectedTemplateId === tmpl.id;
+                  return (
+                    <button
+                      key={tmpl.id}
+                      type="button"
+                      onClick={() => handleSelectTemplate(tmpl.id)}
+                      className={`cp-template-card ${isSelected ? "active" : ""}`}
+                    >
+                      <div className="cp-template-top">
+                        <span className="cp-template-badge">{tmpl.badge}</span>
+                        <span className="cp-template-cat">{tmpl.category}</span>
+                      </div>
+                      <div className="cp-template-name">{tmpl.shortTitle}</div>
+                      <div className="cp-template-desc">{tmpl.description}</div>
+                    </button>
+                  );
+                })}
+                <button
+                  type="button"
+                  onClick={() => handleSelectTemplate("custom")}
+                  className={`cp-template-card ${selectedTemplateId === "custom" ? "active" : ""}`}
+                >
+                  <div className="cp-template-top">
+                    <span className="cp-template-badge custom">Custom</span>
+                    <span className="cp-template-cat">Other</span>
+                  </div>
+                  <div className="cp-template-name">Custom Report</div>
+                  <div className="cp-template-desc">
+                    Project, Term Paper, or custom criteria
+                  </div>
+                </button>
               </div>
 
-              <div className="cp-form-group">
-                <label htmlFor="semester-select">
-                  Semester <span className="req">*</span>
-                </label>
-                <div className="cp-select-wrapper">
-                  <select
-                    id="semester-select"
-                    className="cp-select"
-                    value={semester}
-                    onChange={(e) => setSemester(e.target.value)}
-                  >
-                    <option value="Spring 2026">Spring 2026</option>
-                    <option value="Summer 2026">Summer 2026</option>
-                    <option value="Fall 2026">Fall 2026</option>
-                    <option value="Spring 2027">Spring 2027</option>
-                    <option value="Summer 2027">Summer 2027</option>
-                    <option value="Fall 2027">Fall 2027</option>
-                    <option value="__custom__">Other / Custom Semester...</option>
-                  </select>
-                  <ChevronDown className="i" />
+              {/* Report Title & Semester Inputs */}
+              <div className="mt-4 pt-3 border-t border-[var(--bd)] space-y-3">
+                <div className="cp-form-group">
+                  <label htmlFor="report-title-input">Report Title</label>
+                  {selectedTemplateId === "custom" ? (
+                    <div className="space-y-2">
+                      <div className="cp-select-wrapper">
+                        <select
+                          id="report-title-select"
+                          className="cp-select"
+                          value={OTHER_REPORT_TYPES.includes(reportTitle) ? reportTitle : "__other__"}
+                          onChange={(e) => {
+                            if (e.target.value !== "__other__") {
+                              setReportTitle(e.target.value);
+                            }
+                          }}
+                        >
+                          {OTHER_REPORT_TYPES.map((title) => (
+                            <option key={title} value={title}>
+                              {title}
+                            </option>
+                          ))}
+                          <option value="__other__">Type custom title below...</option>
+                        </select>
+                        <ChevronDown className="i" />
+                      </div>
+                      <input
+                        id="report-title-input"
+                        type="text"
+                        className="cp-input"
+                        placeholder="e.g. Capstone Project Final Report"
+                        value={reportTitle}
+                        onChange={(e) => setReportTitle(e.target.value)}
+                      />
+                    </div>
+                  ) : (
+                    <input
+                      id="report-title-input"
+                      type="text"
+                      className="cp-input font-bold"
+                      value={reportTitle}
+                      onChange={(e) => setReportTitle(e.target.value)}
+                    />
+                  )}
                 </div>
-                {semester === "__custom__" && (
-                  <input
-                    type="text"
-                    className="cp-input mt-2"
-                    placeholder="Type custom semester (e.g. Summer 2026)"
-                    value={customSemester}
-                    onChange={(e) => setCustomSemester(e.target.value)}
-                  />
-                )}
+
+                <div className="cp-form-group">
+                  <label htmlFor="semester-select">
+                    Semester <span className="req">*</span>
+                  </label>
+                  <div className="cp-select-wrapper">
+                    <select
+                      id="semester-select"
+                      className="cp-select"
+                      value={semester}
+                      onChange={(e) => setSemester(e.target.value)}
+                    >
+                      <option value="Spring 2026">Spring 2026</option>
+                      <option value="Summer 2026">Summer 2026</option>
+                      <option value="Fall 2026">Fall 2026</option>
+                      <option value="Spring 2027">Spring 2027</option>
+                      <option value="Summer 2027">Summer 2027</option>
+                      <option value="Fall 2027">Fall 2027</option>
+                      <option value="__custom__">Other / Custom Semester...</option>
+                    </select>
+                    <ChevronDown className="i" />
+                  </div>
+                  {semester === "__custom__" && (
+                    <input
+                      type="text"
+                      className="cp-input mt-2"
+                      placeholder="Type custom semester (e.g. Summer 2026)"
+                      value={customSemester}
+                      onChange={(e) => setCustomSemester(e.target.value)}
+                    />
+                  )}
+                </div>
               </div>
             </div>
 
@@ -1052,7 +1181,7 @@ export default function CoverPageStudio() {
               <div className="flex items-center justify-between mb-3">
                 <h2 className="cp-card-title mb-0">
                   <Layers className="i" />
-                  Evaluation Rubric
+                  Evaluation Rubric Table
                 </h2>
                 <label className="flex items-center gap-2 cursor-pointer text-xs font-bold text-[var(--fg)]">
                   <input
@@ -1061,61 +1190,98 @@ export default function CoverPageStudio() {
                     onChange={(e) => setIncludeRubric(e.target.checked)}
                     className="w-4 h-4 rounded text-blue-600 focus:ring-0"
                   />
-                  Include Table
+                  Include Rubric
                 </label>
               </div>
 
               {includeRubric && (
-                <div className="space-y-2 mt-3 pt-3 border-t border-[var(--bd)]">
-                  <div className="text-xs text-[var(--mut)] mb-2">
-                    Allocate maximum mark for each criterion (Total: {rubricTotal} Marks):
+                <div className="space-y-3 mt-3 pt-3 border-t border-[var(--bd)]">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-bold text-[var(--fg)]">
+                      Total Rubric Mark:{" "}
+                      <span className="px-2 py-0.5 rounded-md bg-[var(--pri)] text-[var(--onpri)] font-extrabold ml-1">
+                        {rubricTotal} Marks
+                      </span>
+                    </span>
+                    <button
+                      type="button"
+                      onClick={handleResetRubricToTemplate}
+                      className="text-[11px] font-bold text-[var(--pri)] hover:underline flex items-center gap-1"
+                      title="Reset criteria to official template standards"
+                    >
+                      <RotateCcw className="w-3 h-3" />
+                      Reset to Official
+                    </button>
                   </div>
-                  <div className="grid grid-cols-2 gap-2 text-xs">
-                    <div>
-                      <span className="text-[var(--mut)] block mb-1">Content:</span>
-                      <input
-                        type="number"
-                        min="1"
-                        max="20"
-                        className="cp-input h-8 text-xs font-bold"
-                        value={contentMark}
-                        onChange={(e) => setContentMark(parseInt(e.target.value, 10) || 1)}
-                      />
-                    </div>
-                    <div>
-                      <span className="text-[var(--mut)] block mb-1">Development:</span>
-                      <input
-                        type="number"
-                        min="1"
-                        max="20"
-                        className="cp-input h-8 text-xs font-bold"
-                        value={developmentMark}
-                        onChange={(e) => setDevelopmentMark(parseInt(e.target.value, 10) || 1)}
-                      />
-                    </div>
-                    <div>
-                      <span className="text-[var(--mut)] block mb-1">Spelling & Grammar:</span>
-                      <input
-                        type="number"
-                        min="1"
-                        max="20"
-                        className="cp-input h-8 text-xs font-bold"
-                        value={grammarMark}
-                        onChange={(e) => setGrammarMark(parseInt(e.target.value, 10) || 1)}
-                      />
-                    </div>
-                    <div>
-                      <span className="text-[var(--mut)] block mb-1">Formatting:</span>
-                      <input
-                        type="number"
-                        min="1"
-                        max="20"
-                        className="cp-input h-8 text-xs font-bold"
-                        value={formattingMark}
-                        onChange={(e) => setFormattingMark(parseInt(e.target.value, 10) || 1)}
-                      />
-                    </div>
+
+                  {/* Header Title in Table */}
+                  <div className="cp-form-group">
+                    <label className="text-[11px] text-[var(--mut)]">
+                      Table Header Banner
+                    </label>
+                    <input
+                      type="text"
+                      className="cp-input h-8 text-xs font-semibold"
+                      value={rubricHeader}
+                      onChange={(e) => setRubricHeader(e.target.value)}
+                      placeholder="Only for the course Teacher"
+                    />
                   </div>
+
+                  {/* Dynamic Criteria Rows */}
+                  <div className="space-y-2">
+                    <label className="text-[11px] text-[var(--mut)] block">
+                      Criteria &amp; Allocated Marks
+                    </label>
+                    {rubricCriteria.map((crit, idx) => (
+                      <div key={crit.id || idx} className="cp-criterion-row">
+                        <input
+                          type="text"
+                          className="cp-input h-8 text-xs flex-1"
+                          value={crit.label}
+                          onChange={(e) =>
+                            handleUpdateCriterion(idx, "label", e.target.value)
+                          }
+                          placeholder="Criterion name"
+                        />
+                        <div className="flex items-center gap-1 w-20">
+                          <input
+                            type="number"
+                            min="0"
+                            max="100"
+                            className="cp-input h-8 text-xs font-bold text-center w-14"
+                            value={crit.maxMark}
+                            onChange={(e) =>
+                              handleUpdateCriterion(
+                                idx,
+                                "maxMark",
+                                parseInt(e.target.value, 10) || 0
+                              )
+                            }
+                          />
+                          <span className="text-[11px] text-[var(--mut)]">mk</span>
+                        </div>
+                        {rubricCriteria.length > 1 && (
+                          <button
+                            type="button"
+                            onClick={() => handleRemoveCriterion(idx)}
+                            className="p-1.5 text-[var(--mut)] hover:text-red-500 rounded-lg transition-colors"
+                            title="Remove criterion"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                          </button>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={handleAddCriterion}
+                    className="w-full py-1.5 border border-dashed border-[var(--bd)] rounded-xl text-xs font-bold text-[var(--mut)] hover:text-[var(--fg)] hover:border-[var(--fg)] flex items-center justify-center gap-1.5 transition-colors"
+                  >
+                    <Plus className="w-3.5 h-3.5" /> Add Criterion Row
+                  </button>
                 </div>
               )}
             </div>
@@ -1262,7 +1428,7 @@ export default function CoverPageStudio() {
                                 padding: "5px 6px",
                               }}
                             >
-                              Only for the course Teacher
+                              {rubricHeader || "Only for the course Teacher"}
                             </th>
                           </tr>
 
@@ -1414,130 +1580,39 @@ export default function CoverPageStudio() {
                             </td>
                           </tr>
 
-                          {/* Criteria Rows */}
-                          <tr>
-                            <td
-                              className="criteria-title"
-                              style={{
-                                border: "1px solid #000000",
-                                fontSize: "10.5pt",
-                                fontWeight: "bold",
-                                padding: "4px 6px",
-                              }}
-                            >
-                              Level of Content
-                            </td>
-                            <td
-                              className="criteria-mark-max"
-                              style={{
-                                border: "1px solid #000000",
-                                fontSize: "11pt",
-                                fontWeight: "bold",
-                                textAlign: "center",
-                                padding: "4px 2px",
-                              }}
-                            >
-                              {contentMark}
-                            </td>
-                            <td style={{ border: "1px solid #000000" }} />
-                            <td style={{ border: "1px solid #000000" }} />
-                            <td style={{ border: "1px solid #000000" }} />
-                            <td style={{ border: "1px solid #000000" }} />
-                            <td style={{ border: "1px solid #000000" }} />
-                          </tr>
-
-                          <tr>
-                            <td
-                              className="criteria-title"
-                              style={{
-                                border: "1px solid #000000",
-                                fontSize: "10.5pt",
-                                fontWeight: "bold",
-                                padding: "4px 6px",
-                              }}
-                            >
-                              Development
-                            </td>
-                            <td
-                              className="criteria-mark-max"
-                              style={{
-                                border: "1px solid #000000",
-                                fontSize: "11pt",
-                                fontWeight: "bold",
-                                textAlign: "center",
-                                padding: "4px 2px",
-                              }}
-                            >
-                              {developmentMark}
-                            </td>
-                            <td style={{ border: "1px solid #000000" }} />
-                            <td style={{ border: "1px solid #000000" }} />
-                            <td style={{ border: "1px solid #000000" }} />
-                            <td style={{ border: "1px solid #000000" }} />
-                            <td style={{ border: "1px solid #000000" }} />
-                          </tr>
-
-                          <tr>
-                            <td
-                              className="criteria-title"
-                              style={{
-                                border: "1px solid #000000",
-                                fontSize: "10.5pt",
-                                fontWeight: "bold",
-                                padding: "4px 6px",
-                              }}
-                            >
-                              Spelling &amp; Grammar
-                            </td>
-                            <td
-                              className="criteria-mark-max"
-                              style={{
-                                border: "1px solid #000000",
-                                fontSize: "11pt",
-                                fontWeight: "bold",
-                                textAlign: "center",
-                                padding: "4px 2px",
-                              }}
-                            >
-                              {grammarMark}
-                            </td>
-                            <td style={{ border: "1px solid #000000" }} />
-                            <td style={{ border: "1px solid #000000" }} />
-                            <td style={{ border: "1px solid #000000" }} />
-                            <td style={{ border: "1px solid #000000" }} />
-                            <td style={{ border: "1px solid #000000" }} />
-                          </tr>
-
-                          <tr>
-                            <td
-                              className="criteria-title"
-                              style={{
-                                border: "1px solid #000000",
-                                fontSize: "10.5pt",
-                                fontWeight: "bold",
-                                padding: "4px 6px",
-                              }}
-                            >
-                              Formatting
-                            </td>
-                            <td
-                              className="criteria-mark-max"
-                              style={{
-                                border: "1px solid #000000",
-                                fontSize: "11pt",
-                                fontWeight: "bold",
-                                textAlign: "center",
-                                padding: "4px 2px",
-                              }}
-                            >
-                              {formattingMark}
-                            </td>
-                            <td style={{ border: "1px solid #000000" }} />
-                            <td style={{ border: "1px solid #000000" }} />
-                            <td style={{ border: "1px solid #000000" }} />
-                            <td style={{ border: "1px solid #000000" }} />
-                            <td style={{ border: "1px solid #000000" }} />
-                          </tr>
+                          {/* Dynamic Criteria Rows (Matching docx: Theory / Lab / Final / Custom) */}
+                          {rubricCriteria.map((crit, idx) => (
+                            <tr key={crit.id || idx}>
+                              <td
+                                className="criteria-title"
+                                style={{
+                                  border: "1px solid #000000",
+                                  fontSize: "10.5pt",
+                                  fontWeight: "bold",
+                                  padding: "4px 6px",
+                                }}
+                              >
+                                {crit.label}
+                              </td>
+                              <td
+                                className="criteria-mark-max"
+                                style={{
+                                  border: "1px solid #000000",
+                                  fontSize: "11pt",
+                                  fontWeight: "bold",
+                                  textAlign: "center",
+                                  padding: "4px 2px",
+                                }}
+                              >
+                                {crit.maxMark}
+                              </td>
+                              <td style={{ border: "1px solid #000000" }} />
+                              <td style={{ border: "1px solid #000000" }} />
+                              <td style={{ border: "1px solid #000000" }} />
+                              <td style={{ border: "1px solid #000000" }} />
+                              <td style={{ border: "1px solid #000000" }} />
+                            </tr>
+                          ))}
 
                           {/* Total Obtained Mark */}
                           <tr>

@@ -701,3 +701,103 @@
     page-break-inside: avoid !important;
   }
 }
+
+/* ============================================================== */
+/* OFFICIAL REQUIRED COVER PAGE TEMPLATES */
+/* ============================================================== */
+
+.cp-templates-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+@media (min-width: 640px) {
+  .cp-templates-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.cp-template-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  padding: 13px 14px;
+  border-radius: 16px;
+  border: 1.5px solid var(--bd);
+  background: var(--card);
+  cursor: pointer;
+  transition: all 0.16s ease-in-out;
+  position: relative;
+  user-select: none;
+}
+
+.cp-template-card:hover {
+  border-color: var(--pri);
+  transform: translateY(-1.5px);
+  box-shadow: 0 4px 14px -2px rgba(0, 0, 0, 0.08);
+}
+
+.cp-template-card.active {
+  border-color: var(--pri);
+  background: color-mix(in srgb, var(--pri) 7%, var(--card));
+  box-shadow: 0 0 0 1.5px var(--pri), 0 4px 16px -2px rgba(0, 0, 0, 0.1);
+}
+
+.cp-template-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 6px;
+}
+
+.cp-template-badge {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  background: var(--pri);
+  color: var(--onpri);
+  letter-spacing: -0.01em;
+}
+
+.cp-template-badge.custom {
+  background: var(--sub);
+  color: var(--fg);
+  border: 1px solid var(--bd);
+}
+
+.cp-template-cat {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--mut);
+}
+
+.cp-template-name {
+  font: 700 14.5px/1.25 "Bricolage Grotesque", Geist, sans-serif;
+  color: var(--fg);
+  margin-top: 8px;
+  letter-spacing: -0.02em;
+}
+
+.cp-template-desc {
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: var(--mut);
+  margin-top: 4px;
+}
+
+.cp-criterion-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  background: var(--sub);
+  border: 1px solid var(--bd);
+}
