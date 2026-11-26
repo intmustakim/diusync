@@ -199,12 +199,16 @@ export default function CoverPageStudio() {
     }
 
     // 2. Add preset database teachers
-    const presetDeptObj = (coverPresets as any).faculty?.[selectedDeptKey];
-    const presetDeptTeachers: any[] = Array.isArray(presetDeptObj)
-      ? presetDeptObj
-      : Array.isArray(presetDeptObj?.faculty)
-      ? presetDeptObj.faculty
-      : [];
+    const presetDeptObj = (coverPresets as any)?.faculty?.[selectedDeptKey];
+    let presetDeptTeachers: any[] = [];
+    if (Array.isArray(presetDeptObj)) {
+      presetDeptTeachers = presetDeptObj;
+    } else if (presetDeptObj && Array.isArray(presetDeptObj.faculty)) {
+      presetDeptTeachers = presetDeptObj.faculty;
+    } else if (presetDeptObj && typeof presetDeptObj === "object") {
+      const listVal = Object.values(presetDeptObj).find((v) => Array.isArray(v));
+      if (Array.isArray(listVal)) presetDeptTeachers = listVal as any[];
+    }
 
     presetDeptTeachers.forEach((t: any) => {
       if (t && t.name && !seenNames.has(t.name.toLowerCase().trim())) {

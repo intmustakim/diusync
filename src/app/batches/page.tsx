@@ -195,7 +195,7 @@ export default function Batches() {
               <input
                 id="bq"
                 autoComplete="off"
-                placeholder="Find section, e.g. 48 K"
+                placeholder="Find your section, e.g. 48 K or 45 ST-A"
                 aria-label="Find your section"
                 value={sectionQuery}
                 onChange={(e) => setSectionQuery(e.target.value)}

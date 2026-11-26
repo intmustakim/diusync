@@ -21,13 +21,19 @@ export function formatDeptName(dept: Department): string {
   let name = (dept.name || dept.id || "").trim();
   if (!short) return name;
   if (!name) return short;
-  if (short.toLowerCase() === name.toLowerCase()) return name;
 
-  // Strip any accidental repeated short code prefixes like "SWE — ", "SWE - ", "SWE – "
-  const prefixRegex = new RegExp(`^(${short}\\s*[-—–:]*\\s*)+`, "i");
-  name = name.replace(prefixRegex, "").trim();
+  // Clean any leading department codes or duplicate prefixes like "SWE — ", "SWE - ", "SWE : ", etc.
+  while (true) {
+    const cleaned = name.replace(/^([A-Za-z0-9&+-]+|\([A-Za-z0-9&+-]+\))\s*[-—–:]\s*/i, "").trim();
+    if (cleaned && cleaned !== name) {
+      name = cleaned;
+    } else {
+      break;
+    }
+  }
 
   if (!name) return short;
+  if (short.toLowerCase() === name.toLowerCase()) return name;
   return `${short} — ${name}`;
 }
 
