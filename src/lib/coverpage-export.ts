@@ -15,6 +15,7 @@ import {
 } from "docx";
 import html2canvas from "html2canvas";
 import jsPDF from "jspdf";
+import { PDFDocument, rgb, StandardFonts } from "pdf-lib";
 
 export interface GroupMember {
   name: string;
@@ -890,39 +891,34 @@ export async function exportToWord(data: CoverPageData): Promise<void> {
   URL.revokeObjectURL(link.href);
 }
 
-/**
- * Generate in-memory Cover Page PDF as ArrayBuffer for merging
- */
-export async function generateCoverPdfBytes(
-  element: HTMLElement
-): Promise<ArrayBuffer> {
-  const canvas = await html2canvas(element, {
-    scale: 2.5,
-    useCORS: true,
-    logging: false,
-    backgroundColor: "#ffffff",
-  });
-
-  const imgData = canvas.toDataURL("image/jpeg", 0.98);
-  const pdf = new jsPDF({
-    orientation: "portrait",
-    unit: "mm",
-    format: "a4",
-  });
-
-  const pageWidth = 210;
-  const pageHeight = 297;
-  pdf.addImage(imgData, "JPEG", 0, 0, pageWidth, pageHeight);
-  return pdf.output("arraybuffer");
+export interface PdfExportOptions {
+  fileName?: string;
+  attachedPdfBytes?: ArrayBuffer | null;
+  removeScannerWatermark?: boolean;
+  watermarkStripHeight?: number; // default: 32 (pt)
+  addDiusyncWatermark?: boolean; // default: true
+  watermarkText?: string; // default: "edited form DIUSync.com/coverpage"
 }
 
 /**
- * Generate and download Cover Page as high-res vector PDF (A4 format)
+ * Generate and download Cover Page as high-res vector PDF (A4 format).
+ * Supports automatic live merging with attached assignment PDFs,
+ * CamScanner watermark removal, and custom DIUSync footer watermark.
  */
 export async function exportToPdf(
   element: HTMLElement,
-  fileName = "DIU_Cover_Page.pdf"
-): Promise<void> {
+  optionsOrFileName: string | PdfExportOptions = "DIU_Cover_Page.pdf"
+): Promise<{ success: boolean; totalPages: number }> {
+  const options: PdfExportOptions =
+    typeof optionsOrFileName === "string"
+      ? { fileName: optionsOrFileName }
+      : optionsOrFileName;
+
+  const fileName = options.fileName || "DIU_Cover_Page.pdf";
+  const watermarkText = options.watermarkText || "edited form DIUSync.com/coverpage";
+  const stripHeight = options.watermarkStripHeight ?? 32;
+
+  // 1. Render Cover Page element into canvas at 2.5x high resolution
   const canvas = await html2canvas(element, {
     scale: 2.5,
     useCORS: true,
@@ -931,16 +927,105 @@ export async function exportToPdf(
   });
 
   const imgData = canvas.toDataURL("image/jpeg", 0.98);
-  const pdf = new jsPDF({
+  const coverPdf = new jsPDF({
     orientation: "portrait",
     unit: "mm",
     format: "a4",
   });
 
-  const pageWidth = 210;
-  const pageHeight = 297;
-  pdf.addImage(imgData, "JPEG", 0, 0, pageWidth, pageHeight);
-  pdf.save(fileName);
+  // A4 is 210mm x 297mm
+  coverPdf.addImage(imgData, "JPEG", 0, 0, 210, 297);
+  const coverArrayBuffer = coverPdf.output("arraybuffer");
+
+  // 2. Load into PDFDocument to stamp watermark and merge if attached
+  const coverDoc = await PDFDocument.load(coverArrayBuffer);
+  const helveticaFont = await coverDoc.embedFont(StandardFonts.Helvetica);
+
+  if (!options.attachedPdfBytes) {
+    // Single Cover Page: stamp the DIUSync footer watermark
+    if (options.addDiusyncWatermark !== false) {
+      const page = coverDoc.getPages()[0];
+      const textWidth = helveticaFont.widthOfTextAtSize(watermarkText, 7.5);
+      page.drawText(watermarkText, {
+        x: (page.getWidth() - textWidth) / 2,
+        y: 8,
+        size: 7.5,
+        font: helveticaFont,
+        color: rgb(0.55, 0.58, 0.62),
+      });
+    }
+
+    const finalBytes = await coverDoc.save();
+    downloadBlob(new Blob([finalBytes as BlobPart], { type: "application/pdf" }), fileName);
+    return { success: true, totalPages: 1 };
+  }
+
+  // 3. Merging with user's attached assignment PDF
+  const userDoc = await PDFDocument.load(options.attachedPdfBytes, { ignoreEncryption: true });
+  const mergedDoc = await PDFDocument.create();
+  const mergedHelvetica = await mergedDoc.embedFont(StandardFonts.Helvetica);
+
+  // Copy Page 1: Cover Page
+  const [coverPage] = await mergedDoc.copyPages(coverDoc, [0]);
+  if (options.addDiusyncWatermark !== false) {
+    const textWidth = mergedHelvetica.widthOfTextAtSize(watermarkText, 7.5);
+    coverPage.drawText(watermarkText, {
+      x: (coverPage.getWidth() - textWidth) / 2,
+      y: 8,
+      size: 7.5,
+      font: mergedHelvetica,
+      color: rgb(0.55, 0.58, 0.62),
+    });
+  }
+  mergedDoc.addPage(coverPage);
+
+  // Copy Pages 2+: Attached Assignment PDF
+  const userPages = await mergedDoc.copyPages(userDoc, userDoc.getPageIndices());
+  const userWatermarkWidth = mergedHelvetica.widthOfTextAtSize(watermarkText, 7.5);
+
+  userPages.forEach((p) => {
+    const w = p.getWidth();
+    const h = p.getHeight();
+
+    // Remove scanner watermark (CamScanner / TapScanner) if enabled
+    if (options.removeScannerWatermark) {
+      p.drawRectangle({
+        x: 0,
+        y: 0,
+        width: w,
+        height: stripHeight,
+        color: rgb(1, 1, 1), // pure white rectangle covers the watermark
+      });
+    }
+
+    // Add subtle DIUSync watermark on footer
+    if (options.addDiusyncWatermark !== false) {
+      p.drawText(watermarkText, {
+        x: (w - userWatermarkWidth) / 2,
+        y: 7,
+        size: 7.5,
+        font: mergedHelvetica,
+        color: rgb(0.55, 0.58, 0.62),
+      });
+    }
+
+    mergedDoc.addPage(p);
+  });
+
+  const mergedBytes = await mergedDoc.save();
+  const totalPages = mergedDoc.getPageCount();
+  downloadBlob(new Blob([mergedBytes as BlobPart], { type: "application/pdf" }), fileName);
+  return { success: true, totalPages };
+}
+
+function downloadBlob(blob: Blob, fileName: string) {
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = fileName;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  URL.revokeObjectURL(link.href);
 }
 
 /**
