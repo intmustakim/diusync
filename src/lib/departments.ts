@@ -24,7 +24,7 @@ export function formatDeptName(dept: Department): string {
 
   // Clean any leading department codes or duplicate prefixes like "SWE — ", "SWE - ", "SWE : ", etc.
   while (true) {
-    const cleaned = name.replace(/^([A-Za-z0-9&+-]+|\([A-Za-z0-9&+-]+\))\s*[-—–:]\s*/i, "").trim();
+    const cleaned = name.replace(/^([A-Za-z0-9&+-]+|\([A-Za-z0-9&+-]+\))\s*[\p{Pd}:]\s*/iu, "").trim();
     if (cleaned && cleaned !== name) {
       name = cleaned;
     } else {

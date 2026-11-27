@@ -385,6 +385,16 @@ export function useDepartments(): { departments: Department[]; loading: boolean 
         name = known;
       }
       
+      // Clean any duplicate code prefixes stored in database (e.g. "SWE — SWE — Software Engineering")
+      while (true) {
+        const cleaned = name.replace(/^([A-Za-z0-9&+-]+|\([A-Za-z0-9&+-]+\))\s*[\p{Pd}:]\s*/iu, "").trim();
+        if (cleaned && cleaned !== name) {
+          name = cleaned;
+        } else {
+          break;
+        }
+      }
+      
       return {
         id,
         name: name,

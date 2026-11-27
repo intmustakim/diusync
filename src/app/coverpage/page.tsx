@@ -53,6 +53,7 @@ import {
   getPdfPageCount,
   downloadPdfBytes,
 } from "@/lib/pdf-merger";
+import { AttachedPdfViewer } from "./components/AttachedPdfViewer";
 import "./coverpage.css";
 
 const REPORT_TYPES = [
@@ -119,7 +120,7 @@ export default function CoverPageStudio() {
 
   // Attached PDF for Live Merging
   const [attachedPdf, setAttachedPdf] = useState<AttachedPdfState | null>(null);
-  const [previewMode, setPreviewMode] = useState<"cover" | "attached">("cover");
+  const [previewMode, setPreviewMode] = useState<"cover" | "attached" | "merged">("cover");
 
   // Department State
   const [selectedDeptKey, setSelectedDeptKey] = useState("swe");
@@ -216,6 +217,7 @@ export default function CoverPageStudio() {
         bytes,
         previewUrl,
       });
+      setPreviewMode("merged");
       toast.success(`Attached "${file.name}" (${pageCount} pages). Ready to merge!`);
     } catch (err) {
       console.error("Error reading PDF:", err);
@@ -1478,7 +1480,15 @@ export default function CoverPageStudio() {
                       onClick={() => setPreviewMode("attached")}
                     >
                       <FileText className="w-3.5 h-3.5 text-red-500" />
-                      Attached PDF (Pages 2–{attachedPdf.pageCount + 1})
+                      Attached PDF ({attachedPdf.pageCount}p)
+                    </button>
+                    <button
+                      type="button"
+                      className={previewMode === "merged" ? "active" : ""}
+                      onClick={() => setPreviewMode("merged")}
+                    >
+                      <Layers className="w-3.5 h-3.5 text-emerald-500" />
+                      Merged View ({attachedPdf.pageCount + 1}p)
                     </button>
                   </div>
                 ) : (
@@ -1566,30 +1576,16 @@ export default function CoverPageStudio() {
 
             {/* Paper Sheet Viewport with Scaling */}
             <div ref={containerRef} className="cp-paper-viewport">
-              {previewMode === "attached" && attachedPdf ? (
-                <div className="relative w-full flex flex-col items-center">
-                  <div className="cp-attached-pdf-badge">
-                    Pages 2–{attachedPdf.pageCount + 1}: {attachedPdf.name}
-                  </div>
-                  <div className="cp-pdf-iframe-container">
-                    <iframe
-                      src={attachedPdf.previewUrl}
-                      className="cp-pdf-iframe"
-                      title="Attached PDF Preview"
-                    />
-                  </div>
-                </div>
-              ) : (
-                <div
-                  style={{
-                    transform: `scale(${scale})`,
-                    transformOrigin: "top center",
-                    marginBottom: scale < 1 ? `-${1123 * (1 - scale)}px` : "0px",
-                  }}
-                >
-                  {/* ============================================================== */}
-                  {/* THE AUTHENTIC WORD REPLICA PAPER SHEET (Exact 1:1 replica)     */}
-                  {/* ============================================================== */}
+              <div
+                style={{
+                  transform: `scale(${scale})`,
+                  transformOrigin: "top center",
+                  marginBottom: scale < 1 ? `-${1123 * (1 - scale)}px` : "0px",
+                }}
+                className="w-full flex flex-col items-center gap-7"
+              >
+                {/* 1. Cover Page Sheet (Shown in 'cover' and 'merged' mode) */}
+                {(previewMode === "cover" || previewMode === "merged") && (
                   <article
                     id="paper-sheet"
                     ref={paperRef}
@@ -1981,8 +1977,30 @@ export default function CoverPageStudio() {
                     Edited By DIUSync.com/coverpage
                   </div>
                 </article>
+                )}
+
+                {/* 2. Attached PDF Pages (Rendered via PDF.js canvas sheets) */}
+                {attachedPdf && (previewMode === "attached" || previewMode === "merged") && (
+                  <AttachedPdfViewer
+                    bytes={attachedPdf.bytes}
+                    fileName={attachedPdf.name}
+                    pageCount={attachedPdf.pageCount}
+                    sizeStr={attachedPdf.sizeStr}
+                    startPageNumber={previewMode === "merged" ? 2 : 1}
+                    onRemove={() => {
+                      if (attachedPdf?.previewUrl) {
+                        URL.revokeObjectURL(attachedPdf.previewUrl);
+                      }
+                      setAttachedPdf(null);
+                      setPreviewMode("cover");
+                      toast("Attached PDF removed");
+                    }}
+                    onChangePdf={() => fileInputRef.current?.click()}
+                    onDownloadMerged={handleExportMergedPdf}
+                    isMerging={busyExport === "merged"}
+                  />
+                )}
               </div>
-              )}
             </div>
           </div>
         </div>

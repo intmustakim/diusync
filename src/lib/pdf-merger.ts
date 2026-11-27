@@ -30,22 +30,38 @@ export async function mergeCoverWithPdf({
     mergedDoc.addPage(page);
   }
 
-  // 3. Add official discrete watermark on Cover Page (Page 1)
+  // 3. Add official discrete watermark on Cover Page (Page 1) and attached pages
   if (watermarkText) {
     const helvetica = await mergedDoc.embedFont(StandardFonts.Helvetica);
     const pages = mergedDoc.getPages();
-    const firstPage = pages[0];
-    const { width } = firstPage.getSize();
-    const textSize = 8.5;
-    const textWidth = helvetica.widthOfTextAtSize(watermarkText, textSize);
 
+    // Page 1 (Cover Page): Centered footer watermark
+    const firstPage = pages[0];
+    const { width: p1Width } = firstPage.getSize();
+    const p1TextSize = 8.5;
+    const p1TextWidth = helvetica.widthOfTextAtSize(watermarkText, p1TextSize);
     firstPage.drawText(watermarkText, {
-      x: (width - textWidth) / 2,
+      x: (p1Width - p1TextWidth) / 2,
       y: 16,
-      size: textSize,
+      size: p1TextSize,
       font: helvetica,
       color: rgb(0.42, 0.45, 0.5),
     });
+
+    // Pages 2..N (Attached Assignment): Discrete watermark at bottom right
+    for (let i = 1; i < pages.length; i++) {
+      const page = pages[i];
+      const { width } = page.getSize();
+      const subTextSize = 7.5;
+      const subTextWidth = helvetica.widthOfTextAtSize(watermarkText, subTextSize);
+      page.drawText(watermarkText, {
+        x: width - subTextWidth - 20,
+        y: 10,
+        size: subTextSize,
+        font: helvetica,
+        color: rgb(0.5, 0.53, 0.58),
+      });
+    }
   }
 
   return await mergedDoc.save();
