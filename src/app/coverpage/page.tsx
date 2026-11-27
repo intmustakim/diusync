@@ -338,16 +338,18 @@ export default function CoverPageStudio() {
       if (Array.isArray(listVal)) presetDeptTeachers = listVal as any[];
     }
 
-    presetDeptTeachers.forEach((t: any) => {
-      if (t && t.name && !seenNames.has(t.name.toLowerCase().trim())) {
-        seenNames.add(t.name.toLowerCase().trim());
-        list.push({
-          name: t.name.trim(),
-          designation: t.designation || "Lecturer",
-          department: selectedDeptKey,
-        });
-      }
-    });
+    if (Array.isArray(presetDeptTeachers)) {
+      presetDeptTeachers.forEach((t: any) => {
+        if (t && t.name && !seenNames.has(t.name.toLowerCase().trim())) {
+          seenNames.add(t.name.toLowerCase().trim());
+          list.push({
+            name: t.name.trim(),
+            designation: t.designation || "Lecturer",
+            department: selectedDeptKey,
+          });
+        }
+      });
+    }
 
     return list;
   }, [firebaseTeachers, selectedDeptKey]);

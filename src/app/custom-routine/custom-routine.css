@@ -11,13 +11,13 @@
 .cr-ls{display:grid;gap:10px;margin-top:16px;max-height:none}
 .cr-c{--k:#2563eb;position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:16px 16px 16px 20px;border:1px solid var(--bd);border-radius:22px;background:var(--card);transition:border-color .15s}.cr-c::before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:4px;border-radius:0 4px 4px 0;background:var(--k)}.cr-c.in{border-color:var(--fg);background:var(--sub)}.cr-c:hover{border-color:var(--mut)}
 .cr-t{display:flex;align-items:center;flex-wrap:wrap;gap:8px;grid-column:1/2}.cr-dd{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:8px;background:var(--pri);color:var(--onpri);font-size:12px;font-weight:800;letter-spacing:.03em}.cr-tm{display:inline-flex;align-items:center;gap:6px;font:600 12.5px "Geist Mono",ui-monospace,monospace;color:var(--mut)}.cr-tm .i{width:14px;height:14px}
-.cr-c h3{grid-column:1/2;font:800 18px/1.2 "Bricolage Grotesque",Geist,sans-serif;letter-spacing:-.035em;margin:2px 0 0}.cr-c h3.un{color:var(--mut)}.cr-cd{grid-column:1/2;display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:4px}.cr-cd .cd{font:700 12px "Geist Mono",ui-monospace,monospace;color:var(--mut)}.cr-ch{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:9px;background:var(--sub);font-size:13px;font-weight:600}.cr-c.in .cr-ch{background:var(--card)}.cr-ch .i{width:14px;height:14px;color:var(--mut)}.cr-un{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:999px;background:color-mix(in srgb,#d97706 16%,transparent);color:#b45309;font-size:11.5px;font-weight:700}@media(prefers-color-scheme:dark){.cr-un{color:#fbbf24}}
+.cr-c h3{grid-column:1/2;font:800 18px/1.2 "Bricolage Grotesque",Geist,sans-serif;letter-spacing:-.035em;margin:2px 0 0}.cr-c h3.un{color:var(--mut)}.cr-cd{grid-column:1/2;display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:4px}.cr-cd .cd{font:700 12px "Geist Mono",ui-monospace,monospace;color:var(--mut)}.cr-ch{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:9px;background:var(--sub);font-size:13px;font-weight:600}.cr-c.in .cr-ch{background:var(--card)}.cr-ch .i{width:14px;height:14px;color:var(--mut)}.cr-un{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:999px;background:color-mix(in srgb,#d97706 16%,transparent);color:#b45309;font-size:11.5px;font-weight:700}
 .cr-ad{grid-column:2;grid-row:1/4;align-self:center;width:46px;height:46px;border:0;border-radius:14px;background:var(--sub);color:var(--fg);display:grid;place-items:center;cursor:pointer;transition:background .12s}.cr-ad:hover{background:var(--pri);color:var(--onpri)}.cr-c.in .cr-ad{background:var(--pri);color:var(--onpri)}.cr-ad .i{width:20px;height:20px;stroke-width:2.4}
 .cr-em{padding:44px 16px;border-radius:24px;background:var(--sub);text-align:center;color:var(--mut)}.cr-em b{display:block;font:800 22px "Bricolage Grotesque",Geist,sans-serif;color:var(--fg);letter-spacing:-.035em;margin-bottom:6px}
 .cr-cn{display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:999px;background:var(--sub);font:700 13px "Geist Mono",ui-monospace,monospace}
 .cr-wk{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:18px}.cr-wd{padding:10px 0 8px;border-radius:14px;background:var(--sub);text-align:center}.cr-wd small{display:block;font-size:11px;font-weight:700;color:var(--mut);letter-spacing:.06em}.cr-wd b{display:block;font:800 20px "Bricolage Grotesque",Geist,sans-serif;margin-top:3px}.cr-wd.on{background:var(--pri);color:var(--onpri)}.cr-wd.on small{color:inherit;opacity:.7}.cr-wd.bad{outline:2px solid #ef4444}
 .cr-sm{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;color:var(--mut);font-size:14px}.cr-sm b{color:var(--fg)}
-.cr-wr{display:flex;gap:10px;align-items:flex-start;margin-top:14px;padding:14px 16px;border-radius:16px;background:color-mix(in srgb,#ef4444 12%,transparent);color:#b91c1c;font-size:14px;font-weight:600;line-height:1.4}@media(prefers-color-scheme:dark){.cr-wr{color:#ff9a9a}}.cr-wr .i{width:18px;height:18px;margin-top:1px}.cr-wr[hidden]{display:none}
+.cr-wr{display:flex;gap:10px;align-items:flex-start;margin-top:14px;padding:14px 16px;border-radius:16px;background:color-mix(in srgb,#ef4444 12%,transparent);color:#b91c1c;font-size:14px;font-weight:600;line-height:1.4}.cr-wr .i{width:18px;height:18px;margin-top:1px}.cr-wr[hidden]{display:none}
 .cr-dh{display:flex;align-items:center;gap:12px;margin:22px 2px 10px}.cr-dh b{font:800 18px "Bricolage Grotesque",Geist,sans-serif;letter-spacing:-.04em}.cr-dh span{color:var(--mut);font-size:13px;font-weight:600}.cr-dh i{flex:1;height:1px;background:var(--bd)}
 .cr-it{--k:#2563eb;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:14px 14px 14px 18px;margin-top:8px;border-radius:18px;background:var(--sub);position:relative}.cr-it::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:0 4px 4px 0;background:var(--k)}.cr-it.bad{background:color-mix(in srgb,#ef4444 12%,transparent)}
 .cr-it b{font:800 16px "Bricolage Grotesque",Geist,sans-serif;letter-spacing:-.03em}.cr-it small{display:block;color:var(--mut);font-size:13px;margin-top:3px}.cr-it .rm{grid-row:1/3;grid-column:2;width:38px;height:38px;border:0;border-radius:11px;background:var(--card);color:var(--mut);display:grid;place-items:center;cursor:pointer}.cr-it .rm:hover{color:#ef4444}
@@ -37,125 +37,109 @@
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
-/* High-contrast visible button & input highlights in light and dark mode */
-.cr-sel select {
-  border: 1px solid var(--bd) !important;
-  background: var(--fld, var(--sub)) !important;
-  transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
+/* Dark mode subtle highlights and shades - ONLY active when website is in dark mode (.dark) */
+html.dark .cr-sel select,
+.dark .cr-sel select {
+  background: #20201d;
+  border: 1px solid #33332f;
+  color: #f3f3f0;
 }
-.cr-sel select:hover {
-  border-color: var(--mut) !important;
+html.dark .cr-sel select:hover,
+.dark .cr-sel select:hover {
+  border-color: #4f4f49;
 }
-.cr-sel select:focus {
-  border-color: var(--fg) !important;
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--fg) 14%, transparent) !important;
-}
-
-.cr-sf {
-  border: 1px solid var(--bd) !important;
-  background: var(--fld, var(--sub)) !important;
-  transition: border-color .15s ease, box-shadow .15s ease, background .15s ease;
-}
-.cr-sf:hover {
-  border-color: var(--mut) !important;
-}
-.cr-sf:focus-within {
-  border-color: var(--fg) !important;
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--fg) 14%, transparent) !important;
+html.dark .cr-sel select:focus,
+.dark .cr-sel select:focus {
+  border-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.12);
 }
 
-.cr-dy button {
-  border: 1px solid var(--bd);
-  background: var(--card);
-  transition: all .15s ease;
+html.dark .cr-sf,
+.dark .cr-sf {
+  background: #20201d;
+  border: 1px solid #33332f;
 }
-.cr-dy button:hover {
-  border-color: var(--mut);
+html.dark .cr-sf:hover,
+.dark .cr-sf:hover {
+  border-color: #4f4f49;
 }
-.cr-dy button[aria-pressed=true] {
-  background: var(--pri);
-  color: var(--onpri);
-  border-color: var(--pri);
-}
-
-.cr-ad {
-  border: 1px solid var(--bd);
-  background: var(--sub);
-  transition: all .15s ease;
-}
-.cr-ad:hover {
-  border-color: var(--pri);
-  background: var(--pri);
-  color: var(--onpri);
+html.dark .cr-sf:focus-within,
+.dark .cr-sf:focus-within {
+  border-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.12);
 }
 
-.cr-ac button {
-  border: 1px solid var(--bd);
-  background: var(--sub);
-  transition: all .15s ease;
+html.dark .cr-dy button,
+.dark .cr-dy button {
+  background: #1e1e1b;
+  border: 1px solid #33332f;
+  color: #d4d4ce;
 }
-.cr-ac button:hover {
-  background: var(--bd);
-  border-color: var(--mut);
+html.dark .cr-dy button:hover,
+.dark .cr-dy button:hover {
+  background: #282824;
+  border-color: #4f4f49;
+  color: #ffffff;
 }
-
-/* Dark mode explicit button highlighting */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .cr-sel select,
-  :root:not([data-theme="light"]) .cr-sf {
-    background: #1c1c1a !important;
-    border: 1px solid #3e3e3a !important;
-  }
-  :root:not([data-theme="light"]) .cr-sel select:hover,
-  :root:not([data-theme="light"]) .cr-sf:hover {
-    border-color: #6c6c67 !important;
-  }
-  :root:not([data-theme="light"]) .cr-dy button {
-    border: 1px solid #3e3e3a;
-    background: #1a1a18;
-  }
-  :root:not([data-theme="light"]) .cr-dy button:hover {
-    border-color: #6c6c67;
-  }
-  :root:not([data-theme="light"]) .cr-ad {
-    border: 1px solid #3e3e3a;
-    background: #1c1c1a;
-  }
-  :root:not([data-theme="light"]) .cr-ac button {
-    border: 1px solid #3e3e3a;
-    background: #1c1c1a;
-  }
-  :root:not([data-theme="light"]) .cr-ac button:hover {
-    border-color: #6c6c67;
-    background: #252522;
-  }
+html.dark .cr-dy button[aria-pressed=true],
+.dark .cr-dy button[aria-pressed=true] {
+  background: #ffffff;
+  color: #0e0e0d;
+  border-color: #ffffff;
 }
 
-:root[data-theme="dark"] .cr-sel select,
-:root[data-theme="dark"] .cr-sf {
-  background: #1c1c1a !important;
-  border: 1px solid #3e3e3a !important;
+html.dark .cr-ad,
+.dark .cr-ad {
+  background: #22221f;
+  border: 1px solid #33332f;
+  color: #f3f3f0;
 }
-:root[data-theme="dark"] .cr-sel select:hover,
-:root[data-theme="dark"] .cr-sf:hover {
-  border-color: #6c6c67 !important;
+html.dark .cr-ad:hover,
+.dark .cr-ad:hover {
+  background: #ffffff;
+  color: #0e0e0d;
+  border-color: #ffffff;
 }
-:root[data-theme="dark"] .cr-dy button {
-  border: 1px solid #3e3e3a;
-  background: #1a1a18;
+html.dark .cr-c.in .cr-ad,
+.dark .cr-c.in .cr-ad {
+  background: #ffffff;
+  color: #0e0e0d;
+  border-color: #ffffff;
 }
-:root[data-theme="dark"] .cr-dy button:hover {
-  border-color: #6c6c67;
+
+html.dark .cr-ac button,
+.dark .cr-ac button {
+  background: #20201d;
+  border: 1px solid #33332f;
+  color: #f3f3f0;
 }
-:root[data-theme="dark"] .cr-ad {
-  border: 1px solid #3e3e3a;
-  background: #1c1c1a;
+html.dark .cr-ac button:hover,
+.dark .cr-ac button:hover {
+  background: #292925;
+  border-color: #4f4f49;
 }
-:root[data-theme="dark"] .cr-ac button {
-  border: 1px solid #3e3e3a;
-  background: #1c1c1a;
+
+html.dark .cr-it,
+.dark .cr-it {
+  background: #1d1d1a;
+  border: 1px solid #2d2d29;
 }
-:root[data-theme="dark"] .cr-ac button:hover {
-  border-color: #6c6c67;
-  background: #252522;
+html.dark .cr-it .rm,
+.dark .cr-it .rm {
+  background: #262622;
+  border: 1px solid #353530;
+}
+html.dark .cr-it .rm:hover,
+.dark .cr-it .rm:hover {
+  background: rgba(239, 68, 68, 0.2);
+  color: #ef4444;
+  border-color: rgba(239, 68, 68, 0.4);
+}
+html.dark .cr-un,
+.dark .cr-un {
+  color: #fbbf24;
+}
+html.dark .cr-wr,
+.dark .cr-wr {
+  color: #ff9a9a;
 }
