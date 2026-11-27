@@ -554,14 +554,14 @@
 .student-info-section {
   font-family: "Times New Roman", Times, serif !important;
   color: #000000 !important;
-  margin-top: 10px !important;
+  margin-top: 14px !important;
   text-align: left !important;
 }
 
 .info-semester {
-  font-size: 20pt !important;
-  font-weight: normal !important;
-  margin-bottom: 22px !important;
+  font-size: 18pt !important;
+  font-weight: bold !important;
+  margin-bottom: 20px !important;
   text-align: left !important;
   display: flex !important;
   align-items: baseline !important;
@@ -573,13 +573,13 @@
 }
 
 .info-semester .info-val {
-  font-weight: normal !important;
+  font-weight: bold !important;
   margin-left: 8px !important;
 }
 
 .info-line {
-  font-size: 15pt !important;
-  font-weight: normal !important;
+  font-size: 14pt !important;
+  font-weight: bold !important;
   margin-bottom: 18px !important;
   display: flex !important;
   align-items: baseline !important;
@@ -595,7 +595,7 @@
 .info-val {
   margin-left: 8px !important;
   flex: 1 !important;
-  font-weight: normal !important;
+  font-weight: bold !important;
   text-align: left !important;
 }
 
@@ -603,15 +603,15 @@
 .info-row-split {
   display: flex !important;
   align-items: baseline !important;
-  font-size: 15pt !important;
-  font-weight: normal !important;
+  font-size: 14pt !important;
+  font-weight: bold !important;
   margin-bottom: 18px !important;
   text-align: left !important;
   width: 100% !important;
 }
 
 .info-col-left {
-  width: 35% !important;
+  width: 42% !important;
   flex-shrink: 0 !important;
   display: flex !important;
   align-items: baseline !important;
@@ -620,7 +620,7 @@
 }
 
 .info-col-right {
-  width: 65% !important;
+  width: 58% !important;
   flex: 1 !important;
   min-width: 0 !important;
   display: flex !important;
@@ -634,7 +634,20 @@
   overflow: hidden !important;
   text-overflow: ellipsis !important;
   vertical-align: baseline !important;
-  font-weight: normal !important;
+  font-weight: bold !important;
+}
+
+/* Discreet Watermark at Bottom of Sheet */
+.paper-watermark {
+  margin-top: auto !important;
+  padding-top: 14px !important;
+  text-align: center !important;
+  font-family: Calibri, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  font-size: 8.5pt !important;
+  font-weight: 500 !important;
+  color: #64748b !important;
+  letter-spacing: 0.02em !important;
+  user-select: none !important;
 }
 
 /* Group Members Table in Sheet */
@@ -703,93 +716,144 @@
 }
 
 /* ============================================================== */
-/* OFFICIAL REQUIRED COVER PAGE TEMPLATES */
+/* ATTACHED PDF & MERGER STYLES (Matching Image 2) */
 /* ============================================================== */
 
-.cp-templates-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 10px;
-  margin-top: 10px;
-}
-
-@media (min-width: 640px) {
-  .cp-templates-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-.cp-template-card {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
-  padding: 13px 14px;
-  border-radius: 16px;
-  border: 1.5px solid var(--bd);
-  background: var(--card);
-  cursor: pointer;
-  transition: all 0.16s ease-in-out;
-  position: relative;
-  user-select: none;
-}
-
-.cp-template-card:hover {
-  border-color: var(--pri);
-  transform: translateY(-1.5px);
-  box-shadow: 0 4px 14px -2px rgba(0, 0, 0, 0.08);
-}
-
-.cp-template-card.active {
-  border-color: var(--pri);
-  background: color-mix(in srgb, var(--pri) 7%, var(--card));
-  box-shadow: 0 0 0 1.5px var(--pri), 0 4px 16px -2px rgba(0, 0, 0, 0.1);
-}
-
-.cp-template-top {
+.cp-pdf-card {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  width: 100%;
+  padding: 12px 16px;
+  background: var(--card);
+  border: 1px solid var(--bd);
+  border-radius: 16px;
+  box-shadow: 0 2px 8px -2px rgba(0, 0, 0, 0.05);
+  margin-bottom: 14px;
+  gap: 12px;
+}
+
+.cp-pdf-card-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.cp-pdf-icon-box {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: rgba(239, 68, 68, 0.12);
+  color: #ef4444;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.cp-pdf-details {
+  min-width: 0;
+}
+
+.cp-pdf-name {
+  font-weight: 700;
+  font-size: 13.5px;
+  color: var(--fg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cp-pdf-meta {
+  font-size: 11.5px;
+  color: var(--mut);
+  margin-top: 2px;
+}
+
+.cp-pdf-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* Dropzone for attaching PDF */
+.cp-pdf-dropzone {
+  border: 2px dashed var(--bd);
+  border-radius: 18px;
+  padding: 20px 16px;
+  text-align: center;
+  background: color-mix(in srgb, var(--sub) 40%, transparent);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   gap: 6px;
 }
 
-.cp-template-badge {
+.cp-pdf-dropzone:hover,
+.cp-pdf-dropzone.drag-active {
+  border-color: var(--pri);
+  background: color-mix(in srgb, var(--pri) 6%, transparent);
+}
+
+.cp-pdf-dropzone-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--card);
+  border: 1px solid var(--bd);
+  color: var(--pri);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 2px;
+}
+
+/* Badge shown on top right of preview: "Pages 2–N: filename" (from Image 2) */
+.cp-attached-pdf-badge {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #1e293b;
+  color: #f8fafc;
   font-size: 11px;
-  font-weight: 800;
-  padding: 2px 8px;
-  border-radius: 9999px;
-  background: var(--pri);
-  color: var(--onpri);
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
   letter-spacing: -0.01em;
 }
 
-.cp-template-badge.custom {
-  background: var(--sub);
-  color: var(--fg);
+/* Merged PDF Preview Container */
+.cp-merged-preview-wrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+}
+
+.cp-pdf-iframe-container {
+  width: 794px;
+  height: 980px;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.16);
   border: 1px solid var(--bd);
+  background: #ffffff;
 }
 
-.cp-template-cat {
-  font-size: 10.5px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--mut);
-}
-
-.cp-template-name {
-  font: 700 14.5px/1.25 "Bricolage Grotesque", Geist, sans-serif;
-  color: var(--fg);
-  margin-top: 8px;
-  letter-spacing: -0.02em;
-}
-
-.cp-template-desc {
-  font-size: 11.5px;
-  line-height: 1.35;
-  color: var(--mut);
-  margin-top: 4px;
+.cp-pdf-iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
 }
 
 .cp-criterion-row {
@@ -802,213 +866,34 @@
   border: 1px solid var(--bd);
 }
 
-/* ============================================================== */
-/* Attached PDF, Watermark Remover & Merger Styles                */
-/* ============================================================== */
-
-.box-add-pdf {
-  width: 794px;
-  min-height: 120px;
-  border: 2px dashed color-mix(in srgb, var(--pri) 50%, transparent);
-  background: color-mix(in srgb, var(--pri) 5%, transparent);
-  border-radius: 14px;
-  display: flex;
-  flex-direction: column;
+/* Preview Mode Switcher (Cover Page vs Attached PDF) */
+.cp-view-toggle {
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
+  background: var(--sub);
+  padding: 3px;
+  border-radius: 12px;
+  border: 1px solid var(--bd);
+  gap: 2px;
+}
+
+.cp-view-toggle button {
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 9px;
+  border: 0;
+  background: transparent;
+  color: var(--mut);
   cursor: pointer;
-  transition: all 0.2s ease;
-  user-select: none;
-  padding: 24px 20px;
-  box-sizing: border-box;
-  text-align: center;
-  margin-top: 24px;
-}
-
-.box-add-pdf:hover,
-.box-add-pdf.drag-active {
-  border-color: var(--pri);
-  background: color-mix(in srgb, var(--pri) 12%, transparent);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px color-mix(in srgb, var(--pri) 20%, transparent);
-}
-
-.box-add-pdf .box-add-pdf-icon {
-  width: 46px;
-  height: 46px;
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--pri) 18%, transparent);
-  display: flex;
+  transition: all 0.15s ease;
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  font-size: 20px;
-  color: var(--pri);
-  margin-bottom: 8px;
-  transition: all 0.2s ease;
+  gap: 6px;
 }
 
-.box-add-pdf:hover .box-add-pdf-icon {
-  transform: scale(1.08);
-  background: var(--pri);
-  color: var(--onpri);
-}
-
-.box-add-pdf .box-add-pdf-title {
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--fg);
-  letter-spacing: -0.01em;
-}
-
-.box-add-pdf .box-add-pdf-sub {
-  font-size: 12.5px;
-  color: var(--mut);
-  margin-top: 4px;
-}
-
-/* Attached PDF Controls Bar */
-.attached-pdf-controls-bar {
-  width: 794px;
+.cp-view-toggle button.active {
   background: var(--card);
-  border: 1px solid var(--bd);
-  backdrop-filter: blur(8px);
-  border-radius: 14px;
-  padding: 14px 20px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  box-sizing: border-box;
-  margin-top: 24px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
-}
-
-.attached-pdf-controls-info {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-width: 0;
-}
-
-.attached-filename {
-  font-size: 13.5px;
-  font-weight: 700;
   color: var(--fg);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 380px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
-
-.attached-meta {
-  font-size: 11.5px;
-  color: var(--mut);
-  margin-top: 2px;
-}
-
-.attached-pdf-controls-btns {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.attached-pdf-preview-wrapper {
-  width: 794px;
-  margin-top: 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  align-items: center;
-}
-
-.pdf-preview-sheet {
-  width: 794px;
-  height: 1123px;
-  border-radius: 8px;
-  overflow: hidden;
-  border: 1px solid var(--bd);
-  background: #ffffff;
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
-  position: relative;
-}
-
-.pdf-preview-header {
-  position: absolute;
-  top: 14px;
-  right: 16px;
-  z-index: 10;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.pdf-page-tag {
-  background: rgba(15, 23, 42, 0.8);
-  backdrop-filter: blur(4px);
-  color: #ffffff;
-  font-size: 11px;
-  font-weight: 700;
-  padding: 4px 10px;
-  border-radius: 6px;
-  letter-spacing: 0.3px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
-}
-
-.pdf-preview-iframe {
-  width: 100%;
-  height: 100%;
-  border: none;
-}
-
-.attached-pdf-pages-container {
-  width: 794px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 28px;
-  margin-top: 24px;
-}
-
-.pdf-attached-page-sheet {
-  background-color: #ffffff;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
-  position: relative;
-  width: 794px;
-  min-width: 794px;
-  max-width: 794px;
-  height: 1123px;
-  min-height: 1123px;
-  max-height: 1123px;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  box-sizing: border-box;
-  border-radius: 2px;
-}
-
-.pdf-attached-page-sheet img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  display: block;
-}
-
-.pdf-attached-page-sheet .pdf-page-number-tag {
-  position: absolute;
-  top: 14px;
-  right: 16px;
-  background: rgba(15, 23, 42, 0.78);
-  backdrop-filter: blur(4px);
-  color: #ffffff;
-  font-size: 11px;
-  font-weight: 600;
-  padding: 4px 10px;
-  border-radius: 6px;
-  letter-spacing: 0.5px;
-  pointer-events: none;
-  z-index: 5;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
-}
-

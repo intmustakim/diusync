@@ -93,7 +93,6 @@ export const OFFICIAL_TEMPLATES: OfficialCoverPageTemplate[] = [
 ];
 
 export const OTHER_REPORT_TYPES = [
-  "Lab Assignment Report",
   "Project Report",
   "Case Study Report",
   "Term Paper",
@@ -101,23 +100,5 @@ export const OTHER_REPORT_TYPES = [
   "Assignment 02",
   "Midterm Assignment Report",
   "Final Assignment Report",
-];
-
-export const ALL_REPORT_OPTIONS = [
-  // 4 Official Required Cover Pages from docx
-  { value: "Theory Assignment Report", label: "Theory Assignment Report (5 Marks)", isOfficial: true, officialId: "theory-assignment" },
-  { value: "Lab Performance Report", label: "Lab Performance Report (10 Marks)", isOfficial: true, officialId: "lab-performance" },
-  { value: "Lab Report", label: "Lab Report (25 Marks)", isOfficial: true, officialId: "lab-report" },
-  { value: "Lab Final", label: "Lab Final (40 Marks)", isOfficial: true, officialId: "lab-final" },
-
-  // Other Academic Reports
-  { value: "Lab Assignment Report", label: "Lab Assignment Report", isOfficial: false },
-  { value: "Project Report", label: "Project Report", isOfficial: false },
-  { value: "Case Study Report", label: "Case Study Report", isOfficial: false },
-  { value: "Term Paper", label: "Term Paper", isOfficial: false },
-  { value: "Assignment 01", label: "Assignment 01", isOfficial: false },
-  { value: "Assignment 02", label: "Assignment 02", isOfficial: false },
-  { value: "Midterm Assignment Report", label: "Midterm Assignment Report", isOfficial: false },
-  { value: "Final Assignment Report", label: "Final Assignment Report", isOfficial: false },
-  { value: "__custom__", label: "Other / Custom Report Title...", isOfficial: false },
+  "Custom Report",
 ];

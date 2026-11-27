@@ -14,6 +14,8 @@ import {
   Calendar,
   Layers,
   RotateCcw,
+  RotateCw,
+  UploadCloud,
   Check,
   ChevronDown,
   FileCode,
@@ -34,19 +36,23 @@ import courseCatalog from "@/lib/course-catalog.json";
 import {
   OFFICIAL_TEMPLATES,
   OTHER_REPORT_TYPES,
-  ALL_REPORT_OPTIONS,
   type OfficialCoverPageTemplate,
   type RubricCriterion,
 } from "@/lib/coverpage-templates";
-import { PDFDocument } from "pdf-lib";
 import {
   exportToPdf,
   exportToWord,
   exportToImage,
+  generateCoverPdfBytes,
   triggerPrint,
   type CoverPageData,
   type GroupMember,
 } from "@/lib/coverpage-export";
+import {
+  mergeCoverWithPdf,
+  getPdfPageCount,
+  downloadPdfBytes,
+} from "@/lib/pdf-merger";
 import "./coverpage.css";
 
 const REPORT_TYPES = [
@@ -79,14 +85,6 @@ function getCurrentSemester(): string {
   return `Fall ${y}`;
 }
 
-function formatFileSize(bytes: number): string {
-  if (!bytes || bytes === 0) return "0 B";
-  const k = 1024;
-  const sizes = ["B", "KB", "MB", "GB"];
-  const i = Math.floor(Math.log(bytes) / Math.log(k));
-  return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + " " + sizes[i];
-}
-
 function getTodayFormattedDate(): string {
   const d = new Date();
   const months = [
@@ -94,6 +92,15 @@ function getTodayFormattedDate(): string {
     "July", "August", "September", "October", "November", "December"
   ];
   return `${d.getDate()} ${months[d.getMonth()]}, ${d.getFullYear()}`;
+}
+
+interface AttachedPdfState {
+  file: File;
+  name: string;
+  sizeStr: string;
+  pageCount: number;
+  bytes: Uint8Array;
+  previewUrl: string;
 }
 
 export default function CoverPageStudio() {
@@ -107,19 +114,12 @@ export default function CoverPageStudio() {
 
   // Form State - Report & Semester
   const [reportTitle, setReportTitle] = useState("Theory Assignment Report");
-  const [customReportTitle, setCustomReportTitle] = useState("");
   const [semester, setSemester] = useState(getCurrentSemester());
   const [customSemester, setCustomSemester] = useState("");
 
-  // Attached PDF State (Live Merger & Watermark Remover)
-  const [attachedPdfFile, setAttachedPdfFile] = useState<File | null>(null);
-  const [attachedPdfBytes, setAttachedPdfBytes] = useState<ArrayBuffer | null>(null);
-  const [attachedPdfUrl, setAttachedPdfUrl] = useState<string | null>(null);
-  const [attachedPdfPageCount, setAttachedPdfPageCount] = useState<number>(0);
-  const [previewPages, setPreviewPages] = useState<string[]>([]);
-  const [renderingPdfPreview, setRenderingPdfPreview] = useState(false);
-  const [removeScannerWatermark, setRemoveScannerWatermark] = useState<boolean>(true);
-  const [watermarkStripHeight, setWatermarkStripHeight] = useState<number>(32);
+  // Attached PDF for Live Merging
+  const [attachedPdf, setAttachedPdf] = useState<AttachedPdfState | null>(null);
+  const [previewMode, setPreviewMode] = useState<"cover" | "attached">("cover");
 
   // Department State
   const [selectedDeptKey, setSelectedDeptKey] = useState("swe");
@@ -166,111 +166,61 @@ export default function CoverPageStudio() {
     return rubricCriteria.reduce((sum, c) => sum + (Number(c.maxMark) || 0), 0);
   }, [rubricCriteria]);
 
-  const handleReportTitleChange = (val: string) => {
-    if (val === "__custom__") {
-      setSelectedTemplateId("custom");
-      setReportTitle(customReportTitle || "Custom Report");
-      return;
-    }
-    const tmpl = OFFICIAL_TEMPLATES.find((t) => t.title === val);
-    if (tmpl) {
-      setSelectedTemplateId(tmpl.id);
-      setReportTitle(tmpl.title);
-      setRubricHeader(tmpl.rubricHeader);
-      setRubricCriteria(tmpl.criteria.map((c) => ({ ...c })));
-      setIncludeRubric(true);
-      toast.success(`Loaded official ${tmpl.shortTitle} (${tmpl.badge})`);
-      return;
-    }
-    setSelectedTemplateId("custom");
-    setReportTitle(val);
-  };
-
   const handleSelectTemplate = (templateId: string) => {
     setSelectedTemplateId(templateId);
-    if (templateId === "custom") {
-      setReportTitle(customReportTitle || "Custom Report");
-      return;
-    }
     const tmpl = OFFICIAL_TEMPLATES.find((t) => t.id === templateId);
     if (tmpl) {
       setReportTitle(tmpl.title);
       setRubricHeader(tmpl.rubricHeader);
       setRubricCriteria(tmpl.criteria.map((c) => ({ ...c })));
       setIncludeRubric(true);
-      toast.success(`Loaded official ${tmpl.shortTitle} (${tmpl.badge})`);
+      toast.success(`Loaded ${tmpl.shortTitle} (${tmpl.badge})`);
+      return;
+    }
+    if (templateId === "custom") {
+      setReportTitle("Project Report");
+      return;
+    }
+    const foundOther = OTHER_REPORT_TYPES.find((t) => t === templateId);
+    if (foundOther) {
+      setReportTitle(foundOther);
+      toast.success(`Loaded ${foundOther}`);
     }
   };
 
-  const handleAttachPdf = async (file: File) => {
-    if (!file) return;
+  const handleFileSelected = async (file: File) => {
     if (file.type !== "application/pdf" && !file.name.toLowerCase().endsWith(".pdf")) {
-      toast.error("Please select a valid PDF file.");
+      toast.error("Please upload a valid PDF file");
       return;
     }
     try {
-      setRenderingPdfPreview(true);
-      const buffer = await file.arrayBuffer();
-      let pageCount = 1;
-      try {
-        const doc = await PDFDocument.load(buffer, { ignoreEncryption: true });
-        pageCount = doc.getPageCount();
-      } catch (e) {
-        console.warn("Could not parse page count:", e);
+      const arrayBuffer = await file.arrayBuffer();
+      const bytes = new Uint8Array(arrayBuffer);
+      const pageCount = await getPdfPageCount(bytes);
+      const sizeStr =
+        file.size / 1024 < 1000
+          ? `${(file.size / 1024).toFixed(1)} KB`
+          : `${(file.size / (1024 * 1024)).toFixed(1)} MB`;
+
+      if (attachedPdf?.previewUrl) {
+        URL.revokeObjectURL(attachedPdf.previewUrl);
       }
-      setAttachedPdfFile(file);
-      setAttachedPdfBytes(buffer);
-      setAttachedPdfPageCount(pageCount);
+      const blob = new Blob([bytes as any], { type: "application/pdf" });
+      const previewUrl = URL.createObjectURL(blob);
 
-      // Render actual high-res page images with pdfjs-dist
-      const renderedList: string[] = [];
-      try {
-        const pdfjsLib = await import("pdfjs-dist");
-        pdfjsLib.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.mjs";
-        const loadingTask = pdfjsLib.getDocument({ data: new Uint8Array(buffer.slice(0)) });
-        const pdf = await loadingTask.promise;
-        const total = pdf.numPages;
-
-        for (let p = 1; p <= total; p++) {
-          const page = await pdf.getPage(p);
-          const unscaledViewport = page.getViewport({ scale: 1.0 });
-          // Scale to fit 794px A4 sheet with 1.4x sharpness
-          const renderScale = (794 / Math.max(10, unscaledViewport.width)) * 1.4;
-          const viewport = page.getViewport({ scale: renderScale });
-
-          const canvas = document.createElement("canvas");
-          canvas.width = viewport.width;
-          canvas.height = viewport.height;
-          const ctx = canvas.getContext("2d");
-          if (ctx) {
-            await page.render({ canvasContext: ctx as any, viewport } as any).promise;
-            renderedList.push(canvas.toDataURL("image/jpeg", 0.88));
-          }
-        }
-      } catch (renderErr) {
-        console.warn("Could not render page previews with pdfjs-dist:", renderErr);
-      }
-
-      setPreviewPages(renderedList);
-      toast.success(`Attached "${file.name}" (${pageCount} pages)`);
+      setAttachedPdf({
+        file,
+        name: file.name,
+        sizeStr,
+        pageCount,
+        bytes,
+        previewUrl,
+      });
+      toast.success(`Attached "${file.name}" (${pageCount} pages). Ready to merge!`);
     } catch (err) {
-      console.error("PDF read error:", err);
-      toast.error("Could not read PDF. It might be corrupted or protected.");
-    } finally {
-      setRenderingPdfPreview(false);
+      console.error("Error reading PDF:", err);
+      toast.error("Could not parse this PDF file. Make sure it is not corrupted or password protected.");
     }
-  };
-
-  const handleRemovePdf = () => {
-    setAttachedPdfFile(null);
-    setAttachedPdfBytes(null);
-    setAttachedPdfUrl(null);
-    setAttachedPdfPageCount(0);
-    setPreviewPages([]);
-    if (fileInputRef.current) {
-      fileInputRef.current.value = "";
-    }
-    toast.info("Attached PDF removed");
   };
 
   const handleUpdateCriterion = (idx: number, field: "label" | "maxMark", val: string | number) => {
@@ -572,24 +522,35 @@ export default function CoverPageStudio() {
     setBusyExport("pdf");
     try {
       const cleanName = (courseCode || reportTitle).replace(/[^a-zA-Z0-9_-]/g, "_");
-      const result = await exportToPdf(paperRef.current, {
-        fileName: `${cleanName}_Coverpage.pdf`,
-        attachedPdfBytes,
-        removeScannerWatermark,
-        watermarkStripHeight,
-        addDiusyncWatermark: true,
-        watermarkText: "edited form DIUSync.com/coverpage",
-      });
-      if (attachedPdfBytes && result.totalPages > 1) {
-        toast.success(
-          `Merged PDF downloaded! Cover page + ${result.totalPages - 1} assignment pages.`
-        );
-      } else {
-        toast.success("Cover page PDF downloaded!");
-      }
+      await exportToPdf(paperRef.current, `${cleanName}_Coverpage.pdf`);
+      toast.success("PDF document downloaded!");
     } catch (err) {
       console.error(err);
       toast.error("Failed to export PDF");
+    } finally {
+      setBusyExport(null);
+    }
+  };
+
+  const handleExportMergedPdf = async () => {
+    if (!paperRef.current || !attachedPdf) return;
+    setBusyExport("merged");
+    try {
+      toast.loading("Generating cover page and merging attached PDF...", { id: "merge-pdf" });
+      const coverPdfBytes = await generateCoverPdfBytes(paperRef.current);
+      const mergedBytes = await mergeCoverWithPdf({
+        coverPdfBytes,
+        attachedPdfBytes: attachedPdf.bytes,
+        watermarkText: "Edited By DIUSync.com/coverpage",
+      });
+      const cleanName = (courseCode || reportTitle).replace(/[^a-zA-Z0-9_-]/g, "_");
+      downloadPdfBytes(mergedBytes, `${cleanName}_Merged_Assignment.pdf`);
+      toast.success("Merged PDF downloaded! Added watermark: Edited By DIUSync.com/coverpage", {
+        id: "merge-pdf",
+      });
+    } catch (err) {
+      console.error("Error merging PDF:", err);
+      toast.error("Failed to merge PDF. Please check the file and try again.", { id: "merge-pdf" });
     } finally {
       setBusyExport(null);
     }
@@ -628,6 +589,11 @@ export default function CoverPageStudio() {
       setIsGroupAssignment(false);
       setSubmissionDate(getTodayFormattedDate());
       setIncludeRubric(true);
+      if (attachedPdf?.previewUrl) {
+        URL.revokeObjectURL(attachedPdf.previewUrl);
+      }
+      setAttachedPdf(null);
+      setPreviewMode("cover");
       toast("Form reset to default");
     }
   };
@@ -663,11 +629,28 @@ export default function CoverPageStudio() {
                 Clear
               </button>
 
+              {attachedPdf && (
+                <button
+                  type="button"
+                  onClick={handleExportMergedPdf}
+                  disabled={busyExport !== null}
+                  className="cp-btn primary"
+                  title={`Download Merged PDF (${attachedPdf.pageCount + 1} Pages)`}
+                >
+                  {busyExport === "merged" ? (
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                  ) : (
+                    <Layers className="w-4 h-4" />
+                  )}
+                  Merged PDF ({attachedPdf.pageCount + 1}p)
+                </button>
+              )}
+
               <button
                 type="button"
                 onClick={handleExportWord}
                 disabled={busyExport !== null}
-                className="cp-btn primary"
+                className={`cp-btn ${attachedPdf ? "secondary" : "primary"}`}
               >
                 {busyExport === "word" ? (
                   <Loader2 className="w-4 h-4 animate-spin" />
@@ -708,109 +691,67 @@ export default function CoverPageStudio() {
               mobilePanel === "preview" ? "hidden lg:flex" : "flex"
             }`}
           >
-            {/* Card 1: Official Required Templates from docx & Report Title */}
+            {/* Card 1: Official Required Templates from docx */}
             <div className="cp-card">
               <div className="flex items-center justify-between mb-2">
                 <h2 className="cp-card-title mb-0">
                   <FileCheck2 className="i text-blue-500" />
-                  Report Title &amp; Standard
+                  DIU Required Cover Pages
                 </h2>
                 <span className="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[var(--pri)] text-[var(--onpri)]">
                   Official Standard
                 </span>
               </div>
               <p className="text-xs text-[var(--mut)] mb-3">
-                Select from official DIU required templates or choose any academic report type:
+                Select an official DIU template from the required student handbook:
               </p>
 
-              {/* The primary dropdown requested by the user */}
+              {/* Clean Dropdown Selector */}
               <div className="cp-form-group">
-                <label htmlFor="report-title-select">
-                  Report Title / Template <span className="req">*</span>
+                <label htmlFor="report-template-select">
+                  Cover Page Template / Report Type <span className="req">*</span>
                 </label>
                 <div className="cp-select-wrapper">
                   <select
-                    id="report-title-select"
-                    className="cp-select font-semibold"
-                    value={
-                      ALL_REPORT_OPTIONS.some((opt) => opt.value === reportTitle)
-                        ? reportTitle
-                        : "__custom__"
-                    }
-                    onChange={(e) => handleReportTitleChange(e.target.value)}
+                    id="report-template-select"
+                    className="cp-select font-bold"
+                    value={selectedTemplateId}
+                    onChange={(e) => handleSelectTemplate(e.target.value)}
                   >
-                    <optgroup label="Official Required Cover Pages (Student Handbook)">
+                    <optgroup label="Official DIU Required Templates (Handbook)">
                       {OFFICIAL_TEMPLATES.map((tmpl) => (
-                        <option key={tmpl.id} value={tmpl.title}>
+                        <option key={tmpl.id} value={tmpl.id}>
                           {tmpl.title} ({tmpl.badge})
                         </option>
                       ))}
                     </optgroup>
                     <optgroup label="Other Academic Reports">
-                      {OTHER_REPORT_TYPES.map((t) => (
-                        <option key={t} value={t}>
-                          {t}
+                      {OTHER_REPORT_TYPES.map((type) => (
+                        <option key={type} value={type}>
+                          {type}
                         </option>
                       ))}
-                      <option value="__custom__">Other / Custom Report Title...</option>
+                      <option value="custom">Custom Report / Other Criteria...</option>
                     </optgroup>
                   </select>
                   <ChevronDown className="i" />
                 </div>
+              </div>
 
-                {/* Show custom text input when __custom__ or not in standard list */}
-                {(selectedTemplateId === "custom" ||
-                  !ALL_REPORT_OPTIONS.some((opt) => opt.value === reportTitle && opt.value !== "__custom__")) && (
+              {/* Report Title & Semester Inputs */}
+              <div className="mt-3 pt-3 border-t border-[var(--bd)] space-y-3">
+                <div className="cp-form-group">
+                  <label htmlFor="report-title-input">Report Title Display</label>
                   <input
-                    id="custom-report-title-input"
+                    id="report-title-input"
                     type="text"
-                    className="cp-input mt-2"
-                    placeholder="Type custom report title (e.g. Capstone Project Final Report)"
-                    value={customReportTitle || reportTitle}
-                    onChange={(e) => {
-                      setCustomReportTitle(e.target.value);
-                      setReportTitle(e.target.value);
-                    }}
+                    className="cp-input font-bold"
+                    value={reportTitle}
+                    onChange={(e) => setReportTitle(e.target.value)}
+                    placeholder="e.g. Lab Performance Report"
                   />
-                )}
-              </div>
-
-              {/* Quick Template Switcher Pills */}
-              <div className="mt-3">
-                <label className="text-[11px] font-bold text-[var(--mut)] uppercase tracking-wider block mb-1.5">
-                  Official Handbook Templates:
-                </label>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                  {OFFICIAL_TEMPLATES.map((tmpl) => {
-                    const isSelected = selectedTemplateId === tmpl.id;
-                    return (
-                      <button
-                        key={tmpl.id}
-                        type="button"
-                        onClick={() => handleSelectTemplate(tmpl.id)}
-                        className={`p-2 rounded-xl border text-left transition-all cursor-pointer ${
-                          isSelected
-                            ? "border-[var(--pri)] bg-[var(--pri)]/10 text-[var(--fg)] shadow-sm font-bold"
-                            : "border-[var(--bd)] bg-[var(--card)] hover:border-[var(--pri)]/50 text-[var(--mut)]"
-                        }`}
-                      >
-                        <div className="flex items-center justify-between text-[10px]">
-                          <span className="font-extrabold px-1.5 py-0.5 rounded bg-[var(--pri)] text-[var(--onpri)]">
-                            {tmpl.badge}
-                          </span>
-                          <span className="uppercase text-[9px] font-bold opacity-75">{tmpl.category}</span>
-                        </div>
-                        <div className="text-xs font-semibold mt-1 text-[var(--fg)] truncate">
-                          {tmpl.shortTitle}
-                        </div>
-                      </button>
-                    );
-                  })}
                 </div>
-              </div>
 
-              {/* Semester Input */}
-              <div className="mt-4 pt-3 border-t border-[var(--bd)] space-y-3">
                 <div className="cp-form-group">
                   <label htmlFor="semester-select">
                     Semester <span className="req">*</span>
@@ -845,126 +786,97 @@ export default function CoverPageStudio() {
               </div>
             </div>
 
-            {/* Card: Assignment PDF (Live Merger & Watermark Cleaner) */}
+            {/* Card: Attach Assignment PDF (Live PDF Merger) */}
             <div className="cp-card">
               <div className="flex items-center justify-between mb-2">
                 <h2 className="cp-card-title mb-0">
-                  <FileText className="i text-red-500" />
-                  Assignment PDF
+                  <Layers className="i text-red-500" />
+                  Attach Assignment PDF
                 </h2>
-                <span className="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-red-500/10 text-red-500 border border-red-500/20">
-                  Auto-Merge
+                <span className="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-red-500/10 text-red-600 dark:text-red-400">
+                  Live PDF Merger
                 </span>
               </div>
               <p className="text-xs text-[var(--mut)] mb-3">
-                Attach your assignment PDF. It will automatically merge after the cover page into one complete document.
+                Attach your completed assignment or lab report PDF to merge it behind this cover page:
               </p>
 
-              {/* Hidden file input */}
               <input
                 ref={fileInputRef}
                 type="file"
                 accept="application/pdf"
                 className="hidden"
                 onChange={(e) => {
-                  const file = e.target.files?.[0];
-                  if (file) handleAttachPdf(file);
+                  if (e.target.files?.[0]) {
+                    handleFileSelected(e.target.files[0]);
+                  }
                 }}
               />
 
-              {!attachedPdfFile ? (
-                <button
-                  type="button"
+              {!attachedPdf ? (
+                <div
+                  className="cp-pdf-dropzone"
                   onClick={() => fileInputRef.current?.click()}
-                  className="w-full py-3 px-4 border border-dashed border-[var(--bd)] rounded-xl text-xs font-bold text-[var(--fg)] hover:border-[var(--pri)] hover:bg-[var(--pri)]/5 flex items-center justify-center gap-2 transition-all cursor-pointer"
+                  onDragOver={(e) => e.preventDefault()}
+                  onDrop={(e) => {
+                    e.preventDefault();
+                    if (e.dataTransfer.files?.[0]) {
+                      handleFileSelected(e.dataTransfer.files[0]);
+                    }
+                  }}
                 >
-                  <Plus className="w-4 h-4 text-[var(--pri)]" />
-                  Attach Assignment PDF
-                </button>
+                  <div className="cp-pdf-dropzone-icon">
+                    <UploadCloud className="w-5 h-5 text-red-500" />
+                  </div>
+                  <div className="font-bold text-xs text-[var(--fg)]">
+                    Click or drag PDF here to attach
+                  </div>
+                  <div className="text-[11px] text-[var(--mut)] max-w-xs text-center">
+                    Supports assignment &amp; lab write-ups (up to 50MB) to merge with watermark
+                  </div>
+                </div>
               ) : (
-                <div className="space-y-3">
-                  <div className="p-3 rounded-xl bg-[var(--sub)] border border-[var(--bd)] flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      <FileText className="w-6 h-6 text-red-500 shrink-0" />
-                      <div className="min-w-0">
-                        <div className="text-xs font-bold text-[var(--fg)] truncate">
-                          {attachedPdfFile.name}
-                        </div>
-                        <div className="text-[11px] text-[var(--mut)]">
-                          {formatFileSize(attachedPdfFile.size)} • {attachedPdfPageCount} pages attached
-                        </div>
+                <div className="cp-pdf-card mb-0">
+                  <div className="cp-pdf-card-info">
+                    <div className="cp-pdf-icon-box">
+                      <FileText className="w-5 h-5" />
+                    </div>
+                    <div className="cp-pdf-details">
+                      <div className="cp-pdf-name" title={attachedPdf.name}>
+                        {attachedPdf.name}
+                      </div>
+                      <div className="cp-pdf-meta">
+                        {attachedPdf.sizeStr} • {attachedPdf.pageCount} pages • Ready to merge
                       </div>
                     </div>
-                    <div className="flex items-center gap-1 shrink-0">
-                      <button
-                        type="button"
-                        onClick={() => fileInputRef.current?.click()}
-                        className="p-1.5 rounded-lg text-[var(--mut)] hover:text-[var(--fg)] hover:bg-[var(--card)] transition-colors text-xs font-semibold cursor-pointer"
-                        title="Change PDF"
-                      >
-                        Change
-                      </button>
-                      <button
-                        type="button"
-                        onClick={handleRemovePdf}
-                        className="p-1.5 rounded-lg text-red-500 hover:bg-red-500/10 transition-colors cursor-pointer"
-                        title="Remove PDF"
-                      >
-                        <Trash2 className="w-4 h-4" />
-                      </button>
-                    </div>
+                  </div>
+                  <div className="cp-pdf-actions">
+                    <button
+                      type="button"
+                      onClick={() => fileInputRef.current?.click()}
+                      className="cp-btn secondary text-xs py-1.5 px-3 flex items-center gap-1.5"
+                      title="Change PDF"
+                    >
+                      <RotateCw className="w-3.5 h-3.5" />
+                      Change PDF
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (attachedPdf.previewUrl) URL.revokeObjectURL(attachedPdf.previewUrl);
+                        setAttachedPdf(null);
+                        setPreviewMode("cover");
+                        toast("Attached PDF removed");
+                      }}
+                      className="cp-btn secondary text-xs py-1.5 px-3 text-red-500 hover:text-red-600 flex items-center gap-1.5"
+                      title="Remove PDF"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                      Remove
+                    </button>
                   </div>
                 </div>
               )}
-
-              {/* Watermark Remover & DIUSync watermark controls */}
-              <div className="mt-4 pt-3 border-t border-[var(--bd)] space-y-3">
-                <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <label className="text-xs font-bold text-[var(--fg)] flex items-center gap-1.5 cursor-pointer">
-                      <input
-                        type="checkbox"
-                        checked={removeScannerWatermark}
-                        onChange={(e) => setRemoveScannerWatermark(e.target.checked)}
-                        className="w-4 h-4 rounded text-blue-600 focus:ring-0"
-                      />
-                      Remove Scanner Watermark
-                    </label>
-                    <p className="text-[11px] text-[var(--mut)] mt-0.5 ml-5.5">
-                      Cleans bottom &quot;Scanned with CamScanner / TapScanner&quot; watermark strip on all attached pages.
-                    </p>
-                  </div>
-                  <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-500 shrink-0">
-                    Cleaner
-                  </span>
-                </div>
-
-                {removeScannerWatermark && (
-                  <div className="flex items-center justify-between text-xs bg-[var(--sub)] p-2 rounded-lg border border-[var(--bd)]">
-                    <span className="text-[11px] text-[var(--mut)]">Bottom Wipe Height:</span>
-                    <div className="flex items-center gap-1.5">
-                      <input
-                        type="range"
-                        min="20"
-                        max="48"
-                        value={watermarkStripHeight}
-                        onChange={(e) => setWatermarkStripHeight(Number(e.target.value))}
-                        className="w-20 accent-blue-600"
-                      />
-                      <span className="text-[11px] font-bold text-[var(--fg)] w-8 text-right">
-                        {watermarkStripHeight}pt
-                      </span>
-                    </div>
-                  </div>
-                )}
-
-                <div className="p-2.5 rounded-xl bg-blue-500/5 border border-blue-500/15 flex items-center gap-2">
-                  <Sparkles className="w-4 h-4 text-blue-500 shrink-0" />
-                  <span className="text-[11px] text-[var(--mut)] leading-tight">
-                    Final merged PDF will include footer watermark: <b className="text-[var(--fg)]">edited form DIUSync.com/coverpage</b>
-                  </span>
-                </div>
-              </div>
             </div>
 
             {/* Card 2: Department & Course (Linked with Question Bank API) */}
@@ -1549,19 +1461,57 @@ export default function CoverPageStudio() {
           >
             {/* Action Toolbar */}
             <div className="cp-toolbar">
-              <div className="flex items-center gap-2">
-                <span className="text-xs font-bold uppercase tracking-wider text-[var(--mut)] flex items-center gap-1.5">
-                  <Sparkles className="w-3.5 h-3.5 text-blue-500" />
-                  Live Preview (A4)
-                </span>
+              <div className="flex items-center gap-2 flex-wrap">
+                {attachedPdf ? (
+                  <div className="cp-view-toggle">
+                    <button
+                      type="button"
+                      className={previewMode === "cover" ? "active" : ""}
+                      onClick={() => setPreviewMode("cover")}
+                    >
+                      <Eye className="w-3.5 h-3.5" />
+                      Cover Page (Page 1)
+                    </button>
+                    <button
+                      type="button"
+                      className={previewMode === "attached" ? "active" : ""}
+                      onClick={() => setPreviewMode("attached")}
+                    >
+                      <FileText className="w-3.5 h-3.5 text-red-500" />
+                      Attached PDF (Pages 2–{attachedPdf.pageCount + 1})
+                    </button>
+                  </div>
+                ) : (
+                  <span className="text-xs font-bold uppercase tracking-wider text-[var(--mut)] flex items-center gap-1.5">
+                    <Sparkles className="w-3.5 h-3.5 text-blue-500" />
+                    Live Preview (A4)
+                  </span>
+                )}
               </div>
 
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 flex-wrap">
+                {attachedPdf && (
+                  <button
+                    type="button"
+                    onClick={handleExportMergedPdf}
+                    disabled={busyExport !== null}
+                    className="cp-btn primary"
+                    title={`Download Merged PDF (${attachedPdf.pageCount + 1} Pages)`}
+                  >
+                    {busyExport === "merged" ? (
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                    ) : (
+                      <Layers className="w-4 h-4" />
+                    )}
+                    Download Merged PDF ({attachedPdf.pageCount + 1} Pages)
+                  </button>
+                )}
+
                 <button
                   type="button"
                   onClick={handleExportWord}
                   disabled={busyExport !== null}
-                  className="cp-btn primary"
+                  className={`cp-btn ${attachedPdf ? "secondary" : "primary"}`}
                   title="Download Microsoft Word (.docx)"
                 >
                   {busyExport === "word" ? (
@@ -1584,7 +1534,7 @@ export default function CoverPageStudio() {
                   ) : (
                     <Download className="w-4 h-4" />
                   )}
-                  PDF
+                  Cover PDF
                 </button>
 
                 <button
@@ -1616,29 +1566,43 @@ export default function CoverPageStudio() {
 
             {/* Paper Sheet Viewport with Scaling */}
             <div ref={containerRef} className="cp-paper-viewport">
-              <div
-                style={{
-                  transform: `scale(${scale})`,
-                  transformOrigin: "top center",
-                  marginBottom: scale < 1 ? `-${1123 * (1 - scale)}px` : "0px",
-                }}
-              >
-                {/* ============================================================== */}
-                {/* THE AUTHENTIC WORD REPLICA PAPER SHEET (Exact 1:1 replica)     */}
-                {/* ============================================================== */}
-                <article
-                  id="paper-sheet"
-                  ref={paperRef}
-                  className="paper-sheet"
-                >
-                  {/* Daffodil International University Official Logo */}
-                  <div className="doc-logo-container">
-                    <img
-                      src="/diu_coverpage_logo.png"
-                      alt="Daffodil International University"
-                      className="doc-logo"
+              {previewMode === "attached" && attachedPdf ? (
+                <div className="relative w-full flex flex-col items-center">
+                  <div className="cp-attached-pdf-badge">
+                    Pages 2–{attachedPdf.pageCount + 1}: {attachedPdf.name}
+                  </div>
+                  <div className="cp-pdf-iframe-container">
+                    <iframe
+                      src={attachedPdf.previewUrl}
+                      className="cp-pdf-iframe"
+                      title="Attached PDF Preview"
                     />
                   </div>
+                </div>
+              ) : (
+                <div
+                  style={{
+                    transform: `scale(${scale})`,
+                    transformOrigin: "top center",
+                    marginBottom: scale < 1 ? `-${1123 * (1 - scale)}px` : "0px",
+                  }}
+                >
+                  {/* ============================================================== */}
+                  {/* THE AUTHENTIC WORD REPLICA PAPER SHEET (Exact 1:1 replica)     */}
+                  {/* ============================================================== */}
+                  <article
+                    id="paper-sheet"
+                    ref={paperRef}
+                    className="paper-sheet"
+                  >
+                    {/* Daffodil International University Official Logo */}
+                    <div className="doc-logo-container">
+                      <img
+                        src="/diu_coverpage_logo.png"
+                        alt="Daffodil International University"
+                        className="doc-logo"
+                      />
+                    </div>
 
                   {/* Document Title (30pt Calibri bold) */}
                   <h1 className="doc-title">{reportTitle || "Theory Assignment Report"}</h1>
@@ -1922,8 +1886,8 @@ export default function CoverPageStudio() {
                       <span className="info-label">Semester:</span>
                       <span className="info-val">
                         {semester === "__custom__"
-                          ? customSemester || "Fall 2026"
-                          : semester}
+                          ? customSemester || "Spring/ Summer / Fall …………"
+                          : semester || "Spring/ Summer / Fall …………"}
                       </span>
                     </div>
 
@@ -2011,119 +1975,14 @@ export default function CoverPageStudio() {
                       </span>
                     </div>
                   </div>
+
+                  {/* Discreet Official DIUSync Watermark */}
+                  <div className="paper-watermark">
+                    Edited By DIUSync.com/coverpage
+                  </div>
                 </article>
-
-                {/* Live Attached Assignment PDF Container */}
-                {!attachedPdfFile ? (
-                  <div
-                    className="box-add-pdf"
-                    role="button"
-                    tabIndex={0}
-                    onClick={() => fileInputRef.current?.click()}
-                    title="Click to attach your assignment PDF"
-                  >
-                    <div className="box-add-pdf-icon">
-                      <Plus className="w-5 h-5" />
-                    </div>
-                    <div className="box-add-pdf-title">Add Assignment PDF</div>
-                    <div className="box-add-pdf-sub">
-                      কভার পেজের পরে আপনার অ্যাসাইনমেন্ট PDF স্বয়ংক্রিয়ভাবে মার্জ হবে এবং লাইভ দেখা যাবে
-                    </div>
-                  </div>
-                ) : (
-                  <div className="flex flex-col items-center">
-                    {/* Attached PDF Controls Bar */}
-                    <div className="attached-pdf-controls-bar">
-                      <div className="attached-pdf-controls-info">
-                        <FileText className="w-6 h-6 text-red-500 shrink-0" />
-                        <div className="min-w-0">
-                          <div className="attached-filename">{attachedPdfFile.name}</div>
-                          <div className="attached-meta">
-                            {formatFileSize(attachedPdfFile.size)} • {attachedPdfPageCount} pages • Ready to merge
-                          </div>
-                        </div>
-                      </div>
-                      <div className="attached-pdf-controls-btns">
-                        <button
-                          type="button"
-                          onClick={() => fileInputRef.current?.click()}
-                          className="cp-btn secondary text-xs py-1 px-3 cursor-pointer"
-                          title="Change PDF"
-                        >
-                          <RotateCcw className="w-3.5 h-3.5" /> Change PDF
-                        </button>
-                        <button
-                          type="button"
-                          onClick={handleRemovePdf}
-                          className="cp-btn secondary text-xs py-1 px-3 text-red-500 hover:text-red-600 cursor-pointer"
-                          title="Remove PDF"
-                        >
-                          <Trash2 className="w-3.5 h-3.5" /> Remove
-                        </button>
-                      </div>
-                    </div>
-
-                    {/* Loading State during PDF rendering */}
-                    {renderingPdfPreview && (
-                      <div className="w-[794px] min-h-[220px] rounded-xl border border-[var(--bd)] bg-[var(--card)] flex flex-col items-center justify-center gap-3 p-8 shadow-sm mt-4">
-                        <Loader2 className="w-8 h-8 animate-spin text-[var(--pri)]" />
-                        <div className="text-sm font-bold text-[var(--fg)]">
-                          Rendering attached assignment pages...
-                        </div>
-                        <div className="text-xs text-[var(--mut)]">
-                          Generating live multi-page document view
-                        </div>
-                      </div>
-                    )}
-
-                    {/* Multi-Page Stream of the Attached Document */}
-                    {!renderingPdfPreview && previewPages.length > 0 && (
-                      <div className="attached-pdf-pages-container">
-                        {previewPages.map((dataUrl, idx) => (
-                          <div
-                            key={idx}
-                            className="pdf-attached-page-sheet"
-                            data-page-number={idx + 2}
-                          >
-                            <div className="pdf-page-number-tag">
-                              Page {idx + 2}
-                            </div>
-                            <img
-                              src={dataUrl}
-                              alt={`Page ${idx + 2}`}
-                              className="w-full h-full object-contain"
-                            />
-                          </div>
-                        ))}
-                      </div>
-                    )}
-
-                    {/* Fallback Cards if canvas render is loading or unavailable */}
-                    {!renderingPdfPreview && previewPages.length === 0 && attachedPdfFile && (
-                      <div className="attached-pdf-pages-container">
-                        {Array.from({ length: attachedPdfPageCount || 1 }).map((_, idx) => (
-                          <div
-                            key={idx}
-                            className="pdf-attached-page-sheet flex flex-col items-center justify-center gap-3 p-8 text-center"
-                            data-page-number={idx + 2}
-                          >
-                            <div className="pdf-page-number-tag">
-                              Page {idx + 2}
-                            </div>
-                            <FileText className="w-16 h-16 text-red-500/80 mb-2" />
-                            <div className="text-base font-bold text-slate-800">
-                              Page {idx + 2} of {attachedPdfPageCount + 1}
-                            </div>
-                            <div className="text-xs text-slate-500 max-w-sm">
-                              {attachedPdfFile.name} • Attached and ready to merge with cover page upon download.
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                )}
               </div>
+              )}
             </div>
           </div>
         </div>
