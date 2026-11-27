@@ -277,7 +277,7 @@ export default function Home({ initialTab = "class" }: { initialTab?: "class" | 
               <div>
                 <h2>Found an issue?</h2>
                 <p>
-                  Our student maintainers keep improving the routine parsers and question bank archives. Let us know if you find an issue or need assistance.
+                  Our student maintainers keep improving the routine parsers and student tools. Let us know if you find an issue or need assistance.
                 </p>
               </div>
               <div className="r">

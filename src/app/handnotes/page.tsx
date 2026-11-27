@@ -15,9 +15,12 @@ import {
   Download,
   ShieldAlert,
   ExternalLink,
+  FileText,
+  BookOpen,
 } from "lucide-react";
 import { toast } from "sonner";
 import { SafeHandNote } from "@/lib/notes";
+import type { HandNoteQuestionItem } from "@/app/api/handnotes/search-questions/route";
 import { UploadNoteModal } from "@/components/notes/UploadNoteModal";
 import { SiteFooter } from "@/components/SiteFooter";
 import "./handnotes.css";
@@ -81,6 +84,11 @@ export default function HandNotesPage() {
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [isUploadOpen, setIsUploadOpen] = useState(false);
+
+  // Hidden Question Bank Search Integration
+  const [searchedQuestions, setSearchedQuestions] = useState<HandNoteQuestionItem[]>([]);
+  const [isSearchingQuestions, setIsSearchingQuestions] = useState(false);
+  const [resourceFilter, setResourceFilter] = useState<"all" | "notes" | "questions">("all");
 
   const searchInputRef = useRef<HTMLInputElement>(null);
   const prewarmedSet = useRef<Set<string>>(new Set());
@@ -154,6 +162,44 @@ export default function HandNotesPage() {
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
+
+  // Hidden Question Bank Search Integration: search questions when query >= 2 chars
+  useEffect(() => {
+    const q = search.trim();
+    if (q.length < 2) {
+      setSearchedQuestions([]);
+      setIsSearchingQuestions(false);
+      return;
+    }
+
+    const controller = new AbortController();
+    setIsSearchingQuestions(true);
+
+    const timer = setTimeout(async () => {
+      try {
+        const deptParam = selectedDept !== "ALL" ? `&dept=${encodeURIComponent(selectedDept)}` : "";
+        const res = await fetch(
+          `/api/handnotes/search-questions?q=${encodeURIComponent(q)}${deptParam}`,
+          { signal: controller.signal }
+        );
+        if (res.ok) {
+          const data = await res.json();
+          setSearchedQuestions(Array.isArray(data.questions) ? data.questions : []);
+        }
+      } catch (err: any) {
+        if (err.name !== "AbortError") {
+          console.error("Error searching questions:", err);
+        }
+      } finally {
+        setIsSearchingQuestions(false);
+      }
+    }, 300);
+
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [search, selectedDept]);
 
   // Department counts
   const deptCounts = useMemo(() => {
@@ -247,10 +293,83 @@ export default function HandNotesPage() {
     }
   };
 
+  // Copy question link
+  const handleShareQuestion = async (id: number, e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const url = `${window.location.origin}/questionbank/${id}`;
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(url);
+      } else {
+        const input = document.createElement("input");
+        input.value = url;
+        document.body.appendChild(input);
+        input.select();
+        document.execCommand("copy");
+        document.body.removeChild(input);
+      }
+      setCopiedId(`q-${id}`);
+      setToastMessage("Question link copied to clipboard");
+      setTimeout(() => setCopiedId(null), 2000);
+      setTimeout(() => setToastMessage(null), 2500);
+    } catch {
+      setToastMessage("Could not copy the link");
+      setTimeout(() => setToastMessage(null), 2500);
+    }
+  };
+
   const clearFilters = () => {
     setSearch("");
     setSelectedDept("ALL");
+    setResourceFilter("all");
+    setSearchedQuestions([]);
   };
+
+  type DisplayItem =
+    | { kind: "note"; data: SafeHandNote }
+    | { kind: "question"; data: HandNoteQuestionItem };
+
+  const isSearchActive = search.trim().length >= 2;
+
+  const displayItems = useMemo<DisplayItem[]>(() => {
+    const noteItems: DisplayItem[] = filteredNotes.map((n) => ({ kind: "note", data: n }));
+    const questionItems: DisplayItem[] = isSearchActive
+      ? searchedQuestions
+          .filter(
+            (q) =>
+              selectedDept === "ALL" ||
+              q.department.toLowerCase() === selectedDept.toLowerCase()
+          )
+          .map((q) => ({ kind: "question", data: q }))
+      : [];
+
+    let combined: DisplayItem[] = [];
+    if (resourceFilter === "notes") {
+      combined = noteItems;
+    } else if (resourceFilter === "questions") {
+      combined = questionItems;
+    } else {
+      // Show both notes and questions
+      combined = [...noteItems, ...questionItems];
+    }
+
+    if (sortOrder === "views") {
+      combined.sort((a, b) => {
+        const vA = a.kind === "note" ? a.data.views || 0 : a.data.views || 0;
+        const vB = b.kind === "note" ? b.data.views || 0 : b.data.views || 0;
+        return vB - vA;
+      });
+    } else if (sortOrder === "az") {
+      combined.sort((a, b) => {
+        const tA = a.kind === "note" ? a.data.title || "" : a.data.title || "";
+        const tB = b.kind === "note" ? b.data.title || "" : b.data.title || "";
+        return tA.localeCompare(tB);
+      });
+    }
+
+    return combined;
+  }, [filteredNotes, searchedQuestions, isSearchActive, resourceFilter, sortOrder, selectedDept]);
 
   return (
     <div className="w-full flex-1">
@@ -357,13 +476,53 @@ export default function HandNotesPage() {
         {/* Toolbar Header */}
         <div className="nt-tb">
           <h2>
-            Available hand notes <span id="nx-n">({filteredNotes.length})</span>
+            {isSearchActive ? (
+              <>
+                Search results <span id="nx-n">({displayItems.length})</span>
+              </>
+            ) : (
+              <>
+                Available hand notes <span id="nx-n">({filteredNotes.length})</span>
+              </>
+            )}
           </h2>
+
+          {/* Type Filter Pills when searching */}
+          {isSearchActive && (
+            <div className="nt-res-pills" role="group" aria-label="Filter resource type">
+              <button
+                type="button"
+                className="nt-res-pill"
+                aria-pressed={resourceFilter === "all"}
+                onClick={() => setResourceFilter("all")}
+              >
+                All ({filteredNotes.length + searchedQuestions.length})
+              </button>
+              <button
+                type="button"
+                className="nt-res-pill"
+                aria-pressed={resourceFilter === "notes"}
+                onClick={() => setResourceFilter("notes")}
+              >
+                <span className="pill-char n">N</span>
+                Notes ({filteredNotes.length})
+              </button>
+              <button
+                type="button"
+                className="nt-res-pill"
+                aria-pressed={resourceFilter === "questions"}
+                onClick={() => setResourceFilter("questions")}
+              >
+                <span className="pill-char q">Q</span>
+                Questions ({searchedQuestions.length})
+              </button>
+            </div>
+          )}
 
           <div className="nt-sel">
             <select
               id="nx-so"
-              aria-label="Sort notes"
+              aria-label="Sort resources"
               value={sortOrder}
               onChange={(e) =>
                 setSortOrder(e.target.value as "new" | "views" | "az")
@@ -377,10 +536,10 @@ export default function HandNotesPage() {
           </div>
 
           <button
-            className={`btn-refresh ${refreshing ? "nt-spin" : ""}`}
+            className={`btn-refresh ${refreshing || isSearchingQuestions ? "nt-spin" : ""}`}
             id="nx-rf"
             type="button"
-            disabled={refreshing}
+            disabled={refreshing || isSearchingQuestions}
             onClick={() => fetchNotes(true)}
           >
             <RotateCw className="w-4 h-4" />
@@ -409,11 +568,14 @@ export default function HandNotesPage() {
                 Try again
               </button>
             </div>
-          ) : filteredNotes.length === 0 ? (
+          ) : displayItems.length === 0 ? (
             <div className="nt-em">
-              <b>No notes found</b>
-              Try a different keyword or department.
-              <br />
+              <b>{isSearchActive ? "No matching notes or question papers found" : "No notes found"}</b>
+              <p>
+                {isSearchActive
+                  ? "Try searching with another course code (e.g. SWE111, CSE112, MAT101) or course name."
+                  : "Notes for this department will appear here once uploaded by students."}
+              </p>
               <button
                 className="btn-clear"
                 type="button"
@@ -423,7 +585,109 @@ export default function HandNotesPage() {
               </button>
             </div>
           ) : (
-            filteredNotes.map((note) => {
+            displayItems.map((item) => {
+              if (item.kind === "question") {
+                const q = item.data;
+                const deptColor = DEPT_COLORS[q.department] || "#0891b2";
+
+                return (
+                  <article
+                    key={`q-${q.id}`}
+                    className="nt-c"
+                    id={`question-${q.id}`}
+                    style={{ "--dc": deptColor } as React.CSSProperties}
+                  >
+                    {/* Visual Header / Cover for Question */}
+                    <div
+                      className="nt-th"
+                      data-d={q.department}
+                      style={{ background: "color-mix(in srgb, var(--dc) 14%, var(--card))" }}
+                    >
+                      <span className="nt-d">{q.department}</span>
+                      <span className="nt-kind-badge q" title="Official DIU Question Paper">
+                        <b className="badge-char">Q</b> Question
+                      </span>
+                      <span className="nt-code">{q.courseCode}</span>
+
+                      {/* Paper Preview Graphic */}
+                      <div
+                        className="nt-pg"
+                        style={{ "--k": "#0891b2" } as React.CSSProperties}
+                      >
+                        <i style={{ width: "62%" }}></i>
+                        <i></i>
+                        <i style={{ width: "82%" }}></i>
+                        <i style={{ width: "46%" }}></i>
+                        <b>PDF</b>
+                      </div>
+
+                      {/* Official Exam Status Badge */}
+                      <div
+                        className="nt-status-btn official-exam"
+                        title="DIU Official Examination Paper"
+                      >
+                        <FileText className="w-3.5 h-3.5" />
+                        <span>{q.examType}</span>
+                      </div>
+                    </div>
+
+                    {/* Body Content */}
+                    <div className="nt-b">
+                      <div className="nt-title-row">
+                        <span className="nt-tag-pill q" title="Question paper">Q</span>
+                        <h3>{q.title}</h3>
+                      </div>
+
+                      <div className="nt-exam-sub">
+                        <span className="term">{q.examType}</span>
+                        <span>·</span>
+                        <span className="sem">{q.semester}</span>
+                      </div>
+
+                      {/* Meta Row */}
+                      <div className="nt-m">
+                        <span className="av nt-av" style={{ background: "#0891b2" }}>Q</span>
+                        <b>Question Bank</b>
+                        <span className="nt-dot" aria-hidden="true" />
+                        <span className="nt-size">Official PDF</span>
+                        <span className="nt-dot" aria-hidden="true" />
+                        <span className="e">
+                          <Eye className="w-3.5 h-3.5" />
+                          <span>{q.views || 0}</span>
+                        </span>
+                      </div>
+
+                      {/* Actions */}
+                      <div className="nt-a">
+                        <button
+                          className="btn-sq"
+                          type="button"
+                          onClick={(e) => handleShareQuestion(q.id, e)}
+                          aria-label={`Share ${q.title}`}
+                          title="Copy question link"
+                        >
+                          {copiedId === `q-${q.id}` ? (
+                            <Check className="w-4 h-4 text-emerald-500" />
+                          ) : (
+                            <Share2 className="w-4 h-4" />
+                          )}
+                        </button>
+
+                        <Link
+                          className="btn-rd btn-question"
+                          href={q.url}
+                        >
+                          View question
+                          <ExternalLink className="w-4 h-4" />
+                        </Link>
+                      </div>
+                    </div>
+                  </article>
+                );
+              }
+
+              // Otherwise Hand Note
+              const note = item.data;
               const deptColor = DEPT_COLORS[note.department] || "#64748b";
               const rawType = (note.fileType || "pdf").toUpperCase();
               const kindColor = KIND_COLORS[rawType] || KIND_COLORS[note.fileType] || "#e5484d";
@@ -433,7 +697,7 @@ export default function HandNotesPage() {
 
               return (
                 <article
-                  key={note.id}
+                  key={`n-${note.id}`}
                   className="nt-c"
                   id={`note-${note.id}`}
                   style={{ "--dc": deptColor } as React.CSSProperties}
@@ -443,6 +707,9 @@ export default function HandNotesPage() {
                   {/* Visual Header / Cover */}
                   <div className="nt-th" data-d={note.department}>
                     <span className="nt-d">{note.department}</span>
+                    <span className="nt-kind-badge n" title="Student Hand Note">
+                      <b className="badge-char">N</b> Note
+                    </span>
                     <span className="nt-code">{note.courseCode}</span>
 
                     {/* Paper Preview Graphic */}
@@ -490,7 +757,10 @@ export default function HandNotesPage() {
 
                   {/* Body Content */}
                   <div className="nt-b">
-                    <h3>{note.title}</h3>
+                    <div className="nt-title-row">
+                      <span className="nt-tag-pill n" title="Hand note">N</span>
+                      <h3>{note.title}</h3>
+                    </div>
 
                     {/* Meta Row */}
                     <div className="nt-m">

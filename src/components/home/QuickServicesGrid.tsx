@@ -5,7 +5,7 @@ import Link from "next/link";
 import {
   FileText,
   FileCheck2,
-  HelpCircle,
+  CalendarClock,
   Bus,
   GraduationCap,
   Calculator,
@@ -45,13 +45,13 @@ const SERVICE_CARDS: ServiceCard[] = [
     tags: ["Assignment & Lab", "DOCX & PDF", "Faculty auto-fill"],
   },
   {
-    href: "/questionbank",
+    href: "/routine-matcher",
     color: "#0891b2",
-    icon: HelpCircle,
-    title: "Question bank",
+    icon: CalendarClock,
+    title: "Routine matcher",
     description:
-      "Access previous semester midterm and final exam question papers across all departments.",
-    tags: ["Mid & Final", "Past papers", "All semesters"],
+      "Compare timetables between friends, sections or teachers to find common free slots instantly.",
+    tags: ["Common free slots", "Weekly heatmap", "Group study"],
   },
   {
     href: "/transport",

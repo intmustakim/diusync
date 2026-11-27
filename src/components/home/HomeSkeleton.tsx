@@ -343,7 +343,7 @@ export function HomeSkeleton({
             <div>
               <h2>Frequently asked questions</h2>
               <p>
-                Everything you need to know about DIU Sync routines, the question bank and campus transport.
+                Everything you need to know about DIU Sync routines, campus transport and student utilities.
               </p>
             </div>
           </div>
@@ -375,7 +375,7 @@ export function HomeSkeleton({
             <div>
               <h2>Found an issue?</h2>
               <p>
-                Our student maintainers keep improving the routine parsers and question bank archives. Let us know if you find an issue or need assistance.
+                Our student maintainers keep improving the routine parsers and student tools. Let us know if you find an issue or need assistance.
               </p>
             </div>
             <div className="r">

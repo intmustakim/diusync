@@ -4,7 +4,7 @@ import Link from "next/link";
 import {
   Zap,
   Search,
-  BookOpen,
+  CalendarClock,
   Bus,
   DoorClosed,
   Calculator,
@@ -42,13 +42,13 @@ const FAQS: FAQItem[] = [
     icon: Search,
   },
   {
-    category: "Past exam papers",
-    question: "What is the DIU Question Bank and which semesters are covered?",
+    category: "Routine matcher",
+    question: "How do I find common free slots using the Routine Matcher?",
     answer:
-      "A searchable archive of quiz, midterm and final papers from across all university departments contributed by high-achieving students and CRs.",
-    linkText: "Explore question bank",
-    linkHref: "/questionbank",
-    icon: BookOpen,
+      "The Routine Matcher lets you compare schedules across multiple sections or faculty members. It generates an interactive 7-day heatmap highlighting common free hours for group study, lab work and meetings.",
+    linkText: "Open Routine Matcher",
+    linkHref: "/routine-matcher",
+    icon: CalendarClock,
   },
   {
     category: "Campus transit",
@@ -122,7 +122,7 @@ export function AcademicFaqSection() {
           <div>
             <h2>Frequently asked questions</h2>
             <p>
-              Everything you need to know about DIU Sync routines, the question bank and campus transport.
+              Everything you need to know about DIU Sync routines, campus transport and student utilities.
             </p>
           </div>
         </div>

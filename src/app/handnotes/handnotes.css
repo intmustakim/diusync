@@ -780,3 +780,180 @@
     animation: none !important;
   }
 }
+
+/* Q and N Tag styling for Handnotes & Question Bank integration */
+.nt-kind-badge {
+  position: absolute;
+  left: 78px;
+  top: 16px;
+  height: 28px;
+  padding: 0 10px 0 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 9px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  z-index: 2;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  transition: transform 0.15s;
+}
+
+.nt-kind-badge.n {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.nt-kind-badge.q {
+  background: #0891b2;
+  color: #ffffff;
+}
+
+.nt-kind-badge .badge-char {
+  display: inline-grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.28);
+  font: 800 11px "Geist Mono", monospace;
+  color: #ffffff;
+}
+
+/* Card Body Title Row with Q / N pill */
+.nt-title-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.nt-title-row h3 {
+  margin: 0 !important;
+  flex: 1;
+}
+
+.nt-tag-pill {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  font: 800 12px "Geist Mono", ui-monospace, monospace;
+  margin-top: 2px;
+}
+
+.nt-tag-pill.n {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.nt-tag-pill.q {
+  background: #0891b2;
+  color: #ffffff;
+}
+
+/* Question Subtitle in Card */
+.nt-exam-sub {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nt-exam-sub .term {
+  color: #0891b2;
+  font-weight: 700;
+}
+
+/* Question Action Button */
+.btn-question {
+  background: #0891b2 !important;
+  color: #ffffff !important;
+}
+
+.btn-question:hover {
+  background: #0e7490 !important;
+}
+
+/* Official Exam status chip */
+.nt-status-btn.official-exam {
+  background: #ffffff;
+  border: 1px solid #0891b2;
+  color: #0891b2;
+  box-shadow: 0 1px 3px rgba(8, 145, 178, 0.1);
+  cursor: default;
+}
+
+.dark .nt-status-btn.official-exam {
+  background: #161615;
+  border: 1.5px solid #0891b2;
+  color: #38bdf8;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Result Filter Pills (All / Notes / Questions) */
+.nt-res-pills {
+  display: inline-flex;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 12px;
+  background: var(--sub);
+  margin-left: auto;
+}
+
+.nt-res-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 9px;
+  background: none;
+  color: var(--muted);
+  font: 700 12.5px Geist, sans-serif;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.nt-res-pill:hover {
+  color: var(--fg);
+}
+
+.nt-res-pill[aria-pressed="true"] {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+.nt-res-pill .pill-char {
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  font: 800 10.5px "Geist Mono", monospace;
+}
+
+.nt-res-pill .pill-char.n {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.nt-res-pill .pill-char.q {
+  background: #0891b2;
+  color: #ffffff;
+}
+
+.nt-res-pill[aria-pressed="true"] .pill-char {
+  background: rgba(255, 255, 255, 0.25);
+  color: inherit;
+}
+
