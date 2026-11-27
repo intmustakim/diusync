@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { fetchCourseSearchIndex, fetchCourseQuestions, Course, QuestionSummary } from "@/lib/questionbank";
+import { fetchCourseSearchIndex, fetchCourseQuestions, compareQuestionsByRecency, Course, QuestionSummary } from "@/lib/questionbank";
 import { normalizeCourseCode, resolveCourseTitle } from "@/lib/course-catalog";
 import courseCatalog from "@/lib/course-catalog.json";
 
@@ -146,6 +146,9 @@ export async function GET(req: NextRequest) {
         });
       }
     }
+
+    // Sort questions by latest semester first (e.g. Fall 26), and Quiz > Midterm > Final
+    questions.sort(compareQuestionsByRecency);
 
     return NextResponse.json({
       success: true,

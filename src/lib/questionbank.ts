@@ -84,6 +84,16 @@ export interface QuestionBankHomeData {
 }
 
 // -------------------------------------------------------------
+// Semester and Exam Type Recency Helpers & Comparator
+// -------------------------------------------------------------
+export {
+  getSemesterWeight,
+  getExamTypeRank,
+  compareQuestionsByRecency,
+} from './questionbank-sorting';
+import { compareQuestionsByRecency } from './questionbank-sorting';
+
+// -------------------------------------------------------------
 // PDF Clean ID Registry & Persistence
 // -------------------------------------------------------------
 const REGISTRY_FILE = path.join(process.cwd(), 'src', 'lib', 'pdf_registry.json');
@@ -683,6 +693,9 @@ export async function fetchQuestionBankHome(): Promise<QuestionBankHomeData> {
             }
           } catch {}
         }
+        if (Array.isArray(newestQuestionsList)) {
+          newestQuestionsList = [...newestQuestionsList].sort(compareQuestionsByRecency);
+        }
 
         const result: QuestionBankHomeData = {
           papers: payload.papers || 2730,
@@ -715,11 +728,15 @@ export async function fetchQuestionBankHome(): Promise<QuestionBankHomeData> {
     const questionsJson = questionsRes.ok ? await questionsRes.json() : { items: [], total: 2730 };
     const coursesJson = coursesRes.ok ? await coursesRes.json() : [];
 
+    const sortedQuestions = Array.isArray(questionsJson.items)
+      ? [...questionsJson.items].sort(compareQuestionsByRecency)
+      : [];
+
     const result: QuestionBankHomeData = {
       papers: questionsJson.total || 2730,
       courseTotal: Array.isArray(coursesJson) ? coursesJson.length : 293,
       popularQuestions: questionsJson.items.slice(0, 4),
-      newestQuestions: questionsJson.items.slice(0, 6),
+      newestQuestions: sortedQuestions.slice(0, 6),
       departments: deptsJson.items || [],
       semesters,
       examTypes,
@@ -832,7 +849,11 @@ export async function fetchCourseQuestions(
     );
 
     if (res.ok) {
-      return await res.json();
+      const data = await res.json();
+      if (Array.isArray(data.items)) {
+        data.items.sort(compareQuestionsByRecency);
+      }
+      return data;
     }
   } catch (err) {
     console.error(`Error fetching questions for course ${courseId}:`, err);
@@ -915,7 +936,11 @@ export async function fetchFilteredQuestions(params: {
     });
 
     if (res.ok) {
-      return await res.json();
+      const data = await res.json();
+      if (Array.isArray(data.items)) {
+        data.items.sort(compareQuestionsByRecency);
+      }
+      return data;
     }
   } catch (err) {
     console.error('Error fetching filtered questions:', err);

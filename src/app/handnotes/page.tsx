@@ -21,6 +21,7 @@ import {
 import { toast } from "sonner";
 import { SafeHandNote } from "@/lib/notes";
 import type { HandNoteQuestionItem } from "@/app/api/handnotes/search-questions/route";
+import { compareQuestionsByRecency } from "@/lib/questionbank-sorting";
 import { UploadNoteModal } from "@/components/notes/UploadNoteModal";
 import { SiteFooter } from "@/components/SiteFooter";
 import "./handnotes.css";
@@ -341,6 +342,8 @@ export default function HandNotesPage() {
               selectedDept === "ALL" ||
               q.department.toLowerCase() === selectedDept.toLowerCase()
           )
+          .slice()
+          .sort(compareQuestionsByRecency)
           .map((q) => ({ kind: "question", data: q }))
       : [];
 

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { fetchQuestionDetail, fetchCourseQuestions } from '@/lib/questionbank';
+import { fetchQuestionDetail, fetchCourseQuestions, compareQuestionsByRecency } from '@/lib/questionbank';
 import { sanitizeId } from '@/lib/security';
 import { checkRateLimit, getClientIp } from '@/lib/rate-limit';
 
@@ -36,7 +36,9 @@ export async function GET(
     let relatedExams: any[] = [];
     if (question.course?.id) {
       const courseQuestions = await fetchCourseQuestions(question.course.id, 1, 50);
-      relatedExams = (courseQuestions.items || []).filter((q) => q.id !== question.id);
+      relatedExams = (courseQuestions.items || [])
+        .filter((q) => q.id !== question.id)
+        .sort(compareQuestionsByRecency);
     }
 
     return NextResponse.json({

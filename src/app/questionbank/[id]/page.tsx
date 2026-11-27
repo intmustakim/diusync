@@ -4,6 +4,7 @@ import { use, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { QuestionPaperViewer } from "@/components/questionbank/QuestionPaperViewer";
 import { QuestionDetail, QuestionSummary } from "@/lib/questionbank";
+import { compareQuestionsByRecency } from "@/lib/questionbank-sorting";
 import { Loader2, ArrowLeft } from "lucide-react";
 import Link from "next/link";
 
@@ -42,7 +43,10 @@ export default function QuestionDetailPage({
       })
       .then((data) => {
         setQuestion(data.question);
-        setRelatedExams(data.relatedExams || []);
+        const sortedRelated = Array.isArray(data.relatedExams)
+          ? [...data.relatedExams].sort(compareQuestionsByRecency)
+          : [];
+        setRelatedExams(sortedRelated);
         setLoading(false);
       })
       .catch((err) => {
