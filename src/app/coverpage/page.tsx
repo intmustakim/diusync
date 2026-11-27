@@ -116,6 +116,8 @@ export default function CoverPageStudio() {
   const [attachedPdfBytes, setAttachedPdfBytes] = useState<ArrayBuffer | null>(null);
   const [attachedPdfUrl, setAttachedPdfUrl] = useState<string | null>(null);
   const [attachedPdfPageCount, setAttachedPdfPageCount] = useState<number>(0);
+  const [previewPages, setPreviewPages] = useState<string[]>([]);
+  const [renderingPdfPreview, setRenderingPdfPreview] = useState(false);
   const [removeScannerWatermark, setRemoveScannerWatermark] = useState<boolean>(true);
   const [watermarkStripHeight, setWatermarkStripHeight] = useState<number>(32);
 
@@ -207,6 +209,7 @@ export default function CoverPageStudio() {
       return;
     }
     try {
+      setRenderingPdfPreview(true);
       const buffer = await file.arrayBuffer();
       let pageCount = 1;
       try {
@@ -218,25 +221,52 @@ export default function CoverPageStudio() {
       setAttachedPdfFile(file);
       setAttachedPdfBytes(buffer);
       setAttachedPdfPageCount(pageCount);
-      if (attachedPdfUrl) {
-        URL.revokeObjectURL(attachedPdfUrl);
+
+      // Render actual high-res page images with pdfjs-dist
+      const renderedList: string[] = [];
+      try {
+        const pdfjsLib = await import("pdfjs-dist");
+        pdfjsLib.GlobalWorkerOptions.workerSrc = "/pdf.worker.min.mjs";
+        const loadingTask = pdfjsLib.getDocument({ data: new Uint8Array(buffer.slice(0)) });
+        const pdf = await loadingTask.promise;
+        const total = pdf.numPages;
+
+        for (let p = 1; p <= total; p++) {
+          const page = await pdf.getPage(p);
+          const unscaledViewport = page.getViewport({ scale: 1.0 });
+          // Scale to fit 794px A4 sheet with 1.4x sharpness
+          const renderScale = (794 / Math.max(10, unscaledViewport.width)) * 1.4;
+          const viewport = page.getViewport({ scale: renderScale });
+
+          const canvas = document.createElement("canvas");
+          canvas.width = viewport.width;
+          canvas.height = viewport.height;
+          const ctx = canvas.getContext("2d");
+          if (ctx) {
+            await page.render({ canvasContext: ctx as any, viewport } as any).promise;
+            renderedList.push(canvas.toDataURL("image/jpeg", 0.88));
+          }
+        }
+      } catch (renderErr) {
+        console.warn("Could not render page previews with pdfjs-dist:", renderErr);
       }
-      setAttachedPdfUrl(URL.createObjectURL(file));
+
+      setPreviewPages(renderedList);
       toast.success(`Attached "${file.name}" (${pageCount} pages)`);
     } catch (err) {
       console.error("PDF read error:", err);
       toast.error("Could not read PDF. It might be corrupted or protected.");
+    } finally {
+      setRenderingPdfPreview(false);
     }
   };
 
   const handleRemovePdf = () => {
-    if (attachedPdfUrl) {
-      URL.revokeObjectURL(attachedPdfUrl);
-    }
     setAttachedPdfFile(null);
     setAttachedPdfBytes(null);
     setAttachedPdfUrl(null);
     setAttachedPdfPageCount(0);
+    setPreviewPages([]);
     if (fileInputRef.current) {
       fileInputRef.current.value = "";
     }
@@ -2033,21 +2063,62 @@ export default function CoverPageStudio() {
                       </div>
                     </div>
 
-                    {/* Multi-Page Preview of the Attached Document */}
-                    {attachedPdfUrl && (
-                      <div className="attached-pdf-preview-wrapper">
-                        <div className="pdf-preview-sheet">
-                          <div className="pdf-preview-header">
-                            <span className="pdf-page-tag">
-                              Pages 2–{attachedPdfPageCount + 1}: {attachedPdfFile.name}
-                            </span>
-                          </div>
-                          <iframe
-                            src={`${attachedPdfUrl}#toolbar=0`}
-                            className="pdf-preview-iframe"
-                            title="Attached Assignment Preview"
-                          />
+                    {/* Loading State during PDF rendering */}
+                    {renderingPdfPreview && (
+                      <div className="w-[794px] min-h-[220px] rounded-xl border border-[var(--bd)] bg-[var(--card)] flex flex-col items-center justify-center gap-3 p-8 shadow-sm mt-4">
+                        <Loader2 className="w-8 h-8 animate-spin text-[var(--pri)]" />
+                        <div className="text-sm font-bold text-[var(--fg)]">
+                          Rendering attached assignment pages...
                         </div>
+                        <div className="text-xs text-[var(--mut)]">
+                          Generating live multi-page document view
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Multi-Page Stream of the Attached Document */}
+                    {!renderingPdfPreview && previewPages.length > 0 && (
+                      <div className="attached-pdf-pages-container">
+                        {previewPages.map((dataUrl, idx) => (
+                          <div
+                            key={idx}
+                            className="pdf-attached-page-sheet"
+                            data-page-number={idx + 2}
+                          >
+                            <div className="pdf-page-number-tag">
+                              Page {idx + 2}
+                            </div>
+                            <img
+                              src={dataUrl}
+                              alt={`Page ${idx + 2}`}
+                              className="w-full h-full object-contain"
+                            />
+                          </div>
+                        ))}
+                      </div>
+                    )}
+
+                    {/* Fallback Cards if canvas render is loading or unavailable */}
+                    {!renderingPdfPreview && previewPages.length === 0 && attachedPdfFile && (
+                      <div className="attached-pdf-pages-container">
+                        {Array.from({ length: attachedPdfPageCount || 1 }).map((_, idx) => (
+                          <div
+                            key={idx}
+                            className="pdf-attached-page-sheet flex flex-col items-center justify-center gap-3 p-8 text-center"
+                            data-page-number={idx + 2}
+                          >
+                            <div className="pdf-page-number-tag">
+                              Page {idx + 2}
+                            </div>
+                            <FileText className="w-16 h-16 text-red-500/80 mb-2" />
+                            <div className="text-base font-bold text-slate-800">
+                              Page {idx + 2} of {attachedPdfPageCount + 1}
+                            </div>
+                            <div className="text-xs text-slate-500 max-w-sm">
+                              {attachedPdfFile.name} • Attached and ready to merge with cover page upon download.
+                            </div>
+                          </div>
+                        ))}
                       </div>
                     )}
                   </div>
