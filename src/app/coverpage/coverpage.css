@@ -707,12 +707,16 @@
   border: 1px solid var(--bd);
   border-radius: 26px;
   background: var(--sub);
+  display: flex;
+  justify-content: center;
 }
 
 .cp-wr {
   width: 100%;
+  max-width: 440px;
   position: relative;
   overflow: hidden;
+  margin: 0 auto;
 }
 
 /* A4 Paper Sheet */
@@ -727,7 +731,7 @@
   color: #000000 !important;
   font-family: "Times New Roman", Times, "Liberation Serif", serif;
   box-shadow: 0 0 0 1px #ddd, 0 14px 28px -10px rgba(0, 0, 0, 0.2);
-  padding: 70px 72px 40px;
+  padding: 48px 56px 36px;
   box-sizing: border-box;
 }
 
@@ -736,62 +740,64 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  margin-bottom: 24px;
+  margin-bottom: 16px;
 }
 
 .doc-logo {
-  height: 108px;
+  height: 80px;
   width: auto;
+  max-width: 320px;
   object-fit: contain;
 }
 
 .doc-title {
   text-align: center;
   font-family: Calibri, "Segoe UI", Arial, sans-serif;
-  font-size: 28pt;
+  font-size: 24pt;
   font-weight: bold;
   letter-spacing: -0.02em;
   line-height: 1.15;
   color: #000000;
-  margin: 0 0 24px;
+  margin: 0 0 16px;
 }
 
 .rubric-table-wrapper {
-  margin: 0 0 24px;
+  margin: 0 0 16px;
   width: 100%;
 }
 
 .student-info-section {
-  margin-top: 24px;
+  margin-top: 16px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 8px;
   font-family: "Times New Roman", Times, serif;
-  font-size: 14pt;
+  font-size: 13pt;
   color: #000000;
 }
 
 .info-semester {
   display: flex;
   align-items: baseline;
-  gap: 12px;
-  margin-bottom: 6px;
+  gap: 10px;
+  margin-bottom: 4px;
 }
 
 .info-semester .info-label {
   font-weight: bold;
-  font-size: 16pt;
+  font-size: 14pt;
 }
 
 .info-semester .info-val {
   font-weight: bold;
-  font-size: 16pt;
+  font-size: 14pt;
 }
 
 .info-line {
   display: flex;
   align-items: baseline;
   gap: 8px;
+  font-size: 12.5pt;
 }
 
 .info-label {
@@ -807,6 +813,7 @@
   display: flex;
   gap: 24px;
   width: 100%;
+  font-size: 12.5pt;
 }
 
 .info-col-left {

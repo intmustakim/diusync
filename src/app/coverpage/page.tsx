@@ -261,7 +261,7 @@ export default function CoverPageStudio() {
   // UI State
   const [mobilePanel, setMobilePanel] = useState<"edit" | "preview">("edit");
   const [busyExport, setBusyExport] = useState<string | null>(null);
-  const [scale, setScale] = useState(1);
+  const [scale, setScale] = useState(0.55);
 
   // Fetch courses from Question Bank API
   useEffect(() => {
@@ -291,29 +291,47 @@ export default function CoverPageStudio() {
   // Compute responsive zoom scale for mobile/tablet preview (matching diu-sync-cover-page.html)
   useEffect(() => {
     function updateScale() {
-      if (containerRef.current) {
-        const availableWidth = containerRef.current.clientWidth;
-        if (availableWidth > 0) {
-          setScale(availableWidth / 794);
-        }
+      if (!containerRef.current) return;
+      const el = containerRef.current;
+      const pw = el.parentElement;
+      const w = el.clientWidth > 0 ? el.clientWidth : (pw && pw.clientWidth > 28 ? pw.clientWidth - 28 : 0);
+      if (w > 0) {
+        const sc = Math.min(1, Math.max(0.3, w / 794));
+        setScale(sc);
       }
     }
     updateScale();
+    let ro: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== "undefined") {
+      ro = new ResizeObserver(() => updateScale());
+      if (containerRef.current) ro.observe(containerRef.current);
+      if (containerRef.current?.parentElement) ro.observe(containerRef.current.parentElement);
+    }
     window.addEventListener("resize", updateScale);
-    return () => window.removeEventListener("resize", updateScale);
+    return () => {
+      window.removeEventListener("resize", updateScale);
+      ro?.disconnect();
+    };
   }, []);
 
   useEffect(() => {
     if (mobilePanel === "preview") {
-      const tm = setTimeout(() => {
-        if (containerRef.current) {
-          const availableWidth = containerRef.current.clientWidth;
-          if (availableWidth > 0) {
-            setScale(availableWidth / 794);
-          }
+      const update = () => {
+        if (!containerRef.current) return;
+        const el = containerRef.current;
+        const pw = el.parentElement;
+        const w = el.clientWidth > 0 ? el.clientWidth : (pw && pw.clientWidth > 28 ? pw.clientWidth - 28 : 0);
+        if (w > 0) {
+          setScale(Math.min(1, Math.max(0.3, w / 794)));
         }
-      }, 50);
-      return () => clearTimeout(tm);
+      };
+      update();
+      const tm = setTimeout(update, 30);
+      const tm2 = setTimeout(update, 120);
+      return () => {
+        clearTimeout(tm);
+        clearTimeout(tm2);
+      };
     }
   }, [mobilePanel]);
 
@@ -1479,19 +1497,18 @@ export default function CoverPageStudio() {
                           width: "100%",
                           borderCollapse: "collapse",
                           border: "1.5px solid #000000",
-                          tableLayout: "fixed",
                           fontFamily: "'Times New Roman', Times, serif",
                           backgroundColor: "#ffffff",
                         }}
                       >
                         <colgroup>
-                          <col style={{ width: "26.44%" }} />
-                          <col style={{ width: "5.89%" }} />
-                          <col style={{ width: "16.67%" }} />
-                          <col style={{ width: "15.09%" }} />
-                          <col style={{ width: "13.07%" }} />
-                          <col style={{ width: "12.64%" }} />
-                          <col style={{ width: "10.20%" }} />
+                          <col style={{ width: "27%" }} />
+                          <col style={{ width: "7%" }} />
+                          <col style={{ width: "13.2%" }} />
+                          <col style={{ width: "13.2%" }} />
+                          <col style={{ width: "13.2%" }} />
+                          <col style={{ width: "13.2%" }} />
+                          <col style={{ width: "13.2%" }} />
                         </colgroup>
                         <tbody>
                           {/* Row 0: Header */}
@@ -1502,10 +1519,10 @@ export default function CoverPageStudio() {
                               style={{
                                 border: "1px solid #000000",
                                 fontFamily: "Calibri, 'Segoe UI', Arial, sans-serif",
-                                fontSize: "13pt",
+                                fontSize: "11.5pt",
                                 fontWeight: "bold",
                                 textAlign: "center",
-                                padding: "5px 6px",
+                                padding: "4px 6px",
                               }}
                             >
                               {rubricHeader || "Only for the course Teacher"}
@@ -1519,10 +1536,11 @@ export default function CoverPageStudio() {
                               className="rubric-col-heading"
                               style={{
                                 border: "1px solid #000000",
-                                fontSize: "9.5pt",
+                                fontSize: "8.5pt",
                                 fontWeight: "bold",
                                 textAlign: "center",
-                                padding: "4px 2px",
+                                padding: "3px 2px",
+                                lineHeight: "1.15",
                               }}
                             >
                               Needs
@@ -1533,10 +1551,11 @@ export default function CoverPageStudio() {
                               className="rubric-col-heading"
                               style={{
                                 border: "1px solid #000000",
-                                fontSize: "9.5pt",
+                                fontSize: "8.5pt",
                                 fontWeight: "bold",
                                 textAlign: "center",
-                                padding: "4px 2px",
+                                padding: "3px 2px",
+                                lineHeight: "1.15",
                               }}
                             >
                               Developing
@@ -1545,10 +1564,11 @@ export default function CoverPageStudio() {
                               className="rubric-col-heading"
                               style={{
                                 border: "1px solid #000000",
-                                fontSize: "9.5pt",
+                                fontSize: "8.5pt",
                                 fontWeight: "bold",
                                 textAlign: "center",
-                                padding: "4px 2px",
+                                padding: "3px 2px",
+                                lineHeight: "1.15",
                               }}
                             >
                               Sufficient
@@ -1557,10 +1577,11 @@ export default function CoverPageStudio() {
                               className="rubric-col-heading"
                               style={{
                                 border: "1px solid #000000",
-                                fontSize: "9.5pt",
+                                fontSize: "8.5pt",
                                 fontWeight: "bold",
                                 textAlign: "center",
-                                padding: "4px 2px",
+                                padding: "3px 2px",
+                                lineHeight: "1.15",
                               }}
                             >
                               Above
@@ -1571,10 +1592,11 @@ export default function CoverPageStudio() {
                               className="rubric-col-heading"
                               style={{
                                 border: "1px solid #000000",
-                                fontSize: "9.5pt",
+                                fontSize: "8.5pt",
                                 fontWeight: "bold",
                                 textAlign: "center",
-                                padding: "4px 2px",
+                                padding: "3px 2px",
+                                lineHeight: "1.15",
                               }}
                             >
                               Total
@@ -1590,10 +1612,10 @@ export default function CoverPageStudio() {
                               className="rubric-subheading"
                               style={{
                                 border: "1px solid #000000",
-                                fontSize: "9.5pt",
+                                fontSize: "8.5pt",
                                 fontWeight: "bold",
                                 textAlign: "center",
-                                padding: "4px 2px",
+                                padding: "3px 4px",
                               }}
                             >
                               Allocate mark &amp; Percentage
@@ -1602,10 +1624,10 @@ export default function CoverPageStudio() {
                               className="rubric-subheading"
                               style={{
                                 border: "1px solid #000000",
-                                fontSize: "9.5pt",
+                                fontSize: "8.5pt",
                                 fontWeight: "bold",
                                 textAlign: "center",
-                                padding: "4px 2px",
+                                padding: "3px 2px",
                               }}
                             >
                               25%
@@ -1614,10 +1636,10 @@ export default function CoverPageStudio() {
                               className="rubric-subheading"
                               style={{
                                 border: "1px solid #000000",
-                                fontSize: "9.5pt",
+                                fontSize: "8.5pt",
                                 fontWeight: "bold",
                                 textAlign: "center",
-                                padding: "4px 2px",
+                                padding: "3px 2px",
                               }}
                             >
                               50%
@@ -1626,10 +1648,10 @@ export default function CoverPageStudio() {
                               className="rubric-subheading"
                               style={{
                                 border: "1px solid #000000",
-                                fontSize: "9.5pt",
+                                fontSize: "8.5pt",
                                 fontWeight: "bold",
                                 textAlign: "center",
-                                padding: "4px 2px",
+                                padding: "3px 2px",
                               }}
                             >
                               75%
@@ -1638,10 +1660,10 @@ export default function CoverPageStudio() {
                               className="rubric-subheading"
                               style={{
                                 border: "1px solid #000000",
-                                fontSize: "9.5pt",
+                                fontSize: "8.5pt",
                                 fontWeight: "bold",
                                 textAlign: "center",
-                                padding: "4px 2px",
+                                padding: "3px 2px",
                               }}
                             >
                               100%
@@ -1650,10 +1672,10 @@ export default function CoverPageStudio() {
                               className="rubric-subheading"
                               style={{
                                 border: "1px solid #000000",
-                                fontSize: "9.5pt",
+                                fontSize: "8.5pt",
                                 fontWeight: "bold",
                                 textAlign: "center",
-                                padding: "4px 2px",
+                                padding: "3px 2px",
                               }}
                             >
                               {rubricTotal}
@@ -1667,9 +1689,9 @@ export default function CoverPageStudio() {
                                 className="criteria-title"
                                 style={{
                                   border: "1px solid #000000",
-                                  fontSize: "10.5pt",
+                                  fontSize: "9pt",
                                   fontWeight: "bold",
-                                  padding: "4px 6px",
+                                  padding: "3px 6px",
                                 }}
                               >
                                 {crit.label}
@@ -1678,10 +1700,10 @@ export default function CoverPageStudio() {
                                 className="criteria-mark-max"
                                 style={{
                                   border: "1px solid #000000",
-                                  fontSize: "11pt",
+                                  fontSize: "9pt",
                                   fontWeight: "bold",
                                   textAlign: "center",
-                                  padding: "4px 2px",
+                                  padding: "3px 2px",
                                 }}
                               >
                                 {crit.maxMark}
@@ -1701,10 +1723,10 @@ export default function CoverPageStudio() {
                               className="total-obtained-title"
                               style={{
                                 border: "1px solid #000000",
-                                fontSize: "10.5pt",
+                                fontSize: "9pt",
                                 fontWeight: "bold",
                                 textAlign: "right",
-                                padding: "5px 8px",
+                                padding: "3px 8px",
                               }}
                             >
                               Total obtained mark
@@ -1718,10 +1740,10 @@ export default function CoverPageStudio() {
                               className="comments-title"
                               style={{
                                 border: "1px solid #000000",
-                                fontSize: "10.5pt",
+                                fontSize: "9pt",
                                 fontWeight: "bold",
                                 verticalAlign: "top",
-                                padding: "6px",
+                                padding: "3px 6px",
                               }}
                             >
                               Comments
@@ -1731,7 +1753,7 @@ export default function CoverPageStudio() {
                               className="comments-cell"
                               style={{
                                 border: "1px solid #000000",
-                                height: "75px",
+                                height: "45px",
                                 verticalAlign: "top",
                               }}
                             />
