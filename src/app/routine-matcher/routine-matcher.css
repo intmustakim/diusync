@@ -62,7 +62,8 @@
 .mx-d.td{border-color:var(--fg)}
 .mx-dh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;background:var(--sub)}
 .mx-dh b{font:800 20px "Bricolage Grotesque",Geist,sans-serif;letter-spacing:-.04em;display:flex;align-items:center;gap:10px}
-.mx-dh .tb{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;background:var(--pri);color:var(--onpri);font:800 10.5px Geist,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.mx-dh .mx-dh-today,
+.mx-dh .tb{position:static !important;display:inline-flex !important;align-items:center;height:22px;padding:0 9px;border-radius:999px;background:var(--pri);color:var(--onpri);font:800 10.5px Geist,sans-serif;letter-spacing:.08em;text-transform:uppercase;margin-left:6px;border:0 !important;bottom:auto !important;left:auto !important;right:auto !important;z-index:auto !important}
 .mx-dh span{font:600 13px "Geist Mono",ui-monospace,monospace;color:var(--mut)}
 .mx-sl{display:flex;flex-wrap:wrap;gap:8px;padding:16px 20px}
 .mx-s{display:inline-flex;align-items:center;gap:9px;height:46px;padding:0 15px;border:1px solid var(--bd);border-radius:14px;background:none;color:var(--fg);font:700 13.5px "Geist Mono",ui-monospace,monospace;cursor:pointer;transition:background .12s}
@@ -214,4 +215,12 @@ html.dark .mx-s.sel,
 html.dark .mx-dh,
 .dark .mx-dh {
   background: #1c1c1a;
+}
+
+html.dark .mx-dh .mx-dh-today,
+.dark .mx-dh .mx-dh-today,
+html.dark .mx-dh .tb,
+.dark .mx-dh .tb {
+  background: #ffffff !important;
+  color: #0e0e0d !important;
 }

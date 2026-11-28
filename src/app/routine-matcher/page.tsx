@@ -902,7 +902,7 @@ function RoutineMatcherContent() {
                         <b>
                           {dayName}
                           {dIdx === todayIndex && (
-                            <span className="tb">Today</span>
+                            <span className="mx-dh-today">Today</span>
                           )}
                         </b>
                         <span>
