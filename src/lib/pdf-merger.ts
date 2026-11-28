@@ -2,17 +2,19 @@ import { PDFDocument, rgb, StandardFonts } from "pdf-lib";
 
 export interface MergePdfOptions {
   coverPdfBytes: Uint8Array;
-  attachedPdfBytes: Uint8Array;
+  attachedPdfBytes?: Uint8Array;
+  attachedPdfBytesList?: Uint8Array[];
   watermarkText?: string;
 }
 
 /**
- * Merges a generated Cover Page (Page 1) with an attached student Assignment PDF (Pages 2..N)
+ * Merges a generated Cover Page (Page 1) with one or more attached student Assignment PDFs (Pages 2..N)
  * and stamps an elegant watermark: "Edited By DIUSync.com/coverpage" on the cover page footer.
  */
 export async function mergeCoverWithPdf({
   coverPdfBytes,
   attachedPdfBytes,
+  attachedPdfBytesList,
   watermarkText = "Edited By DIUSync.com/coverpage",
 }: MergePdfOptions): Promise<Uint8Array> {
   const mergedDoc = await PDFDocument.create();
@@ -22,15 +24,29 @@ export async function mergeCoverWithPdf({
   const [coverPage] = await mergedDoc.copyPages(coverDoc, [0]);
   mergedDoc.addPage(coverPage);
 
-  // 2. Load attached student assignment PDF & copy all pages
-  const userDoc = await PDFDocument.load(attachedPdfBytes);
-  const userPageIndices = userDoc.getPageIndices();
-  const copiedPages = await mergedDoc.copyPages(userDoc, userPageIndices);
-  for (const page of copiedPages) {
-    mergedDoc.addPage(page);
+  // 2. Prepare list of all attached documents
+  const bytesList: Uint8Array[] = [];
+  if (attachedPdfBytesList && attachedPdfBytesList.length > 0) {
+    bytesList.push(...attachedPdfBytesList);
+  } else if (attachedPdfBytes) {
+    bytesList.push(attachedPdfBytes);
   }
 
-  // 3. Add official discrete watermark on Cover Page (Page 1) and attached pages
+  // 3. Load all attached PDFs & copy all their pages in order
+  for (const pdfBytes of bytesList) {
+    try {
+      const userDoc = await PDFDocument.load(pdfBytes);
+      const userPageIndices = userDoc.getPageIndices();
+      const copiedPages = await mergedDoc.copyPages(userDoc, userPageIndices);
+      for (const page of copiedPages) {
+        mergedDoc.addPage(page);
+      }
+    } catch (err) {
+      console.warn("Could not merge an attached PDF document:", err);
+    }
+  }
+
+  // 4. Add official discrete watermark on Cover Page (Page 1) and attached pages
   if (watermarkText) {
     const helvetica = await mergedDoc.embedFont(StandardFonts.Helvetica);
     const pages = mergedDoc.getPages();

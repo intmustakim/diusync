@@ -53,6 +53,7 @@ import {
   getPdfPageCount,
   downloadPdfBytes,
 } from "@/lib/pdf-merger";
+import { AttachedPdfViewer } from "./components/AttachedPdfViewer";
 import "./coverpage.css";
 
 const REPORT_TYPES = [
@@ -95,12 +96,12 @@ function getTodayFormattedDate(): string {
 }
 
 interface AttachedPdfState {
+  id: string;
   file: File;
   name: string;
   sizeStr: string;
   pageCount: number;
   bytes: Uint8Array;
-  previewUrl: string;
 }
 
 export default function CoverPageStudio() {
@@ -117,9 +118,18 @@ export default function CoverPageStudio() {
   const [semester, setSemester] = useState(getCurrentSemester());
   const [customSemester, setCustomSemester] = useState("");
 
-  // Attached PDF for Live Merging
-  const [attachedPdf, setAttachedPdf] = useState<AttachedPdfState | null>(null);
+  // Attached PDFs for Live Merging & Preview
+  const [attachedPdfs, setAttachedPdfs] = useState<AttachedPdfState[]>([]);
+  const [activePreviewPdfId, setActivePreviewPdfId] = useState<string>("");
   const [previewMode, setPreviewMode] = useState<"cover" | "attached" | "merged">("cover");
+
+  const totalAttachedPages = useMemo(() => {
+    return attachedPdfs.reduce((sum, p) => sum + p.pageCount, 0);
+  }, [attachedPdfs]);
+
+  const activeAttachedPdf = useMemo(() => {
+    return attachedPdfs.find((p) => p.id === activePreviewPdfId) || attachedPdfs[0] || null;
+  }, [attachedPdfs, activePreviewPdfId]);
 
   // Department State
   const [selectedDeptKey, setSelectedDeptKey] = useState("swe");
@@ -188,40 +198,74 @@ export default function CoverPageStudio() {
     }
   };
 
-  const handleFileSelected = async (file: File) => {
-    if (file.type !== "application/pdf" && !file.name.toLowerCase().endsWith(".pdf")) {
-      toast.error("Please upload a valid PDF file");
+  const handleFilesSelected = async (files: FileList | File[]) => {
+    const fileArray = Array.from(files);
+    const pdfFiles = fileArray.filter(
+      (f) => f.type === "application/pdf" || f.name.toLowerCase().endsWith(".pdf")
+    );
+
+    if (pdfFiles.length === 0) {
+      toast.error("Please upload valid PDF files");
       return;
     }
+
+    const toastId = toast.loading(
+      `Processing ${pdfFiles.length} PDF file${pdfFiles.length > 1 ? "s" : ""}...`
+    );
+
     try {
-      const arrayBuffer = await file.arrayBuffer();
-      const bytes = new Uint8Array(arrayBuffer);
-      const pageCount = await getPdfPageCount(bytes);
-      const sizeStr =
-        file.size / 1024 < 1000
-          ? `${(file.size / 1024).toFixed(1)} KB`
-          : `${(file.size / (1024 * 1024)).toFixed(1)} MB`;
+      const newItems: AttachedPdfState[] = [];
+      for (const file of pdfFiles) {
+        const arrayBuffer = await file.arrayBuffer();
+        const bytes = new Uint8Array(arrayBuffer);
+        const pageCount = await getPdfPageCount(bytes);
+        const sizeStr =
+          file.size / 1024 < 1000
+            ? `${(file.size / 1024).toFixed(1)} KB`
+            : `${(file.size / (1024 * 1024)).toFixed(1)} MB`;
 
-      if (attachedPdf?.previewUrl) {
-        URL.revokeObjectURL(attachedPdf.previewUrl);
+        newItems.push({
+          id: `pdf-${Date.now()}-${Math.random().toString(36).substring(2, 9)}`,
+          file,
+          name: file.name,
+          sizeStr,
+          pageCount,
+          bytes,
+        });
       }
-      const blob = new Blob([bytes as any], { type: "application/pdf" });
-      const previewUrl = URL.createObjectURL(blob);
 
-      setAttachedPdf({
-        file,
-        name: file.name,
-        sizeStr,
-        pageCount,
-        bytes,
-        previewUrl,
-      });
-      setPreviewMode("merged");
-      toast.success(`Attached "${file.name}" (${pageCount} pages). Ready to merge!`);
+      setAttachedPdfs((prev) => [...prev, ...newItems]);
+      if (newItems.length > 0) {
+        setActivePreviewPdfId(newItems[0].id);
+        setPreviewMode("attached");
+      }
+
+      const addedPages = newItems.reduce((acc, it) => acc + it.pageCount, 0);
+      toast.success(
+        `Attached ${newItems.length} PDF${newItems.length > 1 ? "s" : ""} (${addedPages} pages). Ready to preview & merge!`,
+        { id: toastId }
+      );
     } catch (err) {
-      console.error("Error reading PDF:", err);
-      toast.error("Could not parse this PDF file. Make sure it is not corrupted or password protected.");
+      console.error("Error reading PDF files:", err);
+      toast.error(
+        "Could not parse PDF files. Make sure they are not corrupted or password protected.",
+        { id: toastId }
+      );
     }
+  };
+
+  const handleRemovePdf = (id: string) => {
+    setAttachedPdfs((prev) => {
+      const next = prev.filter((p) => p.id !== id);
+      if (next.length === 0) {
+        setPreviewMode("cover");
+        setActivePreviewPdfId("");
+      } else if (activePreviewPdfId === id) {
+        setActivePreviewPdfId(next[0].id);
+      }
+      return next;
+    });
+    toast("Attached PDF removed");
   };
 
   const handleUpdateCriterion = (idx: number, field: "label" | "maxMark", val: string | number) => {
@@ -566,24 +610,25 @@ export default function CoverPageStudio() {
   };
 
   const handleExportMergedPdf = async () => {
-    if (!paperRef.current || !attachedPdf) return;
+    if (!paperRef.current || attachedPdfs.length === 0) return;
     setBusyExport("merged");
     try {
-      toast.loading("Generating cover page and merging attached PDF...", { id: "merge-pdf" });
+      toast.loading("Generating cover page and merging attached PDFs...", { id: "merge-pdf" });
       const coverPdfBytes = await generateCoverPdfBytes(paperRef.current);
       const mergedBytes = await mergeCoverWithPdf({
         coverPdfBytes,
-        attachedPdfBytes: attachedPdf.bytes,
+        attachedPdfBytesList: attachedPdfs.map((p) => p.bytes),
         watermarkText: "Edited By DIUSync.com/coverpage",
       });
       const cleanName = (courseCode || reportTitle).replace(/[^a-zA-Z0-9_-]/g, "_");
       downloadPdfBytes(mergedBytes, `${cleanName}_Merged_Assignment.pdf`);
-      toast.success("Merged PDF downloaded! Added watermark: Edited By DIUSync.com/coverpage", {
-        id: "merge-pdf",
-      });
+      toast.success(
+        `Merged ${attachedPdfs.length} PDF${attachedPdfs.length > 1 ? "s" : ""} (${totalAttachedPages + 1} pages total)! Added watermark: Edited By DIUSync.com/coverpage`,
+        { id: "merge-pdf" }
+      );
     } catch (err) {
       console.error("Error merging PDF:", err);
-      toast.error("Failed to merge PDF. Please check the file and try again.", { id: "merge-pdf" });
+      toast.error("Failed to merge PDF. Please check the files and try again.", { id: "merge-pdf" });
     } finally {
       setBusyExport(null);
     }
@@ -622,10 +667,8 @@ export default function CoverPageStudio() {
       setIsGroupAssignment(false);
       setSubmissionDate(getTodayFormattedDate());
       setIncludeRubric(true);
-      if (attachedPdf?.previewUrl) {
-        URL.revokeObjectURL(attachedPdf.previewUrl);
-      }
-      setAttachedPdf(null);
+      setAttachedPdfs([]);
+      setActivePreviewPdfId("");
       setPreviewMode("cover");
       toast("Form reset to default");
     }
@@ -659,25 +702,25 @@ export default function CoverPageStudio() {
               <RotateCcw className="i" />
               Clear
             </button>
-            {attachedPdf && (
+            {attachedPdfs.length > 0 && (
               <button
                 type="button"
                 className="cp-b p"
                 onClick={handleExportMergedPdf}
                 disabled={busyExport !== null}
-                title={`Download Merged PDF (${attachedPdf.pageCount + 1} Pages)`}
+                title={`Download Merged PDF (${totalAttachedPages + 1} Pages)`}
               >
                 {busyExport === "merged" ? (
                   <Loader2 className="i animate-spin" />
                 ) : (
                   <Layers className="i" />
                 )}
-                Merged PDF ({attachedPdf.pageCount + 1}p)
+                Merged PDF ({totalAttachedPages + 1}p)
               </button>
             )}
             <button
               type="button"
-              className={`cp-b ${attachedPdf ? "" : "p"}`}
+              className={`cp-b ${attachedPdfs.length > 0 ? "" : "p"}`}
               id="wd0"
               onClick={handleExportWord}
               disabled={busyExport !== null}
@@ -817,23 +860,25 @@ export default function CoverPageStudio() {
                 <span className="cp-bd r">Live PDF merger</span>
               </div>
               <p className="cp-hn">
-                Attach your completed assignment or lab report PDF to merge it behind this cover page.
+                Attach your completed assignment, lab report, or multiple PDF files to merge them behind this cover page.
               </p>
 
               <input
                 ref={fileInputRef}
                 type="file"
                 id="fi"
+                multiple
                 accept="application/pdf,.pdf"
                 hidden
                 onChange={(e) => {
-                  if (e.target.files?.[0]) {
-                    handleFileSelected(e.target.files[0]);
+                  if (e.target.files && e.target.files.length > 0) {
+                    handleFilesSelected(e.target.files);
+                    e.target.value = "";
                   }
                 }}
               />
 
-              {!attachedPdf ? (
+              {attachedPdfs.length === 0 ? (
                 <div
                   className="cp-dz"
                   id="dz"
@@ -843,55 +888,79 @@ export default function CoverPageStudio() {
                   onDragOver={(e) => e.preventDefault()}
                   onDrop={(e) => {
                     e.preventDefault();
-                    if (e.dataTransfer.files?.[0]) {
-                      handleFileSelected(e.dataTransfer.files[0]);
+                    if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+                      handleFilesSelected(e.dataTransfer.files);
                     }
                   }}
                 >
                   <span className="ic">
                     <UploadCloud className="i" />
                   </span>
-                  <b>Click or drag a PDF here</b>
-                  <small>Supports assignment and lab write-ups (up to 50 MB)</small>
+                  <b>Click or drag PDF(s) here</b>
+                  <small>Supports multiple PDF files (assignment, report, appendices)</small>
                 </div>
               ) : (
-                <div className="cp-fc" id="fc">
-                  <FileText className="i" />
-                  <span id="fn">
-                    {attachedPdf.name} · {attachedPdf.sizeStr} ({attachedPdf.pageCount}p)
-                  </span>
+                <div className="flex flex-col gap-2.5">
+                  {attachedPdfs.map((pdf, idx) => {
+                    const isActive = activePreviewPdfId === pdf.id || (!activePreviewPdfId && idx === 0);
+                    return (
+                      <div
+                        key={pdf.id}
+                        className={`flex items-center gap-2 p-2.5 rounded-xl border transition-all ${
+                          isActive && previewMode === "attached"
+                            ? "bg-emerald-500/10 border-emerald-500/40 text-emerald-500 shadow-xs"
+                            : "bg-[var(--card)] border-[var(--bd)] text-[var(--fg)] hover:border-[var(--mut)]"
+                        }`}
+                      >
+                        <div className="w-8 h-8 rounded-lg bg-red-500/10 flex items-center justify-center shrink-0">
+                          <FileText className="w-4 h-4 text-red-500" />
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <div className="text-xs font-bold truncate text-[var(--fg)]" title={pdf.name}>
+                            {pdf.name}
+                          </div>
+                          <div className="text-[11px] text-[var(--mut)]">
+                            {pdf.sizeStr} · {pdf.pageCount} {pdf.pageCount === 1 ? "page" : "pages"}
+                          </div>
+                        </div>
+
+                        <button
+                          type="button"
+                          className={`h-8 px-2.5 text-xs font-semibold rounded-lg flex items-center gap-1.5 transition-all cursor-pointer border ${
+                            isActive && previewMode === "attached"
+                              ? "bg-emerald-500 text-white border-emerald-500 shadow-xs"
+                              : "bg-[var(--sub)] hover:bg-[var(--card)] border-[var(--bd)] text-[var(--fg)]"
+                          }`}
+                          onClick={() => {
+                            setActivePreviewPdfId(pdf.id);
+                            setPreviewMode("attached");
+                            if (mobilePanel === "edit") setMobilePanel("preview");
+                          }}
+                          title={`Preview ${pdf.name}`}
+                        >
+                          <Eye className="w-3.5 h-3.5" />
+                          Preview
+                        </button>
+
+                        <button
+                          type="button"
+                          className="w-8 h-8 rounded-lg flex items-center justify-center text-[var(--mut)] hover:text-red-500 hover:bg-red-500/10 transition-all cursor-pointer"
+                          aria-label={`Remove ${pdf.name}`}
+                          onClick={() => handleRemovePdf(pdf.id)}
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      </div>
+                    );
+                  })}
+
                   <button
                     type="button"
-                    className="cp-b"
-                    style={{
-                      height: "34px",
-                      padding: "0 10px",
-                      fontSize: "12px",
-                      borderRadius: "10px",
-                      marginLeft: "auto",
-                      marginRight: "6px",
-                    }}
-                    onClick={() => {
-                      setPreviewMode("attached");
-                      if (mobilePanel === "edit") setMobilePanel("preview");
-                    }}
-                    title="Live preview attached PDF"
+                    className="w-full py-2.5 px-3 border border-dashed border-[var(--bd)] hover:border-emerald-500/60 rounded-xl text-xs font-semibold text-[var(--mut)] hover:text-[var(--fg)] bg-[var(--card)]/50 hover:bg-[var(--card)] flex items-center justify-center gap-2 transition-all cursor-pointer"
+                    onClick={() => fileInputRef.current?.click()}
                   >
-                    <Eye className="i" style={{ width: 14, height: 14 }} />
-                    Preview
-                  </button>
-                  <button
-                    type="button"
-                    id="fx"
-                    aria-label="Remove file"
-                    onClick={() => {
-                      if (attachedPdf.previewUrl) URL.revokeObjectURL(attachedPdf.previewUrl);
-                      setAttachedPdf(null);
-                      setPreviewMode("cover");
-                      toast("Attached PDF removed");
-                    }}
-                  >
-                    <Trash2 className="i" />
+                    <Plus className="w-4 h-4 text-emerald-500" />
+                    <span>Attach another PDF...</span>
                   </button>
                 </div>
               )}
@@ -1400,20 +1469,20 @@ export default function CoverPageStudio() {
                 Live preview (A4)
               </span>
 
-              {attachedPdf && (
+              {attachedPdfs.length > 0 && (
                 <button
                   type="button"
                   onClick={handleExportMergedPdf}
                   disabled={busyExport !== null}
                   className="cp-b p"
-                  title={`Download Merged PDF (${attachedPdf.pageCount + 1} Pages)`}
+                  title={`Download Merged PDF (${totalAttachedPages + 1} Pages)`}
                 >
                   {busyExport === "merged" ? (
                     <Loader2 className="i animate-spin" />
                   ) : (
                     <Layers className="i" />
                   )}
-                  Merged PDF ({attachedPdf.pageCount + 1}p)
+                  Merged PDF ({totalAttachedPages + 1}p)
                 </button>
               )}
 
@@ -1421,7 +1490,7 @@ export default function CoverPageStudio() {
                 type="button"
                 onClick={handleExportWord}
                 disabled={busyExport !== null}
-                className={`cp-b ${attachedPdf ? "" : "p"}`}
+                className={`cp-b ${attachedPdfs.length > 0 ? "" : "p"}`}
                 id="wd"
                 title="Download Microsoft Word (.docx)"
               >
@@ -1478,7 +1547,7 @@ export default function CoverPageStudio() {
             </div>
 
             {/* View Switcher if Attached PDF is present */}
-            {attachedPdf && (
+            {attachedPdfs.length > 0 && (
               <div className="flex gap-2 p-1.5 my-3 bg-[var(--sub)] rounded-2xl border border-[var(--bd)]">
                 <button
                   type="button"
@@ -1502,38 +1571,30 @@ export default function CoverPageStudio() {
                   onClick={() => setPreviewMode("attached")}
                 >
                   <FileCheck2 style={{ width: 15, height: 15 }} />
-                  Attached Document ({attachedPdf.pageCount}p)
+                  Attached Document{attachedPdfs.length > 1 ? `s (${attachedPdfs.length})` : ""} ({totalAttachedPages}p)
                 </button>
               </div>
             )}
 
             {/* Paper Sheet Viewport with Scaling & Attached PDF live viewer */}
             <div className="cp-pw">
-              {attachedPdf && previewMode === "attached" && (
-                <div className="w-full flex flex-col gap-3" style={{ maxWidth: "600px" }}>
-                  <div className="flex items-center justify-between px-3.5 py-2.5 bg-[var(--card)] rounded-xl border border-[var(--bd)] text-xs text-[var(--mut)] font-semibold">
-                    <span className="truncate max-w-[260px] font-bold text-[var(--fg)] flex items-center gap-2">
-                      <FileText style={{ width: 15, height: 15 }} />
-                      {attachedPdf.name}
-                    </span>
-                    <span className="cp-bd">{attachedPdf.pageCount} Pages · {attachedPdf.sizeStr}</span>
-                  </div>
-                  <div
-                    className="w-full rounded-2xl overflow-hidden border border-[var(--bd)] bg-neutral-900 shadow-xl"
-                    style={{ height: `${Math.max(540, 1123 * scale)}px` }}
-                  >
-                    <object
-                      data={`${attachedPdf.previewUrl}#toolbar=0`}
-                      type="application/pdf"
-                      className="w-full h-full border-0"
-                    >
-                      <iframe
-                        src={`${attachedPdf.previewUrl}#toolbar=0`}
-                        title="Attached Assignment PDF"
-                        className="w-full h-full border-0"
-                      />
-                    </object>
-                  </div>
+              {attachedPdfs.length > 0 && previewMode === "attached" && (
+                <div className="w-full flex flex-col items-center" style={{ maxWidth: "660px" }}>
+                  <AttachedPdfViewer
+                    items={attachedPdfs.map((p) => ({
+                      id: p.id,
+                      name: p.name,
+                      sizeStr: p.sizeStr,
+                      pageCount: p.pageCount,
+                      bytes: p.bytes,
+                    }))}
+                    activeId={activePreviewPdfId || attachedPdfs[0]?.id}
+                    onSelectId={(id) => setActivePreviewPdfId(id)}
+                    onAddMore={() => fileInputRef.current?.click()}
+                    onRemoveItem={handleRemovePdf}
+                    onDownloadMerged={handleExportMergedPdf}
+                    isMerging={busyExport === "merged"}
+                  />
                 </div>
               )}
 
@@ -1543,9 +1604,9 @@ export default function CoverPageStudio() {
                 id="wr"
                 style={{
                   height: `${1123 * scale}px`,
-                  position: attachedPdf && previewMode === "attached" ? "absolute" : "relative",
-                  opacity: attachedPdf && previewMode === "attached" ? 0 : 1,
-                  pointerEvents: attachedPdf && previewMode === "attached" ? "none" : "auto",
+                  position: attachedPdfs.length > 0 && previewMode === "attached" ? "absolute" : "relative",
+                  opacity: attachedPdfs.length > 0 && previewMode === "attached" ? 0 : 1,
+                  pointerEvents: attachedPdfs.length > 0 && previewMode === "attached" ? "none" : "auto",
                 }}
               >
                 {/* 1. Cover Page Sheet */}
