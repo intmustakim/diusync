@@ -734,6 +734,104 @@
   padding: 0;
   margin: 0;
   box-sizing: border-box;
+  overflow: hidden;
+  --u: 1.613821138211382px;
+}
+
+/* Theory Assignment Report exact styles from theory-assignment-report.html */
+.cp-pp .logo {
+  position: absolute;
+  left: calc(160 * var(--u));
+  top: calc(50 * var(--u));
+  width: calc(172 * var(--u));
+  height: calc(54 * var(--u));
+  display: block;
+}
+
+.cp-pp h1.cp-doc-title {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(111 * var(--u));
+  text-align: center;
+  font-weight: 400;
+  font-size: calc(22.5 * var(--u));
+  line-height: calc(28 * var(--u));
+  margin: 0;
+  padding: 0;
+  color: #000000;
+  font-family: "Times New Roman", Times, "Liberation Serif", serif;
+}
+
+.cp-pp table.cp-rubric-table {
+  position: absolute;
+  left: calc(48 * var(--u));
+  top: calc(147 * var(--u));
+  width: calc(421 * var(--u));
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-weight: 700;
+  font-size: calc(8.4 * var(--u));
+  line-height: calc(10 * var(--u));
+  font-family: "Times New Roman", Times, "Liberation Serif", serif;
+  color: #000000;
+  background-color: #ffffff;
+}
+
+.cp-pp table.cp-rubric-table td {
+  border: calc(1 * var(--u)) solid #000000;
+  padding: 0 calc(3 * var(--u));
+  vertical-align: middle;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.cp-pp table.cp-rubric-table .c {
+  text-align: center;
+}
+
+.cp-pp table.cp-rubric-table .r {
+  text-align: right;
+  padding-right: calc(3 * var(--u));
+}
+
+.cp-pp table.cp-rubric-table .l {
+  text-align: left;
+}
+
+.cp-pp table.cp-rubric-table .hd td {
+  vertical-align: top;
+  padding-top: calc(5 * var(--u));
+}
+
+.cp-pp table.cp-rubric-table .hd .t {
+  font-size: calc(8.8 * var(--u));
+}
+
+.cp-pp table.cp-rubric-table .s {
+  font-size: calc(15 * var(--u));
+}
+
+.cp-pp .ln {
+  position: absolute;
+  font-weight: 700;
+  font-size: calc(11.2 * var(--u));
+  line-height: calc(14 * var(--u));
+  white-space: nowrap;
+  font-family: "Times New Roman", Times, "Liberation Serif", serif;
+  color: #000000;
+}
+
+.cp-pp .sem {
+  position: absolute;
+  left: calc(57 * var(--u));
+  top: calc(404 * var(--u));
+  font-weight: 700;
+  font-size: calc(14.2 * var(--u));
+  line-height: calc(16 * var(--u));
+  white-space: nowrap;
+  font-family: "Times New Roman", Times, "Liberation Serif", serif;
+  color: #000000;
 }
 
 /* Document elements on Paper */
