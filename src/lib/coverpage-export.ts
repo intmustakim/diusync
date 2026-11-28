@@ -892,7 +892,7 @@ function createUnscaledClone(element: HTMLElement): HTMLElement {
   const clone = element.cloneNode(true) as HTMLElement;
   clone.id = "pp-unscaled-export-clone";
   clone.style.position = "fixed";
-  clone.style.left = "-9999px";
+  clone.style.left = "0";
   clone.style.top = "0";
   clone.style.width = "794px";
   clone.style.height = "1123px";
@@ -903,6 +903,7 @@ function createUnscaledClone(element: HTMLElement): HTMLElement {
   clone.style.margin = "0";
   clone.style.background = "#ffffff";
   clone.style.zIndex = "-9999";
+  clone.style.pointerEvents = "none";
   document.body.appendChild(clone);
   return clone;
 }

@@ -862,6 +862,26 @@ export default function CoverPageStudio() {
                   </span>
                   <button
                     type="button"
+                    className="cp-b"
+                    style={{
+                      height: "34px",
+                      padding: "0 10px",
+                      fontSize: "12px",
+                      borderRadius: "10px",
+                      marginLeft: "auto",
+                      marginRight: "6px",
+                    }}
+                    onClick={() => {
+                      setPreviewMode("attached");
+                      if (mobilePanel === "edit") setMobilePanel("preview");
+                    }}
+                    title="Live preview attached PDF"
+                  >
+                    <Eye className="i" style={{ width: 14, height: 14 }} />
+                    Preview
+                  </button>
+                  <button
+                    type="button"
                     id="fx"
                     aria-label="Remove file"
                     onClick={() => {
@@ -1457,13 +1477,74 @@ export default function CoverPageStudio() {
               </button>
             </div>
 
-            {/* Paper Sheet Viewport with Scaling */}
+            {/* View Switcher if Attached PDF is present */}
+            {attachedPdf && (
+              <div className="flex gap-2 p-1.5 my-3 bg-[var(--sub)] rounded-2xl border border-[var(--bd)]">
+                <button
+                  type="button"
+                  className={`flex-1 py-2 px-3 text-xs font-bold rounded-xl transition-all flex items-center justify-center gap-2 ${
+                    previewMode === "cover"
+                      ? "bg-[var(--pri)] text-[var(--onpri)] shadow-sm"
+                      : "text-[var(--mut)] hover:text-[var(--fg)]"
+                  }`}
+                  onClick={() => setPreviewMode("cover")}
+                >
+                  <FileText style={{ width: 15, height: 15 }} />
+                  Cover Page (Page 1)
+                </button>
+                <button
+                  type="button"
+                  className={`flex-1 py-2 px-3 text-xs font-bold rounded-xl transition-all flex items-center justify-center gap-2 ${
+                    previewMode === "attached"
+                      ? "bg-[var(--pri)] text-[var(--onpri)] shadow-sm"
+                      : "text-[var(--mut)] hover:text-[var(--fg)]"
+                  }`}
+                  onClick={() => setPreviewMode("attached")}
+                >
+                  <FileCheck2 style={{ width: 15, height: 15 }} />
+                  Attached Document ({attachedPdf.pageCount}p)
+                </button>
+              </div>
+            )}
+
+            {/* Paper Sheet Viewport with Scaling & Attached PDF live viewer */}
             <div className="cp-pw">
+              {attachedPdf && previewMode === "attached" && (
+                <div className="w-full flex flex-col gap-3" style={{ maxWidth: "600px" }}>
+                  <div className="flex items-center justify-between px-3.5 py-2.5 bg-[var(--card)] rounded-xl border border-[var(--bd)] text-xs text-[var(--mut)] font-semibold">
+                    <span className="truncate max-w-[260px] font-bold text-[var(--fg)] flex items-center gap-2">
+                      <FileText style={{ width: 15, height: 15 }} />
+                      {attachedPdf.name}
+                    </span>
+                    <span className="cp-bd">{attachedPdf.pageCount} Pages · {attachedPdf.sizeStr}</span>
+                  </div>
+                  <div
+                    className="w-full rounded-2xl overflow-hidden border border-[var(--bd)] bg-neutral-900 shadow-xl"
+                    style={{ height: `${Math.max(540, 1123 * scale)}px` }}
+                  >
+                    <object
+                      data={`${attachedPdf.previewUrl}#toolbar=0`}
+                      type="application/pdf"
+                      className="w-full h-full border-0"
+                    >
+                      <iframe
+                        src={`${attachedPdf.previewUrl}#toolbar=0`}
+                        title="Attached Assignment PDF"
+                        className="w-full h-full border-0"
+                      />
+                    </object>
+                  </div>
+                </div>
+              )}
+
               <div
                 ref={containerRef}
                 className="cp-wr"
                 id="wr"
-                style={{ height: `${1123 * scale}px` }}
+                style={{
+                  height: `${1123 * scale}px`,
+                  display: attachedPdf && previewMode === "attached" ? "none" : "block",
+                }}
               >
                 {/* 1. Cover Page Sheet */}
                 <article
@@ -1477,7 +1558,7 @@ export default function CoverPageStudio() {
                 >
                   <div
                     style={{
-                      padding: "50px 49px 40px",
+                      padding: "50px 48px 40px",
                       height: "100%",
                       position: "relative",
                       boxSizing: "border-box",
@@ -1499,7 +1580,7 @@ export default function CoverPageStudio() {
                     <div
                       style={{
                         textAlign: "center",
-                        fontSize: "27pt",
+                        fontSize: "36px",
                         fontWeight: 400,
                         fontFamily: "Calibri, Arial, sans-serif",
                         color: "#000000",
@@ -1510,29 +1591,19 @@ export default function CoverPageStudio() {
                       {reportTitle || "Theory Assignment Report"}
                     </div>
 
-                    {/* Rubric & Marking Table (Exact 10440 dxa / 7.25in docx Replica) */}
+                    {/* Rubric & Marking Table (Robust, flawless PDF & Web replica) */}
                     {includeRubric && (
                       <table
                         style={{
                           width: "100%",
-                          tableLayout: "fixed",
                           borderCollapse: "collapse",
                           fontFamily: "'Times New Roman', Times, serif",
                           color: "#000000",
                           backgroundColor: "#ffffff",
                         }}
                       >
-                        <colgroup>
-                          <col style={{ width: "26.44%" }} />
-                          <col style={{ width: "5.89%" }} />
-                          <col style={{ width: "16.67%" }} />
-                          <col style={{ width: "15.09%" }} />
-                          <col style={{ width: "13.07%" }} />
-                          <col style={{ width: "12.64%" }} />
-                          <col style={{ width: "10.20%" }} />
-                        </colgroup>
                         <tbody>
-                          {/* Row 0: Header Banner (13pt Calibri Bold) */}
+                          {/* Row 0: Header Banner (17px / 13pt Calibri Bold) */}
                           <tr>
                             <td
                               colSpan={7}
@@ -1540,26 +1611,29 @@ export default function CoverPageStudio() {
                                 border: "1px solid #000000",
                                 textAlign: "center",
                                 fontWeight: 700,
-                                fontSize: "13pt",
+                                fontSize: "17px",
                                 fontFamily: "Calibri, Arial, sans-serif",
-                                padding: "4px 6px",
+                                padding: "5px 6px",
                               }}
                             >
                               {rubricHeader || "Only for the course Teacher"}
                             </td>
                           </tr>
 
-                          {/* Row 1: Headings (11.5pt Times New Roman Bold) */}
+                          {/* Row 1: Headings (14px Times New Roman Bold) */}
                           <tr>
-                            <td colSpan={2} style={{ border: "1px solid #000000", padding: "2px" }} />
+                            <td colSpan={2} style={{ width: "32.33%", border: "1px solid #000000", padding: "4px" }}>
+                              &nbsp;
+                            </td>
                             <td
                               style={{
+                                width: "16.67%",
                                 border: "1px solid #000000",
                                 textAlign: "center",
                                 fontWeight: 700,
-                                padding: "3px 2px",
-                                lineHeight: "1.1",
-                                fontSize: "11.5pt",
+                                padding: "4px 2px",
+                                lineHeight: "1.2",
+                                fontSize: "14px",
                               }}
                             >
                               Needs
@@ -1568,36 +1642,39 @@ export default function CoverPageStudio() {
                             </td>
                             <td
                               style={{
+                                width: "15.09%",
                                 border: "1px solid #000000",
                                 textAlign: "center",
                                 fontWeight: 700,
-                                padding: "3px 2px",
-                                lineHeight: "1.1",
-                                fontSize: "11.5pt",
+                                padding: "4px 2px",
+                                lineHeight: "1.2",
+                                fontSize: "14px",
                               }}
                             >
                               Developing
                             </td>
                             <td
                               style={{
+                                width: "13.07%",
                                 border: "1px solid #000000",
                                 textAlign: "center",
                                 fontWeight: 700,
-                                padding: "3px 2px",
-                                lineHeight: "1.1",
-                                fontSize: "11.5pt",
+                                padding: "4px 2px",
+                                lineHeight: "1.2",
+                                fontSize: "14px",
                               }}
                             >
                               Sufficient
                             </td>
                             <td
                               style={{
+                                width: "12.64%",
                                 border: "1px solid #000000",
                                 textAlign: "center",
                                 fontWeight: 700,
-                                padding: "3px 2px",
-                                lineHeight: "1.1",
-                                fontSize: "11.5pt",
+                                padding: "4px 2px",
+                                lineHeight: "1.2",
+                                fontSize: "14px",
                               }}
                             >
                               Above
@@ -1606,12 +1683,13 @@ export default function CoverPageStudio() {
                             </td>
                             <td
                               style={{
+                                width: "10.20%",
                                 border: "1px solid #000000",
                                 textAlign: "center",
                                 fontWeight: 700,
-                                padding: "3px 2px",
-                                lineHeight: "1.1",
-                                fontSize: "11.5pt",
+                                padding: "4px 2px",
+                                lineHeight: "1.2",
+                                fontSize: "14px",
                               }}
                             >
                               Total
@@ -1620,17 +1698,17 @@ export default function CoverPageStudio() {
                             </td>
                           </tr>
 
-                          {/* Row 2: Percentages (11.5pt Times New Roman Bold) */}
+                          {/* Row 2: Percentages (14px Times New Roman Bold) */}
                           <tr>
                             <td
                               colSpan={2}
                               style={{
                                 border: "1px solid #000000",
                                 fontWeight: 700,
-                                padding: "3px 4px",
+                                padding: "4px 6px",
                                 textAlign: "center",
-                                fontSize: "11.5pt",
-                                lineHeight: "1.1",
+                                fontSize: "14px",
+                                lineHeight: "1.2",
                               }}
                             >
                               Allocate mark &amp; Percentage
@@ -1640,8 +1718,8 @@ export default function CoverPageStudio() {
                                 border: "1px solid #000000",
                                 textAlign: "center",
                                 fontWeight: 700,
-                                fontSize: "11.5pt",
-                                padding: "3px 2px",
+                                fontSize: "14px",
+                                padding: "4px 2px",
                               }}
                             >
                               25%
@@ -1651,8 +1729,8 @@ export default function CoverPageStudio() {
                                 border: "1px solid #000000",
                                 textAlign: "center",
                                 fontWeight: 700,
-                                fontSize: "11.5pt",
-                                padding: "3px 2px",
+                                fontSize: "14px",
+                                padding: "4px 2px",
                               }}
                             >
                               50%
@@ -1662,8 +1740,8 @@ export default function CoverPageStudio() {
                                 border: "1px solid #000000",
                                 textAlign: "center",
                                 fontWeight: 700,
-                                fontSize: "11.5pt",
-                                padding: "3px 2px",
+                                fontSize: "14px",
+                                padding: "4px 2px",
                               }}
                             >
                               75%
@@ -1673,8 +1751,8 @@ export default function CoverPageStudio() {
                                 border: "1px solid #000000",
                                 textAlign: "center",
                                 fontWeight: 700,
-                                fontSize: "11.5pt",
-                                padding: "3px 2px",
+                                fontSize: "14px",
+                                padding: "4px 2px",
                               }}
                             >
                               100%
@@ -1684,35 +1762,37 @@ export default function CoverPageStudio() {
                                 border: "1px solid #000000",
                                 textAlign: "center",
                                 fontWeight: 700,
-                                fontSize: "11.5pt",
-                                padding: "3px 2px",
+                                fontSize: "14px",
+                                padding: "4px 2px",
                               }}
                             >
                               {rubricTotal}
                             </td>
                           </tr>
 
-                          {/* Criteria Rows (11.5pt Times New Roman Bold) */}
+                          {/* Criteria Rows (14px Times New Roman Bold) */}
                           {rubricCriteria.map((crit, idx) => (
-                            <tr key={crit.id || idx} style={{ height: "26px" }}>
+                            <tr key={crit.id || idx} style={{ height: "28px" }}>
                               <td
                                 style={{
+                                  width: "26.44%",
                                   border: "1px solid #000000",
                                   fontWeight: 700,
-                                  padding: "3px 6px",
-                                  fontSize: "11.5pt",
-                                  lineHeight: "1.15",
+                                  padding: "4px 6px",
+                                  fontSize: "14px",
+                                  lineHeight: "1.2",
                                 }}
                               >
                                 {crit.label}
                               </td>
                               <td
                                 style={{
+                                  width: "5.89%",
                                   border: "1px solid #000000",
                                   textAlign: "center",
                                   fontWeight: 700,
-                                  fontSize: "11.5pt",
-                                  padding: "3px 2px",
+                                  fontSize: "14px",
+                                  padding: "4px 2px",
                                 }}
                               >
                                 {crit.maxMark}
@@ -1725,16 +1805,16 @@ export default function CoverPageStudio() {
                             </tr>
                           ))}
 
-                          {/* Total Obtained Mark (11.5pt Times New Roman Bold) */}
-                          <tr style={{ height: "26px" }}>
+                          {/* Total Obtained Mark (14px Times New Roman Bold) */}
+                          <tr style={{ height: "28px" }}>
                             <td
                               colSpan={6}
                               style={{
                                 border: "1px solid #000000",
                                 textAlign: "right",
                                 fontWeight: 700,
-                                padding: "3px 8px",
-                                fontSize: "11.5pt",
+                                padding: "4px 8px",
+                                fontSize: "14px",
                               }}
                             >
                               Total obtained mark:
@@ -1742,15 +1822,15 @@ export default function CoverPageStudio() {
                             <td style={{ border: "1px solid #000000" }} />
                           </tr>
 
-                          {/* Comments (11.5pt Times New Roman Bold) */}
+                          {/* Comments (14px Times New Roman Bold) */}
                           <tr style={{ height: "65px" }}>
                             <td
                               style={{
                                 border: "1px solid #000000",
                                 fontWeight: 700,
-                                padding: "4px 6px",
+                                padding: "6px",
                                 verticalAlign: "top",
-                                fontSize: "11.5pt",
+                                fontSize: "14px",
                               }}
                             >
                               Comments:
