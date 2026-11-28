@@ -731,7 +731,8 @@
   color: #000000 !important;
   font-family: "Times New Roman", Times, "Liberation Serif", serif;
   box-shadow: 0 0 0 1px #ddd, 0 14px 28px -10px rgba(0, 0, 0, 0.2);
-  padding: 48px 56px 36px;
+  padding: 0;
+  margin: 0;
   box-sizing: border-box;
 }
 

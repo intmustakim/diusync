@@ -891,28 +891,60 @@ export async function exportToWord(data: CoverPageData): Promise<void> {
 }
 
 /**
+ * Helper to create an unscaled, clean clone of the cover page sheet for 100% crisp,
+ * distortion-free PDF and image rendering (eliminating any font collapse from viewport scale).
+ */
+function createUnscaledClone(element: HTMLElement): HTMLElement {
+  const clone = element.cloneNode(true) as HTMLElement;
+  clone.id = "pp-unscaled-export-clone";
+  clone.style.position = "fixed";
+  clone.style.left = "-9999px";
+  clone.style.top = "0";
+  clone.style.width = "794px";
+  clone.style.height = "1123px";
+  clone.style.transform = "none";
+  clone.style.boxShadow = "none";
+  clone.style.border = "none";
+  clone.style.outline = "none";
+  clone.style.margin = "0";
+  clone.style.background = "#ffffff";
+  clone.style.zIndex = "-9999";
+  document.body.appendChild(clone);
+  return clone;
+}
+
+/**
  * Render cover page element to high-res A4 PDF bytes
  */
 export async function generateCoverPdfBytes(element: HTMLElement): Promise<Uint8Array> {
-  const canvas = await html2canvas(element, {
-    scale: 2.5,
-    useCORS: true,
-    logging: false,
-    backgroundColor: "#ffffff",
-  });
+  const clone = createUnscaledClone(element);
+  try {
+    const canvas = await html2canvas(clone, {
+      scale: 2.5,
+      width: 794,
+      height: 1123,
+      useCORS: true,
+      logging: false,
+      backgroundColor: "#ffffff",
+    });
 
-  const imgData = canvas.toDataURL("image/jpeg", 0.98);
-  const pdf = new jsPDF({
-    orientation: "portrait",
-    unit: "mm",
-    format: "a4",
-  });
+    const imgData = canvas.toDataURL("image/jpeg", 0.98);
+    const pdf = new jsPDF({
+      orientation: "portrait",
+      unit: "mm",
+      format: "a4",
+    });
 
-  const pageWidth = 210;
-  const pageHeight = 297;
-  pdf.addImage(imgData, "JPEG", 0, 0, pageWidth, pageHeight);
-  const arrayBuffer = pdf.output("arraybuffer");
-  return new Uint8Array(arrayBuffer);
+    const pageWidth = 210;
+    const pageHeight = 297;
+    pdf.addImage(imgData, "JPEG", 0, 0, pageWidth, pageHeight);
+    const arrayBuffer = pdf.output("arraybuffer");
+    return new Uint8Array(arrayBuffer);
+  } finally {
+    if (clone.parentNode) {
+      clone.parentNode.removeChild(clone);
+    }
+  }
 }
 
 /**
@@ -922,24 +954,33 @@ export async function exportToPdf(
   element: HTMLElement,
   fileName = "DIU_Cover_Page.pdf"
 ): Promise<void> {
-  const canvas = await html2canvas(element, {
-    scale: 2.5,
-    useCORS: true,
-    logging: false,
-    backgroundColor: "#ffffff",
-  });
+  const clone = createUnscaledClone(element);
+  try {
+    const canvas = await html2canvas(clone, {
+      scale: 2.5,
+      width: 794,
+      height: 1123,
+      useCORS: true,
+      logging: false,
+      backgroundColor: "#ffffff",
+    });
 
-  const imgData = canvas.toDataURL("image/jpeg", 0.98);
-  const pdf = new jsPDF({
-    orientation: "portrait",
-    unit: "mm",
-    format: "a4",
-  });
+    const imgData = canvas.toDataURL("image/jpeg", 0.98);
+    const pdf = new jsPDF({
+      orientation: "portrait",
+      unit: "mm",
+      format: "a4",
+    });
 
-  const pageWidth = 210;
-  const pageHeight = 297;
-  pdf.addImage(imgData, "JPEG", 0, 0, pageWidth, pageHeight);
-  pdf.save(fileName);
+    const pageWidth = 210;
+    const pageHeight = 297;
+    pdf.addImage(imgData, "JPEG", 0, 0, pageWidth, pageHeight);
+    pdf.save(fileName);
+  } finally {
+    if (clone.parentNode) {
+      clone.parentNode.removeChild(clone);
+    }
+  }
 }
 
 /**
@@ -949,20 +990,29 @@ export async function exportToImage(
   element: HTMLElement,
   fileName = "DIU_Cover_Page.jpg"
 ): Promise<void> {
-  const canvas = await html2canvas(element, {
-    scale: 2.5,
-    useCORS: true,
-    logging: false,
-    backgroundColor: "#ffffff",
-  });
+  const clone = createUnscaledClone(element);
+  try {
+    const canvas = await html2canvas(clone, {
+      scale: 2.5,
+      width: 794,
+      height: 1123,
+      useCORS: true,
+      logging: false,
+      backgroundColor: "#ffffff",
+    });
 
-  const dataUrl = canvas.toDataURL("image/jpeg", 0.98);
-  const link = document.createElement("a");
-  link.href = dataUrl;
-  link.download = fileName;
-  document.body.appendChild(link);
-  link.click();
-  document.body.removeChild(link);
+    const dataUrl = canvas.toDataURL("image/jpeg", 0.98);
+    const link = document.createElement("a");
+    link.href = dataUrl;
+    link.download = fileName;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  } finally {
+    if (clone.parentNode) {
+      clone.parentNode.removeChild(clone);
+    }
+  }
 }
 
 /**
