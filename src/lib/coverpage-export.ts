@@ -459,16 +459,18 @@ export async function exportToWord(data: CoverPageData): Promise<void> {
     // Total Obtained Mark
     rubricRows.push(
       new TableRow({
+        height: { value: 425, rule: HeightRule.ATLEAST },
         children: [
           new TableCell({
             columnSpan: 6,
             width: { size: 9375, type: WidthType.DXA },
+            verticalAlign: VerticalAlign.CENTER,
             children: [
               new Paragraph({
                 alignment: AlignmentType.RIGHT,
                 children: [
                   new TextRun({
-                    text: "Total obtained mark: ",
+                    text: "Total obtained mark",
                     font: "Times New Roman",
                     size: 24,
                     bold: true,
@@ -479,6 +481,7 @@ export async function exportToWord(data: CoverPageData): Promise<void> {
           }),
           new TableCell({
             width: { size: 1065, type: WidthType.DXA },
+            verticalAlign: VerticalAlign.CENTER,
             children: [new Paragraph({ children: [] })],
           }),
         ],
@@ -488,16 +491,16 @@ export async function exportToWord(data: CoverPageData): Promise<void> {
     // Comments
     rubricRows.push(
       new TableRow({
-        height: { value: 1000, rule: HeightRule.ATLEAST },
+        height: { value: 1770, rule: HeightRule.ATLEAST },
         children: [
           new TableCell({
             width: { size: 2760, type: WidthType.DXA },
-            verticalAlign: VerticalAlign.TOP,
+            verticalAlign: VerticalAlign.CENTER,
             children: [
               new Paragraph({
                 children: [
                   new TextRun({
-                    text: "Comments: ",
+                    text: "Comments",
                     font: "Times New Roman",
                     size: 24,
                     bold: true,
@@ -509,6 +512,7 @@ export async function exportToWord(data: CoverPageData): Promise<void> {
           new TableCell({
             columnSpan: 6,
             width: { size: 7680, type: WidthType.DXA },
+            verticalAlign: VerticalAlign.CENTER,
             children: [new Paragraph({ children: [] })],
           }),
         ],
@@ -902,7 +906,7 @@ function createUnscaledClone(element: HTMLElement): HTMLElement {
   clone.style.outline = "none";
   clone.style.margin = "0";
   clone.style.background = "#ffffff";
-  clone.style.zIndex = "-9999";
+  clone.style.zIndex = "99999";
   clone.style.pointerEvents = "none";
   document.body.appendChild(clone);
   return clone;
