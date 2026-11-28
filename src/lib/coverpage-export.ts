@@ -908,6 +908,11 @@ function createUnscaledClone(element: HTMLElement): HTMLElement {
   clone.style.background = "#ffffff";
   clone.style.zIndex = "99999";
   clone.style.pointerEvents = "none";
+  clone.style.display = "block";
+  clone.style.visibility = "visible";
+  clone.style.opacity = "1";
+  clone.style.overflow = "hidden";
+  clone.style.boxSizing = "border-box";
   document.body.appendChild(clone);
   return clone;
 }
@@ -918,6 +923,11 @@ function createUnscaledClone(element: HTMLElement): HTMLElement {
 export async function generateCoverPdfBytes(element: HTMLElement): Promise<Uint8Array> {
   const clone = createUnscaledClone(element);
   try {
+    if (typeof document !== "undefined" && (document as any).fonts?.ready) {
+      await (document as any).fonts.ready;
+    }
+    await new Promise((r) => setTimeout(r, 60));
+
     const canvas = await html2canvas(clone, {
       scale: 2.5,
       width: 794,
@@ -961,6 +971,11 @@ export async function exportToPdf(
 ): Promise<void> {
   const clone = createUnscaledClone(element);
   try {
+    if (typeof document !== "undefined" && (document as any).fonts?.ready) {
+      await (document as any).fonts.ready;
+    }
+    await new Promise((r) => setTimeout(r, 60));
+
     const canvas = await html2canvas(clone, {
       scale: 2.5,
       width: 794,
@@ -1003,6 +1018,11 @@ export async function exportToImage(
 ): Promise<void> {
   const clone = createUnscaledClone(element);
   try {
+    if (typeof document !== "undefined" && (document as any).fonts?.ready) {
+      await (document as any).fonts.ready;
+    }
+    await new Promise((r) => setTimeout(r, 60));
+
     const canvas = await html2canvas(clone, {
       scale: 2.5,
       width: 794,

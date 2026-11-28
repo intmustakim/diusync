@@ -1605,266 +1605,417 @@ export default function CoverPageStudio() {
                         }}
                       >
                         <tbody>
-                          {/* Row 0: Header Banner (Exact 13pt Calibri Bold) */}
-                          <tr style={{ height: "28px" }}>
+                          {/* Row 0: Header Banner (Calibri Bold Centered) */}
+                          <tr style={{ height: "30px" }}>
                             <td
                               colSpan={7}
                               style={{
                                 border: "1px solid #000000",
-                                textAlign: "center",
-                                fontWeight: 700,
-                                fontSize: "13pt",
-                                fontFamily: "Calibri, Arial, sans-serif",
-                                padding: "4px 8px",
-                                verticalAlign: "middle",
+                                height: "30px",
+                                padding: 0,
                               }}
                             >
-                              {rubricHeader || "Only for the course Teacher"}
+                              <div
+                                style={{
+                                  display: "flex",
+                                  alignItems: "center",
+                                  justifyContent: "center",
+                                  height: "30px",
+                                  fontWeight: 700,
+                                  fontSize: "15px",
+                                  fontFamily: "Calibri, Arial, sans-serif",
+                                }}
+                              >
+                                {rubricHeader || "Only for the course Teacher"}
+                              </div>
                             </td>
                           </tr>
 
-                          {/* Row 1: Headings (Exact 76px height with perfect vertical centering) */}
+                          {/* Row 1: Headings (76px height with perfect vertical and horizontal flex centering) */}
                           <tr style={{ height: "76px" }}>
                             <td
                               colSpan={2}
                               style={{
                                 width: "32.33%",
                                 border: "1px solid #000000",
-                                padding: "8px 4px",
-                                verticalAlign: "middle",
-                                textAlign: "center",
+                                height: "76px",
+                                padding: 0,
                               }}
                             >
-                              &nbsp;
+                              <div style={{ height: "76px" }}>&nbsp;</div>
                             </td>
                             <td
                               style={{
                                 width: "16.67%",
                                 border: "1px solid #000000",
-                                textAlign: "center",
-                                fontWeight: 700,
-                                padding: "8px 4px",
-                                lineHeight: 1.25,
-                                fontSize: "11.5pt",
-                                verticalAlign: "middle",
+                                height: "76px",
+                                padding: 0,
                               }}
                             >
-                              Needs
-                              <br />
-                              Improvement
+                              <div
+                                style={{
+                                  display: "flex",
+                                  flexDirection: "column",
+                                  alignItems: "center",
+                                  justifyContent: "center",
+                                  height: "76px",
+                                  fontWeight: 700,
+                                  fontSize: "14.5px",
+                                  lineHeight: 1.25,
+                                  textAlign: "center",
+                                }}
+                              >
+                                <span>Needs</span>
+                                <span>Improvement</span>
+                              </div>
                             </td>
                             <td
                               style={{
                                 width: "15.09%",
                                 border: "1px solid #000000",
-                                textAlign: "center",
-                                fontWeight: 700,
-                                padding: "8px 4px",
-                                lineHeight: 1.25,
-                                fontSize: "11.5pt",
-                                verticalAlign: "middle",
+                                height: "76px",
+                                padding: 0,
                               }}
                             >
-                              Developing
+                              <div
+                                style={{
+                                  display: "flex",
+                                  alignItems: "center",
+                                  justifyContent: "center",
+                                  height: "76px",
+                                  fontWeight: 700,
+                                  fontSize: "14.5px",
+                                  textAlign: "center",
+                                }}
+                              >
+                                Developing
+                              </div>
                             </td>
                             <td
                               style={{
                                 width: "13.07%",
                                 border: "1px solid #000000",
-                                textAlign: "center",
-                                fontWeight: 700,
-                                padding: "8px 4px",
-                                lineHeight: 1.25,
-                                fontSize: "11.5pt",
-                                verticalAlign: "middle",
+                                height: "76px",
+                                padding: 0,
                               }}
                             >
-                              Sufficient
+                              <div
+                                style={{
+                                  display: "flex",
+                                  alignItems: "center",
+                                  justifyContent: "center",
+                                  height: "76px",
+                                  fontWeight: 700,
+                                  fontSize: "14.5px",
+                                  textAlign: "center",
+                                }}
+                              >
+                                Sufficient
+                              </div>
                             </td>
                             <td
                               style={{
                                 width: "12.64%",
                                 border: "1px solid #000000",
-                                textAlign: "center",
-                                fontWeight: 700,
-                                padding: "8px 4px",
-                                lineHeight: 1.25,
-                                fontSize: "11.5pt",
-                                verticalAlign: "middle",
+                                height: "76px",
+                                padding: 0,
                               }}
                             >
-                              Above
-                              <br />
-                              Average
+                              <div
+                                style={{
+                                  display: "flex",
+                                  flexDirection: "column",
+                                  alignItems: "center",
+                                  justifyContent: "center",
+                                  height: "76px",
+                                  fontWeight: 700,
+                                  fontSize: "14.5px",
+                                  lineHeight: 1.25,
+                                  textAlign: "center",
+                                }}
+                              >
+                                <span>Above</span>
+                                <span>Average</span>
+                              </div>
                             </td>
                             <td
                               style={{
                                 width: "10.20%",
                                 border: "1px solid #000000",
-                                textAlign: "center",
-                                fontWeight: 700,
-                                padding: "8px 4px",
-                                lineHeight: 1.25,
-                                fontSize: "11.5pt",
-                                verticalAlign: "middle",
+                                height: "76px",
+                                padding: 0,
                               }}
                             >
-                              Total
-                              <br />
-                              Mark
+                              <div
+                                style={{
+                                  display: "flex",
+                                  flexDirection: "column",
+                                  alignItems: "center",
+                                  justifyContent: "center",
+                                  height: "76px",
+                                  fontWeight: 700,
+                                  fontSize: "14.5px",
+                                  lineHeight: 1.25,
+                                  textAlign: "center",
+                                }}
+                              >
+                                <span>Total</span>
+                                <span>Mark</span>
+                              </div>
                             </td>
                           </tr>
 
-                          {/* Row 2: Percentages (Exact docx 11.5pt Bold Centered) */}
+                          {/* Row 2: Percentages (36px height with perfect flex centering) */}
                           <tr style={{ height: "36px" }}>
                             <td
                               colSpan={2}
                               style={{
                                 border: "1px solid #000000",
-                                fontWeight: 700,
-                                padding: "8px 8px",
-                                textAlign: "center",
-                                fontSize: "11.5pt",
-                                lineHeight: 1.2,
-                                verticalAlign: "middle",
+                                height: "36px",
+                                padding: 0,
                               }}
                             >
-                              Allocate mark &amp; Percentage
+                              <div
+                                style={{
+                                  display: "flex",
+                                  alignItems: "center",
+                                  justifyContent: "center",
+                                  height: "36px",
+                                  fontWeight: 700,
+                                  fontSize: "14.5px",
+                                  textAlign: "center",
+                                }}
+                              >
+                                Allocate mark &amp; Percentage
+                              </div>
                             </td>
                             <td
                               style={{
                                 border: "1px solid #000000",
-                                textAlign: "center",
-                                fontWeight: 700,
-                                fontSize: "11.5pt",
-                                padding: "8px 4px",
-                                verticalAlign: "middle",
+                                height: "36px",
+                                padding: 0,
                               }}
                             >
-                              25%
+                              <div
+                                style={{
+                                  display: "flex",
+                                  alignItems: "center",
+                                  justifyContent: "center",
+                                  height: "36px",
+                                  fontWeight: 700,
+                                  fontSize: "14.5px",
+                                }}
+                              >
+                                25%
+                              </div>
                             </td>
                             <td
                               style={{
                                 border: "1px solid #000000",
-                                textAlign: "center",
-                                fontWeight: 700,
-                                fontSize: "11.5pt",
-                                padding: "8px 4px",
-                                verticalAlign: "middle",
+                                height: "36px",
+                                padding: 0,
                               }}
                             >
-                              50%
+                              <div
+                                style={{
+                                  display: "flex",
+                                  alignItems: "center",
+                                  justifyContent: "center",
+                                  height: "36px",
+                                  fontWeight: 700,
+                                  fontSize: "14.5px",
+                                }}
+                              >
+                                50%
+                              </div>
                             </td>
                             <td
                               style={{
                                 border: "1px solid #000000",
-                                textAlign: "center",
-                                fontWeight: 700,
-                                fontSize: "11.5pt",
-                                padding: "8px 4px",
-                                verticalAlign: "middle",
+                                height: "36px",
+                                padding: 0,
                               }}
                             >
-                              75%
+                              <div
+                                style={{
+                                  display: "flex",
+                                  alignItems: "center",
+                                  justifyContent: "center",
+                                  height: "36px",
+                                  fontWeight: 700,
+                                  fontSize: "14.5px",
+                                }}
+                              >
+                                75%
+                              </div>
                             </td>
                             <td
                               style={{
                                 border: "1px solid #000000",
-                                textAlign: "center",
-                                fontWeight: 700,
-                                fontSize: "11.5pt",
-                                padding: "8px 4px",
-                                verticalAlign: "middle",
+                                height: "36px",
+                                padding: 0,
                               }}
                             >
-                              100%
+                              <div
+                                style={{
+                                  display: "flex",
+                                  alignItems: "center",
+                                  justifyContent: "center",
+                                  height: "36px",
+                                  fontWeight: 700,
+                                  fontSize: "14.5px",
+                                }}
+                              >
+                                100%
+                              </div>
                             </td>
                             <td
                               style={{
                                 border: "1px solid #000000",
-                                textAlign: "center",
-                                fontWeight: 700,
-                                fontSize: "11.5pt",
-                                padding: "8px 4px",
-                                verticalAlign: "middle",
+                                height: "36px",
+                                padding: 0,
                               }}
                             >
-                              {rubricTotal}
+                              <div
+                                style={{
+                                  display: "flex",
+                                  alignItems: "center",
+                                  justifyContent: "center",
+                                  height: "36px",
+                                  fontWeight: 700,
+                                  fontSize: "14.5px",
+                                }}
+                              >
+                                {rubricTotal}
+                              </div>
                             </td>
                           </tr>
 
-                          {/* Criteria Rows (Generous height with perfect vertical centering) */}
+                          {/* Criteria Rows (46px height with perfect flex alignment and spacing) */}
                           {rubricCriteria.map((crit, idx) => (
-                            <tr key={crit.id || idx}>
+                            <tr key={crit.id || idx} style={{ height: "46px" }}>
                               <td
                                 style={{
                                   width: "26.44%",
                                   border: "1px solid #000000",
-                                  fontWeight: 700,
-                                  padding: "8px 8px",
-                                  fontSize: "11pt",
-                                  lineHeight: 1.25,
-                                  verticalAlign: "middle",
+                                  height: "46px",
+                                  padding: 0,
                                 }}
                               >
-                                {crit.label}
+                                <div
+                                  style={{
+                                    display: "flex",
+                                    alignItems: "center",
+                                    height: "46px",
+                                    paddingLeft: "8px",
+                                    paddingRight: "6px",
+                                    fontWeight: 700,
+                                    fontSize: "14px",
+                                    lineHeight: 1.25,
+                                  }}
+                                >
+                                  {crit.label}
+                                </div>
                               </td>
                               <td
                                 style={{
                                   width: "5.89%",
                                   border: "1px solid #000000",
-                                  textAlign: "center",
-                                  fontWeight: 700,
-                                  fontSize: "11.5pt",
-                                  padding: "8px 3px",
-                                  verticalAlign: "middle",
+                                  height: "46px",
+                                  padding: 0,
                                 }}
                               >
-                                {crit.maxMark}
+                                <div
+                                  style={{
+                                    display: "flex",
+                                    alignItems: "center",
+                                    justifyContent: "center",
+                                    height: "46px",
+                                    fontWeight: 700,
+                                    fontSize: "14.5px",
+                                  }}
+                                >
+                                  {crit.maxMark}
+                                </div>
                               </td>
-                              <td style={{ border: "1px solid #000000", verticalAlign: "middle" }}>&nbsp;</td>
-                              <td style={{ border: "1px solid #000000", verticalAlign: "middle" }}>&nbsp;</td>
-                              <td style={{ border: "1px solid #000000", verticalAlign: "middle" }}>&nbsp;</td>
-                              <td style={{ border: "1px solid #000000", verticalAlign: "middle" }}>&nbsp;</td>
-                              <td style={{ border: "1px solid #000000", verticalAlign: "middle" }}>&nbsp;</td>
+                              <td style={{ border: "1px solid #000000", height: "46px", padding: 0 }}>
+                                <div style={{ height: "46px" }}>&nbsp;</div>
+                              </td>
+                              <td style={{ border: "1px solid #000000", height: "46px", padding: 0 }}>
+                                <div style={{ height: "46px" }}>&nbsp;</div>
+                              </td>
+                              <td style={{ border: "1px solid #000000", height: "46px", padding: 0 }}>
+                                <div style={{ height: "46px" }}>&nbsp;</div>
+                              </td>
+                              <td style={{ border: "1px solid #000000", height: "46px", padding: 0 }}>
+                                <div style={{ height: "46px" }}>&nbsp;</div>
+                              </td>
+                              <td style={{ border: "1px solid #000000", height: "46px", padding: 0 }}>
+                                <div style={{ height: "46px" }}>&nbsp;</div>
+                              </td>
                             </tr>
                           ))}
 
-                          {/* Total Obtained Mark (Exact docx match without colon) */}
-                          <tr style={{ height: "40px" }}>
+                          {/* Total Obtained Mark (38px height with flex right alignment) */}
+                          <tr style={{ height: "38px" }}>
                             <td
                               colSpan={6}
                               style={{
                                 border: "1px solid #000000",
-                                textAlign: "right",
-                                fontWeight: 700,
-                                padding: "8px 10px",
-                                fontSize: "11.5pt",
-                                verticalAlign: "middle",
+                                height: "38px",
+                                padding: 0,
                               }}
                             >
-                              Total obtained mark
+                              <div
+                                style={{
+                                  display: "flex",
+                                  alignItems: "center",
+                                  justifyContent: "flex-end",
+                                  height: "38px",
+                                  paddingRight: "10px",
+                                  fontWeight: 700,
+                                  fontSize: "14.5px",
+                                }}
+                              >
+                                Total obtained mark
+                              </div>
                             </td>
-                            <td style={{ border: "1px solid #000000", verticalAlign: "middle", textAlign: "center" }}>
-                              &nbsp;
+                            <td style={{ border: "1px solid #000000", height: "38px", padding: 0 }}>
+                              <div style={{ height: "38px" }}>&nbsp;</div>
                             </td>
                           </tr>
 
-                          {/* Comments (Exact docx height match, centered vertically) */}
+                          {/* Comments (135px height with flex left alignment) */}
                           <tr style={{ height: "135px" }}>
                             <td
                               style={{
                                 border: "1px solid #000000",
-                                fontWeight: 700,
-                                padding: "10px 8px",
-                                verticalAlign: "middle",
-                                fontSize: "11.5pt",
+                                height: "135px",
+                                padding: 0,
                               }}
                             >
-                              Comments
+                              <div
+                                style={{
+                                  display: "flex",
+                                  alignItems: "center",
+                                  height: "135px",
+                                  paddingLeft: "8px",
+                                  fontWeight: 700,
+                                  fontSize: "14.5px",
+                                }}
+                              >
+                                Comments
+                              </div>
                             </td>
-                            <td colSpan={6} style={{ border: "1px solid #000000", verticalAlign: "middle" }}>
-                              &nbsp;
+                            <td
+                              colSpan={6}
+                              style={{
+                                border: "1px solid #000000",
+                                height: "135px",
+                                padding: 0,
+                              }}
+                            >
+                              <div style={{ height: "135px" }}>&nbsp;</div>
                             </td>
                           </tr>
                         </tbody>
