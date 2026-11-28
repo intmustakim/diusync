@@ -1558,7 +1558,7 @@ export default function CoverPageStudio() {
                 >
                   <div
                     style={{
-                      padding: "50px 48px 40px",
+                      padding: "56px 56px 40px",
                       height: "100%",
                       position: "relative",
                       boxSizing: "border-box",
@@ -1567,31 +1567,31 @@ export default function CoverPageStudio() {
                       background: "#ffffff",
                     }}
                   >
-                    {/* Daffodil International University Official Logo (Exact 198pt x 52.5pt from docx) */}
+                    {/* Daffodil International University Official Logo */}
                     <div style={{ display: "flex", justifyContent: "center", marginBottom: "14px" }}>
                       <img
                         src="/diu_coverpage_logo.png"
                         alt="Daffodil International University"
-                        style={{ width: "264px", height: "70px", objectFit: "contain" }}
+                        style={{ width: "250px", height: "66px", objectFit: "contain" }}
                       />
                     </div>
 
-                    {/* Document Title (Exact 27pt Calibri regular weight from docx) */}
+                    {/* Document Title */}
                     <div
                       style={{
                         textAlign: "center",
-                        fontSize: "36px",
+                        fontSize: "32px",
                         fontWeight: 400,
                         fontFamily: "Calibri, Arial, sans-serif",
                         color: "#000000",
                         lineHeight: 1.15,
-                        marginBottom: "16px",
+                        marginBottom: "18px",
                       }}
                     >
                       {reportTitle || "Theory Assignment Report"}
                     </div>
 
-                    {/* Rubric & Marking Table (Robust, flawless PDF & Web replica with generous padding) */}
+                    {/* Rubric & Marking Table (Exact docx proportions, balanced vertical/horizontal centering) */}
                     {includeRubric && (
                       <table
                         style={{
@@ -1603,7 +1603,7 @@ export default function CoverPageStudio() {
                         }}
                       >
                         <tbody>
-                          {/* Row 0: Header Banner (16px Calibri Bold) */}
+                          {/* Row 0: Header Banner */}
                           <tr>
                             <td
                               colSpan={7}
@@ -1611,9 +1611,9 @@ export default function CoverPageStudio() {
                                 border: "1px solid #000000",
                                 textAlign: "center",
                                 fontWeight: 700,
-                                fontSize: "16px",
+                                fontSize: "15px",
                                 fontFamily: "Calibri, Arial, sans-serif",
-                                padding: "8px 8px",
+                                padding: "7px 8px",
                                 verticalAlign: "middle",
                               }}
                             >
@@ -1621,9 +1621,17 @@ export default function CoverPageStudio() {
                             </td>
                           </tr>
 
-                          {/* Row 1: Headings (13px Times New Roman Bold with 9px vertical padding) */}
+                          {/* Row 1: Headings */}
                           <tr>
-                            <td colSpan={2} style={{ width: "32.33%", border: "1px solid #000000", padding: "8px 4px", verticalAlign: "middle" }}>
+                            <td
+                              colSpan={2}
+                              style={{
+                                width: "32.33%",
+                                border: "1px solid #000000",
+                                padding: "8px 4px",
+                                verticalAlign: "middle",
+                              }}
+                            >
                               &nbsp;
                             </td>
                             <td
@@ -1632,9 +1640,9 @@ export default function CoverPageStudio() {
                                 border: "1px solid #000000",
                                 textAlign: "center",
                                 fontWeight: 700,
-                                padding: "9px 3px",
-                                lineHeight: "1.25",
-                                fontSize: "13px",
+                                padding: "8px 3px",
+                                lineHeight: "1.2",
+                                fontSize: "12.5px",
                                 verticalAlign: "middle",
                               }}
                             >
@@ -1648,9 +1656,9 @@ export default function CoverPageStudio() {
                                 border: "1px solid #000000",
                                 textAlign: "center",
                                 fontWeight: 700,
-                                padding: "9px 3px",
-                                lineHeight: "1.25",
-                                fontSize: "13px",
+                                padding: "8px 3px",
+                                lineHeight: "1.2",
+                                fontSize: "12.5px",
                                 verticalAlign: "middle",
                               }}
                             >
@@ -1662,9 +1670,9 @@ export default function CoverPageStudio() {
                                 border: "1px solid #000000",
                                 textAlign: "center",
                                 fontWeight: 700,
-                                padding: "9px 3px",
-                                lineHeight: "1.25",
-                                fontSize: "13px",
+                                padding: "8px 3px",
+                                lineHeight: "1.2",
+                                fontSize: "12.5px",
                                 verticalAlign: "middle",
                               }}
                             >
@@ -1676,9 +1684,9 @@ export default function CoverPageStudio() {
                                 border: "1px solid #000000",
                                 textAlign: "center",
                                 fontWeight: 700,
-                                padding: "9px 3px",
-                                lineHeight: "1.25",
-                                fontSize: "13px",
+                                padding: "8px 3px",
+                                lineHeight: "1.2",
+                                fontSize: "12.5px",
                                 verticalAlign: "middle",
                               }}
                             >
@@ -1692,9 +1700,9 @@ export default function CoverPageStudio() {
                                 border: "1px solid #000000",
                                 textAlign: "center",
                                 fontWeight: 700,
-                                padding: "9px 3px",
-                                lineHeight: "1.25",
-                                fontSize: "13px",
+                                padding: "8px 3px",
+                                lineHeight: "1.2",
+                                fontSize: "12.5px",
                                 verticalAlign: "middle",
                               }}
                             >
@@ -1704,16 +1712,16 @@ export default function CoverPageStudio() {
                             </td>
                           </tr>
 
-                          {/* Row 2: Percentages (13px Times New Roman Bold with 8px vertical padding) */}
+                          {/* Row 2: Percentages */}
                           <tr>
                             <td
                               colSpan={2}
                               style={{
                                 border: "1px solid #000000",
                                 fontWeight: 700,
-                                padding: "8px 8px",
+                                padding: "7px 6px",
                                 textAlign: "center",
-                                fontSize: "13px",
+                                fontSize: "12.5px",
                                 lineHeight: "1.2",
                                 verticalAlign: "middle",
                               }}
@@ -1725,8 +1733,8 @@ export default function CoverPageStudio() {
                                 border: "1px solid #000000",
                                 textAlign: "center",
                                 fontWeight: 700,
-                                fontSize: "13px",
-                                padding: "8px 3px",
+                                fontSize: "12.5px",
+                                padding: "7px 3px",
                                 verticalAlign: "middle",
                               }}
                             >
@@ -1737,8 +1745,8 @@ export default function CoverPageStudio() {
                                 border: "1px solid #000000",
                                 textAlign: "center",
                                 fontWeight: 700,
-                                fontSize: "13px",
-                                padding: "8px 3px",
+                                fontSize: "12.5px",
+                                padding: "7px 3px",
                                 verticalAlign: "middle",
                               }}
                             >
@@ -1749,8 +1757,8 @@ export default function CoverPageStudio() {
                                 border: "1px solid #000000",
                                 textAlign: "center",
                                 fontWeight: 700,
-                                fontSize: "13px",
-                                padding: "8px 3px",
+                                fontSize: "12.5px",
+                                padding: "7px 3px",
                                 verticalAlign: "middle",
                               }}
                             >
@@ -1761,8 +1769,8 @@ export default function CoverPageStudio() {
                                 border: "1px solid #000000",
                                 textAlign: "center",
                                 fontWeight: 700,
-                                fontSize: "13px",
-                                padding: "8px 3px",
+                                fontSize: "12.5px",
+                                padding: "7px 3px",
                                 verticalAlign: "middle",
                               }}
                             >
@@ -1773,8 +1781,8 @@ export default function CoverPageStudio() {
                                 border: "1px solid #000000",
                                 textAlign: "center",
                                 fontWeight: 700,
-                                fontSize: "13px",
-                                padding: "8px 3px",
+                                fontSize: "12.5px",
+                                padding: "7px 3px",
                                 verticalAlign: "middle",
                               }}
                             >
@@ -1782,7 +1790,7 @@ export default function CoverPageStudio() {
                             </td>
                           </tr>
 
-                          {/* Criteria Rows (13px Times New Roman Bold with 8px vertical padding) */}
+                          {/* Criteria Rows */}
                           {rubricCriteria.map((crit, idx) => (
                             <tr key={crit.id || idx}>
                               <td
@@ -1790,9 +1798,9 @@ export default function CoverPageStudio() {
                                   width: "26.44%",
                                   border: "1px solid #000000",
                                   fontWeight: 700,
-                                  padding: "8px 8px",
-                                  fontSize: "13px",
-                                  lineHeight: "1.25",
+                                  padding: "7px 8px",
+                                  fontSize: "12.5px",
+                                  lineHeight: "1.2",
                                   verticalAlign: "middle",
                                 }}
                               >
@@ -1804,22 +1812,22 @@ export default function CoverPageStudio() {
                                   border: "1px solid #000000",
                                   textAlign: "center",
                                   fontWeight: 700,
-                                  fontSize: "13px",
-                                  padding: "8px 3px",
+                                  fontSize: "12.5px",
+                                  padding: "7px 3px",
                                   verticalAlign: "middle",
                                 }}
                               >
                                 {crit.maxMark}
                               </td>
-                              <td style={{ border: "1px solid #000000" }} />
-                              <td style={{ border: "1px solid #000000" }} />
-                              <td style={{ border: "1px solid #000000" }} />
-                              <td style={{ border: "1px solid #000000" }} />
-                              <td style={{ border: "1px solid #000000" }} />
+                              <td style={{ border: "1px solid #000000", verticalAlign: "middle" }} />
+                              <td style={{ border: "1px solid #000000", verticalAlign: "middle" }} />
+                              <td style={{ border: "1px solid #000000", verticalAlign: "middle" }} />
+                              <td style={{ border: "1px solid #000000", verticalAlign: "middle" }} />
+                              <td style={{ border: "1px solid #000000", verticalAlign: "middle" }} />
                             </tr>
                           ))}
 
-                          {/* Total Obtained Mark (13px Times New Roman Bold with 8px padding) */}
+                          {/* Total Obtained Mark */}
                           <tr>
                             <td
                               colSpan={6}
@@ -1827,17 +1835,17 @@ export default function CoverPageStudio() {
                                 border: "1px solid #000000",
                                 textAlign: "right",
                                 fontWeight: 700,
-                                padding: "8px 10px",
-                                fontSize: "13px",
+                                padding: "7px 10px",
+                                fontSize: "12.5px",
                                 verticalAlign: "middle",
                               }}
                             >
                               Total obtained mark:
                             </td>
-                            <td style={{ border: "1px solid #000000" }} />
+                            <td style={{ border: "1px solid #000000", verticalAlign: "middle" }} />
                           </tr>
 
-                          {/* Comments (13px Times New Roman Bold with 8px padding) */}
+                          {/* Comments */}
                           <tr style={{ height: "65px" }}>
                             <td
                               style={{
@@ -1845,12 +1853,12 @@ export default function CoverPageStudio() {
                                 fontWeight: 700,
                                 padding: "8px 8px",
                                 verticalAlign: "top",
-                                fontSize: "13px",
+                                fontSize: "12.5px",
                               }}
                             >
                               Comments:
                             </td>
-                            <td colSpan={6} style={{ border: "1px solid #000000" }} />
+                            <td colSpan={6} style={{ border: "1px solid #000000", verticalAlign: "middle" }} />
                           </tr>
                         </tbody>
                       </table>
@@ -1859,30 +1867,30 @@ export default function CoverPageStudio() {
                     {/* Details Section Below Table (Exact 1:1 docx typography & spacing) */}
                     <div
                       style={{
-                        marginTop: "20px",
+                        marginTop: "26px",
                         fontFamily: "'Times New Roman', Times, serif",
                         color: "#000000",
-                        fontSize: "14pt",
-                        lineHeight: 1.2,
+                        fontSize: "16px",
+                        lineHeight: 1.25,
                       }}
                     >
-                      {/* Semester (18pt Bold) */}
-                      <div style={{ marginBottom: "11px", fontSize: "18pt", fontWeight: 700 }}>
+                      {/* Semester */}
+                      <div style={{ marginBottom: "13px", fontSize: "22px", fontWeight: 700 }}>
                         Semester: {semester === "__custom__" ? customSemester : semester}
                       </div>
 
                       {/* Single vs Group Student info */}
                       {!isGroupAssignment ? (
                         <>
-                          <div style={{ marginBottom: "11px" }}>
+                          <div style={{ marginBottom: "12px" }}>
                             <b>Student Name:</b> {studentName}
                           </div>
 
-                          <div style={{ marginBottom: "11px" }}>
+                          <div style={{ marginBottom: "12px" }}>
                             <b>Student ID:</b> {studentId}
                           </div>
 
-                          <div style={{ display: "flex", marginBottom: "11px" }}>
+                          <div style={{ display: "flex", marginBottom: "12px" }}>
                             <div style={{ width: "48%" }}>
                               <b>Batch:</b> {batch}
                             </div>
@@ -1897,7 +1905,7 @@ export default function CoverPageStudio() {
                             width: "100%",
                             borderCollapse: "collapse",
                             marginBottom: "12px",
-                            fontSize: "12pt",
+                            fontSize: "13px",
                           }}
                         >
                           <tbody>
@@ -1905,9 +1913,10 @@ export default function CoverPageStudio() {
                               <td
                                 style={{
                                   border: "1px solid #000000",
-                                  padding: "4px 6px",
+                                  padding: "6px 8px",
                                   fontWeight: 700,
                                   width: "55%",
+                                  verticalAlign: "middle",
                                 }}
                               >
                                 Student Name
@@ -1915,8 +1924,9 @@ export default function CoverPageStudio() {
                               <td
                                 style={{
                                   border: "1px solid #000000",
-                                  padding: "4px 6px",
+                                  padding: "6px 8px",
                                   fontWeight: 700,
+                                  verticalAlign: "middle",
                                 }}
                               >
                                 Student ID
@@ -1926,10 +1936,10 @@ export default function CoverPageStudio() {
                               .filter((m) => m.name.trim() || m.id.trim())
                               .map((m, idx) => (
                                 <tr key={idx}>
-                                  <td style={{ border: "1px solid #000000", padding: "4px 6px", height: "26px" }}>
+                                  <td style={{ border: "1px solid #000000", padding: "6px 8px", height: "26px", verticalAlign: "middle" }}>
                                     {m.name}
                                   </td>
-                                  <td style={{ border: "1px solid #000000", padding: "4px 6px" }}>
+                                  <td style={{ border: "1px solid #000000", padding: "6px 8px", verticalAlign: "middle" }}>
                                     {m.id}
                                   </td>
                                 </tr>
@@ -1939,7 +1949,7 @@ export default function CoverPageStudio() {
                       )}
 
                       {/* Course Code & Name */}
-                      <div style={{ display: "flex", marginBottom: "11px" }}>
+                      <div style={{ display: "flex", marginBottom: "12px" }}>
                         <div style={{ width: "48%" }}>
                           <b>Course Code:</b> {courseCode}
                         </div>
@@ -1949,12 +1959,12 @@ export default function CoverPageStudio() {
                       </div>
 
                       {/* Course Teacher Name */}
-                      <div style={{ marginBottom: "11px" }}>
+                      <div style={{ marginBottom: "12px" }}>
                         <b>Course Teacher Name:</b> {teacherName}
                       </div>
 
                       {/* Designation */}
-                      <div style={{ marginBottom: "11px" }}>
+                      <div style={{ marginBottom: "12px" }}>
                         <b>Designation:</b> {teacherDesignation}
                       </div>
 
