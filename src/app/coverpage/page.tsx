@@ -1626,54 +1626,65 @@ export default function CoverPageStudio() {
                                   fontFamily: "Calibri, Arial, sans-serif",
                                 }}
                               >
-                                {rubricHeader || "Only for the course Teacher"}
+                                <span style={{ display: "inline-block", transform: "translateY(-2.5px)" }}>
+                                  {rubricHeader || "Only for the course Teacher"}
+                                </span>
                               </div>
                             </td>
                           </tr>
 
-                          {/* Row 1: Headings (76px height with perfect vertical and horizontal flex centering) */}
-                          <tr style={{ height: "76px" }}>
+                          {/* Row 1: Headings (72px height with perfect vertical and horizontal flex centering) */}
+                          <tr style={{ height: "72px" }}>
                             <td
                               colSpan={2}
                               style={{
                                 width: "32.33%",
                                 border: "1px solid #000000",
-                                height: "76px",
+                                height: "72px",
                                 padding: 0,
                               }}
                             >
-                              <div style={{ height: "76px" }}>&nbsp;</div>
+                              <div style={{ height: "72px" }}>&nbsp;</div>
                             </td>
                             <td
                               style={{
                                 width: "16.67%",
                                 border: "1px solid #000000",
-                                height: "76px",
+                                height: "72px",
                                 padding: 0,
                               }}
                             >
                               <div
                                 style={{
                                   display: "flex",
-                                  flexDirection: "column",
                                   alignItems: "center",
                                   justifyContent: "center",
-                                  height: "76px",
-                                  fontWeight: 700,
-                                  fontSize: "14.5px",
-                                  lineHeight: 1.25,
-                                  textAlign: "center",
+                                  height: "72px",
                                 }}
                               >
-                                <span>Needs</span>
-                                <span>Improvement</span>
+                                <div
+                                  style={{
+                                    display: "flex",
+                                    flexDirection: "column",
+                                    alignItems: "center",
+                                    justifyContent: "center",
+                                    transform: "translateY(-2.5px)",
+                                    fontWeight: 700,
+                                    fontSize: "14px",
+                                    lineHeight: 1.25,
+                                    textAlign: "center",
+                                  }}
+                                >
+                                  <span>Needs</span>
+                                  <span>Improvement</span>
+                                </div>
                               </div>
                             </td>
                             <td
                               style={{
                                 width: "15.09%",
                                 border: "1px solid #000000",
-                                height: "76px",
+                                height: "72px",
                                 padding: 0,
                               }}
                             >
@@ -1682,20 +1693,22 @@ export default function CoverPageStudio() {
                                   display: "flex",
                                   alignItems: "center",
                                   justifyContent: "center",
-                                  height: "76px",
+                                  height: "72px",
                                   fontWeight: 700,
                                   fontSize: "14.5px",
                                   textAlign: "center",
                                 }}
                               >
-                                Developing
+                                <span style={{ display: "inline-block", transform: "translateY(-2.5px)" }}>
+                                  Developing
+                                </span>
                               </div>
                             </td>
                             <td
                               style={{
                                 width: "13.07%",
                                 border: "1px solid #000000",
-                                height: "76px",
+                                height: "72px",
                                 padding: 0,
                               }}
                             >
@@ -1704,63 +1717,83 @@ export default function CoverPageStudio() {
                                   display: "flex",
                                   alignItems: "center",
                                   justifyContent: "center",
-                                  height: "76px",
+                                  height: "72px",
                                   fontWeight: 700,
                                   fontSize: "14.5px",
                                   textAlign: "center",
                                 }}
                               >
-                                Sufficient
+                                <span style={{ display: "inline-block", transform: "translateY(-2.5px)" }}>
+                                  Sufficient
+                                </span>
                               </div>
                             </td>
                             <td
                               style={{
                                 width: "12.64%",
                                 border: "1px solid #000000",
-                                height: "76px",
+                                height: "72px",
                                 padding: 0,
                               }}
                             >
                               <div
                                 style={{
                                   display: "flex",
-                                  flexDirection: "column",
                                   alignItems: "center",
                                   justifyContent: "center",
-                                  height: "76px",
-                                  fontWeight: 700,
-                                  fontSize: "14.5px",
-                                  lineHeight: 1.25,
-                                  textAlign: "center",
+                                  height: "72px",
                                 }}
                               >
-                                <span>Above</span>
-                                <span>Average</span>
+                                <div
+                                  style={{
+                                    display: "flex",
+                                    flexDirection: "column",
+                                    alignItems: "center",
+                                    justifyContent: "center",
+                                    transform: "translateY(-2.5px)",
+                                    fontWeight: 700,
+                                    fontSize: "14px",
+                                    lineHeight: 1.25,
+                                    textAlign: "center",
+                                  }}
+                                >
+                                  <span>Above</span>
+                                  <span>Average</span>
+                                </div>
                               </div>
                             </td>
                             <td
                               style={{
                                 width: "10.20%",
                                 border: "1px solid #000000",
-                                height: "76px",
+                                height: "72px",
                                 padding: 0,
                               }}
                             >
                               <div
                                 style={{
                                   display: "flex",
-                                  flexDirection: "column",
                                   alignItems: "center",
                                   justifyContent: "center",
-                                  height: "76px",
-                                  fontWeight: 700,
-                                  fontSize: "14.5px",
-                                  lineHeight: 1.25,
-                                  textAlign: "center",
+                                  height: "72px",
                                 }}
                               >
-                                <span>Total</span>
-                                <span>Mark</span>
+                                <div
+                                  style={{
+                                    display: "flex",
+                                    flexDirection: "column",
+                                    alignItems: "center",
+                                    justifyContent: "center",
+                                    transform: "translateY(-2.5px)",
+                                    fontWeight: 700,
+                                    fontSize: "14px",
+                                    lineHeight: 1.25,
+                                    textAlign: "center",
+                                  }}
+                                >
+                                  <span>Total</span>
+                                  <span>Mark</span>
+                                </div>
                               </div>
                             </td>
                           </tr>
@@ -1786,7 +1819,9 @@ export default function CoverPageStudio() {
                                   textAlign: "center",
                                 }}
                               >
-                                Allocate mark &amp; Percentage
+                                <span style={{ display: "inline-block", transform: "translateY(-2.5px)" }}>
+                                  Allocate mark &amp; Percentage
+                                </span>
                               </div>
                             </td>
                             <td
@@ -1806,7 +1841,7 @@ export default function CoverPageStudio() {
                                   fontSize: "14.5px",
                                 }}
                               >
-                                25%
+                                <span style={{ display: "inline-block", transform: "translateY(-2.5px)" }}>25%</span>
                               </div>
                             </td>
                             <td
@@ -1826,7 +1861,7 @@ export default function CoverPageStudio() {
                                   fontSize: "14.5px",
                                 }}
                               >
-                                50%
+                                <span style={{ display: "inline-block", transform: "translateY(-2.5px)" }}>50%</span>
                               </div>
                             </td>
                             <td
@@ -1846,7 +1881,7 @@ export default function CoverPageStudio() {
                                   fontSize: "14.5px",
                                 }}
                               >
-                                75%
+                                <span style={{ display: "inline-block", transform: "translateY(-2.5px)" }}>75%</span>
                               </div>
                             </td>
                             <td
@@ -1866,7 +1901,7 @@ export default function CoverPageStudio() {
                                   fontSize: "14.5px",
                                 }}
                               >
-                                100%
+                                <span style={{ display: "inline-block", transform: "translateY(-2.5px)" }}>100%</span>
                               </div>
                             </td>
                             <td
@@ -1886,19 +1921,19 @@ export default function CoverPageStudio() {
                                   fontSize: "14.5px",
                                 }}
                               >
-                                {rubricTotal}
+                                <span style={{ display: "inline-block", transform: "translateY(-2.5px)" }}>{rubricTotal}</span>
                               </div>
                             </td>
                           </tr>
 
-                          {/* Criteria Rows (46px height with perfect flex alignment and spacing) */}
+                          {/* Criteria Rows (42px height with perfect flex alignment and spacing) */}
                           {rubricCriteria.map((crit, idx) => (
-                            <tr key={crit.id || idx} style={{ height: "46px" }}>
+                            <tr key={crit.id || idx} style={{ height: "42px" }}>
                               <td
                                 style={{
                                   width: "26.44%",
                                   border: "1px solid #000000",
-                                  height: "46px",
+                                  height: "42px",
                                   padding: 0,
                                 }}
                               >
@@ -1906,22 +1941,24 @@ export default function CoverPageStudio() {
                                   style={{
                                     display: "flex",
                                     alignItems: "center",
-                                    height: "46px",
+                                    height: "42px",
                                     paddingLeft: "8px",
-                                    paddingRight: "6px",
+                                    paddingRight: "4px",
                                     fontWeight: 700,
-                                    fontSize: "14px",
-                                    lineHeight: 1.25,
+                                    fontSize: "13.5px",
+                                    whiteSpace: "nowrap",
                                   }}
                                 >
-                                  {crit.label}
+                                  <span style={{ display: "inline-block", transform: "translateY(-2.5px)" }}>
+                                    {crit.label}
+                                  </span>
                                 </div>
                               </td>
                               <td
                                 style={{
                                   width: "5.89%",
                                   border: "1px solid #000000",
-                                  height: "46px",
+                                  height: "42px",
                                   padding: 0,
                                 }}
                               >
@@ -1930,28 +1967,30 @@ export default function CoverPageStudio() {
                                     display: "flex",
                                     alignItems: "center",
                                     justifyContent: "center",
-                                    height: "46px",
+                                    height: "42px",
                                     fontWeight: 700,
                                     fontSize: "14.5px",
                                   }}
                                 >
-                                  {crit.maxMark}
+                                  <span style={{ display: "inline-block", transform: "translateY(-2.5px)" }}>
+                                    {crit.maxMark}
+                                  </span>
                                 </div>
                               </td>
-                              <td style={{ border: "1px solid #000000", height: "46px", padding: 0 }}>
-                                <div style={{ height: "46px" }}>&nbsp;</div>
+                              <td style={{ border: "1px solid #000000", height: "42px", padding: 0 }}>
+                                <div style={{ height: "42px" }}>&nbsp;</div>
                               </td>
-                              <td style={{ border: "1px solid #000000", height: "46px", padding: 0 }}>
-                                <div style={{ height: "46px" }}>&nbsp;</div>
+                              <td style={{ border: "1px solid #000000", height: "42px", padding: 0 }}>
+                                <div style={{ height: "42px" }}>&nbsp;</div>
                               </td>
-                              <td style={{ border: "1px solid #000000", height: "46px", padding: 0 }}>
-                                <div style={{ height: "46px" }}>&nbsp;</div>
+                              <td style={{ border: "1px solid #000000", height: "42px", padding: 0 }}>
+                                <div style={{ height: "42px" }}>&nbsp;</div>
                               </td>
-                              <td style={{ border: "1px solid #000000", height: "46px", padding: 0 }}>
-                                <div style={{ height: "46px" }}>&nbsp;</div>
+                              <td style={{ border: "1px solid #000000", height: "42px", padding: 0 }}>
+                                <div style={{ height: "42px" }}>&nbsp;</div>
                               </td>
-                              <td style={{ border: "1px solid #000000", height: "46px", padding: 0 }}>
-                                <div style={{ height: "46px" }}>&nbsp;</div>
+                              <td style={{ border: "1px solid #000000", height: "42px", padding: 0 }}>
+                                <div style={{ height: "42px" }}>&nbsp;</div>
                               </td>
                             </tr>
                           ))}
@@ -1977,7 +2016,9 @@ export default function CoverPageStudio() {
                                   fontSize: "14.5px",
                                 }}
                               >
-                                Total obtained mark
+                                <span style={{ display: "inline-block", transform: "translateY(-2.5px)" }}>
+                                  Total obtained mark:
+                                </span>
                               </div>
                             </td>
                             <td style={{ border: "1px solid #000000", height: "38px", padding: 0 }}>
@@ -1985,37 +2026,38 @@ export default function CoverPageStudio() {
                             </td>
                           </tr>
 
-                          {/* Comments (135px height with flex left alignment) */}
-                          <tr style={{ height: "135px" }}>
+                          {/* Comments (130px height with top-left alignment matching Word) */}
+                          <tr style={{ height: "130px" }}>
                             <td
                               style={{
                                 border: "1px solid #000000",
-                                height: "135px",
+                                height: "130px",
                                 padding: 0,
+                                verticalAlign: "top",
                               }}
                             >
                               <div
                                 style={{
-                                  display: "flex",
-                                  alignItems: "center",
-                                  height: "135px",
                                   paddingLeft: "8px",
+                                  paddingTop: "10px",
                                   fontWeight: 700,
                                   fontSize: "14.5px",
                                 }}
                               >
-                                Comments
+                                <span style={{ display: "inline-block", transform: "translateY(-2.5px)" }}>
+                                  Comments:
+                                </span>
                               </div>
                             </td>
                             <td
                               colSpan={6}
                               style={{
                                 border: "1px solid #000000",
-                                height: "135px",
+                                height: "130px",
                                 padding: 0,
                               }}
                             >
-                              <div style={{ height: "135px" }}>&nbsp;</div>
+                              <div style={{ height: "130px" }}>&nbsp;</div>
                             </td>
                           </tr>
                         </tbody>
