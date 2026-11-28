@@ -289,15 +289,13 @@ export default function CoverPageStudio() {
     };
   }, []);
 
-  // Compute responsive zoom scale for mobile/tablet
+  // Compute responsive zoom scale for mobile/tablet preview (matching diu-sync-cover-page.html)
   useEffect(() => {
     function updateScale() {
       if (containerRef.current) {
-        const availableWidth = containerRef.current.clientWidth - 24;
-        if (availableWidth < 794) {
-          setScale(Math.max(0.42, availableWidth / 794));
-        } else {
-          setScale(1);
+        const availableWidth = containerRef.current.clientWidth;
+        if (availableWidth > 0) {
+          setScale(availableWidth / 794);
         }
       }
     }
@@ -305,6 +303,20 @@ export default function CoverPageStudio() {
     window.addEventListener("resize", updateScale);
     return () => window.removeEventListener("resize", updateScale);
   }, []);
+
+  useEffect(() => {
+    if (mobilePanel === "preview") {
+      const tm = setTimeout(() => {
+        if (containerRef.current) {
+          const availableWidth = containerRef.current.clientWidth;
+          if (availableWidth > 0) {
+            setScale(availableWidth / 794);
+          }
+        }
+      }, 50);
+      return () => clearTimeout(tm);
+    }
+  }, [mobilePanel]);
 
   // Combined Teacher Directory (Firebase RTDB + Presets fallback)
   const combinedTeachers = useMemo(() => {
@@ -604,121 +616,112 @@ export default function CoverPageStudio() {
 
   return (
     <div className="w-full bg-[var(--bg)] text-[var(--fg)]">
-      <div className="cp-container">
-        {/* Top Eyebrow & Hero */}
-        <div className="cp-hero">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <div>
-              <span className="cp-hero-eyebrow">
-                <FileText className="i" />
-                Official Academic Utility
-              </span>
-              <h1>
-                Cover page <mark>studio</mark>
-              </h1>
-              <p>
-                Generate official DIU assignment & lab report cover pages with real faculty and course data, instant Word (.docx), PDF, JPG & Print.
-              </p>
-            </div>
-
-            {/* Quick Actions at Top Right */}
-            <div className="cp-header-actions">
+      <div className="cp-wrap">
+        {/* Top Eyebrow & Hero Header */}
+        <div className="cp-h">
+          <div>
+            <span className="cp-ey">
+              <FileText className="i" />
+              Official academic utility
+            </span>
+            <h1>
+              Cover page <mark>studio</mark>
+            </h1>
+            <p className="cp-ld">
+              Generate official DIU assignment and lab report cover pages with real faculty and course data. Download as Word, print, or save as PDF.
+            </p>
+          </div>
+          <div className="cp-ha">
+            <button
+              type="button"
+              className="cp-b"
+              id="clr"
+              onClick={handleClearAll}
+              title="Reset all fields"
+            >
+              <RotateCcw className="i" />
+              Clear
+            </button>
+            {attachedPdf && (
               <button
                 type="button"
-                onClick={handleClearAll}
-                className="cp-btn secondary"
-                title="Reset all fields"
-              >
-                <RotateCcw className="w-4 h-4" />
-                Clear
-              </button>
-
-              {attachedPdf && (
-                <button
-                  type="button"
-                  onClick={handleExportMergedPdf}
-                  disabled={busyExport !== null}
-                  className="cp-btn primary"
-                  title={`Download Merged PDF (${attachedPdf.pageCount + 1} Pages)`}
-                >
-                  {busyExport === "merged" ? (
-                    <Loader2 className="w-4 h-4 animate-spin" />
-                  ) : (
-                    <Layers className="w-4 h-4" />
-                  )}
-                  Merged PDF ({attachedPdf.pageCount + 1}p)
-                </button>
-              )}
-
-              <button
-                type="button"
-                onClick={handleExportWord}
+                className="cp-b p"
+                onClick={handleExportMergedPdf}
                 disabled={busyExport !== null}
-                className={`cp-btn ${attachedPdf ? "secondary" : "primary"}`}
+                title={`Download Merged PDF (${attachedPdf.pageCount + 1} Pages)`}
               >
-                {busyExport === "word" ? (
-                  <Loader2 className="w-4 h-4 animate-spin" />
+                {busyExport === "merged" ? (
+                  <Loader2 className="i animate-spin" />
                 ) : (
-                  <FileCode className="w-4 h-4" />
+                  <Layers className="i" />
                 )}
-                Word (.docx)
+                Merged PDF ({attachedPdf.pageCount + 1}p)
               </button>
-            </div>
+            )}
+            <button
+              type="button"
+              className={`cp-b ${attachedPdf ? "" : "p"}`}
+              id="wd0"
+              onClick={handleExportWord}
+              disabled={busyExport !== null}
+            >
+              {busyExport === "word" ? (
+                <Loader2 className="i animate-spin" />
+              ) : (
+                <FileCode className="i" />
+              )}
+              Word
+            </button>
           </div>
         </div>
 
         {/* Mobile Panel Switcher */}
-        <div className="cp-mt" role="group" aria-label="Panel Switcher">
+        <div className="cp-mt" id="mt" role="group" aria-label="Panel">
           <button
             type="button"
+            data-p="f"
             aria-pressed={mobilePanel === "edit"}
             onClick={() => setMobilePanel("edit")}
           >
-            <Edit3 className="w-4 h-4" />
-            Edit Details
+            <FileText className="i" />
+            Details
           </button>
           <button
             type="button"
+            data-p="v"
             aria-pressed={mobilePanel === "preview"}
             onClick={() => setMobilePanel("preview")}
           >
-            <Eye className="w-4 h-4" />
-            Live Cover Sheet
+            <Eye className="i" />
+            Preview
           </button>
         </div>
 
         {/* Main 2-Column Grid */}
-        <div className="cp-grid">
-          {/* Left Column: Form & Customization Controls */}
-          <div
-            className={`cp-form-panel ${
-              mobilePanel === "preview" ? "hidden lg:flex" : "flex"
-            }`}
-          >
-            {/* Card 1: Official Required Templates from docx */}
-            <div className="cp-card">
-              <div className="flex items-center justify-between mb-2">
-                <h2 className="cp-card-title mb-0">
-                  <FileCheck2 className="i text-blue-500" />
-                  DIU Required Cover Pages
-                </h2>
-                <span className="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[var(--pri)] text-[var(--onpri)]">
-                  Official Standard
+        <div className="cp-lay">
+          {/* Left Column: Form Controls */}
+          <div className="cp-fm" id="fm" hidden={mobilePanel === "preview"}>
+            {/* Card 1: Official Required Templates */}
+            <div className="cp-c">
+              <div className="cp-ch">
+                <span className="ic">
+                  <FileCheck2 className="i" />
                 </span>
+                <h2>DIU required cover pages</h2>
+                <span className="cp-bd">Official standard</span>
               </div>
-              <p className="text-xs text-[var(--mut)] mb-3">
-                Select an official DIU template from the required student handbook:
+              <p className="cp-hn">
+                Select an official DIU template from the required student handbook.
               </p>
 
-              {/* Clean Dropdown Selector */}
-              <div className="cp-form-group">
-                <label htmlFor="report-template-select">
-                  Cover Page Template / Report Type <span className="req">*</span>
+              <div className="cp-f">
+                <label htmlFor="tp">
+                  Cover page template / report type <b>*</b>
                 </label>
-                <div className="cp-select-wrapper">
+                <div className="cp-sw">
                   <select
-                    id="report-template-select"
-                    className="cp-select font-bold"
+                    className="cp-sl"
+                    id="tp"
                     value={selectedTemplateId}
                     onChange={(e) => handleSelectTemplate(e.target.value)}
                   >
@@ -742,74 +745,70 @@ export default function CoverPageStudio() {
                 </div>
               </div>
 
-              {/* Report Title & Semester Inputs */}
-              <div className="mt-3 pt-3 border-t border-[var(--bd)] space-y-3">
-                <div className="cp-form-group">
-                  <label htmlFor="report-title-input">Report Title Display</label>
-                  <input
-                    id="report-title-input"
-                    type="text"
-                    className="cp-input font-bold"
-                    value={reportTitle}
-                    onChange={(e) => setReportTitle(e.target.value)}
-                    placeholder="e.g. Lab Performance Report"
-                  />
-                </div>
+              <div className="cp-f">
+                <label htmlFor="ti">Report title display</label>
+                <input
+                  className="cp-in"
+                  id="ti"
+                  type="text"
+                  value={reportTitle}
+                  onChange={(e) => setReportTitle(e.target.value)}
+                  placeholder="e.g. Lab Performance Report"
+                />
+              </div>
 
-                <div className="cp-form-group">
-                  <label htmlFor="semester-select">
-                    Semester <span className="req">*</span>
-                  </label>
-                  <div className="cp-select-wrapper">
-                    <select
-                      id="semester-select"
-                      className="cp-select"
-                      value={semester}
-                      onChange={(e) => setSemester(e.target.value)}
-                    >
-                      <option value="Spring 2026">Spring 2026</option>
-                      <option value="Summer 2026">Summer 2026</option>
-                      <option value="Fall 2026">Fall 2026</option>
-                      <option value="Spring 2027">Spring 2027</option>
-                      <option value="Summer 2027">Summer 2027</option>
-                      <option value="Fall 2027">Fall 2027</option>
-                      <option value="__custom__">Other / Custom Semester...</option>
-                    </select>
-                    <ChevronDown className="i" />
-                  </div>
-                  {semester === "__custom__" && (
-                    <input
-                      type="text"
-                      className="cp-input mt-2"
-                      placeholder="Type custom semester (e.g. Summer 2026)"
-                      value={customSemester}
-                      onChange={(e) => setCustomSemester(e.target.value)}
-                    />
-                  )}
+              <div className="cp-f">
+                <label htmlFor="sm">
+                  Semester <b>*</b>
+                </label>
+                <div className="cp-sw">
+                  <select
+                    className="cp-sl"
+                    id="sm"
+                    value={semester}
+                    onChange={(e) => setSemester(e.target.value)}
+                  >
+                    <option value="Spring 2026">Spring 2026</option>
+                    <option value="Summer 2026">Summer 2026</option>
+                    <option value="Fall 2026">Fall 2026</option>
+                    <option value="Spring 2027">Spring 2027</option>
+                    <option value="Summer 2027">Summer 2027</option>
+                    <option value="Fall 2027">Fall 2027</option>
+                    <option value="__custom__">Other / Custom Semester...</option>
+                  </select>
+                  <ChevronDown className="i" />
                 </div>
+                {semester === "__custom__" && (
+                  <input
+                    type="text"
+                    className="cp-in mt-2"
+                    placeholder="Type custom semester (e.g. Summer 2026)"
+                    value={customSemester}
+                    onChange={(e) => setCustomSemester(e.target.value)}
+                  />
+                )}
               </div>
             </div>
 
-            {/* Card: Attach Assignment PDF (Live PDF Merger) */}
-            <div className="cp-card">
-              <div className="flex items-center justify-between mb-2">
-                <h2 className="cp-card-title mb-0">
-                  <Layers className="i text-red-500" />
-                  Attach Assignment PDF
-                </h2>
-                <span className="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-red-500/10 text-red-600 dark:text-red-400">
-                  Live PDF Merger
+            {/* Card 2: Attach Assignment PDF (Live PDF Merger) */}
+            <div className="cp-c">
+              <div className="cp-ch">
+                <span className="ic">
+                  <Layers className="i" />
                 </span>
+                <h2>Attach assignment PDF</h2>
+                <span className="cp-bd r">Live PDF merger</span>
               </div>
-              <p className="text-xs text-[var(--mut)] mb-3">
-                Attach your completed assignment or lab report PDF to merge it behind this cover page:
+              <p className="cp-hn">
+                Attach your completed assignment or lab report PDF to merge it behind this cover page.
               </p>
 
               <input
                 ref={fileInputRef}
                 type="file"
-                accept="application/pdf"
-                className="hidden"
+                id="fi"
+                accept="application/pdf,.pdf"
+                hidden
                 onChange={(e) => {
                   if (e.target.files?.[0]) {
                     handleFileSelected(e.target.files[0]);
@@ -819,7 +818,10 @@ export default function CoverPageStudio() {
 
               {!attachedPdf ? (
                 <div
-                  className="cp-pdf-dropzone"
+                  className="cp-dz"
+                  id="dz"
+                  tabIndex={0}
+                  role="button"
                   onClick={() => fileInputRef.current?.click()}
                   onDragOver={(e) => e.preventDefault()}
                   onDrop={(e) => {
@@ -829,74 +831,50 @@ export default function CoverPageStudio() {
                     }
                   }}
                 >
-                  <div className="cp-pdf-dropzone-icon">
-                    <UploadCloud className="w-5 h-5 text-red-500" />
-                  </div>
-                  <div className="font-bold text-xs text-[var(--fg)]">
-                    Click or drag PDF here to attach
-                  </div>
-                  <div className="text-[11px] text-[var(--mut)] max-w-xs text-center">
-                    Supports assignment &amp; lab write-ups (up to 50MB) to merge with watermark
-                  </div>
+                  <span className="ic">
+                    <UploadCloud className="i" />
+                  </span>
+                  <b>Click or drag a PDF here</b>
+                  <small>Supports assignment and lab write-ups (up to 50 MB)</small>
                 </div>
               ) : (
-                <div className="cp-pdf-card mb-0">
-                  <div className="cp-pdf-card-info">
-                    <div className="cp-pdf-icon-box">
-                      <FileText className="w-5 h-5" />
-                    </div>
-                    <div className="cp-pdf-details">
-                      <div className="cp-pdf-name" title={attachedPdf.name}>
-                        {attachedPdf.name}
-                      </div>
-                      <div className="cp-pdf-meta">
-                        {attachedPdf.sizeStr} • {attachedPdf.pageCount} pages • Ready to merge
-                      </div>
-                    </div>
-                  </div>
-                  <div className="cp-pdf-actions">
-                    <button
-                      type="button"
-                      onClick={() => fileInputRef.current?.click()}
-                      className="cp-btn secondary text-xs py-1.5 px-3 flex items-center gap-1.5"
-                      title="Change PDF"
-                    >
-                      <RotateCw className="w-3.5 h-3.5" />
-                      Change PDF
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        if (attachedPdf.previewUrl) URL.revokeObjectURL(attachedPdf.previewUrl);
-                        setAttachedPdf(null);
-                        setPreviewMode("cover");
-                        toast("Attached PDF removed");
-                      }}
-                      className="cp-btn secondary text-xs py-1.5 px-3 text-red-500 hover:text-red-600 flex items-center gap-1.5"
-                      title="Remove PDF"
-                    >
-                      <Trash2 className="w-3.5 h-3.5" />
-                      Remove
-                    </button>
-                  </div>
+                <div className="cp-fc" id="fc">
+                  <FileText className="i" />
+                  <span id="fn">
+                    {attachedPdf.name} · {attachedPdf.sizeStr} ({attachedPdf.pageCount}p)
+                  </span>
+                  <button
+                    type="button"
+                    id="fx"
+                    aria-label="Remove file"
+                    onClick={() => {
+                      if (attachedPdf.previewUrl) URL.revokeObjectURL(attachedPdf.previewUrl);
+                      setAttachedPdf(null);
+                      setPreviewMode("cover");
+                      toast("Attached PDF removed");
+                    }}
+                  >
+                    <Trash2 className="i" />
+                  </button>
                 </div>
               )}
             </div>
 
-            {/* Card 2: Department & Course (Linked with Question Bank API) */}
-            <div className="cp-card">
-              <h2 className="cp-card-title">
-                <GraduationCap className="i" />
-                Department & Course
-              </h2>
+            {/* Card 3: Department & Course */}
+            <div className="cp-c">
+              <div className="cp-ch">
+                <span className="ic">
+                  <GraduationCap className="i" />
+                </span>
+                <h2>Department &amp; course</h2>
+              </div>
 
-              {/* Department Selector */}
-              <div className="cp-form-group">
-                <label htmlFor="dept-select">DIU Department</label>
-                <div className="cp-select-wrapper">
+              <div className="cp-f">
+                <label htmlFor="dp">DIU department</label>
+                <div className="cp-sw">
                   <select
-                    id="dept-select"
-                    className="cp-select"
+                    className="cp-sl"
+                    id="dp"
                     value={selectedDeptKey}
                     onChange={(e) => {
                       setSelectedDeptKey(e.target.value);
@@ -907,7 +885,7 @@ export default function CoverPageStudio() {
                     {Object.entries((coverPresets as any).departments || {}).map(
                       ([key, dept]: [string, any]) => (
                         <option key={key} value={key}>
-                          {dept.shortName || key.toUpperCase()} — {dept.name}
+                          {dept.name} — {dept.shortName || key.toUpperCase()}
                         </option>
                       )
                     )}
@@ -916,85 +894,71 @@ export default function CoverPageStudio() {
                 </div>
               </div>
 
-              {/* Course Searchable Combobox from Question Bank API */}
-              <div className="cp-form-group">
-                <label>
-                  Select Course (Question Bank & Routine)
-                </label>
-                <div className="relative">
-                  <input
-                    type="text"
-                    className="cp-input"
-                    placeholder={
-                      loadingQbCourses
-                        ? "Loading courses from Question Bank..."
-                        : "Search course code or name..."
-                    }
-                    value={courseSearchQuery}
-                    onFocus={() => setCourseDropdownOpen(true)}
-                    onChange={(e) => {
-                      setCourseSearchQuery(e.target.value);
-                      setCourseDropdownOpen(true);
-                    }}
-                  />
-                  {courseDropdownOpen && (
-                    <>
-                      <div
-                        className="fixed inset-0 z-40"
-                        onClick={() => setCourseDropdownOpen(false)}
-                      />
-                      <div className="cp-combobox-menu">
-                        {filteredCourses.length === 0 ? (
-                          <div className="p-3 text-xs text-center text-[var(--mut)]">
-                            No matching courses found. You can enter details manually below.
-                          </div>
-                        ) : (
-                          filteredCourses.map((c, i) => (
-                            <div
-                              key={`${c.code}-${c.name}-${i}`}
-                              className="cp-combobox-item"
-                              onClick={() => {
-                                if (c.code) setCourseCode(c.code);
-                                setCourseName(c.name);
-                                setCourseSearchQuery(
-                                  c.code ? `${c.code} - ${c.name}` : c.name
-                                );
-                                setCourseDropdownOpen(false);
-                              }}
-                            >
-                              <b>{c.code ? `${c.code} — ${c.name}` : c.name}</b>
-                              <span>{selectedDeptKey.toUpperCase()} Course</span>
-                            </div>
-                          ))
-                        )}
-                      </div>
-                    </>
-                  )}
-                </div>
+              <div className="cp-f cp-ac">
+                <label htmlFor="cq">Select course (question bank &amp; routine)</label>
+                <input
+                  className="cp-in"
+                  id="cq"
+                  placeholder="Search course code or name"
+                  autoComplete="off"
+                  value={courseSearchQuery}
+                  onFocus={() => setCourseDropdownOpen(true)}
+                  onChange={(e) => {
+                    setCourseSearchQuery(e.target.value);
+                    setCourseDropdownOpen(true);
+                  }}
+                />
+                {courseDropdownOpen && filteredCourses.length > 0 && (
+                  <>
+                    <div
+                      className="fixed inset-0 z-10"
+                      onClick={() => setCourseDropdownOpen(false)}
+                    />
+                    <div className="cp-dd" id="cd">
+                      {filteredCourses.slice(0, 10).map((c, i) => (
+                        <button
+                          key={`${c.code}-${c.name}-${i}`}
+                          type="button"
+                          onClick={() => {
+                            if (c.code) setCourseCode(c.code);
+                            setCourseName(c.name);
+                            setCourseSearchQuery(
+                              c.code ? `${c.code} - ${c.name}` : c.name
+                            );
+                            setCourseDropdownOpen(false);
+                          }}
+                        >
+                          {c.code || c.name}
+                          <small>
+                            {c.name} · {selectedDeptKey.toUpperCase()}
+                          </small>
+                        </button>
+                      ))}
+                    </div>
+                  </>
+                )}
               </div>
 
-              <div className="cp-row">
-                <div className="cp-form-group">
-                  <label htmlFor="input-course-code">
-                    Course Code <span className="req">*</span>
+              <div className="cp-g2">
+                <div className="cp-f">
+                  <label htmlFor="cc">
+                    Course code <b>*</b>
                   </label>
                   <input
-                    id="input-course-code"
-                    type="text"
-                    className="cp-input"
+                    className="cp-in"
+                    id="cc"
                     placeholder="e.g. CSE 221"
                     value={courseCode}
                     onChange={(e) => setCourseCode(e.target.value)}
                   />
                 </div>
-                <div className="cp-form-group">
-                  <label htmlFor="input-course-name">
-                    Course Name <span className="req">*</span>
+                <div className="cp-f">
+                  <label htmlFor="cn">
+                    Course name <b>*</b>
                   </label>
                   <input
-                    id="input-course-name"
-                    type="text"
-                    className="cp-input"
+                    className="cp-in"
+                    id="cn"
                     placeholder="e.g. Algorithms"
                     value={courseName}
                     onChange={(e) => setCourseName(e.target.value)}
@@ -1003,34 +967,27 @@ export default function CoverPageStudio() {
               </div>
             </div>
 
-            {/* Card 3: Student Details */}
-            <div className="cp-card">
-              <div className="flex items-center justify-between mb-4">
-                <h2 className="cp-card-title mb-0">
+            {/* Card 4: Student Details */}
+            <div className="cp-c">
+              <div className="cp-ch">
+                <span className="ic">
                   <User className="i" />
-                  Student Details
-                </h2>
-                {/* Single / Group Toggle */}
-                <div className="flex bg-[var(--sub)] p-1 rounded-xl gap-1">
+                </span>
+                <h2>Student details</h2>
+                <div className="cp-sg" id="md">
                   <button
                     type="button"
+                    data-m="s"
+                    aria-pressed={!isGroupAssignment}
                     onClick={() => setIsGroupAssignment(false)}
-                    className={`px-3 py-1 text-xs font-bold rounded-lg transition-all ${
-                      !isGroupAssignment
-                        ? "bg-[var(--card)] text-[var(--fg)] shadow-xs"
-                        : "text-[var(--mut)]"
-                    }`}
                   >
                     Single
                   </button>
                   <button
                     type="button"
+                    data-m="g"
+                    aria-pressed={isGroupAssignment}
                     onClick={() => setIsGroupAssignment(true)}
-                    className={`px-3 py-1 text-xs font-bold rounded-lg transition-all ${
-                      isGroupAssignment
-                        ? "bg-[var(--card)] text-[var(--fg)] shadow-xs"
-                        : "text-[var(--mut)]"
-                    }`}
                   >
                     Group
                   </button>
@@ -1038,250 +995,199 @@ export default function CoverPageStudio() {
               </div>
 
               {!isGroupAssignment ? (
-                <>
-                  <div className="cp-form-group">
-                    <label htmlFor="input-student-name">
-                      Student Name <span className="req">*</span>
+                <div id="st1">
+                  <div className="cp-f">
+                    <label htmlFor="sn">
+                      Student name <b>*</b>
                     </label>
                     <input
-                      id="input-student-name"
-                      type="text"
-                      className="cp-input"
+                      className="cp-in"
+                      id="sn"
                       placeholder="Enter student's full name"
                       value={studentName}
                       onChange={(e) => setStudentName(e.target.value)}
                     />
                   </div>
-
-                  <div className="cp-form-group">
-                    <label htmlFor="input-student-id">
-                      Student ID <span className="req">*</span>
+                  <div className="cp-f">
+                    <label htmlFor="si">
+                      Student ID <b>*</b>
                     </label>
                     <input
-                      id="input-student-id"
-                      type="text"
-                      className="cp-input"
+                      className="cp-in"
+                      id="si"
                       placeholder="e.g. 221-15-5432"
                       value={studentId}
                       onChange={(e) => setStudentId(e.target.value)}
                     />
                   </div>
-
-                  <div className="cp-row">
-                    <div className="cp-form-group">
-                      <label htmlFor="input-batch">
-                        Batch <span className="req">*</span>
-                      </label>
-                      <input
-                        id="input-batch"
-                        type="text"
-                        className="cp-input"
-                        placeholder="e.g. 60th or 48"
-                        value={batch}
-                        onChange={(e) => setBatch(e.target.value)}
-                      />
-                    </div>
-                    <div className="cp-form-group">
-                      <label htmlFor="input-section">
-                        Section <span className="req">*</span>
-                      </label>
-                      <input
-                        id="input-section"
-                        type="text"
-                        className="cp-input"
-                        placeholder="e.g. D or K"
-                        value={section}
-                        onChange={(e) => setSection(e.target.value)}
-                      />
-                    </div>
-                  </div>
-                </>
+                </div>
               ) : (
-                <div className="space-y-3">
-                  <div className="text-xs text-[var(--mut)] mb-2 font-medium">
-                    Add group members who contributed to this assignment:
-                  </div>
-                  {groupMembers.map((m, idx) => (
-                    <div
-                      key={idx}
-                      className="p-3 bg-[var(--sub)] border border-[var(--bd)] rounded-xl relative space-y-2"
-                    >
-                      <div className="flex items-center justify-between">
-                        <span className="text-xs font-bold text-[var(--fg)]">
-                          Member #{idx + 1}
-                        </span>
-                        {groupMembers.length > 1 && (
+                <div id="st2">
+                  <div className="cp-f" style={{ marginTop: 12 }}>
+                    <label>Group members</label>
+                    <div id="gl">
+                      {groupMembers.map((m, idx) => (
+                        <div key={idx} className="cp-gr">
+                          <input
+                            className="cp-in"
+                            placeholder="Name"
+                            value={m.name}
+                            onChange={(e) => {
+                              const updated = [...groupMembers];
+                              updated[idx].name = e.target.value;
+                              setGroupMembers(updated);
+                            }}
+                          />
+                          <input
+                            className="cp-in"
+                            placeholder="ID"
+                            value={m.id}
+                            onChange={(e) => {
+                              const updated = [...groupMembers];
+                              updated[idx].id = e.target.value;
+                              setGroupMembers(updated);
+                            }}
+                          />
                           <button
                             type="button"
-                            onClick={() =>
-                              setGroupMembers(groupMembers.filter((_, i) => i !== idx))
-                            }
-                            className="text-red-500 hover:text-red-600 p-1"
+                            className="cp-ib"
+                            aria-label="Remove member"
+                            onClick={() => {
+                              if (groupMembers.length > 1) {
+                                setGroupMembers(
+                                  groupMembers.filter((_, i) => i !== idx)
+                                );
+                              }
+                            }}
                           >
-                            <Trash2 className="w-3.5 h-3.5" />
+                            <Trash2 className="i" />
                           </button>
-                        )}
-                      </div>
-                      <div className="grid grid-cols-2 gap-2">
-                        <input
-                          type="text"
-                          className="cp-input text-xs h-9"
-                          placeholder="Student Name"
-                          value={m.name}
-                          onChange={(e) => {
-                            const updated = [...groupMembers];
-                            updated[idx].name = e.target.value;
-                            setGroupMembers(updated);
-                          }}
-                        />
-                        <input
-                          type="text"
-                          className="cp-input text-xs h-9"
-                          placeholder="Student ID"
-                          value={m.id}
-                          onChange={(e) => {
-                            const updated = [...groupMembers];
-                            updated[idx].id = e.target.value;
-                            setGroupMembers(updated);
-                          }}
-                        />
-                      </div>
-                      <div className="grid grid-cols-2 gap-2">
-                        <input
-                          type="text"
-                          className="cp-input text-xs h-9"
-                          placeholder="Batch (e.g. 48)"
-                          value={m.batch}
-                          onChange={(e) => {
-                            const updated = [...groupMembers];
-                            updated[idx].batch = e.target.value;
-                            setGroupMembers(updated);
-                          }}
-                        />
-                        <input
-                          type="text"
-                          className="cp-input text-xs h-9"
-                          placeholder="Section (e.g. K)"
-                          value={m.section}
-                          onChange={(e) => {
-                            const updated = [...groupMembers];
-                            updated[idx].section = e.target.value;
-                            setGroupMembers(updated);
-                          }}
-                        />
-                      </div>
+                        </div>
+                      ))}
                     </div>
-                  ))}
-
-                  {groupMembers.length < 6 && (
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setGroupMembers([
-                          ...groupMembers,
-                          { name: "", id: "", batch: "", section: "" },
-                        ])
-                      }
-                      className="w-full py-2 border border-dashed border-[var(--bd)] rounded-xl text-xs font-bold text-[var(--mut)] hover:text-[var(--fg)] hover:border-[var(--fg)] flex items-center justify-center gap-1.5 transition-colors"
-                    >
-                      <Plus className="w-3.5 h-3.5" /> Add Member
-                    </button>
-                  )}
+                    {groupMembers.length < 6 && (
+                      <button
+                        type="button"
+                        className="cp-ad"
+                        id="ga"
+                        onClick={() =>
+                          setGroupMembers([
+                            ...groupMembers,
+                            { name: "", id: "", batch: "", section: "" },
+                          ])
+                        }
+                      >
+                        <Plus className="i" />
+                        Add member
+                      </button>
+                    )}
+                  </div>
                 </div>
               )}
-            </div>
 
-            {/* Card 4: Faculty & Submission (Linked with Firebase Teachers) */}
-            <div className="cp-card">
-              <h2 className="cp-card-title">
-                <Users className="i" />
-                Faculty & Submission
-              </h2>
-
-              {/* Searchable Teacher Combobox from Firebase */}
-              <div className="cp-form-group">
-                <label>
-                  Select Faculty / Teacher (Firebase Directory)
-                </label>
-                <div className="relative">
+              <div className="cp-g2">
+                <div className="cp-f">
+                  <label htmlFor="bt">
+                    Batch <b>*</b>
+                  </label>
                   <input
-                    type="text"
-                    className="cp-input"
-                    placeholder={
-                      teachersLoading
-                        ? "Loading teachers from Firebase..."
-                        : "Search teacher by name or initial..."
-                    }
-                    value={teacherSearchQuery}
-                    onFocus={() => setTeacherDropdownOpen(true)}
-                    onChange={(e) => {
-                      setTeacherSearchQuery(e.target.value);
-                      setTeacherDropdownOpen(true);
-                    }}
+                    className="cp-in"
+                    id="bt"
+                    placeholder="e.g. 60th or 48"
+                    value={batch}
+                    onChange={(e) => setBatch(e.target.value)}
                   />
-                  {teacherDropdownOpen && (
-                    <>
-                      <div
-                        className="fixed inset-0 z-40"
-                        onClick={() => setTeacherDropdownOpen(false)}
-                      />
-                      <div className="cp-combobox-menu">
-                        {filteredTeachers.length === 0 ? (
-                          <div className="p-3 text-xs text-center text-[var(--mut)]">
-                            No faculty members found. You can enter details manually below.
-                          </div>
-                        ) : (
-                          filteredTeachers.map((t, i) => (
-                            <div
-                              key={`${t.name}-${i}`}
-                              className="cp-combobox-item"
-                              onClick={() => {
-                                setTeacherName(t.name);
-                                setTeacherDesignation(t.designation);
-                                setTeacherSearchQuery(
-                                  t.initial ? `${t.name} (${t.initial})` : t.name
-                                );
-                                setTeacherDropdownOpen(false);
-                              }}
-                            >
-                              <b>
-                                {t.name}
-                                {t.initial && ` (${t.initial})`}
-                              </b>
-                              <span>
-                                {t.designation}
-                                {t.department && ` · ${t.department.toUpperCase()}`}
-                              </span>
-                            </div>
-                          ))
-                        )}
-                      </div>
-                    </>
-                  )}
+                </div>
+                <div className="cp-f">
+                  <label htmlFor="sc">
+                    Section <b>*</b>
+                  </label>
+                  <input
+                    className="cp-in"
+                    id="sc"
+                    placeholder="e.g. D or K"
+                    value={section}
+                    onChange={(e) => setSection(e.target.value)}
+                  />
                 </div>
               </div>
+            </div>
 
-              <div className="cp-form-group">
-                <label htmlFor="input-teacher-name">
-                  Course Teacher Name <span className="req">*</span>
+            {/* Card 5: Faculty & Submission */}
+            <div className="cp-c">
+              <div className="cp-ch">
+                <span className="ic">
+                  <Users className="i" />
+                </span>
+                <h2>Faculty &amp; submission</h2>
+              </div>
+
+              <div className="cp-f cp-ac">
+                <label htmlFor="tq">Select faculty / teacher (directory)</label>
+                <input
+                  className="cp-in"
+                  id="tq"
+                  placeholder="Search teacher by name or initial"
+                  autoComplete="off"
+                  value={teacherSearchQuery}
+                  onFocus={() => setTeacherDropdownOpen(true)}
+                  onChange={(e) => {
+                    setTeacherSearchQuery(e.target.value);
+                    setTeacherDropdownOpen(true);
+                  }}
+                />
+                {teacherDropdownOpen && filteredTeachers.length > 0 && (
+                  <>
+                    <div
+                      className="fixed inset-0 z-10"
+                      onClick={() => setTeacherDropdownOpen(false)}
+                    />
+                    <div className="cp-dd" id="td">
+                      {filteredTeachers.slice(0, 10).map((t, i) => (
+                        <button
+                          key={`${t.name}-${i}`}
+                          type="button"
+                          onClick={() => {
+                            setTeacherName(t.name);
+                            setTeacherDesignation(t.designation);
+                            setTeacherSearchQuery(
+                              t.initial ? `${t.name} (${t.initial})` : t.name
+                            );
+                            setTeacherDropdownOpen(false);
+                          }}
+                        >
+                          {t.name}
+                          <small>
+                            {t.designation}
+                            {t.initial ? ` (${t.initial})` : ""}
+                          </small>
+                        </button>
+                      ))}
+                    </div>
+                  </>
+                )}
+              </div>
+
+              <div className="cp-f">
+                <label htmlFor="tn">
+                  Course teacher name <b>*</b>
                 </label>
                 <input
-                  id="input-teacher-name"
-                  type="text"
-                  className="cp-input"
+                  className="cp-in"
+                  id="tn"
                   placeholder="Enter teacher's name"
                   value={teacherName}
                   onChange={(e) => setTeacherName(e.target.value)}
                 />
               </div>
 
-              <div className="cp-row">
-                <div className="cp-form-group">
-                  <label htmlFor="select-designation">Designation Preset</label>
-                  <div className="cp-select-wrapper">
+              <div className="cp-g2">
+                <div className="cp-f">
+                  <label htmlFor="dr">Designation preset</label>
+                  <div className="cp-sw">
                     <select
-                      id="select-designation"
-                      className="cp-select"
+                      className="cp-sl"
+                      id="dr"
                       value={
                         DESIGNATION_PRESETS.includes(teacherDesignation)
                           ? teacherDesignation
@@ -1289,7 +1195,7 @@ export default function CoverPageStudio() {
                       }
                       onChange={(e) => setTeacherDesignation(e.target.value)}
                     >
-                      <option value="">-- Choose Designation --</option>
+                      <option value="">— Choose designation —</option>
                       {DESIGNATION_PRESETS.map((d) => (
                         <option key={d} value={d}>
                           {d}
@@ -1300,14 +1206,13 @@ export default function CoverPageStudio() {
                   </div>
                 </div>
 
-                <div className="cp-form-group">
-                  <label htmlFor="input-designation">
-                    Designation <span className="req">*</span>
+                <div className="cp-f">
+                  <label htmlFor="dg">
+                    Designation <b>*</b>
                   </label>
                   <input
-                    id="input-designation"
-                    type="text"
-                    className="cp-input"
+                    className="cp-in"
+                    id="dg"
                     placeholder="e.g. Assistant Professor"
                     value={teacherDesignation}
                     onChange={(e) => setTeacherDesignation(e.target.value)}
@@ -1315,283 +1220,244 @@ export default function CoverPageStudio() {
                 </div>
               </div>
 
-              <div className="cp-form-group">
-                <label htmlFor="input-submission-date">
-                  Submission Date <span className="req">*</span>
+              <div className="cp-f">
+                <label htmlFor="sd">
+                  Submission date <b>*</b>
                 </label>
                 <input
-                  id="input-submission-date"
-                  type="text"
-                  className="cp-input"
-                  placeholder="……. /……/……."
+                  className="cp-in"
+                  id="sd"
                   value={submissionDate}
                   onChange={(e) => setSubmissionDate(e.target.value)}
                 />
-                <div className="flex gap-2 mt-2">
+                <div className="cp-qk" id="qk">
                   <button
                     type="button"
+                    data-q="t"
+                    aria-pressed={submissionDate === getTodayFormattedDate()}
                     onClick={() => setSubmissionDate(getTodayFormattedDate())}
-                    className="cp-chip on"
                   >
                     Today
                   </button>
                   <button
                     type="button"
+                    data-q="b"
+                    aria-pressed={
+                      submissionDate.includes("...") || submissionDate.includes("…")
+                    }
                     onClick={() => setSubmissionDate("……. /……/…….")}
-                    className="cp-chip"
                   >
-                    Blank Dotted
+                    Blank dotted
                   </button>
                 </div>
               </div>
             </div>
 
-            {/* Card 5: Marking Rubric Table Customization */}
-            <div className="cp-card">
-              <div className="flex items-center justify-between mb-3">
-                <h2 className="cp-card-title mb-0">
+            {/* Card 6: Evaluation Rubric Table */}
+            <div className="cp-c">
+              <div className="cp-ch">
+                <span className="ic">
                   <Layers className="i" />
-                  Evaluation Rubric Table
-                </h2>
-                <label className="flex items-center gap-2 cursor-pointer text-xs font-bold text-[var(--fg)]">
+                </span>
+                <h2>Evaluation rubric table</h2>
+                <label className="cp-tg">
                   <input
                     type="checkbox"
+                    id="ri"
                     checked={includeRubric}
                     onChange={(e) => setIncludeRubric(e.target.checked)}
-                    className="w-4 h-4 rounded text-blue-600 focus:ring-0"
                   />
-                  Include Rubric
+                  <i></i>
+                  Include
                 </label>
               </div>
 
               {includeRubric && (
-                <div className="space-y-3 mt-3 pt-3 border-t border-[var(--bd)]">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-[var(--fg)]">
-                      Total Rubric Mark:{" "}
-                      <span className="px-2 py-0.5 rounded-md bg-[var(--pri)] text-[var(--onpri)] font-extrabold ml-1">
-                        {rubricTotal} Marks
+                <div id="rb">
+                  <div className="cp-rt">
+                    <span>
+                      Total rubric mark:
+                      <span className="mk" id="rm">
+                        {rubricTotal} marks
                       </span>
                     </span>
                     <button
                       type="button"
+                      id="rr"
                       onClick={handleResetRubricToTemplate}
-                      className="text-[11px] font-bold text-[var(--pri)] hover:underline flex items-center gap-1"
-                      title="Reset criteria to official template standards"
                     >
-                      <RotateCcw className="w-3 h-3" />
-                      Reset to Official
+                      <RotateCcw className="i" />
+                      Reset to official
                     </button>
                   </div>
 
-                  {/* Header Title in Table */}
-                  <div className="cp-form-group">
-                    <label className="text-[11px] text-[var(--mut)]">
-                      Table Header Banner
-                    </label>
+                  <div className="cp-f">
+                    <label htmlFor="rh">Table header banner</label>
                     <input
-                      type="text"
-                      className="cp-input h-8 text-xs font-semibold"
+                      className="cp-in"
+                      id="rh"
                       value={rubricHeader}
                       onChange={(e) => setRubricHeader(e.target.value)}
                       placeholder="Only for the course Teacher"
                     />
                   </div>
 
-                  {/* Dynamic Criteria Rows */}
-                  <div className="space-y-2">
-                    <label className="text-[11px] text-[var(--mut)] block">
-                      Criteria &amp; Allocated Marks
-                    </label>
-                    {rubricCriteria.map((crit, idx) => (
-                      <div key={crit.id || idx} className="cp-criterion-row">
-                        <input
-                          type="text"
-                          className="cp-input h-8 text-xs flex-1"
-                          value={crit.label}
-                          onChange={(e) =>
-                            handleUpdateCriterion(idx, "label", e.target.value)
-                          }
-                          placeholder="Criterion name"
-                        />
-                        <div className="flex items-center gap-1 w-20">
+                  <div className="cp-f" style={{ marginBottom: 0 }}>
+                    <label>Criteria &amp; allocated marks</label>
+                    <div id="rl">
+                      {rubricCriteria.map((crit, idx) => (
+                        <div key={crit.id || idx} className="cp-rr">
                           <input
-                            type="number"
-                            min="0"
-                            max="100"
-                            className="cp-input h-8 text-xs font-bold text-center w-14"
+                            className="cp-in"
+                            value={crit.label}
+                            aria-label="Criterion"
+                            onChange={(e) =>
+                              handleUpdateCriterion(idx, "label", e.target.value)
+                            }
+                          />
+                          <input
+                            className="cp-in mk"
                             value={crit.maxMark}
+                            inputMode="numeric"
+                            aria-label="Marks"
                             onChange={(e) =>
                               handleUpdateCriterion(
                                 idx,
                                 "maxMark",
-                                parseInt(e.target.value, 10) || 0
+                                parseInt(e.target.value.replace(/[^0-9.]/g, ""), 10) || 0
                               )
                             }
                           />
-                          <span className="text-[11px] text-[var(--mut)]">mk</span>
-                        </div>
-                        {rubricCriteria.length > 1 && (
                           <button
                             type="button"
+                            className="cp-ib"
+                            aria-label="Remove row"
                             onClick={() => handleRemoveCriterion(idx)}
-                            className="p-1.5 text-[var(--mut)] hover:text-red-500 rounded-lg transition-colors"
-                            title="Remove criterion"
                           >
-                            <Trash2 className="w-3.5 h-3.5" />
+                            <Trash2 className="i" />
                           </button>
-                        )}
-                      </div>
-                    ))}
+                        </div>
+                      ))}
+                    </div>
+                    <button
+                      type="button"
+                      className="cp-ad"
+                      id="ra"
+                      onClick={handleAddCriterion}
+                    >
+                      <Plus className="i" />
+                      Add criterion row
+                    </button>
                   </div>
-
-                  <button
-                    type="button"
-                    onClick={handleAddCriterion}
-                    className="w-full py-1.5 border border-dashed border-[var(--bd)] rounded-xl text-xs font-bold text-[var(--mut)] hover:text-[var(--fg)] hover:border-[var(--fg)] flex items-center justify-center gap-1.5 transition-colors"
-                  >
-                    <Plus className="w-3.5 h-3.5" /> Add Criterion Row
-                  </button>
                 </div>
               )}
             </div>
           </div>
 
           {/* Right Column: Live A4 Paper Sheet Preview & Actions */}
-          <div
-            className={`cp-preview-column ${
-              mobilePanel === "edit" ? "hidden lg:block" : "block"
-            }`}
-          >
+          <div className="cp-pv" id="pv" hidden={mobilePanel === "edit"}>
             {/* Action Toolbar */}
-            <div className="cp-toolbar">
-              <div className="flex items-center gap-2 flex-wrap">
-                {attachedPdf ? (
-                  <div className="cp-view-toggle">
-                    <button
-                      type="button"
-                      className={previewMode === "cover" ? "active" : ""}
-                      onClick={() => setPreviewMode("cover")}
-                    >
-                      <Eye className="w-3.5 h-3.5" />
-                      Cover Page (Page 1)
-                    </button>
-                    <button
-                      type="button"
-                      className={previewMode === "attached" ? "active" : ""}
-                      onClick={() => setPreviewMode("attached")}
-                    >
-                      <FileText className="w-3.5 h-3.5 text-red-500" />
-                      Attached PDF ({attachedPdf.pageCount}p)
-                    </button>
-                    <button
-                      type="button"
-                      className={previewMode === "merged" ? "active" : ""}
-                      onClick={() => setPreviewMode("merged")}
-                    >
-                      <Layers className="w-3.5 h-3.5 text-emerald-500" />
-                      Merged View ({attachedPdf.pageCount + 1}p)
-                    </button>
-                  </div>
+            <div className="cp-pb">
+              <span>
+                <Eye className="i" style={{ width: 16, height: 16 }} />
+                Live preview (A4)
+              </span>
+
+              {attachedPdf && (
+                <button
+                  type="button"
+                  onClick={handleExportMergedPdf}
+                  disabled={busyExport !== null}
+                  className="cp-b p"
+                  title={`Download Merged PDF (${attachedPdf.pageCount + 1} Pages)`}
+                >
+                  {busyExport === "merged" ? (
+                    <Loader2 className="i animate-spin" />
+                  ) : (
+                    <Layers className="i" />
+                  )}
+                  Merged PDF ({attachedPdf.pageCount + 1}p)
+                </button>
+              )}
+
+              <button
+                type="button"
+                onClick={handleExportWord}
+                disabled={busyExport !== null}
+                className={`cp-b ${attachedPdf ? "" : "p"}`}
+                id="wd"
+                title="Download Microsoft Word (.docx)"
+              >
+                {busyExport === "word" ? (
+                  <Loader2 className="i animate-spin" />
                 ) : (
-                  <span className="text-xs font-bold uppercase tracking-wider text-[var(--mut)] flex items-center gap-1.5">
-                    <Sparkles className="w-3.5 h-3.5 text-blue-500" />
-                    Live Preview (A4)
-                  </span>
+                  <FileCode className="i" />
                 )}
-              </div>
+                Word
+              </button>
 
-              <div className="flex items-center gap-2 flex-wrap">
-                {attachedPdf && (
-                  <button
-                    type="button"
-                    onClick={handleExportMergedPdf}
-                    disabled={busyExport !== null}
-                    className="cp-btn primary"
-                    title={`Download Merged PDF (${attachedPdf.pageCount + 1} Pages)`}
-                  >
-                    {busyExport === "merged" ? (
-                      <Loader2 className="w-4 h-4 animate-spin" />
-                    ) : (
-                      <Layers className="w-4 h-4" />
-                    )}
-                    Download Merged PDF ({attachedPdf.pageCount + 1} Pages)
-                  </button>
+              <button
+                type="button"
+                onClick={handleExportPdf}
+                disabled={busyExport !== null}
+                className="cp-b"
+                id="pd"
+                title="Download PDF Document"
+              >
+                {busyExport === "pdf" ? (
+                  <Loader2 className="i animate-spin" />
+                ) : (
+                  <Download className="i" />
                 )}
+                Cover PDF
+              </button>
 
-                <button
-                  type="button"
-                  onClick={handleExportWord}
-                  disabled={busyExport !== null}
-                  className={`cp-btn ${attachedPdf ? "secondary" : "primary"}`}
-                  title="Download Microsoft Word (.docx)"
-                >
-                  {busyExport === "word" ? (
-                    <Loader2 className="w-4 h-4 animate-spin" />
-                  ) : (
-                    <FileCode className="w-4 h-4" />
-                  )}
-                  Word (.docx)
-                </button>
+              <button
+                type="button"
+                onClick={handleExportJpg}
+                disabled={busyExport !== null}
+                className="cp-b"
+                id="jp"
+                title="Download High-Res JPG"
+              >
+                {busyExport === "jpg" ? (
+                  <Loader2 className="i animate-spin" />
+                ) : (
+                  <FileImage className="i" />
+                )}
+                JPG
+              </button>
 
-                <button
-                  type="button"
-                  onClick={handleExportPdf}
-                  disabled={busyExport !== null}
-                  className="cp-btn secondary"
-                  title="Download PDF Document"
-                >
-                  {busyExport === "pdf" ? (
-                    <Loader2 className="w-4 h-4 animate-spin" />
-                  ) : (
-                    <Download className="w-4 h-4" />
-                  )}
-                  Cover PDF
-                </button>
-
-                <button
-                  type="button"
-                  onClick={handleExportJpg}
-                  disabled={busyExport !== null}
-                  className="cp-btn secondary"
-                  title="Download High-Res JPG"
-                >
-                  {busyExport === "jpg" ? (
-                    <Loader2 className="w-4 h-4 animate-spin" />
-                  ) : (
-                    <FileImage className="w-4 h-4" />
-                  )}
-                  JPG
-                </button>
-
-                <button
-                  type="button"
-                  onClick={handlePrint}
-                  className="cp-btn secondary"
-                  title="Direct 1-Page A4 Print Dialog"
-                >
-                  <Printer className="w-4 h-4" />
-                  Print
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={handlePrint}
+                className="cp-b"
+                id="pt"
+                title="Direct 1-Page A4 Print Dialog"
+              >
+                <Printer className="i" />
+                Print
+              </button>
             </div>
 
             {/* Paper Sheet Viewport with Scaling */}
-            <div ref={containerRef} className="cp-paper-viewport">
+            <div className="cp-pw">
               <div
-                style={{
-                  transform: `scale(${scale})`,
-                  transformOrigin: "top center",
-                  marginBottom: scale < 1 ? `-${1123 * (1 - scale)}px` : "0px",
-                }}
-                className="w-full flex flex-col items-center gap-7"
+                ref={containerRef}
+                className="cp-wr"
+                id="wr"
+                style={{ height: `${1123 * scale}px` }}
               >
                 {/* 1. Cover Page Sheet (Shown in 'cover' and 'merged' mode) */}
                 {(previewMode === "cover" || previewMode === "merged") && (
                   <article
-                    id="paper-sheet"
+                    id="pp"
                     ref={paperRef}
-                    className="paper-sheet"
+                    className="cp-pp"
+                    style={{
+                      transform: `scale(${scale})`,
+                      transformOrigin: "0 0",
+                    }}
                   >
                     {/* Daffodil International University Official Logo */}
                     <div className="doc-logo-container">
