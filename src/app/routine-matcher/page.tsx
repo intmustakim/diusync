@@ -70,6 +70,8 @@ interface ParticipantOption {
   label: string;
   type: "Section" | "Teacher";
   department: string;
+  batch?: string;
+  section?: string;
 }
 
 function RoutineMatcherContent() {
@@ -140,16 +142,25 @@ function RoutineMatcherContent() {
 
   // Collect all sections and teachers across classes
   const { availableOptions } = useMemo(() => {
-    const sectionsSet = new Set<string>();
+    const sectionsMap = new Map<string, ParticipantOption>();
     const teacherMap = new Map<string, { initials: string; dept: string }>();
 
     classes.forEach((c) => {
-      const d = (c.department || "").toLowerCase();
+      const d = (c.department || "").trim().toLowerCase();
       if (d && c.batch && c.section) {
         const batchNum = c.batch.trim();
         const secName = c.section.trim();
         const secId = `${d}-${batchNum}-${secName}`;
-        sectionsSet.add(secId);
+        if (!sectionsMap.has(secId)) {
+          sectionsMap.set(secId, {
+            id: secId,
+            label: `${batchNum}-${secName}`,
+            type: "Section",
+            department: d,
+            batch: batchNum,
+            section: secName,
+          });
+        }
       }
 
       if (c.teacherInitials) {
@@ -163,54 +174,111 @@ function RoutineMatcherContent() {
       }
     });
 
-    const opts: ParticipantOption[] = [];
-
-    // Sections
-    sectionsSet.forEach((secId) => {
-      const parts = secId.split("-");
-      const d = parts[0];
-      const batch = parts[1];
-      const sec = parts.slice(2).join("-");
-      opts.push({
-        id: secId,
-        label: `${batch}-${sec}`,
-        type: "Section",
-        department: d,
+    // 1. Sort sections: Department -> Batch (numeric) -> Section (natural alphanumeric A, B, C, ...)
+    const sectionOpts: ParticipantOption[] = Array.from(sectionsMap.values()).sort((a, b) => {
+      if (a.department !== b.department) {
+        return a.department.localeCompare(b.department);
+      }
+      const numA = parseInt(a.batch || "", 10);
+      const numB = parseInt(b.batch || "", 10);
+      if (!isNaN(numA) && !isNaN(numB) && numA !== numB) {
+        return numA - numB;
+      }
+      if (a.batch !== b.batch) {
+        return (a.batch || "").localeCompare(b.batch || "", undefined, { numeric: true });
+      }
+      return (a.section || "").localeCompare(b.section || "", undefined, {
+        numeric: true,
+        sensitivity: "base",
       });
     });
 
-    // Teachers
-    teacherMap.forEach(({ initials, dept }) => {
-      opts.push({
+    // 2. Sort teachers alphabetically
+    const teacherOpts: ParticipantOption[] = Array.from(teacherMap.values())
+      .map(({ initials, dept }) => ({
         id: initials,
         label: initials,
-        type: "Teacher",
+        type: "Teacher" as const,
         department: dept,
+      }))
+      .sort((a, b) => {
+        if (a.department !== b.department) {
+          return a.department.localeCompare(b.department);
+        }
+        return a.label.localeCompare(b.label);
       });
-    });
 
-    return { availableOptions: opts };
+    return { availableOptions: [...sectionOpts, ...teacherOpts] };
   }, [classes]);
 
   // Autocomplete suggestions based on query and selected department
   const filteredSuggestions = useMemo(() => {
-    const v = query.trim().toLowerCase().replace(/[ _]/g, "-");
-    if (!v) return [];
+    const raw = query.trim().toLowerCase();
+    if (!raw) return [];
+
+    // Strip leading '+' or spaces if user typed "+ 48"
+    const cleanedRaw = raw.replace(/^\++\s*/, "");
+    const v = cleanedRaw.replace(/[ _]/g, "-");
+    const vClean = cleanedRaw.replace(/[^a-z0-9]/g, "");
 
     const targetDept = selectedDept.toLowerCase();
 
-    return availableOptions
-      .filter((o) => {
-        if (people.includes(o.id)) return false;
-        // Check department match
-        const matchesDept = !targetDept || o.department === targetDept;
-        if (!matchesDept) return false;
+    const matches = availableOptions.filter((o) => {
+      if (people.includes(o.id)) return false;
+      // Check department match
+      const matchesDept = !targetDept || o.department === targetDept;
+      if (!matchesDept) return false;
 
-        const idLow = o.id.toLowerCase();
-        const labelLow = o.label.toLowerCase();
-        return idLow.includes(v) || labelLow.includes(v);
-      })
-      .slice(0, 8);
+      const idLow = o.id.toLowerCase();
+      const labelLow = o.label.toLowerCase();
+      const idClean = idLow.replace(/[^a-z0-9]/g, "");
+      const labelClean = labelLow.replace(/[^a-z0-9]/g, "");
+
+      return (
+        idLow.includes(v) ||
+        labelLow.includes(v) ||
+        (vClean.length > 0 && (idClean.includes(vClean) || labelClean.includes(vClean)))
+      );
+    });
+
+    // Rank matching results
+    matches.sort((a, b) => {
+      const aId = a.id.toLowerCase();
+      const bId = b.id.toLowerCase();
+      const aLabel = a.label.toLowerCase();
+      const bLabel = b.label.toLowerCase();
+
+      // 1. Exact match
+      const aExact = aLabel === v || aId === v;
+      const bExact = bLabel === v || bId === v;
+      if (aExact && !bExact) return -1;
+      if (!aExact && bExact) return 1;
+
+      // 2. Prefix match on label
+      const aStarts = aLabel.startsWith(v);
+      const bStarts = bLabel.startsWith(v);
+      if (aStarts && !bStarts) return -1;
+      if (!aStarts && bStarts) return 1;
+
+      // 3. For sections in the same batch, keep natural section alphabetical ordering (A, B, C, ...)
+      if (a.type === "Section" && b.type === "Section") {
+        if (a.batch === b.batch) {
+          return (a.section || "").localeCompare(b.section || "", undefined, {
+            numeric: true,
+            sensitivity: "base",
+          });
+        }
+        const numA = parseInt(a.batch || "", 10);
+        const numB = parseInt(b.batch || "", 10);
+        if (!isNaN(numA) && !isNaN(numB) && numA !== numB) {
+          return numA - numB;
+        }
+      }
+
+      return 0;
+    });
+
+    return matches.slice(0, 80);
   }, [query, selectedDept, availableOptions, people]);
 
   // Add participant
@@ -639,6 +707,11 @@ function RoutineMatcherContent() {
                         type="button"
                         className={idx === activeSuggestion ? "on" : ""}
                         onClick={() => handleAddParticipant(item.id)}
+                        ref={(el) => {
+                          if (idx === activeSuggestion && el) {
+                            el.scrollIntoView({ block: "nearest" });
+                          }
+                        }}
                       >
                         <span>{item.id}</span>
                         <small>{item.type}</small>
