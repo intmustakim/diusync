@@ -134,7 +134,7 @@
 /* 2-Column Layout */
 .cp-lay {
   display: grid;
-  gap: 14px;
+  gap: 16px;
   margin-top: 22px;
   grid-template-columns: minmax(0, 1fr);
   align-items: start;
@@ -146,9 +146,42 @@
   min-width: 0;
 }
 
-.cp-fm[hidden],
-.cp-pv[hidden] {
-  display: none !important;
+.cp-pv {
+  min-width: 0;
+  display: block;
+}
+
+/* On mobile (< 860px), toggle using .mob-hidden */
+@media (max-width: 859px) {
+  .cp-fm.mob-hidden,
+  .cp-pv.mob-hidden {
+    display: none !important;
+  }
+}
+
+/* On desktop (>= 860px), BOTH panels are ALWAYS visible side-by-side */
+@media (min-width: 860px) {
+  .cp-mt {
+    display: none !important;
+  }
+  .cp-lay {
+    display: grid !important;
+    grid-template-columns: minmax(0, 430px) minmax(0, 1fr) !important;
+    gap: 20px !important;
+    align-items: start !important;
+  }
+  .cp-fm,
+  .cp-fm.mob-hidden {
+    display: grid !important;
+    visibility: visible !important;
+  }
+  .cp-pv,
+  .cp-pv.mob-hidden {
+    display: block !important;
+    visibility: visible !important;
+    position: sticky !important;
+    top: 76px !important;
+  }
 }
 
 /* Card */

@@ -53,7 +53,6 @@ import {
   getPdfPageCount,
   downloadPdfBytes,
 } from "@/lib/pdf-merger";
-import { AttachedPdfViewer } from "./components/AttachedPdfViewer";
 import "./coverpage.css";
 
 const REPORT_TYPES = [
@@ -700,7 +699,7 @@ export default function CoverPageStudio() {
         {/* Main 2-Column Grid */}
         <div className="cp-lay">
           {/* Left Column: Form Controls */}
-          <div className="cp-fm" id="fm" hidden={mobilePanel === "preview"}>
+          <div className={`cp-fm ${mobilePanel === "preview" ? "mob-hidden" : ""}`} id="fm">
             {/* Card 1: Official Required Templates */}
             <div className="cp-c">
               <div className="cp-ch">
@@ -1355,7 +1354,7 @@ export default function CoverPageStudio() {
           </div>
 
           {/* Right Column: Live A4 Paper Sheet Preview & Actions */}
-          <div className="cp-pv" id="pv" hidden={mobilePanel === "edit"}>
+          <div className={`cp-pv ${mobilePanel === "edit" ? "mob-hidden" : ""}`} id="pv">
             {/* Action Toolbar */}
             <div className="cp-pb">
               <span>
@@ -1448,17 +1447,16 @@ export default function CoverPageStudio() {
                 id="wr"
                 style={{ height: `${1123 * scale}px` }}
               >
-                {/* 1. Cover Page Sheet (Shown in 'cover' and 'merged' mode) */}
-                {(previewMode === "cover" || previewMode === "merged") && (
-                  <article
-                    id="pp"
-                    ref={paperRef}
-                    className="cp-pp"
-                    style={{
-                      transform: `scale(${scale})`,
-                      transformOrigin: "0 0",
-                    }}
-                  >
+                {/* 1. Cover Page Sheet */}
+                <article
+                  id="pp"
+                  ref={paperRef}
+                  className="cp-pp"
+                  style={{
+                    transform: `scale(${scale})`,
+                    transformOrigin: "0 0",
+                  }}
+                >
                     {/* Daffodil International University Official Logo */}
                     <div className="doc-logo-container">
                       <img
@@ -1831,6 +1829,12 @@ export default function CoverPageStudio() {
                       <span className="info-val">{teacherDesignation}</span>
                     </div>
 
+                    {/* Department Row */}
+                    <div className="info-line">
+                      <span className="info-label">Department:</span>
+                      <span className="info-val">{activeDeptFullName}</span>
+                    </div>
+
                     {/* Submission Date */}
                     <div className="info-line">
                       <span className="info-label">Submission Date:</span>
@@ -1845,29 +1849,6 @@ export default function CoverPageStudio() {
                     Edited By DIUSync.com/coverpage
                   </div>
                 </article>
-                )}
-
-                {/* 2. Attached PDF Pages (Rendered via PDF.js canvas sheets) */}
-                {attachedPdf && (previewMode === "attached" || previewMode === "merged") && (
-                  <AttachedPdfViewer
-                    bytes={attachedPdf.bytes}
-                    fileName={attachedPdf.name}
-                    pageCount={attachedPdf.pageCount}
-                    sizeStr={attachedPdf.sizeStr}
-                    startPageNumber={previewMode === "merged" ? 2 : 1}
-                    onRemove={() => {
-                      if (attachedPdf?.previewUrl) {
-                        URL.revokeObjectURL(attachedPdf.previewUrl);
-                      }
-                      setAttachedPdf(null);
-                      setPreviewMode("cover");
-                      toast("Attached PDF removed");
-                    }}
-                    onChangePdf={() => fileInputRef.current?.click()}
-                    onDownloadMerged={handleExportMergedPdf}
-                    isMerging={busyExport === "merged"}
-                  />
-                )}
               </div>
             </div>
           </div>
