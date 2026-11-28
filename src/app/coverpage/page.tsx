@@ -1579,7 +1579,7 @@ export default function CoverPageStudio() {
             {/* Paper Sheet Viewport with Scaling & Attached PDF live viewer */}
             <div className="cp-pw">
               {attachedPdfs.length > 0 && previewMode === "attached" && (
-                <div className="w-full flex flex-col items-center" style={{ maxWidth: "660px" }}>
+                <div className="w-full flex flex-col items-center" style={{ maxWidth: "860px" }}>
                   <AttachedPdfViewer
                     items={attachedPdfs.map((p) => ({
                       id: p.id,
