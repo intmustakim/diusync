@@ -49,7 +49,7 @@
 .mx-hd{text-align:center;font-size:12px;font-weight:700;color:var(--mut);padding:4px 0;letter-spacing:.06em}
 .mx-hd.td{color:var(--fg)}
 .mx-tl{display:flex;align-items:center;font-size:11.5px;font-weight:700;color:var(--mut);line-height:1.25}
-.mx-cl{height:44px;border:1px solid var(--bd);border-radius:11px;background:var(--sub);color:var(--mut);font:700 12px "Geist Mono",ui-monospace,monospace;cursor:pointer;transition:transform .1s}
+.mx-cl{height:44px;border:0;border-radius:11px;background:var(--sub);color:var(--mut);font:700 12px "Geist Mono",ui-monospace,monospace;cursor:pointer;transition:transform .1s}
 .mx-cl:hover{transform:scale(1.06)}
 .mx-cl.all{background:#16a34a;color:#fff;border-color:#16a34a}
 .mx-cl.alm{background:color-mix(in srgb,#16a34a 28%,transparent);color:var(--fg);border-color:color-mix(in srgb,#16a34a 40%,transparent)}
@@ -149,10 +149,48 @@ html.dark .mx-cl,
 .dark .mx-cl {
   background: #1c1c1a;
   border: 1px solid #2e2e2a;
+  color: #73736c;
 }
 html.dark .mx-cl:hover,
 .dark .mx-cl:hover {
   border-color: #4f4f49;
+}
+
+/* Everyone free cells: vibrant green in both light and dark mode, exact match to diu-sync-routine-matcher.html */
+.mx-cl.all,
+html.dark .mx-cl.all,
+.dark .mx-cl.all {
+  background: #16a34a !important;
+  color: #ffffff !important;
+  border: 0 !important;
+}
+
+/* Almost (all but one) cells: tinted green in both light and dark mode */
+.mx-cl.alm,
+html.dark .mx-cl.alm,
+.dark .mx-cl.alm {
+  background: rgba(22, 163, 74, 0.28) !important;
+  color: var(--fg) !important;
+  border: 0 !important;
+}
+
+/* Selected cell outline in dark mode */
+html.dark .mx-cl.sel,
+.dark .mx-cl.sel {
+  outline: 3px solid #ffffff !important;
+  outline-offset: 1px !important;
+}
+
+/* Legend dots in dark mode */
+html.dark .mx-lg span:nth-child(2) i,
+.dark .mx-lg span:nth-child(2) i {
+  background: rgba(22, 163, 74, 0.32) !important;
+  border: 1px solid rgba(22, 163, 74, 0.45);
+}
+html.dark .mx-lg span:last-child i,
+.dark .mx-lg span:last-child i {
+  background: #1c1c1a !important;
+  border: 1px solid #2e2e2a;
 }
 
 html.dark .mx-s,
