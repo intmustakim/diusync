@@ -1477,7 +1477,7 @@ export default function CoverPageStudio() {
                 >
                   <div
                     style={{
-                      padding: "70px 72px 40px",
+                      padding: "48px 56px 40px",
                       height: "100%",
                       position: "relative",
                       boxSizing: "border-box",
@@ -1487,40 +1487,39 @@ export default function CoverPageStudio() {
                     }}
                   >
                     {/* Daffodil International University Official Logo */}
-                    <div style={{ display: "flex", justifyContent: "center" }}>
+                    <div style={{ display: "flex", justifyContent: "center", marginBottom: "16px" }}>
                       <img
                         src="/diu_coverpage_logo.png"
                         alt="Daffodil International University"
-                        style={{ height: "105px", width: "auto", objectFit: "contain" }}
+                        style={{ height: "82px", width: "auto", objectFit: "contain" }}
                       />
                     </div>
 
-                    {/* Document Title */}
+                    {/* Document Title (Sans-serif Calibri / Arial) */}
                     <div
                       style={{
                         textAlign: "center",
-                        fontSize: "34px",
+                        fontSize: "26px",
                         fontWeight: 700,
-                        marginTop: "34px",
-                        fontFamily: "'Times New Roman', Times, serif",
+                        fontFamily: "Calibri, Arial, sans-serif",
                         color: "#000000",
                         lineHeight: 1.2,
+                        marginBottom: "16px",
                       }}
                     >
                       {reportTitle || "Theory Assignment Report"}
                     </div>
 
-                    {/* Rubric & Marking Table (Exact 1:1 diu-sync-cover-page.html Replica) */}
+                    {/* Rubric & Marking Table (Exact 1:1 Match) */}
                     {includeRubric && (
                       <table
                         style={{
                           width: "100%",
                           borderCollapse: "collapse",
-                          marginTop: "22px",
-                          fontSize: "12.5px",
                           fontFamily: "'Times New Roman', Times, serif",
                           color: "#000000",
                           backgroundColor: "#ffffff",
+                          fontSize: "12px",
                         }}
                       >
                         <tbody>
@@ -1532,8 +1531,8 @@ export default function CoverPageStudio() {
                                 border: "1px solid #000000",
                                 textAlign: "center",
                                 fontWeight: 700,
-                                fontSize: "15px",
-                                padding: "6px",
+                                fontSize: "13.5px",
+                                padding: "4px 6px",
                               }}
                             >
                               {rubricHeader || "Only for the course Teacher"}
@@ -1542,16 +1541,16 @@ export default function CoverPageStudio() {
 
                           {/* Row 1: Headings */}
                           <tr>
-                            <td style={{ border: "1px solid #000000", width: "27%" }} />
-                            <td style={{ border: "1px solid #000000", width: "7%" }} />
+                            <td colSpan={2} style={{ border: "1px solid #000000" }} />
                             <td
                               style={{
                                 border: "1px solid #000000",
                                 width: "13.2%",
                                 textAlign: "center",
                                 fontWeight: 700,
-                                padding: "4px",
-                                lineHeight: "1.2",
+                                padding: "3px 2px",
+                                lineHeight: "1.15",
+                                fontSize: "11px",
                               }}
                             >
                               Needs
@@ -1564,8 +1563,9 @@ export default function CoverPageStudio() {
                                 width: "13.2%",
                                 textAlign: "center",
                                 fontWeight: 700,
-                                padding: "4px",
-                                lineHeight: "1.2",
+                                padding: "3px 2px",
+                                lineHeight: "1.15",
+                                fontSize: "11px",
                               }}
                             >
                               Developing
@@ -1576,8 +1576,9 @@ export default function CoverPageStudio() {
                                 width: "13.2%",
                                 textAlign: "center",
                                 fontWeight: 700,
-                                padding: "4px",
-                                lineHeight: "1.2",
+                                padding: "3px 2px",
+                                lineHeight: "1.15",
+                                fontSize: "11px",
                               }}
                             >
                               Sufficient
@@ -1588,8 +1589,9 @@ export default function CoverPageStudio() {
                                 width: "13.2%",
                                 textAlign: "center",
                                 fontWeight: 700,
-                                padding: "4px",
-                                lineHeight: "1.2",
+                                padding: "3px 2px",
+                                lineHeight: "1.15",
+                                fontSize: "11px",
                               }}
                             >
                               Above
@@ -1602,8 +1604,9 @@ export default function CoverPageStudio() {
                                 width: "13.2%",
                                 textAlign: "center",
                                 fontWeight: 700,
-                                padding: "4px",
-                                lineHeight: "1.2",
+                                padding: "3px 2px",
+                                lineHeight: "1.15",
+                                fontSize: "11px",
                               }}
                             >
                               Total
@@ -1619,36 +1622,81 @@ export default function CoverPageStudio() {
                               style={{
                                 border: "1px solid #000000",
                                 fontWeight: 700,
-                                padding: "4px 6px",
+                                padding: "3px 4px",
+                                textAlign: "center",
+                                fontSize: "11px",
                               }}
                             >
                               Allocate mark &amp; Percentage
                             </td>
-                            <td style={{ border: "1px solid #000000", textAlign: "center", fontWeight: 700 }}>
+                            <td
+                              style={{
+                                border: "1px solid #000000",
+                                textAlign: "center",
+                                fontWeight: 700,
+                                fontSize: "11px",
+                                padding: "3px 2px",
+                              }}
+                            >
                               25%
                             </td>
-                            <td style={{ border: "1px solid #000000", textAlign: "center", fontWeight: 700 }}>
+                            <td
+                              style={{
+                                border: "1px solid #000000",
+                                textAlign: "center",
+                                fontWeight: 700,
+                                fontSize: "11px",
+                                padding: "3px 2px",
+                              }}
+                            >
                               50%
                             </td>
-                            <td style={{ border: "1px solid #000000", textAlign: "center", fontWeight: 700 }}>
+                            <td
+                              style={{
+                                border: "1px solid #000000",
+                                textAlign: "center",
+                                fontWeight: 700,
+                                fontSize: "11px",
+                                padding: "3px 2px",
+                              }}
+                            >
                               75%
                             </td>
-                            <td style={{ border: "1px solid #000000", textAlign: "center", fontWeight: 700 }}>
+                            <td
+                              style={{
+                                border: "1px solid #000000",
+                                textAlign: "center",
+                                fontWeight: 700,
+                                fontSize: "11px",
+                                padding: "3px 2px",
+                              }}
+                            >
                               100%
                             </td>
-                            <td style={{ border: "1px solid #000000", textAlign: "center", fontWeight: 700 }}>
+                            <td
+                              style={{
+                                border: "1px solid #000000",
+                                textAlign: "center",
+                                fontWeight: 700,
+                                fontSize: "11px",
+                                padding: "3px 2px",
+                              }}
+                            >
                               {rubricTotal}
                             </td>
                           </tr>
 
                           {/* Criteria Rows */}
                           {rubricCriteria.map((crit, idx) => (
-                            <tr key={crit.id || idx} style={{ height: "27px" }}>
+                            <tr key={crit.id || idx} style={{ height: "25px" }}>
                               <td
                                 style={{
                                   border: "1px solid #000000",
+                                  width: "27%",
                                   fontWeight: 700,
                                   padding: "3px 6px",
+                                  fontSize: "11.5px",
+                                  lineHeight: "1.15",
                                 }}
                               >
                                 {crit.label}
@@ -1656,8 +1704,10 @@ export default function CoverPageStudio() {
                               <td
                                 style={{
                                   border: "1px solid #000000",
+                                  width: "7%",
                                   textAlign: "center",
                                   fontWeight: 700,
+                                  fontSize: "11.5px",
                                 }}
                               >
                                 {crit.maxMark}
@@ -1671,14 +1721,15 @@ export default function CoverPageStudio() {
                           ))}
 
                           {/* Total Obtained Mark */}
-                          <tr style={{ height: "27px" }}>
+                          <tr style={{ height: "25px" }}>
                             <td
                               colSpan={6}
                               style={{
                                 border: "1px solid #000000",
                                 textAlign: "right",
                                 fontWeight: 700,
-                                padding: "3px 6px",
+                                padding: "3px 8px",
+                                fontSize: "11.5px",
                               }}
                             >
                               Total obtained mark
@@ -1687,13 +1738,14 @@ export default function CoverPageStudio() {
                           </tr>
 
                           {/* Comments */}
-                          <tr style={{ height: "60px" }}>
+                          <tr style={{ height: "65px" }}>
                             <td
                               style={{
                                 border: "1px solid #000000",
                                 fontWeight: 700,
-                                padding: "3px 6px",
+                                padding: "4px 6px",
                                 verticalAlign: "top",
+                                fontSize: "11.5px",
                               }}
                             >
                               Comments
@@ -1704,193 +1756,113 @@ export default function CoverPageStudio() {
                       </table>
                     )}
 
-                    {/* Semester */}
+                    {/* Details Section Below Table */}
                     <div
                       style={{
-                        marginTop: "30px",
-                        fontSize: "22px",
+                        marginTop: "20px",
                         fontFamily: "'Times New Roman', Times, serif",
                         color: "#000000",
+                        fontSize: "15px",
+                        lineHeight: 1.4,
                       }}
                     >
-                      <b>Semester:</b>{" "}
-                      <span style={{ fontWeight: 700 }}>
-                        {semester === "__custom__" ? customSemester : semester}
-                      </span>
-                    </div>
+                      {/* Semester */}
+                      <div style={{ marginBottom: "14px", fontSize: "17px", fontWeight: 700 }}>
+                        Semester: {semester === "__custom__" ? customSemester : semester}
+                      </div>
 
-                    {/* Single vs Group Student info */}
-                    {!isGroupAssignment ? (
-                      <>
-                        <div
+                      {/* Single vs Group Student info */}
+                      {!isGroupAssignment ? (
+                        <>
+                          <div style={{ marginBottom: "12px" }}>
+                            <b>Student Name:</b> {studentName}
+                          </div>
+
+                          <div style={{ marginBottom: "12px" }}>
+                            <b>Student ID:</b> {studentId}
+                          </div>
+
+                          <div style={{ display: "flex", marginBottom: "12px" }}>
+                            <div style={{ width: "42%" }}>
+                              <b>Batch:</b> {batch}
+                            </div>
+                            <div>
+                              <b>Section:</b> {section}
+                            </div>
+                          </div>
+                        </>
+                      ) : (
+                        <table
                           style={{
-                            marginTop: "22px",
-                            fontSize: "19px",
-                            fontFamily: "'Times New Roman', Times, serif",
-                            color: "#000000",
+                            width: "100%",
+                            borderCollapse: "collapse",
+                            marginBottom: "12px",
+                            fontSize: "14px",
                           }}
                         >
-                          <b>Student Name:</b> {studentName}
+                          <tbody>
+                            <tr>
+                              <td
+                                style={{
+                                  border: "1px solid #000000",
+                                  padding: "4px 6px",
+                                  fontWeight: 700,
+                                  width: "60%",
+                                }}
+                              >
+                                Student Name
+                              </td>
+                              <td
+                                style={{
+                                  border: "1px solid #000000",
+                                  padding: "4px 6px",
+                                  fontWeight: 700,
+                                }}
+                              >
+                                Student ID
+                              </td>
+                            </tr>
+                            {groupMembers
+                              .filter((m) => m.name.trim() || m.id.trim())
+                              .map((m, idx) => (
+                                <tr key={idx}>
+                                  <td style={{ border: "1px solid #000000", padding: "4px 6px", height: "26px" }}>
+                                    {m.name}
+                                  </td>
+                                  <td style={{ border: "1px solid #000000", padding: "4px 6px" }}>
+                                    {m.id}
+                                  </td>
+                                </tr>
+                              ))}
+                          </tbody>
+                        </table>
+                      )}
+
+                      {/* Course Code & Name */}
+                      <div style={{ display: "flex", marginBottom: "12px" }}>
+                        <div style={{ width: "42%" }}>
+                          <b>Course Code:</b> {courseCode}
                         </div>
-
-                        <div
-                          style={{
-                            marginTop: "22px",
-                            fontSize: "19px",
-                            fontFamily: "'Times New Roman', Times, serif",
-                            color: "#000000",
-                          }}
-                        >
-                          <b>Student ID:</b> {studentId}
+                        <div>
+                          <b>Course Name:</b> {courseName}
                         </div>
-                      </>
-                    ) : (
-                      <table
-                        style={{
-                          width: "100%",
-                          borderCollapse: "collapse",
-                          marginTop: "22px",
-                          fontSize: "16px",
-                          fontFamily: "'Times New Roman', Times, serif",
-                          color: "#000000",
-                        }}
-                      >
-                        <tbody>
-                          <tr>
-                            <td
-                              style={{
-                                border: "1px solid #000000",
-                                padding: "5px 8px",
-                                fontWeight: 700,
-                                width: "60%",
-                              }}
-                            >
-                              Student name
-                            </td>
-                            <td
-                              style={{
-                                border: "1px solid #000000",
-                                padding: "5px 8px",
-                                fontWeight: 700,
-                              }}
-                            >
-                              Student ID
-                            </td>
-                          </tr>
-                          {groupMembers
-                            .filter((m) => m.name.trim() || m.id.trim())
-                            .map((m, idx) => (
-                              <tr key={idx}>
-                                <td style={{ border: "1px solid #000000", padding: "5px 8px", height: "28px" }}>
-                                  {m.name}
-                                </td>
-                                <td style={{ border: "1px solid #000000", padding: "5px 8px" }}>
-                                  {m.id}
-                                </td>
-                              </tr>
-                            ))}
-                        </tbody>
-                      </table>
-                    )}
-
-                    {/* Batch & Section */}
-                    <div
-                      style={{
-                        display: "flex",
-                        gap: "30px",
-                        marginTop: "22px",
-                        fontSize: "19px",
-                        fontFamily: "'Times New Roman', Times, serif",
-                        color: "#000000",
-                      }}
-                    >
-                      <div style={{ flex: 1 }}>
-                        <b>Batch:</b> {batch}
                       </div>
-                      <div style={{ flex: 1 }}>
-                        <b>Section:</b> {section}
+
+                      {/* Course Teacher Name */}
+                      <div style={{ marginBottom: "12px" }}>
+                        <b>Course Teacher Name:</b> {teacherName}
                       </div>
-                    </div>
 
-                    {/* Course Code & Name */}
-                    <div
-                      style={{
-                        display: "flex",
-                        gap: "30px",
-                        marginTop: "22px",
-                        fontSize: "19px",
-                        fontFamily: "'Times New Roman', Times, serif",
-                        color: "#000000",
-                      }}
-                    >
-                      <div style={{ flex: 1 }}>
-                        <b>Course Code:</b> {courseCode}
+                      {/* Designation */}
+                      <div style={{ marginBottom: "12px" }}>
+                        <b>Designation:</b> {teacherDesignation}
                       </div>
-                      <div style={{ flex: 1.3 }}>
-                        <b>Course Name:</b> {courseName}
+
+                      {/* Submission Date */}
+                      <div>
+                        <b>Submission Date:</b>{" "}
+                        {submissionDate || "....... /...... /......."}
                       </div>
-                    </div>
-
-                    {/* Teacher Details */}
-                    <div
-                      style={{
-                        marginTop: "22px",
-                        fontSize: "19px",
-                        fontFamily: "'Times New Roman', Times, serif",
-                        color: "#000000",
-                      }}
-                    >
-                      <b>Course Teacher Name:</b> {teacherName}
-                    </div>
-
-                    <div
-                      style={{
-                        marginTop: "22px",
-                        fontSize: "19px",
-                        fontFamily: "'Times New Roman', Times, serif",
-                        color: "#000000",
-                      }}
-                    >
-                      <b>Designation:</b> {teacherDesignation}
-                    </div>
-
-                    {/* Department Row */}
-                    <div
-                      style={{
-                        marginTop: "22px",
-                        fontSize: "19px",
-                        fontFamily: "'Times New Roman', Times, serif",
-                        color: "#000000",
-                      }}
-                    >
-                      <b>Department:</b> {activeDeptFullName}
-                    </div>
-
-                    {/* Submission Date */}
-                    <div
-                      style={{
-                        marginTop: "22px",
-                        fontSize: "20px",
-                        fontFamily: "'Times New Roman', Times, serif",
-                        color: "#000000",
-                      }}
-                    >
-                      <b>Submission Date:</b> {submissionDate}
-                    </div>
-
-                    {/* Watermark Footer */}
-                    <div
-                      style={{
-                        position: "absolute",
-                        left: 0,
-                        right: 0,
-                        bottom: "22px",
-                        textAlign: "center",
-                        font: "11px Arial, sans-serif",
-                        color: "#667",
-                      }}
-                    >
-                      Edited By DIUSync.com/coverpage
                     </div>
                   </div>
                 </article>
