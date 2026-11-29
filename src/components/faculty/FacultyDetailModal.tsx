@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { X, Check, Copy, Calendar, Mail, ExternalLink } from "lucide-react";
+import { X, Check, Copy, Calendar, ArrowRight, Phone, Mail } from "lucide-react";
 import type { Teacher } from "@/lib/types";
 import { useFacultyImage } from "@/hooks/use-faculty-image";
 import { normalizeMediaUrl } from "@/lib/utils";
@@ -36,13 +36,13 @@ export function FacultyDetailModal({
   const isComingSoon = rawPhoto?.toLowerCase().includes("coming_soon");
   const hasPhoto = Boolean(rawPhoto) && !isComingSoon && !imgError;
 
-  // Reset states on change
+  // Reset states on teacher change
   useEffect(() => {
     setImgError(false);
     setCopied(false);
   }, [teacher]);
 
-  // Handle escape key
+  // Handle escape key and body scroll lock
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape" && isOpen) {
@@ -81,10 +81,10 @@ export function FacultyDetailModal({
       setTimeout(() => {
         setCopied(false);
         setToastMessage(null);
-      }, 2500);
+      }, 2200);
     } catch {
       setToastMessage("Could not copy email");
-      setTimeout(() => setToastMessage(null), 2500);
+      setTimeout(() => setToastMessage(null), 2200);
     }
   };
 
@@ -97,7 +97,7 @@ export function FacultyDetailModal({
         aria-hidden="true"
       />
 
-      {/* Modal / Sheet */}
+      {/* Modal Dialog / Mobile Bottom Sheet */}
       <div
         className={`mo ${isOpen ? "on" : ""}`}
         role="dialog"
@@ -105,6 +105,9 @@ export function FacultyDetailModal({
         aria-labelledby="faculty-modal-title"
         style={{ "--dc": deptColor } as React.CSSProperties}
       >
+        {/* Mobile drag handle bar */}
+        <div className="w-10 h-1.5 rounded-full bg-[var(--bd)] mx-auto mb-4 min-[700px]:hidden" />
+
         {/* Close Button */}
         <button
           type="button"
@@ -112,12 +115,12 @@ export function FacultyDetailModal({
           onClick={onClose}
           aria-label="Close modal"
         >
-          <X className="i w-5 h-5" strokeWidth={1.8} />
+          <X className="i w-5 h-5" strokeWidth={2} />
         </button>
 
-        {/* Modal Content */}
-        <div>
-          {/* Avatar */}
+        {/* Modal Body */}
+        <div className="w-full">
+          {/* Avatar (Large 112px with 30px rounded corners matching exact spec) */}
           <span
             className="fd-av av2"
             style={{ "--dc": deptColor } as React.CSSProperties}
@@ -135,65 +138,81 @@ export function FacultyDetailModal({
             )}
           </span>
 
-          {/* Name & Title */}
+          {/* Name & Designation */}
           <h2 id="faculty-modal-title">{teacher.name}</h2>
           <p className="ds">{teacher.designation || "Faculty Member"}</p>
 
-          {/* Meta Chips */}
+          {/* Meta Chips Row */}
           <div className="rw">
             <span>
               <i style={{ backgroundColor: deptColor }} />
               {deptUpper} department
             </span>
+
             {teacher.initial && (
               <span>Initial {teacher.initial.toUpperCase()}</span>
             )}
-            {teacher.number && <span>Call {teacher.number}</span>}
+
+            {teacher.number && (
+              <a
+                href={`tel:${teacher.number}`}
+                className="inline-flex items-center gap-1.5 hover:underline"
+              >
+                <Phone className="w-3.5 h-3.5 text-[var(--mut)]" />
+                <span>Call {teacher.number}</span>
+              </a>
+            )}
           </div>
 
           {/* Action Buttons */}
           <div className="ac">
+            {/* Primary Action: View weekly routine */}
             <Link
               href={routineHref}
               className="p"
               onClick={onClose}
             >
-              <Calendar className="w-4 h-4 mr-1" strokeWidth={1.8} />
+              <Calendar className="w-4 h-4 mr-1.5 shrink-0" strokeWidth={1.8} />
               View weekly routine
             </Link>
 
+            {/* Secondary Action: Copy Email */}
             {teacher.email && (
               <button
                 type="button"
                 onClick={handleCopyEmail}
-                className="flex items-center justify-center gap-2"
               >
                 {copied ? (
                   <>
-                    <Check className="w-4 h-4 text-emerald-500" strokeWidth={2} />
+                    <Check className="w-4 h-4 text-emerald-500 mr-1.5 shrink-0" strokeWidth={2.2} />
                     <span>Email copied</span>
                   </>
                 ) : (
                   <>
-                    <Copy className="w-4 h-4" strokeWidth={1.8} />
-                    <span>Copy email ({teacher.email})</span>
+                    <Copy className="w-4 h-4 mr-1.5 shrink-0" strokeWidth={1.8} />
+                    <span>Copy email</span>
                   </>
                 )}
               </button>
             )}
 
+            {/* Tertiary Action: View full profile page */}
             <Link
               href={profileHref}
               onClick={onClose}
-              className="text-[14px] text-[var(--mut)] hover:text-[var(--fg)] underline decoration-[var(--bd)] hover:decoration-current py-1 text-center"
+              style={{
+                background: "var(--card)",
+                border: "1px solid var(--bd)",
+              }}
             >
-              View full profile page &rarr;
+              <span>View full profile page</span>
+              <ArrowRight className="w-4 h-4 ml-1.5 shrink-0" strokeWidth={1.8} />
             </Link>
           </div>
         </div>
       </div>
 
-      {/* Toast Notification */}
+      {/* Floating Toast Notification */}
       <div
         className={`fd-ts ${toastMessage ? "on" : ""}`}
         role="status"
