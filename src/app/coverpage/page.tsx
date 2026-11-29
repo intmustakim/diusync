@@ -1722,40 +1722,121 @@ export default function CoverPageStudio() {
                     </table>
                   )}
 
-                  {/* Metadata Fields (Exact coordinates from theory-assignment-report.html) */}
+                  {/* Metadata Fields (Exact coordinates from theory-assignment-report.html with interactive inline editing) */}
                   <div className="sem">
                     Semester: {semester === "__custom__" ? customSemester : (semester || "Summer 2026")}
                   </div>
 
                   {!isGroupAssignment ? (
                     <>
-                      <div className="ln" style={{ left: "calc(57 * var(--u))", top: "calc(428 * var(--u))" }}>
-                        Student Name: {studentName}
-                      </div>
-                      <div className="ln" style={{ left: "calc(57 * var(--u))", top: "calc(446 * var(--u))" }}>
-                        Student ID: {studentId}
-                      </div>
-                      <div className="ln" style={{ left: "calc(57 * var(--u))", top: "calc(469 * var(--u))" }}>
-                        Batch: {batch}
-                      </div>
-                      <div className="ln" style={{ left: "calc(202 * var(--u))", top: "calc(469 * var(--u))" }}>
-                        Section: {section}
-                      </div>
-                      <div className="ln" style={{ left: "calc(57 * var(--u))", top: "calc(488 * var(--u))" }}>
-                        Course Code: {courseCode}
-                      </div>
-                      <div className="ln" style={{ left: "calc(202 * var(--u))", top: "calc(488 * var(--u))" }}>
-                        Course Name: {courseName}
-                      </div>
-                      <div className="ln" style={{ left: "calc(57 * var(--u))", top: "calc(510 * var(--u))" }}>
-                        Course Teacher Name: {teacherName}
-                      </div>
-                      <div className="ln" style={{ left: "calc(57 * var(--u))", top: "calc(530 * var(--u))" }}>
-                        Designation: {teacherDesignation}
-                      </div>
-                      <div className="ln" style={{ left: "calc(57 * var(--u))", top: "calc(550 * var(--u))" }}>
-                        Submission Date: {submissionDate || "……. /……/……. "}
-                      </div>
+                      <label className="ln" style={{ left: "calc(57 * var(--u))", top: "calc(428 * var(--u))" }}>
+                        <span className="cp-ln-lbl">Student Name:</span>
+                        <input
+                          type="text"
+                          className="cp-sheet-input"
+                          style={{ width: "calc(325 * var(--u))" }}
+                          value={studentName}
+                          onChange={(e) => setStudentName(e.target.value)}
+                          placeholder=""
+                          aria-label="Student Name"
+                        />
+                      </label>
+                      <label className="ln" style={{ left: "calc(57 * var(--u))", top: "calc(446 * var(--u))" }}>
+                        <span className="cp-ln-lbl">Student ID:</span>
+                        <input
+                          type="text"
+                          className="cp-sheet-input"
+                          style={{ width: "calc(345 * var(--u))" }}
+                          value={studentId}
+                          onChange={(e) => setStudentId(e.target.value)}
+                          placeholder=""
+                          aria-label="Student ID"
+                        />
+                      </label>
+                      <label className="ln" style={{ left: "calc(57 * var(--u))", top: "calc(469 * var(--u))" }}>
+                        <span className="cp-ln-lbl">Batch:</span>
+                        <input
+                          type="text"
+                          className="cp-sheet-input"
+                          style={{ width: "calc(95 * var(--u))" }}
+                          value={batch}
+                          onChange={(e) => setBatch(e.target.value)}
+                          placeholder=""
+                          aria-label="Batch"
+                        />
+                      </label>
+                      <label className="ln" style={{ left: "calc(202 * var(--u))", top: "calc(469 * var(--u))" }}>
+                        <span className="cp-ln-lbl">Section:</span>
+                        <input
+                          type="text"
+                          className="cp-sheet-input"
+                          style={{ width: "calc(210 * var(--u))" }}
+                          value={section}
+                          onChange={(e) => setSection(e.target.value)}
+                          placeholder=""
+                          aria-label="Section"
+                        />
+                      </label>
+                      <label className="ln" style={{ left: "calc(57 * var(--u))", top: "calc(488 * var(--u))" }}>
+                        <span className="cp-ln-lbl">Course Code:</span>
+                        <input
+                          type="text"
+                          className="cp-sheet-input"
+                          style={{ width: "calc(65 * var(--u))" }}
+                          value={courseCode}
+                          onChange={(e) => setCourseCode(e.target.value)}
+                          placeholder=""
+                          aria-label="Course Code"
+                        />
+                      </label>
+                      <label className="ln" style={{ left: "calc(202 * var(--u))", top: "calc(488 * var(--u))" }}>
+                        <span className="cp-ln-lbl">Course Name:</span>
+                        <input
+                          type="text"
+                          className="cp-sheet-input"
+                          style={{ width: "calc(180 * var(--u))" }}
+                          value={courseName}
+                          onChange={(e) => setCourseName(e.target.value)}
+                          placeholder=""
+                          aria-label="Course Name"
+                        />
+                      </label>
+                      <label className="ln" style={{ left: "calc(57 * var(--u))", top: "calc(510 * var(--u))" }}>
+                        <span className="cp-ln-lbl">Course Teacher Name:</span>
+                        <input
+                          type="text"
+                          className="cp-sheet-input"
+                          style={{ width: "calc(265 * var(--u))" }}
+                          value={teacherName}
+                          onChange={(e) => setTeacherName(e.target.value)}
+                          placeholder=""
+                          aria-label="Course Teacher Name"
+                        />
+                      </label>
+                      <label className="ln" style={{ left: "calc(57 * var(--u))", top: "calc(530 * var(--u))" }}>
+                        <span className="cp-ln-lbl">Designation:</span>
+                        <input
+                          type="text"
+                          className="cp-sheet-input"
+                          style={{ width: "calc(325 * var(--u))" }}
+                          value={teacherDesignation}
+                          onChange={(e) => setTeacherDesignation(e.target.value)}
+                          placeholder=""
+                          aria-label="Designation"
+                        />
+                      </label>
+                      <label className="ln" style={{ left: "calc(57 * var(--u))", top: "calc(550 * var(--u))" }}>
+                        <span className="cp-ln-lbl">Submission Date:</span>
+                        <input
+                          type="text"
+                          className="cp-sheet-input cp-sheet-input-date"
+                          style={{ width: "calc(295 * var(--u))" }}
+                          value={submissionDate}
+                          onChange={(e) => setSubmissionDate(e.target.value)}
+                          placeholder="……. /……/……. "
+                          aria-label="Submission Date"
+                        />
+                      </label>
                     </>
                   ) : (
                     <>
@@ -1780,37 +1861,124 @@ export default function CoverPageStudio() {
                               Student ID
                             </td>
                           </tr>
-                          {groupMembers
-                            .filter((m) => m.name.trim() || m.id.trim())
-                            .map((m, idx) => (
-                              <tr key={idx} style={{ height: "calc(16 * var(--u))" }}>
-                                <td style={{ border: "calc(1 * var(--u)) solid #000", padding: "0 calc(4 * var(--u))" }}>{m.name}</td>
-                                <td style={{ border: "calc(1 * var(--u)) solid #000", padding: "0 calc(4 * var(--u))" }}>{m.id}</td>
-                              </tr>
-                            ))}
+                          {groupMembers.map((m, idx) => (
+                            <tr key={idx} style={{ height: "calc(16 * var(--u))" }}>
+                              <td style={{ border: "calc(1 * var(--u)) solid #000", padding: "0" }}>
+                                <input
+                                  type="text"
+                                  className="cp-sheet-input"
+                                  style={{ width: "100%", height: "100%", margin: 0, padding: "0 calc(4 * var(--u))" }}
+                                  value={m.name}
+                                  onChange={(e) => {
+                                    const updated = [...groupMembers];
+                                    updated[idx].name = e.target.value;
+                                    setGroupMembers(updated);
+                                  }}
+                                  placeholder={`Student ${idx + 1}`}
+                                />
+                              </td>
+                              <td style={{ border: "calc(1 * var(--u)) solid #000", padding: "0" }}>
+                                <input
+                                  type="text"
+                                  className="cp-sheet-input"
+                                  style={{ width: "100%", height: "100%", margin: 0, padding: "0 calc(4 * var(--u))" }}
+                                  value={m.id}
+                                  onChange={(e) => {
+                                    const updated = [...groupMembers];
+                                    updated[idx].id = e.target.value;
+                                    setGroupMembers(updated);
+                                  }}
+                                  placeholder="ID"
+                                />
+                              </td>
+                            </tr>
+                          ))}
                         </tbody>
                       </table>
-                      <div className="ln" style={{ left: "calc(57 * var(--u))", top: `calc(${432 + Math.max(groupMembers.length + 1, 2) * 16} * var(--u))` }}>
-                        Batch: {batch}
-                      </div>
-                      <div className="ln" style={{ left: "calc(202 * var(--u))", top: `calc(${432 + Math.max(groupMembers.length + 1, 2) * 16} * var(--u))` }}>
-                        Section: {section}
-                      </div>
-                      <div className="ln" style={{ left: "calc(57 * var(--u))", top: `calc(${452 + Math.max(groupMembers.length + 1, 2) * 16} * var(--u))` }}>
-                        Course Code: {courseCode}
-                      </div>
-                      <div className="ln" style={{ left: "calc(202 * var(--u))", top: `calc(${452 + Math.max(groupMembers.length + 1, 2) * 16} * var(--u))` }}>
-                        Course Name: {courseName}
-                      </div>
-                      <div className="ln" style={{ left: "calc(57 * var(--u))", top: `calc(${474 + Math.max(groupMembers.length + 1, 2) * 16} * var(--u))` }}>
-                        Course Teacher Name: {teacherName}
-                      </div>
-                      <div className="ln" style={{ left: "calc(57 * var(--u))", top: `calc(${494 + Math.max(groupMembers.length + 1, 2) * 16} * var(--u))` }}>
-                        Designation: {teacherDesignation}
-                      </div>
-                      <div className="ln" style={{ left: "calc(57 * var(--u))", top: `calc(${514 + Math.max(groupMembers.length + 1, 2) * 16} * var(--u))` }}>
-                        Submission Date: {submissionDate || "……. /……/……. "}
-                      </div>
+                      <label className="ln" style={{ left: "calc(57 * var(--u))", top: `calc(${432 + Math.max(groupMembers.length + 1, 2) * 16} * var(--u))` }}>
+                        <span className="cp-ln-lbl">Batch:</span>
+                        <input
+                          type="text"
+                          className="cp-sheet-input"
+                          style={{ width: "calc(95 * var(--u))" }}
+                          value={batch}
+                          onChange={(e) => setBatch(e.target.value)}
+                          placeholder=""
+                          aria-label="Batch"
+                        />
+                      </label>
+                      <label className="ln" style={{ left: "calc(202 * var(--u))", top: `calc(${432 + Math.max(groupMembers.length + 1, 2) * 16} * var(--u))` }}>
+                        <span className="cp-ln-lbl">Section:</span>
+                        <input
+                          type="text"
+                          className="cp-sheet-input"
+                          style={{ width: "calc(210 * var(--u))" }}
+                          value={section}
+                          onChange={(e) => setSection(e.target.value)}
+                          placeholder=""
+                          aria-label="Section"
+                        />
+                      </label>
+                      <label className="ln" style={{ left: "calc(57 * var(--u))", top: `calc(${452 + Math.max(groupMembers.length + 1, 2) * 16} * var(--u))` }}>
+                        <span className="cp-ln-lbl">Course Code:</span>
+                        <input
+                          type="text"
+                          className="cp-sheet-input"
+                          style={{ width: "calc(65 * var(--u))" }}
+                          value={courseCode}
+                          onChange={(e) => setCourseCode(e.target.value)}
+                          placeholder=""
+                          aria-label="Course Code"
+                        />
+                      </label>
+                      <label className="ln" style={{ left: "calc(202 * var(--u))", top: `calc(${452 + Math.max(groupMembers.length + 1, 2) * 16} * var(--u))` }}>
+                        <span className="cp-ln-lbl">Course Name:</span>
+                        <input
+                          type="text"
+                          className="cp-sheet-input"
+                          style={{ width: "calc(180 * var(--u))" }}
+                          value={courseName}
+                          onChange={(e) => setCourseName(e.target.value)}
+                          placeholder=""
+                          aria-label="Course Name"
+                        />
+                      </label>
+                      <label className="ln" style={{ left: "calc(57 * var(--u))", top: `calc(${474 + Math.max(groupMembers.length + 1, 2) * 16} * var(--u))` }}>
+                        <span className="cp-ln-lbl">Course Teacher Name:</span>
+                        <input
+                          type="text"
+                          className="cp-sheet-input"
+                          style={{ width: "calc(265 * var(--u))" }}
+                          value={teacherName}
+                          onChange={(e) => setTeacherName(e.target.value)}
+                          placeholder=""
+                          aria-label="Course Teacher Name"
+                        />
+                      </label>
+                      <label className="ln" style={{ left: "calc(57 * var(--u))", top: `calc(${494 + Math.max(groupMembers.length + 1, 2) * 16} * var(--u))` }}>
+                        <span className="cp-ln-lbl">Designation:</span>
+                        <input
+                          type="text"
+                          className="cp-sheet-input"
+                          style={{ width: "calc(325 * var(--u))" }}
+                          value={teacherDesignation}
+                          onChange={(e) => setTeacherDesignation(e.target.value)}
+                          placeholder=""
+                          aria-label="Designation"
+                        />
+                      </label>
+                      <label className="ln" style={{ left: "calc(57 * var(--u))", top: `calc(${514 + Math.max(groupMembers.length + 1, 2) * 16} * var(--u))` }}>
+                        <span className="cp-ln-lbl">Submission Date:</span>
+                        <input
+                          type="text"
+                          className="cp-sheet-input cp-sheet-input-date"
+                          style={{ width: "calc(295 * var(--u))" }}
+                          value={submissionDate}
+                          onChange={(e) => setSubmissionDate(e.target.value)}
+                          placeholder="……. /……/……. "
+                          aria-label="Submission Date"
+                        />
+                      </label>
                     </>
                   )}
                 </article>

@@ -836,6 +836,66 @@
   white-space: nowrap;
   font-family: "Times New Roman", Times, "Liberation Serif", serif;
   color: #000000;
+  display: flex;
+  align-items: center;
+  cursor: text;
+}
+
+.cp-pp .ln .cp-ln-lbl {
+  flex-shrink: 0;
+  margin-right: calc(4 * var(--u));
+  user-select: none;
+}
+
+/* Interactive inline sheet input matching blue focus screenshot */
+.cp-sheet-input {
+  font-family: "Times New Roman", Times, "Liberation Serif", serif !important;
+  font-weight: 700 !important;
+  font-size: calc(11.2 * var(--u)) !important;
+  line-height: calc(14 * var(--u)) !important;
+  color: #000000 !important;
+  background: transparent;
+  border: calc(1 * var(--u)) solid transparent;
+  border-radius: calc(2.5 * var(--u));
+  padding: 0 calc(4 * var(--u));
+  margin: 0;
+  height: calc(16 * var(--u));
+  box-sizing: border-box;
+  outline: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+  vertical-align: middle;
+}
+
+.cp-sheet-input:hover {
+  border-color: rgba(0, 83, 156, 0.45);
+  background: rgba(229, 237, 245, 0.45);
+}
+
+.cp-sheet-input:focus,
+.cp-sheet-input:focus-visible {
+  border-color: #00539c !important;
+  background: #e5edf5 !important;
+  box-shadow: 0 0 0 calc(1 * var(--u)) #00539c !important;
+  outline: none !important;
+}
+
+.cp-sheet-input::placeholder {
+  color: #000000;
+  opacity: 0.85;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 700;
+}
+
+/* Export clone and print rules: completely clean pure text */
+#pp-unscaled-export-clone .cp-sheet-input,
+.cp-pp.exporting .cp-sheet-input {
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
 }
 
 .cp-pp .sem {
@@ -1187,6 +1247,15 @@ html.dark .cp-dd button:hover,
     top: 0 !important;
     transform: none !important;
     box-shadow: none !important;
+  }
+
+  .cp-sheet-input {
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    outline: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
   }
 
   @page {

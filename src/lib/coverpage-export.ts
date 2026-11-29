@@ -914,6 +914,29 @@ function createUnscaledClone(element: HTMLElement): HTMLElement {
   clone.style.overflow = "hidden";
   clone.style.boxSizing = "border-box";
   clone.style.setProperty("--u", "1.613821138211382px");
+
+  // Convert inputs to plain spans inside clone for pixel-perfect PDF/image snapshot
+  const origInputs = element.querySelectorAll<HTMLInputElement>("input, textarea");
+  const cloneInputs = clone.querySelectorAll<HTMLInputElement>("input, textarea");
+  for (let i = 0; i < cloneInputs.length; i++) {
+    const origInput = origInputs[i];
+    const cloneInput = cloneInputs[i];
+    const val =
+      (origInput ? origInput.value : cloneInput.value) ||
+      (cloneInput.classList.contains("cp-sheet-input-date") ? cloneInput.placeholder : "") ||
+      "";
+    const span = document.createElement("span");
+    span.className = "cp-sheet-val";
+    span.textContent = val;
+    span.style.fontFamily = "inherit";
+    span.style.fontSize = "inherit";
+    span.style.fontWeight = "inherit";
+    span.style.lineHeight = "inherit";
+    span.style.color = "#000000";
+    span.style.whiteSpace = "pre";
+    cloneInput.parentNode?.replaceChild(span, cloneInput);
+  }
+
   document.body.appendChild(clone);
   return clone;
 }
