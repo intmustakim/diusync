@@ -525,14 +525,14 @@
 }
 
 /* ============================================================== */
-/* DETAIL MODAL & BACKDROP (EXACT MATCH TO HTML TEMPLATE)         */
+/* DETAIL MODAL & BACKDROP (POLISHED & EXACT TO SPEC)            */
 /* ============================================================== */
 
 .msc {
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background: rgba(0, 0, 0, 0.6);
+  background: rgba(0, 0, 0, 0.65);
   backdrop-filter: blur(4px);
   opacity: 0;
   pointer-events: none;
@@ -555,11 +555,11 @@
   border: 1px solid var(--bd);
   border-bottom: 0;
   border-radius: 28px 28px 0 0;
-  padding: 24px 20px calc(44px + env(safe-area-inset-bottom, 0px));
+  padding: 24px 20px calc(48px + env(safe-area-inset-bottom, 0px));
   transform: translateY(100%);
   visibility: hidden;
   transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0.28s;
-  box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.35);
 }
 .mo.on {
   transform: none;
@@ -617,14 +617,15 @@
   margin-top: 8px;
 }
 
+/* Meta Chips Row - Direct Children Only */
 .mo .rw {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   margin-top: 18px;
 }
-.mo .rw span,
-.mo .rw a {
+.mo .rw > span,
+.mo .rw > a {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -632,18 +633,19 @@
   padding: 0 14px;
   border-radius: 999px;
   background: var(--sub);
-  border: 1px solid var(--bd);
+  border: 1px solid color-mix(in srgb, var(--fg) 8%, transparent);
   color: var(--fg);
   font-size: 13.5px;
   font-weight: 700;
   text-decoration: none;
-  transition: background 0.12s;
+  transition: background 0.15s, border-color 0.15s;
 }
-.mo .rw a:hover {
+.mo .rw > a:hover {
   background: var(--bd);
+  border-color: var(--mut);
 }
-.mo .rw span i,
-.mo .rw a i {
+.mo .rw > span i,
+.mo .rw > a i {
   width: 9px;
   height: 9px;
   border-radius: 50%;
@@ -652,6 +654,7 @@
   flex-shrink: 0;
 }
 
+/* Action Buttons Container */
 .mo .ac {
   display: grid;
   gap: 10px;
@@ -664,27 +667,56 @@
   justify-content: center;
   gap: 9px;
   height: 52px;
-  border: 1px solid transparent;
   border-radius: 16px;
-  background: var(--sub);
-  color: var(--fg);
   font: 700 15px Geist, system-ui, sans-serif;
   cursor: pointer;
-  transition: opacity 0.15s, background 0.15s, border-color 0.15s;
+  transition: opacity 0.15s, background 0.15s, border-color 0.15s, transform 0.1s;
   width: 100%;
   text-decoration: none;
+  user-select: none;
 }
-.mo .ac a:hover,
-.mo .ac button:hover {
-  background: var(--bd);
-}
+
+/* 1. Primary Button: View weekly routine */
 .mo .ac a.p {
   background: var(--pri);
   color: var(--onpri);
-  border-color: var(--pri);
+  border: 1px solid var(--pri);
 }
 .mo .ac a.p:hover {
   opacity: 0.92;
+}
+
+/* 2. Secondary Button: Copy Email (Refined elevated shade) */
+.mo .ac button.mo-btn-email {
+  background: color-mix(in srgb, var(--fg) 10%, var(--sub));
+  border: 1px solid color-mix(in srgb, var(--fg) 18%, transparent);
+  color: var(--fg);
+  font-weight: 600;
+}
+.mo .ac button.mo-btn-email:hover {
+  background: color-mix(in srgb, var(--fg) 16%, var(--sub));
+  border-color: color-mix(in srgb, var(--fg) 26%, transparent);
+}
+.mo .ac button.mo-btn-email.copied {
+  background: color-mix(in srgb, #10b981 18%, var(--sub));
+  border-color: rgba(16, 185, 129, 0.45);
+  color: #10b981;
+}
+
+/* 3. Tertiary Button: View full profile page */
+.mo .ac a.mo-btn-profile {
+  height: 48px;
+  background: transparent;
+  border: 1px solid var(--bd);
+  color: var(--mut);
+  font-size: 14.5px;
+  font-weight: 600;
+  border-radius: 14px;
+}
+.mo .ac a.mo-btn-profile:hover {
+  background: var(--sub);
+  color: var(--fg);
+  border-color: var(--fg);
 }
 
 /* toast */

@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { X, Check, Copy, Calendar, ArrowRight, Phone, Mail } from "lucide-react";
+import { X, Check, Copy, Calendar, ArrowRight, Phone } from "lucide-react";
 import type { Teacher } from "@/lib/types";
 import { useFacultyImage } from "@/hooks/use-faculty-image";
 import { normalizeMediaUrl } from "@/lib/utils";
@@ -142,7 +142,7 @@ export function FacultyDetailModal({
           <h2 id="faculty-modal-title">{teacher.name}</h2>
           <p className="ds">{teacher.designation || "Faculty Member"}</p>
 
-          {/* Meta Chips Row */}
+          {/* Meta Chips Row (Direct children without nested spans) */}
           <div className="rw">
             <span>
               <i style={{ backgroundColor: deptColor }} />
@@ -156,10 +156,10 @@ export function FacultyDetailModal({
             {teacher.number && (
               <a
                 href={`tel:${teacher.number}`}
-                className="inline-flex items-center gap-1.5 hover:underline"
+                aria-label={`Call ${teacher.number}`}
               >
-                <Phone className="w-3.5 h-3.5 text-[var(--mut)]" />
-                <span>Call {teacher.number}</span>
+                <Phone className="w-3.5 h-3.5 text-[var(--mut)] shrink-0" strokeWidth={1.8} />
+                Call {teacher.number}
               </a>
             )}
           </div>
@@ -176,10 +176,11 @@ export function FacultyDetailModal({
               View weekly routine
             </Link>
 
-            {/* Secondary Action: Copy Email */}
+            {/* Secondary Action: Copy Email with custom refined shade */}
             {teacher.email && (
               <button
                 type="button"
+                className={`mo-btn-email ${copied ? "copied" : ""}`}
                 onClick={handleCopyEmail}
               >
                 {copied ? (
@@ -189,7 +190,7 @@ export function FacultyDetailModal({
                   </>
                 ) : (
                   <>
-                    <Copy className="w-4 h-4 mr-1.5 shrink-0" strokeWidth={1.8} />
+                    <Copy className="w-4 h-4 mr-1.5 shrink-0 opacity-80" strokeWidth={1.8} />
                     <span>Copy email</span>
                   </>
                 )}
@@ -200,10 +201,7 @@ export function FacultyDetailModal({
             <Link
               href={profileHref}
               onClick={onClose}
-              style={{
-                background: "var(--card)",
-                border: "1px solid var(--bd)",
-              }}
+              className="mo-btn-profile"
             >
               <span>View full profile page</span>
               <ArrowRight className="w-4 h-4 ml-1.5 shrink-0" strokeWidth={1.8} />
