@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { X, Check, Copy, Calendar, ArrowRight, Phone } from "lucide-react";
+import { X, Check, Copy, ArrowRight, Phone } from "lucide-react";
 import type { Teacher } from "@/lib/types";
 import { useFacultyImage } from "@/hooks/use-faculty-image";
 import { normalizeMediaUrl } from "@/lib/utils";
@@ -68,9 +68,6 @@ export function FacultyDetailModal({
   const profileHref = `/faculty/${teacher.department || "General"}/${
     teacher.initial || teacher.id
   }`;
-  const routineHref = teacher.initial
-    ? `/routine?teacher=${encodeURIComponent(teacher.initial)}`
-    : profileHref;
 
   const handleCopyEmail = async () => {
     if (!teacher.email) return;
@@ -119,10 +116,10 @@ export function FacultyDetailModal({
         </button>
 
         {/* Modal Body */}
-        <div className="w-full">
+        <div className="w-full flex flex-col items-center text-center">
           {/* Avatar (Large 112px with 30px rounded corners matching exact spec) */}
           <span
-            className="fd-av av2"
+            className="fd-av av2 mx-auto"
             style={{ "--dc": deptColor } as React.CSSProperties}
           >
             {initials}
@@ -139,11 +136,11 @@ export function FacultyDetailModal({
           </span>
 
           {/* Name & Designation */}
-          <h2 id="faculty-modal-title">{teacher.name}</h2>
-          <p className="ds">{teacher.designation || "Faculty Member"}</p>
+          <h2 id="faculty-modal-title" className="text-center">{teacher.name}</h2>
+          <p className="ds text-center">{teacher.designation || "Faculty Member"}</p>
 
           {/* Meta Chips Row (Direct children without nested spans) */}
-          <div className="rw">
+          <div className="rw justify-center">
             <span>
               <i style={{ backgroundColor: deptColor }} />
               {deptUpper} department
@@ -165,17 +162,7 @@ export function FacultyDetailModal({
           </div>
 
           {/* Action Buttons */}
-          <div className="ac">
-            {/* Primary Action: View weekly routine */}
-            <Link
-              href={routineHref}
-              className="p"
-              onClick={onClose}
-            >
-              <Calendar className="w-4 h-4 mr-1.5 shrink-0" strokeWidth={1.8} />
-              View weekly routine
-            </Link>
-
+          <div className="ac w-full">
             {/* Secondary Action: Copy Email with custom refined shade */}
             {teacher.email && (
               <button
@@ -197,7 +184,7 @@ export function FacultyDetailModal({
               </button>
             )}
 
-            {/* Tertiary Action: View full profile page */}
+            {/* View Full Profile Link */}
             <Link
               href={profileHref}
               onClick={onClose}

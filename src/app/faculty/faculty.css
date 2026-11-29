@@ -594,6 +594,7 @@
   overflow: hidden;
   position: relative;
   flex-shrink: 0;
+  margin: 0 auto;
 }
 .mo .av2 img {
   position: absolute;
@@ -609,18 +610,21 @@
   letter-spacing: -0.05em;
   margin-top: 20px;
   color: var(--fg);
+  text-align: center;
 }
 .mo .ds {
   color: var(--mut);
   font-size: 16px;
   line-height: 1.4;
   margin-top: 8px;
+  text-align: center;
 }
 
 /* Meta Chips Row - Direct Children Only */
 .mo .rw {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 8px;
   margin-top: 18px;
 }
