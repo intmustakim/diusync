@@ -913,6 +913,7 @@ function createUnscaledClone(element: HTMLElement): HTMLElement {
   clone.style.opacity = "1";
   clone.style.overflow = "hidden";
   clone.style.boxSizing = "border-box";
+  clone.style.setProperty("--u", "1.613821138211382px");
   document.body.appendChild(clone);
   return clone;
 }

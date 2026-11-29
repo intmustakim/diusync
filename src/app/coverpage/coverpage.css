@@ -153,6 +153,7 @@
 
 /* On mobile (< 860px), toggle using .mob-hidden */
 @media (max-width: 859px) {
+
   .cp-fm.mob-hidden,
   .cp-pv.mob-hidden {
     display: none !important;
@@ -164,17 +165,20 @@
   .cp-mt {
     display: none !important;
   }
+
   .cp-lay {
     display: grid !important;
     grid-template-columns: minmax(0, 430px) minmax(0, 1fr) !important;
     gap: 20px !important;
     align-items: start !important;
   }
+
   .cp-fm,
   .cp-fm.mob-hidden {
     display: grid !important;
     visibility: visible !important;
   }
+
   .cp-pv,
   .cp-pv.mob-hidden {
     display: block !important;
@@ -599,11 +603,11 @@
   transition: transform 0.15s;
 }
 
-.cp-tg input:checked + i {
+.cp-tg input:checked+i {
   background: #16a34a;
 }
 
-.cp-tg input:checked + i::after {
+.cp-tg input:checked+i::after {
   transform: translateX(18px);
 }
 
@@ -683,7 +687,7 @@
   flex-wrap: wrap;
 }
 
-.cp-pb > span {
+.cp-pb>span {
   display: inline-flex;
   align-items: center;
   gap: 9px;
@@ -720,7 +724,9 @@
 }
 
 /* A4 Paper Sheet */
-.cp-pp {
+.cp-pp,
+#pp,
+#pp-unscaled-export-clone {
   position: absolute;
   left: 0;
   top: 0;
@@ -975,6 +981,7 @@
   .cp-h {
     padding-top: 70px;
   }
+
   .cp-g2 {
     grid-template-columns: 1fr 1fr;
   }
@@ -984,14 +991,17 @@
   .cp-mt {
     display: none;
   }
+
   .cp-lay {
     grid-template-columns: minmax(0, 430px) minmax(0, 1fr);
     gap: 18px;
   }
+
   .cp-fm[hidden],
   .cp-pv[hidden] {
     display: grid !important;
   }
+
   .cp-pv {
     position: sticky;
     top: 76px;
@@ -1165,10 +1175,12 @@ html.dark .cp-dd button:hover,
   body * {
     visibility: hidden;
   }
+
   #pp,
   #pp * {
     visibility: visible;
   }
+
   #pp {
     position: fixed !important;
     left: 0 !important;
@@ -1176,6 +1188,7 @@ html.dark .cp-dd button:hover,
     transform: none !important;
     box-shadow: none !important;
   }
+
   @page {
     size: A4;
     margin: 0;

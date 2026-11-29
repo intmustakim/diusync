@@ -1617,6 +1617,7 @@ export default function CoverPageStudio() {
                   style={{
                     transform: `scale(${scale})`,
                     transformOrigin: "0 0",
+                    ["--u" as any]: "1.613821138211382px",
                   }}
                 >
                   {/* Daffodil International University Official Logo */}
