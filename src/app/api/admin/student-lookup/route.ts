@@ -101,6 +101,98 @@ async function getTeacherAccessToken(
 }
 
 /**
+ * Fetch photo from DIU Student Portal Gateway (gateway7.diu.edu.bd)
+ */
+async function fetchStudentPortalDocumentPhoto(
+  docCode: string,
+  token?: string | null
+): Promise<{ photoBase64: string | null; error?: string }> {
+  const portalToken = token || process.env.DIU_STUDENT_PORTAL_TOKEN;
+  if (!portalToken) {
+    return { photoBase64: null, error: "Student Portal Bearer token not provided" };
+  }
+
+  const cleanToken = portalToken.startsWith("Bearer ")
+    ? portalToken.slice(7).trim()
+    : portalToken.trim();
+
+  try {
+    const url = `https://gateway7.diu.edu.bd/api/student/portal/student/document/find?code=${encodeURIComponent(
+      docCode.trim()
+    )}`;
+    const res = await fetch(url, {
+      headers: {
+        Authorization: `Bearer ${cleanToken}`,
+        Accept: "application/octet-stream, image/*, */*",
+        Origin: "https://studentportal.diu.edu.bd",
+        Referer: "https://studentportal.diu.edu.bd/",
+        "User-Agent":
+          "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+      },
+    });
+
+    if (res.ok) {
+      const arrayBuffer = await res.arrayBuffer();
+      const buffer = Buffer.from(arrayBuffer);
+      if (buffer.length > 50) {
+        return {
+          photoBase64: `data:image/jpeg;base64,${buffer.toString("base64")}`,
+        };
+      }
+      return { photoBase64: null, error: "Empty image returned from Student Portal" };
+    }
+
+    if (res.status === 401) {
+      return { photoBase64: null, error: "Student Portal token is invalid or expired (401 Unauthorized)" };
+    }
+
+    return { photoBase64: null, error: `Student Portal responded with HTTP ${res.status}` };
+  } catch (err: any) {
+    console.warn("fetchStudentPortalDocumentPhoto error:", err);
+    return { photoBase64: null, error: err?.message || "Failed to reach gateway7.diu.edu.bd" };
+  }
+}
+
+/**
+ * Fetch student account details from DIU Student Portal to discover document / photo code
+ */
+async function fetchStudentPortalAccount(
+  token?: string | null
+): Promise<{ account: any | null; error?: string }> {
+  const portalToken = token || process.env.DIU_STUDENT_PORTAL_TOKEN;
+  if (!portalToken) {
+    return { account: null, error: "Student Portal Bearer token not provided" };
+  }
+
+  const cleanToken = portalToken.startsWith("Bearer ")
+    ? portalToken.slice(7).trim()
+    : portalToken.trim();
+
+  try {
+    const url = "https://gateway7.diu.edu.bd/api/student/portal/student/account";
+    const res = await fetch(url, {
+      headers: {
+        Authorization: `Bearer ${cleanToken}`,
+        Accept: "application/json, text/plain, */*",
+        Origin: "https://studentportal.diu.edu.bd",
+        Referer: "https://studentportal.diu.edu.bd/",
+        "User-Agent":
+          "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+      },
+    });
+
+    if (res.ok) {
+      const data = await res.json();
+      return { account: data };
+    }
+    return { account: null, error: `Account endpoint returned ${res.status}` };
+  } catch (err: any) {
+    console.warn("fetchStudentPortalAccount error:", err);
+    return { account: null, error: err?.message };
+  }
+}
+
+/**
  * Search Firebase RTDB across multiple collections to resolve a phone number to student ID or profile
  */
 async function resolvePhoneToStudent(
@@ -260,6 +352,15 @@ export async function GET(request: NextRequest) {
   const teacherUsername = searchParams.get("teacherUsername") || undefined;
   const teacherPassword = searchParams.get("teacherPassword") || undefined;
   const teacherToken = searchParams.get("teacherToken") || undefined;
+  const portalToken =
+    searchParams.get("portalToken") ||
+    request.headers.get("x-diu-portal-token") ||
+    process.env.DIU_STUDENT_PORTAL_TOKEN ||
+    undefined;
+  const portalDocCode =
+    searchParams.get("portalDocCode") ||
+    searchParams.get("docCode") ||
+    undefined;
 
   if (!rawQuery) {
     return NextResponse.json(
@@ -511,18 +612,94 @@ export async function GET(request: NextRequest) {
     let photoUrl: string | null = null;
     let photoStatus: "found" | "not_found" | "missing" = "missing";
 
-    if (teacherPhotoBase64) {
+    const safeIdKey = studentId ? studentId.replace(/[.#$[\]]/g, "_") : "";
+
+    // A. Check if photo already cached in Firebase RTDB
+    if (adminDb && safeIdKey) {
+      try {
+        const cachedSnap = await adminDb.ref(`cached_students/${safeIdKey}/photo`).once("value");
+        const cachedPhoto = cachedSnap.val();
+        if (
+          cachedPhoto &&
+          typeof cachedPhoto === "string" &&
+          cachedPhoto.length > 50 &&
+          cachedPhoto !== "ZmlsZSBub3QgZm91bmQ="
+        ) {
+          photoUrl = cachedPhoto.startsWith("data:") ? cachedPhoto : `data:image/jpeg;base64,${cachedPhoto}`;
+          photoStatus = "found";
+        }
+      } catch (cacheErr) {
+        console.warn("RTDB photo cache check skipped:", cacheErr);
+      }
+    }
+
+    // B. Check teacher portal photo if available
+    if (!photoUrl && teacherPhotoBase64) {
       photoUrl = teacherPhotoBase64.startsWith("data:")
         ? teacherPhotoBase64
         : `data:image/jpeg;base64,${teacherPhotoBase64}`;
       photoStatus = "found";
-    } else if (adminData?.photo && typeof adminData.photo === "string") {
+    }
+
+    // C. Check central admin API photo
+    if (!photoUrl && adminData?.photo && typeof adminData.photo === "string") {
       const raw = adminData.photo.trim();
       if (raw === "ZmlsZSBub3QgZm91bmQ=") {
         photoStatus = "not_found";
       } else if (raw.length > 50) {
         photoUrl = raw.startsWith("data:") ? raw : `data:image/jpeg;base64,${raw}`;
         photoStatus = "found";
+      }
+    }
+
+    // D. Fetch from DIU Student Portal API (gateway7.diu.edu.bd)
+    if (!photoUrl) {
+      let docCode = portalDocCode;
+
+      // Check if docCode is indexed in RTDB
+      if (!docCode && adminDb && safeIdKey) {
+        try {
+          const docSnap = await adminDb.ref(`student_portal_doc_index/${safeIdKey}`).once("value");
+          const v = docSnap.val();
+          if (v && typeof v === "string") {
+            docCode = v;
+          }
+        } catch (e) {}
+      }
+
+      if (portalToken) {
+        // If docCode is known, fetch directly
+        if (docCode) {
+          const spRes = await fetchStudentPortalDocumentPhoto(docCode, portalToken);
+          if (spRes.photoBase64) {
+            photoUrl = spRes.photoBase64;
+            photoStatus = "found";
+          }
+        } else {
+          // Discover document code via student account API
+          const accRes = await fetchStudentPortalAccount(portalToken);
+          if (accRes.account) {
+            const acc = accRes.account;
+            const detectedCode =
+              acc.photo ||
+              acc.documentCode ||
+              acc.fileCode ||
+              acc.photoCode ||
+              acc.picture ||
+              acc.document?.code;
+
+            if (detectedCode && typeof detectedCode === "string" && detectedCode.startsWith("FILE")) {
+              if (adminDb && safeIdKey) {
+                adminDb.ref(`student_portal_doc_index/${safeIdKey}`).set(detectedCode).catch(() => {});
+              }
+              const spRes = await fetchStudentPortalDocumentPhoto(detectedCode, portalToken);
+              if (spRes.photoBase64) {
+                photoUrl = spRes.photoBase64;
+                photoStatus = "found";
+              }
+            }
+          }
+        }
       }
     }
 
@@ -659,6 +836,94 @@ export async function GET(request: NextRequest) {
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
+
+    // 1. Dedicated Action: Fetch photo from DIU Student Portal
+    if (body?.action === "fetch_portal_photo") {
+      const studentId = normalizeStudentId(body.studentId || body.id || "");
+      const docCode = (body.documentCode || body.docCode || body.code || "").trim();
+      const token = body.portalToken || body.token || process.env.DIU_STUDENT_PORTAL_TOKEN;
+
+      if (!docCode && !token) {
+        return NextResponse.json(
+          {
+            success: false,
+            error: "Either documentCode (e.g. FILE0000265091) or Student Portal Bearer token is required",
+          },
+          { status: 400 }
+        );
+      }
+
+      let fetchedPhoto: string | null = null;
+      let errorMsg: string | undefined = undefined;
+
+      if (docCode) {
+        const res = await fetchStudentPortalDocumentPhoto(docCode, token);
+        fetchedPhoto = res.photoBase64;
+        errorMsg = res.error;
+      } else if (token) {
+        const accRes = await fetchStudentPortalAccount(token);
+        const detectedCode =
+          accRes.account?.photo ||
+          accRes.account?.documentCode ||
+          accRes.account?.fileCode ||
+          accRes.account?.photoCode ||
+          accRes.account?.picture ||
+          accRes.account?.document?.code;
+
+        if (detectedCode && typeof detectedCode === "string" && detectedCode.startsWith("FILE")) {
+          const res = await fetchStudentPortalDocumentPhoto(detectedCode, token);
+          fetchedPhoto = res.photoBase64;
+          errorMsg = res.error;
+        } else {
+          errorMsg = accRes.error || "Could not detect student document file code from portal account";
+        }
+      }
+
+      if (fetchedPhoto) {
+        if (studentId && adminDb) {
+          const safeKey = studentId.replace(/[.#$[\]]/g, "_");
+          await adminDb.ref(`cached_students/${safeKey}/photo`).set(fetchedPhoto);
+          if (docCode) {
+            await adminDb.ref(`student_portal_doc_index/${safeKey}`).set(docCode);
+          }
+        }
+        return NextResponse.json({
+          success: true,
+          studentId,
+          photo: fetchedPhoto,
+          message: "Student photo fetched from DIU Student Portal and saved successfully",
+        });
+      }
+
+      return NextResponse.json(
+        { success: false, error: errorMsg || "Failed to fetch student photo from portal" },
+        { status: 400 }
+      );
+    }
+
+    // 2. Dedicated Action: Save photo directly
+    if (body?.action === "save_photo") {
+      const studentId = normalizeStudentId(body.studentId || body.id || "");
+      const photo = body.photo;
+      if (!studentId || !photo) {
+        return NextResponse.json(
+          { success: false, error: "studentId and photo are required" },
+          { status: 400 }
+        );
+      }
+      if (adminDb) {
+        const safeKey = studentId.replace(/[.#$[\]]/g, "_");
+        await adminDb.ref(`cached_students/${safeKey}/photo`).set(photo);
+      }
+      return NextResponse.json({
+        success: true,
+        studentId,
+        photo,
+        message: "Student photo saved successfully",
+      });
+    }
+
+    // 3. Regular Lookup Request
     const rawQuery = body?.query || body?.studentId || body?.phone || body?.id;
     if (!rawQuery) {
       return NextResponse.json(
@@ -672,6 +937,10 @@ export async function POST(request: NextRequest) {
     if (body?.teacherUsername) url.searchParams.set("teacherUsername", body.teacherUsername);
     if (body?.teacherPassword) url.searchParams.set("teacherPassword", body.teacherPassword);
     if (body?.teacherToken) url.searchParams.set("teacherToken", body.teacherToken);
+    if (body?.portalToken) url.searchParams.set("portalToken", body.portalToken);
+    if (body?.portalDocCode || body?.docCode) {
+      url.searchParams.set("portalDocCode", body.portalDocCode || body.docCode);
+    }
 
     return GET(new NextRequest(url));
   } catch (err: any) {
