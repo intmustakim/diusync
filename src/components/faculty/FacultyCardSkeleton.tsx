@@ -2,19 +2,17 @@ import React from "react";
 
 export function FacultyCardSkeleton() {
   return (
-    <div className="flex flex-col p-3.5 min-[700px]:p-4 border border-[var(--bd)] rounded-[18px] bg-[var(--card)] text-left h-[200px] animate-pulse">
-      {/* Avatar square */}
-      <div className="w-[52px] h-[52px] rounded-[14px] bg-[var(--sub)] border border-[var(--bd)] mb-3.5 shrink-0" />
+    <div className="fd-c animate-pulse pointer-events-none select-none">
+      {/* Avatar square with 20px radius */}
+      <div className="w-16 h-16 min-[700px]:w-[72px] min-[700px]:h-[72px] rounded-[20px] bg-[var(--sub)] shrink-0" />
       {/* Name line */}
-      <div className="w-3/4 h-[18px] rounded-[6px] bg-[var(--sub)] mb-2" />
+      <div className="w-3/4 h-[18px] rounded-[6px] bg-[var(--sub)]" />
       {/* Designation line */}
-      <div className="w-1/2 h-3.5 rounded-[4px] bg-[var(--sub)]" />
-      {/* Spacer */}
-      <div className="sp" />
-      {/* Bottom row */}
-      <div className="bt2">
-        <div className="w-12 h-5 rounded-full bg-[var(--sub)] border border-[var(--bd)]" />
-        <div className="w-[30px] h-[30px] rounded-full bg-[var(--sub)] border border-[var(--bd)]" />
+      <div className="w-1/2 h-3.5 rounded-[4px] bg-[var(--sub)] -mt-1" />
+      {/* Footer row */}
+      <div className="fd-ft mt-auto pt-2">
+        <div className="w-16 h-[30px] rounded-full bg-[var(--sub)]" />
+        <div className="w-9 h-9 rounded-full bg-[var(--sub)]" />
       </div>
     </div>
   );

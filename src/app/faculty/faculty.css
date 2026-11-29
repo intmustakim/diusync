@@ -1,132 +1,598 @@
 /* ============================================================== */
-/* DEDICATED SCOPED STYLES: Faculty Directory – DIU Sync.html */
-/* Scoped under: .faculty-page */
+/* DEDICATED STYLES: Faculty Directory – DIU Sync                 */
+/* Matching: diu-sync-faculty-directory.html                      */
 /* ============================================================== */
 
-/* faculty page */
-.faculty-page .ph {
-padding:15px 0 0
+.faculty-page {
+  padding-bottom: 40px;
 }
 
-.faculty-page .ph .ey {
-display:inline-flex;align-items:center;gap:8px;color:var(--mut);font-size:14px;margin-bottom:12px
+/* faculty directory header */
+.fd-h {
+  padding-top: 44px;
+}
+.fd-ey {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--mut);
+  font-size: 15px;
+  font-weight: 600;
+}
+.fd-ey .i {
+  width: 19px;
+  height: 19px;
+}
+.fd-h h1 {
+  font: 800 clamp(52px, 12vw, 128px) / 0.9 "Bricolage Grotesque", Geist, sans-serif;
+  letter-spacing: -0.065em;
+  margin: 18px 0 0;
+}
+.fd-h h1 mark {
+  display: inline-block;
+  background: var(--pri);
+  color: var(--onpri);
+  padding: 0.01em 0.16em 0.06em;
+  border-radius: 0.16em;
+  transform: rotate(-1.5deg);
+}
+.fd-ld {
+  margin-top: 20px;
+  color: var(--mut);
+  font-size: clamp(16px, 2.2vw, 19px);
+  line-height: 1.5;
+  max-width: 46ch;
 }
 
-.faculty-page .ph h1 {
-font-family:"Bricolage Grotesque",Geist,sans-serif;font-weight:800;font-size:clamp(40px,8.5vw,76px);line-height:1;letter-spacing:-.045em;margin:0
+/* search bar & view toggle */
+.fd-bar {
+  display: grid;
+  gap: 10px;
+  margin-top: 32px;
+}
+.fd-sf {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 60px;
+  padding: 0 18px;
+  border-radius: 18px;
+  background: var(--sub);
+  border: 2px solid transparent;
+  transition: border-color 0.12s;
+}
+.fd-sf:focus-within {
+  border-color: var(--fg);
+}
+.fd-sf input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: none;
+  color: var(--fg);
+  font: inherit;
+  font-size: 16.5px;
+  outline: none;
+}
+.fd-sf input::placeholder {
+  color: var(--mut);
+}
+.fd-sf .i {
+  color: var(--mut);
+}
+.fd-sf button {
+  border: 0;
+  background: none;
+  color: var(--mut);
+  display: none;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  cursor: pointer;
+}
+.fd-sf.has button {
+  display: grid;
+}
+.fd-vw {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 16px;
+  background: var(--sub);
+  align-self: start;
+}
+.fd-vw button {
+  width: 52px;
+  height: 52px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--mut);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.fd-vw button[aria-pressed="true"] {
+  background: var(--pri);
+  color: var(--onpri);
 }
 
-.faculty-page .ph p {
-color:var(--mut);margin-top:12px;max-width:54ch
+/* horizontal department chips */
+.fd-ch {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  margin: 16px -20px 0;
+  padding: 2px 20px;
+  scrollbar-width: none;
+}
+.fd-ch::-webkit-scrollbar {
+  display: none;
+}
+.fd-ch button {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 17px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--sub);
+  color: var(--fg);
+  font: 700 14.5px Geist, system-ui, sans-serif;
+  cursor: pointer;
+  transition: background 0.12s;
+}
+.fd-ch button:hover {
+  background: var(--bd);
+}
+.fd-ch button[aria-pressed="true"] {
+  background: var(--pri);
+  color: var(--onpri);
+}
+.fd-ch .dt {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--dc);
+}
+.fd-ch em {
+  font-style: normal;
+  font-size: 12.5px;
+  opacity: 0.6;
 }
 
-.faculty-page .tb2 {
-display:flex;flex-direction:column;gap:10px;margin:28px 0 14px
+/* horizontal rank chips */
+.fd-rk {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  margin: 10px -20px 0;
+  padding: 2px 20px;
+  scrollbar-width: none;
+}
+.fd-rk::-webkit-scrollbar {
+  display: none;
+}
+.fd-rk button {
+  flex: none;
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--bd);
+  border-radius: 11px;
+  background: none;
+  color: var(--fg);
+  font: 700 13px Geist, system-ui, sans-serif;
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s, border-color 0.12s;
+}
+.fd-rk button[aria-pressed="true"] {
+  background: var(--fg);
+  color: var(--bg);
+  border-color: var(--fg);
 }
 
-.faculty-page .cnt {
-font-size:13px;color:var(--mut);margin-bottom:14px
+/* count line */
+.fd-ct {
+  margin: 20px 2px 0;
+  color: var(--mut);
+  font-size: 14.5px;
+  font-weight: 500;
+}
+.fd-ct b {
+  color: var(--fg);
 }
 
-.faculty-page .fgd {
-display:grid;grid-template-columns:repeat(2,1fr);gap:10px
+/* faculty grid & list */
+.fd-gr {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.fd-gr.ls {
+  grid-template-columns: minmax(0, 1fr);
 }
 
-.faculty-page .fc {
-display:flex;flex-direction:column;padding:14px;border:1px solid var(--bd);border-radius:18px;background:var(--card);transition:border-color .2s,transform .2s,box-shadow .2s
+/* faculty card */
+.fd-c {
+  --dc: #64748b;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid var(--bd);
+  border-radius: 26px;
+  background: var(--card);
+  text-align: left;
+  color: var(--fg);
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
+  min-width: 0;
+  position: relative;
+}
+.fd-c:hover {
+  border-color: var(--dc);
+  transform: translateY(-3px);
+  box-shadow: 0 16px 32px -22px rgba(0, 0, 0, 0.4);
+}
+.fd-c:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 2px;
 }
 
-.faculty-page .fc:hover {
-border-color:var(--fg);transform:translateY(-2px);box-shadow:0 16px 32px -22px rgba(0,0,0,.4)
+/* avatar */
+.fd-av {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  border-radius: 20px;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--dc) 85%, #000),
+    color-mix(in srgb, var(--dc) 55%, #fff)
+  );
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font: 800 22px "Bricolage Grotesque", Geist, sans-serif;
+  letter-spacing: -0.04em;
+  overflow: hidden;
+  flex: none;
+}
+.fd-av img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
-.faculty-page .fc .tp {
-display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px
+.fd-c h3 {
+  font: 800 17px / 1.2 "Bricolage Grotesque", Geist, sans-serif;
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+.fd-c p {
+  color: var(--mut);
+  font-size: 13.5px;
+  line-height: 1.35;
+  margin-top: 5px;
 }
 
-.faculty-page .av {
-width:52px;height:52px;border-radius:14px;background:var(--sub);border:1px solid var(--bd);display:grid;place-items:center;font-family:"Bricolage Grotesque",Geist,sans-serif;font-weight:800;font-size:19px;letter-spacing:-.03em;overflow:hidden
+/* card footer */
+.fd-ft {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+}
+.fd-dp {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--sub);
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+.fd-dp i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--dc);
+}
+.fd-ar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--sub);
+  display: grid;
+  place-items: center;
+  transition: background 0.15s, color 0.15s;
+}
+.fd-ar .i {
+  width: 16px;
+  height: 16px;
+}
+.fd-c:hover .fd-ar {
+  background: var(--dc);
+  color: #fff;
 }
 
-.faculty-page .av img {
-width:100%;height:100%;object-fit:cover
+/* list view layout */
+.fd-gr.ls .fd-c {
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 16px;
+}
+.fd-gr.ls .fd-bd {
+  flex: 1;
+  min-width: 0;
+}
+.fd-gr.ls .fd-ft {
+  margin: 0;
+  gap: 12px;
 }
 
-.faculty-page .dp2 {
-font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--sub);border:1px solid var(--bd);color:var(--mut)
+/* empty state */
+.fd-em {
+  grid-column: 1 / -1;
+  padding: 60px 20px;
+  border-radius: 28px;
+  background: var(--sub);
+  text-align: center;
+  color: var(--mut);
+}
+.fd-em b {
+  display: block;
+  font: 800 24px "Bricolage Grotesque", Geist, sans-serif;
+  color: var(--fg);
+  letter-spacing: -0.04em;
+  margin-bottom: 8px;
 }
 
-.faculty-page .fc h3 {
-font-size:15px;font-weight:600;letter-spacing:-.015em;line-height:1.3
+/* load more */
+.fd-mr {
+  display: flex;
+  justify-content: center;
+  margin-top: 26px;
+}
+.fd-mr button {
+  height: 54px;
+  padding: 0 28px;
+  border: 1px solid var(--bd);
+  border-radius: 16px;
+  background: var(--card);
+  color: var(--fg);
+  font: 700 15px Geist, system-ui, sans-serif;
+  cursor: pointer;
+  transition: background 0.12s;
+}
+.fd-mr button:hover {
+  background: var(--sub);
 }
 
-.faculty-page .fc .ds {
-color:var(--mut);font-size:12.5px;line-height:1.4;margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden
+/* detail modal & backdrop */
+.msc {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+.msc.on {
+  opacity: 1;
+  pointer-events: auto;
 }
 
-.faculty-page .fc .sp,
-.faculty-page .sp {
-flex:1;
-padding:0!important;
-margin:0!important;
+.mo {
+  position: fixed;
+  z-index: 81;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-height: 92vh;
+  overflow: auto;
+  background: var(--card);
+  border: 1px solid var(--bd);
+  border-bottom: 0;
+  border-radius: 28px 28px 0 0;
+  padding: 24px 20px calc(24px + env(safe-area-inset-bottom, 0px));
+  transform: translateY(100%);
+  visibility: hidden;
+  transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0.28s;
+}
+.mo.on {
+  transform: none;
+  visibility: visible;
+}
+.mo .x {
+  position: absolute;
+  right: 16px;
+  top: 16px;
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--sub);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  color: var(--fg);
+}
+.mo .av2 {
+  width: 112px;
+  height: 112px;
+  border-radius: 30px;
+  font-size: 40px;
+}
+.mo h2 {
+  font: 800 clamp(26px, 5vw, 34px) / 1.1 "Bricolage Grotesque", Geist, sans-serif;
+  letter-spacing: -0.05em;
+  margin-top: 20px;
+}
+.mo .ds {
+  color: var(--mut);
+  font-size: 16px;
+  margin-top: 8px;
+}
+.mo .rw {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+.mo .rw span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 13px;
+  border-radius: 999px;
+  background: var(--sub);
+  font-size: 13.5px;
+  font-weight: 700;
+}
+.mo .rw i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--dc);
+}
+.mo .ac {
+  display: grid;
+  gap: 8px;
+  margin-top: 22px;
+}
+.mo .ac a,
+.mo .ac button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  height: 52px;
+  border: 0;
+  border-radius: 15px;
+  background: var(--sub);
+  color: var(--fg);
+  font: 700 15px Geist, system-ui, sans-serif;
+  cursor: pointer;
+  transition: opacity 0.15s, background 0.15s;
+}
+.mo .ac a.p {
+  background: var(--pri);
+  color: var(--onpri);
 }
 
-.faculty-page .fc .av {
-margin-bottom:14px
+/* toast */
+.fd-ts {
+  position: fixed;
+  left: 50%;
+  bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+  z-index: 90;
+  transform: translate(-50%, 12px);
+  background: var(--pri);
+  color: var(--onpri);
+  padding: 11px 18px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+}
+.fd-ts.on {
+  opacity: 1;
+  transform: translate(-50%, 0);
 }
 
-.faculty-page .bt2 {
-display:flex;justify-content:space-between;align-items:center;margin-top:14px
+/* responsive media queries */
+@media (min-width: 700px) {
+  .fd-h {
+    padding-top: 70px;
+  }
+  .fd-bar {
+    grid-template-columns: 1fr auto;
+  }
+  .fd-ch,
+  .fd-rk {
+    margin-left: 0;
+    margin-right: 0;
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .fd-gr {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .fd-gr.ls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fd-ts {
+    bottom: 32px;
+  }
+  .mo {
+    left: 50%;
+    right: auto;
+    bottom: auto;
+    top: 50%;
+    width: 520px;
+    border-bottom: 1px solid var(--bd);
+    border-radius: 28px;
+    padding: 32px;
+    transform: translate(-50%, -46%) scale(0.98);
+    opacity: 0;
+    transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.2s, visibility 0.28s;
+  }
+  .mo.on {
+    transform: translate(-50%, -50%);
+    opacity: 1;
+  }
+  .fd-av {
+    width: 72px;
+    height: 72px;
+  }
+  .fd-c h3 {
+    font-size: 18px;
+  }
 }
 
-.faculty-page .go {
-width:30px;height:30px;border-radius:50%;border:1px solid var(--bd);display:grid;place-items:center;color:var(--mut);transition:background .2s,color .2s,border-color .2s
+@media (min-width: 1050px) {
+  .fd-gr {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
-.faculty-page .go svg {
-width:14px;height:14px
+@media (max-width: 699px) {
+  .fd-c {
+    padding: 14px;
+    gap: 12px;
+  }
+  .fd-c h3 {
+    font-size: 15.5px;
+  }
+  .fd-c p {
+    font-size: 12.5px;
+  }
+  .fd-gr.ls .fd-av {
+    width: 56px;
+    height: 56px;
+  }
 }
 
-.faculty-page .fc:hover .go {
-background:var(--fg);color:var(--bg);border-color:var(--fg)
-}
-
-.faculty-page .emp {
-grid-column:1/-1;text-align:center;padding:56px 20px;border:1px dashed var(--bd);border-radius:18px;color:var(--mut)
-}
-
-.faculty-page .emp b {
-display:block;color:var(--fg);font-size:17px;margin-bottom:4px
-}
-
-.faculty-page .emp .btn {
-margin-top:16px
-}
-
-@media(min-width:700px){.faculty-page .tb2 {
-flex-direction:row
-}
-.faculty-page .tb2 .q {
-flex:1
-}
-.faculty-page .tb2 .dp {
-width:240px
-}
-.faculty-page .fgd {
-grid-template-columns:repeat(3,1fr);gap:12px
-}
-.faculty-page .fc {
-padding:16px
-}
-}
-@media(min-width:900px){.faculty-page .fgd {
-grid-template-columns:repeat(4,1fr)
-}
-.faculty-page .ph {
-padding-top:15px
-}
-}
-@media(prefers-reduced-motion:reduce){.faculty-page * {
-transition:none!important;scroll-behavior:auto!important
-}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
 }

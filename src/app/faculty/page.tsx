@@ -3,145 +3,247 @@
 import { useMemo, useState, useEffect } from "react";
 import { SiteFooter } from "@/components/SiteFooter";
 import { useTeachers, useDepartments } from "@/lib/db";
-import { formatDeptName } from "@/lib/departments";
 import type { Teacher } from "@/lib/types";
 import { PageHeader } from "@/components/faculty/PageHeader";
 import { FacultyToolbar } from "@/components/faculty/FacultyToolbar";
 import { FacultyGrid } from "@/components/faculty/FacultyGrid";
 import { FacultyEmptyState } from "@/components/faculty/FacultyEmptyState";
 import { FacultyCardSkeleton } from "@/components/faculty/FacultyCardSkeleton";
+import { FacultyDetailModal } from "@/components/faculty/FacultyDetailModal";
 import { useMinLoadingTime } from "@/hooks/use-min-loading-time";
 import "./faculty.css";
 
-function getDesignationRank(designation?: string): number {
-  if (!designation) return 100;
-  const d = designation.toLowerCase();
-  if (d.includes("associate dean")) return 2;
-  if (d.includes("dean")) return 1;
-  if (d.includes("professor & head")) return 3;
-  if (d.includes("professor & director")) return 4;
-  if (d.includes("associate professor")) return 6;
-  if (d.includes("assistant professor")) return 7;
-  if (d.includes("professor")) return 5;
-  if (d.includes("senior lecturer")) return 8;
-  if (d.includes("lecturer")) return 9;
-  return 50;
+const DEPARTMENT_COLORS: Record<string, string> = {
+  cse: "#7c3aed",
+  swe: "#2563eb",
+  eee: "#d97706",
+  bba: "#16a34a",
+  eng: "#ec4899",
+  english: "#ec4899",
+  pharmacy: "#10b981",
+  law: "#6366f1",
+  civil: "#8b5cf6",
+  ce: "#8b5cf6",
+  textile: "#14b8a6",
+  te: "#14b8a6",
+  journalism: "#f43f5e",
+  jmc: "#f43f5e",
+  arch: "#06b6d4",
+  thm: "#f59e0b",
+  cis: "#0284c7",
+  ds: "#0d9488",
+};
+
+export function getDeptColor(dept?: string): string {
+  if (!dept) return "#64748b";
+  const key = dept.toLowerCase().trim();
+  return DEPARTMENT_COLORS[key] || "#64748b";
 }
+
+export function getFacultyRankCategory(designation?: string): string {
+  if (!designation) return "Other";
+  const l = designation.toLowerCase();
+  if (l.includes("dean")) return "Dean";
+  if (l.includes("head")) return "Head";
+  if (l.includes("associate professor")) return "Associate professor";
+  if (l.includes("assistant professor")) return "Assistant professor";
+  if (l.includes("professor")) return "Professor";
+  if (l.includes("lecturer")) return "Lecturer";
+  return "Other";
+}
+
+const RANK_ORDER = [
+  "Dean",
+  "Head",
+  "Professor",
+  "Associate professor",
+  "Assistant professor",
+  "Lecturer",
+  "Other",
+];
+
+const INITIAL_PAGE_SIZE = 12;
 
 export default function FacultyPage() {
   const { teachers, loading: teachersLoading } = useTeachers();
-  const { departments, loading: deptsLoading } = useDepartments();
+  const { loading: deptsLoading } = useDepartments();
+
   const [selectedDept, setSelectedDept] = useState<string>("All");
+  const [selectedRank, setSelectedRank] = useState<string>("All");
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [debouncedQuery, setDebouncedQuery] = useState<string>("");
-  const [visibleCount, setVisibleCount] = useState<number>(24);
+  const [view, setView] = useState<"g" | "l">("g");
+  const [visibleCount, setVisibleCount] = useState<number>(INITIAL_PAGE_SIZE);
+  const [selectedTeacher, setSelectedTeacher] = useState<Teacher | null>(null);
 
+  // Debounce search query
   useEffect(() => {
     const timer = setTimeout(() => {
       setDebouncedQuery(searchQuery);
-    }, 300);
+    }, 200);
     return () => clearTimeout(timer);
   }, [searchQuery]);
 
-  // Reset pagination count on search or department change
+  // Reset pagination on search or filter change
   useEffect(() => {
-    setVisibleCount(24);
-  }, [debouncedQuery, selectedDept]);
+    setVisibleCount(INITIAL_PAGE_SIZE);
+  }, [debouncedQuery, selectedDept, selectedRank]);
 
-  // Unique departments from teachers for the select
-  const availableDepts = useMemo(() => {
-    const deptSet = new Set<string>();
+  // Compute unique department list with counts & colors
+  const departmentStats = useMemo(() => {
+    const counts: Record<string, number> = {};
     teachers.forEach((t: Teacher) => {
-      if (t.department && t.department !== "General") deptSet.add(t.department);
+      if (t.department && t.department !== "General") {
+        const d = t.department.toUpperCase();
+        counts[d] = (counts[d] || 0) + 1;
+      }
     });
 
-    return Array.from(deptSet)
+    return Object.keys(counts)
       .sort()
-      .map((deptId) => {
-        const found = departments.find((d) => d.id === deptId || d.shortName === deptId);
-        return {
-          id: deptId,
-          label: found ? formatDeptName(found) : deptId,
-        };
-      });
-  }, [teachers, departments]);
+      .map((deptCode) => ({
+        id: deptCode,
+        label: deptCode,
+        count: counts[deptCode],
+        color: getDeptColor(deptCode),
+      }));
+  }, [teachers]);
 
+  // Compute unique rank list with counts
+  const rankStats = useMemo(() => {
+    const counts: Record<string, number> = {};
+    teachers.forEach((t: Teacher) => {
+      const cat = getFacultyRankCategory(t.designation);
+      counts[cat] = (counts[cat] || 0) + 1;
+    });
+
+    return RANK_ORDER.filter((r) => (counts[r] || 0) > 0).map((r) => ({
+      id: r,
+      label: r,
+      count: counts[r] || 0,
+    }));
+  }, [teachers]);
+
+  // Filtered and sorted faculty list
   const filteredTeachers = useMemo(() => {
     let list = teachers;
-    if (selectedDept !== "All") {
-      list = teachers.filter((t: Teacher) => t.department === selectedDept);
+
+    // 1. Department filter
+    if (selectedDept !== "All" && selectedDept !== "") {
+      list = list.filter(
+        (t: Teacher) => t.department?.toLowerCase() === selectedDept.toLowerCase()
+      );
     }
 
+    // 2. Rank filter
+    if (selectedRank !== "All" && selectedRank !== "") {
+      list = list.filter(
+        (t: Teacher) => getFacultyRankCategory(t.designation) === selectedRank
+      );
+    }
+
+    // 3. Search query filter
     if (debouncedQuery.trim() !== "") {
       const q = debouncedQuery.toLowerCase().trim();
       list = list.filter(
         (t: Teacher) =>
           (t.name && t.name.toLowerCase().includes(q)) ||
           (t.initial && t.initial.toLowerCase().includes(q)) ||
-          (t.designation && t.designation.toLowerCase().includes(q))
+          (t.designation && t.designation.toLowerCase().includes(q)) ||
+          (t.department && t.department.toLowerCase().includes(q))
       );
     }
 
+    // 4. Sort by Rank hierarchy, then by Name alphabetically
     return [...list].sort((a: Teacher, b: Teacher) => {
-      const rankA = getDesignationRank(a.designation);
-      const rankB = getDesignationRank(b.designation);
+      const rankA = RANK_ORDER.indexOf(getFacultyRankCategory(a.designation));
+      const rankB = RANK_ORDER.indexOf(getFacultyRankCategory(b.designation));
       if (rankA !== rankB) return rankA - rankB;
       return (a.name || "").localeCompare(b.name || "");
     });
-  }, [teachers, selectedDept, debouncedQuery]);
+  }, [teachers, selectedDept, selectedRank, debouncedQuery]);
 
   const isLoading = useMinLoadingTime(teachersLoading || deptsLoading);
+
+  const handleClearFilters = () => {
+    setSearchQuery("");
+    setDebouncedQuery("");
+    setSelectedDept("All");
+    setSelectedRank("All");
+    setVisibleCount(INITIAL_PAGE_SIZE);
+  };
 
   return (
     <div className="flex min-h-screen w-full flex-col bg-[var(--bg)] text-[var(--fg)]">
       <main id="top" className="faculty-page flex-1 w-full">
         <div className="w">
+          {/* Hero Header */}
           <PageHeader />
 
+          {/* Search, View Toggle, Department & Rank Filters */}
           <FacultyToolbar
             searchQuery={searchQuery}
             onSearchChange={setSearchQuery}
+            view={view}
+            onViewChange={setView}
             selectedDept={selectedDept}
             onDeptChange={setSelectedDept}
-            availableDepts={availableDepts}
+            departments={departmentStats}
+            totalFacultyCount={teachers.length}
+            selectedRank={selectedRank}
+            onRankChange={setSelectedRank}
+            ranks={rankStats}
           />
 
+          {/* Directory Content */}
           {isLoading ? (
-            <div>
-              <p className="cnt" aria-live="polite">Loading faculty directory…</p>
-              <div className="fgd">
+            <div className="mt-4">
+              <p className="fd-ct" aria-live="polite">
+                Loading faculty directory…
+              </p>
+              <div className={`fd-gr ${view === "l" ? "ls" : ""}`}>
                 {Array.from({ length: 12 }).map((_, i) => (
                   <FacultyCardSkeleton key={i} />
                 ))}
               </div>
             </div>
           ) : (
-            <div>
-              <p className="cnt" aria-live="polite">
-                Showing {filteredTeachers.length} faculty {filteredTeachers.length === 1 ? "member" : "members"}
+            <div className="mt-4">
+              {/* Count Summary */}
+              <p className="fd-ct" id="ct" aria-live="polite">
+                Showing <b>{filteredTeachers.length}</b> faculty{" "}
+                {filteredTeachers.length === 1 ? "member" : "members"}
               </p>
 
+              {/* Cards Grid / List or Empty State */}
               {filteredTeachers.length > 0 ? (
                 <FacultyGrid
                   teachers={filteredTeachers}
+                  view={view}
                   visibleCount={visibleCount}
-                  onLoadMore={() => setVisibleCount((prev) => prev + 24)}
+                  onLoadMore={() =>
+                    setVisibleCount((prev) => prev + INITIAL_PAGE_SIZE)
+                  }
+                  getDeptColor={getDeptColor}
+                  onSelectTeacher={(teacher) => setSelectedTeacher(teacher)}
                 />
               ) : (
-                <div className="fgd">
-                  <FacultyEmptyState
-                    onClear={() => {
-                      setSearchQuery("");
-                      setSelectedDept("All");
-                    }}
-                  />
+                <div className="mt-4">
+                  <FacultyEmptyState onClear={handleClearFilters} />
                 </div>
               )}
             </div>
           )}
         </div>
-        <div style={{ height: "72px" }} />
       </main>
+
+      {/* Detail Modal / Sheet */}
+      <FacultyDetailModal
+        teacher={selectedTeacher}
+        isOpen={Boolean(selectedTeacher)}
+        onClose={() => setSelectedTeacher(null)}
+        deptColor={getDeptColor(selectedTeacher?.department)}
+      />
 
       <SiteFooter />
     </div>
