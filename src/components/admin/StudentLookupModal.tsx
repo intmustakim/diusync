@@ -114,11 +114,10 @@ export default function StudentLookupModal({
   const [showParents, setShowParents] = useState(false);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [isAddingAdmin, setIsAddingAdmin] = useState(false);
-
-  // Student Portal photo sync states
   const [showPhotoSync, setShowPhotoSync] = useState(false);
-  const [syncDocCode, setSyncDocCode] = useState("");
-  const [syncToken, setSyncToken] = useState("");
+  const [photoSyncTab, setPhotoSyncTab] = useState<"file" | "portal">("file");
+  const [portalTokenInput, setPortalTokenInput] = useState("");
+  const [docCodeInput, setDocCodeInput] = useState("");
   const [syncingPhoto, setSyncingPhoto] = useState(false);
 
   const inputRef = useRef<HTMLInputElement>(null);
@@ -129,10 +128,6 @@ export default function StudentLookupModal({
       setTimeout(() => {
         inputRef.current?.focus();
       }, 120);
-      if (typeof window !== "undefined") {
-        const stored = localStorage.getItem("diu_student_portal_token") || "";
-        if (stored) setSyncToken(stored);
-      }
     } else {
       setQuery("");
       setStudent(null);
@@ -141,16 +136,11 @@ export default function StudentLookupModal({
       setShowParents(false);
       setIsAddingAdmin(false);
       setShowPhotoSync(false);
+      setPortalTokenInput("");
+      setDocCodeInput("");
+      setSyncingPhoto(false);
     }
   }, [isOpen]);
-
-  useEffect(() => {
-    if (student) {
-      if (student.studentId === "262-35-588") {
-        setSyncDocCode("FILE0000265091");
-      }
-    }
-  }, [student]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -178,6 +168,80 @@ export default function StudentLookupModal({
       });
   };
 
+  const handlePhotoFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file || !student) return;
+
+    if (file.size > 5 * 1024 * 1024) {
+      toast.error("Image file must be under 5MB");
+      return;
+    }
+
+    setSyncingPhoto(true);
+    const reader = new FileReader();
+    reader.onload = async () => {
+      const base64 = reader.result as string;
+      try {
+        const res = await fetch("/api/admin/student-lookup", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "updatePhoto",
+            studentId: student.studentId,
+            photo: base64,
+          }),
+        });
+        const json = await res.json();
+        if (json.success && json.photoUrl) {
+          setStudent((prev) => (prev ? { ...prev, photo: json.photoUrl } : null));
+          toast.success("Student photo updated successfully!");
+          setShowPhotoSync(false);
+        } else {
+          toast.error(json.error || "Failed to save photo");
+        }
+      } catch {
+        toast.error("Could not upload photo. Try again.");
+      } finally {
+        setSyncingPhoto(false);
+      }
+    };
+    reader.readAsDataURL(file);
+  };
+
+  const handlePortalPhotoSync = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!student || (!docCodeInput.trim() && !portalTokenInput.trim())) {
+      toast.error("Please enter Student Portal document code or token");
+      return;
+    }
+
+    setSyncingPhoto(true);
+    try {
+      const res = await fetch("/api/admin/student-lookup", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "updatePhoto",
+          studentId: student.studentId,
+          docCode: docCodeInput.trim() || undefined,
+          portalToken: portalTokenInput.trim() || undefined,
+        }),
+      });
+      const json = await res.json();
+      if (json.success && json.photoUrl) {
+        setStudent((prev) => (prev ? { ...prev, photo: json.photoUrl } : null));
+        toast.success("Fetched photo from Student Portal successfully!");
+        setShowPhotoSync(false);
+      } else {
+        toast.error(json.error || "Failed to fetch from Student Portal");
+      }
+    } catch {
+      toast.error("Could not reach Student Portal. Please verify credentials.");
+    } finally {
+      setSyncingPhoto(false);
+    }
+  };
+
   const handleSearch = async (e?: React.FormEvent, retryId?: string) => {
     if (e) e.preventDefault();
     if (loading) return;
@@ -198,18 +262,8 @@ export default function StudentLookupModal({
     setShowParents(false);
 
     try {
-      const storedPortalToken =
-        typeof window !== "undefined"
-          ? localStorage.getItem("diu_student_portal_token") || ""
-          : "";
-      const headers: Record<string, string> = {};
-      if (storedPortalToken) {
-        headers["x-diu-portal-token"] = storedPortalToken;
-      }
-
       const res = await fetch(
-        `/api/admin/student-lookup?query=${encodeURIComponent(searchVal)}&studentId=${encodeURIComponent(searchVal)}`,
-        { headers }
+        `/api/admin/student-lookup?query=${encodeURIComponent(searchVal)}&studentId=${encodeURIComponent(searchVal)}`
       );
       const json = await res.json();
 
@@ -233,88 +287,6 @@ export default function StudentLookupModal({
     } finally {
       setLoading(false);
     }
-  };
-
-  const handleSyncPortalPhoto = async (e?: React.FormEvent) => {
-    if (e) e.preventDefault();
-    if (!student || syncingPhoto) return;
-
-    const token = syncToken.trim();
-    const docCode = syncDocCode.trim();
-
-    if (!token && !docCode) {
-      toast.error("Please provide a Student Portal Bearer token or Document Code (e.g. FILE0000265091)");
-      return;
-    }
-
-    setSyncingPhoto(true);
-    try {
-      if (token && typeof window !== "undefined") {
-        localStorage.setItem("diu_student_portal_token", token);
-      }
-
-      const res = await fetch("/api/admin/student-lookup", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          action: "fetch_portal_photo",
-          studentId: student.studentId,
-          documentCode: docCode || undefined,
-          portalToken: token || undefined,
-        }),
-      });
-
-      const json = await res.json();
-      if (!res.ok || !json.success || !json.photo) {
-        toast.error(json.error || "Could not fetch photo from DIU Student Portal");
-        return;
-      }
-
-      setStudent((prev) => (prev ? { ...prev, photo: json.photo } : prev));
-      setShowPhotoSync(false);
-      toast.success("Student photo successfully fetched and saved from DIU Student Portal!");
-    } catch (err: any) {
-      toast.error(err?.message || "Failed to fetch portal photo");
-    } finally {
-      setSyncingPhoto(false);
-    }
-  };
-
-  const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file || !student) return;
-
-    const reader = new FileReader();
-    reader.onload = async () => {
-      const b64 = reader.result as string;
-      if (b64) {
-        setSyncingPhoto(true);
-        try {
-          const res = await fetch("/api/admin/student-lookup", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              action: "save_photo",
-              studentId: student.studentId,
-              photo: b64,
-            }),
-          });
-          const json = await res.json();
-          if (json.success) {
-            setStudent((prev) => (prev ? { ...prev, photo: b64 } : prev));
-            setShowPhotoSync(false);
-            toast.success("Student photo saved successfully!");
-          } else {
-            toast.error(json.error || "Could not save photo");
-          }
-        } catch {
-          toast.error("Failed to upload photo");
-        } finally {
-          setSyncingPhoto(false);
-        }
-      }
-    };
-    reader.readAsDataURL(file);
   };
 
   const handleClear = () => {
@@ -512,43 +484,38 @@ export default function StudentLookupModal({
               {/* Profile Card */}
               <div className="slm-pf">
                 <div className="row">
-                  <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "6px" }}>
-                    <span className="slm-av">
-                      {student.photo ? (
-                        <img src={student.photo} alt={student.name} />
-                      ) : (
-                        getInitials(student.name)
-                      )}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => setShowPhotoSync((v) => !v)}
-                      style={{
-                        background: "none",
-                        border: "none",
-                        fontSize: "11px",
-                        color: "var(--acc, #3b82f6)",
-                        cursor: "pointer",
-                        fontWeight: 600,
-                        display: "flex",
-                        alignItems: "center",
-                        gap: "4px",
-                        padding: "2px 6px",
-                        borderRadius: "6px",
-                      }}
-                      title="Fetch student portrait from DIU Student Portal"
-                    >
-                      <svg className="i" style={{ width: "12px", height: "12px" }} viewBox="0 0 24 24">
-                        <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
-                        <path d="M3 3v5h5" />
-                        <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
-                        <path d="M16 21h5v-5" />
-                      </svg>
-                      {student.photo ? "Update portal photo" : "Sync portal photo"}
-                    </button>
-                  </div>
+                  <span className="slm-av" style={{ position: "relative" }}>
+                    {student.photo ? (
+                      <img src={student.photo} alt={student.name} />
+                    ) : (
+                      getInitials(student.name)
+                    )}
+                  </span>
                   <div style={{ minWidth: 0, flex: 1 }}>
-                    <h3>{student.name}</h3>
+                    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, flexWrap: "wrap" }}>
+                      <h3>{student.name}</h3>
+                      <button
+                        type="button"
+                        className="slm-chip"
+                        style={{
+                          cursor: "pointer",
+                          border: "none",
+                          fontSize: 12,
+                          gap: 5,
+                          background: student.photo ? "var(--sub)" : "var(--acct, #e6eefc)",
+                          color: student.photo ? "var(--fg)" : "var(--acc, #2563eb)",
+                          fontWeight: 600,
+                        }}
+                        onClick={() => setShowPhotoSync((p) => !p)}
+                        title={student.photo ? "Update or re-sync student photo" : "Sync photo from Student Portal"}
+                      >
+                        <svg className="i" style={{ width: 14, height: 14 }} viewBox="0 0 24 24">
+                          <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                          <circle cx="12" cy="13" r="4" />
+                        </svg>
+                        {student.photo ? "Change Photo" : "Sync Portal Photo"}
+                      </button>
+                    </div>
                     <div className="slm-chips">
                       {student.batch && (
                         <span className="slm-chip b">Batch {student.batch}</span>
@@ -556,72 +523,141 @@ export default function StudentLookupModal({
                       {student.shift && (
                         <span className="slm-chip">{student.shift.toUpperCase()}</span>
                       )}
+                      {student.photo && (
+                        <span
+                          className="slm-chip"
+                          style={{
+                            background: "rgba(16, 185, 129, 0.12)",
+                            color: "#10b981",
+                            fontWeight: 600,
+                            gap: 4,
+                          }}
+                        >
+                          <svg className="i" style={{ width: 12, height: 12 }} viewBox="0 0 24 24">
+                            <polyline points="20 6 9 17 4 12" />
+                          </svg>
+                          DIU Photo
+                        </span>
+                      )}
                     </div>
                     <div className="slm-sid">ID: {student.studentId}</div>
                   </div>
                 </div>
 
+                {/* Collapsible Photo Sync Drawer */}
                 {showPhotoSync && (
-                  <div className="slm-photo-sync">
-                    <h4>
-                      <svg className="i" style={{ width: "15px", height: "15px" }} viewBox="0 0 24 24">
-                        <rect x="3" y="3" width="18" height="18" rx="2" />
-                        <circle cx="8.5" cy="8.5" r="1.5" />
-                        <path d="m21 15-5-5L5 21" />
-                      </svg>
-                      DIU Student Portal Photo Sync
-                    </h4>
-                    <p>
-                      Fetches official portrait from <code>gateway7.diu.edu.bd/api/student/portal/student/document/find</code> using your portal token or document code.
-                    </p>
-                    <div className="fields">
-                      <input
-                        type="text"
-                        placeholder="Document Code, e.g. FILE0000265091"
-                        value={syncDocCode}
-                        onChange={(e) => setSyncDocCode(e.target.value)}
-                      />
-                      <input
-                        type="password"
-                        placeholder="Student Portal Bearer token (from browser DevTools or localStorage)"
-                        value={syncToken}
-                        onChange={(e) => setSyncToken(e.target.value)}
-                      />
+                  <div
+                    style={{
+                      padding: 14,
+                      borderRadius: 16,
+                      background: "var(--card)",
+                      border: "1px solid var(--bd)",
+                    }}
+                  >
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
+                      <span style={{ fontSize: 13, fontWeight: 700 }}>Update Student Photo</span>
+                      <div style={{ display: "flex", gap: 6 }}>
+                        <button
+                          type="button"
+                          className="slm-chip"
+                          style={{
+                            cursor: "pointer",
+                            border: "none",
+                            background: photoSyncTab === "file" ? "var(--acc, #2563eb)" : "var(--sub)",
+                            color: photoSyncTab === "file" ? "#fff" : "var(--fg)",
+                            fontSize: 11.5,
+                          }}
+                          onClick={() => setPhotoSyncTab("file")}
+                        >
+                          Upload File
+                        </button>
+                        <button
+                          type="button"
+                          className="slm-chip"
+                          style={{
+                            cursor: "pointer",
+                            border: "none",
+                            background: photoSyncTab === "portal" ? "var(--acc, #2563eb)" : "var(--sub)",
+                            color: photoSyncTab === "portal" ? "#fff" : "var(--fg)",
+                            fontSize: 11.5,
+                          }}
+                          onClick={() => setPhotoSyncTab("portal")}
+                        >
+                          Student Portal API
+                        </button>
+                      </div>
                     </div>
-                    <div className="btn-row">
-                      <button
-                        type="button"
-                        className="btn-sm btn-primary"
-                        onClick={handleSyncPortalPhoto}
-                        disabled={syncingPhoto}
-                      >
-                        {syncingPhoto ? "Fetching..." : "Fetch from Portal"}
-                      </button>
-                      <button
-                        type="button"
-                        className="btn-sm btn-secondary"
-                        onClick={() => fileInputRef.current?.click()}
-                        disabled={syncingPhoto}
-                      >
-                        Upload Photo.jpg
-                      </button>
-                      <input
-                        ref={fileInputRef}
-                        type="file"
-                        accept="image/*"
-                        style={{ display: "none" }}
-                        onChange={handleFileUpload}
-                      />
-                      <button
-                        type="button"
-                        className="btn-sm btn-secondary"
-                        onClick={() => setShowPhotoSync(false)}
-                      >
-                        Cancel
-                      </button>
-                    </div>
+
+                    {photoSyncTab === "file" ? (
+                      <div>
+                        <p style={{ fontSize: 12, color: "var(--mut)", margin: "0 0 8px" }}>
+                          Upload a photo for {student.name}. It will be cached and permanently linked to ID {student.studentId}.
+                        </p>
+                        <input
+                          type="file"
+                          ref={fileInputRef}
+                          accept="image/*"
+                          style={{ display: "none" }}
+                          onChange={handlePhotoFileUpload}
+                        />
+                        <button
+                          type="button"
+                          className="slm-btn p"
+                          style={{ height: 38, fontSize: 13, padding: "0 14px", width: "100%" }}
+                          disabled={syncingPhoto}
+                          onClick={() => fileInputRef.current?.click()}
+                        >
+                          {syncingPhoto ? "Saving photo..." : "Choose Image File"}
+                        </button>
+                      </div>
+                    ) : (
+                      <form onSubmit={handlePortalPhotoSync} style={{ display: "grid", gap: 8 }}>
+                        <p style={{ fontSize: 12, color: "var(--mut)", margin: 0 }}>
+                          Fetch photo directly from gateway7.diu.edu.bd using document code or portal token:
+                        </p>
+                        <input
+                          type="text"
+                          placeholder="Document Code, e.g. FILE0000265091"
+                          value={docCodeInput}
+                          onChange={(e) => setDocCodeInput(e.target.value)}
+                          style={{
+                            height: 38,
+                            padding: "0 12px",
+                            borderRadius: 10,
+                            border: "1px solid var(--bd)",
+                            background: "var(--sub)",
+                            color: "var(--fg)",
+                            fontSize: 13,
+                          }}
+                        />
+                        <input
+                          type="password"
+                          placeholder="Student Portal Bearer Token"
+                          value={portalTokenInput}
+                          onChange={(e) => setPortalTokenInput(e.target.value)}
+                          style={{
+                            height: 38,
+                            padding: "0 12px",
+                            borderRadius: 10,
+                            border: "1px solid var(--bd)",
+                            background: "var(--sub)",
+                            color: "var(--fg)",
+                            fontSize: 13,
+                          }}
+                        />
+                        <button
+                          type="submit"
+                          className="slm-btn p"
+                          style={{ height: 38, fontSize: 13, padding: "0 14px" }}
+                          disabled={syncingPhoto || (!docCodeInput.trim() && !portalTokenInput.trim())}
+                        >
+                          {syncingPhoto ? "Fetching from DIU..." : "Fetch & Sync from Portal"}
+                        </button>
+                      </form>
+                    )}
                   </div>
                 )}
+
                 <div>
                   <div className="slm-prog">
                     {student.program?.name || student.department?.name || "DIU Student"}
