@@ -918,15 +918,55 @@ function createUnscaledClone(element: HTMLElement): HTMLElement {
 }
 
 /**
+ * Helper to ensure all web fonts and images inside the clone are fully decoded and ready
+ * before html2canvas takes a snapshot.
+ */
+async function waitForCloneAssets(clone: HTMLElement): Promise<void> {
+  if (typeof document !== "undefined" && (document as any).fonts?.ready) {
+    await (document as any).fonts.ready;
+  }
+  const imgs = Array.from(clone.querySelectorAll("img"));
+  await Promise.all(
+    imgs.map((img) => {
+      if (img.complete && img.naturalHeight !== 0) return Promise.resolve();
+      return new Promise((resolve) => {
+        img.onload = resolve;
+        img.onerror = resolve;
+      });
+    })
+  );
+  await new Promise((r) => setTimeout(r, 60));
+}
+
+/**
+ * Injects a temporary style element to prevent Tailwind CSS's `img { display: block }` reset
+ * from corrupting html2canvas's internal FontMetrics baseline calculation (which requires
+ * temporary inline <img> tags to align on the text baseline).
+ */
+function applyHtml2CanvasBaselineFix(): () => void {
+  if (typeof document === "undefined") return () => {};
+  const styleFix = document.createElement("style");
+  styleFix.id = "h2c-baseline-fix";
+  styleFix.textContent = `
+    img { display: inline !important; }
+    .cp-pp .logo, #pp-unscaled-export-clone .logo { display: block !important; }
+  `;
+  document.head.appendChild(styleFix);
+  return () => {
+    if (styleFix.parentNode) {
+      styleFix.parentNode.removeChild(styleFix);
+    }
+  };
+}
+
+/**
  * Render cover page element to high-res A4 PDF bytes
  */
 export async function generateCoverPdfBytes(element: HTMLElement): Promise<Uint8Array> {
   const clone = createUnscaledClone(element);
+  const cleanupFix = applyHtml2CanvasBaselineFix();
   try {
-    if (typeof document !== "undefined" && (document as any).fonts?.ready) {
-      await (document as any).fonts.ready;
-    }
-    await new Promise((r) => setTimeout(r, 60));
+    await waitForCloneAssets(clone);
 
     const canvas = await html2canvas(clone, {
       scale: 2.5,
@@ -956,6 +996,7 @@ export async function generateCoverPdfBytes(element: HTMLElement): Promise<Uint8
     const arrayBuffer = pdf.output("arraybuffer");
     return new Uint8Array(arrayBuffer);
   } finally {
+    cleanupFix();
     if (clone.parentNode) {
       clone.parentNode.removeChild(clone);
     }
@@ -970,11 +1011,9 @@ export async function exportToPdf(
   fileName = "DIU_Cover_Page.pdf"
 ): Promise<void> {
   const clone = createUnscaledClone(element);
+  const cleanupFix = applyHtml2CanvasBaselineFix();
   try {
-    if (typeof document !== "undefined" && (document as any).fonts?.ready) {
-      await (document as any).fonts.ready;
-    }
-    await new Promise((r) => setTimeout(r, 60));
+    await waitForCloneAssets(clone);
 
     const canvas = await html2canvas(clone, {
       scale: 2.5,
@@ -1003,6 +1042,7 @@ export async function exportToPdf(
     pdf.addImage(imgData, "JPEG", 0, 0, pageWidth, pageHeight);
     pdf.save(fileName);
   } finally {
+    cleanupFix();
     if (clone.parentNode) {
       clone.parentNode.removeChild(clone);
     }
@@ -1017,11 +1057,9 @@ export async function exportToImage(
   fileName = "DIU_Cover_Page.jpg"
 ): Promise<void> {
   const clone = createUnscaledClone(element);
+  const cleanupFix = applyHtml2CanvasBaselineFix();
   try {
-    if (typeof document !== "undefined" && (document as any).fonts?.ready) {
-      await (document as any).fonts.ready;
-    }
-    await new Promise((r) => setTimeout(r, 60));
+    await waitForCloneAssets(clone);
 
     const canvas = await html2canvas(clone, {
       scale: 2.5,
@@ -1046,6 +1084,7 @@ export async function exportToImage(
     link.click();
     document.body.removeChild(link);
   } finally {
+    cleanupFix();
     if (clone.parentNode) {
       clone.parentNode.removeChild(clone);
     }

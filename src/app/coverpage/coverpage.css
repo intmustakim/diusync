@@ -778,7 +778,17 @@
   background-color: #ffffff;
 }
 
+.cp-pp table.cp-rubric-table tr,
+.cp-pp table.cp-rubric-table tr.hd,
+.cp-pp table.cp-rubric-table .hd {
+  display: table-row !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  gap: 0 !important;
+}
+
 .cp-pp table.cp-rubric-table td {
+  display: table-cell !important;
   border: calc(1 * var(--u)) solid #000000;
   padding: 0 calc(3 * var(--u));
   vertical-align: middle;
