@@ -751,6 +751,7 @@
   top: calc(50 * var(--u));
   width: calc(172 * var(--u));
   height: calc(54 * var(--u));
+  object-fit: contain;
   display: block;
 }
 
