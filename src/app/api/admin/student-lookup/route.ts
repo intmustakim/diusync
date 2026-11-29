@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { adminDb } from "@/lib/firebase-admin";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -17,6 +18,32 @@ function normalizeStudentId(input: string): string {
     return `${sem}-${dept}-${num}`;
   }
   return trimmed;
+}
+
+/**
+ * Detect if input looks like a phone number (e.g. 017..., +8801..., 8801..., 11 digits)
+ */
+function isPhoneNumber(input: string): boolean {
+  const trimmed = input.trim();
+  const digits = trimmed.replace(/\D/g, "");
+  if (trimmed.startsWith("+8801") || trimmed.startsWith("8801") || trimmed.startsWith("01")) {
+    return digits.length >= 10 && digits.length <= 14;
+  }
+  return digits.length === 11 && digits.startsWith("01");
+}
+
+/**
+ * Normalize phone number to standard 11 digits (e.g. "01340942325")
+ */
+function normalizePhone(raw: string): string {
+  if (!raw) return "";
+  let digits = String(raw).replace(/\D/g, "");
+  if (digits.startsWith("880") && digits.length >= 13) {
+    digits = digits.slice(2);
+  } else if (digits.length === 10 && digits.startsWith("1")) {
+    digits = "0" + digits;
+  }
+  return digits;
 }
 
 /**
@@ -73,21 +100,216 @@ async function getTeacherAccessToken(
   }
 }
 
+/**
+ * Search Firebase RTDB across multiple collections to resolve a phone number to student ID or profile
+ */
+async function resolvePhoneToStudent(
+  cleanPhone: string
+): Promise<{ studentId?: string; directRecord?: any; isTeacher?: boolean; source?: string }> {
+  if (!adminDb) return {};
+
+  try {
+    // 1. Direct phone index lookup (fastest)
+    const idxSnap = await adminDb.ref(`student_phone_index/${cleanPhone}`).once("value");
+    const idxVal = idxSnap.val();
+    if (idxVal && typeof idxVal === "string") {
+      return { studentId: idxVal, source: "Indexed student phone record" };
+    }
+
+    // 2. Cached students lookup
+    const cacheSnap = await adminDb.ref("cached_students").once("value");
+    const cached = cacheSnap.val() || {};
+    for (const [id, s] of Object.entries(cached) as [string, any][]) {
+      if (!s) continue;
+      const phones = [
+        normalizePhone(s.phone || ""),
+        normalizePhone(s.parents?.fatherPhone || ""),
+        normalizePhone(s.parents?.motherPhone || ""),
+        normalizePhone(s.guardian?.phone || ""),
+      ];
+      if (phones.includes(cleanPhone)) {
+        return {
+          studentId: s.studentId || id,
+          directRecord: s,
+          source: "Cached student directory",
+        };
+      }
+    }
+
+    // 3. Class Representative (CR) requests directory
+    const crSnap = await adminDb.ref("crRequests").once("value");
+    const cr = crSnap.val() || {};
+    for (const [, req] of Object.entries(cr) as [string, any][]) {
+      if (!req) continue;
+      const p1 = normalizePhone(req.personalPhone || "");
+      const p2 = normalizePhone(req.personalWhatsapp || "");
+      const p3 = normalizePhone(req.telegramNumber || "");
+      if (p1 === cleanPhone || p2 === cleanPhone || p3 === cleanPhone) {
+        if (req.studentId && typeof req.studentId === "string" && req.studentId.trim().length >= 6) {
+          return { studentId: req.studentId.trim(), source: "Verified CR records" };
+        }
+      }
+    }
+
+    // 4. App users directory
+    const uSnap = await adminDb.ref("app_users").once("value");
+    const users = uSnap.val() || {};
+    for (const [, u] of Object.entries(users) as [string, any][]) {
+      if (!u) continue;
+      if (normalizePhone(u.phone || "") === cleanPhone) {
+        if (u.studentId && typeof u.studentId === "string" && u.studentId.trim().length >= 6) {
+          return { studentId: u.studentId.trim(), source: "Registered campus user" };
+        }
+        const mEmail = (u.email || "").match(/(\d{2,3}-\d{2}-\d{3,5})/);
+        if (mEmail) return { studentId: mEmail[1], source: "Registered campus user" };
+        const mName = (u.displayName || "").match(/(\d{2,3}-\d{2}-\d{3,5})/);
+        if (mName) return { studentId: mName[1], source: "Registered campus user" };
+      }
+    }
+
+    // 5. Teachers & Faculty directory
+    const tSnap = await adminDb.ref("teachers").once("value");
+    const teachers = tSnap.val() || {};
+    for (const [dept, tMap] of Object.entries(teachers) as [string, any][]) {
+      if (tMap && typeof tMap === "object") {
+        for (const [init, t] of Object.entries(tMap) as [string, any][]) {
+          if (t && normalizePhone(t.number || "") === cleanPhone) {
+            return {
+              isTeacher: true,
+              source: "DIU Faculty & Teachers Directory",
+              directRecord: {
+                studentId: t.initial || "FACULTY",
+                name: t.name || init || "Faculty Member",
+                email: t.email || "",
+                phone: t.number || cleanPhone,
+                department: {
+                  name: (t.department || dept || "").toUpperCase(),
+                  code: (t.department || dept || "").toUpperCase(),
+                },
+                program: {
+                  name: `${t.designation || "Faculty"} — Dept. of ${(t.department || dept || "").toUpperCase()}`,
+                  shortName: t.initial || "",
+                },
+                faculty: {
+                  name: "Daffodil International University",
+                  shortName: "DIU",
+                },
+                shift: "FACULTY",
+                batch: t.designation || "Faculty",
+                photo: t.photoURL || null,
+                address: {},
+                parents: {},
+              },
+            };
+          }
+        }
+      }
+    }
+
+    // 6. Blood Donors directory
+    const bSnap = await adminDb.ref("blood_donors").once("value");
+    const donors = bSnap.val() || {};
+    for (const [, d] of Object.entries(donors) as [string, any][]) {
+      if (!d) continue;
+      if (normalizePhone(d.phone || "") === cleanPhone) {
+        return {
+          source: "DIU Blood Donors Directory",
+          directRecord: {
+            studentId: "DONOR",
+            name: d.name || "Campus Blood Donor",
+            email: "",
+            phone: d.phone || cleanPhone,
+            bloodGroup: d.bloodGroup || "",
+            batch: d.batch || "",
+            department: {
+              name: (d.department || "").toUpperCase(),
+              code: (d.department || "").toUpperCase(),
+            },
+            program: {
+              name: `Blood Donor (Batch ${d.batch || "N/A"})`,
+              shortName: d.department || "",
+            },
+            faculty: {
+              name: "Daffodil International University",
+              shortName: "DIU",
+            },
+            shift: "DAY",
+            address: {},
+            parents: {},
+          },
+        };
+      }
+    }
+  } catch (err) {
+    console.warn("Failed searching RTDB for phone:", err);
+  }
+
+  return {};
+}
+
 export async function GET(request: NextRequest) {
   const searchParams = request.nextUrl.searchParams;
-  const rawId = searchParams.get("studentId") || searchParams.get("id");
+  const rawQuery = (
+    searchParams.get("query") ||
+    searchParams.get("studentId") ||
+    searchParams.get("phone") ||
+    searchParams.get("id") ||
+    ""
+  ).trim();
+
   const teacherUsername = searchParams.get("teacherUsername") || undefined;
   const teacherPassword = searchParams.get("teacherPassword") || undefined;
   const teacherToken = searchParams.get("teacherToken") || undefined;
 
-  if (!rawId) {
+  if (!rawQuery) {
     return NextResponse.json(
-      { success: false, error: "studentId query parameter is required" },
+      { success: false, error: "studentId or phone number query parameter is required" },
       { status: 400 }
     );
   }
 
-  const studentId = normalizeStudentId(rawId);
+  const isPhone = isPhoneNumber(rawQuery);
+  let studentId: string | null = null;
+  let directResult: any = null;
+
+  if (isPhone) {
+    const cleanPhone = normalizePhone(rawQuery);
+    const resolved = await resolvePhoneToStudent(cleanPhone);
+
+    if (resolved.directRecord && (resolved.isTeacher || !resolved.studentId)) {
+      directResult = resolved.directRecord;
+    } else if (resolved.studentId) {
+      studentId = normalizeStudentId(resolved.studentId);
+    } else {
+      return NextResponse.json(
+        {
+          success: false,
+          error: `No student or campus user found registered with phone number "${rawQuery}". Please verify the number or try searching by Student ID.`,
+        },
+        { status: 404 }
+      );
+    }
+  } else {
+    studentId = normalizeStudentId(rawQuery);
+  }
+
+  // If we already have a direct faculty or donor record that has no student ID to query
+  if (directResult && !studentId) {
+    return NextResponse.json({
+      success: true,
+      source: "DIU Campus Directory",
+      teacherPortalConnected: false,
+      photoStatus: directResult.photo ? "found" : "not_found",
+      data: directResult,
+    });
+  }
+
+  if (!studentId) {
+    return NextResponse.json(
+      { success: false, error: "Could not determine a valid student ID from input" },
+      { status: 400 }
+    );
+  }
 
   try {
     // 1. Try DIU Teacher & Mentoring Portal first
@@ -271,11 +493,14 @@ export async function GET(request: NextRequest) {
     }
 
     if (!teacherStudentData && !adminData) {
+      const notFoundMessage = isPhone
+        ? `Student ID "${studentId}" (resolved from phone "${rawQuery}") was not found in DIU central records.`
+        : `No student found with ID "${studentId}" in DIU database. Please verify the ID format (e.g. 262-35-573 or 252-15-579).`;
+
       return NextResponse.json(
         {
           success: false,
-          error:
-            "No student found with this ID in DIU database. Please verify the ID format (e.g. 262-35-573 or 252-15-579).",
+          error: notFoundMessage,
           teacherAuthError: activeToken ? undefined : teacherAuthError,
         },
         { status: 404 }
@@ -381,6 +606,35 @@ export async function GET(request: NextRequest) {
       },
     };
 
+    // Automatically index and cache to Firebase RTDB for instant future lookups by phone or ID
+    if (adminDb && mergedStudent.studentId) {
+      try {
+        const updates: Record<string, any> = {};
+        const safeIdKey = mergedStudent.studentId.replace(/[.#$[\]]/g, "_");
+        updates[`cached_students/${safeIdKey}`] = mergedStudent;
+
+        const phonesToIndex = [
+          mergedStudent.phone,
+          mergedStudent.parents?.fatherPhone,
+          mergedStudent.parents?.motherPhone,
+          mergedStudent.guardian?.phone,
+        ];
+
+        for (const p of phonesToIndex) {
+          const np = normalizePhone(p || "");
+          if (np.length >= 10) {
+            updates[`student_phone_index/${np}`] = mergedStudent.studentId;
+          }
+        }
+
+        adminDb.ref().update(updates).catch((err) => {
+          console.warn("Non-fatal background indexing warning:", err?.message);
+        });
+      } catch (cacheErr) {
+        console.warn("Cache indexing skipped:", cacheErr);
+      }
+    }
+
     return NextResponse.json({
       success: true,
       source: teacherStudentData
@@ -405,17 +659,16 @@ export async function GET(request: NextRequest) {
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
-    const rawId = body?.studentId || body?.id;
-    if (!rawId) {
+    const rawQuery = body?.query || body?.studentId || body?.phone || body?.id;
+    if (!rawQuery) {
       return NextResponse.json(
-        { success: false, error: "studentId is required in request body" },
+        { success: false, error: "query, studentId, or phone is required in request body" },
         { status: 400 }
       );
     }
-    const studentId = normalizeStudentId(rawId);
 
     const url = new URL(request.url);
-    url.searchParams.set("studentId", studentId);
+    url.searchParams.set("query", String(rawQuery));
     if (body?.teacherUsername) url.searchParams.set("teacherUsername", body.teacherUsername);
     if (body?.teacherPassword) url.searchParams.set("teacherPassword", body.teacherPassword);
     if (body?.teacherToken) url.searchParams.set("teacherToken", body.teacherToken);

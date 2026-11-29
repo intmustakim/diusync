@@ -67,16 +67,38 @@ function getInitials(name: string): string {
   );
 }
 
-function fmtId(v: string): string {
-  const d = v.replace(/[\s-]/g, "");
-  return d.length >= 6 && d.length <= 10
-    ? d.replace(/^(\d{3})(\d{2})(\d+)$/, "$1-$2-$3")
-    : v.trim();
+function isPhone(v: string): boolean {
+  const digits = v.replace(/\D/g, "");
+  return (
+    (digits.length === 11 && digits.startsWith("01")) ||
+    (digits.length === 13 && digits.startsWith("8801")) ||
+    (digits.length === 10 && digits.startsWith("1"))
+  );
 }
 
-function validId(v: string): boolean {
-  const d = v.replace(/[\s-]/g, "");
-  return /^\d{7,12}$/.test(d);
+function isStudentId(v: string): boolean {
+  const trimmed = v.trim();
+  if (/^\d{2,3}-\d{2}-\d{3,5}$/.test(trimmed)) return true;
+  const d = trimmed.replace(/[\s-]/g, "");
+  return /^\d{7,10}$/.test(d);
+}
+
+function validQuery(v: string): boolean {
+  return isPhone(v) || isStudentId(v);
+}
+
+function fmtQuery(v: string): string {
+  const raw = v.trim();
+  if (isPhone(raw)) {
+    let digits = raw.replace(/\D/g, "");
+    if (digits.startsWith("880") && digits.length >= 13) digits = digits.slice(2);
+    else if (digits.length === 10 && digits.startsWith("1")) digits = "0" + digits;
+    return digits;
+  }
+  const d = raw.replace(/[\s-]/g, "");
+  return d.length >= 6 && d.length <= 10
+    ? d.replace(/^(\d{3})(\d{2})(\d+)$/, "$1-$2-$3")
+    : raw;
 }
 
 export default function StudentLookupModal({
@@ -141,28 +163,32 @@ export default function StudentLookupModal({
     if (loading) return;
 
     const raw = (retryId || query).trim();
-    if (!validId(raw)) {
+    if (!validQuery(raw)) {
       setHintError(true);
       inputRef.current?.focus();
       return;
     }
 
     setHintError(false);
-    const id = fmtId(raw);
-    setQuery(id);
+    const searchVal = fmtQuery(raw);
+    setQuery(searchVal);
     setLoading(true);
     setErrorInfo(null);
     setStudent(null);
     setShowParents(false);
 
     try {
-      const res = await fetch(`/api/admin/student-lookup?studentId=${encodeURIComponent(id)}`);
+      const res = await fetch(
+        `/api/admin/student-lookup?query=${encodeURIComponent(searchVal)}&studentId=${encodeURIComponent(searchVal)}`
+      );
       const json = await res.json();
 
       if (!res.ok || !json.success || !json.data) {
         setErrorInfo({
-          title: "No student found",
-          desc: `We could not find ID ${id}. Check the number and try again.`,
+          title: "No record found",
+          desc:
+            json.error ||
+            `We could not find student for "${searchVal}". Check the ID or phone number and try again.`,
         });
         return;
       }
@@ -275,9 +301,9 @@ export default function StudentLookupModal({
               className="slm-input"
               type="text"
               autoComplete="off"
-              inputMode="numeric"
-              placeholder="Student ID, e.g. 262-35-000"
-              aria-label="Student ID"
+              inputMode="text"
+              placeholder="Student ID, e.g. 262-35-000 or 017..."
+              aria-label="Student ID or phone number"
               value={query}
               onChange={(e) => {
                 setQuery(e.target.value);
@@ -309,10 +335,10 @@ export default function StudentLookupModal({
         {/* Input Hint / Validation Message */}
         <p className={`slm-hint ${hintError ? "er" : ""}`}>
           {hintError
-            ? "Enter a valid student ID, for example 262-35-000."
+            ? "Enter a valid student ID (e.g. 262-35-000) or phone number (e.g. 017...)."
             : loading
             ? "Searching DIU systems…"
-            : "Enter the full student ID. Dashes are optional."}
+            : "Enter the full student ID (dashes optional) or registered student phone number."}
         </p>
 
         {/* Modal Body */}
@@ -340,7 +366,7 @@ export default function StudentLookupModal({
                 </svg>
               </span>
               <b>Look up a student</b>
-              <p>Type a student ID to see the profile, contact details and admission information.</p>
+              <p>Type a student ID or phone number to see the profile, contact details and admission information.</p>
             </div>
           )}
 

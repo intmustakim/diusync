@@ -82,6 +82,16 @@
       ".write": false
     },
 
+    // 8b. Student Phone Index & Student Cache for Admin Student Lookup
+    "student_phone_index": {
+      ".read": "auth != null && root.child('admins').child(auth.uid).exists()",
+      ".write": "auth != null && root.child('admins').child(auth.uid).exists()"
+    },
+    "cached_students": {
+      ".read": "auth != null && root.child('admins').child(auth.uid).exists()",
+      ".write": "auth != null && root.child('admins').child(auth.uid).exists()"
+    },
+
     // 9. Consolidated App Users
     "app_users": {
       ".read": "auth != null && root.child('admins').child(auth.uid).exists()",
