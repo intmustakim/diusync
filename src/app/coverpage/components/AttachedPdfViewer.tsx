@@ -147,10 +147,12 @@ const PdfPageSheet = memo(function PdfPageSheet({
         <span>Page {displayPageNum}</span>
       </div>
 
-      {/* Discrete bottom watermark */}
-      <div className="absolute bottom-2.5 right-4 text-[11px] text-slate-400 font-medium z-10 pointer-events-none select-none bg-white/80 px-2 py-0.5 rounded shadow-xs">
-        {watermarkText || "Edited By DIUSync.com/coverpage"}
-      </div>
+      {/* Discrete bottom watermark (optional) */}
+      {watermarkText ? (
+        <div className="absolute bottom-2.5 right-4 text-[11px] text-slate-400 font-medium z-10 pointer-events-none select-none bg-white/80 px-2 py-0.5 rounded shadow-xs">
+          {watermarkText}
+        </div>
+      ) : null}
 
       {!rendered && !error && (
         <div
@@ -196,7 +198,7 @@ export function AttachedPdfViewer({
   onSelectId,
   onAddMore,
   startPageNumber = 2,
-  watermarkText = "Edited By DIUSync.com/coverpage",
+  watermarkText = "",
   onRemove,
   onRemoveItem,
   onChangePdf,

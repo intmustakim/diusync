@@ -618,12 +618,12 @@ export default function CoverPageStudio() {
       const mergedBytes = await mergeCoverWithPdf({
         coverPdfBytes,
         attachedPdfBytesList: attachedPdfs.map((p) => p.bytes),
-        watermarkText: "Edited By DIUSync.com/coverpage",
+        watermarkText: "",
       });
       const cleanName = (courseCode || reportTitle).replace(/[^a-zA-Z0-9_-]/g, "_");
       downloadPdfBytes(mergedBytes, `${cleanName}_Merged_Assignment.pdf`);
       toast.success(
-        `Merged ${attachedPdfs.length} PDF${attachedPdfs.length > 1 ? "s" : ""} (${totalAttachedPages + 1} pages total)! Added watermark: Edited By DIUSync.com/coverpage`,
+        `Merged ${attachedPdfs.length} PDF${attachedPdfs.length > 1 ? "s" : ""} (${totalAttachedPages + 1} pages total) successfully!`,
         { id: "merge-pdf" }
       );
     } catch (err) {
@@ -1335,6 +1335,7 @@ export default function CoverPageStudio() {
                   id="sd"
                   value={submissionDate}
                   onChange={(e) => setSubmissionDate(e.target.value)}
+                  suppressHydrationWarning
                 />
                 <div className="cp-qk" id="qk">
                   <button
@@ -1627,9 +1628,16 @@ export default function CoverPageStudio() {
                     src="/diu_official_logo.png"
                   />
 
-                  {/* Document Title (Exact replica of theory-assignment-report.html) */}
+                  {/* Document Title (Exact replica of theory-assignment-report.html with inline edit) */}
                   <h1 className="cp-doc-title">
-                    {reportTitle || "Theory Assignment Report"}
+                    <input
+                      type="text"
+                      className="cp-sheet-input-title"
+                      value={reportTitle}
+                      onChange={(e) => setReportTitle(e.target.value)}
+                      placeholder="Theory Assignment Report"
+                      aria-label="Report Title"
+                    />
                   </h1>
 
                   {/* Rubric & Marking Table (Exact replica of theory-assignment-report.html) */}
@@ -1723,9 +1731,21 @@ export default function CoverPageStudio() {
                   )}
 
                   {/* Metadata Fields (Exact coordinates from theory-assignment-report.html with interactive inline editing) */}
-                  <div className="sem">
-                    Semester: {semester === "__custom__" ? customSemester : (semester || "Summer 2026")}
-                  </div>
+                  <label className="sem">
+                    <span className="cp-sem-lbl">Semester:</span>
+                    <input
+                      type="text"
+                      className="cp-sheet-input"
+                      style={{ width: "calc(200 * var(--u))" }}
+                      value={semester === "__custom__" ? customSemester : (semester || "Summer 2026")}
+                      onChange={(e) => {
+                        setSemester("__custom__");
+                        setCustomSemester(e.target.value);
+                      }}
+                      placeholder="Summer 2026"
+                      aria-label="Semester"
+                    />
+                  </label>
 
                   {!isGroupAssignment ? (
                     <>
@@ -1835,6 +1855,7 @@ export default function CoverPageStudio() {
                           onChange={(e) => setSubmissionDate(e.target.value)}
                           placeholder="……. /……/……. "
                           aria-label="Submission Date"
+                          suppressHydrationWarning
                         />
                       </label>
                     </>
@@ -1977,6 +1998,7 @@ export default function CoverPageStudio() {
                           onChange={(e) => setSubmissionDate(e.target.value)}
                           placeholder="……. /……/……. "
                           aria-label="Submission Date"
+                          suppressHydrationWarning
                         />
                       </label>
                     </>

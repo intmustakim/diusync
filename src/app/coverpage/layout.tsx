@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Cover Page Studio - DIU Assignment & Lab Report Generator",
+  metadataBase: new URL("https://diusync.com"),
+  title: {
+    default: "DIU Cover Page Studio - Assignment & Lab Report Generator | DIU Sync",
+    template: "%s | DIU Sync",
+  },
   description:
-    "Generate official Daffodil International University (DIU) assignment, lab report, and project cover pages in seconds. Export to Word (DOCX), PDF, JPG, and 1-click A4 Print.",
+    "Generate 100% authentic, official Daffodil International University (DIU) cover pages for theory assignments, lab reports, projects, and term papers. Features interactive live preview, instant PDF download, Word (.docx) export, and multi-PDF assignment merger.",
   keywords: [
     "DIU Cover Page",
     "DIU Assignment Cover Page",
@@ -12,15 +16,124 @@ export const metadata: Metadata = {
     "Daffodil International University Cover Page Generator",
     "DIU Word Cover Page",
     "DIU PDF Cover Page",
+    "DIU Theory Assignment Report",
+    "DIU Cover Page Format",
+    "DIU Student Portal",
+    "DIU Coverpage Maker",
+    "Daffodil Cover Page Download",
+    "DIUSync Coverpage",
+    "DIU Assignment Template",
+    "DIU Rubric Marking Table",
+    "DIU Assignment PDF Merger",
   ],
+  authors: [{ name: "Mustakim Nur Salin", url: "https://diusync.com" }],
+  creator: "DIU Sync",
+  publisher: "DIU Sync",
+  formatDetection: {
+    email: false,
+    address: false,
+    telephone: false,
+  },
+  alternates: {
+    canonical: "/coverpage",
+  },
   openGraph: {
-    title: "DIU Cover Page Studio | DIUSync",
-    description: "Generate standard, ready-to-print DIU assignment & lab report cover pages with 1-click PDF, Word (DOCX), and Print export.",
+    title: "DIU Cover Page Studio - Official Assignment & Lab Report Generator",
+    description:
+      "Create standard, ready-to-print DIU assignment & lab report cover pages with real faculty & course data, 1-click PDF download, Word (DOCX) export, and PDF merger.",
     type: "website",
     url: "https://diusync.com/coverpage",
+    siteName: "DIU Sync",
+    locale: "en_US",
+    images: [
+      {
+        url: "/coverpage-og.png",
+        width: 1200,
+        height: 630,
+        alt: "DIU Cover Page Studio - Official Assignment & Lab Report Generator",
+        type: "image/png",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "DIU Cover Page Studio - Assignment & Lab Report Generator",
+    description:
+      "Generate official DIU assignment and lab report cover pages in seconds with 1-click PDF, Word, and Print export.",
+    images: ["/coverpage-og.png"],
+    creator: "@diusync",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
 };
 
-export default function CoverPageLayout({ children }: { children: React.ReactNode }) {
-  return children;
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://diusync.com/coverpage/#webapp",
+      name: "DIU Cover Page Studio",
+      url: "https://diusync.com/coverpage",
+      applicationCategory: "EducationalApplication",
+      operatingSystem: "All",
+      browserRequirements: "Requires JavaScript. Requires HTML5.",
+      description:
+        "Generate official Daffodil International University (DIU) assignment, lab report, and project cover pages with real-time faculty & course data, instant PDF download, and Word export.",
+      offers: {
+        "@type": "Offer",
+        price: "0",
+        priceCurrency: "BDT",
+      },
+      creator: {
+        "@type": "Organization",
+        name: "DIU Sync",
+        url: "https://diusync.com",
+        logo: "https://diusync.com/icon.png",
+      },
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://diusync.com/coverpage/#breadcrumb",
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: "https://diusync.com",
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Cover Page Studio",
+          item: "https://diusync.com/coverpage",
+        },
+      ],
+    },
+  ],
+};
+
+export default function CoverPageLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      {children}
+    </>
+  );
 }

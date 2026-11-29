@@ -923,7 +923,9 @@ function createUnscaledClone(element: HTMLElement): HTMLElement {
     const cloneInput = cloneInputs[i];
     const val =
       (origInput ? origInput.value : cloneInput.value) ||
-      (cloneInput.classList.contains("cp-sheet-input-date") ? cloneInput.placeholder : "") ||
+      (cloneInput.classList.contains("cp-sheet-input-date") || cloneInput.classList.contains("cp-sheet-input-title")
+        ? cloneInput.placeholder
+        : "") ||
       "";
     const span = document.createElement("span");
     span.className = "cp-sheet-val";
