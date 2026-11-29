@@ -12,18 +12,16 @@ export default function FacultyLoading() {
         <div className="h-4 w-2/3 max-w-lg rounded-full bg-[var(--sub)]" />
       </div>
 
-      {/* Toolbar / Search Skeleton */}
-      <div className="fd-bar mb-6">
-        <div className="h-[60px] rounded-[18px] bg-[var(--sub)]" />
-        <div className="h-[60px] w-28 rounded-[16px] bg-[var(--sub)]" />
+      {/* Toolbar: Search + View toggle in same row */}
+      <div className="fd-bar mb-3">
+        <div className="h-[52px] sm:h-[60px] flex-1 rounded-[16px] sm:rounded-[18px] bg-[var(--sub)]" />
+        <div className="h-[52px] sm:h-[60px] w-24 sm:w-28 rounded-[14px] sm:rounded-[16px] bg-[var(--sub)]" />
       </div>
 
-      {/* Chips Skeleton */}
-      <div className="flex gap-2 overflow-hidden mb-6">
-        <div className="h-11 w-36 rounded-full bg-[var(--sub)] shrink-0" />
-        <div className="h-11 w-24 rounded-full bg-[var(--sub)] shrink-0" />
-        <div className="h-11 w-24 rounded-full bg-[var(--sub)] shrink-0" />
-        <div className="h-11 w-24 rounded-full bg-[var(--sub)] shrink-0" />
+      {/* Dropdown Skeleton: 2 Dropdowns in same row */}
+      <div className="fd-dd-row mb-6">
+        <div className="h-12 sm:h-[52px] rounded-[14px] sm:rounded-[16px] bg-[var(--sub)]" />
+        <div className="h-12 sm:h-[52px] rounded-[14px] sm:rounded-[16px] bg-[var(--sub)]" />
       </div>
 
       {/* Grid of Faculty Cards */}

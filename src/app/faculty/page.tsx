@@ -14,8 +14,8 @@ import { useMinLoadingTime } from "@/hooks/use-min-loading-time";
 import "./faculty.css";
 
 const DEPARTMENT_COLORS: Record<string, string> = {
-  cse: "#7c3aed",
   swe: "#2563eb",
+  cse: "#7c3aed",
   eee: "#d97706",
   bba: "#16a34a",
   eng: "#ec4899",
@@ -89,7 +89,7 @@ export default function FacultyPage() {
     setVisibleCount(INITIAL_PAGE_SIZE);
   }, [debouncedQuery, selectedDept, selectedRank]);
 
-  // Compute unique department list with counts & colors
+  // Compute unique department list with counts & colors (SWE gets priority at the top)
   const departmentStats = useMemo(() => {
     const counts: Record<string, number> = {};
     teachers.forEach((t: Teacher) => {
@@ -100,7 +100,14 @@ export default function FacultyPage() {
     });
 
     return Object.keys(counts)
-      .sort()
+      .sort((a, b) => {
+        // SWE priority first, then CSE, then alphabetical
+        if (a === "SWE") return -1;
+        if (b === "SWE") return 1;
+        if (a === "CSE") return -1;
+        if (b === "CSE") return 1;
+        return a.localeCompare(b);
+      })
       .map((deptCode) => ({
         id: deptCode,
         label: deptCode,
@@ -124,7 +131,7 @@ export default function FacultyPage() {
     }));
   }, [teachers]);
 
-  // Filtered and sorted faculty list
+  // Filtered and sorted faculty list (SWE department faculty given higher priority)
   const filteredTeachers = useMemo(() => {
     let list = teachers;
 
@@ -154,11 +161,19 @@ export default function FacultyPage() {
       );
     }
 
-    // 4. Sort by Rank hierarchy, then by Name alphabetically
+    // 4. Sort: SWE faculty first, then Rank hierarchy, then Name alphabetically
     return [...list].sort((a: Teacher, b: Teacher) => {
+      // Priority 1: SWE faculty come first!
+      const isSweA = (a.department || "").toLowerCase().trim() === "swe" ? 0 : 1;
+      const isSweB = (b.department || "").toLowerCase().trim() === "swe" ? 0 : 1;
+      if (isSweA !== isSweB) return isSweA - isSweB;
+
+      // Priority 2: Rank hierarchy (Dean -> Head -> Professor -> Associate -> Assistant -> Lecturer -> Other)
       const rankA = RANK_ORDER.indexOf(getFacultyRankCategory(a.designation));
       const rankB = RANK_ORDER.indexOf(getFacultyRankCategory(b.designation));
       if (rankA !== rankB) return rankA - rankB;
+
+      // Priority 3: Alphabetical by Name
       return (a.name || "").localeCompare(b.name || "");
     });
   }, [teachers, selectedDept, selectedRank, debouncedQuery]);
@@ -180,7 +195,7 @@ export default function FacultyPage() {
           {/* Hero Header */}
           <PageHeader />
 
-          {/* Search, View Toggle, Department & Rank Filters */}
+          {/* Search Bar + View Mode Toggle + 2 Dropdowns (Department & Rank in same row) */}
           <FacultyToolbar
             searchQuery={searchQuery}
             onSearchChange={setSearchQuery}

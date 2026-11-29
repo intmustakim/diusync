@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useRef } from "react";
-import { Search, X, LayoutGrid, List } from "lucide-react";
+import React, { useState, useRef, useEffect } from "react";
+import { Search, X, LayoutGrid, List, ChevronDown, Check, Building2, Award } from "lucide-react";
 
 export interface DeptFilterItem {
   id: string;
@@ -43,22 +43,70 @@ export function FacultyToolbar({
   onRankChange,
   ranks,
 }: FacultyToolbarProps) {
-  const inputRef = useRef<HTMLInputElement>(null);
+  const searchInputRef = useRef<HTMLInputElement>(null);
+
+  // Dropdown states
+  const [deptOpen, setDeptOpen] = useState(false);
+  const [rankOpen, setRankOpen] = useState(false);
+  const [deptSearch, setDeptSearch] = useState("");
+
+  const deptRef = useRef<HTMLDivElement>(null);
+  const rankRef = useRef<HTMLDivElement>(null);
+
+  // Close dropdowns on click outside
+  useEffect(() => {
+    function handleClickOutside(e: MouseEvent) {
+      if (deptRef.current && !deptRef.current.contains(e.target as Node)) {
+        setDeptOpen(false);
+        setDeptSearch("");
+      }
+      if (rankRef.current && !rankRef.current.contains(e.target as Node)) {
+        setRankOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  // Close on Escape
+  useEffect(() => {
+    function handleKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape") {
+        setDeptOpen(false);
+        setRankOpen(false);
+      }
+    }
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
 
   const handleClear = () => {
     onSearchChange("");
-    inputRef.current?.focus();
+    searchInputRef.current?.focus();
   };
+
+  // Find active department item
+  const currentDept = departments.find(
+    (d) => d.id.toLowerCase() === selectedDept.toLowerCase()
+  );
+  const currentRank = ranks.find(
+    (r) => r.id.toLowerCase() === selectedRank.toLowerCase()
+  );
+
+  // Filtered department options
+  const filteredDepts = departments.filter((d) =>
+    d.label.toLowerCase().includes(deptSearch.toLowerCase().trim())
+  );
 
   return (
     <div className="w-full">
-      {/* Search Bar & View Mode Toggle */}
+      {/* 1. Search Bar & View Mode Toggle (Same row on both PC & Mobile) */}
       <div className="fd-bar">
         {/* Search Field */}
         <label className={`fd-sf ${searchQuery.trim() ? "has" : ""}`}>
           <Search className="i w-[18px] h-[18px]" strokeWidth={1.7} />
           <input
-            ref={inputRef}
+            ref={searchInputRef}
             id="q"
             type="text"
             value={searchQuery}
@@ -102,65 +150,179 @@ export function FacultyToolbar({
         </div>
       </div>
 
-      {/* Horizontal Department Chips */}
-      <div className="fd-ch" role="group" aria-label="Department filter">
-        <button
-          type="button"
-          data-d=""
-          aria-pressed={selectedDept === "All" || selectedDept === ""}
-          onClick={() => onDeptChange("All")}
-        >
-          All departments
-          <em>{totalFacultyCount}</em>
-        </button>
-
-        {departments.map((dept) => {
-          const isSelected = selectedDept.toLowerCase() === dept.id.toLowerCase();
-          return (
-            <button
-              key={dept.id}
-              type="button"
-              data-d={dept.id}
-              aria-pressed={isSelected}
-              style={{ "--dc": dept.color } as React.CSSProperties}
-              onClick={() => onDeptChange(isSelected ? "All" : dept.id)}
-            >
-              <span className="dt" />
-              {dept.label}
-              <em>{dept.count}</em>
-            </button>
-          );
-        })}
-      </div>
-
-      {/* Horizontal Designation / Rank Chips */}
-      {ranks.length > 0 && (
-        <div className="fd-rk" role="group" aria-label="Designation rank filter">
+      {/* 2. Department & Rank Dropdowns (Same row on both PC & Mobile) */}
+      <div className="fd-dd-row">
+        {/* Left: Department Dropdown */}
+        <div className="fd-dd-wrapper" ref={deptRef}>
           <button
             type="button"
-            data-r=""
-            aria-pressed={selectedRank === "All" || selectedRank === ""}
-            onClick={() => onRankChange("All")}
+            className="fd-dd-btn"
+            aria-expanded={deptOpen}
+            aria-label="Select department"
+            onClick={() => {
+              setDeptOpen((prev) => !prev);
+              setRankOpen(false);
+              setDeptSearch("");
+            }}
           >
-            All ranks
+            <span className="val">
+              {currentDept ? (
+                <>
+                  <span
+                    className="w-2.5 h-2.5 rounded-full shrink-0"
+                    style={{ backgroundColor: currentDept.color }}
+                  />
+                  <span>{currentDept.label}</span>
+                  <em>({currentDept.count})</em>
+                </>
+              ) : (
+                <>
+                  <Building2 className="w-4 h-4 text-[var(--mut)] shrink-0" strokeWidth={1.7} />
+                  <span>All departments</span>
+                  <em>({totalFacultyCount})</em>
+                </>
+              )}
+            </span>
+            <ChevronDown className="chv" />
           </button>
 
-          {ranks.map((r) => {
-            const isSelected = selectedRank.toLowerCase() === r.id.toLowerCase();
-            return (
+          {/* Department Popover Menu */}
+          {deptOpen && (
+            <div className="fd-dd-menu left animate-in fade-in-0 zoom-in-95 duration-150">
+              {/* Optional Search Filter if departments >= 6 */}
+              {departments.length >= 6 && (
+                <div className="fd-dd-search">
+                  <input
+                    type="text"
+                    value={deptSearch}
+                    onChange={(e) => setDeptSearch(e.target.value)}
+                    placeholder="Search departments..."
+                    autoFocus
+                    onClick={(e) => e.stopPropagation()}
+                  />
+                </div>
+              )}
+
+              {/* All departments option */}
               <button
-                key={r.id}
                 type="button"
-                data-r={r.id}
-                aria-pressed={isSelected}
-                onClick={() => onRankChange(isSelected ? "All" : r.id)}
+                className="fd-dd-opt"
+                aria-selected={selectedDept === "All" || selectedDept === ""}
+                onClick={() => {
+                  onDeptChange("All");
+                  setDeptOpen(false);
+                }}
               >
-                {r.label}
+                <div className="opt-l">
+                  <Building2 className="w-3.5 h-3.5 text-[var(--mut)] shrink-0" strokeWidth={1.7} />
+                  <span>All departments</span>
+                </div>
+                <em>{totalFacultyCount}</em>
+                {(selectedDept === "All" || selectedDept === "") && (
+                  <Check className="w-3.5 h-3.5 shrink-0" strokeWidth={2.2} />
+                )}
               </button>
-            );
-          })}
+
+              {/* Individual departments */}
+              {filteredDepts.map((d) => {
+                const isSelected = selectedDept.toLowerCase() === d.id.toLowerCase();
+                return (
+                  <button
+                    key={d.id}
+                    type="button"
+                    className="fd-dd-opt"
+                    aria-selected={isSelected}
+                    onClick={() => {
+                      onDeptChange(d.id);
+                      setDeptOpen(false);
+                    }}
+                  >
+                    <div className="opt-l">
+                      <span className="dt" style={{ backgroundColor: d.color }} />
+                      <span>{d.label}</span>
+                    </div>
+                    <em>{d.count}</em>
+                    {isSelected && (
+                      <Check className="w-3.5 h-3.5 shrink-0" strokeWidth={2.2} />
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </div>
-      )}
+
+        {/* Right: Designation / Rank Dropdown */}
+        <div className="fd-dd-wrapper" ref={rankRef}>
+          <button
+            type="button"
+            className="fd-dd-btn"
+            aria-expanded={rankOpen}
+            aria-label="Select rank"
+            onClick={() => {
+              setRankOpen((prev) => !prev);
+              setDeptOpen(false);
+            }}
+          >
+            <span className="val">
+              <Award className="w-4 h-4 text-[var(--mut)] shrink-0" strokeWidth={1.7} />
+              <span>{currentRank ? currentRank.label : "All ranks"}</span>
+              {currentRank && <em>({currentRank.count})</em>}
+            </span>
+            <ChevronDown className="chv" />
+          </button>
+
+          {/* Rank Popover Menu */}
+          {rankOpen && (
+            <div className="fd-dd-menu right animate-in fade-in-0 zoom-in-95 duration-150">
+              {/* All ranks option */}
+              <button
+                type="button"
+                className="fd-dd-opt"
+                aria-selected={selectedRank === "All" || selectedRank === ""}
+                onClick={() => {
+                  onRankChange("All");
+                  setRankOpen(false);
+                }}
+              >
+                <div className="opt-l">
+                  <Award className="w-3.5 h-3.5 text-[var(--mut)] shrink-0" strokeWidth={1.7} />
+                  <span>All ranks</span>
+                </div>
+                <em>{totalFacultyCount}</em>
+                {(selectedRank === "All" || selectedRank === "") && (
+                  <Check className="w-3.5 h-3.5 shrink-0" strokeWidth={2.2} />
+                )}
+              </button>
+
+              {/* Individual ranks */}
+              {ranks.map((r) => {
+                const isSelected = selectedRank.toLowerCase() === r.id.toLowerCase();
+                return (
+                  <button
+                    key={r.id}
+                    type="button"
+                    className="fd-dd-opt"
+                    aria-selected={isSelected}
+                    onClick={() => {
+                      onRankChange(r.id);
+                      setRankOpen(false);
+                    }}
+                  >
+                    <div className="opt-l">
+                      <span>{r.label}</span>
+                    </div>
+                    <em>{r.count}</em>
+                    {isSelected && (
+                      <Check className="w-3.5 h-3.5 shrink-0" strokeWidth={2.2} />
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      </div>
     </div>
   );
 }

@@ -44,22 +44,41 @@
   max-width: 46ch;
 }
 
-/* search bar & view toggle */
+/* search bar & view toggle (SAME ROW ON BOTH PHONE AND PC) */
 .fd-bar {
-  display: grid;
-  gap: 10px;
-  margin-top: 32px;
-}
-.fd-sf {
   display: flex;
   align-items: center;
-  gap: 12px;
-  height: 60px;
-  padding: 0 18px;
-  border-radius: 18px;
+  gap: 8px;
+  margin-top: 24px;
+  width: 100%;
+}
+@media (min-width: 700px) {
+  .fd-bar {
+    gap: 12px;
+    margin-top: 32px;
+  }
+}
+
+.fd-sf {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 52px;
+  padding: 0 14px;
+  border-radius: 16px;
   background: var(--sub);
   border: 2px solid transparent;
   transition: border-color 0.12s;
+}
+@media (min-width: 700px) {
+  .fd-sf {
+    height: 60px;
+    padding: 0 18px;
+    border-radius: 18px;
+    gap: 12px;
+  }
 }
 .fd-sf:focus-within {
   border-color: var(--fg);
@@ -71,8 +90,13 @@
   background: none;
   color: var(--fg);
   font: inherit;
-  font-size: 16.5px;
+  font-size: 15px;
   outline: none;
+}
+@media (min-width: 700px) {
+  .fd-sf input {
+    font-size: 16.5px;
+  }
 }
 .fd-sf input::placeholder {
   color: var(--mut);
@@ -86,27 +110,36 @@
   color: var(--mut);
   display: none;
   place-items: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 9px;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
   cursor: pointer;
 }
 .fd-sf.has button {
   display: grid;
 }
+
 .fd-vw {
+  flex: none;
   display: flex;
-  gap: 4px;
-  padding: 4px;
-  border-radius: 16px;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 14px;
   background: var(--sub);
-  align-self: start;
+  align-self: center;
+}
+@media (min-width: 700px) {
+  .fd-vw {
+    gap: 4px;
+    padding: 4px;
+    border-radius: 16px;
+  }
 }
 .fd-vw button {
-  width: 52px;
-  height: 52px;
+  width: 44px;
+  height: 44px;
   border: 0;
-  border-radius: 12px;
+  border-radius: 11px;
   background: none;
   color: var(--mut);
   display: grid;
@@ -114,85 +147,195 @@
   cursor: pointer;
   transition: background 0.15s, color 0.15s;
 }
+@media (min-width: 700px) {
+  .fd-vw button {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+  }
+}
 .fd-vw button[aria-pressed="true"] {
   background: var(--pri);
   color: var(--onpri);
 }
 
-/* horizontal department chips */
-.fd-ch {
-  display: flex;
+/* dropdown filters row (SAME ROW ON BOTH PC AND PHONE) */
+.fd-dd-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 8px;
-  overflow-x: auto;
-  margin: 16px -20px 0;
-  padding: 2px 20px;
-  scrollbar-width: none;
+  margin-top: 10px;
+  width: 100%;
 }
-.fd-ch::-webkit-scrollbar {
-  display: none;
-}
-.fd-ch button {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  height: 44px;
-  padding: 0 17px;
-  border: 0;
-  border-radius: 999px;
-  background: var(--sub);
-  color: var(--fg);
-  font: 700 14.5px Geist, system-ui, sans-serif;
-  cursor: pointer;
-  transition: background 0.12s;
-}
-.fd-ch button:hover {
-  background: var(--bd);
-}
-.fd-ch button[aria-pressed="true"] {
-  background: var(--pri);
-  color: var(--onpri);
-}
-.fd-ch .dt {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--dc);
-}
-.fd-ch em {
-  font-style: normal;
-  font-size: 12.5px;
-  opacity: 0.6;
+@media (min-width: 700px) {
+  .fd-dd-row {
+    gap: 12px;
+    margin-top: 12px;
+  }
 }
 
-/* horizontal rank chips */
-.fd-rk {
+.fd-dd-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.fd-dd-btn {
+  width: 100%;
+  height: 48px;
   display: flex;
-  gap: 6px;
-  overflow-x: auto;
-  margin: 10px -20px 0;
-  padding: 2px 20px;
-  scrollbar-width: none;
-}
-.fd-rk::-webkit-scrollbar {
-  display: none;
-}
-.fd-rk button {
-  flex: none;
-  height: 36px;
-  padding: 0 14px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 12px;
+  border-radius: 14px;
+  background: var(--sub);
   border: 1px solid var(--bd);
-  border-radius: 11px;
-  background: none;
   color: var(--fg);
-  font: 700 13px Geist, system-ui, sans-serif;
+  font: 600 13px/1.2 Geist, system-ui, sans-serif;
   cursor: pointer;
-  transition: background 0.12s, color 0.12s, border-color 0.12s;
+  transition: border-color 0.15s, background 0.15s;
+  text-align: left;
+  user-select: none;
 }
-.fd-rk button[aria-pressed="true"] {
-  background: var(--fg);
-  color: var(--bg);
+@media (min-width: 700px) {
+  .fd-dd-btn {
+    height: 52px;
+    padding: 0 16px;
+    border-radius: 16px;
+    font-size: 14px;
+  }
+}
+.fd-dd-btn:hover {
+  background: var(--bd);
+}
+.fd-dd-btn[aria-expanded="true"] {
   border-color: var(--fg);
+  background: var(--card);
+  box-shadow: 0 4px 14px -3px rgba(0, 0, 0, 0.12);
+}
+
+.fd-dd-btn .val {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fd-dd-btn .val span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fd-dd-btn .val em {
+  font-style: normal;
+  font-size: 11.5px;
+  color: var(--mut);
+  font-weight: 500;
+  flex: none;
+}
+.fd-dd-btn .chv {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  color: var(--mut);
+  transition: transform 0.2s, color 0.15s;
+}
+.fd-dd-btn[aria-expanded="true"] .chv {
+  transform: rotate(180deg);
+  color: var(--fg);
+}
+
+.fd-dd-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  z-index: 75;
+  width: 100%;
+  min-width: 190px;
+  max-width: min(340px, calc(100vw - 32px));
+  max-height: 320px;
+  overflow-y: auto;
+  border-radius: 16px;
+  background: var(--card);
+  border: 1px solid var(--bd);
+  box-shadow: 0 16px 36px -8px rgba(0, 0, 0, 0.25), 0 0 0 1px var(--bd);
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  scrollbar-width: thin;
+}
+.fd-dd-menu.left {
+  left: 0;
+}
+.fd-dd-menu.right {
+  right: 0;
+}
+
+.fd-dd-search {
+  padding: 4px 6px 6px;
+  border-bottom: 1px solid var(--bd);
+  margin-bottom: 4px;
+}
+.fd-dd-search input {
+  width: 100%;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 8px;
+  background: var(--sub);
+  border: 1px solid var(--bd);
+  color: var(--fg);
+  font: 500 13px Geist, system-ui, sans-serif;
+  outline: none;
+}
+.fd-dd-search input:focus {
+  border-color: var(--fg);
+}
+
+.fd-dd-opt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: none;
+  border: 0;
+  color: var(--fg);
+  font: 500 13px Geist, system-ui, sans-serif;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.12s;
+  width: 100%;
+}
+.fd-dd-opt:hover {
+  background: var(--sub);
+}
+.fd-dd-opt[aria-selected="true"] {
+  background: var(--pri);
+  color: var(--onpri);
+  font-weight: 700;
+}
+.fd-dd-opt .opt-l {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+.fd-dd-opt .dt {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+}
+.fd-dd-opt em {
+  font-style: normal;
+  font-size: 11.5px;
+  opacity: 0.65;
+  flex: none;
 }
 
 /* count line */
@@ -521,16 +664,6 @@
 @media (min-width: 700px) {
   .fd-h {
     padding-top: 70px;
-  }
-  .fd-bar {
-    grid-template-columns: 1fr auto;
-  }
-  .fd-ch,
-  .fd-rk {
-    margin-left: 0;
-    margin-right: 0;
-    padding-left: 0;
-    padding-right: 0;
   }
   .fd-gr {
     grid-template-columns: repeat(3, minmax(0, 1fr));
