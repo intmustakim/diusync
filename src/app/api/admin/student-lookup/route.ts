@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { adminDb } from "@/lib/firebase-admin";
+import { rtdbGet, rtdbPatch } from "@/lib/server-admin";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -104,16 +104,14 @@ async function getTeacherAccessToken(
  * Check Firebase RTDB for an existing cached student photo
  */
 async function getCachedStudentPhoto(studentId: string): Promise<string | null> {
-  if (!adminDb || !studentId) return null;
+  if (!studentId) return null;
   try {
     const safeKey = studentId.replace(/[.#$[\]]/g, "_");
-    const photoSnap = await adminDb.ref(`student_photos/${safeKey}`).once("value");
-    const val = photoSnap.val();
+    const val = await rtdbGet(`student_photos/${safeKey}`);
     if (val && typeof val === "string" && val.length > 50) {
       return val;
     }
-    const studentSnap = await adminDb.ref(`cached_students/${safeKey}/photo`).once("value");
-    const sVal = studentSnap.val();
+    const sVal = await rtdbGet(`cached_students/${safeKey}/photo`);
     if (sVal && typeof sVal === "string" && sVal.length > 50) {
       return sVal;
     }
@@ -203,19 +201,15 @@ async function fetchStudentPortalAccount(
 async function resolvePhoneToStudent(
   cleanPhone: string
 ): Promise<{ studentId?: string; directRecord?: any; isTeacher?: boolean; source?: string }> {
-  if (!adminDb) return {};
-
   try {
     // 1. Direct phone index lookup (fastest)
-    const idxSnap = await adminDb.ref(`student_phone_index/${cleanPhone}`).once("value");
-    const idxVal = idxSnap.val();
+    const idxVal = await rtdbGet(`student_phone_index/${cleanPhone}`);
     if (idxVal && typeof idxVal === "string") {
       return { studentId: idxVal, source: "Indexed student phone record" };
     }
 
     // 2. Cached students lookup
-    const cacheSnap = await adminDb.ref("cached_students").once("value");
-    const cached = cacheSnap.val() || {};
+    const cached = (await rtdbGet("cached_students")) || {};
     for (const [id, s] of Object.entries(cached) as [string, any][]) {
       if (!s) continue;
       const phones = [
@@ -234,8 +228,7 @@ async function resolvePhoneToStudent(
     }
 
     // 3. Class Representative (CR) requests directory
-    const crSnap = await adminDb.ref("crRequests").once("value");
-    const cr = crSnap.val() || {};
+    const cr = (await rtdbGet("crRequests")) || {};
     for (const [, req] of Object.entries(cr) as [string, any][]) {
       if (!req) continue;
       const p1 = normalizePhone(req.personalPhone || "");
@@ -249,8 +242,7 @@ async function resolvePhoneToStudent(
     }
 
     // 4. App users directory
-    const uSnap = await adminDb.ref("app_users").once("value");
-    const users = uSnap.val() || {};
+    const users = (await rtdbGet("app_users")) || {};
     for (const [, u] of Object.entries(users) as [string, any][]) {
       if (!u) continue;
       if (normalizePhone(u.phone || "") === cleanPhone) {
@@ -265,8 +257,7 @@ async function resolvePhoneToStudent(
     }
 
     // 5. Teachers & Faculty directory
-    const tSnap = await adminDb.ref("teachers").once("value");
-    const teachers = tSnap.val() || {};
+    const teachers = (await rtdbGet("teachers")) || {};
     for (const [dept, tMap] of Object.entries(teachers) as [string, any][]) {
       if (tMap && typeof tMap === "object") {
         for (const [init, t] of Object.entries(tMap) as [string, any][]) {
@@ -304,8 +295,7 @@ async function resolvePhoneToStudent(
     }
 
     // 6. Blood Donors directory
-    const bSnap = await adminDb.ref("blood_donors").once("value");
-    const donors = bSnap.val() || {};
+    const donors = (await rtdbGet("blood_donors")) || {};
     for (const [, d] of Object.entries(donors) as [string, any][]) {
       if (!d) continue;
       if (normalizePhone(d.phone || "") === cleanPhone) {
@@ -412,6 +402,24 @@ export async function GET(request: NextRequest) {
       { success: false, error: "Could not determine a valid student ID from input" },
       { status: 400 }
     );
+  }
+
+  const safeIdKey = studentId.replace(/[.#$[\]]/g, "_");
+
+  // Fast-path: Check cached student record first
+  try {
+    const cachedStudent = await rtdbGet(`cached_students/${safeIdKey}`);
+    if (cachedStudent && cachedStudent.name) {
+      return NextResponse.json({
+        success: true,
+        source: "DIU Central Records (Verified Cache)",
+        teacherPortalConnected: false,
+        photoStatus: cachedStudent.photo ? "found" : "not_found",
+        data: cachedStudent,
+      });
+    }
+  } catch (e) {
+    console.warn("Fast-path cache check error:", e);
   }
 
   try {
@@ -744,13 +752,14 @@ export async function GET(request: NextRequest) {
     };
 
     // Automatically index and cache to Firebase RTDB for instant future lookups by phone or ID
-    if (adminDb && mergedStudent.studentId) {
+    if (mergedStudent.studentId) {
       try {
-        const updates: Record<string, any> = {};
-        const safeIdKey = mergedStudent.studentId.replace(/[.#$[\]]/g, "_");
-        updates[`cached_students/${safeIdKey}`] = mergedStudent;
+        const safeKey = mergedStudent.studentId.replace(/[.#$[\]]/g, "_");
+        const updates: Record<string, any> = {
+          [`cached_students/${safeKey}`]: mergedStudent,
+        };
         if (photoUrl) {
-          updates[`student_photos/${safeIdKey}`] = photoUrl;
+          updates[`student_photos/${safeKey}`] = photoUrl;
         }
 
         const phonesToIndex = [
@@ -767,7 +776,7 @@ export async function GET(request: NextRequest) {
           }
         }
 
-        adminDb.ref().update(updates).catch((err) => {
+        rtdbPatch("", updates).catch((err) => {
           console.warn("Non-fatal background indexing warning:", err?.message);
         });
       } catch (cacheErr) {
@@ -799,57 +808,6 @@ export async function GET(request: NextRequest) {
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
-
-    // Check for photo update/sync action
-    if (body?.action === "updatePhoto" || body?.action === "syncPhoto") {
-      const rawId = body?.studentId || body?.id;
-      if (!rawId) {
-        return NextResponse.json(
-          { success: false, error: "studentId is required for photo update" },
-          { status: 400 }
-        );
-      }
-      const studentId = normalizeStudentId(rawId);
-      const safeIdKey = studentId.replace(/[.#$[\]]/g, "_");
-
-      let newPhoto: string | null = null;
-
-      if (body?.photo && typeof body.photo === "string" && body.photo.length > 50) {
-        newPhoto = body.photo.startsWith("data:") ? body.photo : `data:image/jpeg;base64,${body.photo}`;
-      } else if (body?.docCode && body?.portalToken) {
-        const portalRes = await fetchStudentPortalDocument(body.docCode, body.portalToken);
-        if (portalRes.photoUrl) {
-          newPhoto = portalRes.photoUrl;
-        } else {
-          return NextResponse.json(
-            { success: false, error: portalRes.error || "Failed to fetch document from student portal" },
-            { status: 502 }
-          );
-        }
-      }
-
-      if (!newPhoto) {
-        return NextResponse.json(
-          { success: false, error: "Valid photo string or docCode with portalToken is required" },
-          { status: 400 }
-        );
-      }
-
-      if (adminDb) {
-        const updates: Record<string, any> = {};
-        updates[`student_photos/${safeIdKey}`] = newPhoto;
-        updates[`cached_students/${safeIdKey}/photo`] = newPhoto;
-        await adminDb.ref().update(updates);
-      }
-
-      return NextResponse.json({
-        success: true,
-        studentId,
-        photoUrl: newPhoto,
-        message: "Student photo updated and cached successfully",
-      });
-    }
-
     const rawQuery = body?.query || body?.studentId || body?.phone || body?.id;
     if (!rawQuery) {
       return NextResponse.json(

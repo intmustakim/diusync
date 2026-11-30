@@ -10,6 +10,7 @@ import {
   Moon,
   Sun,
   ShieldAlert,
+  Download,
 } from "lucide-react";
 import { useTheme } from "next-themes";
 import type { User } from "firebase/auth";
@@ -179,6 +180,19 @@ export function AdminShell({ tab, user, role }: { tab: TabKey; user: User; role:
         </nav>
 
         <div className="diu-admin-bf">
+          <button
+            type="button"
+            className="diu-admin-install-btn text-blue-400 hover:text-blue-300"
+            onClick={() => {
+              if (typeof window !== "undefined") {
+                window.dispatchEvent(new CustomEvent("diusync:open-admin-install"));
+              }
+            }}
+            title="Install DIUSync Admin App as standalone PWA"
+          >
+            <Download className="diu-admin-i" />
+            <span>Install Admin App</span>
+          </button>
           <Link href="/" target="_blank" rel="noopener noreferrer">
             <ExternalLink className="diu-admin-i" />
             <span>View public site</span>
