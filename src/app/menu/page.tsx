@@ -28,7 +28,6 @@ import {
   DrawerTitle, 
   DrawerClose
 } from "@/components/ui/drawer";
-import { CRAccessModal } from "@/components/academic/CRAccessModal";
 import { 
   FaFacebook, FaInstagram, FaTwitter, FaLinkedin, FaGithub, 
   FaYoutube, FaDiscord, FaTwitch, FaSlack, FaTrello, FaFigma 
@@ -61,7 +60,6 @@ export default function MenuPage() {
 
   const [crStatus, setCrStatus] = useState<"none" | "pending" | "approved">("none");
   const [isOuterDrawerOpen, setIsOuterDrawerOpen] = useState(false);
-  const [isCRModalOpen, setIsCRModalOpen] = useState(false);
 
   useEffect(() => {
     let unsubscribeDb: (() => void) | undefined;
@@ -137,7 +135,7 @@ export default function MenuPage() {
 
     if (crStatus === "pending") {
       return (
-        <button onClick={() => setIsCRModalOpen(true)} className="flex-1 group relative overflow-hidden rounded-[18px] bg-card border border-border p-4 shadow-xs active:scale-95 transition-all duration-200 flex items-center gap-3 w-full text-left hover:border-foreground/30">
+        <Link href="/crs" className="flex-1 group relative overflow-hidden rounded-[18px] bg-card border border-border p-4 shadow-xs active:scale-95 transition-all duration-200 flex items-center gap-3 w-full text-left hover:border-foreground/30">
           <div className="w-10 h-10 rounded-[12px] bg-secondary border border-border flex items-center justify-center shrink-0 text-foreground">
             <ShieldCheck className="w-5 h-5" />
           </div>
@@ -147,7 +145,7 @@ export default function MenuPage() {
             </h3>
             <p className="text-[10px] text-muted-foreground font-medium truncate">Pending Approval</p>
           </div>
-        </button>
+        </Link>
       );
     }
 
@@ -387,12 +385,10 @@ export default function MenuPage() {
               </div>
             </Link>
             
-            <button 
-              onClick={() => {
-                setIsOuterDrawerOpen(false);
-                setTimeout(() => setIsCRModalOpen(true), 150);
-              }}
-              className="bg-secondary hover:border-muted border border-border p-4 rounded-[16px] flex items-center gap-4 transition-colors text-left w-full group cursor-pointer"
+            <Link 
+              href="/crs"
+              onClick={() => setIsOuterDrawerOpen(false)}
+              className="bg-secondary hover:border-muted border border-border p-4 rounded-[16px] flex items-center gap-4 transition-colors text-left w-full group"
             >
               <div className="h-10 w-10 rounded-[12px] bg-card border border-border flex items-center justify-center shrink-0">
                 <ShieldCheck className="w-5 h-5 text-foreground" />
@@ -401,15 +397,13 @@ export default function MenuPage() {
                 <span className="block text-sm font-bold text-foreground">Login as CR</span>
                 <span className="block text-xs text-muted-foreground mt-0.5">Post class announcements and notices</span>
               </div>
-            </button>
+            </Link>
           </div>
           <DrawerClose className="btn mt-5 w-full cursor-pointer">
             Cancel
           </DrawerClose>
         </DrawerContent>
       </Drawer>
-
-      <CRAccessModal open={isCRModalOpen} onOpenChange={setIsCRModalOpen} />
 
     </div>
   );

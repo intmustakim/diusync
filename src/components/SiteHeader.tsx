@@ -10,7 +10,6 @@ import { usePersonalization } from "@/hooks/use-personalization";
 import { useMenuSheet } from "@/context/menu-sheet-context";
 import { NotificationsDrawer } from "./NotificationsDrawer";
 import { SettingsDrawer } from "./SettingsDrawer";
-import { CRAccessModal } from "@/components/academic/CRAccessModal";
 import { auth, db } from "@/lib/firebase";
 import { onAuthStateChanged } from "firebase/auth";
 import { ref, onValue } from "firebase/database";
@@ -37,7 +36,6 @@ export function SiteHeader() {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [crStatus, setCrStatus] = useState<"none" | "pending" | "approved">("none");
   const [isOuterDrawerOpen, setIsOuterDrawerOpen] = useState(false);
-  const [isCRModalOpen, setIsCRModalOpen] = useState(false);
 
   useEffect(() => {
     setMounted(true);
@@ -115,12 +113,12 @@ export function SiteHeader() {
 
     if (crStatus === "pending") {
       return (
-        <button
-          onClick={() => setIsCRModalOpen(true)}
+        <Link
+          href="/crs"
           className="btn p text-[14px] h-[36px] px-3.5"
         >
           Status
-        </button>
+        </Link>
       );
     }
 
@@ -282,12 +280,10 @@ export function SiteHeader() {
               </div>
             </Link>
 
-            <button
-              onClick={() => {
-                setIsOuterDrawerOpen(false);
-                setTimeout(() => setIsCRModalOpen(true), 150);
-              }}
-              className="bg-[var(--sub)] hover:border-[var(--muted)] border border-[var(--border)] p-4 rounded-[16px] flex items-center gap-4 transition-colors text-left w-full group cursor-pointer"
+            <Link
+              href="/crs"
+              onClick={() => setIsOuterDrawerOpen(false)}
+              className="bg-[var(--sub)] hover:border-[var(--muted)] border border-[var(--border)] p-4 rounded-[16px] flex items-center gap-4 transition-colors text-left w-full group"
             >
               <div className="h-10 w-10 rounded-[12px] bg-[var(--card)] border border-[var(--border)] flex items-center justify-center shrink-0">
                 <ShieldCheck className="w-5 h-5 text-[var(--fg)]" strokeWidth={2} />
@@ -300,15 +296,13 @@ export function SiteHeader() {
                   Post class announcements and notices
                 </span>
               </div>
-            </button>
+            </Link>
           </div>
           <DrawerClose className="btn mt-5 w-full cursor-pointer">
             Cancel
           </DrawerClose>
         </DrawerContent>
       </Drawer>
-
-      <CRAccessModal open={isCRModalOpen} onOpenChange={setIsCRModalOpen} />
     </>
   );
 }

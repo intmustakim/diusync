@@ -8,7 +8,6 @@ import { onAuthStateChanged, signOut, updateProfile } from "firebase/auth";
 import { ref, onValue, update } from "firebase/database";
 import { SiteFooter } from "@/components/SiteFooter";
 import { uploadImageSafe } from "@/lib/image-upload";
-import { CRAccessModal } from "@/components/academic/CRAccessModal";
 import { ShieldCheck, LogIn } from "lucide-react";
 import { ImageCropperModal } from "@/components/ui/ImageCropperModal";
 import "./profile.css";
@@ -34,7 +33,6 @@ export default function ProfilePage() {
   const router = useRouter();
   const [user, setUser] = useState<any>(null);
   const [authLoading, setAuthLoading] = useState(true);
-  const [isCRModalOpen, setIsCRModalOpen] = useState(false);
   const [profileData, setProfileData] = useState<any>(null);
 
   // Profile data (no hardcoded defaults)
@@ -366,14 +364,13 @@ export default function ProfilePage() {
                 You are not logged in. Please sign in with your university account or CR credentials to view and manage your profile.
               </p>
               <div className="flex flex-col sm:flex-row gap-3 w-full">
-                <button
-                  type="button"
-                  onClick={() => setIsCRModalOpen(true)}
+                <Link
+                  href="/crs"
                   className="btn p flex-1 h-11 text-sm font-semibold tracking-wide inline-flex items-center justify-center gap-2 cursor-pointer shadow-xs"
                 >
                   <LogIn className="w-4 h-4" />
                   Log in
-                </button>
+                </Link>
                 <button
                   type="button"
                   onClick={() => router.push("/")}
@@ -727,9 +724,6 @@ export default function ProfilePage() {
           <span id="tt">{toastText}</span>
         </div>
       </main>
-
-      {/* CRAccess / Login Modal */}
-      <CRAccessModal open={isCRModalOpen} onOpenChange={setIsCRModalOpen} />
 
       {/* 1:1 Avatar Cropper Modal */}
       <ImageCropperModal
