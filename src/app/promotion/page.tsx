@@ -5,6 +5,8 @@ import { useTrackVisit } from "@/lib/analytics";
 import { SiteFooter } from "@/components/SiteFooter";
 import { dbWrite, useSiteConfig } from "@/lib/db";
 import { DEFAULT_PROMOTION_PACKAGES } from "@/lib/defaults";
+import { uploadImageSafe } from "@/lib/image-upload";
+import { normalizeMediaUrl } from "@/lib/utils";
 import "./promotion.css";
 
 type IconName =
@@ -31,7 +33,8 @@ type IconName =
   | "help"
   | "pl8"
   | "x8"
-  | "chev";
+  | "chev"
+  | "upload";
 
 function PromoIcon({ name }: { name: IconName }) {
   switch (name) {
@@ -189,6 +192,12 @@ function PromoIcon({ name }: { name: IconName }) {
           <path d="m6 9 6 6 6-6" />
         </svg>
       );
+    case "upload":
+      return (
+        <svg className="i" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 16V4M7 9l5-5 5 5M20 16v4a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-4" />
+        </svg>
+      );
   }
 }
 
@@ -238,7 +247,10 @@ export default function PromotionPage() {
   const [phone, setPhone] = useState("");
   const [selectedPackageId, setSelectedPackageId] = useState("");
   const [email, setEmail] = useState("");
-  const [bannerLink, setBannerLink] = useState("");
+  const [bannerImageUrl, setBannerImageUrl] = useState("");
+  const [bannerDims, setBannerDims] = useState("");
+  const [uploadingImage, setUploadingImage] = useState(false);
+  const [bannerError, setBannerError] = useState("");
   const [message, setMessage] = useState("");
 
   const [errors, setErrors] = useState<{
@@ -253,6 +265,7 @@ export default function PromotionPage() {
   const brandInputRef = useRef<HTMLInputElement>(null);
   const phoneInputRef = useRef<HTMLInputElement>(null);
   const emailInputRef = useRef<HTMLInputElement>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const doneCloseRef = useRef<HTMLButtonElement>(null);
   const lastFocusedRef = useRef<HTMLElement | null>(null);
   const statsRef = useRef<HTMLDivElement>(null);
@@ -280,6 +293,7 @@ export default function PromotionPage() {
       lastFocusedRef.current = document.activeElement as HTMLElement | null;
       setSubmitted(false);
       setErrors({});
+      setBannerError("");
       if (pkgId) {
         setSelectedPackageId(pkgId);
       } else if (!selectedPackageId && packages.length > 0) {
@@ -292,6 +306,81 @@ export default function PromotionPage() {
     },
     [packages, selectedPackageId]
   );
+
+  const handleBannerFileSelect = async (
+    e: React.ChangeEvent<HTMLInputElement>
+  ) => {
+    const file = e.target.files?.[0];
+    if (fileInputRef.current) {
+      fileInputRef.current.value = "";
+    }
+    if (!file) return;
+
+    setBannerError("");
+
+    if (!file.type.startsWith("image/")) {
+      const msg = "Please select a PNG, JPG, or WEBP image.";
+      setBannerError(msg);
+      showToast(msg);
+      return;
+    }
+
+    if (file.size > 10 * 1024 * 1024) {
+      const msg = "Image file must be under 10MB.";
+      setBannerError(msg);
+      showToast(msg);
+      return;
+    }
+
+    const dims = await new Promise<{ w: number; h: number } | null>((resolve) => {
+      const img = new Image();
+      const objUrl = URL.createObjectURL(file);
+      img.onload = () => {
+        URL.revokeObjectURL(objUrl);
+        resolve({ w: img.naturalWidth, h: img.naturalHeight });
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(objUrl);
+        resolve(null);
+      };
+      img.src = objUrl;
+    });
+
+    if (!dims) {
+      const msg = "Could not read image dimensions.";
+      setBannerError(msg);
+      showToast(msg);
+      return;
+    }
+
+    if (dims.w > 1200 || dims.h > 450) {
+      const msg = `Max allowed size is 1200 × 450 px (yours: ${dims.w} × ${dims.h} px).`;
+      setBannerError(msg);
+      showToast("Banner exceeds 1200 × 450 px limit.");
+      return;
+    }
+
+    setUploadingImage(true);
+    try {
+      const res = await uploadImageSafe(file);
+      if (res.success && res.url) {
+        setBannerImageUrl(res.url);
+        setBannerDims(`${dims.w}×${dims.h}px`);
+        setBannerError("");
+        showToast("Banner uploaded!");
+      } else {
+        const msg = res.error || "Failed to upload banner image.";
+        setBannerError(msg);
+        showToast(msg);
+      }
+    } catch {
+      const msg = "Network error while uploading image.";
+      setBannerError(msg);
+      showToast(msg);
+    } finally {
+      setUploadingImage(false);
+    }
+  };
 
   const closeModal = useCallback(() => {
     setModalOpen(false);
@@ -428,7 +517,7 @@ export default function PromotionPage() {
         contactName: b,
         phone: p,
         email: em,
-        websiteUrl: bannerLink.trim() || undefined,
+        bannerImageUrl: bannerImageUrl.trim() || undefined,
         packageId: pkg?.id || selectedPackageId,
         packageName: pkg?.name || selectedPackageId,
         packagePrice: pkg?.price || "",
@@ -440,7 +529,9 @@ export default function PromotionPage() {
       setBrandName("");
       setPhone("");
       setEmail("");
-      setBannerLink("");
+      setBannerImageUrl("");
+      setBannerDims("");
+      setBannerError("");
       setMessage("");
       setErrors({});
       setTimeout(() => {
@@ -1202,15 +1293,65 @@ export default function PromotionPage() {
                 </div>
                 <div>
                   <label className="t" htmlFor="fl">
-                    Banner link (optional)
+                    Banner upload (optional)
+                    <small>Max 1200×450px</small>
                   </label>
                   <input
-                    className="in"
+                    ref={fileInputRef}
                     id="fl"
-                    placeholder="Facebook, website or WhatsApp link"
-                    value={bannerLink}
-                    onChange={(e) => setBannerLink(e.target.value)}
+                    type="file"
+                    accept="image/png,image/jpeg,image/webp"
+                    onChange={handleBannerFileSelect}
+                    style={{ display: "none" }}
                   />
+                  <div className="up-box">
+                    {bannerImageUrl && (
+                      <div className="up-pv">
+                        <img
+                          src={normalizeMediaUrl(bannerImageUrl)}
+                          alt="Banner preview"
+                        />
+                      </div>
+                    )}
+                    <button
+                      type="button"
+                      className="up"
+                      onClick={() => fileInputRef.current?.click()}
+                      disabled={uploadingImage}
+                      aria-invalid={bannerError ? "true" : undefined}
+                    >
+                      <span className="up-l">
+                        <PromoIcon name="upload" />
+                        <span>
+                          {uploadingImage
+                            ? "Uploading..."
+                            : bannerImageUrl
+                              ? "Change banner"
+                              : "Upload banner"}
+                        </span>
+                      </span>
+                      <span className="up-tag">
+                        {bannerDims || "1200×450px"}
+                      </span>
+                    </button>
+                    {bannerImageUrl && (
+                      <button
+                        type="button"
+                        className="up-rm"
+                        aria-label="Remove banner image"
+                        onClick={() => {
+                          setBannerImageUrl("");
+                          setBannerDims("");
+                          setBannerError("");
+                        }}
+                      >
+                        <PromoIcon name="x8" />
+                      </button>
+                    )}
+                  </div>
+                  <p className="er" id="e-fl" hidden={!bannerError}>
+                    {bannerError}
+                  </p>
                 </div>
               </div>
 
@@ -1227,9 +1368,13 @@ export default function PromotionPage() {
               <button
                 className="pr-b p w go"
                 type="submit"
-                disabled={submitting}
+                disabled={submitting || uploadingImage}
               >
-                {submitting ? "Sending..." : "Send request"}
+                {submitting
+                  ? "Sending..."
+                  : uploadingImage
+                    ? "Uploading banner..."
+                    : "Send request"}
                 <PromoIcon name="arr" />
               </button>
             </form>

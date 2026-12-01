@@ -811,18 +811,27 @@
 .promotion-page .mo .x {
   width: 42px;
   height: 42px;
-  border: 0;
+  border: 1.5px solid var(--fbd);
   border-radius: 12px;
-  background: var(--sub);
+  background: var(--fld);
   display: grid;
   place-items: center;
   cursor: pointer;
   color: var(--fg);
   flex: none;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.promotion-page .mo .x:hover {
+  border-color: var(--mut);
+  background: var(--card-hover);
 }
 
 .promotion-page .mo label.t {
-  display: block;
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-start;
+  gap: 5px;
   font-size: 13px;
   font-weight: 700;
   margin: 18px 0 7px;
@@ -832,17 +841,41 @@
   color: #ef4444;
 }
 
+.promotion-page .mo label.t small {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--mut);
+}
+
 .promotion-page .mo .in,
 .promotion-page .mo .sl,
-.promotion-page .mo textarea {
+.promotion-page .mo textarea,
+.promotion-page .mo .up {
   width: 100%;
   height: 52px;
   padding: 0 15px;
-  border: 2px solid transparent;
+  border: 1.5px solid var(--fbd);
   border-radius: 14px;
-  background: var(--sub);
+  background: var(--fld);
   color: var(--fg);
   font: 600 15px Geist, var(--font-sans), system-ui, sans-serif;
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--fg) 4%, transparent), 0 1px 2px rgba(0, 0, 0, 0.14);
+  transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+}
+
+.promotion-page .mo .in::placeholder,
+.promotion-page .mo textarea::placeholder {
+  color: var(--mut);
+  opacity: 0.78;
+}
+
+.promotion-page .mo .in:hover,
+.promotion-page .mo .sl:hover,
+.promotion-page .mo textarea:hover,
+.promotion-page .mo .up:hover:not(:disabled) {
+  border-color: var(--mut);
+  background: color-mix(in srgb, var(--fld) 88%, var(--fg) 5%);
 }
 
 .promotion-page .mo textarea {
@@ -854,9 +887,106 @@
 
 .promotion-page .mo .in:focus,
 .promotion-page .mo .sl:focus,
-.promotion-page .mo textarea:focus {
+.promotion-page .mo textarea:focus,
+.promotion-page .mo .up:focus-visible {
   outline: none;
   border-color: var(--fg);
+  background: color-mix(in srgb, var(--fld) 82%, var(--fg) 6%);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--fg) 14%, transparent);
+}
+
+.promotion-page .mo .up {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  text-align: left;
+  font-size: 14px;
+}
+
+.promotion-page .mo .up:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.promotion-page .mo .up .up-l {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+}
+
+.promotion-page .mo .up .up-l span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.promotion-page .mo .up .up-l .i {
+  width: 18px;
+  height: 18px;
+  color: var(--mut);
+  flex: none;
+}
+
+.promotion-page .mo .up .up-tag {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 7px;
+  background: var(--card);
+  border: 1px solid var(--bd);
+  color: var(--mut);
+  flex: none;
+}
+
+.promotion-page .mo .up-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.promotion-page .mo .up-pv {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1.5px solid var(--fbd);
+  background: var(--fld);
+  flex: none;
+}
+
+.promotion-page .mo .up-pv img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.promotion-page .mo .up-rm {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  border: 1.5px solid var(--fbd);
+  background: var(--fld);
+  color: var(--fg);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex: none;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.promotion-page .mo .up-rm:hover {
+  border-color: #ef4444;
+  color: #ef4444;
+}
+
+.promotion-page .mo .up-rm .i {
+  width: 18px;
+  height: 18px;
 }
 
 .promotion-page .mo [aria-invalid="true"] {
