@@ -33,11 +33,13 @@ import {
   ArrowLeft,
   CheckCircle2,
   RefreshCw,
+  XCircle,
 } from "lucide-react";
 import { auth, db } from "@/lib/firebase";
 import {
   GoogleAuthProvider,
   signInWithPopup,
+  signOut,
   onAuthStateChanged,
   User,
 } from "firebase/auth";
@@ -56,7 +58,13 @@ import { getFriendlyErrorMessage } from "@/lib/friendly-errors";
 import { SiteFooter } from "@/components/SiteFooter";
 import { cn } from "@/lib/utils";
 
-type Step = "intro" | "login" | "personal" | "form" | "success";
+type Step = "intro" | "login" | "denied" | "personal" | "form" | "success";
+
+function isDiuEmail(email: string | null | undefined): boolean {
+  if (!email) return false;
+  const clean = email.trim().toLowerCase();
+  return /^[a-zA-Z0-9._%+-]+@([a-zA-Z0-9.-]+\.)?diu\.edu\.bd$/.test(clean);
+}
 
 export default function CRSPage() {
   const router = useRouter();
@@ -65,6 +73,7 @@ export default function CRSPage() {
   const [authReady, setAuthReady] = useState(false);
   const [loading, setLoading] = useState(false);
   const [existingRequest, setExistingRequest] = useState<any>(null);
+  const [deniedEmail, setDeniedEmail] = useState("");
 
   // Form states
   const [personalName, setPersonalName] = useState("");
@@ -85,7 +94,7 @@ export default function CRSPage() {
         unsubscribeDb = undefined;
       }
       setUser(currentUser);
-      if (currentUser) {
+      if (currentUser && isDiuEmail(currentUser.email)) {
         const requestsRef = ref(db, "crRequests");
         unsubscribeDb = onValue(
           requestsRef,
@@ -126,12 +135,14 @@ export default function CRSPage() {
     };
   }, []);
 
+  const diuUser = user && isDiuEmail(user.email) ? user : null;
+
   const handleRequestClick = () => {
-    if (existingRequest?.status === "approved") {
+    if (existingRequest?.status === "approved" && diuUser) {
       router.push("/profile");
-    } else if (existingRequest?.status === "pending") {
+    } else if (existingRequest?.status === "pending" && diuUser) {
       setStep("success");
-    } else if (user) {
+    } else if (diuUser) {
       setStep("personal");
     } else {
       setStep("login");
@@ -141,9 +152,21 @@ export default function CRSPage() {
   const handleLogin = async () => {
     try {
       setLoading(true);
+      setDeniedEmail("");
       const provider = new GoogleAuthProvider();
       provider.setCustomParameters({ prompt: "select_account" });
       const res = await signInWithPopup(auth, provider);
+
+      if (!isDiuEmail(res.user.email)) {
+        const rejectedEmail = res.user.email || "";
+        await signOut(auth).catch(() => {});
+        setUser(null);
+        setExistingRequest(null);
+        setDeniedEmail(rejectedEmail);
+        setStep("denied");
+        toast.error("Access Denied: Only official DIU emails (@diu.edu.bd) are allowed.");
+        return;
+      }
 
       try {
         const banSnap = await get(ref(db, `banned_users/${res.user.uid}`));
@@ -198,7 +221,17 @@ export default function CRSPage() {
   };
 
   const handleSubmitRequest = async () => {
-    if (!department || !batch || !section || !user) return;
+    if (!department || !batch || !section) return;
+    if (!user || !isDiuEmail(user.email)) {
+      const rejectedEmail = user?.email || "";
+      await signOut(auth).catch(() => {});
+      setUser(null);
+      setExistingRequest(null);
+      setDeniedEmail(rejectedEmail);
+      setStep("denied");
+      toast.error("Access Denied: Only official DIU emails (@diu.edu.bd) are allowed.");
+      return;
+    }
 
     try {
       setLoading(true);
@@ -235,13 +268,13 @@ export default function CRSPage() {
   };
 
   const currentStageIndex =
-    existingRequest?.status === "approved"
+    existingRequest?.status === "approved" && diuUser
       ? 3
-      : step === "success" || existingRequest?.status === "pending"
+      : step === "success" || (existingRequest?.status === "pending" && diuUser)
         ? 2
         : 1;
 
-  const isApproved = existingRequest?.status === "approved";
+  const isApproved = existingRequest?.status === "approved" && Boolean(diuUser);
 
   const stepVariants = {
     hidden: { opacity: 0, y: 12 },
@@ -364,7 +397,7 @@ export default function CRSPage() {
                 ) : isApproved ? (
                   <ApprovedView
                     request={existingRequest}
-                    user={user}
+                    user={diuUser}
                   />
                 ) : (
                   <AnimatePresence mode="wait">
@@ -378,7 +411,7 @@ export default function CRSPage() {
                     >
                       {step === "intro" && (
                         <IntroStep
-                          user={user}
+                          user={diuUser}
                           onRequestClick={handleRequestClick}
                           onSwitchAccount={handleLogin}
                           loading={loading}
@@ -393,9 +426,18 @@ export default function CRSPage() {
                         />
                       )}
 
+                      {step === "denied" && (
+                        <DeniedStep
+                          email={deniedEmail}
+                          onRetry={handleLogin}
+                          onBack={() => setStep("intro")}
+                          loading={loading}
+                        />
+                      )}
+
                       {step === "personal" && (
                         <PersonalDetailsStep
-                          user={user}
+                          user={diuUser}
                           name={personalName}
                           setName={setPersonalName}
                           studentId={studentId}
@@ -742,6 +784,79 @@ function LoginStep({
         >
           <SiGoogle className="w-4 h-4" />
           {loading ? "Signing in..." : "Continue with Google"}
+        </motion.button>
+      </div>
+    </div>
+  );
+}
+
+function DeniedStep({
+  email,
+  onRetry,
+  onBack,
+  loading,
+}: {
+  email: string;
+  onRetry: () => void;
+  onBack: () => void;
+  loading: boolean;
+}) {
+  return (
+    <div className="flex flex-col">
+      <div className="mb-4">
+        <button
+          type="button"
+          onClick={onBack}
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--muted)] hover:text-[var(--fg)] transition-colors cursor-pointer"
+        >
+          <ChevronLeft className="w-4 h-4" />
+          Back
+        </button>
+      </div>
+
+      <div className="flex flex-col items-center justify-center text-center py-4 sm:py-6">
+        <div className="w-16 h-16 bg-rose-500/10 border border-rose-500/20 rounded-full flex items-center justify-center text-rose-500 mb-5">
+          <XCircle className="w-8 h-8" />
+        </div>
+
+        <h3 className="text-2xl font-display font-bold mb-2 tracking-tight text-[var(--fg)]">
+          Access Denied
+        </h3>
+
+        {email && (
+          <div className="bg-[var(--sub)] border border-[var(--border)] rounded-[8px] px-3 py-1 text-xs font-mono text-[var(--muted)] mb-3 max-w-full truncate">
+            {email}
+          </div>
+        )}
+
+        <p className="text-[var(--muted)] text-sm max-w-sm mb-6 leading-relaxed">
+          Only official DIU university email addresses (e.g.{" "}
+          <span className="font-mono text-[var(--fg)]">
+            232-35-001@diu.edu.bd
+          </span>
+          ) are permitted to sign in for CR Access. Personal emails are
+          blocked.
+        </p>
+
+        <div className="w-full bg-rose-500/10 border border-rose-500/20 rounded-[14px] p-4 mb-7 flex items-start gap-3 text-left">
+          <AlertTriangle className="w-5 h-5 text-rose-500 shrink-0 mt-0.5" />
+          <p className="text-xs font-medium text-rose-500/95 leading-relaxed">
+            Please switch to your official{" "}
+            <span className="font-mono font-semibold">@diu.edu.bd</span> Google
+            account to continue.
+          </p>
+        </div>
+
+        <motion.button
+          type="button"
+          whileHover={{ scale: 1.01 }}
+          whileTap={{ scale: 0.99 }}
+          onClick={onRetry}
+          disabled={loading}
+          className="w-full px-6 bg-[var(--fg)] hover:opacity-90 text-[var(--bg)] font-semibold py-3.5 rounded-[12px] flex items-center justify-center gap-2.5 transition-all shadow-xs disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
+        >
+          <SiGoogle className="w-4 h-4" />
+          {loading ? "Signing in..." : "Try Again with DIU Email"}
         </motion.button>
       </div>
     </div>
