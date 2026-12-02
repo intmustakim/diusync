@@ -1,40 +1,9 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import {
-  useDepartments,
-  useActiveVersionId,
-  useDirectory,
-  fetchDbRest,
-} from "@/lib/db";
-import {
-  Calendar,
-  Clock,
-  Megaphone,
-  Users,
-  AlertTriangle,
-  Sparkles,
-  Check,
-  ChevronRight,
-  ChevronLeft,
-  ShieldCheck,
-  Send,
-  Building2,
-  GraduationCap,
-  ArrowLeft,
-  CheckCircle2,
-  RefreshCw,
-  XCircle,
-} from "lucide-react";
+import { useDepartments } from "@/lib/db";
 import { auth, db } from "@/lib/firebase";
 import {
   GoogleAuthProvider,
@@ -44,21 +13,143 @@ import {
   User,
 } from "firebase/auth";
 import { ref, push, serverTimestamp, onValue, get } from "firebase/database";
-import { SiGoogle } from "react-icons/si";
-import {
-  FaTelegramPlane,
-  FaFacebookMessenger,
-  FaDiscord,
-  FaWhatsapp,
-  FaGlobe,
-} from "react-icons/fa";
-import { motion, AnimatePresence } from "framer-motion";
-import { toast } from "sonner";
 import { getFriendlyErrorMessage } from "@/lib/friendly-errors";
 import { SiteFooter } from "@/components/SiteFooter";
-import { cn } from "@/lib/utils";
+import "./crs.css";
 
-type Step = "intro" | "login" | "denied" | "personal" | "form" | "success";
+type ViewStep = "intro" | "login" | "denied" | "f1" | "f2" | "f3" | "done";
+
+type CrIconName =
+  | "bk9"
+  | "users"
+  | "arr"
+  | "sp9"
+  | "ca9"
+  | "cl9"
+  | "mg9"
+  | "ck9"
+  | "chev"
+  | "sw9"
+  | "wn9"
+  | "ed9";
+
+function CrIcon({ name }: { name: CrIconName }) {
+  switch (name) {
+    case "bk9":
+      return (
+        <svg className="i" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M19 12H5M12 19l-7-7 7-7" />
+        </svg>
+      );
+    case "users":
+      return (
+        <svg className="i" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="9" cy="8" r="3.5" />
+          <path d="M2 21a7 7 0 0 1 14 0M16 4.5a3.5 3.5 0 0 1 0 7M22 21a7 7 0 0 0-4-6.3" />
+        </svg>
+      );
+    case "arr":
+      return (
+        <svg className="i" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 12h14M13 6l6 6-6 6" />
+        </svg>
+      );
+    case "sp9":
+      return (
+        <svg className="i" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m12 3-1.9 5.8L4 10l6.1 1.2L12 17l1.9-5.8L20 10l-6.1-1.2zM5 3v4M3 5h4M19 17v4M17 19h4" />
+        </svg>
+      );
+    case "ca9":
+      return (
+        <svg className="i" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="18" rx="2" />
+          <path d="M16 2v4M8 2v4M3 10h18M12 14v4M10 16h4" />
+        </svg>
+      );
+    case "cl9":
+      return (
+        <svg className="i" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" />
+          <path d="M12 6v6l4 2" />
+        </svg>
+      );
+    case "mg9":
+      return (
+        <svg className="i" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m3 11 18-5v12L3 14zM11.6 16.8a3 3 0 1 1-5.8-1.6" />
+        </svg>
+      );
+    case "ck9":
+      return (
+        <svg className="i" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20 6 9 17l-5-5" />
+        </svg>
+      );
+    case "chev":
+      return (
+        <svg className="i" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      );
+    case "sw9":
+      return (
+        <svg className="i" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5" />
+        </svg>
+      );
+    case "wn9":
+      return (
+        <svg className="i" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01" />
+        </svg>
+      );
+    case "ed9":
+      return (
+        <svg className="i" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z" />
+        </svg>
+      );
+  }
+}
+
+const DRAFT_KEY = "diusync-cr-draft";
+
+const FALLBACK_DEPTS = [
+  { id: "swe", name: "Software Engineering (SWE)" },
+  { id: "cse", name: "Computer Science and Engineering (CSE)" },
+  { id: "eee", name: "Electrical and Electronic Engineering (EEE)" },
+  { id: "fnb", name: "Finance and Banking (FNB)" },
+  { id: "thm", name: "Tourism & Hospitality Management (THM)" },
+];
+
+interface DraftState {
+  name: string;
+  sid: string;
+  email: string;
+  phone: string;
+  wa: string;
+  same: boolean;
+  social: string;
+  deptId: string;
+  batch: string;
+  sec: string;
+  ok: boolean;
+}
+
+const INITIAL_DRAFT: DraftState = {
+  name: "",
+  sid: "",
+  email: "",
+  phone: "",
+  wa: "",
+  same: true,
+  social: "",
+  deptId: "",
+  batch: "",
+  sec: "",
+  ok: false,
+};
 
 function isDiuEmail(email: string | null | undefined): boolean {
   if (!email) return false;
@@ -66,25 +157,91 @@ function isDiuEmail(email: string | null | undefined): boolean {
   return /^[a-zA-Z0-9._%+-]+@([a-zA-Z0-9.-]+\.)?diu\.edu\.bd$/.test(clean);
 }
 
+function getDigits(v: string): string {
+  return v
+    .split("")
+    .filter((c) => c >= "0" && c <= "9")
+    .join("");
+}
+
+function sidFmt(v: string): string {
+  const d = getDigits(v);
+  return d.length >= 8
+    ? `${d.slice(0, 3)}-${d.slice(3, 5)}-${d.slice(5, 9)}`
+    : v.trim();
+}
+
+function phoneOk(v: string): boolean {
+  const d = getDigits(v);
+  return d.length === 11 && d.slice(0, 2) === "01";
+}
+
 export default function CRSPage() {
   const router = useRouter();
-  const [step, setStep] = useState<Step>("intro");
+  const { departments } = useDepartments();
+  const deptOptions =
+    departments && departments.length > 0
+      ? departments.map((d) => ({ id: d.id, name: d.name }))
+      : FALLBACK_DEPTS;
+
+  const [view, setView] = useState<ViewStep>("intro");
   const [user, setUser] = useState<User | null>(null);
   const [authReady, setAuthReady] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
   const [existingRequest, setExistingRequest] = useState<any>(null);
   const [deniedEmail, setDeniedEmail] = useState("");
+  const [refCode, setRefCode] = useState("");
 
-  // Form states
-  const [personalName, setPersonalName] = useState("");
-  const [studentId, setStudentId] = useState("");
-  const [personalPhone, setPersonalPhone] = useState("");
-  const [personalWhatsapp, setPersonalWhatsapp] = useState("");
-  const [facebookId, setFacebookId] = useState("");
-  const [telegramNumber, setTelegramNumber] = useState("");
-  const [department, setDepartment] = useState("");
-  const [batch, setBatch] = useState("");
-  const [section, setSection] = useState("");
+  const [draft, setDraft] = useState<DraftState>(INITIAL_DRAFT);
+  const [errors, setErrors] = useState<Record<string, string>>({});
+
+  const [toastMsg, setToastMsg] = useState("");
+  const [toastOn, setToastOn] = useState(false);
+  const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const showToast = useCallback((msg: string) => {
+    setToastMsg(msg);
+    setToastOn(true);
+    if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    toastTimerRef.current = setTimeout(() => {
+      setToastOn(false);
+    }, 2600);
+  }, []);
+
+  // Load saved localStorage draft once
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(DRAFT_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") {
+          setDraft((prev) => ({ ...prev, ...parsed }));
+        }
+      }
+    } catch {
+      // Ignore invalid draft
+    }
+  }, []);
+
+  // Ensure default deptId is set once departments resolve
+  useEffect(() => {
+    if (!draft.deptId && deptOptions.length > 0) {
+      setDraft((prev) => ({ ...prev, deptId: deptOptions[0].id }));
+    }
+  }, [deptOptions, draft.deptId]);
+
+  const updateDraft = useCallback((patch: Partial<DraftState>) => {
+    setDraft((prev) => {
+      const next = { ...prev, ...patch };
+      try {
+        localStorage.setItem(DRAFT_KEY, JSON.stringify(next));
+      } catch {
+        // Ignore storage quota errors
+      }
+      return next;
+    });
+  }, []);
 
   useEffect(() => {
     let unsubscribeDb: (() => void) | undefined;
@@ -95,21 +252,48 @@ export default function CRSPage() {
       }
       setUser(currentUser);
       if (currentUser && isDiuEmail(currentUser.email)) {
+        // Pre-fill DIU email into draft if blank
+        setDraft((prev) =>
+          !prev.email && currentUser.email
+            ? { ...prev, email: currentUser.email.toLowerCase() }
+            : prev
+        );
+
         const requestsRef = ref(db, "crRequests");
         unsubscribeDb = onValue(
           requestsRef,
           (snapshot) => {
             if (snapshot.exists()) {
               const data = snapshot.val();
-              const reqs = Object.values(data) as any[];
-              const myReq = reqs.find((r) => r.userEmail === currentUser.email);
-              if (myReq) {
-                setExistingRequest(myReq);
+              const entries = Object.entries(data) as [string, any][];
+              const match = entries.find(
+                ([, r]) =>
+                  r?.userEmail?.toLowerCase() ===
+                  currentUser.email?.toLowerCase()
+              );
+              if (match) {
+                const [reqKey, myReq] = match;
+                setExistingRequest({ ...myReq, id: reqKey });
                 if (myReq.status === "pending") {
-                  setSection(myReq.section || "");
-                  setBatch(myReq.batch || "");
-                  setDepartment(myReq.department || "");
-                  setStep((prev) => (prev === "intro" || prev === "login" ? "success" : prev));
+                  setRefCode(
+                    myReq.reference ||
+                      `CR-${reqKey.slice(-6).toUpperCase()}`
+                  );
+                  setDraft((prev) => ({
+                    ...prev,
+                    name: prev.name || myReq.userName || "",
+                    email: prev.email || myReq.userEmail || "",
+                    sid: prev.sid || myReq.studentId || "",
+                    phone: prev.phone || myReq.personalPhone || "",
+                    wa: prev.wa || myReq.personalWhatsapp || "",
+                    social: prev.social || myReq.facebookId || "",
+                    deptId: prev.deptId || myReq.department || "",
+                    batch: prev.batch || myReq.batch || "",
+                    sec: prev.sec || myReq.section || "",
+                  }));
+                  setView((prev) =>
+                    prev === "intro" || prev === "login" ? "done" : prev
+                  );
                 }
               } else {
                 setExistingRequest(null);
@@ -136,18 +320,8 @@ export default function CRSPage() {
   }, []);
 
   const diuUser = user && isDiuEmail(user.email) ? user : null;
-
-  const handleRequestClick = () => {
-    if (existingRequest?.status === "approved" && diuUser) {
-      router.push("/profile");
-    } else if (existingRequest?.status === "pending" && diuUser) {
-      setStep("success");
-    } else if (diuUser) {
-      setStep("personal");
-    } else {
-      setStep("login");
-    }
-  };
+  const isApproved =
+    existingRequest?.status === "approved" && Boolean(diuUser);
 
   const handleLogin = async () => {
     try {
@@ -163,8 +337,8 @@ export default function CRSPage() {
         setUser(null);
         setExistingRequest(null);
         setDeniedEmail(rejectedEmail);
-        setStep("denied");
-        toast.error("Access Denied: Only official DIU emails (@diu.edu.bd) are allowed.");
+        setView("denied");
+        showToast("Access denied: Only official @diu.edu.bd emails allowed.");
         return;
       }
 
@@ -174,7 +348,7 @@ export default function CRSPage() {
           banSnap.exists() &&
           (banSnap.val()?.banned === true || banSnap.val()?.status === "banned")
         ) {
-          await auth.signOut();
+          await signOut(auth);
           sessionStorage.setItem("account_restricted", "true");
           window.dispatchEvent(
             new CustomEvent("diu:account-restricted", {
@@ -184,32 +358,41 @@ export default function CRSPage() {
           return;
         }
       } catch {
-        // Safe ignore if banned_users query fails
+        // Safe ignore if banned_users check fails
+      }
+
+      if (res.user.email) {
+        updateDraft({ email: res.user.email.toLowerCase() });
       }
 
       const snapshot = await get(ref(db, "crRequests"));
       if (snapshot.exists()) {
-        const reqs = Object.values(snapshot.val()) as any[];
-        const myReq = reqs.find((r) => r.userEmail === res.user.email);
-        if (myReq) {
-          setExistingRequest(myReq);
+        const entries = Object.entries(snapshot.val()) as [string, any][];
+        const match = entries.find(
+          ([, r]) =>
+            r?.userEmail?.toLowerCase() === res.user.email?.toLowerCase()
+        );
+        if (match) {
+          const [reqKey, myReq] = match;
+          setExistingRequest({ ...myReq, id: reqKey });
           if (myReq.status === "approved") {
-            toast.success("Your CR access is already active!");
+            showToast("Your CR access is already active!");
             return;
           } else if (myReq.status === "pending") {
-            setSection(myReq.section || "");
-            setBatch(myReq.batch || "");
-            setDepartment(myReq.department || "");
-            setStep("success");
+            setRefCode(
+              myReq.reference || `CR-${reqKey.slice(-6).toUpperCase()}`
+            );
+            setView("done");
             return;
           }
         }
       }
 
-      setStep("personal");
+      setView("f1");
+      window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (error) {
       console.error("Login failed:", error);
-      toast.error(
+      showToast(
         getFriendlyErrorMessage(
           error,
           "Sign-in was not completed. Please try again."
@@ -220,1224 +403,962 @@ export default function CRSPage() {
     }
   };
 
-  const handleSubmitRequest = async () => {
-    if (!department || !batch || !section) return;
-    if (!user || !isDiuEmail(user.email)) {
-      const rejectedEmail = user?.email || "";
+  const handleContinueFromIntro = () => {
+    if (isApproved) {
+      router.push("/profile");
+      return;
+    }
+    if (existingRequest?.status === "pending" && diuUser) {
+      setView("done");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+    if (diuUser) {
+      setView("f1");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+      setView("login");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
+  const validateF1 = (): boolean => {
+    const n = draft.name.trim();
+    const sid = draft.sid.trim();
+    const em = draft.email.trim().toLowerCase();
+    const ph = draft.phone.trim();
+    const wa = draft.wa.trim();
+    const so = draft.social.trim();
+
+    const nextErr: Record<string, string> = {};
+    if (n.split(" ").filter(Boolean).length < 2) {
+      nextErr.cxn = "Enter your full name.";
+    }
+    if (getDigits(sid).length < 8 || getDigits(sid).length > 10) {
+      nextErr.cxi = "Enter a valid student ID, e.g. 232-35-001.";
+    }
+    if (!isDiuEmail(em) || em.length < 14) {
+      nextErr.cxe = "Use your official @diu.edu.bd email.";
+    }
+    if (!phoneOk(ph)) {
+      nextErr.cxp = "Enter an 11-digit Bangladeshi number starting with 01.";
+    }
+    if (!draft.same && !phoneOk(wa)) {
+      nextErr.cxw = "Enter a valid WhatsApp number.";
+    }
+    if (
+      so.indexOf(".") < 3 ||
+      (so.indexOf("http") !== 0 &&
+        so.indexOf("facebook") < 0 &&
+        so.indexOf("linkedin") < 0)
+    ) {
+      nextErr.cxl = "Add a link to your Facebook or LinkedIn profile.";
+    }
+
+    setErrors(nextErr);
+    const firstKey = Object.keys(nextErr)[0];
+    if (firstKey) {
+      document.getElementById(firstKey)?.focus();
+      return false;
+    }
+
+    updateDraft({
+      name: n,
+      sid: sidFmt(sid),
+      email: em,
+      phone: ph,
+      wa,
+      social: so,
+    });
+    return true;
+  };
+
+  const validateF2 = (): boolean => {
+    const b = draft.batch.trim();
+    const s = draft.sec.trim();
+
+    const nextErr: Record<string, string> = {};
+    if (getDigits(b).length < 1 || getDigits(b).length > 3) {
+      nextErr.cxb = "Enter your batch number, e.g. 48.";
+    }
+    if (!s || s.length > 6) {
+      nextErr.cxc = "Enter your section, e.g. K or ST-A.";
+    }
+    if (!draft.ok) {
+      nextErr.cxa = "Please confirm to continue.";
+    }
+
+    setErrors(nextErr);
+    const firstKey = Object.keys(nextErr)[0];
+    if (firstKey) {
+      document.getElementById(firstKey)?.focus();
+      return false;
+    }
+
+    updateDraft({
+      batch: getDigits(b),
+      sec: s,
+      ok: true,
+    });
+    return true;
+  };
+
+  const handleGo = (to: ViewStep) => {
+    if (view === "f1" && to === "f2" && !validateF1()) return;
+    if (view === "f2" && to === "f3" && !validateF2()) return;
+    setErrors({});
+    setView(to);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const handleSubmit = async () => {
+    if (!user || !isDiuEmail(user.email) || !isDiuEmail(draft.email)) {
+      const rejectedEmail = user?.email || draft.email || "";
       await signOut(auth).catch(() => {});
       setUser(null);
       setExistingRequest(null);
       setDeniedEmail(rejectedEmail);
-      setStep("denied");
-      toast.error("Access Denied: Only official DIU emails (@diu.edu.bd) are allowed.");
+      setView("denied");
+      showToast("Access denied: Only official @diu.edu.bd emails allowed.");
       return;
     }
 
     try {
-      setLoading(true);
+      setSubmitting(true);
+      const generatedRef = `CR-${Date.now().toString(36).toUpperCase().slice(-6)}`;
+      const selectedDeptId = currentDeptId;
       const requestsRef = ref(db, "crRequests");
       await push(requestsRef, {
         userId: user.uid,
-        userName: personalName || user.displayName,
+        userName: draft.name || user.displayName || "",
         userEmail: user.email,
-        userPhoto: user.photoURL,
-        studentId,
-        personalPhone,
-        personalWhatsapp,
-        facebookId,
-        telegramNumber,
-        department,
-        batch,
-        section,
+        userPhoto: user.photoURL || null,
+        studentId: draft.sid,
+        personalPhone: draft.phone,
+        personalWhatsapp: draft.same ? draft.phone : draft.wa,
+        facebookId: draft.social,
+        department: selectedDeptId,
+        batch: draft.batch,
+        section: draft.sec.toUpperCase(),
+        reference: generatedRef,
         status: "pending",
         createdAt: serverTimestamp(),
       });
-      setStep("success");
-      toast.success("CR access request submitted!");
+
+      setRefCode(generatedRef);
+      try {
+        localStorage.removeItem(DRAFT_KEY);
+      } catch {
+        // Ignore
+      }
+      setView("done");
+      window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (error) {
-      console.error("Failed to submit request:", error);
-      toast.error(
-        getFriendlyErrorMessage(
-          error,
-          "Failed to submit request. Please try again."
-        )
-      );
+      console.error("Failed to submit CR request:", error);
+      showToast("Could not submit. Please try again.");
     } finally {
-      setLoading(false);
+      setSubmitting(false);
     }
   };
 
-  const currentStageIndex =
-    existingRequest?.status === "approved" && diuUser
-      ? 3
-      : step === "success" || (existingRequest?.status === "pending" && diuUser)
-        ? 2
-        : 1;
+  // Stepper active index matching diu-sync-cr-access.html
+  const activeStepIndex = isApproved
+    ? 2
+    : view === "done" || (existingRequest?.status === "pending" && diuUser)
+      ? 1
+      : 0;
 
-  const isApproved = existingRequest?.status === "approved" && Boolean(diuUser);
+  const sidDigits = getDigits(draft.sid);
+  const suggestedEmail =
+    sidDigits.length >= 8 && !draft.email.trim()
+      ? `${sidFmt(draft.sid)}@diu.edu.bd`
+      : "";
 
-  const stepVariants = {
-    hidden: { opacity: 0, y: 12 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.25, ease: "easeOut" },
-    },
-    exit: {
-      opacity: 0,
-      y: -12,
-      transition: { duration: 0.18, ease: "easeIn" },
-    },
-  };
+  const selectedDeptOption =
+    deptOptions.find((d) => d.id === draft.deptId) || deptOptions[0];
+  const currentDeptId = selectedDeptOption?.id || "swe";
+  const currentDeptName = selectedDeptOption?.name || draft.deptId;
 
   return (
-    <div className="min-h-screen w-full bg-[var(--bg)] text-[var(--fg)] flex flex-col">
-      <main className="flex-1 w-full">
-        <div className="w pt-5 sm:pt-8 pb-24 lg:pb-16">
-          {/* Top Bar */}
-          <div className="flex items-center justify-between gap-3 mb-6 sm:mb-8">
-            <Link
-              href="/"
-              className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-[var(--muted)] hover:text-[var(--fg)] transition-colors px-3 py-1.5 rounded-[10px] bg-[var(--card)] border border-[var(--border)] shadow-xs"
-            >
-              <ArrowLeft className="w-4 h-4" />
-              <span>Back to Home</span>
+    <div className="crs-page min-h-screen w-full flex flex-col">
+      <main id="top" className="flex-1 w-full pb-20">
+        <div className="w">
+          <div className="cx-top">
+            <Link className="cx-l" href="/">
+              <CrIcon name="bk9" />
+              Back to home
             </Link>
-
-            <Link
-              href="/cr-info"
-              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-[var(--muted)] hover:text-[var(--fg)] transition-colors px-3 py-1.5 rounded-[10px] bg-[var(--card)] border border-[var(--border)] shadow-xs"
-            >
-              <Users className="w-3.5 h-3.5" />
-              <span>CR Directory</span>
-              <ChevronRight className="w-3.5 h-3.5" />
+            <Link className="cx-l" href="/cr-info">
+              <CrIcon name="users" />
+              CR directory
+              <CrIcon name="arr" />
             </Link>
           </div>
 
-          {/* Two-Column Responsive Grid */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
-            {/* Left Column: CR Features & Value Prop */}
-            <div className="lg:col-span-5 space-y-6">
-              <div className="flex flex-col items-center lg:items-start text-center lg:text-left">
-                <div className="w-14 h-14 bg-[var(--card)] border border-[var(--border)] rounded-[14px] flex items-center justify-center mb-4 text-[var(--fg)] shadow-xs">
-                  <Sparkles className="w-7 h-7" />
+          <div className="cx-lay">
+            {/* LEFT COLUMN */}
+            <div className="cx-h">
+              <span className="cx-ic">
+                <CrIcon name="sp9" />
+              </span>
+              <h1>
+                Get CR <mark>access</mark>
+              </h1>
+              <p className="cx-ld">
+                Unlock powerful section management and announcement tools for
+                your batch.
+              </p>
+
+              <div className="cx-fe">
+                <div
+                  className="cx-f"
+                  style={{ "--k": "#2563eb" } as React.CSSProperties}
+                >
+                  <span className="ic">
+                    <CrIcon name="ca9" />
+                  </span>
+                  <div>
+                    <b>Manage class updates</b>
+                    <p>Cancel, reschedule, or add makeup classes instantly.</p>
+                  </div>
                 </div>
 
-                <div className="bg-[var(--card)] border border-[var(--border)] text-[var(--muted)] text-[11px] font-mono font-semibold px-3 py-1 rounded-[8px] uppercase tracking-wider mb-3 shadow-xs">
-                  DIU Sync CR Features
+                <div
+                  className="cx-f"
+                  style={{ "--k": "#a855f7" } as React.CSSProperties}
+                >
+                  <span className="ic">
+                    <CrIcon name="cl9" />
+                  </span>
+                  <div>
+                    <b>Add exams &amp; deadlines</b>
+                    <p>Post upcoming lab evaluations, exams, and quiz dates.</p>
+                  </div>
                 </div>
 
-                <h1 className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--fg)] mb-2.5 leading-[1.12]">
-                  Get CR Access
-                </h1>
-
-                <p className="text-[var(--muted)] text-sm sm:text-[15px] max-w-md leading-relaxed">
-                  Unlock powerful section management and announcement tools for
-                  your batch.
-                </p>
+                <div
+                  className="cx-f"
+                  style={{ "--k": "#6366f1" } as React.CSSProperties}
+                >
+                  <span className="ic">
+                    <CrIcon name="mg9" />
+                  </span>
+                  <div>
+                    <b>Send announcements</b>
+                    <p>Broadcast important notices to your entire section.</p>
+                  </div>
+                </div>
               </div>
 
-              {/* Feature List */}
-              <div className="space-y-3">
-                <FeatureItem
-                  icon={<Calendar className="w-5 h-5 text-blue-500" />}
-                  iconBg="bg-blue-500/10 border-blue-500/20"
-                  title="Manage Class Updates"
-                  description="Cancel, reschedule, or add makeup classes instantly."
-                />
-                <FeatureItem
-                  icon={<Clock className="w-5 h-5 text-purple-500" />}
-                  iconBg="bg-purple-500/10 border-purple-500/20"
-                  title="Add Exams & Deadlines"
-                  description="Post upcoming lab evaluations, exams, and quiz dates."
-                />
-                <FeatureItem
-                  icon={<Megaphone className="w-5 h-5 text-indigo-500" />}
-                  iconBg="bg-indigo-500/10 border-indigo-500/20"
-                  title="Send Announcements"
-                  description="Broadcast important notices to your entire section."
-                />
-              </div>
-
-              {/* 3-Step Horizontal Status Bar (Desktop visible here; also cleanly accessible above on mobile) */}
-              <div className="bg-[var(--card)] rounded-[18px] p-4 flex items-center justify-between border border-[var(--border)] shadow-xs relative overflow-hidden">
-                <StepBadge
-                  num={1}
-                  label="Submit"
-                  active={currentStageIndex === 1}
-                  completed={currentStageIndex > 1}
-                />
-                <ChevronRight className="w-4 h-4 text-[var(--muted)] opacity-60 shrink-0" />
-                <StepBadge
-                  num={2}
-                  label="Verification"
-                  active={currentStageIndex === 2}
-                  completed={currentStageIndex > 2}
-                />
-                <ChevronRight className="w-4 h-4 text-[var(--muted)] opacity-60 shrink-0" />
-                <StepBadge
-                  num={3}
-                  label="Activated"
-                  active={currentStageIndex === 3}
-                  completed={false}
-                />
+              <div className="cx-sp" id="sp" aria-label="Progress">
+                {["Submit", "Verification", "Activated"].map((label, i) => {
+                  const stateCls =
+                    i < activeStepIndex
+                      ? "dn"
+                      : i === activeStepIndex
+                        ? isApproved && i === 2
+                          ? "dn"
+                          : "on"
+                        : "";
+                  return (
+                    <React.Fragment key={label}>
+                      <span className={`cx-s ${stateCls}`}>
+                        <i>
+                          {i < activeStepIndex || (isApproved && i === 2) ? (
+                            <CrIcon name="ck9" />
+                          ) : (
+                            i + 1
+                          )}
+                        </i>
+                        {label}
+                      </span>
+                      {i < 2 && (
+                        <span className="cx-ar">
+                          <CrIcon name="chev" />
+                        </span>
+                      )}
+                    </React.Fragment>
+                  );
+                })}
               </div>
             </div>
 
-            {/* Right Column: Interactive Onboarding / Verification Card */}
-            <div className="lg:col-span-7">
-              <div className="bg-[var(--card)] border border-[var(--border)] rounded-[22px] p-5 sm:p-8 shadow-sm relative overflow-hidden">
-                {!authReady ? (
-                  <div className="flex flex-col items-center justify-center py-20 space-y-3">
-                    <div className="w-8 h-8 rounded-full border-2 border-[var(--border)] border-t-[var(--fg)] animate-spin" />
-                    <p className="text-xs sm:text-sm text-[var(--muted)] font-medium">
-                      Checking CR verification status...
-                    </p>
+            {/* RIGHT COLUMN: DYNAMIC FLOW CARD */}
+            <div className="cx-c" id="cd">
+              {!authReady ? (
+                <div className="cx-dn">
+                  <p>Checking CR verification status...</p>
+                </div>
+              ) : isApproved ? (
+                <div className="cx-dn">
+                  <div className="ck">
+                    <CrIcon name="ck9" />
                   </div>
-                ) : isApproved ? (
-                  <ApprovedView
-                    request={existingRequest}
-                    user={diuUser}
-                  />
-                ) : (
-                  <AnimatePresence mode="wait">
-                    <motion.div
-                      key={step}
-                      variants={stepVariants as any}
-                      initial="hidden"
-                      animate="visible"
-                      exit="exit"
-                      className="w-full"
-                    >
-                      {step === "intro" && (
-                        <IntroStep
-                          user={diuUser}
-                          onRequestClick={handleRequestClick}
-                          onSwitchAccount={handleLogin}
-                          loading={loading}
-                        />
+                  <h2>CR access active</h2>
+                  <p>
+                    Your account ({existingRequest?.userEmail || diuUser?.email})
+                    is verified as an official Class Representative.
+                  </p>
+                  {(existingRequest?.department ||
+                    existingRequest?.batch ||
+                    existingRequest?.section) && (
+                    <span className="rf">
+                      {(existingRequest.department || "").toUpperCase()} &middot;
+                      Batch {existingRequest.batch || "—"} &middot; Section{" "}
+                      {existingRequest.section || "—"}
+                    </span>
+                  )}
+                  <div className="cx-ro" style={{ marginTop: "26px" }}>
+                    <Link className="cx-go sec" href="/academic">
+                      Notice board
+                    </Link>
+                    <Link className="cx-go" href="/profile">
+                      Open profile
+                    </Link>
+                  </div>
+                </div>
+              ) : (
+                <>
+                  {view === "intro" && (
+                    <>
+                      <h2>CR application</h2>
+                      <p className="lead">
+                        Submit your university identity and section details to
+                        get verified as an official Class Representative.
+                      </p>
+
+                      {diuUser ? (
+                        <div className="cx-ac">
+                          <span className="av">
+                            {diuUser.photoURL ? (
+                              <img
+                                src={diuUser.photoURL}
+                                alt={diuUser.displayName || "User"}
+                                referrerPolicy="no-referrer"
+                              />
+                            ) : (
+                              (diuUser.email || "U").charAt(0).toUpperCase()
+                            )}
+                          </span>
+                          <div>
+                            <b>Signed in</b>
+                            <small>{diuUser.email}</small>
+                          </div>
+                          <button
+                            type="button"
+                            id="swb"
+                            disabled={loading}
+                            onClick={handleLogin}
+                          >
+                            <CrIcon name="sw9" />
+                            Switch
+                          </button>
+                        </div>
+                      ) : (
+                        <div className="cx-ac">
+                          <span className="av">D</span>
+                          <div>
+                            <b>DIU email required</b>
+                            <small>Sign in with @diu.edu.bd account</small>
+                          </div>
+                          <button
+                            type="button"
+                            id="swb"
+                            disabled={loading}
+                            onClick={handleLogin}
+                          >
+                            <CrIcon name="sw9" />
+                            {loading ? "Wait..." : "Sign in"}
+                          </button>
+                        </div>
                       )}
 
-                      {step === "login" && (
-                        <LoginStep
-                          onLogin={handleLogin}
-                          onBack={() => setStep("intro")}
-                          loading={loading}
-                        />
-                      )}
+                      <div className="cx-bf">
+                        <small>Before you continue</small>
+                        <ol>
+                          <li>
+                            <span>
+                              Official DIU email address (e.g.{" "}
+                              <code>232-35-001@diu.edu.bd</code>)
+                            </span>
+                          </li>
+                          <li>
+                            <span>
+                              Verifiable student ID, phone, WhatsApp &amp;
+                              social links
+                            </span>
+                          </li>
+                          <li>
+                            <span>
+                              Your assigned department, batch &amp; section
+                            </span>
+                          </li>
+                        </ol>
+                      </div>
 
-                      {step === "denied" && (
-                        <DeniedStep
-                          email={deniedEmail}
-                          onRetry={handleLogin}
-                          onBack={() => setStep("intro")}
-                          loading={loading}
-                        />
-                      )}
+                      <div className="cx-wr">
+                        <CrIcon name="wn9" />
+                        <span>
+                          CR access is strictly for officially elected CRs.
+                          Misuse may result in an account ban.
+                        </span>
+                      </div>
 
-                      {step === "personal" && (
-                        <PersonalDetailsStep
-                          user={diuUser}
-                          name={personalName}
-                          setName={setPersonalName}
-                          studentId={studentId}
-                          setStudentId={setStudentId}
-                          phone={personalPhone}
-                          setPhone={setPersonalPhone}
-                          whatsapp={personalWhatsapp}
-                          setWhatsapp={setPersonalWhatsapp}
-                          facebookId={facebookId}
-                          setFacebookId={setFacebookId}
-                          telegramNumber={telegramNumber}
-                          setTelegramNumber={setTelegramNumber}
-                          onBack={() => setStep("intro")}
-                          onSwitchAccount={handleLogin}
-                          onNext={() => setStep("form")}
-                        />
-                      )}
+                      <button
+                        type="button"
+                        className="cx-go"
+                        onClick={handleContinueFromIntro}
+                      >
+                        <CrIcon name="sp9" />
+                        Continue CR application
+                      </button>
+                    </>
+                  )}
 
-                      {step === "form" && (
-                        <FormStep
-                          department={department}
-                          setDepartment={setDepartment}
-                          batch={batch}
-                          setBatch={setBatch}
-                          section={section}
-                          setSection={setSection}
-                          onBack={() => setStep("personal")}
-                          onSubmit={handleSubmitRequest}
-                          loading={loading}
-                        />
-                      )}
+                  {view === "login" && (
+                    <>
+                      <h2>Sign in required</h2>
+                      <p className="lead">
+                        Please sign in with your official DIU university email
+                        to continue.
+                      </p>
 
-                      {step === "success" && (
-                        <SuccessStep
-                          section={section}
-                          department={department}
-                          batch={batch}
-                          onDone={() => router.push("/")}
+                      <div className="cx-bf">
+                        <small>DIU email policy</small>
+                        <ol>
+                          <li>
+                            <span>
+                              Only official university email addresses (e.g.{" "}
+                              <code>232-35-001@diu.edu.bd</code>) are accepted
+                            </span>
+                          </li>
+                          <li>
+                            <span>
+                              Personal emails such as Gmail or Yahoo will be
+                              denied access
+                            </span>
+                          </li>
+                        </ol>
+                      </div>
+
+                      <div className="cx-wr">
+                        <CrIcon name="wn9" />
+                        <span>
+                          Attempting to log in with a non-DIU email will trigger
+                          Access Denied.
+                        </span>
+                      </div>
+
+                      <div className="cx-ro" style={{ marginTop: "18px" }}>
+                        <button
+                          type="button"
+                          className="cx-go sec"
+                          onClick={() => handleGo("intro")}
+                        >
+                          Back
+                        </button>
+                        <button
+                          type="button"
+                          className="cx-go"
+                          disabled={loading}
+                          onClick={handleLogin}
+                        >
+                          <CrIcon name="sp9" />
+                          {loading ? "Signing in..." : "Google sign in"}
+                        </button>
+                      </div>
+                    </>
+                  )}
+
+                  {view === "denied" && (
+                    <div className="cx-dn">
+                      <div className="ck den">
+                        <CrIcon name="wn9" />
+                      </div>
+                      <h2>Access denied</h2>
+                      <p>
+                        Only official DIU institutional emails (e.g.
+                        232-35-001@diu.edu.bd) are allowed for CR access.
+                        Personal emails are blocked.
+                      </p>
+                      {deniedEmail && <span className="rf">{deniedEmail}</span>}
+                      <div className="cx-ro" style={{ marginTop: "26px" }}>
+                        <button
+                          type="button"
+                          className="cx-go sec"
+                          onClick={() => handleGo("intro")}
+                        >
+                          Back to start
+                        </button>
+                        <button
+                          type="button"
+                          className="cx-go"
+                          disabled={loading}
+                          onClick={handleLogin}
+                        >
+                          <CrIcon name="sw9" />
+                          {loading ? "Signing in..." : "Try DIU email"}
+                        </button>
+                      </div>
+                    </div>
+                  )}
+
+                  {view === "f1" && (
+                    <>
+                      <h2>Your identity</h2>
+                      <p className="lead">
+                        We use these details to verify you with your department.
+                      </p>
+                      <div className="cx-pg">Step 1 of 3 &middot; Identity</div>
+                      <div className="cx-pb">
+                        <i className="on" />
+                        <i />
+                        <i />
+                      </div>
+
+                      <div className="cx-fg">
+                        <label htmlFor="cxn">
+                          Full name <b>*</b>
+                        </label>
+                        <input
+                          className="cx-in"
+                          id="cxn"
+                          value={draft.name}
+                          placeholder="As it appears on your student ID"
+                          autoComplete="off"
+                          onChange={(e) => {
+                            updateDraft({ name: e.target.value });
+                            if (errors.cxn)
+                              setErrors((prev) => ({ ...prev, cxn: "" }));
+                          }}
+                          aria-invalid={errors.cxn ? "true" : undefined}
                         />
-                      )}
-                    </motion.div>
-                  </AnimatePresence>
-                )}
-              </div>
+                        <p className="cx-er" id="e-cxn" hidden={!errors.cxn}>
+                          {errors.cxn}
+                        </p>
+                      </div>
+
+                      <div className="cx-fl">
+                        <div className="cx-fg">
+                          <label htmlFor="cxi">
+                            Student ID <b>*</b>
+                          </label>
+                          <input
+                            className="cx-in"
+                            id="cxi"
+                            value={draft.sid}
+                            placeholder="e.g. 232-35-001"
+                            autoComplete="off"
+                            onChange={(e) => {
+                              updateDraft({ sid: e.target.value });
+                              if (errors.cxi)
+                                setErrors((prev) => ({ ...prev, cxi: "" }));
+                            }}
+                            aria-invalid={errors.cxi ? "true" : undefined}
+                          />
+                          <p className="cx-er" id="e-cxi" hidden={!errors.cxi}>
+                            {errors.cxi}
+                          </p>
+                        </div>
+
+                        <div className="cx-fg">
+                          <label htmlFor="cxe">
+                            Official DIU email <b>*</b>
+                          </label>
+                          <input
+                            className="cx-in"
+                            id="cxe"
+                            value={draft.email}
+                            placeholder="id@diu.edu.bd"
+                            autoComplete="off"
+                            onChange={(e) => {
+                              updateDraft({ email: e.target.value });
+                              if (errors.cxe)
+                                setErrors((prev) => ({ ...prev, cxe: "" }));
+                            }}
+                            aria-invalid={errors.cxe ? "true" : undefined}
+                          />
+                          <p className="cx-er" id="e-cxe" hidden={!errors.cxe}>
+                            {errors.cxe}
+                          </p>
+                        </div>
+                      </div>
+
+                      <button
+                        type="button"
+                        className="cx-sg"
+                        id="sgb"
+                        hidden={!suggestedEmail}
+                        onClick={() => {
+                          updateDraft({ email: suggestedEmail });
+                          setErrors((prev) => ({ ...prev, cxe: "" }));
+                        }}
+                      >
+                        Use {suggestedEmail}
+                      </button>
+
+                      <div className="cx-fl">
+                        <div className="cx-fg">
+                          <label htmlFor="cxp">
+                            Phone <b>*</b>
+                          </label>
+                          <input
+                            className="cx-in"
+                            id="cxp"
+                            value={draft.phone}
+                            placeholder="01XXXXXXXXX"
+                            autoComplete="off"
+                            onChange={(e) => {
+                              updateDraft({ phone: e.target.value });
+                              if (errors.cxp)
+                                setErrors((prev) => ({ ...prev, cxp: "" }));
+                            }}
+                            aria-invalid={errors.cxp ? "true" : undefined}
+                          />
+                          <p className="cx-er" id="e-cxp" hidden={!errors.cxp}>
+                            {errors.cxp}
+                          </p>
+                        </div>
+
+                        <div id="cxwr" hidden={draft.same}>
+                          <div className="cx-fg">
+                            <label htmlFor="cxw">
+                              WhatsApp <b>*</b>
+                            </label>
+                            <input
+                              className="cx-in"
+                              id="cxw"
+                              value={draft.wa}
+                              placeholder="01XXXXXXXXX"
+                              autoComplete="off"
+                              onChange={(e) => {
+                                updateDraft({ wa: e.target.value });
+                                if (errors.cxw)
+                                  setErrors((prev) => ({ ...prev, cxw: "" }));
+                              }}
+                              aria-invalid={errors.cxw ? "true" : undefined}
+                            />
+                            <p className="cx-er" id="e-cxw" hidden={!errors.cxw}>
+                              {errors.cxw}
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+
+                      <label className="cx-ck">
+                        <input
+                          type="checkbox"
+                          id="cxs"
+                          checked={draft.same}
+                          onChange={(e) =>
+                            updateDraft({ same: e.target.checked })
+                          }
+                        />
+                        <i>
+                          <CrIcon name="ck9" />
+                        </i>
+                        My WhatsApp number is the same as my phone
+                      </label>
+
+                      <div className="cx-fg">
+                        <label htmlFor="cxl">
+                          Facebook or social profile link <b>*</b>
+                        </label>
+                        <input
+                          className="cx-in"
+                          id="cxl"
+                          value={draft.social}
+                          placeholder="https://facebook.com/yourname"
+                          autoComplete="off"
+                          onChange={(e) => {
+                            updateDraft({ social: e.target.value });
+                            if (errors.cxl)
+                              setErrors((prev) => ({ ...prev, cxl: "" }));
+                          }}
+                          aria-invalid={errors.cxl ? "true" : undefined}
+                        />
+                        <p className="cx-er" id="e-cxl" hidden={!errors.cxl}>
+                          {errors.cxl}
+                        </p>
+                      </div>
+
+                      <div className="cx-ro">
+                        <button
+                          type="button"
+                          className="cx-go sec"
+                          onClick={() => handleGo("intro")}
+                        >
+                          Back
+                        </button>
+                        <button
+                          type="button"
+                          className="cx-go"
+                          onClick={() => handleGo("f2")}
+                        >
+                          Next
+                        </button>
+                      </div>
+                    </>
+                  )}
+
+                  {view === "f2" && (
+                    <>
+                      <h2>Your section</h2>
+                      <p className="lead">
+                        Tell us which section you represent.
+                      </p>
+                      <div className="cx-pg">Step 2 of 3 &middot; Section</div>
+                      <div className="cx-pb">
+                        <i className="on" />
+                        <i className="on" />
+                        <i />
+                      </div>
+
+                      <div className="cx-fg">
+                        <label htmlFor="cxd">
+                          Department <b>*</b>
+                        </label>
+                        <div className="cx-sw">
+                          <select
+                            className="cx-sl"
+                            id="cxd"
+                            value={currentDeptId}
+                            onChange={(e) =>
+                              updateDraft({ deptId: e.target.value })
+                            }
+                          >
+                            {deptOptions.map((d) => (
+                              <option key={d.id} value={d.id}>
+                                {d.name}
+                              </option>
+                            ))}
+                          </select>
+                          <CrIcon name="chev" />
+                        </div>
+                      </div>
+
+                      <div className="cx-fl">
+                        <div className="cx-fg">
+                          <label htmlFor="cxb">
+                            Batch <b>*</b>
+                          </label>
+                          <input
+                            className="cx-in"
+                            id="cxb"
+                            value={draft.batch}
+                            placeholder="e.g. 48"
+                            autoComplete="off"
+                            onChange={(e) => {
+                              updateDraft({ batch: e.target.value });
+                              if (errors.cxb)
+                                setErrors((prev) => ({ ...prev, cxb: "" }));
+                            }}
+                            aria-invalid={errors.cxb ? "true" : undefined}
+                          />
+                          <p className="cx-er" id="e-cxb" hidden={!errors.cxb}>
+                            {errors.cxb}
+                          </p>
+                        </div>
+
+                        <div className="cx-fg">
+                          <label htmlFor="cxc">
+                            Section <b>*</b>
+                          </label>
+                          <input
+                            className="cx-in"
+                            id="cxc"
+                            value={draft.sec}
+                            placeholder="e.g. K or ST-A"
+                            autoComplete="off"
+                            onChange={(e) => {
+                              updateDraft({ sec: e.target.value });
+                              if (errors.cxc)
+                                setErrors((prev) => ({ ...prev, cxc: "" }));
+                            }}
+                            aria-invalid={errors.cxc ? "true" : undefined}
+                          />
+                          <p className="cx-er" id="e-cxc" hidden={!errors.cxc}>
+                            {errors.cxc}
+                          </p>
+                        </div>
+                      </div>
+
+                      <label className="cx-ck">
+                        <input
+                          type="checkbox"
+                          id="cxa"
+                          checked={draft.ok}
+                          onChange={(e) => {
+                            updateDraft({ ok: e.target.checked });
+                            if (errors.cxa)
+                              setErrors((prev) => ({ ...prev, cxa: "" }));
+                          }}
+                        />
+                        <i>
+                          <CrIcon name="ck9" />
+                        </i>
+                        I confirm that I am an officially elected CR for this
+                        section and understand that misuse can lead to an
+                        account ban.
+                      </label>
+                      <p className="cx-er" id="e-cxa" hidden={!errors.cxa}>
+                        {errors.cxa}
+                      </p>
+
+                      <div className="cx-ro">
+                        <button
+                          type="button"
+                          className="cx-go sec"
+                          onClick={() => handleGo("f1")}
+                        >
+                          Back
+                        </button>
+                        <button
+                          type="button"
+                          className="cx-go"
+                          onClick={() => handleGo("f3")}
+                        >
+                          Review
+                        </button>
+                      </div>
+                    </>
+                  )}
+
+                  {view === "f3" && (
+                    <>
+                      <h2>Review &amp; submit</h2>
+                      <p className="lead">
+                        Check everything once. Our team verifies it with your
+                        department.
+                      </p>
+                      <div className="cx-pg">Step 3 of 3 &middot; Review</div>
+                      <div className="cx-pb">
+                        <i className="on" />
+                        <i className="on" />
+                        <i className="on" />
+                      </div>
+
+                      <div className="cx-rv">
+                        <div className="hd">
+                          Identity
+                          <button type="button" onClick={() => handleGo("f1")}>
+                            <CrIcon name="ed9" />
+                            Edit
+                          </button>
+                        </div>
+                        <div>
+                          <small>Name</small>
+                          <b>{draft.name}</b>
+                        </div>
+                        <div>
+                          <small>Student ID</small>
+                          <b>{draft.sid}</b>
+                        </div>
+                        <div>
+                          <small>DIU email</small>
+                          <b>{draft.email}</b>
+                        </div>
+                        <div>
+                          <small>Phone</small>
+                          <b>{draft.phone}</b>
+                        </div>
+                        <div>
+                          <small>WhatsApp</small>
+                          <b>{draft.same ? draft.phone : draft.wa}</b>
+                        </div>
+                        <div>
+                          <small>Profile</small>
+                          <b>{draft.social}</b>
+                        </div>
+
+                        <div className="hd">
+                          Section
+                          <button type="button" onClick={() => handleGo("f2")}>
+                            <CrIcon name="ed9" />
+                            Edit
+                          </button>
+                        </div>
+                        <div>
+                          <small>Department</small>
+                          <b>{currentDeptName}</b>
+                        </div>
+                        <div>
+                          <small>Batch</small>
+                          <b>{draft.batch}</b>
+                        </div>
+                        <div>
+                          <small>Section</small>
+                          <b>{draft.sec.toUpperCase()}</b>
+                        </div>
+                      </div>
+
+                      <div className="cx-ro">
+                        <button
+                          type="button"
+                          className="cx-go sec"
+                          onClick={() => handleGo("f2")}
+                        >
+                          Back
+                        </button>
+                        <button
+                          type="button"
+                          className="cx-go"
+                          id="sub"
+                          disabled={submitting}
+                          onClick={handleSubmit}
+                        >
+                          <CrIcon name="sp9" />
+                          {submitting ? "Submitting..." : "Submit"}
+                        </button>
+                      </div>
+                    </>
+                  )}
+
+                  {view === "done" && (
+                    <div className="cx-dn">
+                      <div className="ck">
+                        <CrIcon name="ck9" />
+                      </div>
+                      <h2>Application submitted</h2>
+                      <p>
+                        Thanks,{" "}
+                        {(draft.name || diuUser?.displayName || "CR").split(
+                          " "
+                        )[0]}
+                        . Your request is now in verification. We will confirm
+                        with your department and email you at{" "}
+                        {draft.email || diuUser?.email}.
+                      </p>
+                      <span className="rf">
+                        Reference {refCode || "CR-PENDING"}
+                      </span>
+                      <button
+                        type="button"
+                        className="cx-go sec"
+                        style={{ marginTop: "26px" }}
+                        onClick={() => handleGo("intro")}
+                      >
+                        Back to start
+                      </button>
+                    </div>
+                  )}
+                </>
+              )}
             </div>
           </div>
         </div>
       </main>
 
+      <div
+        className={`cx-ts${toastOn ? " on" : ""}`}
+        id="ts"
+        role="status"
+        aria-live="polite"
+      >
+        {toastMsg}
+      </div>
+
       <SiteFooter />
-    </div>
-  );
-}
-
-function StepBadge({
-  num,
-  label,
-  active,
-  completed,
-}: {
-  num: number;
-  label: string;
-  active: boolean;
-  completed: boolean;
-}) {
-  return (
-    <div
-      className={cn(
-        "flex items-center gap-2 transition-opacity",
-        active || completed ? "opacity-100" : "opacity-55"
-      )}
-    >
-      <div
-        className={cn(
-          "w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0 transition-colors",
-          active
-            ? "bg-[var(--primary)] text-[var(--on-primary)] shadow-sm"
-            : completed
-              ? "bg-emerald-500/15 text-emerald-500 border border-emerald-500/30"
-              : "bg-[var(--sub)] text-[var(--muted)] border border-[var(--border)]"
-        )}
-      >
-        {completed ? <Check className="w-3.5 h-3.5" /> : num}
-      </div>
-      <span
-        className={cn(
-          "text-xs",
-          active
-            ? "font-bold text-[var(--fg)]"
-            : "font-medium text-[var(--muted)]"
-        )}
-      >
-        {label}
-      </span>
-    </div>
-  );
-}
-
-function ApprovedView({ request, user }: { request: any; user: User | null }) {
-  return (
-    <div className="flex flex-col items-center text-center py-6 sm:py-8">
-      <div className="w-16 h-16 bg-emerald-500/10 border border-emerald-500/25 rounded-[16px] flex items-center justify-center mb-5 text-emerald-500">
-        <CheckCircle2 className="w-8 h-8" />
-      </div>
-
-      <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider px-3 py-1 rounded-[8px] bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 mb-3">
-        Verified Class Representative
-      </span>
-
-      <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[var(--fg)] mb-2">
-        CR Access Active
-      </h2>
-      <p className="text-sm text-[var(--muted)] max-w-md mb-6 leading-relaxed">
-        Your account ({request?.userEmail || user?.email}) is verified as an
-        official CR. You have full access to manage section notices and class
-        updates.
-      </p>
-
-      {(request?.department || request?.batch || request?.section) && (
-        <div className="w-full max-w-md bg-[var(--sub)] border border-[var(--border)] rounded-[14px] p-4 mb-7 grid grid-cols-3 gap-3 text-center">
-          <div>
-            <p className="text-[10px] font-mono uppercase tracking-wider text-[var(--muted)] mb-0.5">
-              Department
-            </p>
-            <p className="text-sm font-bold text-[var(--fg)] uppercase">
-              {request.department || "—"}
-            </p>
-          </div>
-          <div>
-            <p className="text-[10px] font-mono uppercase tracking-wider text-[var(--muted)] mb-0.5">
-              Batch
-            </p>
-            <p className="text-sm font-bold text-[var(--fg)]">
-              {request.batch || "—"}
-            </p>
-          </div>
-          <div>
-            <p className="text-[10px] font-mono uppercase tracking-wider text-[var(--muted)] mb-0.5">
-              Section
-            </p>
-            <p className="text-sm font-bold text-[var(--fg)]">
-              {request.section || "—"}
-            </p>
-          </div>
-        </div>
-      )}
-
-      <div className="flex flex-col sm:flex-row gap-3 w-full max-w-md">
-        <Link
-          href="/profile"
-          className="btn p flex-1 h-12 rounded-[12px] text-sm font-semibold flex items-center justify-center gap-2"
-        >
-          <ShieldCheck className="w-4 h-4" />
-          <span>Open CR Profile</span>
-        </Link>
-        <Link
-          href="/academic"
-          className="btn flex-1 h-12 rounded-[12px] text-sm font-semibold flex items-center justify-center gap-2"
-        >
-          <Megaphone className="w-4 h-4" />
-          <span>Notice Board</span>
-        </Link>
-      </div>
-    </div>
-  );
-}
-
-function IntroStep({
-  user,
-  onRequestClick,
-  onSwitchAccount,
-  loading,
-}: {
-  user: User | null;
-  onRequestClick: () => void;
-  onSwitchAccount: () => void;
-  loading: boolean;
-}) {
-  return (
-    <div className="flex flex-col">
-      <div className="flex items-start justify-between gap-4 mb-6">
-        <div>
-          <span className="inline-block text-[11px] font-mono font-bold uppercase tracking-wider text-[var(--muted)] mb-1.5">
-            CR Verification Portal
-          </span>
-          <h2 className="font-display text-2xl sm:text-[26px] font-bold tracking-tight text-[var(--fg)]">
-            Request CR Access
-          </h2>
-          <p className="text-sm text-[var(--muted)] mt-1 leading-relaxed">
-            Submit your university identity and section details to get verified
-            as an official Class Representative.
-          </p>
-        </div>
-        <div className="w-11 h-11 rounded-[12px] bg-[var(--sub)] border border-[var(--border)] flex items-center justify-center shrink-0 text-[var(--fg)]">
-          <ShieldCheck className="w-5 h-5" />
-        </div>
-      </div>
-
-      {/* Signed-in account preview if user already authenticated */}
-      {user && (
-        <div className="bg-[var(--sub)] border border-[var(--border)] rounded-[14px] p-3.5 mb-5 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-3 min-w-0">
-            {user.photoURL ? (
-              <img
-                src={user.photoURL}
-                alt={user.displayName || "User"}
-                referrerPolicy="no-referrer"
-                className="w-9 h-9 rounded-full object-cover border border-[var(--border)] shrink-0"
-              />
-            ) : (
-              <div className="w-9 h-9 rounded-full bg-[var(--card)] border border-[var(--border)] flex items-center justify-center text-xs font-bold shrink-0">
-                {(user.displayName || user.email || "U")[0].toUpperCase()}
-              </div>
-            )}
-            <div className="min-w-0">
-              <p className="text-xs font-bold text-[var(--fg)] truncate">
-                {user.displayName || "Signed in"}
-              </p>
-              <p className="text-[11px] text-[var(--muted)] truncate">
-                {user.email}
-              </p>
-            </div>
-          </div>
-          <button
-            type="button"
-            onClick={onSwitchAccount}
-            disabled={loading}
-            className="text-[11px] font-semibold px-2.5 py-1.5 rounded-[8px] bg-[var(--card)] border border-[var(--border)] hover:border-[var(--muted)] text-[var(--fg)] transition-colors shrink-0 inline-flex items-center gap-1.5"
-          >
-            <RefreshCw className={cn("w-3 h-3", loading && "animate-spin")} />
-            Switch
-          </button>
-        </div>
-      )}
-
-      {/* Checklist of requirements */}
-      <div className="bg-[var(--sub)]/70 border border-[var(--border)] rounded-[14px] p-4 mb-5 space-y-2.5">
-        <p className="text-[11px] font-mono font-bold uppercase tracking-wider text-[var(--muted)]">
-          Before you continue
-        </p>
-        <div className="space-y-2 text-xs text-[var(--fg)]">
-          <div className="flex items-center gap-2.5">
-            <span className="w-5 h-5 rounded-full bg-[var(--card)] border border-[var(--border)] flex items-center justify-center text-[10px] font-bold shrink-0">
-              1
-            </span>
-            <span>
-              Official DIU email address (e.g.{" "}
-              <span className="font-mono text-[var(--muted)]">
-                232-35-001@diu.edu.bd
-              </span>
-              )
-            </span>
-          </div>
-          <div className="flex items-center gap-2.5">
-            <span className="w-5 h-5 rounded-full bg-[var(--card)] border border-[var(--border)] flex items-center justify-center text-[10px] font-bold shrink-0">
-              2
-            </span>
-            <span>Verifiable Student ID, Phone, WhatsApp & social links</span>
-          </div>
-          <div className="flex items-center gap-2.5">
-            <span className="w-5 h-5 rounded-full bg-[var(--card)] border border-[var(--border)] flex items-center justify-center text-[10px] font-bold shrink-0">
-              3
-            </span>
-            <span>Your assigned Department, Batch & Section</span>
-          </div>
-        </div>
-      </div>
-
-      {/* Warning Notice */}
-      <div className="bg-destructive/10 border border-destructive/20 rounded-[14px] p-4 flex items-start gap-3 mb-6">
-        <AlertTriangle className="w-5 h-5 text-destructive shrink-0 mt-0.5" />
-        <p className="text-xs font-medium text-destructive/90 leading-relaxed">
-          CR Access is strictly for officially elected CRs. Misuse may result in
-          an account ban.
-        </p>
-      </div>
-
-      {/* Primary CTA */}
-      <motion.button
-        type="button"
-        whileHover={{ scale: 1.01 }}
-        whileTap={{ scale: 0.99 }}
-        onClick={onRequestClick}
-        className="w-full bg-[var(--primary)] hover:opacity-90 text-[var(--on-primary)] font-bold py-4 rounded-[14px] flex items-center justify-center gap-2.5 transition-all shadow-sm relative overflow-hidden cursor-pointer"
-      >
-        <Sparkles className="w-5 h-5" />
-        <span className="text-base">
-          {user ? "Continue CR Application" : "Request CR Access"}
-        </span>
-      </motion.button>
-    </div>
-  );
-}
-
-function LoginStep({
-  onLogin,
-  onBack,
-  loading,
-}: {
-  onLogin: () => void;
-  onBack: () => void;
-  loading: boolean;
-}) {
-  return (
-    <div className="flex flex-col">
-      <div className="mb-4">
-        <button
-          type="button"
-          onClick={onBack}
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--muted)] hover:text-[var(--fg)] transition-colors cursor-pointer"
-        >
-          <ChevronLeft className="w-4 h-4" />
-          Back
-        </button>
-      </div>
-
-      <div className="flex flex-col items-center justify-center text-center py-4 sm:py-6">
-        <div className="w-16 h-16 bg-[var(--sub)] border border-[var(--border)] rounded-[14px] flex items-center justify-center text-[var(--fg)] mb-5">
-          <ShieldCheck className="w-8 h-8" />
-        </div>
-
-        <h3 className="text-2xl font-display font-bold mb-2.5 tracking-tight text-[var(--fg)]">
-          Authentication Required
-        </h3>
-        <p className="text-[var(--muted)] text-sm max-w-sm mb-6 leading-relaxed">
-          Please sign in with your official university email to continue.
-        </p>
-
-        <div className="w-full bg-[var(--sub)] border border-[var(--border)] rounded-[14px] p-4 mb-7 flex items-start gap-3 text-left">
-          <AlertTriangle className="w-5 h-5 text-[var(--muted)] shrink-0 mt-0.5" />
-          <p className="text-xs font-medium text-[var(--muted)] leading-relaxed">
-            You must log in using your university-provided email address (e.g.
-            232-35-001@diu.edu.bd). Personal emails will be rejected.
-          </p>
-        </div>
-
-        <motion.button
-          type="button"
-          whileHover={{ scale: 1.01 }}
-          whileTap={{ scale: 0.99 }}
-          onClick={onLogin}
-          disabled={loading}
-          className="w-full px-6 bg-[var(--fg)] hover:opacity-90 text-[var(--bg)] font-semibold py-3.5 rounded-[12px] flex items-center justify-center gap-2.5 transition-all shadow-xs disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
-        >
-          <SiGoogle className="w-4 h-4" />
-          {loading ? "Signing in..." : "Continue with Google"}
-        </motion.button>
-      </div>
-    </div>
-  );
-}
-
-function DeniedStep({
-  email,
-  onRetry,
-  onBack,
-  loading,
-}: {
-  email: string;
-  onRetry: () => void;
-  onBack: () => void;
-  loading: boolean;
-}) {
-  return (
-    <div className="flex flex-col">
-      <div className="mb-4">
-        <button
-          type="button"
-          onClick={onBack}
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--muted)] hover:text-[var(--fg)] transition-colors cursor-pointer"
-        >
-          <ChevronLeft className="w-4 h-4" />
-          Back
-        </button>
-      </div>
-
-      <div className="flex flex-col items-center justify-center text-center py-4 sm:py-6">
-        <div className="w-16 h-16 bg-rose-500/10 border border-rose-500/20 rounded-full flex items-center justify-center text-rose-500 mb-5">
-          <XCircle className="w-8 h-8" />
-        </div>
-
-        <h3 className="text-2xl font-display font-bold mb-2 tracking-tight text-[var(--fg)]">
-          Access Denied
-        </h3>
-
-        {email && (
-          <div className="bg-[var(--sub)] border border-[var(--border)] rounded-[8px] px-3 py-1 text-xs font-mono text-[var(--muted)] mb-3 max-w-full truncate">
-            {email}
-          </div>
-        )}
-
-        <p className="text-[var(--muted)] text-sm max-w-sm mb-6 leading-relaxed">
-          Only official DIU university email addresses (e.g.{" "}
-          <span className="font-mono text-[var(--fg)]">
-            232-35-001@diu.edu.bd
-          </span>
-          ) are permitted to sign in for CR Access. Personal emails are
-          blocked.
-        </p>
-
-        <div className="w-full bg-rose-500/10 border border-rose-500/20 rounded-[14px] p-4 mb-7 flex items-start gap-3 text-left">
-          <AlertTriangle className="w-5 h-5 text-rose-500 shrink-0 mt-0.5" />
-          <p className="text-xs font-medium text-rose-500/95 leading-relaxed">
-            Please switch to your official{" "}
-            <span className="font-mono font-semibold">@diu.edu.bd</span> Google
-            account to continue.
-          </p>
-        </div>
-
-        <motion.button
-          type="button"
-          whileHover={{ scale: 1.01 }}
-          whileTap={{ scale: 0.99 }}
-          onClick={onRetry}
-          disabled={loading}
-          className="w-full px-6 bg-[var(--fg)] hover:opacity-90 text-[var(--bg)] font-semibold py-3.5 rounded-[12px] flex items-center justify-center gap-2.5 transition-all shadow-xs disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
-        >
-          <SiGoogle className="w-4 h-4" />
-          {loading ? "Signing in..." : "Try Again with DIU Email"}
-        </motion.button>
-      </div>
-    </div>
-  );
-}
-
-function PersonalDetailsStep({
-  user,
-  name,
-  setName,
-  studentId,
-  setStudentId,
-  phone,
-  setPhone,
-  whatsapp,
-  setWhatsapp,
-  facebookId,
-  setFacebookId,
-  telegramNumber,
-  setTelegramNumber,
-  onBack,
-  onSwitchAccount,
-  onNext,
-}: {
-  user: User | null;
-  name: string;
-  setName: (v: string) => void;
-  studentId: string;
-  setStudentId: (v: string) => void;
-  phone: string;
-  setPhone: (v: string) => void;
-  whatsapp: string;
-  setWhatsapp: (v: string) => void;
-  facebookId: string;
-  setFacebookId: (v: string) => void;
-  telegramNumber: string;
-  setTelegramNumber: (v: string) => void;
-  onBack: () => void;
-  onSwitchAccount: () => void;
-  onNext: () => void;
-}) {
-  const isFormValid =
-    name.trim() && studentId.trim() && phone.trim() && whatsapp.trim();
-
-  return (
-    <div className="flex flex-col">
-      <div className="flex items-center justify-between gap-2 mb-5">
-        <button
-          type="button"
-          onClick={onBack}
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--muted)] hover:text-[var(--fg)] transition-colors cursor-pointer"
-        >
-          <ChevronLeft className="w-4 h-4" />
-          Back
-        </button>
-        <span className="text-[11px] font-mono font-semibold text-[var(--muted)] uppercase tracking-wider">
-          Step 1 of 2 • Personal Info
-        </span>
-      </div>
-
-      <div className="mb-5">
-        <h2 className="text-2xl font-display font-bold mb-1 text-[var(--fg)]">
-          Personal Details
-        </h2>
-        <p className="text-[var(--muted)] text-sm">
-          Enter your verifiable information
-        </p>
-      </div>
-
-      {user?.email && (
-        <div className="bg-[var(--sub)] border border-[var(--border)] rounded-[12px] px-3.5 py-2.5 mb-5 flex items-center justify-between gap-2 text-xs">
-          <span className="text-[var(--muted)] truncate">
-            Signed in as{" "}
-            <strong className="text-[var(--fg)] font-semibold">
-              {user.email}
-            </strong>
-          </span>
-          <button
-            type="button"
-            onClick={onSwitchAccount}
-            className="text-[11px] font-semibold text-[var(--fg)] underline underline-offset-2 shrink-0 cursor-pointer"
-          >
-            Switch
-          </button>
-        </div>
-      )}
-
-      <div className="w-full space-y-4 mb-7">
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <InputField
-            label="Full Name *"
-            value={name}
-            onChange={setName}
-            placeholder="John Doe"
-          />
-          <InputField
-            label="Student ID *"
-            value={studentId}
-            onChange={setStudentId}
-            placeholder="232-35-XXX"
-          />
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <InputField
-            label="Phone Number *"
-            value={phone}
-            onChange={setPhone}
-            type="tel"
-            placeholder="01XXXXXXXXX"
-          />
-          <InputField
-            label="WhatsApp *"
-            value={whatsapp}
-            onChange={setWhatsapp}
-            type="tel"
-            placeholder="01XXXXXXXXX"
-            highlightColor="emerald"
-          />
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <InputField
-            label="Telegram"
-            value={telegramNumber}
-            onChange={setTelegramNumber}
-            type="tel"
-            placeholder="01XXXXXXXXX"
-            highlightColor="blue"
-          />
-          <InputField
-            label="Facebook Profile"
-            value={facebookId}
-            onChange={setFacebookId}
-            type="url"
-            placeholder="https://facebook.com/user"
-            highlightColor="indigo"
-          />
-        </div>
-      </div>
-
-      <motion.button
-        type="button"
-        whileHover={isFormValid ? { scale: 1.01 } : {}}
-        whileTap={isFormValid ? { scale: 0.99 } : {}}
-        onClick={onNext}
-        disabled={!isFormValid}
-        className="w-full bg-[var(--fg)] disabled:opacity-45 disabled:cursor-not-allowed hover:opacity-90 text-[var(--bg)] font-semibold py-3.5 rounded-[12px] flex items-center justify-center gap-2 transition-all shadow-xs cursor-pointer"
-      >
-        Continue
-        <ChevronRight className="w-4 h-4" />
-      </motion.button>
-    </div>
-  );
-}
-
-function InputField({
-  label,
-  value,
-  onChange,
-  placeholder,
-  type = "text",
-  highlightColor = "primary",
-}: {
-  label: string;
-  value: string;
-  onChange: (val: string) => void;
-  placeholder?: string;
-  type?: string;
-  highlightColor?: "primary" | "emerald" | "blue" | "indigo";
-}) {
-  const getGlowClasses = () => {
-    switch (highlightColor) {
-      case "emerald":
-        return "focus:border-emerald-500/60 focus:ring-emerald-500/15";
-      case "blue":
-        return "focus:border-blue-500/60 focus:ring-blue-500/15";
-      case "indigo":
-        return "focus:border-indigo-500/60 focus:ring-indigo-500/15";
-      default:
-        return "focus:border-[var(--fg)]/40 focus:ring-[var(--fg)]/10";
-    }
-  };
-
-  const getLabelColor = () => {
-    switch (highlightColor) {
-      case "emerald":
-        return "text-emerald-500";
-      case "blue":
-        return "text-blue-500";
-      case "indigo":
-        return "text-indigo-500";
-      default:
-        return "text-[var(--fg)]";
-    }
-  };
-
-  return (
-    <div className="space-y-1.5">
-      <label
-        className={`block text-[11px] font-bold uppercase tracking-wider ml-0.5 transition-colors ${getLabelColor()}`}
-      >
-        {label}
-      </label>
-      <input
-        type={type}
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        placeholder={placeholder}
-        className={`w-full bg-[var(--sub)] border border-[var(--border)] rounded-[12px] py-3 px-4 text-sm text-[var(--fg)] placeholder:text-[var(--muted)]/60 focus:outline-none focus:ring-4 focus:bg-[var(--card)] transition-all shadow-xs ${getGlowClasses()}`}
-      />
-    </div>
-  );
-}
-
-function FormStep({
-  department,
-  setDepartment,
-  batch,
-  setBatch,
-  section,
-  setSection,
-  onBack,
-  onSubmit,
-  loading,
-}: {
-  department: string;
-  setDepartment: (v: string) => void;
-  batch: string;
-  setBatch: (v: string) => void;
-  section: string;
-  setSection: (v: string) => void;
-  onBack: () => void;
-  onSubmit: () => void;
-  loading: boolean;
-}) {
-  const isFormValid = department.trim() && batch.trim() && section.trim();
-
-  const { departments, loading: deptLoading } = useDepartments();
-  const { versionId } = useActiveVersionId(department);
-  const { directory, loading: dirLoading } = useDirectory(versionId);
-
-  const batches = Object.keys(directory || {});
-  const sections = directory?.[batch] || [];
-
-  return (
-    <div className="flex flex-col">
-      <div className="flex items-center justify-between gap-2 mb-5">
-        <button
-          type="button"
-          onClick={onBack}
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--muted)] hover:text-[var(--fg)] transition-colors cursor-pointer"
-        >
-          <ChevronLeft className="w-4 h-4" />
-          Back
-        </button>
-        <span className="text-[11px] font-mono font-semibold text-[var(--muted)] uppercase tracking-wider">
-          Step 2 of 2 • Class Info
-        </span>
-      </div>
-
-      <div className="mb-6">
-        <h2 className="text-2xl font-display font-bold mb-1 text-[var(--fg)]">
-          Class Details
-        </h2>
-        <p className="text-[var(--muted)] text-sm">
-          Select the batch and section you represent
-        </p>
-      </div>
-
-      <div className="space-y-4 mb-8">
-        <SelectField
-          label="Department"
-          icon={<Building2 className="w-4 h-4 text-[var(--fg)]" />}
-          value={department}
-          onChange={(val: string) => {
-            setDepartment(val);
-            setBatch("");
-            setSection("");
-          }}
-          options={departments.map((d) => ({ value: d.id, label: d.name }))}
-          placeholder={deptLoading ? "Loading departments..." : "Select Department"}
-          disabled={deptLoading}
-        />
-
-        <SelectField
-          label="Batch"
-          icon={<GraduationCap className="w-4 h-4 text-[var(--fg)]" />}
-          value={batch}
-          onChange={(val: string) => {
-            setBatch(val);
-            setSection("");
-          }}
-          options={batches.map((b) => ({ value: b, label: `Batch ${b}` }))}
-          placeholder={dirLoading ? "Loading..." : "Select Batch"}
-          disabled={!department || batches.length === 0}
-        />
-
-        <SelectField
-          label="Section"
-          icon={<Users className="w-4 h-4 text-[var(--fg)]" />}
-          value={section}
-          onChange={setSection}
-          options={sections.map((s) => ({ value: s, label: `Section ${s}` }))}
-          placeholder="Select Section"
-          disabled={!batch || sections.length === 0}
-        />
-      </div>
-
-      <motion.button
-        type="button"
-        whileHover={isFormValid && !loading ? { scale: 1.01 } : {}}
-        whileTap={isFormValid && !loading ? { scale: 0.99 } : {}}
-        onClick={onSubmit}
-        disabled={!isFormValid || loading}
-        className="w-full bg-[var(--primary)] disabled:opacity-45 disabled:cursor-not-allowed hover:opacity-90 text-[var(--on-primary)] font-bold py-4 rounded-[14px] flex items-center justify-center gap-2 transition-all shadow-sm cursor-pointer"
-      >
-        <Send className="w-4 h-4" />
-        {loading ? "Submitting..." : "Submit Request"}
-      </motion.button>
-    </div>
-  );
-}
-
-function SelectField({
-  label,
-  icon,
-  value,
-  onChange,
-  options,
-  placeholder,
-  disabled,
-}: {
-  label: string;
-  icon: React.ReactNode;
-  value: string;
-  onChange: (val: string) => void;
-  options: { value: string; label: string }[];
-  placeholder: string;
-  disabled?: boolean;
-}) {
-  return (
-    <div className="space-y-1.5">
-      <label className="block text-[11px] font-bold uppercase tracking-wider text-[var(--fg)] ml-0.5">
-        {label}
-      </label>
-      <Select value={value} onValueChange={onChange} disabled={disabled}>
-        <SelectTrigger className="w-full bg-[var(--sub)] border border-[var(--border)] py-5 text-sm text-[var(--fg)] rounded-[12px] pl-4 pr-4 hover:border-[var(--muted)] focus:ring-4 focus:ring-[var(--fg)]/10 transition-all disabled:opacity-50 shadow-xs h-[52px]">
-          <div className="flex items-center gap-3">
-            {icon}
-            <SelectValue placeholder={placeholder} />
-          </div>
-        </SelectTrigger>
-        <SelectContent className="max-h-[300px] bg-[var(--card)] border-[var(--border)] shadow-xl rounded-[12px]">
-          {options.map((opt) => (
-            <SelectItem
-              key={opt.value}
-              value={opt.value}
-              className="cursor-pointer focus:bg-[var(--sub)] rounded-[8px] my-0.5"
-            >
-              {opt.label}
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
-    </div>
-  );
-}
-
-function SuccessStep({
-  section,
-  department,
-  batch,
-  onDone,
-}: {
-  section: string;
-  department?: string;
-  batch?: string;
-  onDone: () => void;
-}) {
-  const [fastTrackLinks, setFastTrackLinks] = useState<any[]>([]);
-  const [communityLinks, setCommunityLinks] = useState<any[]>([]);
-
-  useEffect(() => {
-    let isActive = true;
-    let settled = false;
-    const timer = setTimeout(async () => {
-      if (settled) return;
-      try {
-        const restVal = await fetchDbRest<{
-          fastTrackLinks?: any[];
-          communityLinks?: any[];
-        }>("crSettings", 5000);
-        if (!isActive || settled || !restVal) return;
-        setFastTrackLinks(restVal.fastTrackLinks || []);
-        setCommunityLinks(restVal.communityLinks || []);
-      } catch (err) {
-        console.warn("CR settings REST fallback failed:", err);
-      }
-    }, 2800);
-
-    const settingsRef = ref(db, "crSettings");
-    const unsubscribe = onValue(
-      settingsRef,
-      (snapshot) => {
-        if (!isActive) return;
-        settled = true;
-        clearTimeout(timer);
-        if (snapshot.exists()) {
-          setFastTrackLinks(snapshot.val().fastTrackLinks || []);
-          setCommunityLinks(snapshot.val().communityLinks || []);
-        }
-      },
-      (err) => {
-        console.warn("CR settings listener error:", err);
-      }
-    );
-    return () => {
-      isActive = false;
-      clearTimeout(timer);
-      unsubscribe();
-    };
-  }, []);
-
-  const getPlatformIcon = (platform: string, className: string = "w-4 h-4") => {
-    switch (platform) {
-      case "facebook":
-        return <FaFacebookMessenger className={className} />;
-      case "telegram":
-        return <FaTelegramPlane className={className} />;
-      case "discord":
-        return <FaDiscord className={className} />;
-      case "whatsapp":
-        return <FaWhatsapp className={className} />;
-      default:
-        return <FaGlobe className={className} />;
-    }
-  };
-
-  return (
-    <div className="flex flex-col items-center py-2">
-      <div className="w-16 h-16 bg-[var(--sub)] border border-[var(--border)] rounded-[14px] flex items-center justify-center text-[var(--fg)] mb-5">
-        <Check className="w-8 h-8 text-[var(--fg)]" strokeWidth={2.5} />
-      </div>
-
-      <h3 className="text-2xl sm:text-3xl font-display font-bold mb-1.5 tracking-tight text-[var(--fg)]">
-        Submitted!
-      </h3>
-      <p className="text-[var(--muted)] text-sm text-center max-w-sm mb-4">
-        Your CR request is under review.
-      </p>
-
-      <div className="flex flex-wrap items-center justify-center gap-2 mb-6">
-        {department && (
-          <span className="bg-[var(--sub)] text-[var(--muted)] text-xs font-mono font-semibold px-3 py-1 rounded-[8px] border border-[var(--border)] uppercase tracking-wider">
-            {department}
-          </span>
-        )}
-        {batch && (
-          <span className="bg-[var(--sub)] text-[var(--muted)] text-xs font-mono font-semibold px-3 py-1 rounded-[8px] border border-[var(--border)] uppercase tracking-wider">
-            Batch {batch}
-          </span>
-        )}
-        <span className="bg-[var(--sub)] text-[var(--fg)] text-xs font-mono font-semibold px-3 py-1 rounded-[8px] border border-[var(--border)] uppercase tracking-widest">
-          Section {section}
-        </span>
-      </div>
-
-      <div className="w-full bg-[var(--sub)]/60 rounded-[16px] p-5 mb-4 border border-[var(--border)]">
-        <h4 className="text-[11px] font-mono font-bold text-[var(--muted)] uppercase tracking-wider mb-5 text-center">
-          Verification Timeline
-        </h4>
-
-        <div className="relative space-y-6">
-          <div className="absolute left-[13px] top-3 bottom-4 w-[2px] bg-[var(--border)]" />
-
-          <div className="relative pl-11">
-            <div className="absolute left-0 top-0.5 w-7 h-7 bg-[var(--card)] border border-[var(--border)] rounded-full flex items-center justify-center">
-              <Check className="w-4 h-4 text-[var(--fg)]" />
-            </div>
-            <h5 className="text-sm font-semibold text-[var(--fg)]">
-              Request Received
-            </h5>
-            <p className="text-xs text-[var(--muted)] mt-0.5">
-              Sent to the admin team.
-            </p>
-          </div>
-
-          <div className="relative pl-11">
-            <div className="absolute left-0 top-0.5 w-7 h-7 bg-[var(--card)] border border-[var(--border)] rounded-full flex items-center justify-center">
-              <Clock className="w-3.5 h-3.5 text-[var(--muted)]" />
-            </div>
-            <h5 className="text-sm font-semibold text-[var(--fg)]">
-              In Review
-            </h5>
-            <p className="text-xs text-[var(--muted)] mt-0.5">
-              Verifying details with the database.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      {(fastTrackLinks.length > 0 || communityLinks.length === 0) && (
-        <div className="w-full bg-[var(--sub)]/60 rounded-[16px] p-5 mb-6 border border-[var(--border)]">
-          <div className="flex justify-center items-center gap-2 mb-2">
-            <Sparkles className="w-4 h-4 text-[var(--fg)]" />
-            <h4 className="text-sm font-display font-bold text-[var(--fg)]">
-              Fast-Track Approval
-            </h4>
-          </div>
-          <p className="text-xs text-[var(--muted)] text-center mb-4 leading-relaxed">
-            Share your details in our community group to get verified instantly:
-          </p>
-
-          <div className="flex flex-wrap justify-center gap-2.5">
-            {fastTrackLinks.length > 0 ? (
-              fastTrackLinks.map((link) => (
-                <motion.a
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  key={link.id}
-                  href={link.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex-1 min-w-[140px] bg-[var(--card)] hover:bg-[var(--card-hover)] border border-[var(--border)] text-[var(--fg)] py-2.5 px-3 rounded-[10px] flex items-center justify-center gap-2 text-xs font-semibold transition-colors"
-                >
-                  {getPlatformIcon(link.platform)}
-                  {link.label}
-                </motion.a>
-              ))
-            ) : (
-              <p className="text-xs text-[var(--muted)] py-1 italic">
-                No fast-track channels configured.
-              </p>
-            )}
-          </div>
-        </div>
-      )}
-
-      <motion.button
-        type="button"
-        whileHover={{ scale: 1.01 }}
-        whileTap={{ scale: 0.99 }}
-        onClick={onDone}
-        className="w-full bg-[var(--fg)] text-[var(--bg)] font-semibold py-3.5 rounded-[12px] transition-all shadow-xs cursor-pointer"
-      >
-        Done
-      </motion.button>
-    </div>
-  );
-}
-
-function FeatureItem({
-  icon,
-  iconBg,
-  title,
-  description,
-}: {
-  icon: React.ReactNode;
-  iconBg?: string;
-  title: string;
-  description: string;
-}) {
-  return (
-    <div className="bg-[var(--card)] rounded-[14px] p-4 flex gap-3.5 border border-[var(--border)] shadow-xs items-center hover:bg-[var(--sub)]/70 transition-colors">
-      <div
-        className={cn(
-          "w-10 h-10 rounded-[10px] flex items-center justify-center shrink-0 border",
-          iconBg || "border-[var(--border)] bg-[var(--sub)] text-[var(--fg)]"
-        )}
-      >
-        {icon}
-      </div>
-      <div>
-        <h3 className="font-semibold text-[var(--fg)] mb-0.5 text-sm">
-          {title}
-        </h3>
-        <p className="text-xs text-[var(--muted)] leading-relaxed">
-          {description}
-        </p>
-      </div>
     </div>
   );
 }
