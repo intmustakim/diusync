@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { auth, db } from "@/lib/firebase";
 import { onAuthStateChanged, signOut, type User } from "firebase/auth";
-import { ref, onValue, get } from "firebase/database";
+import { ref, onValue, get, update } from "firebase/database";
 import { AccountRestrictedModal } from "./AccountRestrictedModal";
 
 export function AccountRestrictionGuard() {
@@ -50,7 +50,7 @@ export function AccountRestrictionGuard() {
         return;
       }
 
-      // Check immediate ban status
+      // Check immediate ban status & register live presence in app_users
       try {
         const directBanSnap = await get(ref(db, `banned_users/${user.uid}`));
         if (
@@ -60,6 +60,31 @@ export function AccountRestrictionGuard() {
         ) {
           await handleBanTrigger(user.email);
           return;
+        }
+
+        const selfRef = ref(db, `app_users/${user.uid}`);
+        const selfSnap = await get(selfRef).catch(() => null);
+        const existingSelf = selfSnap?.exists() ? selfSnap.val() : null;
+        if (!existingSelf) {
+          await update(selfRef, {
+            uid: user.uid,
+            email: user.email || "",
+            displayName: user.displayName || "",
+            photoURL: user.photoURL || "",
+            role: "Other",
+            status: "active",
+            source: "auth",
+            creationTime: user.metadata?.creationTime || new Date().toISOString(),
+            lastSignInTime: new Date().toISOString(),
+          }).catch(() => {});
+        } else {
+          const patch: Record<string, any> = {
+            lastSignInTime: new Date().toISOString(),
+          };
+          if (user.email && !existingSelf.email) patch.email = user.email;
+          if (user.displayName && !existingSelf.displayName) patch.displayName = user.displayName;
+          if (user.photoURL && !existingSelf.photoURL) patch.photoURL = user.photoURL;
+          await update(selfRef, patch).catch(() => {});
         }
       } catch {}
 

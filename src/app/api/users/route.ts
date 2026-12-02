@@ -81,8 +81,10 @@ export async function GET(request: Request) {
 
     const crEmailMap = new Map<string, any>();
     for (const cr of crRequests) {
-      if (cr?.userEmail && cr?.status === "approved") {
-        crEmailMap.set(cr.userEmail.toLowerCase().trim(), cr);
+      const crEmail = (cr?.userEmail || cr?.email || "").toLowerCase().trim();
+      const isApproved = String(cr?.status || "").trim().toLowerCase() === "approved";
+      if (crEmail && isApproved) {
+        crEmailMap.set(crEmail, cr);
       }
     }
 
@@ -92,6 +94,15 @@ export async function GET(request: Request) {
       if (a?.email) adminEmailMap.set(a.email.toLowerCase().trim(), a);
       if (a?.id) adminUidSet.add(a.id);
     }
+
+    // Preserve existing restriction/revocation flags from RTDB app_users
+    let existingAppUsers: Record<string, any> = {};
+    try {
+      const appUsersSnap = await adminDb.ref("app_users").once("value");
+      if (appUsersSnap.exists()) {
+        existingAppUsers = appUsersSnap.val() || {};
+      }
+    } catch {}
 
     // 4. Fetch up to 1000 users from Firebase Auth
     let authUsers: any[] = [];
@@ -120,57 +131,76 @@ export async function GET(request: Request) {
     // First process Auth users
     for (const user of authUsers) {
       const email = (user.email || "").toLowerCase().trim();
+      const existing = existingAppUsers[user.uid] || {};
       const isAdmin = adminUidSet.has(user.uid) || adminEmailMap.has(email);
       const teacherInfo = email ? teacherEmailMap.get(email) : null;
       const crInfo = email ? crEmailMap.get(email) : null;
 
       let role: "Admin" | "Faculty" | "CR" | "Other" = "Other";
       if (isAdmin) role = "Admin";
-      else if (teacherInfo) role = "Faculty";
+      else if (teacherInfo && existing.status !== "revoked") role = "Faculty";
       else if (crInfo) role = "CR";
 
       usersMap[user.uid] = {
         uid: user.uid,
         email: user.email,
-        displayName: user.displayName || teacherInfo?.name || crInfo?.name || "",
-        photoURL: user.photoURL || "",
+        displayName:
+          (crInfo && (crInfo.userName || crInfo.name)) ||
+          teacherInfo?.name ||
+          user.displayName ||
+          existing.displayName ||
+          "",
+        photoURL:
+          (crInfo && (crInfo.userPhoto || crInfo.photoURL || crInfo.photo)) ||
+          user.photoURL ||
+          existing.photoURL ||
+          "",
         role,
-        department: teacherInfo?.department || crInfo?.department || "",
-        designation: teacherInfo?.designation || "",
-        initial: teacherInfo?.initial || "",
-        batch: crInfo?.batch || "",
-        section: crInfo?.section || "",
-        phone: teacherInfo?.number || crInfo?.phone || "",
+        department: teacherInfo?.department || crInfo?.department || existing.department || "",
+        designation: teacherInfo?.designation || existing.designation || "",
+        initial: teacherInfo?.initial || existing.initial || "",
+        batch: crInfo?.batch || existing.batch || "",
+        section: crInfo?.section || existing.section || "",
+        studentId: crInfo?.studentId || existing.studentId || "",
+        phone:
+          teacherInfo?.number ||
+          crInfo?.personalPhone ||
+          crInfo?.phone ||
+          existing.phone ||
+          "",
         lastSignInTime: user.lastSignInTime,
         creationTime: user.creationTime,
-        status: crInfo?.status || (isAdmin ? "admin" : "active"),
+        status:
+          existing.status === "revoked" && !crInfo
+            ? "revoked"
+            : crInfo?.status || (isAdmin ? "admin" : "active"),
+        banned: existing.banned || false,
         source: "auth",
       };
     }
 
-    // Only active faculty with Auth accounts are included in usersMap (from authUsers above)
-
-
-    // Add approved CRs who might not have logged in yet
+    // Add approved CRs who might not have logged in via Auth yet
     for (const cr of crRequests) {
-      if (cr?.status !== "approved") continue;
-      const email = (cr?.userEmail || "").toLowerCase().trim();
+      const isApproved = String(cr?.status || "").trim().toLowerCase() === "approved";
+      if (!isApproved) continue;
+      const email = (cr?.userEmail || cr?.email || "").toLowerCase().trim();
       if (!email) continue;
       const existsInMap = Object.values(usersMap).some(
         (u: any) => (u.email || "").toLowerCase().trim() === email
       );
       if (!existsInMap) {
-        const fakeUid = `cr_${cr.id || Math.random().toString(36).substring(2, 9)}`;
-        usersMap[fakeUid] = {
-          uid: fakeUid,
-          email: cr.userEmail || "",
-          displayName: cr.name || cr.studentName || "CR Student",
-          photoURL: "",
+        const crUid = cr.userId || `cr_${cr.id}`;
+        usersMap[crUid] = {
+          uid: crUid,
+          email: cr.userEmail || cr.email || "",
+          displayName: cr.userName || cr.name || cr.studentName || "CR Student",
+          photoURL: cr.userPhoto || cr.photoURL || cr.photo || "",
           role: "CR",
           department: cr.department || "",
           batch: cr.batch || "",
           section: cr.section || "",
-          phone: cr.phone || "",
+          studentId: cr.studentId || "",
+          phone: cr.personalPhone || cr.phone || "",
           status: "approved",
           source: "database",
         };
@@ -187,11 +217,14 @@ export async function GET(request: Request) {
     }
 
     const resultUsers = Object.values(usersMap);
-    return NextResponse.json({
-      users: resultUsers,
-      count: resultUsers.length,
-      savedToFirebase: true,
-    });
+    return NextResponse.json(
+      {
+        users: resultUsers,
+        count: resultUsers.length,
+        savedToFirebase: true,
+      },
+      { headers: { "Cache-Control": "no-store" } }
+    );
   } catch (error: any) {
     console.error("Error fetching users:", error);
     return NextResponse.json(

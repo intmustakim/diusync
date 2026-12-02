@@ -6,11 +6,12 @@ import {
   useAppUsers,
   useDepartments,
   useBannedUsers,
+  useDbValue,
   dbWrite,
   type AdminUserRecord,
   type AppUserRecord,
 } from "@/lib/db";
-import { auth, firebaseConfig } from "@/lib/firebase";
+import { auth, db, firebaseConfig } from "@/lib/firebase";
 import { getFriendlyErrorMessage } from "@/lib/friendly-errors";
 import { TABS } from "./tabs";
 import {
@@ -32,7 +33,8 @@ import StudentLookupModal from "./StudentLookupModal";
 import { Switch } from "@/components/ui/switch";
 import { toast } from "sonner";
 import { initializeApp, deleteApp } from "firebase/app";
-import { getAuth, createUserWithEmailAndPassword } from "firebase/auth";
+import { getAuth, createUserWithEmailAndPassword, onAuthStateChanged } from "firebase/auth";
+import { ref, remove } from "firebase/database";
 import "./users-panel.css";
 
 const DEPT_COLORS: Record<string, string> = {
@@ -103,8 +105,10 @@ export default function UsersPanel() {
   const { departments, loading: deptLoading } = useDepartments();
   const { users: rtdbUsers, loading: rtdbLoading } = useAppUsers();
   const { bannedUsers, loading: bannedLoading } = useBannedUsers();
+  const { data: liveCrData, loading: crLoading } = useDbValue<Record<string, any>>("crRequests");
+  const { data: liveTeachersData } = useDbValue<Record<string, any>>("teachers");
 
-  const [allUsers, setAllUsers] = useState<AppUserRecord[]>([]);
+  const [apiSyncedUsers, setApiSyncedUsers] = useState<AppUserRecord[]>([]);
   const [syncing, setSyncing] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [activeTab, setActiveTab] = useState<"admins" | "faculty" | "reps" | "others">("admins");
@@ -132,12 +136,18 @@ export default function UsersPanel() {
   }>({});
   const [editingCreatedAt, setEditingCreatedAt] = useState<number | undefined>(undefined);
 
-  // Sync users list from RTDB / app_users
+  // Automatically sync directory with Firebase Auth when panel mounts / auth is ready
   useEffect(() => {
-    if (rtdbUsers && rtdbUsers.length > 0) {
-      setAllUsers(rtdbUsers);
-    }
-  }, [rtdbUsers]);
+    let triggered = false;
+    const unsub = onAuthStateChanged(auth, (currentUser) => {
+      if (currentUser && !triggered) {
+        triggered = true;
+        void triggerSync(false);
+      }
+    });
+    return () => unsub();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // Copy UID helper
   const copyUid = async (uid: string) => {
@@ -159,22 +169,33 @@ export default function UsersPanel() {
     }
   };
 
-  // Sync directory from server
+  // Sync directory from server (authenticated with Firebase ID Token)
   const triggerSync = async (notify = true) => {
     try {
+      const currentUser = auth.currentUser;
+      if (!currentUser) {
+        if (notify) toast.error("Admin session not ready. Try again.");
+        return;
+      }
       setSyncing(true);
-      const res = await fetch("/api/users");
-      if (res.ok) {
-        const data = await res.json();
-        if (data && Array.isArray(data.users)) {
-          setAllUsers(data.users);
-          if (notify) toast.success("User directory synced");
-          return;
-        }
+      const token = await currentUser.getIdToken();
+      const res = await fetch(`/api/users?cb=${Date.now()}`, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+        cache: "no-store",
+      });
+      if (!res.ok) {
+        const errData = await res.json().catch(() => ({}));
+        throw new Error(errData?.error || `Sync failed (${res.status})`);
+      }
+      const data = await res.json();
+      if (data && Array.isArray(data.users)) {
+        setApiSyncedUsers(data.users);
       }
       if (notify) toast.success("User directory synced");
-    } catch {
-      if (notify) toast.error("Sync failed. Try again.");
+    } catch (err: any) {
+      if (notify) toast.error(err?.message || "Sync failed. Try again.");
     } finally {
       setSyncing(false);
     }
@@ -424,14 +445,162 @@ export default function UsersPanel() {
     }
   };
 
-  const handleRevokeUser = async (uid: string) => {
-    try {
-      await dbWrite.saveAppUser(uid, {
-        role: "Other",
-        status: "revoked",
-        updatedAt: Date.now(),
+  // Real-time merged directory across RTDB app_users, crRequests, teachers, and admins
+  const allUsers = useMemo(() => {
+    const baseList = rtdbUsers.length > 0 ? rtdbUsers : apiSyncedUsers;
+
+    const adminUidSet = new Set(admins.map((a) => a.id));
+    const adminEmailSet = new Set(
+      admins.map((a) => (a.email || "").toLowerCase().trim()).filter(Boolean)
+    );
+
+    const teacherByEmail = new Map<string, any>();
+    if (liveTeachersData) {
+      Object.entries(liveTeachersData).forEach(([id, t]) => {
+        const em = (t?.email || "").toLowerCase().trim();
+        if (em) teacherByEmail.set(em, { ...t, id });
       });
-      setAllUsers((prev) =>
+    }
+
+    const approvedCrs: Array<{ crKey: string; cr: any; email: string }> = [];
+    const approvedCrByEmail = new Map<string, { crKey: string; cr: any }>();
+    const approvedCrByUid = new Map<string, { crKey: string; cr: any }>();
+    if (liveCrData) {
+      Object.entries(liveCrData).forEach(([crKey, cr]) => {
+        const isApproved =
+          String(cr?.status || "").trim().toLowerCase() === "approved";
+        if (!isApproved) return;
+        const email = (cr?.userEmail || cr?.email || "").toLowerCase().trim();
+        approvedCrs.push({ crKey, cr, email });
+        if (email) approvedCrByEmail.set(email, { crKey, cr });
+        if (cr?.userId) approvedCrByUid.set(cr.userId, { crKey, cr });
+      });
+    }
+
+    const mergedMap = new Map<
+      string,
+      AppUserRecord & { crRequestId?: string }
+    >();
+    const seenEmails = new Set<string>();
+
+    for (const raw of baseList) {
+      if (!raw?.uid) continue;
+      const email = (raw.email || "").toLowerCase().trim();
+      const isAdmin = adminUidSet.has(raw.uid) || (!!email && adminEmailSet.has(email));
+      const teacher = email ? teacherByEmail.get(email) : null;
+      const crEntry =
+        (email && approvedCrByEmail.get(email)) || approvedCrByUid.get(raw.uid);
+
+      let role: AppUserRecord["role"] = raw.role || "Other";
+      if (isAdmin) {
+        role = "Admin";
+      } else if (teacher && raw.status !== "revoked") {
+        role = "Faculty";
+      } else if (crEntry) {
+        role = "CR";
+      } else if (raw.role === "CR" && !crLoading) {
+        role = "Other";
+      }
+
+      const cr = crEntry?.cr;
+      const record: AppUserRecord & { crRequestId?: string } = {
+        ...raw,
+        role,
+        displayName:
+          (cr && (cr.userName || cr.name)) ||
+          (teacher && raw.status !== "revoked" && teacher.name) ||
+          raw.displayName ||
+          "",
+        photoURL:
+          (cr && (cr.userPhoto || cr.photoURL || cr.photo)) ||
+          raw.photoURL ||
+          "",
+        department:
+          (cr && cr.department) ||
+          (teacher && raw.status !== "revoked" && teacher.department) ||
+          raw.department ||
+          "",
+        designation:
+          (teacher && raw.status !== "revoked" && teacher.designation) ||
+          raw.designation ||
+          "",
+        initial:
+          (teacher && raw.status !== "revoked" && teacher.initial) ||
+          raw.initial ||
+          "",
+        batch: (cr && cr.batch) || raw.batch || "",
+        section: (cr && cr.section) || raw.section || "",
+        studentId: (cr && cr.studentId) || raw.studentId || "",
+        phone:
+          (cr && (cr.personalPhone || cr.phone)) ||
+          (teacher && raw.status !== "revoked" && teacher.number) ||
+          raw.phone ||
+          "",
+        status: cr ? "approved" : raw.status,
+        crRequestId: crEntry?.crKey,
+      };
+
+      mergedMap.set(raw.uid, record);
+      if (email) seenEmails.add(email);
+    }
+
+    // Inject newly approved CRs from live crRequests in real time
+    for (const { crKey, cr, email } of approvedCrs) {
+      const uidMatch = cr?.userId && mergedMap.has(cr.userId);
+      const emailMatch = email && seenEmails.has(email);
+      if (uidMatch || emailMatch) continue;
+
+      const uid = cr?.userId || `cr_${crKey}`;
+      const isAdmin = adminUidSet.has(uid) || (!!email && adminEmailSet.has(email));
+      mergedMap.set(uid, {
+        uid,
+        email: cr?.userEmail || cr?.email || "",
+        displayName: cr?.userName || cr?.name || cr?.studentName || "Class Representative",
+        photoURL: cr?.userPhoto || cr?.photoURL || cr?.photo || "",
+        role: isAdmin ? "Admin" : "CR",
+        department: cr?.department || "",
+        batch: cr?.batch || "",
+        section: cr?.section || "",
+        studentId: cr?.studentId || "",
+        phone: cr?.personalPhone || cr?.phone || "",
+        status: "approved",
+        source: "database",
+        crRequestId: crKey,
+      });
+      if (email) seenEmails.add(email);
+    }
+
+    return Array.from(mergedMap.values());
+  }, [rtdbUsers, apiSyncedUsers, admins, liveTeachersData, liveCrData, crLoading]);
+
+  const handleRevokeUser = async (uid: string) => {
+    const userObj = allUsers.find((u) => u.uid === uid) as
+      | (AppUserRecord & { crRequestId?: string })
+      | undefined;
+    try {
+      // Remove any matching crRequests record so CR Manager, /cr-info, /profile, and /crs stay synced
+      if (userObj?.crRequestId) {
+        await remove(ref(db, `crRequests/${userObj.crRequestId}`));
+      } else if (liveCrData) {
+        const email = (userObj?.email || "").toLowerCase().trim();
+        for (const [crKey, cr] of Object.entries(liveCrData)) {
+          const crEmail = (cr?.userEmail || cr?.email || "").toLowerCase().trim();
+          if ((email && crEmail === email) || (cr?.userId && cr.userId === uid)) {
+            await remove(ref(db, `crRequests/${crKey}`));
+          }
+        }
+      }
+
+      if (uid.startsWith("cr_")) {
+        await remove(ref(db, `app_users/${uid}`)).catch(() => {});
+      } else {
+        await dbWrite.saveAppUser(uid, {
+          role: "Other",
+          status: "revoked",
+          updatedAt: Date.now(),
+        });
+      }
+      setApiSyncedUsers((prev) =>
         prev.map((u) => (u.uid === uid ? { ...u, role: "Other", status: "revoked" } : u))
       );
       setConfirmDeleteId(null);
@@ -473,7 +642,9 @@ export default function UsersPanel() {
   }, [allUsers, searchQuery]);
 
   const otherUsers = useMemo(() => {
-    const list = allUsers.filter((u) => u.role !== "Faculty" && u.role !== "CR");
+    const list = allUsers.filter(
+      (u) => u.role !== "Admin" && u.role !== "Faculty" && u.role !== "CR"
+    );
     const q = searchQuery.toLowerCase().trim();
     if (!q) return list;
     return list.filter((u) => {
@@ -519,7 +690,9 @@ export default function UsersPanel() {
       ? allUsers.filter((u) => u.role === "Faculty").length
       : activeTab === "reps"
       ? allUsers.filter((u) => u.role === "CR").length
-      : allUsers.filter((u) => u.role !== "Faculty" && u.role !== "CR").length;
+      : allUsers.filter(
+          (u) => u.role !== "Admin" && u.role !== "Faculty" && u.role !== "CR"
+        ).length;
 
   const currentCount =
     activeTab === "admins"
