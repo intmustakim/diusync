@@ -307,12 +307,6 @@ function EmptyRoomsContent() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isModalOpen]);
 
-  const isLoading = useMinLoadingTime(loading || versionLoading || classesLoading);
-
-  if (isLoading) {
-    return <PageLoader />;
-  }
-
   // Active status room lookup info
   const matchedStatusRoom = allRoomsList.find(
     (r) => r.toLowerCase() === searchRoom.trim().toLowerCase()
@@ -360,6 +354,12 @@ function EmptyRoomsContent() {
       filteredStatusRoomCount: matched.length,
     };
   }, [allRoomsList, searchRoom, statusGroupFilter]);
+
+  const isLoading = useMinLoadingTime(loading || versionLoading || classesLoading);
+
+  if (isLoading) {
+    return <PageLoader />;
+  }
 
   return (
     <div className="min-h-screen w-full flex flex-col bg-[var(--bg)] text-[var(--fg)]">

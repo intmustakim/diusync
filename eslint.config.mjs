@@ -20,6 +20,7 @@ const eslintConfig = defineConfig([
     "old_firebase_backup/**",
     "temp_downloads/**",
     "download_test*/**",
+    "public/**",
     "*.js"
   ]),
   {
