@@ -131,6 +131,7 @@ interface DraftState {
   phone: string;
   wa: string;
   same: boolean;
+  tg: string;
   social: string;
   deptId: string;
   batch: string;
@@ -145,6 +146,7 @@ const INITIAL_DRAFT: DraftState = {
   phone: "",
   wa: "",
   same: true,
+  tg: "",
   social: "",
   deptId: "",
   batch: "",
@@ -289,6 +291,7 @@ export default function CRSPage() {
                     sid: prev.sid || myReq.studentId || "",
                     phone: prev.phone || myReq.personalPhone || "",
                     wa: prev.wa || myReq.personalWhatsapp || "",
+                    tg: prev.tg || myReq.telegramNumber || "",
                     social: prev.social || myReq.facebookId || "",
                     deptId: prev.deptId || myReq.department || "",
                     batch: prev.batch || myReq.batch || "",
@@ -437,6 +440,7 @@ export default function CRSPage() {
     const em = draft.email.trim().toLowerCase();
     const ph = draft.phone.trim();
     const wa = draft.wa.trim();
+    const tg = draft.tg.trim();
     const so = draft.social.trim();
 
     const nextErr: Record<string, string> = {};
@@ -454,6 +458,9 @@ export default function CRSPage() {
     }
     if (!draft.same && !phoneOk(wa)) {
       nextErr.cxw = "Enter a valid WhatsApp number.";
+    }
+    if (tg && !phoneOk(tg) && !/^@[a-zA-Z0-9_]{5,}$/.test(tg)) {
+      nextErr.cxt = "Enter an 11-digit number (01...) or @username.";
     }
     if (
       so.indexOf(".") < 3 ||
@@ -477,6 +484,7 @@ export default function CRSPage() {
       email: em,
       phone: ph,
       wa,
+      tg,
       social: so,
     });
     return true;
@@ -545,6 +553,7 @@ export default function CRSPage() {
         studentId: draft.sid,
         personalPhone: draft.phone,
         personalWhatsapp: draft.same ? draft.phone : draft.wa,
+        telegramNumber: draft.tg.trim(),
         facebookId: draft.social,
         department: selectedDeptId,
         batch: draft.batch,
@@ -1091,6 +1100,28 @@ export default function CRSPage() {
                       </label>
 
                       <div className="cx-fg">
+                        <label htmlFor="cxt">
+                          Telegram number <span>(optional)</span>
+                        </label>
+                        <input
+                          className="cx-in"
+                          id="cxt"
+                          value={draft.tg}
+                          placeholder="01XXXXXXXXX or @username"
+                          autoComplete="off"
+                          onChange={(e) => {
+                            updateDraft({ tg: e.target.value });
+                            if (errors.cxt)
+                              setErrors((prev) => ({ ...prev, cxt: "" }));
+                          }}
+                          aria-invalid={errors.cxt ? "true" : undefined}
+                        />
+                        <p className="cx-er" id="e-cxt" hidden={!errors.cxt}>
+                          {errors.cxt}
+                        </p>
+                      </div>
+
+                      <div className="cx-fg">
                         <label htmlFor="cxl">
                           Facebook or social profile link <b>*</b>
                         </label>
@@ -1295,6 +1326,10 @@ export default function CRSPage() {
                         <div>
                           <small>WhatsApp</small>
                           <b>{draft.same ? draft.phone : draft.wa}</b>
+                        </div>
+                        <div>
+                          <small>Telegram</small>
+                          <b>{draft.tg.trim() || "—"}</b>
                         </div>
                         <div>
                           <small>Profile</small>
