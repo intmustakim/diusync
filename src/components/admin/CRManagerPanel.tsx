@@ -878,25 +878,29 @@ export function CRManagerPanel() {
 
             {isEditingCR ? (
               <form onSubmit={handleSaveEditCR}>
-                <div className="diu-modal-body space-y-3">
+                <div className="diu-modal-body space-y-3.5 overflow-x-hidden">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                      <label className="diu-f-lbl">Full Name *</label>
+                    <div className="min-w-0 space-y-1.5">
+                      <label className="block text-[11px] font-bold uppercase tracking-wider text-[var(--mut)]">
+                        Full Name *
+                      </label>
                       <input
                         type="text"
                         required
-                        className="diu-f-in"
+                        className="w-full min-w-0 h-10 rounded-xl border border-[var(--bd)] bg-[var(--sub)] px-3 text-xs font-medium text-[var(--fg)] outline-none focus:border-[var(--fg)] transition-colors"
                         value={editCRData.name}
                         onChange={(e) =>
                           setEditCRData((p) => ({ ...p, name: e.target.value }))
                         }
                       />
                     </div>
-                    <div>
-                      <label className="diu-f-lbl">Official Email</label>
+                    <div className="min-w-0 space-y-1.5">
+                      <label className="block text-[11px] font-bold uppercase tracking-wider text-[var(--mut)]">
+                        Official Email
+                      </label>
                       <input
                         type="email"
-                        className="diu-f-in font-mono text-xs"
+                        className="w-full min-w-0 h-10 rounded-xl border border-[var(--bd)] bg-[var(--sub)] px-3 text-xs font-mono text-[var(--fg)] outline-none focus:border-[var(--fg)] transition-colors"
                         value={editCRData.email}
                         onChange={(e) =>
                           setEditCRData((p) => ({ ...p, email: e.target.value }))
@@ -906,10 +910,12 @@ export function CRManagerPanel() {
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <div>
-                      <label className="diu-f-lbl">Department</label>
+                    <div className="min-w-0 space-y-1.5">
+                      <label className="block text-[11px] font-bold uppercase tracking-wider text-[var(--mut)]">
+                        Department
+                      </label>
                       <select
-                        className="diu-f-in"
+                        className="w-full min-w-0 h-10 rounded-xl border border-[var(--bd)] bg-[var(--sub)] px-3 text-xs font-semibold text-[var(--fg)] outline-none focus:border-[var(--fg)] transition-colors"
                         value={editCRData.department}
                         onChange={(e) =>
                           setEditCRData((p) => ({ ...p, department: e.target.value }))
@@ -923,11 +929,13 @@ export function CRManagerPanel() {
                         ))}
                       </select>
                     </div>
-                    <div>
-                      <label className="diu-f-lbl">Batch</label>
+                    <div className="min-w-0 space-y-1.5">
+                      <label className="block text-[11px] font-bold uppercase tracking-wider text-[var(--mut)]">
+                        Batch
+                      </label>
                       <input
                         type="text"
-                        className="diu-f-in font-mono"
+                        className="w-full min-w-0 h-10 rounded-xl border border-[var(--bd)] bg-[var(--sub)] px-3 text-xs font-mono text-[var(--fg)] outline-none focus:border-[var(--fg)] transition-colors"
                         placeholder="e.g. 48"
                         value={editCRData.batch}
                         onChange={(e) =>
@@ -935,11 +943,13 @@ export function CRManagerPanel() {
                         }
                       />
                     </div>
-                    <div>
-                      <label className="diu-f-lbl">Section</label>
+                    <div className="min-w-0 space-y-1.5">
+                      <label className="block text-[11px] font-bold uppercase tracking-wider text-[var(--mut)]">
+                        Section
+                      </label>
                       <input
                         type="text"
-                        className="diu-f-in font-mono uppercase"
+                        className="w-full min-w-0 h-10 rounded-xl border border-[var(--bd)] bg-[var(--sub)] px-3 text-xs font-mono uppercase text-[var(--fg)] outline-none focus:border-[var(--fg)] transition-colors"
                         placeholder="e.g. K"
                         value={editCRData.section}
                         onChange={(e) =>
@@ -950,22 +960,26 @@ export function CRManagerPanel() {
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                      <label className="diu-f-lbl">Student ID</label>
+                    <div className="min-w-0 space-y-1.5">
+                      <label className="block text-[11px] font-bold uppercase tracking-wider text-[var(--mut)]">
+                        Student ID
+                      </label>
                       <input
                         type="text"
-                        className="diu-f-in font-mono"
+                        className="w-full min-w-0 h-10 rounded-xl border border-[var(--bd)] bg-[var(--sub)] px-3 text-xs font-mono text-[var(--fg)] outline-none focus:border-[var(--fg)] transition-colors"
                         value={editCRData.studentId}
                         onChange={(e) =>
                           setEditCRData((p) => ({ ...p, studentId: e.target.value }))
                         }
                       />
                     </div>
-                    <div>
-                      <label className="diu-f-lbl">Phone Number</label>
+                    <div className="min-w-0 space-y-1.5">
+                      <label className="block text-[11px] font-bold uppercase tracking-wider text-[var(--mut)]">
+                        Phone Number
+                      </label>
                       <input
                         type="text"
-                        className="diu-f-in font-mono"
+                        className="w-full min-w-0 h-10 rounded-xl border border-[var(--bd)] bg-[var(--sub)] px-3 text-xs font-mono text-[var(--fg)] outline-none focus:border-[var(--fg)] transition-colors"
                         value={editCRData.phone}
                         onChange={(e) =>
                           setEditCRData((p) => ({ ...p, phone: e.target.value }))
@@ -975,22 +989,26 @@ export function CRManagerPanel() {
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <div>
-                      <label className="diu-f-lbl">WhatsApp</label>
+                    <div className="min-w-0 space-y-1.5">
+                      <label className="block text-[11px] font-bold uppercase tracking-wider text-[var(--mut)]">
+                        WhatsApp
+                      </label>
                       <input
                         type="text"
-                        className="diu-f-in font-mono"
+                        className="w-full min-w-0 h-10 rounded-xl border border-[var(--bd)] bg-[var(--sub)] px-3 text-xs font-mono text-[var(--fg)] outline-none focus:border-[var(--fg)] transition-colors"
                         value={editCRData.whatsapp}
                         onChange={(e) =>
                           setEditCRData((p) => ({ ...p, whatsapp: e.target.value }))
                         }
                       />
                     </div>
-                    <div>
-                      <label className="diu-f-lbl">Telegram</label>
+                    <div className="min-w-0 space-y-1.5">
+                      <label className="block text-[11px] font-bold uppercase tracking-wider text-[var(--mut)]">
+                        Telegram
+                      </label>
                       <input
                         type="text"
-                        className="diu-f-in font-mono"
+                        className="w-full min-w-0 h-10 rounded-xl border border-[var(--bd)] bg-[var(--sub)] px-3 text-xs font-mono text-[var(--fg)] outline-none focus:border-[var(--fg)] transition-colors"
                         value={editCRData.telegram}
                         onChange={(e) =>
                           setEditCRData((p) => ({ ...p, telegram: e.target.value }))
@@ -999,11 +1017,13 @@ export function CRManagerPanel() {
                     </div>
                   </div>
 
-                  <div>
-                    <label className="diu-f-lbl">Social / Facebook Profile</label>
+                  <div className="min-w-0 space-y-1.5">
+                    <label className="block text-[11px] font-bold uppercase tracking-wider text-[var(--mut)]">
+                      Social / Facebook Profile
+                    </label>
                     <input
                       type="text"
-                      className="diu-f-in"
+                      className="w-full min-w-0 h-10 rounded-xl border border-[var(--bd)] bg-[var(--sub)] px-3 text-xs text-[var(--fg)] outline-none focus:border-[var(--fg)] transition-colors"
                       value={editCRData.facebookId}
                       onChange={(e) =>
                         setEditCRData((p) => ({ ...p, facebookId: e.target.value }))
