@@ -141,6 +141,12 @@ export default function CRInfoPage() {
     return groups;
   }, [filteredCrs]);
 
+  useEffect(() => {
+    if (selectedCR && !crs.some((c) => c.id === selectedCR.id)) {
+      setSelectedCR(null);
+    }
+  }, [crs, selectedCR]);
+
   return (
     <div className="min-h-screen w-full flex flex-col items-center bg-[var(--bg)] text-[var(--fg)]">
       <main className="mx-auto w-full max-w-4xl flex-1 px-4 py-8 sm:py-12">

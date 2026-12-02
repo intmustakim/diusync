@@ -188,7 +188,11 @@ export default function AcademicHub() {
             if (snapshot.exists()) {
               const data = snapshot.val();
               const reqs = Object.values(data) as any[];
-              const myReq = reqs.find((r) => r.userEmail === user.email);
+              const myReq = reqs.find(
+                (r) =>
+                  (r?.userEmail || r?.email || "").toLowerCase() ===
+                  (user.email || "").toLowerCase()
+              );
               if (myReq) {
                 setCrStatus(myReq.status);
                 setCrData(myReq);

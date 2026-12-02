@@ -13,6 +13,7 @@ import {
   User,
 } from "firebase/auth";
 import { ref, push, serverTimestamp, onValue, get } from "firebase/database";
+import { toast } from "sonner";
 import { getFriendlyErrorMessage } from "@/lib/friendly-errors";
 import { SiteFooter } from "@/components/SiteFooter";
 import "./crs.css";
@@ -191,6 +192,8 @@ export default function CRSPage() {
   const [submitting, setSubmitting] = useState(false);
   const [existingRequest, setExistingRequest] = useState<any>(null);
   const [deniedEmail, setDeniedEmail] = useState("");
+  const [notCrPopupOpen, setNotCrPopupOpen] = useState(false);
+  const [notCrEmail, setNotCrEmail] = useState("");
   const [refCode, setRefCode] = useState("");
 
   const [draft, setDraft] = useState<DraftState>(INITIAL_DRAFT);
@@ -268,8 +271,8 @@ export default function CRSPage() {
               const entries = Object.entries(data) as [string, any][];
               const match = entries.find(
                 ([, r]) =>
-                  r?.userEmail?.toLowerCase() ===
-                  currentUser.email?.toLowerCase()
+                  (r?.userEmail || r?.email || "").toLowerCase() ===
+                  (currentUser.email || "").toLowerCase()
               );
               if (match) {
                 const [reqKey, myReq] = match;
@@ -370,26 +373,32 @@ export default function CRSPage() {
         const entries = Object.entries(snapshot.val()) as [string, any][];
         const match = entries.find(
           ([, r]) =>
-            r?.userEmail?.toLowerCase() === res.user.email?.toLowerCase()
+            (r?.userEmail || r?.email || "").toLowerCase() ===
+            (res.user.email || "").toLowerCase()
         );
         if (match) {
           const [reqKey, myReq] = match;
           setExistingRequest({ ...myReq, id: reqKey });
           if (myReq.status === "approved") {
-            showToast("Your CR access is already active!");
+            const firstName =
+              (myReq.userName || myReq.name || res.user.displayName || "CR")
+                .split(" ")[0];
+            toast.success(`Welcome back, ${firstName}!`);
+            showToast(`Welcome back, ${firstName}!`);
             return;
           } else if (myReq.status === "pending") {
             setRefCode(
               myReq.reference || `CR-${reqKey.slice(-6).toUpperCase()}`
             );
+            toast.info("Your CR application is currently under review.");
             setView("done");
             return;
           }
         }
       }
 
-      setView("f1");
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      setNotCrEmail(res.user.email || "");
+      setNotCrPopupOpen(true);
     } catch (error) {
       console.error("Login failed:", error);
       showToast(
@@ -588,11 +597,24 @@ export default function CRSPage() {
               <CrIcon name="bk9" />
               Back to home
             </Link>
-            <Link className="cx-l" href="/cr-info">
-              <CrIcon name="users" />
-              CR directory
-              <CrIcon name="arr" />
-            </Link>
+            <div className="cx-top-r">
+              {!diuUser && (
+                <button
+                  type="button"
+                  className="cx-l p"
+                  disabled={loading}
+                  onClick={handleLogin}
+                >
+                  <CrIcon name="sp9" />
+                  {loading ? "Signing in..." : "CR Login"}
+                </button>
+              )}
+              <Link className="cx-l" href="/cr-info">
+                <CrIcon name="users" />
+                CR directory
+                <CrIcon name="arr" />
+              </Link>
+            </div>
           </div>
 
           <div className="cx-lay">
@@ -696,8 +718,11 @@ export default function CRSPage() {
                   </div>
                   <h2>CR access active</h2>
                   <p>
-                    Your account ({existingRequest?.userEmail || diuUser?.email})
-                    is verified as an official Class Representative.
+                    Welcome back! Your account (
+                    {existingRequest?.userEmail ||
+                      existingRequest?.email ||
+                      diuUser?.email}
+                    ) is verified as an official Class Representative.
                   </p>
                   {(existingRequest?.department ||
                     existingRequest?.batch ||
@@ -807,10 +832,15 @@ export default function CRSPage() {
                       <button
                         type="button"
                         className="cx-go"
-                        onClick={handleContinueFromIntro}
+                        disabled={loading}
+                        onClick={diuUser ? handleContinueFromIntro : handleLogin}
                       >
                         <CrIcon name="sp9" />
-                        Continue CR application
+                        {diuUser
+                          ? "Continue CR application"
+                          : loading
+                            ? "Signing in..."
+                            : "Login with DIU email"}
                       </button>
                     </>
                   )}
@@ -1348,6 +1378,54 @@ export default function CRSPage() {
           </div>
         </div>
       </main>
+
+      {notCrPopupOpen && (
+        <div
+          className="cx-pop-sc"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="not-cr-title"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setNotCrPopupOpen(false);
+          }}
+        >
+          <div className="cx-pop">
+            <div className="icw">
+              <CrIcon name="wn9" />
+            </div>
+            <h3 id="not-cr-title">Opps!! You are not a CR</h3>
+            <p>
+              This account is not verified as a Class Representative yet. Please
+              verify your details to unlock CR features.
+            </p>
+            {notCrEmail && <span className="em">{notCrEmail}</span>}
+            <div className="cx-ro">
+              <button
+                type="button"
+                className="cx-go sec"
+                onClick={() => setNotCrPopupOpen(false)}
+              >
+                Close
+              </button>
+              <button
+                type="button"
+                className="cx-go"
+                onClick={() => {
+                  setNotCrPopupOpen(false);
+                  setView("f1");
+                  setTimeout(() => {
+                    document
+                      .getElementById("cd")
+                      ?.scrollIntoView({ behavior: "smooth", block: "start" });
+                  }, 60);
+                }}
+              >
+                Please verify
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       <div
         className={`cx-ts${toastOn ? " on" : ""}`}

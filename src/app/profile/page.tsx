@@ -101,13 +101,16 @@ export default function ProfilePage() {
                 ...val,
               }));
               const myReq = reqs.find(
-                (r) => r.userEmail && r.userEmail.toLowerCase() === currentUser.email?.toLowerCase()
+                (r) =>
+                  (r.userEmail || r.email || "").toLowerCase() ===
+                  (currentUser.email || "").toLowerCase()
               );
               if (myReq) {
                 setProfileData(myReq);
-                if (myReq.name) {
-                  setName(myReq.name);
-                  setEditName(myReq.name);
+                const resolvedCrName = myReq.userName || myReq.name;
+                if (resolvedCrName) {
+                  setName(resolvedCrName);
+                  setEditName(resolvedCrName);
                 }
                 if (myReq.department) {
                   const matched = DEPARTMENTS.find((d) =>
@@ -131,8 +134,16 @@ export default function ProfilePage() {
                 }
                 if (myReq.status === "approved") {
                   setRole("Class Representative");
+                } else {
+                  setRole("Student");
                 }
+              } else {
+                setProfileData(null);
+                setRole("Student");
               }
+            } else {
+              setProfileData(null);
+              setRole("Student");
             }
           },
           (err) => {

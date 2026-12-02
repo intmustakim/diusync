@@ -17,6 +17,10 @@ import {
   Mail,
   Phone,
   Layers,
+  Eye,
+  IdCard,
+  MessageCircle,
+  Calendar,
 } from "lucide-react";
 import { toast } from "sonner";
 import { db } from "@/lib/firebase";
@@ -31,6 +35,7 @@ export function CRManagerPanel() {
   const [requests, setRequests] = useState<any[]>([]);
   const [approvedCRs, setApprovedCRs] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
+  const [viewingCR, setViewingCR] = useState<any | null>(null);
 
   // Manual CR Modal state
   const [isAddingCR, setIsAddingCR] = useState(false);
@@ -52,10 +57,18 @@ export function CRManagerPanel() {
     const unsubscribe = onValue(requestsRef, (snapshot) => {
       if (snapshot.exists()) {
         const data = snapshot.val();
-        const reqList = Object.keys(data).map((key) => ({
-          id: key,
-          ...data[key],
-        }));
+        const reqList = Object.keys(data).map((key) => {
+          const item = data[key];
+          return {
+            id: key,
+            ...item,
+            displayName: item.userName || item.name || "Unknown CR",
+            displayEmail: item.userEmail || item.email || "",
+            displayPhone: item.personalPhone || item.phone || "",
+            displayWhatsapp: item.personalWhatsapp || item.whatsapp || "",
+            displayPhoto: item.photoURL || item.userPhoto || item.photo || "",
+          };
+        });
         setRequests(reqList.filter((req) => req.status === "pending"));
         setApprovedCRs(reqList.filter((req) => req.status === "approved"));
       } else {
@@ -66,14 +79,17 @@ export function CRManagerPanel() {
     });
 
     const settingsRef = ref(db, "crSettings");
-    onValue(settingsRef, (snapshot) => {
+    const unsubscribeSettings = onValue(settingsRef, (snapshot) => {
       if (snapshot.exists()) {
         setFastTrackLinks(snapshot.val().fastTrackLinks || []);
         setCommunityLinks(snapshot.val().communityLinks || []);
       }
     });
 
-    return () => unsubscribe();
+    return () => {
+      unsubscribe();
+      unsubscribeSettings();
+    };
   }, []);
 
   const handleSaveSettings = async () => {
@@ -137,6 +153,7 @@ export function CRManagerPanel() {
         approvedAt: serverTimestamp(),
       });
       toast.success(`Approved ${name} as Class Representative.`);
+      if (viewingCR?.id === id) setViewingCR(null);
     } catch {
       toast.error("Failed to approve request.");
     }
@@ -149,16 +166,17 @@ export function CRManagerPanel() {
         rejectedAt: serverTimestamp(),
       });
       toast.info(`Application for ${name} rejected.`);
+      if (viewingCR?.id === id) setViewingCR(null);
     } catch {
       toast.error("Failed to reject request.");
     }
   };
 
   const handleRevokeCR = async (id: string, name: string) => {
-    if (!confirm(`Revoke CR status for ${name}?`)) return;
     try {
       await remove(ref(db, `crRequests/${id}`));
-      toast.success(`CR status revoked for ${name}.`);
+      toast.success(`CR removed & revoked for ${name}.`);
+      if (viewingCR?.id === id) setViewingCR(null);
     } catch {
       toast.error("Failed to remove CR.");
     }
@@ -173,11 +191,16 @@ export function CRManagerPanel() {
 
     setAddingCR(true);
     try {
+      const cleanName = newCRName.trim();
+      const cleanEmail = newCREmail.trim().toLowerCase();
+      const cleanDept = newCRDept.trim().toLowerCase();
       const newRef = push(ref(db, "crRequests"));
       await set(newRef, {
-        name: newCRName.trim(),
-        email: newCREmail.trim().toLowerCase(),
-        department: newCRDept.toUpperCase(),
+        name: cleanName,
+        userName: cleanName,
+        email: cleanEmail,
+        userEmail: cleanEmail,
+        department: cleanDept,
         batch: newCRBatch.trim(),
         section: newCRSection.trim().toUpperCase() || "ALL",
         status: "approved",
@@ -314,17 +337,17 @@ export function CRManagerPanel() {
                     <div className="min-w-0">
                       <div className="diu-ver-title">
                         <span className="diu-rtn-dept-chip active" style={{ height: "24px", fontSize: "11px", padding: "0 8px" }}>
-                          {cr.department || "DEPT"}
+                          {(cr.department || "DEPT").toUpperCase()}
                         </span>
-                        <span className="text-[var(--fg)]">{cr.name}</span>
+                        <span className="text-[var(--fg)]">{cr.displayName}</span>
                         <span className="diu-doc-pl ok" style={{ height: "24px", fontSize: "11px" }}>
                           <CheckCircle2 className="h-3 w-3" /> Verified CR
                         </span>
                       </div>
 
                       <div className="diu-ver-meta">
-                        Email: <span className="font-mono text-[var(--fg)]">{cr.email}</span>
-                        {cr.phone ? ` · Phone: ${cr.phone}` : ""}
+                        Email: <span className="font-mono text-[var(--fg)]">{cr.displayEmail}</span>
+                        {cr.displayPhone ? ` · Phone: ${cr.displayPhone}` : ""}
                         {cr.studentId ? ` · ID: ${cr.studentId}` : ""}
                       </div>
 
@@ -341,7 +364,14 @@ export function CRManagerPanel() {
                     <div className="diu-ver-actions">
                       <button
                         type="button"
-                        onClick={() => handleRevokeCR(cr.id, cr.name)}
+                        onClick={() => setViewingCR(cr)}
+                        className="diu-bt sm"
+                      >
+                        <Eye className="h-3.5 w-3.5" /> View
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleRevokeCR(cr.id, cr.displayName)}
                         className="diu-bt cf sm"
                       >
                         <Trash2 className="h-3.5 w-3.5" /> Revoke CR
@@ -373,17 +403,17 @@ export function CRManagerPanel() {
                     <div className="min-w-0">
                       <div className="diu-ver-title">
                         <span className="diu-rtn-dept-chip active" style={{ height: "24px", fontSize: "11px", padding: "0 8px" }}>
-                          {req.department || "DEPT"}
+                          {(req.department || "DEPT").toUpperCase()}
                         </span>
-                        <span className="text-[var(--fg)]">{req.name}</span>
+                        <span className="text-[var(--fg)]">{req.displayName}</span>
                         <span className="diu-doc-pl wn" style={{ height: "24px", fontSize: "11px" }}>
                           <Clock className="h-3 w-3" /> Pending Review
                         </span>
                       </div>
 
                       <div className="diu-ver-meta">
-                        Email: <span className="font-mono text-[var(--fg)]">{req.email}</span>
-                        {req.phone ? ` · Phone: ${req.phone}` : ""}
+                        Email: <span className="font-mono text-[var(--fg)]">{req.displayEmail}</span>
+                        {req.displayPhone ? ` · Phone: ${req.displayPhone}` : ""}
                         {req.studentId ? ` · ID: ${req.studentId}` : ""}
                       </div>
 
@@ -396,14 +426,21 @@ export function CRManagerPanel() {
                     <div className="diu-ver-actions">
                       <button
                         type="button"
-                        onClick={() => handleApprove(req.id, req.name)}
+                        onClick={() => setViewingCR(req)}
+                        className="diu-bt sm"
+                      >
+                        <Eye className="h-3.5 w-3.5" /> View
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleApprove(req.id, req.displayName)}
                         className="diu-bt p sm"
                       >
                         <Check className="h-3.5 w-3.5" /> Approve CR
                       </button>
                       <button
                         type="button"
-                        onClick={() => handleReject(req.id, req.name)}
+                        onClick={() => handleReject(req.id, req.displayName)}
                         className="diu-bt cf sm"
                       >
                         <X className="h-3.5 w-3.5" /> Reject
@@ -690,6 +727,201 @@ export function CRManagerPanel() {
                 </button>
               </div>
             </form>
+          </div>
+        </div>
+      )}
+
+      {/* View & Verify CR Modal */}
+      {viewingCR && (
+        <div
+          className="diu-modal-scrim"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setViewingCR(null);
+          }}
+        >
+          <div className="diu-modal-box max-w-lg animate-in fade-in zoom-in-95 duration-150">
+            <div className="diu-modal-header">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <ShieldCheck className="h-5 w-5 text-blue-500 shrink-0" />
+                <h3 className="text-base font-bold text-[var(--fg)] truncate">
+                  CR Verification Details
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setViewingCR(null)}
+                className="diu-bt sm"
+                style={{ width: "32px", height: "32px", padding: 0 }}
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <div className="diu-modal-body space-y-4">
+              {/* Header Identity Card */}
+              <div className="flex items-center gap-3.5 p-3.5 rounded-2xl border border-[var(--bd)] bg-[var(--sub)]">
+                {viewingCR.displayPhoto ? (
+                  <img
+                    src={viewingCR.displayPhoto}
+                    alt={viewingCR.displayName}
+                    referrerPolicy="no-referrer"
+                    className="w-12 h-12 rounded-full object-cover border border-[var(--bd)] shrink-0"
+                  />
+                ) : (
+                  <div className="w-12 h-12 rounded-full bg-[var(--card)] border border-[var(--bd)] flex items-center justify-center font-bold text-base text-[var(--fg)] shrink-0">
+                    {(viewingCR.displayName || "C").charAt(0).toUpperCase()}
+                  </div>
+                )}
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="text-sm font-bold text-[var(--fg)] truncate">
+                      {viewingCR.displayName}
+                    </span>
+                    <span
+                      className={`diu-doc-pl ${viewingCR.status === "approved" ? "ok" : "wn"}`}
+                      style={{ height: "22px", fontSize: "10.5px" }}
+                    >
+                      {viewingCR.status === "approved"
+                        ? "Verified CR"
+                        : "Pending Review"}
+                    </span>
+                  </div>
+                  <p className="text-xs font-mono text-[var(--mut)] truncate mt-0.5">
+                    {viewingCR.displayEmail || "No email"}
+                  </p>
+                </div>
+              </div>
+
+              {/* Info Grid */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                <div className="rounded-xl border border-[var(--bd)] bg-[var(--sub)] p-3">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--mut)] flex items-center gap-1.5">
+                    <IdCard className="h-3.5 w-3.5" /> Student ID
+                  </span>
+                  <p className="font-mono font-semibold text-[var(--fg)] mt-1">
+                    {viewingCR.studentId || "—"}
+                  </p>
+                </div>
+
+                <div className="rounded-xl border border-[var(--bd)] bg-[var(--sub)] p-3">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--mut)] flex items-center gap-1.5">
+                    <Layers className="h-3.5 w-3.5" /> Dept / Batch / Section
+                  </span>
+                  <p className="font-semibold text-[var(--fg)] mt-1 uppercase">
+                    {viewingCR.department || "—"} &middot; Batch {viewingCR.batch || "—"} &middot; Sec {viewingCR.section || "—"}
+                  </p>
+                </div>
+
+                <div className="rounded-xl border border-[var(--bd)] bg-[var(--sub)] p-3">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--mut)] flex items-center gap-1.5">
+                    <Phone className="h-3.5 w-3.5" /> Phone
+                  </span>
+                  <p className="font-mono font-semibold text-[var(--fg)] mt-1">
+                    {viewingCR.displayPhone || "—"}
+                  </p>
+                </div>
+
+                <div className="rounded-xl border border-[var(--bd)] bg-[var(--sub)] p-3">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--mut)] flex items-center gap-1.5">
+                    <MessageCircle className="h-3.5 w-3.5" /> WhatsApp
+                  </span>
+                  <p className="font-mono font-semibold text-[var(--fg)] mt-1">
+                    {viewingCR.displayWhatsapp || "—"}
+                  </p>
+                </div>
+
+                <div className="rounded-xl border border-[var(--bd)] bg-[var(--sub)] p-3 sm:col-span-2">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--mut)] flex items-center gap-1.5">
+                    <Mail className="h-3.5 w-3.5" /> Official Email
+                  </span>
+                  <p className="font-mono font-semibold text-[var(--fg)] mt-1 break-all">
+                    {viewingCR.displayEmail || "—"}
+                  </p>
+                </div>
+
+                {viewingCR.facebookId && (
+                  <div className="rounded-xl border border-[var(--bd)] bg-[var(--sub)] p-3 sm:col-span-2">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--mut)] flex items-center gap-1.5">
+                      <ExternalLink className="h-3.5 w-3.5" /> Social Profile
+                    </span>
+                    <a
+                      href={
+                        viewingCR.facebookId.startsWith("http")
+                          ? viewingCR.facebookId
+                          : `https://${viewingCR.facebookId}`
+                      }
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-blue-500 hover:underline font-medium mt-1 inline-flex items-center gap-1 break-all"
+                    >
+                      {viewingCR.facebookId}
+                      <ExternalLink className="h-3 w-3 shrink-0" />
+                    </a>
+                  </div>
+                )}
+
+                {(viewingCR.reference || viewingCR.createdAt) && (
+                  <div className="rounded-xl border border-[var(--bd)] bg-[var(--sub)] p-3 sm:col-span-2 flex flex-wrap items-center justify-between gap-2">
+                    {viewingCR.reference && (
+                      <div>
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--mut)]">
+                          Reference
+                        </span>
+                        <p className="font-mono font-semibold text-[var(--fg)] mt-0.5">
+                          {viewingCR.reference}
+                        </p>
+                      </div>
+                    )}
+                    {viewingCR.createdAt && (
+                      <div>
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--mut)] flex items-center gap-1">
+                          <Calendar className="h-3 w-3" /> Submitted
+                        </span>
+                        <p className="font-medium text-[var(--fg)] mt-0.5">
+                          {new Date(viewingCR.createdAt).toLocaleString()}
+                        </p>
+                      </div>
+                    )}
+                  </div>
+                )}
+              </div>
+            </div>
+
+            <div className="diu-modal-footer flex-wrap">
+              <button
+                type="button"
+                onClick={() => setViewingCR(null)}
+                className="diu-bt sm"
+              >
+                Close
+              </button>
+              {viewingCR.status === "pending" ? (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => handleReject(viewingCR.id, viewingCR.displayName)}
+                    className="diu-bt cf sm"
+                  >
+                    <X className="h-3.5 w-3.5" /> Reject
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleApprove(viewingCR.id, viewingCR.displayName)}
+                    className="diu-bt p sm"
+                  >
+                    <Check className="h-3.5 w-3.5" /> Verify &amp; Approve
+                  </button>
+                </>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => handleRevokeCR(viewingCR.id, viewingCR.displayName)}
+                  className="diu-bt cf sm"
+                >
+                  <Trash2 className="h-3.5 w-3.5" /> Revoke CR
+                </button>
+              )}
+            </div>
           </div>
         </div>
       )}
