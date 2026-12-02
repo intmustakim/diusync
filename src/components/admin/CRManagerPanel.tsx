@@ -866,26 +866,14 @@ export function CRManagerPanel() {
                   {isEditingCR ? "Edit CR Information" : "CR Verification Details"}
                 </h3>
               </div>
-              <div className="flex items-center gap-1.5">
-                {!isEditingCR && (
-                  <button
-                    type="button"
-                    onClick={() => startEditCR(viewingCR)}
-                    className="diu-bt sm"
-                    style={{ height: "32px" }}
-                  >
-                    <Pencil className="h-3.5 w-3.5" /> Edit
-                  </button>
-                )}
-                <button
-                  type="button"
-                  onClick={() => setViewingCR(null)}
-                  className="diu-bt sm"
-                  style={{ width: "32px", height: "32px", padding: 0 }}
-                >
-                  <X className="h-4 w-4" />
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={() => setViewingCR(null)}
+                className="diu-bt sm"
+                style={{ width: "32px", height: "32px", padding: 0 }}
+              >
+                <X className="h-4 w-4" />
+              </button>
             </div>
 
             {isEditingCR ? (
@@ -1186,6 +1174,13 @@ export function CRManagerPanel() {
             </div>
 
             <div className="diu-modal-footer flex-wrap">
+              <button
+                type="button"
+                onClick={() => startEditCR(viewingCR)}
+                className="diu-bt sm"
+              >
+                <Pencil className="h-3.5 w-3.5" /> Edit
+              </button>
               <button
                 type="button"
                 onClick={() => setViewingCR(null)}
