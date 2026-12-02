@@ -20,8 +20,10 @@ import {
   useDbValue,
   useSiteConfig,
   useTeachers,
+  useCourseMappings,
+  useAllCourseMappings,
 } from "@/lib/db";
-import { classesForTeacher, collectTeachers, teacherKey } from "@/lib/teachers";
+import { classesForTeacher, collectTeachers, enrichTeacherClasses, teacherKey } from "@/lib/teachers";
 import type { RoutineVersionMeta, Teacher } from "@/lib/types";
 import { usePersonalization } from "@/hooks/use-personalization";
 
@@ -131,9 +133,15 @@ export default function FacultyProfilePage({
     });
   }, [dbTeacher]);
 
+  const deptCourseKey = (deptParam || dbTeacher?.department || summaryTeacher?.department || "")
+    .trim()
+    .toLowerCase();
+  const { mappings: deptMappings } = useCourseMappings(deptCourseKey || undefined);
+  const { mappings: allMappings } = useAllCourseMappings();
+
   const classes = useMemo(
-    () => [...rawClasses, ...counselingClasses],
-    [rawClasses, counselingClasses]
+    () => enrichTeacherClasses([...rawClasses, ...counselingClasses], deptMappings, allMappings),
+    [rawClasses, counselingClasses, deptMappings, allMappings]
   );
 
   const initials = summaryTeacher?.initials ?? dbTeacher?.initial ?? initialsParam.toUpperCase();

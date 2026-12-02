@@ -97,7 +97,9 @@ export function WeeklyGrid({ classes, isTeacherView = false }: WeeklyGridProps) 
                             {code}
                             {isLab && <span className="rt-lab">LAB</span>}
                           </b>
-                          {entry.courseName && <p>{entry.courseName}</p>}
+                          {entry.courseName && (
+                            <p title={entry.courseName}>{entry.courseName}</p>
+                          )}
                           <div className="f">
                             <span>{subInfo}</span>
                             <span title={entry.room || entry.rawRoom || undefined}>

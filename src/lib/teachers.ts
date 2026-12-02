@@ -1,4 +1,5 @@
 import type { ClassEntry } from "./types";
+import courseCatalog from "./course-catalog.json";
 
 export interface TeacherSummary {
   /** Short initials used on the routine, e.g. "SD". */
@@ -125,4 +126,46 @@ export function matchTeachers(
     .filter((item) => item.score >= 0)
     .sort((a, b) => a.score - b.score || a.teacher.initials.localeCompare(b.teacher.initials));
   return scored.slice(0, limit).map((item) => item.teacher);
+}
+
+function buildCompactCourseMap(source: Record<string, string>): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const [k, v] of Object.entries(source)) {
+    if (!v) continue;
+    out[k.replace(/\s+/g, "").toUpperCase()] = v;
+  }
+  return out;
+}
+
+const COMPACT_CATALOG = buildCompactCourseMap(courseCatalog as Record<string, string>);
+
+/** Hydrates missing courseName on teacher routine entries from RTDB mappings and the static catalog. */
+export function enrichTeacherClasses<T extends { courseCode?: string | null; courseName?: string | null }>(
+  classes: T[],
+  deptMappings: Record<string, string> = {},
+  allMappings: Record<string, string> = {},
+): T[] {
+  const compactDept = buildCompactCourseMap(deptMappings);
+  const compactAll = buildCompactCourseMap(allMappings);
+
+  return classes.map((entry) => {
+    const rawCode = (entry.courseCode || "").trim();
+    const compactCode = rawCode.replace(/\s+/g, "").toUpperCase();
+    const baseCode = rawCode.replace(/\s*\([^)]*\)\s*$/, "").replace(/\s+/g, "").toUpperCase();
+
+    const mapped =
+      deptMappings[rawCode] ||
+      compactDept[compactCode] ||
+      compactDept[baseCode] ||
+      allMappings[rawCode] ||
+      compactAll[compactCode] ||
+      compactAll[baseCode] ||
+      (courseCatalog as Record<string, string>)[rawCode] ||
+      COMPACT_CATALOG[compactCode] ||
+      COMPACT_CATALOG[baseCode];
+
+    const resolvedName = mapped || entry.courseName || (entry as any).courseTitle || null;
+    if (resolvedName === entry.courseName) return entry;
+    return { ...entry, courseName: resolvedName };
+  });
 }

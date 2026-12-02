@@ -379,10 +379,15 @@
 }
 
 .rt-cl p {
-  font-size: 12px;
+  font-size: 11.5px;
   line-height: 1.3;
   color: var(--mut);
-  margin: 0;
+  margin: 2px 0 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-word;
 }
 
 .rt-cl .f {
