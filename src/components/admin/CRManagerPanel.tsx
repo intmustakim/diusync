@@ -29,6 +29,27 @@ import { useDepartments, useActiveVersionId, useDirectory } from "@/lib/db";
 import { DEFAULT_DEPARTMENT } from "@/lib/departments";
 import "./admin-dashboard.css";
 
+function resolveCR(cr: any) {
+  if (!cr) {
+    return {
+      name: "Unknown CR",
+      email: "",
+      phone: "",
+      whatsapp: "",
+      telegram: "",
+      photo: "",
+    };
+  }
+  return {
+    name: cr.displayName || cr.userName || cr.name || "Unknown CR",
+    email: cr.displayEmail || cr.userEmail || cr.email || "",
+    phone: cr.displayPhone || cr.personalPhone || cr.phone || "",
+    whatsapp: cr.displayWhatsapp || cr.personalWhatsapp || cr.whatsapp || "",
+    telegram: cr.telegramNumber || cr.telegram || "",
+    photo: cr.displayPhoto || cr.userPhoto || cr.photoURL || cr.photo || "",
+  };
+}
+
 export function CRManagerPanel() {
   const { departments } = useDepartments();
   const [activeTab, setActiveTab] = useState<"crs" | "requests" | "settings">("crs");
@@ -331,7 +352,9 @@ export function CRManagerPanel() {
             </div>
           ) : (
             <div className="diu-ver-list">
-              {approvedCRs.map((cr) => (
+              {approvedCRs.map((cr) => {
+                const info = resolveCR(cr);
+                return (
                 <div key={cr.id} className="diu-ver-item">
                   <div className="diu-ver-top">
                     <div className="min-w-0">
@@ -339,15 +362,15 @@ export function CRManagerPanel() {
                         <span className="diu-rtn-dept-chip active" style={{ height: "24px", fontSize: "11px", padding: "0 8px" }}>
                           {(cr.department || "DEPT").toUpperCase()}
                         </span>
-                        <span className="text-[var(--fg)]">{cr.displayName}</span>
+                        <span className="text-[var(--fg)]">{info.name}</span>
                         <span className="diu-doc-pl ok" style={{ height: "24px", fontSize: "11px" }}>
                           <CheckCircle2 className="h-3 w-3" /> Verified CR
                         </span>
                       </div>
 
                       <div className="diu-ver-meta">
-                        Email: <span className="font-mono text-[var(--fg)]">{cr.displayEmail}</span>
-                        {cr.displayPhone ? ` · Phone: ${cr.displayPhone}` : ""}
+                        Email: <span className="font-mono text-[var(--fg)]">{info.email || "—"}</span>
+                        {info.phone ? ` · Phone: ${info.phone}` : ""}
                         {cr.studentId ? ` · ID: ${cr.studentId}` : ""}
                       </div>
 
@@ -371,7 +394,7 @@ export function CRManagerPanel() {
                       </button>
                       <button
                         type="button"
-                        onClick={() => handleRevokeCR(cr.id, cr.displayName)}
+                        onClick={() => handleRevokeCR(cr.id, info.name)}
                         className="diu-bt cf sm"
                       >
                         <Trash2 className="h-3.5 w-3.5" /> Revoke CR
@@ -379,7 +402,8 @@ export function CRManagerPanel() {
                     </div>
                   </div>
                 </div>
-              ))}
+                );
+              })}
             </div>
           )
         ) : activeTab === "requests" ? (
@@ -397,7 +421,9 @@ export function CRManagerPanel() {
             </div>
           ) : (
             <div className="diu-ver-list">
-              {requests.map((req) => (
+              {requests.map((req) => {
+                const info = resolveCR(req);
+                return (
                 <div key={req.id} className="diu-ver-item">
                   <div className="diu-ver-top">
                     <div className="min-w-0">
@@ -405,15 +431,15 @@ export function CRManagerPanel() {
                         <span className="diu-rtn-dept-chip active" style={{ height: "24px", fontSize: "11px", padding: "0 8px" }}>
                           {(req.department || "DEPT").toUpperCase()}
                         </span>
-                        <span className="text-[var(--fg)]">{req.displayName}</span>
+                        <span className="text-[var(--fg)]">{info.name}</span>
                         <span className="diu-doc-pl wn" style={{ height: "24px", fontSize: "11px" }}>
                           <Clock className="h-3 w-3" /> Pending Review
                         </span>
                       </div>
 
                       <div className="diu-ver-meta">
-                        Email: <span className="font-mono text-[var(--fg)]">{req.displayEmail}</span>
-                        {req.displayPhone ? ` · Phone: ${req.displayPhone}` : ""}
+                        Email: <span className="font-mono text-[var(--fg)]">{info.email || "—"}</span>
+                        {info.phone ? ` · Phone: ${info.phone}` : ""}
                         {req.studentId ? ` · ID: ${req.studentId}` : ""}
                       </div>
 
@@ -433,14 +459,14 @@ export function CRManagerPanel() {
                       </button>
                       <button
                         type="button"
-                        onClick={() => handleApprove(req.id, req.displayName)}
+                        onClick={() => handleApprove(req.id, info.name)}
                         className="diu-bt p sm"
                       >
                         <Check className="h-3.5 w-3.5" /> Approve CR
                       </button>
                       <button
                         type="button"
-                        onClick={() => handleReject(req.id, req.displayName)}
+                        onClick={() => handleReject(req.id, info.name)}
                         className="diu-bt cf sm"
                       >
                         <X className="h-3.5 w-3.5" /> Reject
@@ -448,7 +474,8 @@ export function CRManagerPanel() {
                     </div>
                   </div>
                 </div>
-              ))}
+                );
+              })}
             </div>
           )
         ) : (
@@ -732,7 +759,9 @@ export function CRManagerPanel() {
       )}
 
       {/* View & Verify CR Modal */}
-      {viewingCR && (
+      {viewingCR && (() => {
+        const vInfo = resolveCR(viewingCR);
+        return (
         <div
           className="diu-modal-scrim"
           onClick={(e) => {
@@ -760,22 +789,22 @@ export function CRManagerPanel() {
             <div className="diu-modal-body space-y-4">
               {/* Header Identity Card */}
               <div className="flex items-center gap-3.5 p-3.5 rounded-2xl border border-[var(--bd)] bg-[var(--sub)]">
-                {viewingCR.displayPhoto ? (
+                {vInfo.photo ? (
                   <img
-                    src={viewingCR.displayPhoto}
-                    alt={viewingCR.displayName}
+                    src={vInfo.photo}
+                    alt={vInfo.name}
                     referrerPolicy="no-referrer"
                     className="w-12 h-12 rounded-full object-cover border border-[var(--bd)] shrink-0"
                   />
                 ) : (
                   <div className="w-12 h-12 rounded-full bg-[var(--card)] border border-[var(--bd)] flex items-center justify-center font-bold text-base text-[var(--fg)] shrink-0">
-                    {(viewingCR.displayName || "C").charAt(0).toUpperCase()}
+                    {vInfo.name.charAt(0).toUpperCase()}
                   </div>
                 )}
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="text-sm font-bold text-[var(--fg)] truncate">
-                      {viewingCR.displayName}
+                      {vInfo.name}
                     </span>
                     <span
                       className={`diu-doc-pl ${viewingCR.status === "approved" ? "ok" : "wn"}`}
@@ -787,7 +816,7 @@ export function CRManagerPanel() {
                     </span>
                   </div>
                   <p className="text-xs font-mono text-[var(--mut)] truncate mt-0.5">
-                    {viewingCR.displayEmail || "No email"}
+                    {vInfo.email || "No email"}
                   </p>
                 </div>
               </div>
@@ -817,7 +846,7 @@ export function CRManagerPanel() {
                     <Phone className="h-3.5 w-3.5" /> Phone
                   </span>
                   <p className="font-mono font-semibold text-[var(--fg)] mt-1">
-                    {viewingCR.displayPhone || "—"}
+                    {vInfo.phone || "—"}
                   </p>
                 </div>
 
@@ -826,7 +855,7 @@ export function CRManagerPanel() {
                     <MessageCircle className="h-3.5 w-3.5" /> WhatsApp
                   </span>
                   <p className="font-mono font-semibold text-[var(--fg)] mt-1">
-                    {viewingCR.displayWhatsapp || "—"}
+                    {vInfo.whatsapp || "—"}
                   </p>
                 </div>
 
@@ -835,9 +864,20 @@ export function CRManagerPanel() {
                     <Mail className="h-3.5 w-3.5" /> Official Email
                   </span>
                   <p className="font-mono font-semibold text-[var(--fg)] mt-1 break-all">
-                    {viewingCR.displayEmail || "—"}
+                    {vInfo.email || "—"}
                   </p>
                 </div>
+
+                {vInfo.telegram && (
+                  <div className="rounded-xl border border-[var(--bd)] bg-[var(--sub)] p-3 sm:col-span-2">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-[var(--mut)] flex items-center gap-1.5">
+                      <MessageCircle className="h-3.5 w-3.5" /> Telegram
+                    </span>
+                    <p className="font-mono font-semibold text-[var(--fg)] mt-1 break-all">
+                      {vInfo.telegram}
+                    </p>
+                  </div>
+                )}
 
                 {viewingCR.facebookId && (
                   <div className="rounded-xl border border-[var(--bd)] bg-[var(--sub)] p-3 sm:col-span-2">
@@ -899,14 +939,14 @@ export function CRManagerPanel() {
                 <>
                   <button
                     type="button"
-                    onClick={() => handleReject(viewingCR.id, viewingCR.displayName)}
+                    onClick={() => handleReject(viewingCR.id, vInfo.name)}
                     className="diu-bt cf sm"
                   >
                     <X className="h-3.5 w-3.5" /> Reject
                   </button>
                   <button
                     type="button"
-                    onClick={() => handleApprove(viewingCR.id, viewingCR.displayName)}
+                    onClick={() => handleApprove(viewingCR.id, vInfo.name)}
                     className="diu-bt p sm"
                   >
                     <Check className="h-3.5 w-3.5" /> Verify &amp; Approve
@@ -915,7 +955,7 @@ export function CRManagerPanel() {
               ) : (
                 <button
                   type="button"
-                  onClick={() => handleRevokeCR(viewingCR.id, viewingCR.displayName)}
+                  onClick={() => handleRevokeCR(viewingCR.id, vInfo.name)}
                   className="diu-bt cf sm"
                 >
                   <Trash2 className="h-3.5 w-3.5" /> Revoke CR
@@ -924,7 +964,8 @@ export function CRManagerPanel() {
             </div>
           </div>
         </div>
-      )}
+        );
+      })()}
     </div>
   );
 }
