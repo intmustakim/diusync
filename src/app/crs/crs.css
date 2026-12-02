@@ -98,10 +98,57 @@
   max-width: 40ch;
 }
 
+.crs-page .cx-h-cta {
+  margin-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.crs-page .cx-hero-login {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 48px;
+  padding: 0 22px;
+  border-radius: 16px;
+  background: var(--pri);
+  color: var(--onpri);
+  border: 1px solid var(--pri);
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: -0.015em;
+  box-shadow: 0 12px 30px -12px color-mix(in srgb, var(--pri) 50%, transparent);
+  transition: transform 0.16s, opacity 0.16s;
+  cursor: pointer;
+}
+
+.crs-page .cx-hero-login:hover:not(:disabled) {
+  transform: translateY(-1px);
+  opacity: 0.92;
+}
+
+.crs-page .cx-hero-login:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.crs-page .cx-hero-login .i {
+  width: 17px;
+  height: 17px;
+}
+
+.crs-page .cx-h-hint {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--mut);
+}
+
 .crs-page .cx-fe {
   display: grid;
   gap: 10px;
-  margin-top: 28px;
+  margin-top: 24px;
 }
 
 .crs-page .cx-f {

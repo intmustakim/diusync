@@ -607,17 +607,6 @@ export default function CRSPage() {
               Back to home
             </Link>
             <div className="cx-top-r">
-              {!diuUser && (
-                <button
-                  type="button"
-                  className="cx-l p"
-                  disabled={loading}
-                  onClick={handleLogin}
-                >
-                  <CrIcon name="sp9" />
-                  {loading ? "Signing in..." : "CR Login"}
-                </button>
-              )}
               <Link className="cx-l" href="/cr-info">
                 <CrIcon name="users" />
                 CR directory
@@ -639,6 +628,24 @@ export default function CRSPage() {
                 Unlock powerful section management and announcement tools for
                 your batch.
               </p>
+
+              {!diuUser && (
+                <div className="cx-h-cta">
+                  <button
+                    type="button"
+                    className="cx-hero-login"
+                    disabled={loading}
+                    onClick={handleLogin}
+                  >
+                    <CrIcon name="sp9" />
+                    <span>{loading ? "Signing in..." : "CR Login"}</span>
+                    <CrIcon name="arr" />
+                  </button>
+                  <span className="cx-h-hint">
+                    Already verified? Sign in directly
+                  </span>
+                </div>
+              )}
 
               <div className="cx-fe">
                 <div
