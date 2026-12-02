@@ -53,6 +53,22 @@ function getRoomGroup(room: string): string {
   return "Other";
 }
 
+function formatBatchSection(cls: any): string {
+  if (!cls) return "N/A";
+  const batch = (cls.batch || "").toString().trim();
+  const secRaw = (cls.section || "").toString().trim();
+  const labSec = (cls.labSection || "").toString().trim();
+  const fullSec =
+    secRaw && labSec && !secRaw.includes(labSec)
+      ? `${secRaw} (${labSec})`
+      : secRaw || labSec;
+
+  if (batch && fullSec) return `Batch ${batch} · Sec ${fullSec}`;
+  if (batch) return `Batch ${batch}`;
+  if (fullSec) return `Sec ${fullSec}`;
+  return "N/A";
+}
+
 function EmptyRoomsContent() {
   const searchParams = useSearchParams();
 
@@ -604,7 +620,7 @@ function EmptyRoomsContent() {
                               </div>
                               <small>
                                 {item.isOccupied
-                                  ? `${cls?.courseCode || "Class"} · Batch ${cls?.batch || cls?.section || "All"}`
+                                  ? `${cls?.courseCode || "Class"} · ${formatBatchSection(cls)}`
                                   : freeText}
                               </small>
                             </button>
@@ -724,7 +740,7 @@ function EmptyRoomsContent() {
                                   </div>
                                   <small>
                                     {isBusy
-                                      ? `${currentClass.courseCode || "Class"} now · Tap for schedule`
+                                      ? `${currentClass.courseCode || "Class"} · ${formatBatchSection(currentClass)}`
                                       : `${getFreeUntilText(room, todayIndex, currentSlotIndex)}`}
                                   </small>
                                 </button>
@@ -800,8 +816,8 @@ function EmptyRoomsContent() {
                                 <div>
                                   <b>{occupied.courseCode || "Class"}</b>
                                   <p>
-                                    Batch {occupied.batch || occupied.section || "N/A"} · Faculty{" "}
-                                    {occupied.teacherInitials || occupied.teacher || "TBA"}
+                                    {formatBatchSection(occupied)} · Faculty{" "}
+                                    {occupied.teacherInitials || occupied.facultyCode || occupied.teacher || "TBA"}
                                   </p>
                                 </div>
                               </div>
@@ -1011,8 +1027,8 @@ function EmptyRoomsContent() {
                           <div>
                             <b>{occupied.courseCode || "Class"}</b>
                             <p>
-                              Batch {occupied.batch || occupied.section || "N/A"} · Faculty{" "}
-                              {occupied.teacherInitials || occupied.teacher || "TBA"}
+                              {formatBatchSection(occupied)} · Faculty{" "}
+                              {occupied.teacherInitials || occupied.facultyCode || occupied.teacher || "TBA"}
                             </p>
                           </div>
                         </div>
