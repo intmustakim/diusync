@@ -2,6 +2,7 @@
 
 import { useMemo, useState, useEffect, Suspense, useCallback } from "react";
 import { useSearchParams } from "next/navigation";
+import { Search, X } from "lucide-react";
 import "./empty-rooms.css";
 
 import { SiteFooter } from "@/components/SiteFooter";
@@ -93,6 +94,7 @@ function EmptyRoomsContent() {
   // Room Status Tab State
   const [searchRoom, setSearchRoom] = useState<string>(initialRoomParam);
   const [activeStatusRoom, setActiveStatusRoom] = useState<string>(initialRoomParam);
+  const [statusGroupFilter, setStatusGroupFilter] = useState<string>("");
   const [statusDayIdx, setStatusDayIdx] = useState<number>(todayIndex);
 
   // Modal State
@@ -299,6 +301,49 @@ function EmptyRoomsContent() {
   const matchedStatusRoom = allRoomsList.find(
     (r) => r.toLowerCase() === searchRoom.trim().toLowerCase()
   );
+
+  // Live filtered rooms for Room Status interactive picker (replaces giant native datalist)
+  const { statusBuildingGroups, filteredStatusRoomsByGroup, filteredStatusRoomCount } = useMemo(() => {
+    const groupsCount: Record<string, number> = {};
+    allRoomsList.forEach((r) => {
+      const g = getRoomGroup(r);
+      groupsCount[g] = (groupsCount[g] || 0) + 1;
+    });
+
+    const q = searchRoom.trim().toLowerCase();
+    const qCompact = q.replace(/[^a-z0-9]/g, "");
+
+    const matched = allRoomsList.filter((r) => {
+      const g = getRoomGroup(r);
+      if (statusGroupFilter && g !== statusGroupFilter) return false;
+      if (!q) return true;
+      const rLower = r.toLowerCase();
+      const rCompact = rLower.replace(/[^a-z0-9]/g, "");
+      return rLower.includes(q) || (qCompact.length > 0 && rCompact.includes(qCompact));
+    });
+
+    const groupMap = new Map<string, string[]>();
+    matched.forEach((r) => {
+      const g = getRoomGroup(r);
+      if (!groupMap.has(g)) groupMap.set(g, []);
+      groupMap.get(g)!.push(r);
+    });
+
+    const grouped = Array.from(groupMap.keys())
+      .sort()
+      .map((g) => ({
+        groupName: g,
+        rooms: groupMap.get(g)!.sort((a, b) =>
+          a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" })
+        ),
+      }));
+
+    return {
+      statusBuildingGroups: groupsCount,
+      filteredStatusRoomsByGroup: grouped,
+      filteredStatusRoomCount: matched.length,
+    };
+  }, [allRoomsList, searchRoom, statusGroupFilter]);
 
   return (
     <div className="min-h-screen w-full flex flex-col bg-[var(--bg)] text-[var(--fg)]">
@@ -578,36 +623,118 @@ function EmptyRoomsContent() {
             <div id="ps">
               <div className="rm-pk">
                 <div className="rm-f">
-                  <label htmlFor="rq">Find a room</label>
-                  <input
-                    className="rm-in"
-                    id="rq"
-                    list="rl"
-                    placeholder="Type a room, e.g. KT-201"
-                    autoComplete="off"
-                    value={searchRoom}
-                    onChange={(e) => {
-                      setSearchRoom(e.target.value);
-                      const exact = allRoomsList.find(
-                        (r) => r.toLowerCase() === e.target.value.trim().toLowerCase()
-                      );
-                      if (exact) setActiveStatusRoom(exact);
-                    }}
-                  />
-                  <datalist id="rl">
-                    {allRoomsList.map((r) => (
-                      <option key={r} value={r} />
-                    ))}
-                  </datalist>
+                  <label htmlFor="rq">
+                    Find a room
+                    {!matchedStatusRoom && (
+                      <em>{filteredStatusRoomCount} {filteredStatusRoomCount === 1 ? "room" : "rooms"}</em>
+                    )}
+                  </label>
+                  <div className="rm-search-wrap">
+                    <Search className="rm-search-ico" aria-hidden="true" />
+                    <input
+                      className="rm-in rm-in-search"
+                      id="rq"
+                      placeholder="Search room number, e.g. KT-201, 409, Annex"
+                      autoComplete="off"
+                      value={searchRoom}
+                      onChange={(e) => {
+                        setSearchRoom(e.target.value);
+                        const exact = allRoomsList.find(
+                          (r) => r.toLowerCase() === e.target.value.trim().toLowerCase()
+                        );
+                        setActiveStatusRoom(exact || "");
+                      }}
+                    />
+                    {searchRoom && (
+                      <button
+                        type="button"
+                        className="rm-search-clr"
+                        aria-label="Clear room search"
+                        onClick={() => {
+                          setSearchRoom("");
+                          setActiveStatusRoom("");
+                        }}
+                      >
+                        <X className="h-4 w-4" />
+                      </button>
+                    )}
+                  </div>
                 </div>
+
+                {!matchedStatusRoom && (
+                  <div className="rm-ch" role="group" aria-label="Filter rooms by building" style={{ marginTop: "14px" }}>
+                    <button
+                      type="button"
+                      aria-pressed={!statusGroupFilter}
+                      onClick={() => setStatusGroupFilter("")}
+                    >
+                      All buildings <em>{allRoomsList.length}</em>
+                    </button>
+                    {Object.keys(statusBuildingGroups)
+                      .sort()
+                      .map((g) => (
+                        <button
+                          key={g}
+                          type="button"
+                          aria-pressed={statusGroupFilter === g}
+                          onClick={() => setStatusGroupFilter(g)}
+                        >
+                          {g} <em>{statusBuildingGroups[g]}</em>
+                        </button>
+                      ))}
+                  </div>
+                )}
               </div>
 
               <div id="rd">
                 {!matchedStatusRoom ? (
-                  <div className="rm-em">
-                    <b>Pick a room</b>
-                    Choose a room above to see its schedule for every day of the week.
-                  </div>
+                  filteredStatusRoomsByGroup.length === 0 ? (
+                    <div className="rm-em">
+                      <b>No matching rooms</b>
+                      Try another room number or switch building filter above.
+                    </div>
+                  ) : (
+                    <div>
+                      {filteredStatusRoomsByGroup.map((grp) => (
+                        <div key={grp.groupName}>
+                          <div className="rm-gh">
+                            <h3>{grp.groupName}</h3>
+                            <span>{grp.rooms.length} {grp.rooms.length === 1 ? "room" : "rooms"}</span>
+                            <i />
+                          </div>
+                          <div className="rm-gr">
+                            {grp.rooms.map((room) => {
+                              const currentClass = getRoomSlotClass(room, todayIndex, currentSlotIndex);
+                              const isBusy = !!currentClass;
+                              return (
+                                <button
+                                  key={room}
+                                  type="button"
+                                  className={`rm-c${isBusy ? " bz" : ""}`}
+                                  onClick={() => {
+                                    setSearchRoom(room);
+                                    setActiveStatusRoom(room);
+                                  }}
+                                >
+                                  <div className="rm-r">
+                                    <b>{room}</b>
+                                    <span className={`rm-p${isBusy ? " bz" : ""}`}>
+                                      {isBusy ? "In class" : "Free"}
+                                    </span>
+                                  </div>
+                                  <small>
+                                    {isBusy
+                                      ? `${currentClass.courseCode || "Class"} now · Tap for schedule`
+                                      : `${getFreeUntilText(room, todayIndex, currentSlotIndex)}`}
+                                  </small>
+                                </button>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )
                 ) : (
                   <div>
                     <div className="rm-hd">
@@ -616,10 +743,20 @@ function EmptyRoomsContent() {
                           <use href="#door" />
                         </svg>
                       </span>
-                      <div>
+                      <div className="min-w-0 flex-1">
                         <b>{matchedStatusRoom}</b>
                         <small>{getRoomGroup(matchedStatusRoom)}</small>
                       </div>
+                      <button
+                        type="button"
+                        className="rm-chg-btn"
+                        onClick={() => {
+                          setSearchRoom("");
+                          setActiveStatusRoom("");
+                        }}
+                      >
+                        All rooms
+                      </button>
                     </div>
 
                     {/* Day Picker */}
