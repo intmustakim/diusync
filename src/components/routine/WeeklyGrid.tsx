@@ -69,7 +69,7 @@ export function WeeklyGrid({ classes, isTeacherView = false }: WeeklyGridProps) 
                 }
 
                 return (
-                  <div key={day.name} className="flex h-full flex-col gap-1.5">
+                  <div key={day.name} className="flex h-full min-w-0 flex-col gap-1.5">
                     {cellEntries.map((entry, idx) => {
                       const color = getCourseColor(entry.courseCode || "");
                       const faculty =
