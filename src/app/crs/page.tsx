@@ -641,9 +641,6 @@ export default function CRSPage() {
                     <span>{loading ? "Signing in..." : "CR Login"}</span>
                     <CrIcon name="arr" />
                   </button>
-                  <span className="cx-h-hint">
-                    Already verified? Sign in directly
-                  </span>
                 </div>
               )}
 

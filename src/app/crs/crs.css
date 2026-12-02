@@ -100,24 +100,22 @@
 
 .crs-page .cx-h-cta {
   margin-top: 22px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
 }
 
 .crs-page .cx-hero-login {
+  width: 100%;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 10px;
-  height: 48px;
+  height: 52px;
   padding: 0 22px;
-  border-radius: 16px;
+  border-radius: 18px;
   background: var(--pri);
   color: var(--onpri);
   border: 1px solid var(--pri);
   font-weight: 700;
-  font-size: 15px;
+  font-size: 15.5px;
   letter-spacing: -0.015em;
   box-shadow: 0 12px 30px -12px color-mix(in srgb, var(--pri) 50%, transparent);
   transition: transform 0.16s, opacity 0.16s;
@@ -137,12 +135,6 @@
 .crs-page .cx-hero-login .i {
   width: 17px;
   height: 17px;
-}
-
-.crs-page .cx-h-hint {
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--mut);
 }
 
 .crs-page .cx-fe {
