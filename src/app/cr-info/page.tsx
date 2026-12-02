@@ -6,8 +6,8 @@ import { FaTelegramPlane, FaWhatsapp, FaFacebook } from "react-icons/fa";
 import Link from "next/link";
 import { db } from "@/lib/firebase";
 import { ref, onValue } from "firebase/database";
-import { useActiveVersionId, useDepartments, useDirectory, fetchDbRest } from "@/lib/db";
-import { DEFAULT_DEPARTMENT } from "@/lib/departments";
+import { useActiveVersionId, useDepartments, useDirectory } from "@/lib/db";
+import { firebaseConfig } from "@/lib/firebase";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Drawer, DrawerContent } from "@/components/ui/drawer";
 import { motion, AnimatePresence } from "framer-motion";
@@ -24,8 +24,8 @@ export default function CRInfoPage() {
   const [selectedCR, setSelectedCR] = useState<any>(null);
 
   const { departments } = useDepartments();
-  const [selectedDeptId, setSelectedDeptId] = useState(DEFAULT_DEPARTMENT.id);
-  const { versionId } = useActiveVersionId(selectedDeptId);
+  const [selectedDeptId, setSelectedDeptId] = useState("all");
+  const { versionId } = useActiveVersionId(selectedDeptId === "all" ? "" : selectedDeptId);
   const { directory } = useDirectory(versionId);
 
   useEffect(() => {
@@ -34,9 +34,16 @@ export default function CRInfoPage() {
     setLoading(true);
     setFetchError(null);
 
-    const tryRestFallback = async (reportError: boolean) => {
+    const fetchFreshRest = async (reportError: boolean) => {
       try {
-        const restVal = await fetchDbRest<Record<string, any>>("crRequests", 5000);
+        const baseUrl = (
+          firebaseConfig.databaseURL || "https://diusyncs-default-rtdb.firebaseio.com"
+        ).replace(/\/+$/, "");
+        const res = await fetch(`${baseUrl}/crRequests.json?cb=${Date.now()}`, {
+          cache: "no-store",
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const restVal = await res.json();
         if (!isActive || settledViaSdk) return;
         setRawRequests(restVal || {});
         setFetchError(null);
@@ -53,9 +60,9 @@ export default function CRInfoPage() {
 
     const fallbackTimer = setTimeout(() => {
       if (!settledViaSdk) {
-        void tryRestFallback(true);
+        void fetchFreshRest(true);
       }
-    }, 2800);
+    }, 1500);
 
     const requestsRef = ref(db, "crRequests");
     const unsubscribe = onValue(
@@ -72,7 +79,7 @@ export default function CRInfoPage() {
         if (!isActive) return;
         clearTimeout(fallbackTimer);
         console.warn("crRequests listener error, trying REST fallback:", err);
-        void tryRestFallback(true);
+        void fetchFreshRest(true);
       }
     );
 
@@ -83,50 +90,90 @@ export default function CRInfoPage() {
     };
   }, [reloadTick]);
 
-  const crs = useMemo(() => {
+  const allApprovedCrs = useMemo(() => {
     if (!rawRequests) return [];
+    return Object.keys(rawRequests)
+      .map((key) => {
+        const item = rawRequests[key] || {};
+        return {
+          id: key,
+          ...item,
+          name: item.userName || item.name || "Unknown CR",
+          email: item.userEmail || item.email || "",
+          phone: item.personalPhone || item.phone || "",
+          whatsapp: item.personalWhatsapp || item.whatsapp || "",
+          photo: item.photoURL || item.userPhoto || item.photo || "",
+        };
+      })
+      .filter((cr) => String(cr.status || "").trim().toLowerCase() === "approved");
+  }, [rawRequests]);
+
+  const crs = useMemo(() => {
+    if (selectedDeptId === "all") return allApprovedCrs;
     const targetDept = selectedDeptId.toLowerCase();
     const deptObj = departments.find((d) => d.id === selectedDeptId);
     const targetName = deptObj?.name?.toLowerCase();
     const targetShort = deptObj?.shortName?.toLowerCase();
 
-    return Object.keys(rawRequests)
-      .map((key) => ({
-        id: key,
-        ...rawRequests[key],
-        name: rawRequests[key].userName || rawRequests[key].name,
-        email: rawRequests[key].userEmail || rawRequests[key].email,
-        photo: rawRequests[key].photoURL || rawRequests[key].userPhoto || rawRequests[key].photo,
-      }))
-      .filter((cr) => {
-        if (cr.status !== "approved") return false;
-        const dept = cr.department?.trim().toLowerCase();
-        return (
-          dept === targetDept ||
-          (!!targetName && dept === targetName) ||
-          (!!targetShort && dept === targetShort)
-        );
-      });
-  }, [rawRequests, selectedDeptId, departments]);
+    return allApprovedCrs.filter((cr) => {
+      const dept = (cr.department || "").trim().toLowerCase();
+      if (!dept) return false;
+      return (
+        dept === targetDept ||
+        (!!targetName && (dept === targetName || dept.includes(targetName))) ||
+        (!!targetShort && (dept === targetShort || dept.includes(`(${targetShort})`)))
+      );
+    });
+  }, [allApprovedCrs, selectedDeptId, departments]);
 
   const batches = useMemo(() => {
-    return Object.keys(directory).sort((a, b) => parseInt(a) - parseInt(b));
-  }, [directory]);
+    const batchSet = new Set<string>(Object.keys(directory || {}));
+    crs.forEach((cr) => {
+      if (cr.batch) batchSet.add(String(cr.batch).trim());
+    });
+    return Array.from(batchSet).sort((a, b) => {
+      const na = parseInt(a, 10);
+      const nb = parseInt(b, 10);
+      if (!isNaN(na) && !isNaN(nb)) return na - nb;
+      return a.localeCompare(b);
+    });
+  }, [directory, crs]);
 
   const sections = useMemo(() => {
+    const s = new Set<string>();
     if (selectedBatch === "All") {
-      const s = new Set<string>();
-      Object.values(directory).forEach(secList => secList.forEach(sec => s.add(sec)));
-      return Array.from(s).sort();
+      Object.values(directory || {}).forEach((secList) =>
+        secList.forEach((sec) => s.add(sec))
+      );
+      crs.forEach((cr) => {
+        if (cr.section) s.add(String(cr.section).trim().toUpperCase());
+      });
+    } else {
+      (directory?.[selectedBatch] || []).forEach((sec) => s.add(sec));
+      crs.forEach((cr) => {
+        if (String(cr.batch || "").trim() === selectedBatch && cr.section) {
+          s.add(String(cr.section).trim().toUpperCase());
+        }
+      });
     }
-    return [...(directory[selectedBatch] || [])].sort();
-  }, [directory, selectedBatch]);
+    return Array.from(s).sort();
+  }, [directory, selectedBatch, crs]);
 
   const filteredCrs = useMemo(() => {
-    return crs.filter(cr => {
-      const matchesSearch = cr.name?.toLowerCase().includes(searchQuery.toLowerCase()) || false;
-      const matchesBatch = selectedBatch === "All" || cr.batch === selectedBatch;
-      const matchesSection = selectedSection === "All" || cr.section === selectedSection;
+    const q = searchQuery.trim().toLowerCase();
+    return crs.filter((cr) => {
+      const matchesSearch =
+        !q ||
+        cr.name?.toLowerCase().includes(q) ||
+        cr.batch?.toString().toLowerCase().includes(q) ||
+        cr.section?.toLowerCase().includes(q) ||
+        cr.department?.toLowerCase().includes(q) ||
+        cr.studentId?.toLowerCase().includes(q);
+      const matchesBatch =
+        selectedBatch === "All" || String(cr.batch || "").trim() === selectedBatch;
+      const matchesSection =
+        selectedSection === "All" ||
+        String(cr.section || "").trim().toUpperCase() === selectedSection.toUpperCase();
       return matchesSearch && matchesBatch && matchesSection;
     });
   }, [crs, searchQuery, selectedBatch, selectedSection]);
@@ -186,8 +233,15 @@ export default function CRInfoPage() {
               setSelectedBatch("All");
               setSelectedSection("All");
             }}
-            options={departments.map(d => ({ value: d.id, label: `${d.shortName || d.id} - ${d.name}` }))}
-            displayValue={(departments.find(d => d.id === selectedDeptId)?.name || selectedDeptId).toUpperCase()}
+            options={[
+              { value: "all", label: "All Departments" },
+              ...departments.map(d => ({ value: d.id, label: `${d.shortName || d.id} - ${d.name}` })),
+            ]}
+            displayValue={
+              selectedDeptId === "all"
+                ? "ALL DEPARTMENTS"
+                : (departments.find(d => d.id === selectedDeptId)?.name || selectedDeptId).toUpperCase()
+            }
           />
           <FilterSelect 
             label="Batch"
@@ -205,7 +259,6 @@ export default function CRInfoPage() {
             onValueChange={setSelectedSection}
             options={[{value: "All", label: "All Sections"}, ...sections.map(s => ({ value: s, label: `Section ${s}` }))]}
             displayValue={selectedSection === "All" ? "All Sections" : `Section ${selectedSection}`}
-            disabled={selectedBatch === "All"}
           />
         </div>
 
@@ -330,7 +383,12 @@ function CRCard({ cr, onClick }: any) {
           <h3 className="font-bold text-[var(--fg)] text-sm sm:text-base truncate">{displayName}</h3>
           <span className="w-1.5 h-1.5 rounded-full bg-[var(--ok)] shrink-0" title="Verified CR" />
         </div>
-        <div className="flex items-center gap-2 mt-1">
+        <div className="flex items-center gap-2 mt-1 flex-wrap">
+          {cr.department && (
+            <span className="text-[10px] font-mono font-bold uppercase bg-[var(--fld)] text-[var(--muted)] px-1.5 py-0.5 rounded-[6px] border border-[var(--fbd)]">
+              {cr.department}
+            </span>
+          )}
           <span className="text-xs font-mono font-semibold bg-[var(--fld)] text-[var(--fg)] px-2 py-0.5 rounded-[6px] border border-[var(--fbd)]">
             {cr.batch ? `${cr.batch}-${cr.section || 'Unknown'}` : 'N/A'}
           </span>

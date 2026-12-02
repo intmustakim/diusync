@@ -216,11 +216,18 @@ export default function ProfilePage() {
       try {
         await updateProfile(auth.currentUser, { displayName: n });
         if (profileData?.id) {
+          const normalizedDept = (
+            editDepartment.split(/[\s–-]+/)[0] || editDepartment
+          )
+            .trim()
+            .toLowerCase();
           await update(ref(db, `crRequests/${profileData.id}`), {
             name: n,
+            userName: n,
             batch: b,
             section: upperSection,
-            department: editDepartment.split(" ")[0],
+            department: normalizedDept,
+            updatedAt: Date.now(),
           });
         }
       } catch (e) {
@@ -261,6 +268,8 @@ export default function ProfilePage() {
         if (profileData?.id) {
           await update(ref(db, `crRequests/${profileData.id}`), {
             photoURL: publicUrl,
+            userPhoto: publicUrl,
+            updatedAt: Date.now(),
           });
         }
         setUser({ ...auth.currentUser, photoURL: publicUrl });

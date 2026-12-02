@@ -21,6 +21,8 @@ import {
   IdCard,
   MessageCircle,
   Calendar,
+  Pencil,
+  Save,
 } from "lucide-react";
 import { toast } from "sonner";
 import { db } from "@/lib/firebase";
@@ -57,6 +59,20 @@ export function CRManagerPanel() {
   const [approvedCRs, setApprovedCRs] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [viewingCR, setViewingCR] = useState<any | null>(null);
+  const [isEditingCR, setIsEditingCR] = useState(false);
+  const [savingEditCR, setSavingEditCR] = useState(false);
+  const [editCRData, setEditCRData] = useState({
+    name: "",
+    email: "",
+    studentId: "",
+    department: "",
+    batch: "",
+    section: "",
+    phone: "",
+    whatsapp: "",
+    telegram: "",
+    facebookId: "",
+  });
 
   // Manual CR Modal state
   const [isAddingCR, setIsAddingCR] = useState(false);
@@ -90,8 +106,16 @@ export function CRManagerPanel() {
             displayPhoto: item.photoURL || item.userPhoto || item.photo || "",
           };
         });
-        setRequests(reqList.filter((req) => req.status === "pending"));
-        setApprovedCRs(reqList.filter((req) => req.status === "approved"));
+        setRequests(
+          reqList.filter(
+            (req) => String(req.status || "").trim().toLowerCase() === "pending"
+          )
+        );
+        setApprovedCRs(
+          reqList.filter(
+            (req) => String(req.status || "").trim().toLowerCase() === "approved"
+          )
+        );
       } else {
         setRequests([]);
         setApprovedCRs([]);
@@ -200,6 +224,72 @@ export function CRManagerPanel() {
       if (viewingCR?.id === id) setViewingCR(null);
     } catch {
       toast.error("Failed to remove CR.");
+    }
+  };
+
+  useEffect(() => {
+    setIsEditingCR(false);
+  }, [viewingCR?.id]);
+
+  const startEditCR = (cr: any) => {
+    const info = resolveCR(cr);
+    setEditCRData({
+      name: info.name === "Unknown CR" ? "" : info.name,
+      email: info.email,
+      studentId: cr.studentId || "",
+      department: (cr.department || "").toLowerCase(),
+      batch: cr.batch || "",
+      section: cr.section || "",
+      phone: info.phone,
+      whatsapp: info.whatsapp,
+      telegram: info.telegram,
+      facebookId: cr.facebookId || "",
+    });
+    setIsEditingCR(true);
+  };
+
+  const handleSaveEditCR = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!viewingCR?.id) return;
+    const cleanName = editCRData.name.trim();
+    const cleanEmail = editCRData.email.trim();
+    if (!cleanName) {
+      toast.error("Representative name is required.");
+      return;
+    }
+
+    setSavingEditCR(true);
+    try {
+      const cleanPhone = editCRData.phone.trim();
+      const cleanWhatsapp = editCRData.whatsapp.trim();
+      const cleanDept = (editCRData.department || DEFAULT_DEPARTMENT.id)
+        .trim()
+        .toLowerCase();
+      const updates: Record<string, any> = {
+        name: cleanName,
+        userName: cleanName,
+        email: cleanEmail,
+        userEmail: cleanEmail,
+        studentId: editCRData.studentId.trim(),
+        department: cleanDept,
+        batch: editCRData.batch.trim(),
+        section: editCRData.section.trim().toUpperCase(),
+        phone: cleanPhone,
+        personalPhone: cleanPhone,
+        whatsapp: cleanWhatsapp,
+        personalWhatsapp: cleanWhatsapp,
+        telegramNumber: editCRData.telegram.trim(),
+        facebookId: editCRData.facebookId.trim(),
+        updatedAt: serverTimestamp(),
+      };
+      await update(ref(db, `crRequests/${viewingCR.id}`), updates);
+      setViewingCR((prev: any) => (prev ? { ...prev, ...updates } : null));
+      setIsEditingCR(false);
+      toast.success(`Updated CR details for ${cleanName}.`);
+    } catch {
+      toast.error("Failed to save CR changes.");
+    } finally {
+      setSavingEditCR(false);
     }
   };
 
@@ -773,19 +863,187 @@ export function CRManagerPanel() {
               <div className="flex items-center gap-2.5 min-w-0">
                 <ShieldCheck className="h-5 w-5 text-blue-500 shrink-0" />
                 <h3 className="text-base font-bold text-[var(--fg)] truncate">
-                  CR Verification Details
+                  {isEditingCR ? "Edit CR Information" : "CR Verification Details"}
                 </h3>
               </div>
-              <button
-                type="button"
-                onClick={() => setViewingCR(null)}
-                className="diu-bt sm"
-                style={{ width: "32px", height: "32px", padding: 0 }}
-              >
-                <X className="h-4 w-4" />
-              </button>
+              <div className="flex items-center gap-1.5">
+                {!isEditingCR && (
+                  <button
+                    type="button"
+                    onClick={() => startEditCR(viewingCR)}
+                    className="diu-bt sm"
+                    style={{ height: "32px" }}
+                  >
+                    <Pencil className="h-3.5 w-3.5" /> Edit
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setViewingCR(null)}
+                  className="diu-bt sm"
+                  style={{ width: "32px", height: "32px", padding: 0 }}
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
             </div>
 
+            {isEditingCR ? (
+              <form onSubmit={handleSaveEditCR}>
+                <div className="diu-modal-body space-y-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label className="diu-f-lbl">Full Name *</label>
+                      <input
+                        type="text"
+                        required
+                        className="diu-f-in"
+                        value={editCRData.name}
+                        onChange={(e) =>
+                          setEditCRData((p) => ({ ...p, name: e.target.value }))
+                        }
+                      />
+                    </div>
+                    <div>
+                      <label className="diu-f-lbl">Official Email</label>
+                      <input
+                        type="email"
+                        className="diu-f-in font-mono text-xs"
+                        value={editCRData.email}
+                        onChange={(e) =>
+                          setEditCRData((p) => ({ ...p, email: e.target.value }))
+                        }
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                      <label className="diu-f-lbl">Department</label>
+                      <select
+                        className="diu-f-in"
+                        value={editCRData.department}
+                        onChange={(e) =>
+                          setEditCRData((p) => ({ ...p, department: e.target.value }))
+                        }
+                      >
+                        <option value="">Select Dept</option>
+                        {departments.map((d) => (
+                          <option key={d.id} value={d.id.toLowerCase()}>
+                            {d.shortName || d.id.toUpperCase()}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                    <div>
+                      <label className="diu-f-lbl">Batch</label>
+                      <input
+                        type="text"
+                        className="diu-f-in font-mono"
+                        placeholder="e.g. 48"
+                        value={editCRData.batch}
+                        onChange={(e) =>
+                          setEditCRData((p) => ({ ...p, batch: e.target.value }))
+                        }
+                      />
+                    </div>
+                    <div>
+                      <label className="diu-f-lbl">Section</label>
+                      <input
+                        type="text"
+                        className="diu-f-in font-mono uppercase"
+                        placeholder="e.g. K"
+                        value={editCRData.section}
+                        onChange={(e) =>
+                          setEditCRData((p) => ({ ...p, section: e.target.value }))
+                        }
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label className="diu-f-lbl">Student ID</label>
+                      <input
+                        type="text"
+                        className="diu-f-in font-mono"
+                        value={editCRData.studentId}
+                        onChange={(e) =>
+                          setEditCRData((p) => ({ ...p, studentId: e.target.value }))
+                        }
+                      />
+                    </div>
+                    <div>
+                      <label className="diu-f-lbl">Phone Number</label>
+                      <input
+                        type="text"
+                        className="diu-f-in font-mono"
+                        value={editCRData.phone}
+                        onChange={(e) =>
+                          setEditCRData((p) => ({ ...p, phone: e.target.value }))
+                        }
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label className="diu-f-lbl">WhatsApp</label>
+                      <input
+                        type="text"
+                        className="diu-f-in font-mono"
+                        value={editCRData.whatsapp}
+                        onChange={(e) =>
+                          setEditCRData((p) => ({ ...p, whatsapp: e.target.value }))
+                        }
+                      />
+                    </div>
+                    <div>
+                      <label className="diu-f-lbl">Telegram</label>
+                      <input
+                        type="text"
+                        className="diu-f-in font-mono"
+                        value={editCRData.telegram}
+                        onChange={(e) =>
+                          setEditCRData((p) => ({ ...p, telegram: e.target.value }))
+                        }
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="diu-f-lbl">Social / Facebook Profile</label>
+                    <input
+                      type="text"
+                      className="diu-f-in"
+                      value={editCRData.facebookId}
+                      onChange={(e) =>
+                        setEditCRData((p) => ({ ...p, facebookId: e.target.value }))
+                      }
+                    />
+                  </div>
+                </div>
+
+                <div className="diu-modal-footer flex-wrap">
+                  <button
+                    type="button"
+                    onClick={() => setIsEditingCR(false)}
+                    className="diu-bt sm"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={savingEditCR}
+                    className="diu-bt p sm"
+                  >
+                    <Save className="h-3.5 w-3.5" />
+                    {savingEditCR ? "Saving..." : "Save & Sync"}
+                  </button>
+                </div>
+              </form>
+            ) : (
+              <>
             <div className="diu-modal-body space-y-4">
               {/* Header Identity Card */}
               <div className="flex items-center gap-3.5 p-3.5 rounded-2xl border border-[var(--bd)] bg-[var(--sub)]">
@@ -962,6 +1220,8 @@ export function CRManagerPanel() {
                 </button>
               )}
             </div>
+              </>
+            )}
           </div>
         </div>
         );
