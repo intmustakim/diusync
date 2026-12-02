@@ -9,7 +9,7 @@ import { ref, onValue } from "firebase/database";
 import { useActiveVersionId, useDepartments, useDirectory } from "@/lib/db";
 import { firebaseConfig } from "@/lib/firebase";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Drawer, DrawerContent } from "@/components/ui/drawer";
+import { Drawer, DrawerContent, DrawerTitle } from "@/components/ui/drawer";
 import { motion, AnimatePresence } from "framer-motion";
 import { SiteFooter } from "@/components/SiteFooter";
 
@@ -413,14 +413,29 @@ function CRDetailsDrawer({ cr, onClose }: { cr: any, onClose: () => void }) {
   if (!cr) return null;
 
   const displayName = cr.name || "Unknown CR";
+  const phoneVal = cr.phone || cr.personalPhone || "";
+  const whatsappVal = cr.whatsapp || cr.personalWhatsapp || "";
+  const telegramVal = cr.telegramNumber || cr.telegram || "";
+  const waDigits = whatsappVal.replace(/\D/g, "");
+  const waHref = waDigits
+    ? `https://wa.me/${waDigits.startsWith("01") && waDigits.length === 11 ? `88${waDigits}` : waDigits}`
+    : "";
+  const tgClean = telegramVal.trim();
+  const tgDigits = tgClean.replace(/\D/g, "");
+  const tgHref = tgClean
+    ? tgClean.startsWith("http")
+      ? tgClean
+      : tgDigits.length >= 10 && !tgClean.startsWith("@")
+        ? `https://t.me/+${tgDigits.startsWith("01") && tgDigits.length === 11 ? `88${tgDigits}` : tgDigits}`
+        : `https://t.me/${tgClean.replace(/^@/, "")}`
+    : "";
 
   return (
     <Drawer open={!!cr} onOpenChange={(open) => !open && onClose()}>
-      <DrawerContent className="bg-[var(--card)] border-[var(--border)] text-[var(--fg)] flex flex-col h-auto max-h-[90vh] outline-none max-w-lg mx-auto w-full rounded-t-[20px] pb-8 pt-0 px-0 shadow-2xl">
-        <div className="w-full h-full relative">
-          
-          <div className="pt-6 px-5 sm:px-7 flex flex-col items-center overflow-y-auto hide-scrollbar w-full max-h-[calc(90vh-3rem)] pb-10">
-            <div className="w-20 h-20 rounded-full border-2 border-[var(--border)] bg-[var(--fld)] overflow-hidden mb-3 flex items-center justify-center">
+      <DrawerContent className="bg-[var(--card)] border-[var(--border)] text-[var(--fg)] flex flex-col max-h-[88dvh] outline-none max-w-lg mx-auto w-full rounded-t-[20px] pt-0 px-0 shadow-2xl overflow-hidden">
+        <div className="flex-1 min-h-0 w-full overflow-y-auto overscroll-contain hide-scrollbar px-5 sm:px-7 pt-5 pb-8">
+          <div className="flex flex-col items-center w-full">
+            <div className="w-20 h-20 rounded-full border-2 border-[var(--border)] bg-[var(--fld)] overflow-hidden mb-3 flex items-center justify-center shrink-0">
               {cr.photo && !imgError ? (
                 <img 
                   src={cr.photo} 
@@ -436,56 +451,73 @@ function CRDetailsDrawer({ cr, onClose }: { cr: any, onClose: () => void }) {
               )}
             </div>
             
-            <h2 className="text-xl sm:text-2xl font-bold text-center text-[var(--fg)] tracking-tight font-['Bricolage_Grotesque',sans-serif]">{displayName}</h2>
-            <div className="flex items-center gap-2 mt-2 bg-[var(--fld)] px-3 py-1 rounded-[8px] border border-[var(--fbd)]">
-              <GraduationCap className="w-3.5 h-3.5 text-[var(--fg)]" />
-              <p className="text-[var(--fg)] text-xs font-semibold">CR of {cr.batch}-{cr.section}</p>
+            <DrawerTitle className="text-xl sm:text-2xl font-bold text-center text-[var(--fg)] tracking-tight leading-tight font-['Bricolage_Grotesque',sans-serif]">
+              {displayName}
+            </DrawerTitle>
+            <div className="flex items-center gap-2 mt-2 bg-[var(--fld)] px-3 py-1 rounded-[8px] border border-[var(--fbd)] shrink-0">
+              <GraduationCap className="w-3.5 h-3.5 text-[var(--fg)] shrink-0" />
+              <p className="text-[var(--fg)] text-xs font-semibold">
+                {cr.department ? `${String(cr.department).toUpperCase()} · ` : ""}
+                CR of {cr.batch}-{cr.section}
+              </p>
             </div>
 
-            <div className="grid grid-cols-2 gap-3 w-full mt-6 mb-6">
-              <a href={`tel:${cr.personalPhone || cr.phone}`} className="flex items-center justify-center gap-2 bg-[var(--fg)] text-[var(--bg)] py-2.5 rounded-[8px] font-semibold text-xs sm:text-sm hover:opacity-90 transition-opacity">
-                <Phone className="w-4 h-4" />
+            <div className="grid grid-cols-2 gap-3 w-full mt-5 mb-5 shrink-0">
+              <a
+                href={phoneVal ? `tel:${phoneVal}` : undefined}
+                aria-disabled={!phoneVal}
+                className={`flex items-center justify-center gap-2 bg-[var(--fg)] text-[var(--bg)] py-2.5 rounded-[8px] font-semibold text-xs sm:text-sm transition-opacity ${
+                  phoneVal ? "hover:opacity-90" : "opacity-45 pointer-events-none"
+                }`}
+              >
+                <Phone className="w-4 h-4 shrink-0" />
                 <span>Call CR</span>
               </a>
-              <a href={`mailto:${cr.email}`} className="flex items-center justify-center gap-2 bg-[var(--fld)] border border-[var(--fbd)] text-[var(--fg)] py-2.5 rounded-[8px] font-semibold text-xs sm:text-sm hover:border-[var(--fg)]/40 transition-colors">
-                <Mail className="w-4 h-4" />
+              <a
+                href={cr.email ? `mailto:${cr.email}` : undefined}
+                aria-disabled={!cr.email}
+                className={`flex items-center justify-center gap-2 bg-[var(--fld)] border border-[var(--fbd)] text-[var(--fg)] py-2.5 rounded-[8px] font-semibold text-xs sm:text-sm transition-colors ${
+                  cr.email ? "hover:border-[var(--fg)]/40" : "opacity-45 pointer-events-none"
+                }`}
+              >
+                <Mail className="w-4 h-4 shrink-0" />
                 <span>Email CR</span>
               </a>
             </div>
 
-            <div className="w-full grid grid-cols-1 sm:grid-cols-2 gap-3 pb-4">
+            <div className="w-full grid grid-cols-1 sm:grid-cols-2 gap-3 pb-2">
               {cr.studentId && (
                 <InfoCard icon={<IdCard className="w-4 h-4 text-[var(--fg)]" />} label="Student ID" value={cr.studentId} />
               )}
-              {cr.personalPhone && (
-                <InfoCard icon={<Phone className="w-4 h-4 text-[var(--fg)]" />} label="Phone" value={cr.personalPhone} />
+              {phoneVal && (
+                <InfoCard icon={<Phone className="w-4 h-4 text-[var(--fg)]" />} label="Phone" value={phoneVal} />
               )}
               {cr.email && (
-                <div className="sm:col-span-2">
+                <div className="sm:col-span-2 min-w-0">
                   <InfoCard icon={<Mail className="w-4 h-4 text-[var(--fg)]" />} label="Email" value={cr.email} />
                 </div>
               )}
               
-              {cr.personalWhatsapp && (
+              {whatsappVal && (
                 <SocialCard 
-                  href={`https://wa.me/${cr.personalWhatsapp}`} 
+                  href={waHref} 
                   icon={<FaWhatsapp className="w-4 h-4 text-[var(--fg)]" />} 
                   label="WhatsApp" 
-                  value={cr.personalWhatsapp} 
+                  value={whatsappVal} 
                 />
               )}
               
-              {cr.telegramNumber && (
+              {telegramVal && (
                 <SocialCard 
-                  href={`https://t.me/${cr.telegramNumber}`} 
+                  href={tgHref} 
                   icon={<FaTelegramPlane className="w-4 h-4 text-[var(--fg)]" />} 
                   label="Telegram" 
-                  value={cr.telegramNumber} 
+                  value={telegramVal} 
                 />
               )}
               
               {cr.facebookId && (
-                <div className="sm:col-span-2">
+                <div className="sm:col-span-2 min-w-0">
                   <SocialCard 
                     href={cr.facebookId.includes('http') ? cr.facebookId : `https://${cr.facebookId}`} 
                     icon={<FaFacebook className="w-4 h-4 text-[var(--fg)]" />} 
@@ -529,7 +561,7 @@ function SocialCard({ href, icon, label, value }: any) {
     </>
   );
 
-  const baseClasses = "bg-[var(--fld)] border border-[var(--fbd)] hover:border-[var(--fg)]/40 rounded-[12px] p-3.5 flex items-center gap-3 transition-colors cursor-pointer";
+  const baseClasses = "bg-[var(--fld)] border border-[var(--fbd)] hover:border-[var(--fg)]/40 rounded-[12px] p-3.5 flex items-center gap-3 transition-colors cursor-pointer w-full min-w-0";
 
   if (href) {
     return (
