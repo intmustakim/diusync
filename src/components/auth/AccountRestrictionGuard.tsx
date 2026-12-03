@@ -86,6 +86,27 @@ export function AccountRestrictionGuard() {
           if (user.photoURL && !existingSelf.photoURL) patch.photoURL = user.photoURL;
           await update(selfRef, patch).catch(() => {});
         }
+
+        // Sync Google profile photo into matching crRequests entry if missing
+        if (user.email && user.photoURL) {
+          const crSnap = await get(ref(db, "crRequests")).catch(() => null);
+          if (crSnap?.exists()) {
+            const targetEmail = user.email.trim().toLowerCase();
+            const entries = Object.entries(crSnap.val() || {}) as [string, any][];
+            for (const [reqKey, reqVal] of entries) {
+              const reqEmail = String(reqVal?.userEmail || reqVal?.email || "")
+                .trim()
+                .toLowerCase();
+              if (reqEmail === targetEmail && !reqVal?.userPhoto && !reqVal?.photoURL) {
+                await update(ref(db, `crRequests/${reqKey}`), {
+                  userPhoto: user.photoURL,
+                  photoURL: user.photoURL,
+                  ...(reqVal?.userId ? {} : { userId: user.uid }),
+                }).catch(() => {});
+              }
+            }
+          }
+        }
       } catch {}
 
       // 1. Real-time listener on banned_users/${user.uid}

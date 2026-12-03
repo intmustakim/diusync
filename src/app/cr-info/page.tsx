@@ -13,6 +13,29 @@ import { Drawer, DrawerContent, DrawerTitle } from "@/components/ui/drawer";
 import { motion, AnimatePresence } from "framer-motion";
 import { SiteFooter } from "@/components/SiteFooter";
 
+const AVATAR_COLORS = [
+  "#5C6BC0",
+  "#EF5350",
+  "#AB47BC",
+  "#42A5F5",
+  "#26A69A",
+  "#EC407A",
+  "#66BB6A",
+  "#FFA726",
+  "#78909C",
+  "#8D6E63",
+  "#29B6F6",
+];
+
+function getAvatarColor(seed: string): string {
+  if (!seed) return AVATAR_COLORS[0];
+  let hash = 0;
+  for (let i = 0; i < seed.length; i++) {
+    hash = seed.charCodeAt(i) + ((hash << 5) - hash);
+  }
+  return AVATAR_COLORS[Math.abs(hash) % AVATAR_COLORS.length];
+}
+
 export default function CRInfoPage() {
   const [rawRequests, setRawRequests] = useState<Record<string, any> | null>(null);
   const [loading, setLoading] = useState(true);
@@ -185,6 +208,17 @@ export default function CRInfoPage() {
       if (!groups[batch]) groups[batch] = [];
       groups[batch].push(cr);
     });
+    Object.keys(groups).forEach((batch) => {
+      groups[batch].sort((a, b) => {
+        const secCmp = String(a.section || "").localeCompare(
+          String(b.section || ""),
+          undefined,
+          { numeric: true, sensitivity: "base" }
+        );
+        if (secCmp !== 0) return secCmp;
+        return String(a.name || "").localeCompare(String(b.name || ""));
+      });
+    });
     return groups;
   }, [filteredCrs]);
 
@@ -295,7 +329,7 @@ export default function CRInfoPage() {
           </div>
         ) : (
           <div className="space-y-8">
-            {Object.keys(groupedCrs).sort((a, b) => parseInt(a) - parseInt(b)).map((batch, batchIdx) => (
+            {Object.keys(groupedCrs).sort((a, b) => parseInt(b) - parseInt(a)).map((batch, batchIdx) => (
               <div key={batch}>
                 <div className="flex items-center gap-3 mb-4">
                   <div className="w-7 h-7 rounded-[8px] bg-[var(--fld)] border border-[var(--fbd)] flex items-center justify-center">
@@ -356,14 +390,19 @@ function FilterSelect({ label, value, onValueChange, options, displayValue, disa
 function CRCard({ cr, onClick }: any) {
   const [imgError, setImgError] = useState(false);
   const displayName = cr.name || "Unknown CR";
+  const showPhoto = Boolean(cr.photo && !imgError);
+  const avatarBg = getAvatarColor(cr.email || displayName);
 
   return (
     <div 
       className="bg-[var(--card)] border border-[var(--border)] hover:border-[var(--fg)]/50 rounded-[18px] p-3.5 sm:p-4 flex items-center gap-3.5 cursor-pointer transition-all shadow-xs group"
       onClick={onClick}
     >
-      <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full border border-[var(--border)] bg-[var(--fld)] flex items-center justify-center font-bold text-sm shrink-0 overflow-hidden">
-        {cr.photo && !imgError ? (
+      <div
+        className="w-12 h-12 sm:w-14 sm:h-14 rounded-full border border-[var(--border)] flex items-center justify-center font-bold text-sm shrink-0 overflow-hidden"
+        style={!showPhoto ? { backgroundColor: avatarBg } : undefined}
+      >
+        {showPhoto ? (
           <img 
             src={cr.photo} 
             alt={displayName} 
@@ -372,7 +411,7 @@ function CRCard({ cr, onClick }: any) {
             className="w-full h-full object-cover" 
           />
         ) : (
-          <span className="text-[var(--fg)] font-bold text-base sm:text-lg select-none">
+          <span className="text-white font-bold text-base sm:text-lg select-none">
             {displayName.charAt(0).toUpperCase()}
           </span>
         )}
@@ -413,6 +452,8 @@ function CRDetailsDrawer({ cr, onClose }: { cr: any, onClose: () => void }) {
   if (!cr) return null;
 
   const displayName = cr.name || "Unknown CR";
+  const showPhoto = Boolean(cr.photo && !imgError);
+  const avatarBg = getAvatarColor(cr.email || displayName);
   const phoneVal = cr.phone || cr.personalPhone || "";
   const whatsappVal = cr.whatsapp || cr.personalWhatsapp || "";
   const telegramVal = cr.telegramNumber || cr.telegram || "";
@@ -435,8 +476,11 @@ function CRDetailsDrawer({ cr, onClose }: { cr: any, onClose: () => void }) {
       <DrawerContent className="bg-[var(--card)] border-[var(--border)] text-[var(--fg)] flex flex-col max-h-[88dvh] outline-none max-w-lg mx-auto w-full rounded-t-[20px] pt-0 px-0 shadow-2xl overflow-hidden">
         <div className="flex-1 min-h-0 w-full overflow-y-auto overscroll-contain hide-scrollbar px-5 sm:px-7 pt-5 pb-8">
           <div className="flex flex-col items-center w-full">
-            <div className="w-20 h-20 rounded-full border-2 border-[var(--border)] bg-[var(--fld)] overflow-hidden mb-3 flex items-center justify-center shrink-0">
-              {cr.photo && !imgError ? (
+            <div
+              className="w-20 h-20 rounded-full border-2 border-[var(--border)] overflow-hidden mb-3 flex items-center justify-center shrink-0"
+              style={!showPhoto ? { backgroundColor: avatarBg } : undefined}
+            >
+              {showPhoto ? (
                 <img 
                   src={cr.photo} 
                   alt={displayName} 
@@ -445,7 +489,7 @@ function CRDetailsDrawer({ cr, onClose }: { cr: any, onClose: () => void }) {
                   className="w-full h-full object-cover" 
                 />
               ) : (
-                <span className="text-[var(--fg)] font-bold text-2xl select-none">
+                <span className="text-white font-bold text-2xl select-none">
                   {displayName.charAt(0).toUpperCase()}
                 </span>
               )}
