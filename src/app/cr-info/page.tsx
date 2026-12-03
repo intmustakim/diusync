@@ -329,7 +329,14 @@ export default function CRInfoPage() {
           </div>
         ) : (
           <div className="space-y-8">
-            {Object.keys(groupedCrs).sort((a, b) => parseInt(b) - parseInt(a)).map((batch, batchIdx) => (
+            {Object.keys(groupedCrs)
+              .sort((a, b) => {
+                const na = parseInt(a, 10);
+                const nb = parseInt(b, 10);
+                if (!isNaN(na) && !isNaN(nb)) return na - nb;
+                return a.localeCompare(b);
+              })
+              .map((batch, batchIdx) => (
               <div key={batch}>
                 <div className="flex items-center gap-3 mb-4">
                   <div className="w-7 h-7 rounded-[8px] bg-[var(--fld)] border border-[var(--fbd)] flex items-center justify-center">
