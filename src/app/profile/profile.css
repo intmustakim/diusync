@@ -9,6 +9,18 @@
   width: 100%;
 }
 
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not(.light) .profile-page {
+    --sub: #21211f;
+  }
+}
+
+html.dark .profile-page,
+.dark .profile-page,
+:root[data-theme="dark"] .profile-page {
+  --sub: #21211f;
+}
+
 .profile-page svg.i {
   width: 18px;
   height: 18px;
