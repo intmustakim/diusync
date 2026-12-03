@@ -1,6 +1,6 @@
 /* ============================================================== */
 /* DIU Sync – Profile Dedicated Scoped Styles */
-/* Hubuhu replica of design-reference/profile.html */
+/* Exact 1:1 Replica of diu-sync-profile.html */
 /* ============================================================== */
 
 .profile-page {
@@ -39,10 +39,8 @@
   background: var(--card);
   font-weight: 500;
   white-space: nowrap;
-  font-size: 14.5px;
   color: var(--fg);
   cursor: pointer;
-  transition: border-color 0.15s;
 }
 
 .profile-page .btn:hover {
@@ -55,491 +53,579 @@
   color: var(--onpri);
 }
 
-.profile-page .btn.ic {
-  width: 40px;
-  padding: 0;
-}
-
-.profile-page .sub {
+/* Profile Header Bar */
+.profile-page .pf-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 28px 0 22px;
   border-bottom: 1px solid var(--bd);
 }
 
-.profile-page .sub .w {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  height: 64px;
-}
-
-.profile-page .bk {
-  width: 42px;
-  height: 42px;
+.profile-page .pf-bk {
+  width: 52px;
+  height: 52px;
   border: 1px solid var(--bd);
-  border-radius: 12px;
+  border-radius: 16px;
   background: var(--card);
   display: grid;
   place-items: center;
-  transition: border-color 0.15s;
   color: var(--fg);
+  cursor: pointer;
+  flex: none;
 }
 
-.profile-page .bk:hover {
-  border-color: var(--fg);
+.profile-page .pf-bk:hover {
+  background: var(--sub);
 }
 
-.profile-page .sub h1 {
-  font: 800 22px / 1 "Bricolage Grotesque", Geist, sans-serif;
-  letter-spacing: -0.035em;
+.profile-page .pf-top h1 {
+  font: 800 clamp(28px, 5vw, 40px) / 1 "Bricolage Grotesque", Geist, sans-serif;
+  letter-spacing: -0.05em;
   margin: 0;
 }
 
-.profile-page .pf {
+/* Main 2-Column Layout */
+.profile-page .pf-lay {
   display: grid;
   gap: 14px;
-  margin-top: 28px;
+  margin-top: 26px;
+  align-items: start;
+  grid-template-columns: minmax(0, 1fr);
 }
 
-.profile-page .id {
-  padding: 28px 22px;
+.profile-page .pf-card {
+  padding: 26px;
   border: 1px solid var(--bd);
-  border-radius: 24px;
+  border-radius: 32px;
   background: var(--card);
+}
+
+.profile-page .pf-me {
   text-align: center;
 }
 
-.profile-page .avw {
+/* Avatar */
+.profile-page .pf-avw {
   position: relative;
-  width: 116px;
-  height: 116px;
-  margin: 0 auto 18px;
+  width: 148px;
+  height: 148px;
+  margin: 0 auto;
 }
 
-.profile-page .av {
-  width: 100%;
-  height: 100%;
+.profile-page .pf-av {
+  width: 148px;
+  height: 148px;
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: var(--sub);
-  border: 1px solid var(--bd);
-  outline: 3px solid var(--card);
-  box-shadow: 0 0 0 4px var(--bd);
-  font: 800 40px "Bricolage Grotesque", Geist, sans-serif;
-  letter-spacing: -0.04em;
-  color: var(--fg);
+  color: #fff;
+  font: 800 52px "Bricolage Grotesque", Geist, sans-serif;
+  letter-spacing: -0.05em;
+  background: linear-gradient(135deg, #2563eb, #7c3aed);
   overflow: hidden;
+  position: relative;
 }
 
-.profile-page .cam {
-  display: none;
+.profile-page .pf-av img {
   position: absolute;
-  right: -2px;
-  bottom: -2px;
-  width: 38px;
-  height: 38px;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-page .pf-cm {
+  position: absolute;
+  right: 2px;
+  bottom: 6px;
+  width: 46px;
+  height: 46px;
+  border: 4px solid var(--card);
   border-radius: 50%;
-  border: 3px solid var(--card);
   background: var(--pri);
   color: var(--onpri);
+  display: none;
   place-items: center;
   cursor: pointer;
 }
 
-.profile-page .cam svg {
-  width: 16px;
-  height: 16px;
+.profile-page .pf-cm .i {
+  width: 19px;
+  height: 19px;
 }
 
-.profile-page .id.ed .cam,
-.profile-page .ed .cam {
+.profile-page .pf-ed .pf-cm {
   display: grid;
 }
 
-.profile-page .id h2 {
-  font: 800 clamp(24px, 5vw, 28px) / 1.1 "Bricolage Grotesque", Geist, sans-serif;
-  letter-spacing: -0.04em;
-  margin: 0;
-  color: var(--fg);
+.profile-page .pf-me h2 {
+  font: 800 clamp(28px, 4vw, 34px) / 1.08 "Bricolage Grotesque", Geist, sans-serif;
+  letter-spacing: -0.05em;
+  margin-top: 22px;
 }
 
-.profile-page .id .em {
+.profile-page .pf-em {
+  margin-top: 8px;
   color: var(--mut);
-  font-size: 14.5px;
-  margin-top: 6px;
-  word-break: break-all;
-  border: none !important;
-  padding: 0 !important;
-  border-radius: 0 !important;
-  background: none !important;
+  font: 500 15px "Geist Mono", ui-monospace, monospace;
+  overflow-wrap: anywhere;
 }
 
-.profile-page .bdg {
+.profile-page .pf-bd {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.profile-page .pf-b {
   display: inline-flex;
   align-items: center;
-  max-width: 100%;
-  height: 30px;
-  padding: 0 13px;
-  margin-top: 16px;
-  border: 1px solid var(--bd);
-  border-radius: 99px;
-  background: var(--sub);
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--fg);
-}
-
-.profile-page .id .btn {
-  margin-top: 20px;
-  height: 46px;
-  min-width: 150px;
-}
-
-.profile-page .card {
-  padding: 22px;
-  border: 1px solid var(--bd);
-  border-radius: 24px;
-  background: var(--card);
-}
-
-.profile-page .ch {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-bottom: 22px;
-}
-
-.profile-page .ic {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  background: var(--sub);
-  border: 1px solid var(--bd);
-  display: grid;
-  place-items: center;
-  flex: none;
-  color: var(--fg);
-}
-
-.profile-page .ch h3 {
-  font-size: 19px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  flex: 1;
-  margin: 0;
-  color: var(--fg);
-}
-
-.profile-page .ch .ac {
-  display: none;
   gap: 8px;
-}
-
-.profile-page .card.ed .ch .ac,
-.profile-page .ed .ch .ac {
-  display: flex;
-}
-
-.profile-page .ch .ac .btn {
-  height: 40px;
+  height: 34px;
   padding: 0 14px;
-  font-size: 14px;
+  border-radius: 999px;
+  background: var(--sub);
+  font-size: 13px;
+  font-weight: 700;
 }
 
-.profile-page .fg2 {
+.profile-page .pf-b.v {
+  background: color-mix(in srgb, #16a34a 16%, transparent);
+  color: #15803d;
+}
+
+@media (prefers-color-scheme: dark) {
+  .profile-page .pf-b.v {
+    color: #4ade80;
+  }
+}
+
+html.dark .profile-page .pf-b.v,
+.dark .profile-page .pf-b.v,
+:root[data-theme="dark"] .profile-page .pf-b.v {
+  color: #4ade80;
+}
+
+.profile-page .pf-b .i {
+  width: 15px;
+  height: 15px;
+}
+
+.profile-page .pf-ts {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 16px 12px;
+  gap: 8px;
+  margin-top: 22px;
 }
 
-.profile-page .fg2 .w1 {
-  grid-column: 1 / -1;
-}
-
-.profile-page .fd > span {
-  display: block;
-  font-size: 13.5px;
-  font-weight: 500;
-  margin-bottom: 7px;
-  color: var(--mut);
-}
-
-.profile-page .fl {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  height: 48px;
-  padding: 0 14px;
-  border-radius: 12px;
-  background: var(--fld);
-  border: 1px solid var(--fbd);
-  color: var(--mut);
-  transition: border-color 0.15s, box-shadow 0.15s;
-}
-
-.profile-page .fl:hover {
-  border-color: var(--mut);
-}
-
-.profile-page .fl:focus-within {
-  border-color: var(--fg);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--fg) 14%, transparent);
-}
-
-.profile-page .fl input,
-.profile-page .fl select {
-  flex: 1;
-  min-width: 0;
-  border: 0;
-  outline: 0;
-  background: none;
-  color: var(--fg);
-  height: 100%;
-  font: inherit;
-}
-
-.profile-page .fd .fl {
-  height: 50px;
-}
-
-.profile-page .fd .fl.ro {
-  background: var(--sub);
-  border-color: transparent;
-  color: var(--fg);
-  font-weight: 500;
-}
-
-.profile-page .fd .fl svg {
-  color: var(--mut);
-}
-
-.profile-page .fd .fl span {
-  flex: 1;
-  min-width: 0;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  font-size: 15px;
-}
-
-.profile-page .fd .sl {
-  position: relative;
-}
-
-.profile-page .fd .sl > svg {
-  position: absolute;
-  right: 14px;
-  top: 16px;
-  pointer-events: none;
-}
-
-.profile-page .fd select {
-  appearance: none;
-  -webkit-appearance: none;
-  cursor: pointer;
-  padding-right: 24px;
-}
-
-.profile-page .fd.bad .fl {
-  border-color: #ef4444;
-}
-
-.profile-page .er {
-  display: none;
-  align-items: center;
-  gap: 6px;
-  margin-top: 6px;
-  font-size: 13px;
-  color: color-mix(in srgb, #ef4444 78%, var(--fg) 22%);
-}
-
-.profile-page .er svg {
-  width: 14px;
-  height: 14px;
-}
-
-.profile-page .fd.bad .er {
-  display: flex;
-}
-
-.profile-page .lc {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 18px 20px;
-  border: 1px solid var(--bd);
+.profile-page .pf-ts div {
+  padding: 16px 10px;
   border-radius: 20px;
-  background: var(--card);
-  transition: border-color 0.2s;
-  color: var(--fg);
+  background: var(--sub);
 }
 
-.profile-page .lc:hover {
-  border-color: var(--fg);
-}
-
-.profile-page .lc .tx {
-  flex: 1;
-  min-width: 0;
-}
-
-.profile-page .lc b {
+.profile-page .pf-ts small {
   display: block;
-  font-size: 16.5px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-}
-
-.profile-page .lc small {
-  color: var(--mut);
-  font-size: 14px;
-}
-
-.profile-page .lc .go {
-  width: 36px;
-  height: 36px;
-  border: 1px solid var(--bd);
-  border-radius: 10px;
-  display: grid;
-  place-items: center;
-  flex: none;
-  transition: background 0.2s, color 0.2s, border-color 0.2s;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
   color: var(--mut);
 }
 
-.profile-page .lc:hover .go {
-  background: var(--pri);
-  color: var(--onpri);
-  border-color: var(--pri);
+.profile-page .pf-ts b {
+  display: block;
+  margin-top: 6px;
+  font: 800 30px / 1 "Bricolage Grotesque", Geist, sans-serif;
+  letter-spacing: -0.05em;
 }
 
-.profile-page .so {
-  width: 100%;
-  height: 54px;
-  border: 1px solid var(--bd);
-  border-radius: 18px;
-  background: var(--card);
+.profile-page .pf-bt {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
-  font-weight: 600;
-  font-size: 15px;
-  color: var(--mut);
-  cursor: pointer;
-  transition: color 0.15s, border-color 0.15s;
-}
-
-.profile-page .so:hover {
-  color: var(--fg);
-  border-color: var(--fg);
-}
-
-.profile-page .cf {
-  display: none;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-  padding: 14px 18px;
-  border: 1px solid var(--bd);
-  border-radius: 18px;
+  width: 100%;
+  height: 56px;
+  margin-top: 12px;
+  border: 0;
+  border-radius: 16px;
   background: var(--sub);
-  font-size: 14.5px;
   color: var(--fg);
+  font: 700 15.5px Geist, system-ui, sans-serif;
+  cursor: pointer;
+  transition: opacity 0.12s, background 0.12s;
 }
 
-.profile-page .cf.on {
-  display: flex;
+.profile-page .pf-bt:hover {
+  background: var(--bd);
 }
 
-.profile-page .cf .r {
-  display: flex;
+.profile-page .pf-bt.p {
+  background: var(--pri);
+  color: var(--onpri);
+}
+
+.profile-page .pf-bt.p:hover {
+  opacity: 0.88;
+  background: var(--pri);
+}
+
+.profile-page .pf-bt .i {
+  width: 19px;
+  height: 19px;
+}
+
+.profile-page .pf-bt.lo:hover {
+  color: #ef4444;
+}
+
+.profile-page .pf-r2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 8px;
 }
 
-.profile-page .cf .btn {
-  height: 40px;
-  padding: 0 16px;
-  font-size: 14px;
+.profile-page .pf-r2 .pf-bt {
+  margin-top: 12px;
 }
 
-.profile-page .rg {
-  display: grid;
+.profile-page .pf-bt[disabled] {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+/* Right Column: Personal Info & Cards */
+.profile-page .pf-h {
+  display: flex;
+  align-items: center;
   gap: 14px;
-  align-content: start;
 }
 
-.profile-page .toast {
-  position: fixed;
-  left: 50%;
-  transform: translateX(-50%) translateY(10px);
-  bottom: calc(84px + env(safe-area-inset-bottom, 0px));
-  z-index: 50;
+.profile-page .pf-h .ic {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: var(--sub);
+  display: grid;
+  place-items: center;
+}
+
+.profile-page .pf-h h2 {
+  font: 800 clamp(22px, 3.4vw, 28px) / 1.1 "Bricolage Grotesque", Geist, sans-serif;
+  letter-spacing: -0.045em;
+  margin: 0;
+}
+
+.profile-page .pf-g {
+  display: grid;
+  gap: 18px 14px;
+  margin-top: 24px;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.profile-page .pf-f label {
+  display: block;
+  color: var(--mut);
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.profile-page .pf-v {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 62px;
+  padding: 0 18px;
+  border-radius: 18px;
+  background: var(--sub);
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.profile-page .pf-v .i {
+  width: 19px;
+  height: 19px;
+  color: var(--mut);
+  flex: none;
+}
+
+.profile-page .pf-v span {
+  overflow-wrap: anywhere;
+}
+
+.profile-page .pf-v.lk {
+  opacity: 0.8;
+}
+
+.profile-page .pf-v .lk0 {
+  margin-left: auto;
+}
+
+.profile-page .pf-in {
+  width: 100%;
+  height: 62px;
+  padding: 0 18px;
+  border: 2px solid var(--fg);
+  border-radius: 18px;
+  background: var(--card);
+  color: var(--fg);
+  font: 600 17px Geist, system-ui, sans-serif;
+}
+
+.profile-page .pf-in:focus {
+  outline: none;
+}
+
+.profile-page .pf-in[aria-invalid="true"] {
+  border-color: #ef4444;
+}
+
+.profile-page .pf-sw {
+  position: relative;
+}
+
+.profile-page .pf-sw svg {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  margin-top: -9px;
+  pointer-events: none;
+  color: var(--mut);
+}
+
+.profile-page select.pf-in {
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  padding-right: 44px;
+}
+
+.profile-page .pf-er {
+  color: #ef4444;
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 7px;
+}
+
+.profile-page .pf-er[hidden] {
+  display: none;
+}
+
+/* Links & CR Tools */
+.profile-page .pf-ls {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.profile-page .pf-l {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px;
+  border: 1px solid var(--bd);
+  border-radius: 26px;
+  background: var(--card);
+  transition: border-color 0.15s;
+}
+
+.profile-page .pf-l:hover {
+  border-color: var(--fg);
+}
+
+.profile-page .pf-l .ic {
+  width: 56px;
+  height: 56px;
+  border-radius: 17px;
+  background: var(--sub);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.profile-page .pf-l div {
+  flex: 1;
+  min-width: 0;
+}
+
+.profile-page .pf-l b {
+  display: block;
+  font: 800 19px "Bricolage Grotesque", Geist, sans-serif;
+  letter-spacing: -0.035em;
+}
+
+.profile-page .pf-l small {
+  display: block;
+  color: var(--mut);
+  font-size: 15px;
+  margin-top: 4px;
+}
+
+.profile-page .pf-l .ct {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 12px 18px;
-  border-radius: 99px;
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 999px;
+  background: var(--sub);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.profile-page .pf-l .go {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  border: 1px solid var(--bd);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.profile-page .pf-l .go .i {
+  width: 17px;
+  height: 17px;
+}
+
+.profile-page .pf-sec {
+  margin-top: 26px;
+  color: var(--mut);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding-left: 4px;
+}
+
+/* Notifications Toggle Card */
+.profile-page .pf-pf {
+  margin-top: 14px;
+}
+
+.profile-page .pf-tg {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 18px 0;
+  border-top: 1px solid var(--bd);
+  cursor: pointer;
+}
+
+.profile-page .pf-tg:first-of-type {
+  border-top: 0;
+}
+
+.profile-page .pf-tg b {
+  display: block;
+  font-size: 16px;
+}
+
+.profile-page .pf-tg small {
+  display: block;
+  color: var(--mut);
+  font-size: 14px;
+  margin-top: 3px;
+}
+
+.profile-page .pf-tg input {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.profile-page .pf-tg i {
+  position: relative;
+  width: 52px;
+  height: 30px;
+  border-radius: 15px;
+  background: color-mix(in srgb, var(--mut) 40%, var(--bd));
+  transition: background 0.15s;
+  flex: none;
+}
+
+.profile-page .pf-tg i::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.15s;
+}
+
+.profile-page .pf-tg input:checked + i {
+  background: #16a34a;
+}
+
+.profile-page .pf-tg input:checked + i::after {
+  transform: translateX(22px);
+}
+
+.profile-page .pf-tg input:focus-visible + i {
+  outline: 2px solid var(--fg);
+  outline-offset: 2px;
+}
+
+/* Toast */
+.profile-page .pf-ts2 {
+  position: fixed;
+  left: 50%;
+  bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+  z-index: 90;
+  transform: translate(-50%, 12px);
   background: var(--pri);
   color: var(--onpri);
+  padding: 11px 18px;
+  border-radius: 12px;
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 600;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.2s, transform 0.2s;
-  max-width: calc(100% - 32px);
 }
 
-.profile-page .toast.on {
+.profile-page .pf-ts2.on {
   opacity: 1;
-  transform: translateX(-50%);
-}
-
-.profile-page .toast svg {
-  width: 18px;
-  height: 18px;
+  transform: translate(-50%, 0);
 }
 
 @media (min-width: 700px) {
-  .profile-page .fg2 {
-    grid-template-columns: repeat(6, 1fr);
+  .profile-page .pf-g {
+    grid-template-columns: 1fr 1fr;
   }
-  .profile-page .fg2 .w1 {
-    grid-column: span 3;
+  .profile-page .pf-g .w3 {
+    grid-column: auto;
   }
-  .profile-page .fg2 .w2 {
-    grid-column: span 2;
+  .profile-page .pf-card {
+    padding: 34px;
   }
-  .profile-page .card {
-    padding: 30px;
-  }
-  .profile-page .id {
-    padding: 32px 28px;
-  }
-  .profile-page .toast {
-    bottom: 28px;
+  .profile-page .pf-ts2 {
+    bottom: 32px;
   }
 }
 
-@media (min-width: 900px) {
-  .profile-page .pf {
-    grid-template-columns: 340px 1fr;
-    gap: 28px;
-    align-items: start;
-    margin-top: 40px;
+@media (min-width: 1000px) {
+  .profile-page .pf-lay {
+    grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+    gap: 18px;
   }
-  .profile-page .id {
+  .profile-page .pf-me {
     position: sticky;
-    top: 88px;
+    top: 76px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .profile-page .toast {
-    transition: none;
-  }
   .profile-page * {
     transition: none !important;
-    scroll-behavior: auto !important;
   }
 }
