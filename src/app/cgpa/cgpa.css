@@ -1,250 +1,579 @@
 /* ============================================================== */
-/* DEDICATED SCOPED STYLES: DIU Sync – CGPA _ SGPA Calculator.html */
-/* Scoped under: .cgpa-page */
+/* DEDICATED SCOPED STYLES: DIU Sync – CGPA / SGPA Calculator     */
+/* Scoped under: .cgpa-page                                       */
 /* ============================================================== */
 
-/* calculator page */
+.cgpa-page {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.cgpa-page *,
+.cgpa-page *::before,
+.cgpa-page *::after {
+  box-sizing: border-box;
+}
+
+/* Header */
 .cgpa-page .ph {
-padding:15px 0 0
+  padding: 18px 0 0;
 }
 
 .cgpa-page .ph h1 {
-font-family:"Bricolage Grotesque",Geist,sans-serif;font-weight:800;font-size:clamp(36px,8vw,76px);line-height:1;letter-spacing:-.045em;margin:14px 0 0
+  font-family: "Bricolage Grotesque", Geist, sans-serif;
+  font-weight: 800;
+  font-size: clamp(30px, 7.8vw, 68px);
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+  margin: 12px 0 0;
+  overflow-wrap: break-word;
 }
 
 .cgpa-page .ph p {
-color:var(--mut);margin-top:14px;max-width:56ch;font-size:16px
+  color: var(--mut);
+  margin-top: 12px;
+  max-width: 56ch;
+  font-size: clamp(14.5px, 2vw, 16px);
+  line-height: 1.55;
 }
 
 .cgpa-page .ey {
-display:inline-flex;align-items:center;gap:8px;color:var(--mut);font-size:14px
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--mut);
+  font-size: 13.5px;
+  font-weight: 500;
 }
 
+/* Main Calculator 2-Column Layout */
 .cgpa-page .cl {
-display:grid;gap:12px;margin-top:32px;align-items:start
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  margin-top: 26px;
+  align-items: start;
 }
 
 .cgpa-page .cp {
-border:1px solid var(--bd);border-radius:20px;background:var(--card);padding:20px
+  min-width: 0;
+  width: 100%;
+  border: 1px solid var(--bd);
+  border-radius: 20px;
+  background: var(--card);
+  padding: 16px;
 }
 
 .cgpa-page .ch {
-display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding-bottom:18px;border-bottom:1px solid var(--bd);margin-bottom:16px
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--bd);
+  margin-bottom: 16px;
+}
+
+.cgpa-page .ch > div {
+  min-width: 0;
+  flex: 1 1 200px;
 }
 
 .cgpa-page .ch h2 {
-font-size:22px;letter-spacing:-.03em
+  font-size: clamp(19px, 3vw, 22px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin: 0;
 }
+
 .cgpa-page .ch p {
-color:var(--mut);font-size:14px;margin-top:2px
+  color: var(--mut);
+  font-size: 13.5px;
+  margin-top: 2px;
 }
 
 .cgpa-page .cn {
-flex:none;height:28px;display:inline-flex;align-items:center;padding:0 12px;border:1px solid var(--bd);border-radius:99px;background:var(--sub);font-size:12.5px;font-weight:500;font-variant-numeric:tabular-nums
+  flex: none;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 12px;
+  border: 1px solid var(--bd);
+  border-radius: 99px;
+  background: var(--sub);
+  font-size: 12.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
 .cgpa-page .lb {
-display:none;font-size:13px;font-weight:500;color:var(--mut)
-}
-
-.cgpa-page .cr {
-display:grid;grid-template-columns:1fr 1fr auto;gap:8px
-}
-
-.cgpa-page .cr .nm {
-grid-column:1/-1
-}
-
-.cgpa-page .sel {
-position:relative
-}
-.cgpa-page .sel select {
-appearance:none;-webkit-appearance:none;padding-right:22px;cursor:pointer
-}
-.cgpa-page .sel>svg {
-position:absolute;right:12px;pointer-events:none
-}
-
-.cgpa-page .cr input {
-font-variant-numeric:tabular-nums
-}
-
-.cgpa-page .cr input::-webkit-outer-spin-button, .cgpa-page .cr input::-webkit-inner-spin-button {
--webkit-appearance:none;margin:0
-}
-
-.cgpa-page .cr input[type=number] {
--moz-appearance:textfield
-}
-
-.cgpa-page .x {
-width:48px;height:48px;border:1px solid var(--bd);border-radius:12px;background:none;color:var(--mut);display:grid;place-items:center;transition:color .15s,border-color .15s
-}
-
-.cgpa-page .x:hover:not(:disabled) {
-color:var(--fg);border-color:var(--fg)
-}
-.cgpa-page .x:disabled {
-opacity:.35;cursor:not-allowed
+  display: none;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--mut);
 }
 
 .cgpa-page .rows {
-display:grid;gap:14px
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
 }
 
+/* Mobile-first course row: full-width Course Name on top, Credits + Grade + Trash below */
+.cgpa-page .cr {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) 44px;
+  gap: 8px;
+  align-items: center;
+  min-width: 0;
+}
+
+.cgpa-page .cr .nm {
+  grid-column: 1 / -1;
+}
+
+.cgpa-page .fl {
+  min-width: 0;
+  width: 100%;
+  height: 48px;
+  padding: 0 12px;
+  border-radius: 12px;
+  background: var(--fld);
+  border: 1px solid var(--bd);
+  display: flex;
+  align-items: center;
+}
+
+.cgpa-page .fl:focus-within {
+  border-color: var(--fg);
+}
+
+.cgpa-page .fl input,
+.cgpa-page .fl select {
+  width: 100%;
+  min-width: 0;
+  font-size: 14px;
+  color: var(--fg);
+  background: transparent;
+}
+
+.cgpa-page .sel {
+  position: relative;
+}
+
+.cgpa-page .sel select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 22px;
+  cursor: pointer;
+  text-overflow: ellipsis;
+}
+
+.cgpa-page .sel > svg {
+  position: absolute;
+  right: 10px;
+  pointer-events: none;
+  color: var(--mut);
+}
+
+.cgpa-page .cr input {
+  font-variant-numeric: tabular-nums;
+}
+
+.cgpa-page .cr input::-webkit-outer-spin-button,
+.cgpa-page .cr input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.cgpa-page .cr input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+.cgpa-page .x {
+  width: 44px;
+  height: 48px;
+  border: 1px solid var(--bd);
+  border-radius: 12px;
+  background: none;
+  color: var(--mut);
+  display: grid;
+  place-items: center;
+  flex: none;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.cgpa-page .x:hover:not(:disabled) {
+  color: var(--fg);
+  border-color: var(--fg);
+}
+
+.cgpa-page .x:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* Action Buttons */
 .cgpa-page .ba {
-display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;padding-top:18px;border-top:1px solid var(--bd)
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--bd);
 }
 
 .cgpa-page .ba .btn {
-flex:1;height:46px
-}
-.cgpa-page .btn.dash {
-border-style:dashed;background:none
+  flex: 1 1 100%;
+  min-width: 0;
+  height: 46px;
 }
 
+.cgpa-page .btn.dash {
+  border-style: dashed;
+  background: none;
+}
+
+/* Result Summary Card */
 .cgpa-page .rs {
-border:1px solid var(--bd);border-radius:20px;background:var(--sub);padding:24px
+  min-width: 0;
+  width: 100%;
+  border: 1px solid var(--bd);
+  border-radius: 20px;
+  background: var(--card);
+  padding: 20px;
 }
 
 .cgpa-page .rs .lab {
-font-size:13px;color:var(--mut)
+  font-size: 13px;
+  color: var(--mut);
 }
 
 .cgpa-page .big {
-font:800 clamp(68px,18vw,92px)/1 "Bricolage Grotesque",Geist,sans-serif;letter-spacing:-.05em;margin:8px 0 18px;font-variant-numeric:tabular-nums
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  font: 800 clamp(46px, 13vw, 84px) / 1 "Bricolage Grotesque", Geist, sans-serif;
+  letter-spacing: -0.05em;
+  margin: 10px 0 18px;
+  font-variant-numeric: tabular-nums;
 }
 
 .cgpa-page .big span {
-font-size:22px;letter-spacing:-.02em;color:var(--mut);margin-left:8px;font-weight:600
+  font-size: clamp(16px, 4.5vw, 22px);
+  letter-spacing: -0.02em;
+  color: var(--mut);
+  margin-left: 8px;
+  font-weight: 600;
 }
 
 .cgpa-page .rs dl {
-display:grid;gap:10px;padding:16px 0;border-block:1px solid var(--bd);margin-bottom:16px
+  display: grid;
+  gap: 10px;
+  padding: 14px 0;
+  border-block: 1px solid var(--bd);
+  margin-bottom: 16px;
 }
 
 .cgpa-page .rs dl div {
-display:flex;justify-content:space-between;gap:12px;font-size:14px
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 14px;
 }
+
 .cgpa-page .rs dt {
-color:var(--mut)
+  color: var(--mut);
 }
+
 .cgpa-page .rs dd {
-margin:0;font-weight:600;font-variant-numeric:tabular-nums;text-align:right
+  margin: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
 }
 
 .cgpa-page .nt {
-display:flex;gap:10px;padding:12px 14px;border:1px solid var(--bd);border-radius:12px;background:var(--card);font-size:13px;color:var(--mut)
-}
-.cgpa-page .nt svg {
-width:16px;height:16px;margin-top:2px
+  display: flex;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--bd);
+  border-radius: 12px;
+  background: var(--fld);
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--mut);
 }
 
+.cgpa-page .nt svg {
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  flex: none;
+}
+
+/* Academic Regulations & Grading Guide Section */
 .cgpa-page .gd {
-padding-top:72px
+  padding-top: 52px;
+  min-width: 0;
 }
 
 .cgpa-page .gh {
-max-width:720px;margin-bottom:28px
+  max-width: 720px;
+  margin-bottom: 22px;
 }
+
 .cgpa-page .gh .ey {
-margin-bottom:12px
+  margin-bottom: 10px;
 }
+
+.cgpa-page .gh h2 {
+  font-family: "Bricolage Grotesque", Geist, sans-serif;
+  font-weight: 800;
+  font-size: clamp(22px, 4.5vw, 32px);
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+  margin: 0;
+}
+
 .cgpa-page .gh p {
-color:var(--mut);margin-top:12px;max-width:60ch
+  color: var(--mut);
+  margin-top: 10px;
+  max-width: 60ch;
+  font-size: clamp(14px, 2vw, 15.5px);
 }
 
 .cgpa-page .tb2 {
-border:1px solid var(--bd);border-radius:18px;background:var(--card);overflow:hidden
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+  border: 1px solid var(--bd);
+  border-radius: 18px;
+  background: var(--card);
+  overflow: hidden;
 }
 
 .cgpa-page .tb2 .cap {
-padding:16px 20px;font-weight:600;font-size:15px
+  padding: 14px 16px;
+  font-weight: 600;
+  font-size: 14.5px;
 }
 
 .cgpa-page .sc {
-overflow-x:auto
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
+
 .cgpa-page .sc table {
-width:100%;min-width:560px;border-collapse:collapse
+  width: 100%;
+  min-width: 480px;
+  border-collapse: collapse;
 }
 
 .cgpa-page .sc th {
-text-align:left;font-size:13px;font-weight:500;color:var(--mut);padding:12px 20px;border-top:1px solid var(--bd);background:var(--sub)
+  text-align: left;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--mut);
+  padding: 11px 14px;
+  border-top: 1px solid var(--bd);
+  background: var(--fld);
+  white-space: nowrap;
 }
 
 .cgpa-page .sc td {
-padding:13px 20px;border-top:1px solid var(--bd);font-size:14.5px;font-variant-numeric:tabular-nums
+  padding: 11px 14px;
+  border-top: 1px solid var(--bd);
+  font-size: 13.5px;
+  font-variant-numeric: tabular-nums;
 }
 
 .cgpa-page .sc tbody tr:hover td {
-background:var(--sub)
+  background: var(--fld);
 }
 
 .cgpa-page .lt {
-display:inline-grid;place-items:center;min-width:36px;height:30px;padding:0 8px;border-radius:8px;background:var(--sub);border:1px solid var(--bd);font-weight:700;font-size:13.5px
+  display: inline-grid;
+  place-items: center;
+  min-width: 34px;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 8px;
+  background: var(--fld);
+  border: 1px solid var(--bd);
+  font-weight: 700;
+  font-size: 13px;
 }
 
 .cgpa-page .sc td:last-child {
-color:var(--mut)
+  color: var(--mut);
 }
 
+/* Info Cards Grid */
 .cgpa-page .pg2 {
-display:grid;gap:12px;margin-top:12px
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  margin-top: 12px;
 }
 
 .cgpa-page .gc {
-padding:22px;border:1px solid var(--bd);border-radius:18px;background:var(--card)
+  min-width: 0;
+  width: 100%;
+  padding: 18px;
+  border: 1px solid var(--bd);
+  border-radius: 18px;
+  background: var(--card);
 }
 
 .cgpa-page .gc .ic {
-width:44px;height:44px;border-radius:12px;background:var(--sub);display:grid;place-items:center;margin-bottom:22px
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--fld);
+  border: 1px solid var(--bd);
+  display: grid;
+  place-items: center;
+  margin-bottom: 16px;
 }
 
 .cgpa-page .gc h3 {
-font-size:18px;font-weight:600;letter-spacing:-.02em;margin-bottom:6px
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
 }
+
 .cgpa-page .gc p {
-color:var(--mut);font-size:14px
+  color: var(--mut);
+  font-size: 14px;
+  line-height: 1.5;
 }
 
 .cgpa-page .fm {
-display:block;margin-top:14px;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--sub);font:12.5px ui-monospace,Menlo,Consolas,monospace;overflow-x:auto;white-space:nowrap
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin-top: 14px;
+  padding: 10px 12px;
+  border: 1px solid var(--bd);
+  border-radius: 10px;
+  background: var(--fld);
+  font: 12.5px / 1.5 ui-monospace, Menlo, Consolas, monospace;
+  overflow-wrap: anywhere;
+  white-space: normal;
 }
 
-@media(min-width:700px){.cgpa-page .cp {
-padding:28px
+/* >= 480px: Side-by-side Action Buttons */
+@media (min-width: 480px) {
+  .cgpa-page .ba .btn {
+    flex: 1 1 0;
+  }
 }
-.cgpa-page .lb {
-display:block
+
+/* >= 700px: Tablet / Single-Row Inputs & 2-Column Guide Grid */
+@media (min-width: 700px) {
+  .cgpa-page .cp {
+    padding: 26px;
+  }
+
+  .cgpa-page .rs {
+    padding: 24px;
+  }
+
+  .cgpa-page .lb {
+    display: block;
+  }
+
+  .cgpa-page .cr {
+    grid-template-columns: minmax(0, 1fr) 96px 150px 46px;
+    gap: 10px;
+  }
+
+  .cgpa-page .cr .nm {
+    grid-column: auto;
+  }
+
+  .cgpa-page .ch2 {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 96px 150px 46px;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+
+  .cgpa-page .x {
+    width: 46px;
+  }
+
+  .cgpa-page .ba .btn {
+    flex: none;
+  }
+
+  .cgpa-page .tb2 .cap {
+    padding: 16px 20px;
+    font-size: 15px;
+  }
+
+  .cgpa-page .sc th,
+  .cgpa-page .sc td {
+    padding: 13px 20px;
+    font-size: 14px;
+  }
+
+  .cgpa-page .pg2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cgpa-page .gc {
+    padding: 22px;
+  }
+
+  .cgpa-page .gd {
+    padding-top: 68px;
+  }
 }
-.cgpa-page .cr {
-grid-template-columns:1fr 110px 170px 48px;gap:10px
+
+/* >= 1024px: 2-Column Calculator + Sticky Sidebar (enough room so Course Name stays wide) */
+@media (min-width: 1024px) {
+  .cgpa-page .cl {
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 16px;
+  }
+
+  .cgpa-page .rs {
+    position: sticky;
+    top: 80px;
+  }
+
+  .cgpa-page .ph {
+    padding-top: 20px;
+  }
 }
-.cgpa-page .cr .nm {
-grid-column:auto
+
+@media (min-width: 1120px) {
+  .cgpa-page .cl {
+    grid-template-columns: minmax(0, 1fr) 370px;
+  }
+
+  .cgpa-page .cr,
+  .cgpa-page .ch2 {
+    grid-template-columns: minmax(0, 1fr) 106px 164px 48px;
+  }
+
+  .cgpa-page .x {
+    width: 48px;
+  }
 }
-.cgpa-page .ch2 {
-display:grid;grid-template-columns:1fr 110px 170px 48px;gap:10px;margin-bottom:8px
-}
-.cgpa-page .ba .btn {
-flex:none
-}
-.cgpa-page .pg2 {
-grid-template-columns:1fr 1fr
-}
-}
-@media(min-width:900px){.cgpa-page .cl {
-grid-template-columns:1fr 380px
-}
-.cgpa-page .rs {
-position:sticky;top:80px
-}
-.cgpa-page .ph {
-padding-top:15px
-}
-}
-@media(prefers-reduced-motion:reduce){.cgpa-page * {
-transition:none!important;scroll-behavior:auto!important
-}
+
+@media (prefers-reduced-motion: reduce) {
+  .cgpa-page * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
 }

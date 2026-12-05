@@ -14,12 +14,12 @@ export default function CGPALoading() {
       </div>
 
       {/* CGPA Stat Display */}
-      <div className="p-6 rounded-[24px] border border-[var(--bd)] bg-[var(--card)] mb-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div className="p-5 sm:p-6 rounded-[24px] border border-[var(--bd)] bg-[var(--card)] mb-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div className="flex flex-col gap-2">
           <div className="h-4 w-36 rounded bg-[var(--sub)]" />
           <div className="h-12 w-28 rounded-lg bg-[var(--sub)]" />
         </div>
-        <div className="flex gap-4">
+        <div className="flex flex-wrap gap-3">
           <div className="h-12 w-24 rounded-[10px] bg-[var(--sub)]" />
           <div className="h-12 w-24 rounded-[10px] bg-[var(--sub)]" />
         </div>
