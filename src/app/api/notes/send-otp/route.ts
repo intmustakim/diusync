@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { adminDb } from "@/lib/firebase-admin";
+import { rtdbPut } from "@/lib/server-admin";
 import { isDiuEmail, hashNotePassword } from "@/lib/notes";
 import { generateAlphanumericOtp, sendOtpEmail } from "@/lib/email";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
@@ -63,20 +63,13 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    if (!adminDb) {
-      return NextResponse.json(
-        { error: "Authentication service temporarily unavailable." },
-        { status: 500 }
-      );
-    }
-
     // 4. Generate 6-character clean OTP
     const otp = generateAlphanumericOtp(6);
     const codeHash = hashNotePassword(otp);
     const emailKey = Buffer.from(email).toString("hex");
 
     // 5. Store in Firebase RTDB with 10 minutes expiration
-    await adminDb.ref(`note_upload_otps/${emailKey}`).set({
+    await rtdbPut(`note_upload_otps/${emailKey}`, {
       codeHash,
       email,
       expiresAt: Date.now() + 10 * 60 * 1000,

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { adminDb } from "@/lib/firebase-admin";
+import { rtdbGet, rtdbPatch, rtdbDelete } from "@/lib/server-admin";
 import { isDiuEmail, hashNotePassword, signUploadToken } from "@/lib/notes";
 import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
 
@@ -39,17 +39,9 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    if (!adminDb) {
-      return NextResponse.json(
-        { error: "Authentication service temporarily unavailable." },
-        { status: 500 }
-      );
-    }
-
     const emailKey = Buffer.from(email).toString("hex");
-    const ref = adminDb.ref(`note_upload_otps/${emailKey}`);
-    const snapshot = await ref.once("value");
-    const record = snapshot.val();
+    const otpPath = `note_upload_otps/${emailKey}`;
+    const record = await rtdbGet(otpPath);
 
     if (!record) {
       return NextResponse.json(
@@ -63,7 +55,7 @@ export async function POST(req: NextRequest) {
 
     // Check expiration
     if (Date.now() > record.expiresAt) {
-      await ref.remove();
+      await rtdbDelete(otpPath);
       return NextResponse.json(
         { error: "Verification code has expired. Please request a new code." },
         { status: 400 }
@@ -72,7 +64,7 @@ export async function POST(req: NextRequest) {
 
     // Check attempts
     if (record.attempts >= 5) {
-      await ref.remove();
+      await rtdbDelete(otpPath);
       return NextResponse.json(
         {
           error:
@@ -84,7 +76,7 @@ export async function POST(req: NextRequest) {
 
     const inputHash = hashNotePassword(otp);
     if (inputHash !== record.codeHash) {
-      await ref.update({ attempts: (record.attempts || 0) + 1 });
+      await rtdbPatch(otpPath, { attempts: (record.attempts || 0) + 1 });
       return NextResponse.json(
         {
           error: `Incorrect verification code. ${
@@ -96,7 +88,7 @@ export async function POST(req: NextRequest) {
     }
 
     // Code is valid! Consume it and generate signed upload authorization token (valid 30 mins)
-    await ref.remove();
+    await rtdbDelete(otpPath);
     const uploadToken = signUploadToken(email);
 
     return NextResponse.json({

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getRawNoteById, verifyViewToken, incrementDownloads, getCachedOrProcessNotePdf } from '@/lib/notes';
+import { getRawNoteById, verifyViewToken, incrementDownloads } from '@/lib/notes';
+import { getCachedOrProcessNotePdf } from '@/lib/note-pdf';
 import { getDriveFileStream, prewarmDriveFile } from '@/lib/drive';
 import { Readable } from 'stream';
 

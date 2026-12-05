@@ -1,9 +1,10 @@
 import { google } from 'googleapis';
 import { Readable } from 'stream';
+import { resolveCredentials } from '@/lib/server-admin';
 
 /**
  * Google Drive API Client Service for DIUSync
- * Connects via Service Account to manage student hand notes and academic documents.
+ * Connects via OAuth 2.0 or Service Account to manage student hand notes and academic documents.
  */
 
 function getDriveClient() {
@@ -19,17 +20,10 @@ function getDriveClient() {
   }
 
   // 2. Fallback to Service Account
-  const serviceAccountStr = process.env.FIREBASE_SERVICE_ACCOUNT;
-  if (!serviceAccountStr) {
-    throw new Error('Google Drive credentials (OAuth or Service Account) are missing.');
-  }
-
-  const sa = JSON.parse(serviceAccountStr);
-  const privateKey = sa.private_key ? sa.private_key.replace(/\\n/g, '\n') : '';
-
+  const creds = resolveCredentials();
   const auth = new google.auth.JWT({
-    email: sa.client_email,
-    key: privateKey,
+    email: creds.clientEmail,
+    key: creds.privateKey,
     scopes: [
       'https://www.googleapis.com/auth/drive',
       'https://www.googleapis.com/auth/drive.file',

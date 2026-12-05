@@ -9,7 +9,7 @@ interface ServiceAccountCredentials {
   privateKey: string;
 }
 
-function resolveCredentials(): ServiceAccountCredentials {
+export function resolveCredentials(): ServiceAccountCredentials {
   const rawEnv = process.env.FIREBASE_SERVICE_ACCOUNT;
   if (rawEnv) {
     try {
@@ -169,6 +169,7 @@ async function rtdbRequest(path: string, options: RequestInit = {}): Promise<any
   const res = await fetch(url, {
     ...options,
     headers,
+    signal: options.signal ?? AbortSignal.timeout(8000),
   });
 
   if (!res.ok) {
@@ -199,6 +200,13 @@ export async function rtdbPatch(path: string, data: any): Promise<any> {
 
 export async function rtdbDelete(path: string): Promise<any> {
   return rtdbRequest(path, { method: "DELETE" });
+}
+
+export async function rtdbIncrement(path: string, delta = 1): Promise<any> {
+  return rtdbRequest(path, {
+    method: "PUT",
+    body: JSON.stringify({ ".sv": { increment: delta } }),
+  });
 }
 
 export interface AdminRecord {

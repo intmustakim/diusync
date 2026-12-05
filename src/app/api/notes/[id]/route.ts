@@ -8,19 +8,20 @@ import {
   hashNotePassword,
 } from '@/lib/notes';
 import { deleteDriveFile } from '@/lib/drive';
-import { adminAuth, adminDb } from '@/lib/firebase-admin';
+import { verifyFirebaseIdToken, getAdminByUid } from '@/lib/server-admin';
 
 export const runtime = 'nodejs';
 
 async function verifyAdminRequest(req: NextRequest): Promise<boolean> {
   try {
     const authHeader = req.headers.get('authorization') || '';
-    const token = authHeader.replace(/^Bearer\s+/i, '');
-    if (!token || !adminAuth || !adminDb) return false;
+    const token = authHeader.replace(/^Bearer\s+/i, '').trim();
+    if (!token) return false;
 
-    const decoded = await adminAuth.verifyIdToken(token);
-    const adminSnap = await adminDb.ref(`admins/${decoded.uid}`).once('value');
-    return adminSnap.exists();
+    const decoded = await verifyFirebaseIdToken(token);
+    if (!decoded?.uid) return false;
+    const adminRecord = await getAdminByUid(decoded.uid);
+    return Boolean(adminRecord);
   } catch {
     return false;
   }
