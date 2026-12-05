@@ -34,9 +34,9 @@ interface ContributorPosterModalProps {
   initialContributor?: Contributor | null;
 }
 
-const POSTER_FONTS_LINK_ID = "diusync-poster-studio-fonts-v2";
+const POSTER_FONTS_LINK_ID = "diusync-poster-studio-fonts-v3";
 const POSTER_FONTS_URL =
-  "https://fonts.googleapis.com/css2?family=Germania+One&family=Montserrat:wght@400;500;600;700;800&family=Six+Caps&display=swap";
+  "https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Six+Caps&family=Squada+One&display=swap";
 
 function slugifyName(name: string): string {
   return (
@@ -68,6 +68,7 @@ export function ContributorPosterModal({
 
   const [logoDataUri, setLogoDataUri] = useState<string>("");
   const [crestDataUri, setCrestDataUri] = useState<string>("");
+  const [posterBaseUri, setPosterBaseUri] = useState<string>("");
   const [appTileUri, setAppTileUri] = useState<string>("");
   const [heartLeftUri, setHeartLeftUri] = useState<string>("");
   const [heartRightUri, setHeartRightUri] = useState<string>("");
@@ -97,6 +98,7 @@ export function ContributorPosterModal({
     // Preload DIUSync, DIU emblem, and 3D sprite data URIs for inline HTML & crisp canvas export
     urlToDataUrl("/icon-192x192.png").then(setLogoDataUri).catch(() => {});
     urlToDataUrl("/diu_crest_color.png").then(setCrestDataUri).catch(() => {});
+    urlToDataUrl("/poster-assets/poster-base.jpg").then(setPosterBaseUri).catch(() => {});
     urlToDataUrl("/poster-assets/app-tile.png").then(setAppTileUri).catch(() => {});
     urlToDataUrl("/poster-assets/heart-left.png").then(setHeartLeftUri).catch(() => {});
     urlToDataUrl("/poster-assets/heart-right.png").then(setHeartRightUri).catch(() => {});
@@ -304,12 +306,14 @@ export function ContributorPosterModal({
       const [
         diusyncLogoUri,
         diuCrestUri,
+        resolvedPosterBase,
         resolvedAppTile,
         resolvedHeartLeft,
         resolvedHeartRight,
       ] = await Promise.all([
         logoDataUri || urlToDataUrl("/icon-192x192.png").catch(() => ""),
         crestDataUri || urlToDataUrl("/diu_crest_color.png").catch(() => ""),
+        posterBaseUri || urlToDataUrl("/poster-assets/poster-base.jpg").catch(() => ""),
         appTileUri || urlToDataUrl("/poster-assets/app-tile.png").catch(() => ""),
         heartLeftUri || urlToDataUrl("/poster-assets/heart-left.png").catch(() => ""),
         heartRightUri || urlToDataUrl("/poster-assets/heart-right.png").catch(() => ""),
@@ -319,6 +323,7 @@ export function ContributorPosterModal({
         portraitDataUrl: activePortraitSrc,
         diusyncLogoUri,
         diuCrestUri,
+        posterBaseUri: resolvedPosterBase,
         appTileUri: resolvedAppTile,
         heartLeftUri: resolvedHeartLeft,
         heartRightUri: resolvedHeartRight,
@@ -462,8 +467,7 @@ export function ContributorPosterModal({
                 <ContributorPosterCanvas
                   config={config}
                   portraitSrc={activePortraitSrc}
-                  diusyncLogoSrc={logoDataUri || "/icon-192x192.png"}
-                  diuCrestSrc={crestDataUri || "/diu_crest_color.png"}
+                  posterBaseSrc={posterBaseUri || "/poster-assets/poster-base.jpg"}
                   appTileSrc={appTileUri || "/poster-assets/app-tile.png"}
                   heartLeftSrc={heartLeftUri || "/poster-assets/heart-left.png"}
                   heartRightSrc={heartRightUri || "/poster-assets/heart-right.png"}
@@ -759,8 +763,7 @@ export function ContributorPosterModal({
             ref={exportPosterRef}
             config={config}
             portraitSrc={activePortraitSrc}
-            diusyncLogoSrc={logoDataUri || "/icon-192x192.png"}
-            diuCrestSrc={crestDataUri || "/diu_crest_color.png"}
+            posterBaseSrc={posterBaseUri || "/poster-assets/poster-base.jpg"}
             appTileSrc={appTileUri || "/poster-assets/app-tile.png"}
             heartLeftSrc={heartLeftUri || "/poster-assets/heart-left.png"}
             heartRightSrc={heartRightUri || "/poster-assets/heart-right.png"}

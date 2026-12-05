@@ -372,6 +372,7 @@ export function buildContributorPosterHtml(
     portraitDataUrl: string;
     diusyncLogoUri: string;
     diuCrestUri: string;
+    posterBaseUri?: string;
     appTileUri?: string;
     heartLeftUri?: string;
     heartRightUri?: string;
@@ -409,6 +410,10 @@ export function buildContributorPosterHtml(
     ? `<img class="heart-right-img" src="${assets.heartRightUri}" alt="" />`
     : "";
 
+  const baseImgHtml = assets.posterBaseUri
+    ? `<img class="poster-base-bg" src="${assets.posterBaseUri}" alt="" />`
+    : `<div class="bg-drape"></div>`;
+
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -417,7 +422,7 @@ export function buildContributorPosterHtml(
   <title>${safeTitle} – ${escapeHtml(config.roleTop)} ${escapeHtml(config.roleBot)} | DIUSync</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Germania+One&family=Montserrat:wght@400;500;600;700;800&family=Six+Caps&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Six+Caps&family=Squada+One&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after {
       box-sizing: border-box;
@@ -427,8 +432,6 @@ export function buildContributorPosterHtml(
 
     :root {
       --cream: #dfd2be;
-      --footer-bg-top: #ccb8a4;
-      --footer-bg-bot: #c1ac95;
       --ink-dark: #191715;
     }
 
@@ -453,30 +456,21 @@ export function buildContributorPosterHtml(
       user-select: none;
     }
 
-    .bg-drape {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      background:
-        radial-gradient(ellipse 68% 54% at 50% 42%, rgba(44, 43, 46, 0.42) 0%, rgba(10, 10, 12, 0.94) 72%, #060607 100%),
-        linear-gradient(132deg, #17171a 0%, #080809 28%, #151518 52%, #070708 76%, #131316 100%);
-    }
-
-    .deco-svg {
+    .poster-base-bg {
       position: absolute;
       inset: 0;
       width: 764px;
       height: 1024px;
-      z-index: 2;
+      z-index: 1;
+      object-fit: cover;
       pointer-events: none;
     }
 
-    .bg-grain {
+    .bg-drape {
       position: absolute;
       inset: 0;
-      z-index: 3;
-      opacity: 0.04;
-      pointer-events: none;
+      z-index: 1;
+      background: #0d0d0e;
     }
 
     .watermark-wrap {
@@ -489,7 +483,7 @@ export function buildContributorPosterHtml(
     .top-left {
       position: absolute;
       top: 28px;
-      left: 44px;
+      left: 42px;
       z-index: 6;
       color: var(--cream);
       font-family: 'Montserrat', sans-serif;
@@ -498,7 +492,7 @@ export function buildContributorPosterHtml(
       line-height: 1.32;
       letter-spacing: 0.04em;
       text-transform: uppercase;
-      opacity: 0.9;
+      opacity: 0.92;
     }
 
     .top-right {
@@ -512,12 +506,12 @@ export function buildContributorPosterHtml(
       font-weight: 500;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      opacity: 0.9;
+      opacity: 0.92;
     }
 
     .name-badges {
       position: absolute;
-      top: 156px;
+      top: 154px;
       right: 54px;
       z-index: 8;
       display: flex;
@@ -527,39 +521,28 @@ export function buildContributorPosterHtml(
     }
 
     .name-pill {
-      background: linear-gradient(180deg, rgba(24, 24, 26, 0.95) 0%, rgba(14, 14, 16, 0.97) 100%);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      background: linear-gradient(180deg, rgba(22, 22, 24, 0.96) 0%, rgba(14, 14, 15, 0.98) 100%);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.72);
       border-radius: 7px;
       color: #dfd0ba;
-      font-family: 'Germania One', Georgia, serif;
+      font-family: 'Squada One', Impact, sans-serif;
       font-weight: 400;
       text-transform: uppercase;
       letter-spacing: 0.025em;
-      line-height: 0.95;
+      line-height: 0.92;
       text-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
       display: inline-block;
     }
 
     .name-pill.top {
-      font-size: 38px;
-      padding: 5px 18px 6px 20px;
+      font-size: 42px;
+      padding: 4px 18px 5px 22px;
     }
 
     .name-pill.bot {
-      font-size: 37px;
-      padding: 5px 18px 6px 22px;
+      font-size: 41px;
+      padding: 4px 18px 5px 24px;
       margin-right: 2px;
-    }
-
-    .portrait-aura {
-      position: absolute;
-      left: 165px;
-      top: 44px;
-      width: 435px;
-      height: 600px;
-      z-index: 9;
-      background: radial-gradient(ellipse 55% 60% at 50% 45%, rgba(255, 240, 220, 0.07) 0%, transparent 72%);
-      pointer-events: none;
     }
 
     .portrait-img {
@@ -588,18 +571,18 @@ export function buildContributorPosterHtml(
       background: radial-gradient(circle at 35% 30%, #2b2b2f 0%, #141416 100%);
       border: 2px solid rgba(223, 210, 190, 0.25);
       color: var(--cream);
-      font-family: 'Germania One', Georgia, serif;
+      font-family: 'Squada One', Impact, sans-serif;
       font-size: 96px;
     }
 
     .lower-fade {
       position: absolute;
-      left: 0;
-      right: 0;
-      top: 620px;
-      height: 210px;
+      left: 215px;
+      right: 215px;
+      top: 615px;
+      height: 95px;
       z-index: 11;
-      background: linear-gradient(180deg, rgba(8, 8, 9, 0) 0%, rgba(8, 8, 9, 0.5) 34%, rgba(8, 8, 9, 0.94) 68%, rgba(8, 8, 9, 1) 100%);
+      background: linear-gradient(180deg, rgba(13, 13, 14, 0) 0%, rgba(13, 13, 14, 0.72) 55%, rgba(13, 13, 14, 0.98) 100%);
       pointer-events: none;
     }
 
@@ -623,9 +606,7 @@ export function buildContributorPosterHtml(
       height: 111px;
       z-index: 13;
       border-radius: 22px;
-      background: linear-gradient(145deg, #252528 0%, #111113 58%, #0a0a0c 100%);
-      border: 1.4px solid rgba(255, 255, 255, 0.16);
-      box-shadow: 0 20px 42px rgba(0, 0, 0, 0.88);
+      background: #141416;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -661,7 +642,7 @@ export function buildContributorPosterHtml(
       position: absolute;
       left: 0;
       right: 0;
-      top: 660px;
+      top: 656px;
       z-index: 15;
       text-align: center;
       pointer-events: none;
@@ -669,13 +650,13 @@ export function buildContributorPosterHtml(
     }
 
     .role-title {
-      font-family: 'Germania One', Georgia, serif;
+      font-family: 'Squada One', Impact, sans-serif;
       font-weight: 400;
-      font-size: 74px;
-      line-height: 0.92;
+      font-size: 84px;
+      line-height: 0.9;
       letter-spacing: 0.015em;
       text-transform: uppercase;
-      background: linear-gradient(180deg, #fff5e2 0%, #ebdcc1 58%, #ccb99c 100%);
+      background: linear-gradient(180deg, #fff5e2 0%, #ebdcc1 58%, #cbb89a 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
@@ -685,10 +666,10 @@ export function buildContributorPosterHtml(
 
     .role-sub {
       margin-top: 2px;
-      font-family: 'Germania One', Georgia, serif;
+      font-family: 'Squada One', Impact, sans-serif;
       font-weight: 400;
-      font-size: 48px;
-      line-height: 0.95;
+      font-size: 54px;
+      line-height: 0.92;
       letter-spacing: 0.025em;
       text-transform: uppercase;
       background: linear-gradient(180deg, #fcf0da 0%, #e4d3b6 60%, #c6b194 100%);
@@ -709,41 +690,32 @@ export function buildContributorPosterHtml(
       text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
     }
 
-    .action-bar-frame {
+    .action-left-text {
       position: absolute;
-      left: 41px;
-      right: 41px;
-      top: 853px;
-      height: 74px;
-      z-index: 16;
-      border-radius: 22px;
-      border: 1.4px solid #b5a592;
-      background: linear-gradient(180deg, #131315 0%, #0b0b0d 100%);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.82), inset 0 1px 0 rgba(255, 255, 255, 0.05);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 16px;
-    }
-
-    .action-side {
-      display: flex;
-      align-items: center;
-      gap: 12px;
+      left: 102px;
+      top: 870px;
+      width: 175px;
+      z-index: 17;
       color: var(--cream);
       text-decoration: none;
-      max-width: 225px;
     }
 
-    .action-side.right {
+    .action-right-text {
+      position: absolute;
+      right: 102px;
+      top: 870px;
+      width: 175px;
+      z-index: 17;
       text-align: right;
+      color: var(--cream);
+      text-decoration: none;
     }
 
     .action-meta small {
       display: block;
       font-size: 11px;
       font-weight: 600;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.055em;
       text-transform: uppercase;
       color: #d8c8b4;
       line-height: 1.25;
@@ -755,91 +727,17 @@ export function buildContributorPosterHtml(
       font-weight: 500;
       color: #f0e4d2;
       letter-spacing: -0.01em;
-      line-height: 1.2;
+      line-height: 1.25;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
 
-    .cream-badge-sq {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: #dfd1bd;
-      display: grid;
-      place-items: center;
-      flex: none;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
-    }
-
-    .center-bank-card {
+    .footer-left-label {
       position: absolute;
-      left: 50%;
-      top: 818px;
-      width: 172px;
-      height: 128px;
-      transform: translateX(-50%);
-      z-index: 18;
-      border-radius: 22px;
-      border: 1.4px solid #a69785;
-      background: radial-gradient(circle at 50% 34%, #222225 0%, #131315 65%, #0c0c0e 100%);
-      box-shadow:
-        0 18px 38px rgba(0, 0, 0, 0.94),
-        inset 0 1px 1px rgba(255, 255, 255, 0.16);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 8px 8px 10px;
-      text-align: center;
-    }
-
-    .center-bank-card img {
-      width: 44px;
-      height: 44px;
-      object-fit: contain;
-      margin-bottom: 6px;
-      filter: drop-shadow(0 3px 8px rgba(0, 145, 255, 0.4));
-    }
-
-    .center-bank-card .bank-title {
-      font-family: 'Montserrat', sans-serif;
-      font-size: 19px;
-      font-weight: 800;
-      letter-spacing: 0.05em;
-      color: #dfd0be;
-      line-height: 1.15;
-    }
-
-    .center-bank-card .bank-sub {
-      margin-top: 2px;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      color: #cfc0ad;
-      text-transform: uppercase;
-    }
-
-    .footer-bar {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 55px;
-      z-index: 20;
-      border-top-left-radius: 26px;
-      border-top-right-radius: 26px;
-      background: linear-gradient(180deg, var(--footer-bg-top) 0%, var(--footer-bg-bot) 100%);
-      box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.35);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 42px;
-      color: var(--ink-dark);
-    }
-
-    .footer-label {
+      left: 42px;
+      bottom: 17px;
+      z-index: 21;
       font-family: 'Montserrat', sans-serif;
       font-size: 14.5px;
       font-weight: 600;
@@ -848,142 +746,39 @@ export function buildContributorPosterHtml(
       color: #211e1c;
     }
 
-    .footer-logos {
+    .footer-right-label {
       position: absolute;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      align-items: center;
-      gap: 24px;
-    }
-
-    .footer-badge-dark {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: #0d1624;
-      border: 1.5px solid rgba(255, 255, 255, 0.28);
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.32);
-      display: grid;
-      place-items: center;
-      overflow: hidden;
-    }
-
-    .footer-badge-dark img {
-      width: 24px;
-      height: 24px;
-      object-fit: contain;
-    }
-
-    .footer-diu-crest {
-      height: 34px;
-      width: auto;
-      object-fit: contain;
-      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.25));
+      right: 42px;
+      bottom: 17px;
+      z-index: 21;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 14.5px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: #211e1c;
     }
   </style>
 </head>
 <body>
   <main class="poster" aria-label="DIUSync Contributor Poster">
-    <div class="bg-drape"></div>
-
-    <svg class="deco-svg" viewBox="0 0 764 1024" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <filter id="silkBlur">
-          <feGaussianBlur stdDeviation="24" />
-        </filter>
-        <pattern id="halftoneGrid" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-          <circle cx="3" cy="3" r="1.45" fill="#d9cbb7" opacity="0.52" />
-        </pattern>
-        <pattern id="softDots" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-          <circle cx="2" cy="2" r="1.2" fill="#231f1b" opacity="0.28" />
-        </pattern>
-        <linearGradient id="creamArcGrad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#e3d5c3" />
-          <stop offset="50%" stop-color="#cfc0ad" />
-          <stop offset="100%" stop-color="#bcae9b" />
-        </linearGradient>
-        <radialGradient id="topCenterGlow" cx="50%" cy="0%" r="48%">
-          <stop offset="0%" stop-color="#f2e6d4" stop-opacity="0.16" />
-          <stop offset="100%" stop-color="#f2e6d4" stop-opacity="0" />
-        </radialGradient>
-        <radialGradient id="cornerDotsBL" cx="3%" cy="94%" r="23%">
-          <stop offset="0%" stop-color="#fff" stop-opacity="0.85" />
-          <stop offset="60%" stop-color="#fff" stop-opacity="0.32" />
-          <stop offset="100%" stop-color="#fff" stop-opacity="0" />
-        </radialGradient>
-        <radialGradient id="cornerDotsBR" cx="97%" cy="92%" r="23%">
-          <stop offset="0%" stop-color="#fff" stop-opacity="0.85" />
-          <stop offset="60%" stop-color="#fff" stop-opacity="0.32" />
-          <stop offset="100%" stop-color="#fff" stop-opacity="0" />
-        </radialGradient>
-        <radialGradient id="flankDotsL" cx="0%" cy="58%" r="22%">
-          <stop offset="0%" stop-color="#fff" stop-opacity="0.55" />
-          <stop offset="100%" stop-color="#fff" stop-opacity="0" />
-        </radialGradient>
-        <radialGradient id="flankDotsR" cx="100%" cy="48%" r="22%">
-          <stop offset="0%" stop-color="#fff" stop-opacity="0.55" />
-          <stop offset="100%" stop-color="#fff" stop-opacity="0" />
-        </radialGradient>
-        <mask id="maskCornerBL"><rect width="764" height="1024" fill="url(#cornerDotsBL)" /></mask>
-        <mask id="maskCornerBR"><rect width="764" height="1024" fill="url(#cornerDotsBR)" /></mask>
-        <mask id="maskFlankL"><rect width="764" height="1024" fill="url(#flankDotsL)" /></mask>
-        <mask id="maskFlankR"><rect width="764" height="1024" fill="url(#flankDotsR)" /></mask>
-      </defs>
-
-      <!-- Diagonal dark silk curtain folds -->
-      <g filter="url(#silkBlur)" opacity="0.56">
-        <path d="M -40 160 Q 170 240 310 520 L 180 560 Q 60 320 -60 260 Z" fill="#232225" />
-        <path d="M 810 120 Q 600 220 460 510 L 620 560 Q 720 340 830 260 Z" fill="#262528" />
-        <path d="M -30 420 Q 120 450 220 710 L 70 760 Q -20 580 -50 510 Z" fill="#1e1d20" />
-        <path d="M 800 390 Q 650 430 550 710 L 700 760 Q 790 570 830 490 Z" fill="#222124" />
-      </g>
-
-      <!-- Subtle angled halftone dot texture strictly in outer edges & lower corners -->
-      <rect width="764" height="1024" fill="url(#halftoneGrid)" mask="url(#maskFlankL)" opacity="0.22" />
-      <rect width="764" height="1024" fill="url(#halftoneGrid)" mask="url(#maskFlankR)" opacity="0.22" />
-      <rect width="764" height="1024" fill="url(#halftoneGrid)" mask="url(#maskCornerBL)" opacity="0.34" />
-      <rect width="764" height="1024" fill="url(#halftoneGrid)" mask="url(#maskCornerBR)" opacity="0.34" />
-
-      <!-- Soft top center ambient glow & outer rings -->
-      <ellipse cx="382" cy="18" rx="220" ry="150" fill="url(#topCenterGlow)" />
-      <circle cx="382" cy="-26" r="256" fill="none" stroke="rgba(225,213,195,0.06)" stroke-width="2" />
-      <circle cx="382" cy="-26" r="322" fill="none" stroke="rgba(225,213,195,0.04)" stroke-width="1.5" />
-
-      <!-- Top center cream arc with fine halftone perforation -->
-      <circle cx="382" cy="-26" r="196" fill="none" stroke="url(#creamArcGrad)" stroke-width="19" opacity="0.92" />
-      <circle cx="382" cy="-26" r="196" fill="none" stroke="url(#softDots)" stroke-width="19" opacity="0.55" />
-
-      <!-- Exact lower curved arcs matching reference symmetry -->
-      <path d="M -12 780 Q 105 852 162 974" fill="none" stroke="url(#creamArcGrad)" stroke-width="24" stroke-linecap="round" opacity="0.94" />
-      <path d="M -12 780 Q 105 852 162 974" fill="none" stroke="url(#softDots)" stroke-width="24" opacity="0.6" />
-
-      <path d="M 780 788 Q 645 835 542 974" fill="none" stroke="url(#creamArcGrad)" stroke-width="32" stroke-linecap="round" opacity="0.94" />
-      <path d="M 780 788 Q 645 835 542 974" fill="none" stroke="url(#softDots)" stroke-width="32" opacity="0.6" />
-    </svg>
-
-    <svg class="bg-grain" viewBox="0 0 764 1024" xmlns="http://www.w3.org/2000/svg">
-      <filter id="filmNoise">
-        <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" stitchTiles="stitch" />
-      </filter>
-      <rect width="764" height="1024" filter="url(#filmNoise)" />
-    </svg>
+    ${baseImgHtml}
 
     <svg class="watermark-wrap" viewBox="0 0 764 1024" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <linearGradient id="syncGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#dfd2bd" stop-opacity="0.88" />
-          <stop offset="56%" stop-color="#cdc0aa" stop-opacity="0.68" />
-          <stop offset="88%" stop-color="#9e927f" stop-opacity="0.3" />
-          <stop offset="100%" stop-color="#080809" stop-opacity="0.02" />
+          <stop offset="0%" stop-color="#dfd2bd" stop-opacity="0.9" />
+          <stop offset="56%" stop-color="#cdc0aa" stop-opacity="0.7" />
+          <stop offset="88%" stop-color="#9e927f" stop-opacity="0.32" />
+          <stop offset="100%" stop-color="#0d0d0e" stop-opacity="0.02" />
         </linearGradient>
-        <pattern id="syncDots" width="5" height="5" patternUnits="userSpaceOnUse">
+        <pattern id="syncDots" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
           <circle cx="2" cy="2" r="1.2" fill="#181715" opacity="0.34" />
         </pattern>
       </defs>
-      <g transform="translate(382, 642) scale(1.22, 1.24)">
-        <text x="0" y="0" text-anchor="middle" font-family="'Six Caps', Impact, sans-serif" font-size="420" font-weight="400" letter-spacing="10" fill="url(#syncGrad)">${escapeHtml(config.watermarkText || "SYNC")}</text>
-        <text x="0" y="0" text-anchor="middle" font-family="'Six Caps', Impact, sans-serif" font-size="420" font-weight="400" letter-spacing="10" fill="url(#syncDots)" opacity="0.32">${escapeHtml(config.watermarkText || "SYNC")}</text>
+      <g transform="translate(382, 646) scale(1.20, 1.24)">
+        <text x="0" y="0" text-anchor="middle" font-family="'Six Caps', Impact, sans-serif" font-size="425" font-weight="400" letter-spacing="10" fill="url(#syncGrad)">${escapeHtml(config.watermarkText || "SYNC")}</text>
+        <text x="0" y="0" text-anchor="middle" font-family="'Six Caps', Impact, sans-serif" font-size="425" font-weight="400" letter-spacing="10" fill="url(#syncDots)" opacity="0.32">${escapeHtml(config.watermarkText || "SYNC")}</text>
       </g>
     </svg>
 
@@ -998,7 +793,6 @@ export function buildContributorPosterHtml(
       ${botPillHtml}
     </div>
 
-    <div class="portrait-aura"></div>
     ${portraitBlock}
     <div class="lower-fade"></div>
 
@@ -1012,53 +806,18 @@ export function buildContributorPosterHtml(
       <p class="role-org">${escapeHtml(config.orgLabel)}</p>
     </section>
 
-    <div class="action-bar-frame">
-      <a class="action-side" href="${escapeHtml(config.websiteHref)}" target="_blank" rel="noopener">
-        <div class="cream-badge-sq">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="12" cy="12" r="9.5" stroke="#161513" stroke-width="1.9" />
-            <ellipse cx="12" cy="12" rx="4.5" ry="9.5" stroke="#161513" stroke-width="1.6" />
-            <line x1="12" y1="2.5" x2="12" y2="21.5" stroke="#161513" stroke-width="1.6" />
-            <line x1="2.5" y1="12" x2="21.5" y2="12" stroke="#161513" stroke-width="1.6" />
-            <path d="M4 7.8 H20" stroke="#161513" stroke-width="1.4" />
-            <path d="M4 16.2 H20" stroke="#161513" stroke-width="1.4" />
-          </svg>
-        </div>
-        <div class="action-meta">
-          <small>${escapeHtml(config.websiteLabel)}</small>
-          <strong>${escapeHtml(config.websiteValue)}</strong>
-        </div>
-      </a>
+    <a class="action-left-text action-meta" href="${escapeHtml(config.websiteHref)}" target="_blank" rel="noopener">
+      <small>${escapeHtml(config.websiteLabel)}</small>
+      <strong>${escapeHtml(config.websiteValue)}</strong>
+    </a>
 
-      <a class="action-side right" href="${escapeHtml(config.ctaHref)}" target="_blank" rel="noopener">
-        <div class="action-meta">
-          <small>${escapeHtml(config.ctaLabel)}</small>
-          <strong>${escapeHtml(config.ctaValue)}</strong>
-        </div>
-        <div class="cream-badge-sq">
-          <svg width="21" height="21" viewBox="0 0 24 24" fill="#161513" xmlns="http://www.w3.org/2000/svg">
-            <path d="M21.8 4.2L2.6 11.6c-1.3.5-1.3 1.3-.2 1.6l4.9 1.5 11.4-7.2c.5-.3 1-.1.6.2L10 16l-.4 5.1c.6 0 .9-.3 1.2-.6l2.4-2.3 4.9 3.6c.9.5 1.5.2 1.8-.8l3.2-15.1c.3-1.3-.5-1.9-1.3-1.7z" />
-          </svg>
-        </div>
-      </a>
-    </div>
+    <a class="action-right-text action-meta" href="${escapeHtml(config.ctaHref)}" target="_blank" rel="noopener">
+      <small>${escapeHtml(config.ctaLabel)}</small>
+      <strong>${escapeHtml(config.ctaValue)}</strong>
+    </a>
 
-    <div class="center-bank-card">
-      <img src="${assets.diusyncLogoUri}" alt="DIUSync Emblem" />
-      <div class="bank-title">${escapeHtml(config.centerTitle)}</div>
-      <div class="bank-sub">${escapeHtml(config.centerSub)}</div>
-    </div>
-
-    <footer class="footer-bar">
-      <span class="footer-label">${escapeHtml(config.footerLeft)}</span>
-      <div class="footer-logos">
-        <div class="footer-badge-dark">
-          <img src="${assets.diusyncLogoUri}" alt="DIUSync" />
-        </div>
-        <img class="footer-diu-crest" src="${assets.diuCrestUri}" alt="Daffodil International University" />
-      </div>
-      <span class="footer-label">${escapeHtml(config.footerRight)}</span>
-    </footer>
+    <span class="footer-left-label">${escapeHtml(config.footerLeft)}</span>
+    <span class="footer-right-label">${escapeHtml(config.footerRight)}</span>
   </main>
 
   <script>
