@@ -27,6 +27,8 @@ import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { uploadImageSafe } from "@/lib/image-upload";
 import { normalizeMediaUrl } from "@/lib/utils";
 import { ImageCropperModal } from "@/components/ui/ImageCropperModal";
+import { ContributorPosterModal } from "@/components/admin/ContributorPosterModal";
+import type { Contributor } from "@/lib/types";
 import "./admin-dashboard.css";
 
 function ContributorAvatar({ name, imageUrl }: { name: string; imageUrl?: string }) {
@@ -86,6 +88,8 @@ export function ContributorsPanel() {
   const [cropperOpen, setCropperOpen] = useState(false);
   const [pendingCropFile, setPendingCropFile] = useState<File | null>(null);
   const [cropSrc, setCropSrc] = useState<string | null>(null);
+  const [posterOpen, setPosterOpen] = useState(false);
+  const [posterContributor, setPosterContributor] = useState<Contributor | null>(null);
 
   const [activeCategory, setActiveCategory] = useState<"all" | "leads" | "advisors" | "contributors">("all");
 
@@ -247,13 +251,25 @@ export function ContributorsPanel() {
             </p>
           </div>
 
-          <button
-            type="button"
-            onClick={() => openModal()}
-            className="diu-bt p"
-          >
-            <Plus className="h-4 w-4" /> Add Contributor
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                setPosterContributor(null);
+                setPosterOpen(true);
+              }}
+              className="diu-bt"
+            >
+              <Sparkles className="h-4 w-4 text-sky-400" /> Poster Studio
+            </button>
+            <button
+              type="button"
+              onClick={() => openModal()}
+              className="diu-bt p"
+            >
+              <Plus className="h-4 w-4" /> Add Contributor
+            </button>
+          </div>
         </div>
       </div>
 
@@ -430,6 +446,18 @@ export function ContributorsPanel() {
                   </div>
 
                   <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setPosterContributor(c);
+                        setPosterOpen(true);
+                      }}
+                      className="diu-bt sm"
+                      style={{ height: "30px", fontSize: "11px" }}
+                      title="Generate 1:1 Poster Card"
+                    >
+                      <Sparkles className="h-3 w-3 text-sky-400" /> Poster
+                    </button>
                     <button
                       type="button"
                       onClick={() => openModal(c)}
@@ -727,6 +755,14 @@ export function ContributorsPanel() {
         onCropComplete={handleCropComplete}
         circularMaskDefault={false}
         title="Crop Contributor Avatar (1:1 Ratio)"
+      />
+
+      {/* Contributor Poster Studio Modal (Auto BG Removal + 1:1 HTML/PNG Export) */}
+      <ContributorPosterModal
+        isOpen={posterOpen}
+        onClose={() => setPosterOpen(false)}
+        contributors={contributors}
+        initialContributor={posterContributor}
       />
     </div>
   );
