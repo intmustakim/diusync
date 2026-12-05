@@ -1,12 +1,11 @@
 import React, { useMemo, useState } from "react";
-import { Calendar, Clock, DoorOpen, Columns3 } from "lucide-react";
+import { Calendar, Clock, Armchair, ChevronRight } from "lucide-react";
 import type { ClassEntry } from "@/lib/types";
 import { formatTime, timeToMinutes } from "@/lib/normalize";
 import { RoutineEmptyState } from "./RoutineEmptyState";
 import {
   ExamRoomColumnsModal,
-  extractExamRoomDetails,
-  formatRoomTriggerSummary,
+  getSeatPlanTriggerInfo,
 } from "./ExamRoomColumnsModal";
 
 export interface ExamDateColumn {
@@ -250,8 +249,7 @@ export function ExamRoutineGrid({
                     <div key={col.key} className="cc">
                       <div className="flex flex-col gap-2">
                         {entries.map((item, pos) => {
-                          const roomDetails = extractExamRoomDetails(item);
-                          const { primaryText, hasColumns } = formatRoomTriggerSummary(roomDetails);
+                          const { isLive, roomCount } = getSeatPlanTriggerInfo(item);
 
                           return (
                             <div
@@ -274,16 +272,20 @@ export function ExamRoutineGrid({
                               )}
                               <button
                                 type="button"
-                                className="exm-grid-rm-btn"
+                                className={`exm-grid-rm-btn ${isLive ? "is-live" : "is-pending"}`}
                                 onClick={() => setSelectedExamForRooms(item)}
-                                title="Click to view rooms & seat columns"
+                                title={isLive ? "View rooms & column seat plan" : "Seat plan status"}
                               >
-                                <DoorOpen className="w-3.5 h-3.5 shrink-0" />
-                                <span className="truncate">{primaryText}</span>
-                                <span className="exm-grid-col-tag">
-                                  <Columns3 className="w-3 h-3" />
-                                  {hasColumns ? "Cols" : "Rooms"}
-                                </span>
+                                <Armchair className="w-3.5 h-3.5 shrink-0" />
+                                <span>Seat Plan</span>
+                                {isLive ? (
+                                  <span className="exm-grid-col-tag">
+                                    {roomCount} {roomCount === 1 ? "room" : "rooms"}
+                                    <ChevronRight className="w-3 h-3" />
+                                  </span>
+                                ) : (
+                                  <span className="exm-grid-soon-tag">Soon</span>
+                                )}
                               </button>
                             </div>
                           );
@@ -325,7 +327,7 @@ export function ExamRoutineGrid({
           <span>Day</span>
           <span>Time</span>
           <span>Course</span>
-          <span>Room &amp; Seat Plan</span>
+          <span>Seat Plan</span>
         </div>
 
         <div className="dl">
@@ -356,8 +358,7 @@ export function ExamRoutineGrid({
                     </div>
                     <div>
                       {dateEntries.map((item, idx) => {
-                        const roomDetails = extractExamRoomDetails(item);
-                        const { primaryText, totalSeats, hasColumns } = formatRoomTriggerSummary(roomDetails);
+                        const { isLive, roomCount, totalSeats } = getSeatPlanTriggerInfo(item);
                         return (
                           <div key={item.id ?? idx} className="rw exam-rw">
                             <span className="tm2">
@@ -370,21 +371,25 @@ export function ExamRoutineGrid({
                               <small>
                                 Batch {item.batch || "48"}
                                 {item.major ? ` · Major: ${item.major}` : ""}
-                                {totalSeats > 0 ? ` · ${totalSeats} seats` : ""}
+                                {isLive && totalSeats > 0 ? ` · ${totalSeats} seats` : ""}
                               </small>
                             </div>
                             <button
                               type="button"
-                              className="rm2 exam-rm-btn"
+                              className={`rm2 exam-rm-btn ${isLive ? "is-live" : "is-pending"}`}
                               onClick={() => setSelectedExamForRooms(item)}
-                              title="View room numbers and column layout"
+                              title={isLive ? "Open Seat Plan modal" : "Seat plan not published yet"}
                             >
-                              <DoorOpen className="i" strokeWidth={1.7} />
-                              <span className="truncate">{primaryText}</span>
-                              <span className="exm-rm-pill">
-                                <Columns3 className="w-3 h-3" />
-                                {hasColumns ? "Columns" : "Details"}
-                              </span>
+                              <Armchair className="i" strokeWidth={1.7} />
+                              <span>Seat Plan</span>
+                              {isLive ? (
+                                <span className="exm-rm-pill">
+                                  {roomCount} {roomCount === 1 ? "room" : "rooms"}
+                                  <ChevronRight className="w-3 h-3" />
+                                </span>
+                              ) : (
+                                <span className="exm-rm-soon-pill">Soon</span>
+                              )}
                             </button>
                           </div>
                         );
@@ -424,8 +429,7 @@ export function ExamRoutineGrid({
                   </div>
                   <div>
                     {dateEntries.map((item, idx) => {
-                      const roomDetails = extractExamRoomDetails(item);
-                      const { primaryText, totalSeats, hasColumns } = formatRoomTriggerSummary(roomDetails);
+                      const { isLive, roomCount, totalSeats } = getSeatPlanTriggerInfo(item);
                       return (
                         <div key={item.id ?? idx} className="rw exam-rw">
                           <span className="tm2">
@@ -438,21 +442,25 @@ export function ExamRoutineGrid({
                             <small>
                               Batch {item.batch || "48"}
                               {item.major ? ` · Major: ${item.major}` : ""}
-                              {totalSeats > 0 ? ` · ${totalSeats} seats` : ""}
+                              {isLive && totalSeats > 0 ? ` · ${totalSeats} seats` : ""}
                             </small>
                           </div>
                           <button
                             type="button"
-                            className="rm2 exam-rm-btn"
+                            className={`rm2 exam-rm-btn ${isLive ? "is-live" : "is-pending"}`}
                             onClick={() => setSelectedExamForRooms(item)}
-                            title="View room numbers and column layout"
+                            title={isLive ? "Open Seat Plan modal" : "Seat plan not published yet"}
                           >
-                            <DoorOpen className="i" strokeWidth={1.7} />
-                            <span className="truncate">{primaryText}</span>
-                            <span className="exm-rm-pill">
-                              <Columns3 className="w-3 h-3" />
-                              {hasColumns ? "Columns" : "Details"}
-                            </span>
+                            <Armchair className="i" strokeWidth={1.7} />
+                            <span>Seat Plan</span>
+                            {isLive ? (
+                              <span className="exm-rm-pill">
+                                {roomCount} {roomCount === 1 ? "room" : "rooms"}
+                                <ChevronRight className="w-3 h-3" />
+                              </span>
+                            ) : (
+                              <span className="exm-rm-soon-pill">Soon</span>
+                            )}
                           </button>
                         </div>
                       );

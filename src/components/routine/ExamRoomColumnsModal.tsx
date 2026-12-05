@@ -2,7 +2,18 @@
 
 import React, { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { X, DoorOpen, Calendar, Clock, Users, Columns3, ShieldCheck } from "lucide-react";
+import {
+  X,
+  DoorOpen,
+  Calendar,
+  Clock,
+  Users,
+  Columns3,
+  ShieldCheck,
+  ChevronRight,
+  ArrowLeft,
+  Armchair,
+} from "lucide-react";
 import type { ClassEntry } from "@/lib/types";
 import { formatTime } from "@/lib/normalize";
 
@@ -25,6 +36,10 @@ export function normalizeRoomLabel(raw: string): string {
 
 export function extractExamRoomDetails(item: ClassEntry): ExamRoomDetail[] {
   const rawAny = (item as any)?.raw;
+  if (rawAny?.seatPlanLive === false) {
+    return [];
+  }
+
   const structuredRooms = Array.isArray(rawAny?.rooms) ? rawAny.rooms : null;
 
   if (structuredRooms && structuredRooms.length > 0) {
@@ -53,7 +68,7 @@ export function extractExamRoomDetails(item: ClassEntry): ExamRoomDetail[] {
   }
 
   const fallbackText = (item.rawRoom || item.room || "").trim();
-  if (!fallbackText || fallbackText === "—") {
+  if (!fallbackText || fallbackText === "—" || /^tba\b/i.test(fallbackText)) {
     return [];
   }
 
@@ -77,27 +92,25 @@ export function extractExamRoomDetails(item: ClassEntry): ExamRoomDetail[] {
     });
 }
 
-export function formatRoomTriggerSummary(rooms: ExamRoomDetail[]): {
-  primaryText: string;
+export function getSeatPlanTriggerInfo(item: ClassEntry): {
+  isLive: boolean;
+  roomCount: number;
   totalSeats: number;
-  hasColumns: boolean;
 } {
-  if (!rooms || rooms.length === 0) {
-    return { primaryText: "Exam Hall", totalSeats: 0, hasColumns: false };
+  const rawAny = (item as any)?.raw;
+  if (rawAny?.seatPlanLive === false) {
+    return { isLive: false, roomCount: 0, totalSeats: 0 };
   }
-
-  const totalSeats = rooms.reduce((sum, r) => sum + (r.seats || 0), 0);
-  const hasColumns = rooms.some((r) => r.columns && r.columns.length > 0);
-
-  const shortNames = rooms.map((r) => r.room.replace(/^Room\s+/i, "").trim());
-  const primaryText =
-    shortNames.length === 1
-      ? normalizeRoomLabel(shortNames[0])
-      : shortNames.length === 2
-      ? `Room ${shortNames[0]}, ${shortNames[1]}`
-      : `Room ${shortNames[0]}, ${shortNames[1]} +${shortNames.length - 2}`;
-
-  return { primaryText, totalSeats, hasColumns };
+  const rooms = extractExamRoomDetails(item);
+  const totalSeats =
+    typeof rawAny?.total === "number"
+      ? rawAny.total
+      : rooms.reduce((sum, r) => sum + (r.seats || 0), 0);
+  return {
+    isLive: rooms.length > 0,
+    roomCount: rooms.length,
+    totalSeats,
+  };
 }
 
 export function ExamRoomColumnsModal({
@@ -108,10 +121,16 @@ export function ExamRoomColumnsModal({
   onClose: () => void;
 }) {
   const [mounted, setMounted] = useState(false);
+  const [selectedRoomIdx, setSelectedRoomIdx] = useState<number | null>(null);
 
   useEffect(() => {
     setMounted(true);
   }, []);
+
+  // Always start on Step 1 (Room List) whenever opening a different exam card
+  useEffect(() => {
+    setSelectedRoomIdx(null);
+  }, [item]);
 
   useEffect(() => {
     if (!item) return;
@@ -119,7 +138,13 @@ export function ExamRoomColumnsModal({
     document.body.style.overflow = "hidden";
 
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") {
+        if (selectedRoomIdx !== null) {
+          setSelectedRoomIdx(null);
+        } else {
+          onClose();
+        }
+      }
     };
     window.addEventListener("keydown", onKeyDown);
 
@@ -127,12 +152,17 @@ export function ExamRoomColumnsModal({
       document.body.style.overflow = prevOverflow;
       window.removeEventListener("keydown", onKeyDown);
     };
-  }, [item, onClose]);
+  }, [item, selectedRoomIdx, onClose]);
 
   if (!mounted || !item) return null;
 
   const rooms = extractExamRoomDetails(item);
   const rawAny = (item as any)?.raw || {};
+  const isSeatPlanPending = rawAny.seatPlanLive === false || rooms.length === 0;
+  const seatPlanStatus =
+    (rawAny.seatPlanStatus as string | undefined) ||
+    "Room numbers and column seat plans have not been published yet.";
+
   const sectionLabel =
     rawAny.section ||
     (item.batch && item.section ? `${item.batch}_${item.section}` : item.batch || "Section");
@@ -149,6 +179,88 @@ export function ExamRoomColumnsModal({
     item.startTime && item.endTime
       ? `${formatTime(item.startTime)} – ${formatTime(item.endTime)}`
       : rawAny.slotTime || "";
+
+  const activeRoom =
+    selectedRoomIdx !== null && rooms[selectedRoomIdx] ? rooms[selectedRoomIdx] : null;
+
+  const renderColumnGrid = (roomObj: ExamRoomDetail) => {
+    const colsMap = new Map<number, number>();
+    for (const c of roomObj.columns) {
+      colsMap.set(c.col, (colsMap.get(c.col) || 0) + c.seats);
+    }
+
+    const maxColInData =
+      roomObj.columns.length > 0 ? Math.max(...roomObj.columns.map((c) => c.col)) : 0;
+    const totalColsToShow =
+      maxColInData > 0
+        ? Math.max(6, maxColInData % 2 === 1 ? maxColInData + 1 : maxColInData)
+        : 0;
+
+    return (
+      <section className="exm-room-box">
+        <div className="exm-room-hd">
+          <div className="exm-room-name">
+            <DoorOpen className="w-4 h-4" />
+            <span>{normalizeRoomLabel(roomObj.room)}</span>
+          </div>
+          <div className="exm-room-stats">
+            {roomObj.columns.length > 0 && (
+              <span className="exm-col-summary">
+                Your columns: {roomObj.columns.map((c) => `Col-${c.col}`).join(", ")}
+              </span>
+            )}
+            {roomObj.seats ? <span className="exm-room-seats">{roomObj.seats} seats</span> : null}
+          </div>
+        </div>
+
+        {totalColsToShow > 0 ? (
+          <div className="exm-cols-grid">
+            {Array.from({ length: totalColsToShow }, (_, i) => i + 1).map((colNum) => {
+              const seatCount = colsMap.get(colNum);
+              const isActive = typeof seatCount === "number" && seatCount > 0;
+
+              if (!isActive) {
+                return (
+                  <div key={colNum} className="exm-col-card empty">
+                    <div className="exm-col-bar" />
+                    <div className="exm-col-head">Col-{colNum}</div>
+                    <div className="exm-col-empty-body" />
+                  </div>
+                );
+              }
+
+              return (
+                <div key={colNum} className="exm-col-card active">
+                  <div className="exm-col-bar" />
+                  <div className="exm-col-head">Col-{colNum}</div>
+                  <div className="exm-col-body">
+                    {item.courseName && (
+                      <p className="exm-col-course" title={item.courseName}>
+                        {item.courseName}
+                      </p>
+                    )}
+                    {item.courseCode && <span className="exm-col-code">{item.courseCode}</span>}
+                    <p className="exm-col-sec">
+                      {sectionLabel}
+                      {showTeacher ? <span> ({teacherCode})</span> : null}
+                    </p>
+                  </div>
+                  <div className="exm-col-foot">
+                    <span>{seatCount}</span>
+                    <small>{seatCount === 1 ? "seat" : "seats"}</small>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        ) : (
+          <div className="exm-no-cols">
+            Column-by-column breakdown is not provided for this room.
+          </div>
+        )}
+      </section>
+    );
+  };
 
   return createPortal(
     <div
@@ -172,13 +284,9 @@ export function ExamRoomColumnsModal({
                   {sectionLabel}
                 </span>
               )}
-              {showTeacher && (
-                <span className="exm-meta-pill">Teacher: {teacherCode}</span>
-              )}
+              {showTeacher && <span className="exm-meta-pill">Teacher: {teacherCode}</span>}
               {totalSeats > 0 && (
-                <span className="exm-meta-pill exm-seats-pill">
-                  {totalSeats} seats total
-                </span>
+                <span className="exm-meta-pill exm-seats-pill">{totalSeats} seats total</span>
               )}
             </div>
 
@@ -207,7 +315,7 @@ export function ExamRoomColumnsModal({
             type="button"
             className="exm-close"
             onClick={onClose}
-            aria-label="Close room seat plan modal"
+            aria-label="Close seat plan modal"
           >
             <X className="w-4 h-4" />
           </button>
@@ -215,132 +323,103 @@ export function ExamRoomColumnsModal({
 
         {/* Modal Body */}
         <div className="exm-modal-body">
-          {/* Quick Scannable Column Overview */}
-          {rooms.length > 0 && (
-            <div className="exm-overview">
-              <div className="exm-overview-lbl">
-                <Columns3 className="w-3.5 h-3.5" />
-                <span>Your rooms &amp; assigned columns</span>
+          {isSeatPlanPending ? (
+            /* Seat Plan Not Live Yet State */
+            <div className="exm-pending-card">
+              <div className="exm-pending-icon">
+                <Armchair className="w-6 h-6" />
               </div>
-              <div className="exm-overview-chips">
+              <h4>Seat Plan Coming Soon</h4>
+              <p>{seatPlanStatus}</p>
+              <span className="exm-pending-note">
+                Once the department publishes the seat plan, room numbers and seat columns will appear here automatically.
+              </span>
+            </div>
+          ) : activeRoom ? (
+            /* Step 2: Selected Room's Column Layout */
+            <>
+              <div className="exm-step-bar">
+                <button
+                  type="button"
+                  className="exm-back-btn"
+                  onClick={() => setSelectedRoomIdx(null)}
+                >
+                  <ArrowLeft className="w-4 h-4" />
+                  All rooms
+                </button>
+
+                {rooms.length > 1 && (
+                  <div className="exm-room-tabs" role="tablist" aria-label="Switch exam room">
+                    {rooms.map((r, idx) => (
+                      <button
+                        key={`${r.room}-${idx}`}
+                        type="button"
+                        role="tab"
+                        aria-selected={idx === selectedRoomIdx}
+                        className={`exm-room-tab ${idx === selectedRoomIdx ? "on" : ""}`}
+                        onClick={() => setSelectedRoomIdx(idx)}
+                      >
+                        {normalizeRoomLabel(r.room)}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {renderColumnGrid(activeRoom)}
+            </>
+          ) : (
+            /* Step 1: Room List First */
+            <>
+              <div className="exm-list-head">
+                <span className="exm-list-title">
+                  <DoorOpen className="w-4 h-4" />
+                  Select a room to view column seat layout
+                </span>
+                <span className="exm-list-count">
+                  {rooms.length} {rooms.length === 1 ? "room" : "rooms"}
+                </span>
+              </div>
+
+              <div className="exm-room-list">
                 {rooms.map((r, idx) => {
-                  const activeCols = r.columns.map((c) => `Col-${c.col}`).join(", ");
+                  const colCount = r.columns.length;
                   return (
-                    <div key={idx} className="exm-ov-chip">
-                      <b>{normalizeRoomLabel(r.room)}</b>
-                      {activeCols ? (
-                        <span className="exm-ov-cols">{activeCols}</span>
-                      ) : null}
-                      {r.seats ? (
-                        <small>{r.seats} seats</small>
-                      ) : null}
-                    </div>
+                    <button
+                      key={`${r.room}-${idx}`}
+                      type="button"
+                      className="exm-room-item"
+                      onClick={() => setSelectedRoomIdx(idx)}
+                    >
+                      <div className="exm-room-item-ic">
+                        <DoorOpen className="w-5 h-5" />
+                      </div>
+                      <div className="exm-room-item-info">
+                        <b>{normalizeRoomLabel(r.room)}</b>
+                        <span>
+                          {colCount > 0
+                            ? `${colCount} active ${colCount === 1 ? "column" : "columns"} (${r.columns
+                                .map((c) => `Col-${c.col}`)
+                                .join(", ")})`
+                            : "Tap to view room details"}
+                        </span>
+                      </div>
+                      <div className="exm-room-item-right">
+                        {r.seats ? <span className="exm-item-seats">{r.seats} seats</span> : null}
+                        <span className="exm-item-go">
+                          <Columns3 className="w-3.5 h-3.5" />
+                          <span>View columns</span>
+                          <ChevronRight className="w-4 h-4" />
+                        </span>
+                      </div>
+                    </button>
                   );
                 })}
               </div>
-            </div>
+            </>
           )}
 
-          {/* Room-by-Room Visual Column Cards */}
-          {rooms.length === 0 ? (
-            <div className="exm-empty">
-              <DoorOpen className="w-7 h-7 opacity-60" />
-              <p>Room &amp; seat column details have not been published yet for this exam.</p>
-            </div>
-          ) : (
-            <div className="exm-rooms-stack">
-              {rooms.map((roomObj, rIdx) => {
-                const colsMap = new Map<number, number>();
-                for (const c of roomObj.columns) {
-                  colsMap.set(c.col, (colsMap.get(c.col) || 0) + c.seats);
-                }
-
-                const maxColInData =
-                  roomObj.columns.length > 0
-                    ? Math.max(...roomObj.columns.map((c) => c.col))
-                    : 0;
-                // Keep clean symmetrical rows matching SWE exam portal (at least 6, even if >6)
-                const totalColsToShow =
-                  maxColInData > 0
-                    ? Math.max(6, maxColInData % 2 === 1 ? maxColInData + 1 : maxColInData)
-                    : 0;
-
-                return (
-                  <section key={`${roomObj.room}-${rIdx}`} className="exm-room-box">
-                    <div className="exm-room-hd">
-                      <div className="exm-room-name">
-                        <DoorOpen className="w-4 h-4" />
-                        <span>{normalizeRoomLabel(roomObj.room)}</span>
-                      </div>
-                      <div className="exm-room-stats">
-                        {roomObj.columns.length > 0 && (
-                          <span className="exm-col-summary">
-                            Active:{" "}
-                            {roomObj.columns.map((c) => `Col-${c.col}`).join(", ")}
-                          </span>
-                        )}
-                        {roomObj.seats ? (
-                          <span className="exm-room-seats">{roomObj.seats} seats</span>
-                        ) : null}
-                      </div>
-                    </div>
-
-                    {totalColsToShow > 0 ? (
-                      <div className="exm-cols-grid">
-                        {Array.from({ length: totalColsToShow }, (_, i) => i + 1).map(
-                          (colNum) => {
-                            const seatCount = colsMap.get(colNum);
-                            const isActive = typeof seatCount === "number" && seatCount > 0;
-
-                            if (!isActive) {
-                              return (
-                                <div key={colNum} className="exm-col-card empty">
-                                  <div className="exm-col-bar" />
-                                  <div className="exm-col-head">Col-{colNum}</div>
-                                  <div className="exm-col-empty-body" />
-                                </div>
-                              );
-                            }
-
-                            return (
-                              <div key={colNum} className="exm-col-card active">
-                                <div className="exm-col-bar" />
-                                <div className="exm-col-head">Col-{colNum}</div>
-                                <div className="exm-col-body">
-                                  {item.courseName && (
-                                    <p className="exm-col-course" title={item.courseName}>
-                                      {item.courseName}
-                                    </p>
-                                  )}
-                                  {item.courseCode && (
-                                    <span className="exm-col-code">{item.courseCode}</span>
-                                  )}
-                                  <p className="exm-col-sec">
-                                    {sectionLabel}
-                                    {showTeacher ? <span> ({teacherCode})</span> : null}
-                                  </p>
-                                </div>
-                                <div className="exm-col-foot">
-                                  <span>{seatCount}</span>
-                                  <small>{seatCount === 1 ? "seat" : "seats"}</small>
-                                </div>
-                              </div>
-                            );
-                          }
-                        )}
-                      </div>
-                    ) : (
-                      <div className="exm-no-cols">
-                        Column breakdown is not available for this room.
-                      </div>
-                    )}
-                  </section>
-                );
-              })}
-            </div>
-          )}
-
-          {approvedBy && (
+          {!isSeatPlanPending && approvedBy && (
             <div className="exm-approved">
               <ShieldCheck className="w-3.5 h-3.5" />
               <span>Approved by {approvedBy}</span>

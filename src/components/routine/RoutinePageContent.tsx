@@ -269,7 +269,9 @@ export function RoutinePageContent({
                     {examEndsAt
                       ? `Your class routine returns after ${new Date(examEndsAt).toLocaleDateString()}.`
                       : isSweExam
-                      ? "Official Department of Software Engineering Exam Routine & Live Seat Plan."
+                      ? sweExamMeta.seatPlanLive
+                        ? "Official Department of Software Engineering Exam Routine & Live Seat Plan."
+                        : "Official updated exam routine is live. Seat plan rooms & columns will appear automatically once published."
                       : "Your class routine comes back once the exams finish."}
                   </span>
                 </div>

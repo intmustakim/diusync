@@ -30,6 +30,8 @@ export interface SweExamApiItem {
   rooms?: SweExamApiRoom[];
   total?: number;
   approvedBy?: string;
+  seatPlanLive?: boolean;
+  seatPlanStatus?: string;
 }
 
 export interface SweExamDirectory {
@@ -152,7 +154,8 @@ export function transformSweItemToClassEntry(
   const startTime = times[0] ? times[0].trim() : "09:00";
   const endTime = times[1] ? times[1].trim() : "10:30";
 
-  const roomText = formatSweRooms(item.rooms);
+  const isSeatPlanLive = item.seatPlanLive !== false && Array.isArray(item.rooms) && item.rooms.length > 0;
+  const roomText = isSeatPlanLive ? formatSweRooms(item.rooms) : "";
 
   return {
     id: `${item.code}_${item.date}_${item.slot}_${section}`,
@@ -162,7 +165,7 @@ export function transformSweItemToClassEntry(
     day,
     startTime,
     endTime,
-    room: roomText,
+    room: roomText || "TBA",
     rawRoom: roomText,
     teacher: item.teacher || "TBA",
     teacherInitials: item.teacher || "TBA",
@@ -264,10 +267,14 @@ export function useSweExamRoutine(
 
   const examMeta = useMemo(() => {
     const first = items[0];
+    const seatPlanLive = items.some(
+      (i) => i.seatPlanLive !== false && Array.isArray(i.rooms) && i.rooms.length > 0
+    );
     return {
       examTerm: first?.exam?.type === "final" ? "final" : "mid",
       semester: first?.exam?.semester || "Fall 2026",
-      totalSeats: first?.total || 50,
+      totalSeats: first?.total || 0,
+      seatPlanLive,
     };
   }, [items]);
 

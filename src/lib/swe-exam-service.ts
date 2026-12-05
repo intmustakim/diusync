@@ -23,11 +23,30 @@ interface CacheEntry<T> {
   timestamp: number;
 }
 
+export interface SweRoutineRow {
+  batch: string;
+  date: string;
+  dayLabel: string;
+  slot: string;
+  slotTime: string;
+  code: string;
+  title: string;
+}
+
+export interface SweRoutineCatalog {
+  term: string;
+  semester: string;
+  examType: "mid" | "final";
+  byBatch: Record<string, SweRoutineRow[]>;
+}
+
 const seatplanCache = new Map<string, CacheEntry<SweExamApiItem[]>>();
 let subjectsCache: CacheEntry<any[]> | null = null;
+let routineCatalogCache: CacheEntry<SweRoutineCatalog> | null = null;
 
 const CACHE_TTL_SEATPLAN = 120 * 1000; // 2 minutes
 const CACHE_TTL_SUBJECTS = 300 * 1000; // 5 minutes
+const CACHE_TTL_ROUTINE = 120 * 1000; // 2 minutes
 
 function findKeyInObj(obj: any, key: string): any {
   if (!obj || typeof obj !== "object") return null;
@@ -39,26 +58,26 @@ function findKeyInObj(obj: any, key: string): any {
   return null;
 }
 
-function parseRscOrHtml(text: string): { slip: any; subjects: any } {
-  let slip: any = null;
-  let subjects: any = null;
+function buildRscChunkMap(text: string): Map<string, any> {
+  const chunks = new Map<string, any>();
 
-  // 1. Try parsing RSC flight lines directly
-  const lines = text.split("\n");
-  for (const line of lines) {
-    const colonIdx = line.indexOf(":");
-    if (colonIdx === -1) continue;
-    try {
-      const data = JSON.parse(line.slice(colonIdx + 1));
-      if (!slip) slip = findKeyInObj(data, "slip");
-      if (!subjects) subjects = findKeyInObj(data, "subjects");
-    } catch {
-      // ignore unparseable chunk lines
+  const ingestLines = (raw: string) => {
+    for (const line of raw.split("\n")) {
+      const colonIdx = line.indexOf(":");
+      if (colonIdx === -1) continue;
+      const chunkId = line.slice(0, colonIdx).trim();
+      if (!chunkId) continue;
+      try {
+        chunks.set(chunkId, JSON.parse(line.slice(colonIdx + 1)));
+      } catch {
+        // ignore unparseable chunk lines
+      }
     }
-  }
+  };
 
-  // 2. Fallback: Parse HTML self.__next_f pushes if RSC line split was insufficient
-  if (!slip || !subjects) {
+  ingestLines(text);
+
+  if (chunks.size === 0) {
     const nextFRegex = /self\.__next_f\.push\(\[1,"([\s\S]*?)"\]\)/g;
     let match: RegExpExecArray | null;
     let combined = "";
@@ -69,23 +88,189 @@ function parseRscOrHtml(text: string): { slip: any; subjects: any } {
         combined += match[1];
       }
     }
-    if (combined) {
-      const combinedLines = combined.split("\n");
-      for (const line of combinedLines) {
-        const colonIdx = line.indexOf(":");
-        if (colonIdx === -1) continue;
-        try {
-          const data = JSON.parse(line.slice(colonIdx + 1));
-          if (!slip) slip = findKeyInObj(data, "slip");
-          if (!subjects) subjects = findKeyInObj(data, "subjects");
-        } catch {
-          // ignore
-        }
-      }
+    if (combined) ingestLines(combined);
+  }
+
+  return chunks;
+}
+
+function resolveRscRef(val: any, chunks: Map<string, any>, depth = 0): any {
+  if (depth > 35) return val;
+  if (typeof val === "string" && /^\$L?[0-9a-f]+$/i.test(val)) {
+    const key = val.startsWith("$L") ? val.slice(2) : val.slice(1);
+    if (chunks.has(key)) {
+      return resolveRscRef(chunks.get(key), chunks, depth + 1);
     }
+  }
+  if (Array.isArray(val)) {
+    return val.map((item) => resolveRscRef(item, chunks, depth + 1));
+  }
+  if (val && typeof val === "object") {
+    const out: Record<string, any> = {};
+    for (const [k, v] of Object.entries(val)) {
+      out[k] = resolveRscRef(v, chunks, depth + 1);
+    }
+    return out;
+  }
+  return val;
+}
+
+function extractRscText(node: any): string {
+  if (node == null || typeof node === "boolean") return "";
+  if (typeof node === "string" || typeof node === "number") return String(node);
+  if (Array.isArray(node)) {
+    if (node[0] === "$" && node.length >= 4) {
+      return extractRscText(node[3]?.children);
+    }
+    return node.map(extractRscText).join("");
+  }
+  if (typeof node === "object" && node.children) {
+    return extractRscText(node.children);
+  }
+  return "";
+}
+
+function parseRscOrHtml(text: string): { slip: any; subjects: any } {
+  let slip: any = null;
+  let subjects: any = null;
+  const chunks = buildRscChunkMap(text);
+
+  for (const data of chunks.values()) {
+    if (!slip) slip = findKeyInObj(data, "slip");
+    if (!subjects) subjects = findKeyInObj(data, "subjects");
+    if (slip && subjects) break;
   }
 
   return { slip, subjects };
+}
+
+function parseTermString(rawTerm: string): {
+  term: string;
+  semester: string;
+  examType: "mid" | "final";
+} {
+  const clean = (rawTerm || "").trim();
+  const examType: "mid" | "final" = clean.toLowerCase().includes("final") ? "final" : "mid";
+  const semester = clean.split(/[·—-]/)[0]?.trim() || "Fall 2026";
+  return { term: clean || `${semester} · ${examType === "final" ? "Final Exam" : "Mid Exam"}`, semester, examType };
+}
+
+function normalizeTermCompare(raw: string | undefined | null): string {
+  return (raw || "")
+    .toLowerCase()
+    .replace(/[·—-]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+export async function getSweRoutineCatalog(): Promise<SweRoutineCatalog> {
+  if (routineCatalogCache && Date.now() - routineCatalogCache.timestamp < CACHE_TTL_ROUTINE) {
+    return routineCatalogCache.data;
+  }
+
+  const res = await fetch(`${BASE_URL}/routine`, {
+    headers: BROWSER_HEADERS,
+    next: { revalidate: 60 },
+  });
+
+  if (!res.ok) {
+    throw new Error(`Failed to load routine from upstream: ${res.status} ${res.statusText}`);
+  }
+
+  const text = await res.text();
+  const chunks = buildRscChunkMap(text);
+
+  let rawTerm = "";
+  const byBatch: Record<string, SweRoutineRow[]> = {};
+
+  const collectSections = (node: any) => {
+    if (!node) return;
+    if (Array.isArray(node)) {
+      if (node[0] === "$" && node[1] === "p" && typeof node[3]?.children === "string") {
+        const txt = node[3].children.trim();
+        if (/(Spring|Summer|Fall)\s+\d{4}/i.test(txt) && /Exam/i.test(txt)) {
+          rawTerm = txt;
+        }
+      }
+      if (node[0] === "$" && node[1] === "section" && typeof node[2] === "string") {
+        const sectionKey = node[2].trim();
+        const batchMatch = sectionKey.match(/Batch\s*-\s*(\d+)/i);
+        const batchNum = batchMatch ? batchMatch[1] : sectionKey;
+
+        const rows: SweRoutineRow[] = [];
+        const collectTrs = (inner: any) => {
+          if (!inner) return;
+          if (Array.isArray(inner)) {
+            if (inner[0] === "$" && inner[1] === "tr" && Array.isArray(inner[3]?.children)) {
+              const tds = inner[3].children.filter((c: any) => Array.isArray(c) && c[1] === "td");
+              if (tds.length >= 5) {
+                const date = extractRscText(tds[0]).trim();
+                const dayLabel = extractRscText(tds[1]).trim();
+                const slot = extractRscText(tds[2]).trim();
+                const slotTime = extractRscText(tds[3]).trim();
+                const courseChildren = tds[4]?.[3]?.children;
+                const codeRaw = Array.isArray(courseChildren)
+                  ? extractRscText(courseChildren[0]).trim()
+                  : extractRscText(tds[4]).trim();
+                const titleRaw = Array.isArray(courseChildren)
+                  ? extractRscText(courseChildren.slice(1)).trim()
+                  : "";
+                if (date && codeRaw) {
+                  rows.push({
+                    batch: batchNum,
+                    date,
+                    dayLabel,
+                    slot,
+                    slotTime,
+                    code: codeRaw.replace(/\s+/g, ""),
+                    title: titleRaw,
+                  });
+                }
+              }
+              return;
+            }
+            inner.forEach(collectTrs);
+          } else if (typeof inner === "object" && inner.children) {
+            collectTrs(inner.children);
+          }
+        };
+        collectTrs(node);
+        if (rows.length > 0) {
+          byBatch[batchNum] = rows;
+        }
+        return;
+      }
+      node.forEach(collectSections);
+    } else if (typeof node === "object" && node.children) {
+      collectSections(node.children);
+    }
+  };
+
+  for (const val of chunks.values()) {
+    const serialized = JSON.stringify(val);
+    if (serialized.includes("Batch - ") && serialized.includes("published") === false) {
+      const resolved = resolveRscRef(val, chunks);
+      collectSections(resolved);
+    } else if (serialized.includes("Batch - 48") || serialized.includes("Batch - 40")) {
+      const resolved = resolveRscRef(val, chunks);
+      collectSections(resolved);
+    }
+  }
+
+  const parsedTerm = parseTermString(rawTerm);
+  const catalog: SweRoutineCatalog = {
+    ...parsedTerm,
+    byBatch,
+  };
+
+  if (Object.keys(byBatch).length > 0) {
+    routineCatalogCache = {
+      data: catalog,
+      timestamp: Date.now(),
+    };
+  }
+
+  return catalog;
 }
 
 function normalizeSweSection(section: string): string {
@@ -105,18 +290,82 @@ function normalizeSweSection(section: string): string {
   return raw.replace(/[\s-]+/g, "_").toUpperCase();
 }
 
+function extractBatchFromSection(normSection: string): string {
+  const m = normSection.match(/^(\d+)/);
+  return m ? m[1] : "";
+}
+
+function extractMajorTag(normSection: string): string | null {
+  const m = normSection.match(/\(([^)]+)\)/);
+  if (!m) return null;
+  const clean = m[1].trim();
+  if (/non\s*major/i.test(clean)) return "Non Major";
+  return clean.replace(/\s+major/i, " Major");
+}
+
 function attachSlipMetadata(slip: any): SweExamApiItem[] {
-  const semesterRaw = typeof slip?.semester === "string" ? slip.semester : "";
-  const isFinal = semesterRaw.toLowerCase().includes("final");
-  const semesterName = semesterRaw.split("·")[0]?.trim() || "Fall 2026";
+  const parsed = parseTermString(typeof slip?.semester === "string" ? slip.semester : "");
   const groups = Array.isArray(slip?.groups) ? slip.groups : [];
   return groups.map((g: any) => ({
     ...g,
+    seatPlanLive: true,
     exam: g.exam || {
-      type: isFinal ? "final" : "mid",
-      semester: semesterName,
+      type: parsed.examType,
+      semester: parsed.semester,
     },
   }));
+}
+
+function buildPendingRoutineItems(
+  normSection: string,
+  routineCatalog: SweRoutineCatalog,
+  subjects: any[]
+): SweExamApiItem[] {
+  const batchNum = extractBatchFromSection(normSection);
+  const batchRows = routineCatalog.byBatch[batchNum] || [];
+  if (batchRows.length === 0) return [];
+
+  const majorTag = extractMajorTag(normSection);
+  const filteredRows =
+    majorTag && majorTag !== "Non Major"
+      ? batchRows.filter((row) => {
+          const titleHasMajor = /\((CS|DS|RE|ST)\s+Major\)/i.test(row.title);
+          if (!titleHasMajor) return true;
+          return row.title.toLowerCase().includes(`(${majorTag.toLowerCase()})`);
+        })
+      : batchRows;
+
+  // Lookup teacher initials per course from subjects catalog when available
+  const teacherByCourseCode = new Map<string, string>();
+  for (const subj of subjects) {
+    const codeKey = String(subj?.code || "").replace(/\s+/g, "").toUpperCase();
+    if (!codeKey) continue;
+    const tbs = subj?.teacherBySection?.[normSection];
+    if (Array.isArray(tbs) && tbs.length > 0) {
+      teacherByCourseCode.set(codeKey, tbs.join(", "));
+    }
+  }
+
+  return filteredRows.map((row) => {
+    const codeKey = row.code.replace(/\s+/g, "").toUpperCase();
+    const teacher = teacherByCourseCode.get(codeKey);
+    return {
+      date: row.date,
+      slot: row.slot,
+      slotTime: row.slotTime,
+      sections: [normSection],
+      code: row.code,
+      title: row.title,
+      teacher,
+      exam: {
+        type: routineCatalog.examType,
+        semester: routineCatalog.semester,
+      },
+      rooms: [],
+      seatPlanLive: false,
+      seatPlanStatus: `Seat plan for ${routineCatalog.term} has not been published yet.`,
+    };
+  });
 }
 
 export async function getSweSeatplan(section: string): Promise<SweExamApiItem[]> {
@@ -126,34 +375,59 @@ export async function getSweSeatplan(section: string): Promise<SweExamApiItem[]>
     return cached.data;
   }
 
-  const url = `${BASE_URL}/seatplan?section=${encodeURIComponent(norm)}`;
-  const res = await fetch(url, {
-    headers: BROWSER_HEADERS,
-    next: { revalidate: 60 },
-  });
+  const seatplanUrl = `${BASE_URL}/seatplan?section=${encodeURIComponent(norm)}`;
+  const [seatplanRes, routineCatalog] = await Promise.all([
+    fetch(seatplanUrl, {
+      headers: BROWSER_HEADERS,
+      next: { revalidate: 60 },
+    }),
+    getSweRoutineCatalog().catch(() => null),
+  ]);
 
-  if (!res.ok) {
-    throw new Error(`Failed to load seatplan from upstream: ${res.status} ${res.statusText}`);
+  let slip: any = null;
+  let subjects: any = subjectsCache?.data || [];
+
+  if (seatplanRes.ok) {
+    const text = await seatplanRes.text();
+    const parsed = parseRscOrHtml(text);
+    slip = parsed.slip;
+    if (Array.isArray(parsed.subjects) && parsed.subjects.length > 0) {
+      subjects = parsed.subjects;
+      subjectsCache = {
+        data: parsed.subjects,
+        timestamp: Date.now(),
+      };
+    }
   }
 
-  const text = await res.text();
-  const { slip, subjects } = parseRscOrHtml(text);
+  const seatplanGroups = attachSlipMetadata(slip);
+  const batchNum = extractBatchFromSection(norm);
+  const batchRoutineRows = routineCatalog?.byBatch?.[batchNum] || [];
 
-  // If subjects were discovered in this payload, cache them as well
-  if (Array.isArray(subjects) && subjects.length > 0) {
-    subjectsCache = {
-      data: subjects,
-      timestamp: Date.now(),
-    };
+  let finalItems: SweExamApiItem[] = seatplanGroups;
+
+  if (routineCatalog && batchRoutineRows.length > 0) {
+    const routineDates = new Set(batchRoutineRows.map((r) => r.date));
+    const seatplanTermNorm = normalizeTermCompare(slip?.semester);
+    const routineTermNorm = normalizeTermCompare(routineCatalog.term);
+
+    const termsMatch = Boolean(seatplanTermNorm && routineTermNorm && seatplanTermNorm === routineTermNorm);
+    const datesOverlap = seatplanGroups.some((g) => g.date && routineDates.has(g.date));
+
+    // Only show seat plan rooms when the seat plan matches the active updated routine!
+    if (!termsMatch && !datesOverlap) {
+      finalItems = buildPendingRoutineItems(norm, routineCatalog, subjects);
+    }
+  } else if (!seatplanRes.ok && routineCatalog) {
+    finalItems = buildPendingRoutineItems(norm, routineCatalog, subjects);
   }
 
-  const groups: SweExamApiItem[] = attachSlipMetadata(slip);
   seatplanCache.set(norm, {
-    data: groups,
+    data: finalItems,
     timestamp: Date.now(),
   });
 
-  return groups;
+  return finalItems;
 }
 
 export async function getSweSubjects(): Promise<any[]> {
@@ -173,15 +447,7 @@ export async function getSweSubjects(): Promise<any[]> {
   }
 
   const text = await res.text();
-  const { subjects, slip } = parseRscOrHtml(text);
-
-  const groups = attachSlipMetadata(slip);
-  if (groups.length > 0) {
-    seatplanCache.set("48_K", {
-      data: groups,
-      timestamp: Date.now(),
-    });
-  }
+  const { subjects } = parseRscOrHtml(text);
 
   const list = Array.isArray(subjects) ? subjects : [];
   if (list.length > 0) {
