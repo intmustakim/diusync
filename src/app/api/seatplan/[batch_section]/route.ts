@@ -39,20 +39,28 @@ export async function GET(
       });
     }
 
-    // 3. Normalize batch_section (e.g. "48-K", "48K", "48_k" -> "48_K")
-    let normalizedSection = decodeURIComponent(batch_section).trim().toUpperCase();
-    normalizedSection = normalizedSection.replace(/-/g, "_").replace(/\s+/g, "_");
+    // 3. Normalize batch_section (e.g. "48-K", "48K", "48_k" -> "48_K", preserving "41_A (CS Major)")
+    const decoded = decodeURIComponent(batch_section).trim();
+    const majorMatch = decoded.match(/^(.+?)\s*\(([^)]+)\)\s*$/);
+    let normalizedSection: string;
 
-    // If format is like "48K", convert to "48_K"
-    const matchNoUnderscore = normalizedSection.match(/^(\d+)([A-Z]+)$/);
-    if (matchNoUnderscore) {
-      normalizedSection = `${matchNoUnderscore[1]}_${matchNoUnderscore[2]}`;
-    }
-
-    // If batch-only query (e.g. "48" or "48_ALL"), default to section A
-    const matchBatchOnly = normalizedSection.match(/^(\d+)(?:_ALL)?$/);
-    if (matchBatchOnly) {
-      normalizedSection = `${matchBatchOnly[1]}_A`;
+    if (majorMatch) {
+      let base = majorMatch[1].trim().toUpperCase().replace(/-/g, "_").replace(/\s+/g, "_");
+      const noUnder = base.match(/^(\d+)([A-Z]+)$/);
+      if (noUnder) base = `${noUnder[1]}_${noUnder[2]}`;
+      normalizedSection = `${base} (${majorMatch[2].trim()})`;
+    } else {
+      normalizedSection = decoded.toUpperCase().replace(/-/g, "_").replace(/\s+/g, "_");
+      // If format is like "48K", convert to "48_K"
+      const matchNoUnderscore = normalizedSection.match(/^(\d+)([A-Z]+)$/);
+      if (matchNoUnderscore) {
+        normalizedSection = `${matchNoUnderscore[1]}_${matchNoUnderscore[2]}`;
+      }
+      // If batch-only query (e.g. "48" or "48_ALL"), default to section A
+      const matchBatchOnly = normalizedSection.match(/^(\d+)(?:_ALL)?$/);
+      if (matchBatchOnly) {
+        normalizedSection = `${matchBatchOnly[1]}_A`;
+      }
     }
 
     // 4. Fetch through stealth seatplan service

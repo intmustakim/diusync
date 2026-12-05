@@ -1,6 +1,6 @@
 import type { SweExamApiItem } from "@/hooks/use-swe-exam";
 
-const BASE_URL = "https://swe-exams-v1.vercel.app";
+const BASE_URL = "https://exam-management.swediu.xyz";
 
 // Browser headers to mimic Microsoft Edge on Windows 11
 const BROWSER_HEADERS: Record<string, string> = {
@@ -9,7 +9,7 @@ const BROWSER_HEADERS: Record<string, string> = {
   Accept: "text/x-component, text/html, application/xhtml+xml, */*",
   "Accept-Language": "en-US,en;q=0.9",
   RSC: "1",
-  Referer: "https://swe-exams-v1.vercel.app/",
+  Referer: "https://exam-management.swediu.xyz/",
   "Sec-Ch-Ua": '"Chromium";v="130", "Microsoft Edge";v="130", "Not?A_Brand";v="99"',
   "Sec-Ch-Ua-Mobile": "?0",
   "Sec-Ch-Ua-Platform": '"Windows"',
@@ -88,8 +88,39 @@ function parseRscOrHtml(text: string): { slip: any; subjects: any } {
   return { slip, subjects };
 }
 
+function normalizeSweSection(section: string): string {
+  const raw = (section || "48_A").trim();
+  const majorMatch = raw.match(/^(.+?)\s*\(([^)]+)\)\s*$/);
+  if (majorMatch) {
+    const base = majorMatch[1].trim().replace(/[\s-]+/g, "_").toUpperCase();
+    const majorRaw = majorMatch[2].trim();
+    const majorFixed = majorRaw
+      .replace(/\bnon[\s-]*major\b/i, "Non Major")
+      .replace(/\bcs\s+major\b/i, "CS Major")
+      .replace(/\bds\s+major\b/i, "DS Major")
+      .replace(/\bst\s+major\b/i, "ST Major")
+      .replace(/\bmajor\b/i, "Major");
+    return `${base} (${majorFixed})`;
+  }
+  return raw.replace(/[\s-]+/g, "_").toUpperCase();
+}
+
+function attachSlipMetadata(slip: any): SweExamApiItem[] {
+  const semesterRaw = typeof slip?.semester === "string" ? slip.semester : "";
+  const isFinal = semesterRaw.toLowerCase().includes("final");
+  const semesterName = semesterRaw.split("·")[0]?.trim() || "Fall 2026";
+  const groups = Array.isArray(slip?.groups) ? slip.groups : [];
+  return groups.map((g: any) => ({
+    ...g,
+    exam: g.exam || {
+      type: isFinal ? "final" : "mid",
+      semester: semesterName,
+    },
+  }));
+}
+
 export async function getSweSeatplan(section: string): Promise<SweExamApiItem[]> {
-  const norm = (section || "48_A").trim().toUpperCase();
+  const norm = normalizeSweSection(section);
   const cached = seatplanCache.get(norm);
   if (cached && Date.now() - cached.timestamp < CACHE_TTL_SEATPLAN) {
     return cached.data;
@@ -116,7 +147,7 @@ export async function getSweSeatplan(section: string): Promise<SweExamApiItem[]>
     };
   }
 
-  const groups: SweExamApiItem[] = Array.isArray(slip?.groups) ? slip.groups : [];
+  const groups: SweExamApiItem[] = attachSlipMetadata(slip);
   seatplanCache.set(norm, {
     data: groups,
     timestamp: Date.now(),
@@ -144,9 +175,10 @@ export async function getSweSubjects(): Promise<any[]> {
   const text = await res.text();
   const { subjects, slip } = parseRscOrHtml(text);
 
-  if (Array.isArray(slip?.groups) && slip.groups.length > 0) {
+  const groups = attachSlipMetadata(slip);
+  if (groups.length > 0) {
     seatplanCache.set("48_K", {
-      data: slip.groups,
+      data: groups,
       timestamp: Date.now(),
     });
   }

@@ -1,8 +1,13 @@
 import React, { useMemo, useState } from "react";
-import { Calendar, Clock, DoorOpen } from "lucide-react";
+import { Calendar, Clock, DoorOpen, Columns3 } from "lucide-react";
 import type { ClassEntry } from "@/lib/types";
 import { formatTime, timeToMinutes } from "@/lib/normalize";
 import { RoutineEmptyState } from "./RoutineEmptyState";
+import {
+  ExamRoomColumnsModal,
+  extractExamRoomDetails,
+  formatRoomTriggerSummary,
+} from "./ExamRoomColumnsModal";
 
 export interface ExamDateColumn {
   key: string;
@@ -91,6 +96,7 @@ export function ExamRoutineGrid({
   examLabel?: string;
 }) {
   const [activeView, setActiveView] = useState<"today" | "all">("all");
+  const [selectedExamForRooms, setSelectedExamForRooms] = useState<ClassEntry | null>(null);
   const todayName = new Date().toLocaleDateString("en-US", { weekday: "long" });
 
   // Deduplicate classes so the same exam is never rendered more than once per slot/date
@@ -244,14 +250,8 @@ export function ExamRoutineGrid({
                     <div key={col.key} className="cc">
                       <div className="flex flex-col gap-2">
                         {entries.map((item, pos) => {
-                          const rawRooms = item.rawRoom || item.room;
-                          const roomsList =
-                            rawRooms && rawRooms !== "—"
-                              ? rawRooms
-                                  .split("•")
-                                  .map((r: string) => r.trim())
-                                  .filter(Boolean)
-                              : [];
+                          const roomDetails = extractExamRoomDetails(item);
+                          const { primaryText, hasColumns } = formatRoomTriggerSummary(roomDetails);
 
                           return (
                             <div
@@ -272,15 +272,19 @@ export function ExamRoutineGrid({
                                   Batch {item.batch}{item.major ? ` · ${item.major}` : ""}
                                 </span>
                               )}
-                              {roomsList.length > 0 ? (
-                                roomsList.map((rm: string, rIdx: number) => (
-                                  <span key={rIdx} className="rm">
-                                    Room: {rm}
-                                  </span>
-                                ))
-                              ) : (
-                                <span className="rm">Room: Exam Hall</span>
-                              )}
+                              <button
+                                type="button"
+                                className="exm-grid-rm-btn"
+                                onClick={() => setSelectedExamForRooms(item)}
+                                title="Click to view rooms & seat columns"
+                              >
+                                <DoorOpen className="w-3.5 h-3.5 shrink-0" />
+                                <span className="truncate">{primaryText}</span>
+                                <span className="exm-grid-col-tag">
+                                  <Columns3 className="w-3 h-3" />
+                                  {hasColumns ? "Cols" : "Rooms"}
+                                </span>
+                              </button>
                             </div>
                           );
                         })}
@@ -317,11 +321,11 @@ export function ExamRoutineGrid({
         </div>
 
         {/* Desktop Column Header (>=900px) */}
-        <div className="th" aria-hidden="true">
+        <div className="th exam-th" aria-hidden="true">
           <span>Day</span>
           <span>Time</span>
           <span>Course</span>
-          <span>Room no.</span>
+          <span>Room &amp; Seat Plan</span>
         </div>
 
         <div className="dl">
@@ -352,7 +356,8 @@ export function ExamRoutineGrid({
                     </div>
                     <div>
                       {dateEntries.map((item, idx) => {
-                        const rawRooms = item.rawRoom || item.room || "Exam Hall";
+                        const roomDetails = extractExamRoomDetails(item);
+                        const { primaryText, totalSeats, hasColumns } = formatRoomTriggerSummary(roomDetails);
                         return (
                           <div key={item.id ?? idx} className="rw exam-rw">
                             <span className="tm2">
@@ -365,12 +370,22 @@ export function ExamRoutineGrid({
                               <small>
                                 Batch {item.batch || "48"}
                                 {item.major ? ` · Major: ${item.major}` : ""}
+                                {totalSeats > 0 ? ` · ${totalSeats} seats` : ""}
                               </small>
                             </div>
-                            <span className="rm2">
+                            <button
+                              type="button"
+                              className="rm2 exam-rm-btn"
+                              onClick={() => setSelectedExamForRooms(item)}
+                              title="View room numbers and column layout"
+                            >
                               <DoorOpen className="i" strokeWidth={1.7} />
-                              <span>{rawRooms}</span>
-                            </span>
+                              <span className="truncate">{primaryText}</span>
+                              <span className="exm-rm-pill">
+                                <Columns3 className="w-3 h-3" />
+                                {hasColumns ? "Columns" : "Details"}
+                              </span>
+                            </button>
                           </div>
                         );
                       })}
@@ -409,7 +424,8 @@ export function ExamRoutineGrid({
                   </div>
                   <div>
                     {dateEntries.map((item, idx) => {
-                      const rawRooms = item.rawRoom || item.room || "Exam Hall";
+                      const roomDetails = extractExamRoomDetails(item);
+                      const { primaryText, totalSeats, hasColumns } = formatRoomTriggerSummary(roomDetails);
                       return (
                         <div key={item.id ?? idx} className="rw exam-rw">
                           <span className="tm2">
@@ -422,12 +438,22 @@ export function ExamRoutineGrid({
                             <small>
                               Batch {item.batch || "48"}
                               {item.major ? ` · Major: ${item.major}` : ""}
+                              {totalSeats > 0 ? ` · ${totalSeats} seats` : ""}
                             </small>
                           </div>
-                          <span className="rm2">
+                          <button
+                            type="button"
+                            className="rm2 exam-rm-btn"
+                            onClick={() => setSelectedExamForRooms(item)}
+                            title="View room numbers and column layout"
+                          >
                             <DoorOpen className="i" strokeWidth={1.7} />
-                            <span>{rawRooms}</span>
-                          </span>
+                            <span className="truncate">{primaryText}</span>
+                            <span className="exm-rm-pill">
+                              <Columns3 className="w-3 h-3" />
+                              {hasColumns ? "Columns" : "Details"}
+                            </span>
+                          </button>
                         </div>
                       );
                     })}
@@ -438,6 +464,12 @@ export function ExamRoutineGrid({
           )}
         </div>
       </div>
+
+      {/* Room & Column Seat Plan Modal */}
+      <ExamRoomColumnsModal
+        item={selectedExamForRooms}
+        onClose={() => setSelectedExamForRooms(null)}
+      />
     </>
   );
 }
