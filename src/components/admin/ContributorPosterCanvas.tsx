@@ -11,8 +11,10 @@ interface ContributorPosterCanvasProps {
 }
 
 /**
- * Exact 764x1024 1:1 React replica of the DIUSync Contributor Poster template.
- * Uses unique per-instance SVG IDs so preview and offscreen HD export instances never collide.
+ * Exact 764x1024 1:1 React replica of the DIUSync Contributor Poster template
+ * (Germania One display face, Six Caps condensed watermark, dark satin folds,
+ * radial halftone corner textures, sweeping cream arcs, 3D heart tokens, and
+ * cream academic footer).
  */
 export const ContributorPosterCanvas = React.forwardRef<
   HTMLDivElement,
@@ -33,13 +35,18 @@ export const ContributorPosterCanvas = React.forwardRef<
     `${config.nameTop.trim().slice(0, 1)}${config.nameBot.trim().slice(0, 1)}`.toUpperCase() ||
     "DS";
 
+  const idSilkBlur = `sb_${uid}`;
   const idHalftone = `ht_${uid}`;
   const idSoftDots = `sd_${uid}`;
   const idCreamGrad = `cg_${uid}`;
-  const idFadeLeft = `fl_${uid}`;
-  const idFadeRight = `fr_${uid}`;
-  const idMaskLeft = `ml_${uid}`;
-  const idMaskRight = `mr_${uid}`;
+  const idCornerBL = `cbl_${uid}`;
+  const idCornerBR = `cbr_${uid}`;
+  const idFlankL = `fll_${uid}`;
+  const idFlankR = `flr_${uid}`;
+  const idMaskBL = `mbl_${uid}`;
+  const idMaskBR = `mbr_${uid}`;
+  const idMaskFL = `mfl_${uid}`;
+  const idMaskFR = `mfr_${uid}`;
   const idTopGlow = `tg_${uid}`;
   const idNoise = `fn_${uid}`;
   const idSyncGrad = `sg_${uid}`;
@@ -59,36 +66,25 @@ export const ContributorPosterCanvas = React.forwardRef<
         width: 764,
         height: 1024,
         overflow: "hidden",
-        background: "#0d0d0e",
+        background: "#09090a",
         fontFamily: "'Montserrat', system-ui, -apple-system, sans-serif",
         WebkitFontSmoothing: "antialiased",
         userSelect: "none",
         flex: "none",
       }}
     >
-      {/* Background Satin Drapes & Lighting */}
+      {/* Background Dark Satin Lighting */}
       <div
         style={{
           position: "absolute",
           inset: 0,
           zIndex: 1,
           background:
-            "radial-gradient(ellipse 66% 52% at 50% 42%, rgba(52, 52, 56, 0.36) 0%, rgba(13, 13, 15, 0.92) 72%, #080809 100%), linear-gradient(128deg, #1b1b1e 0%, #0a0a0b 26%, #18181b 50%, #09090a 74%, #151517 100%)",
-        }}
-      />
-      <div
-        style={{
-          position: "absolute",
-          inset: "-12%",
-          zIndex: 1,
-          opacity: 0.72,
-          background:
-            "conic-gradient(from 165deg at 50% 18%, transparent 0deg, rgba(255,255,255,0.03) 22deg, transparent 48deg, rgba(255,255,255,0.025) 75deg, transparent 110deg), radial-gradient(circle at 18% 22%, rgba(255, 255, 255, 0.055) 0%, transparent 42%), radial-gradient(circle at 84% 26%, rgba(255, 255, 255, 0.045) 0%, transparent 40%), radial-gradient(ellipse 88% 32% at 14% 46%, rgba(255, 255, 255, 0.035) 0%, transparent 58%), radial-gradient(ellipse 85% 32% at 88% 48%, rgba(255, 255, 255, 0.04) 0%, transparent 58%)",
-          pointerEvents: "none",
+            "radial-gradient(ellipse 68% 54% at 50% 42%, rgba(46, 45, 48, 0.42) 0%, rgba(11, 11, 13, 0.94) 72%, #060607 100%), linear-gradient(132deg, #17171a 0%, #09090a 28%, #161619 52%, #080809 76%, #131316 100%)",
         }}
       />
 
-      {/* Decorative Halftone & Cream Arcs */}
+      {/* Silk Curtain Folds + Radial Halftone Corner Textures + Sweeping Cream Arcs */}
       <svg
         viewBox="0 0 764 1024"
         xmlns="http://www.w3.org/2000/svg"
@@ -102,50 +98,75 @@ export const ContributorPosterCanvas = React.forwardRef<
         }}
       >
         <defs>
-          <pattern id={idHalftone} width="5" height="5" patternUnits="userSpaceOnUse">
-            <circle cx="2" cy="2" r="1.2" fill="#d8c8b4" opacity="0.58" />
+          <filter id={idSilkBlur}>
+            <feGaussianBlur stdDeviation="24" />
+          </filter>
+          <pattern id={idHalftone} width="6" height="6" patternUnits="userSpaceOnUse">
+            <circle cx="2.5" cy="2.5" r="1.45" fill="#d9cbb7" opacity="0.62" />
           </pattern>
-          <pattern id={idSoftDots} width="6" height="6" patternUnits="userSpaceOnUse">
-            <circle cx="2.5" cy="2.5" r="1.2" fill="#e5d7c4" opacity="0.4" />
+          <pattern id={idSoftDots} width="5" height="5" patternUnits="userSpaceOnUse">
+            <circle cx="2" cy="2" r="1.1" fill="#e5d7c4" opacity="0.45" />
           </pattern>
           <linearGradient id={idCreamGrad} x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stopColor="#e3d5c3" />
             <stop offset="50%" stopColor="#cfc0ad" />
             <stop offset="100%" stopColor="#bcae9b" />
           </linearGradient>
-          <linearGradient id={idFadeLeft} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#fff" stopOpacity="0.72" />
-            <stop offset="65%" stopColor="#fff" stopOpacity="0.32" />
-            <stop offset="100%" stopColor="#fff" stopOpacity="0" />
-          </linearGradient>
-          <linearGradient id={idFadeRight} x1="1" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#fff" stopOpacity="0.75" />
-            <stop offset="65%" stopColor="#fff" stopOpacity="0.32" />
-            <stop offset="100%" stopColor="#fff" stopOpacity="0" />
-          </linearGradient>
-          <mask id={idMaskLeft}>
-            <rect width="764" height="1024" fill={`url(#${idFadeLeft})`} />
-          </mask>
-          <mask id={idMaskRight}>
-            <rect width="764" height="1024" fill={`url(#${idFadeRight})`} />
-          </mask>
-          <radialGradient id={idTopGlow} cx="50%" cy="0%" r="45%">
+          <radialGradient id={idTopGlow} cx="50%" cy="0%" r="48%">
             <stop offset="0%" stopColor="#f2e6d4" stopOpacity="0.16" />
             <stop offset="100%" stopColor="#f2e6d4" stopOpacity="0" />
           </radialGradient>
+          <radialGradient id={idCornerBL} cx="6%" cy="92%" r="24%">
+            <stop offset="0%" stopColor="#fff" stopOpacity="0.92" />
+            <stop offset="55%" stopColor="#fff" stopOpacity="0.4" />
+            <stop offset="100%" stopColor="#fff" stopOpacity="0" />
+          </radialGradient>
+          <radialGradient id={idCornerBR} cx="94%" cy="92%" r="24%">
+            <stop offset="0%" stopColor="#fff" stopOpacity="0.92" />
+            <stop offset="55%" stopColor="#fff" stopOpacity="0.4" />
+            <stop offset="100%" stopColor="#fff" stopOpacity="0" />
+          </radialGradient>
+          <radialGradient id={idFlankL} cx="0%" cy="55%" r="30%">
+            <stop offset="0%" stopColor="#fff" stopOpacity="0.65" />
+            <stop offset="100%" stopColor="#fff" stopOpacity="0" />
+          </radialGradient>
+          <radialGradient id={idFlankR} cx="100%" cy="48%" r="30%">
+            <stop offset="0%" stopColor="#fff" stopOpacity="0.65" />
+            <stop offset="100%" stopColor="#fff" stopOpacity="0" />
+          </radialGradient>
+          <mask id={idMaskBL}><rect width="764" height="1024" fill={`url(#${idCornerBL})`} /></mask>
+          <mask id={idMaskBR}><rect width="764" height="1024" fill={`url(#${idCornerBR})`} /></mask>
+          <mask id={idMaskFL}><rect width="764" height="1024" fill={`url(#${idFlankL})`} /></mask>
+          <mask id={idMaskFR}><rect width="764" height="1024" fill={`url(#${idFlankR})`} /></mask>
         </defs>
 
+        {/* Diagonal dark silk curtain folds */}
+        <g filter={`url(#${idSilkBlur})`} opacity="0.55">
+          <path d="M -40 160 Q 170 240 310 520 L 180 560 Q 60 320 -60 260 Z" fill="#232225" />
+          <path d="M 810 120 Q 600 220 460 510 L 620 560 Q 720 340 830 260 Z" fill="#262528" />
+          <path d="M -30 420 Q 120 450 220 710 L 70 760 Q -20 580 -50 510 Z" fill="#1e1d20" />
+          <path d="M 800 390 Q 650 430 550 710 L 700 760 Q 790 570 830 490 Z" fill="#222124" />
+        </g>
+
+        {/* Radial Halftone Texture Sweeps on Left, Right, and Lower Corners */}
+        <rect width="764" height="1024" fill={`url(#${idHalftone})`} mask={`url(#${idMaskFL})`} opacity="0.28" />
+        <rect width="764" height="1024" fill={`url(#${idHalftone})`} mask={`url(#${idMaskFR})`} opacity="0.28" />
+        <rect width="764" height="1024" fill={`url(#${idHalftone})`} mask={`url(#${idMaskBL})`} opacity="0.48" />
+        <rect width="764" height="1024" fill={`url(#${idHalftone})`} mask={`url(#${idMaskBR})`} opacity="0.48" />
+
+        {/* Top ambient glow, subtle outer hairline rings, and cream top arc */}
         <ellipse cx="382" cy="18" rx="220" ry="150" fill={`url(#${idTopGlow})`} />
-        <circle cx="382" cy="-24" r="262" fill="none" stroke="rgba(225,213,195,0.06)" strokeWidth="2" />
-        <circle cx="382" cy="-24" r="326" fill="none" stroke="rgba(225,213,195,0.04)" strokeWidth="1.5" />
-        <circle cx="382" cy="-24" r="204" fill="none" stroke={`url(#${idCreamGrad})`} strokeWidth="19" opacity="0.88" />
-        <circle cx="382" cy="-24" r="204" fill="none" stroke={`url(#${idSoftDots})`} strokeWidth="19" opacity="0.55" />
+        <circle cx="382" cy="-26" r="256" fill="none" stroke="rgba(225,213,195,0.06)" strokeWidth="2" />
+        <circle cx="382" cy="-26" r="322" fill="none" stroke="rgba(225,213,195,0.04)" strokeWidth="1.5" />
+        <circle cx="382" cy="-26" r="196" fill="none" stroke={`url(#${idCreamGrad})`} strokeWidth="19" opacity="0.9" />
+        <circle cx="382" cy="-26" r="196" fill="none" stroke={`url(#${idSoftDots})`} strokeWidth="19" opacity="0.58" />
 
-        <path d="M -30 785 Q 160 835 280 995" fill="none" stroke={`url(#${idHalftone})`} strokeWidth="64" mask={`url(#${idMaskLeft})`} />
-        <path d="M 794 768 Q 610 826 485 995" fill="none" stroke={`url(#${idHalftone})`} strokeWidth="66" mask={`url(#${idMaskRight})`} />
+        {/* Lower sweeping cream arcs tucked behind left & right edges of bottom pill card */}
+        <path d="M -20 792 Q 96 826 202 976" fill="none" stroke={`url(#${idCreamGrad})`} strokeWidth="19" strokeLinecap="round" opacity="0.92" />
+        <path d="M -20 792 Q 96 826 202 976" fill="none" stroke={`url(#${idSoftDots})`} strokeWidth="19" opacity="0.45" />
 
-        <path d="M -25 816 Q 134 854 246 984" fill="none" stroke={`url(#${idCreamGrad})`} strokeWidth="20" strokeLinecap="round" opacity="0.92" />
-        <path d="M 789 796 Q 630 844 516 984" fill="none" stroke={`url(#${idCreamGrad})`} strokeWidth="20" strokeLinecap="round" opacity="0.92" />
+        <path d="M 784 762 Q 668 812 558 976" fill="none" stroke={`url(#${idCreamGrad})`} strokeWidth="19" strokeLinecap="round" opacity="0.92" />
+        <path d="M 784 762 Q 668 812 558 976" fill="none" stroke={`url(#${idSoftDots})`} strokeWidth="19" opacity="0.45" />
       </svg>
 
       {/* Subtle Film Grain */}
@@ -166,7 +187,7 @@ export const ContributorPosterCanvas = React.forwardRef<
         <rect width="764" height="1024" filter={`url(#${idNoise})`} />
       </svg>
 
-      {/* Giant Condensed SYNC Watermark */}
+      {/* Tall Slim Six Caps Background Watermark */}
       <svg
         viewBox="0 0 764 1024"
         xmlns="http://www.w3.org/2000/svg"
@@ -179,24 +200,24 @@ export const ContributorPosterCanvas = React.forwardRef<
       >
         <defs>
           <linearGradient id={idSyncGrad} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#e0d3bf" stopOpacity="0.82" />
-            <stop offset="55%" stopColor="#cfc2ac" stopOpacity="0.64" />
-            <stop offset="88%" stopColor="#9e927f" stopOpacity="0.28" />
-            <stop offset="100%" stopColor="#0d0d0e" stopOpacity="0.02" />
+            <stop offset="0%" stopColor="#dfd2bd" stopOpacity="0.88" />
+            <stop offset="56%" stopColor="#cdc0aa" stopOpacity="0.68" />
+            <stop offset="88%" stopColor="#9e927f" stopOpacity="0.3" />
+            <stop offset="100%" stopColor="#09090a" stopOpacity="0.02" />
           </linearGradient>
           <pattern id={idSyncDots} width="5" height="5" patternUnits="userSpaceOnUse">
-            <circle cx="2" cy="2" r="1.25" fill="#181715" opacity="0.28" />
+            <circle cx="2" cy="2" r="1.2" fill="#181715" opacity="0.34" />
           </pattern>
         </defs>
-        <g transform="translate(382, 610) scale(1.03, 1.92)">
+        <g transform="translate(382, 642) scale(1.22, 1.24)">
           <text
             x="0"
             y="0"
             textAnchor="middle"
-            fontFamily="'Bebas Neue', Impact, sans-serif"
-            fontSize="310"
-            fontWeight="700"
-            letterSpacing="14"
+            fontFamily="'Six Caps', Impact, sans-serif"
+            fontSize="420"
+            fontWeight="400"
+            letterSpacing="10"
             fill={`url(#${idSyncGrad})`}
           >
             {config.watermarkText || "SYNC"}
@@ -205,12 +226,12 @@ export const ContributorPosterCanvas = React.forwardRef<
             x="0"
             y="0"
             textAnchor="middle"
-            fontFamily="'Bebas Neue', Impact, sans-serif"
-            fontSize="310"
-            fontWeight="700"
-            letterSpacing="14"
+            fontFamily="'Six Caps', Impact, sans-serif"
+            fontSize="420"
+            fontWeight="400"
+            letterSpacing="10"
             fill={`url(#${idSyncDots})`}
-            opacity="0.3"
+            opacity="0.32"
           >
             {config.watermarkText || "SYNC"}
           </text>
@@ -221,7 +242,7 @@ export const ContributorPosterCanvas = React.forwardRef<
       <div
         style={{
           position: "absolute",
-          top: 29,
+          top: 28,
           left: 44,
           zIndex: 6,
           color: "#dfd2be",
@@ -229,9 +250,9 @@ export const ContributorPosterCanvas = React.forwardRef<
           fontSize: 13.5,
           fontWeight: 500,
           lineHeight: 1.32,
-          letterSpacing: "0.05em",
+          letterSpacing: "0.04em",
           textTransform: "uppercase",
-          opacity: 0.92,
+          opacity: 0.9,
         }}
       >
         {config.topLeftLine1}
@@ -248,10 +269,10 @@ export const ContributorPosterCanvas = React.forwardRef<
           color: "#dfd2be",
           fontFamily: "'Montserrat', sans-serif",
           fontSize: 15,
-          fontWeight: 600,
+          fontWeight: 500,
           letterSpacing: "0.06em",
           textTransform: "uppercase",
-          opacity: 0.92,
+          opacity: 0.9,
         }}
       >
         {config.topRight}
@@ -261,8 +282,8 @@ export const ContributorPosterCanvas = React.forwardRef<
       <div
         style={{
           position: "absolute",
-          top: 158,
-          right: 56,
+          top: 156,
+          right: 54,
           zIndex: 8,
           display: "flex",
           flexDirection: "column",
@@ -273,22 +294,19 @@ export const ContributorPosterCanvas = React.forwardRef<
         {config.nameTop.trim() ? (
           <div
             style={{
-              background: "linear-gradient(180deg, rgba(31, 31, 33, 0.96) 0%, rgba(15, 15, 17, 0.98) 100%)",
-              border: "1px solid rgba(255, 255, 255, 0.08)",
-              boxShadow: "0 12px 26px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.07)",
-              borderRadius: 8,
-              color: "#e6d7bd",
-              fontFamily: "'Grenze', Georgia, serif",
-              fontWeight: 900,
-              fontSize: 36,
-              padding: "5px 16px 7px 20px",
+              background: "linear-gradient(180deg, rgba(24, 24, 26, 0.95) 0%, rgba(14, 14, 16, 0.97) 100%)",
+              boxShadow: "0 12px 28px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.05)",
+              borderRadius: 7,
+              color: "#dfd0ba",
+              fontFamily: "'Germania One', Georgia, serif",
+              fontWeight: 400,
+              fontSize: 38,
+              padding: "5px 18px 6px 20px",
               textTransform: "uppercase",
-              letterSpacing: "0.02em",
-              lineHeight: 0.96,
+              letterSpacing: "0.025em",
+              lineHeight: 0.95,
               textShadow: "0 2px 6px rgba(0, 0, 0, 0.65)",
               display: "inline-block",
-              transformOrigin: "right center",
-              transform: "scaleY(1.08)",
             }}
           >
             {config.nameTop}
@@ -297,23 +315,20 @@ export const ContributorPosterCanvas = React.forwardRef<
         {config.nameBot.trim() ? (
           <div
             style={{
-              background: "linear-gradient(180deg, rgba(31, 31, 33, 0.96) 0%, rgba(15, 15, 17, 0.98) 100%)",
-              border: "1px solid rgba(255, 255, 255, 0.08)",
-              boxShadow: "0 12px 26px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.07)",
-              borderRadius: 8,
-              color: "#e6d7bd",
-              fontFamily: "'Grenze', Georgia, serif",
-              fontWeight: 900,
-              fontSize: 35,
-              padding: "5px 18px 7px 22px",
+              background: "linear-gradient(180deg, rgba(24, 24, 26, 0.95) 0%, rgba(14, 14, 16, 0.97) 100%)",
+              boxShadow: "0 12px 28px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.05)",
+              borderRadius: 7,
+              color: "#dfd0ba",
+              fontFamily: "'Germania One', Georgia, serif",
+              fontWeight: 400,
+              fontSize: 37,
+              padding: "5px 18px 6px 22px",
               marginRight: 2,
               textTransform: "uppercase",
-              letterSpacing: "0.02em",
-              lineHeight: 0.96,
+              letterSpacing: "0.025em",
+              lineHeight: 0.95,
               textShadow: "0 2px 6px rgba(0, 0, 0, 0.65)",
               display: "inline-block",
-              transformOrigin: "right center",
-              transform: "scaleY(1.08)",
             }}
           >
             {config.nameBot}
@@ -321,16 +336,16 @@ export const ContributorPosterCanvas = React.forwardRef<
         ) : null}
       </div>
 
-      {/* Subject Portrait Aura & Cutout */}
+      {/* Subject Portrait Aura & Enlarged Cutout Slot */}
       <div
         style={{
           position: "absolute",
-          left: 170,
-          top: 50,
-          width: 430,
-          height: 580,
+          left: 165,
+          top: 44,
+          width: 435,
+          height: 600,
           zIndex: 9,
-          background: "radial-gradient(ellipse 55% 60% at 50% 45%, rgba(255, 240, 220, 0.075) 0%, transparent 72%)",
+          background: "radial-gradient(ellipse 55% 60% at 50% 45%, rgba(255, 240, 220, 0.07) 0%, transparent 72%)",
           pointerEvents: "none",
         }}
       />
@@ -341,15 +356,15 @@ export const ContributorPosterCanvas = React.forwardRef<
           alt={[config.nameTop, config.nameBot].filter(Boolean).join(" ")}
           style={{
             position: "absolute",
-            left: 172,
-            top: 45,
-            width: 420,
-            height: 615,
+            left: 142,
+            top: 38,
+            width: 480,
+            height: 660,
             zIndex: 10,
             objectFit: "contain",
             objectPosition: "bottom center",
             pointerEvents: "none",
-            filter: "drop-shadow(0 10px 24px rgba(0, 0, 0, 0.65))",
+            filter: "drop-shadow(0 12px 28px rgba(0, 0, 0, 0.68))",
             transformOrigin: "bottom center",
             transform: `translate(${config.portraitOffsetX}px, ${config.portraitOffsetY}px) scale(${config.portraitScale})`,
           }}
@@ -369,9 +384,8 @@ export const ContributorPosterCanvas = React.forwardRef<
             background: "radial-gradient(circle at 35% 30%, #2b2b2f 0%, #141416 100%)",
             border: "2px solid rgba(223, 210, 190, 0.25)",
             color: "#dfd2be",
-            fontFamily: "'Grenze', Georgia, serif",
+            fontFamily: "'Germania One', Georgia, serif",
             fontSize: 96,
-            fontWeight: 900,
           }}
         >
           {initials}
@@ -384,11 +398,11 @@ export const ContributorPosterCanvas = React.forwardRef<
           position: "absolute",
           left: 0,
           right: 0,
-          top: 560,
-          height: 265,
+          top: 615,
+          height: 215,
           zIndex: 11,
           background:
-            "linear-gradient(180deg, rgba(13, 13, 15, 0) 0%, rgba(13, 13, 15, 0.65) 38%, rgba(13, 13, 15, 0.97) 78%, rgba(13, 13, 15, 1) 100%)",
+            "linear-gradient(180deg, rgba(9, 9, 10, 0) 0%, rgba(9, 9, 10, 0.52) 32%, rgba(9, 9, 10, 0.94) 68%, rgba(9, 9, 10, 1) 100%)",
           pointerEvents: "none",
         }}
       />
@@ -398,15 +412,15 @@ export const ContributorPosterCanvas = React.forwardRef<
         style={{
           position: "absolute",
           left: 68,
-          top: 198,
-          width: 111,
-          height: 111,
+          top: 196,
+          width: 112,
+          height: 112,
           zIndex: 13,
           borderRadius: 22,
-          background: "linear-gradient(145deg, #272729 0%, #121214 55%, #0c0c0d 100%)",
+          background: "linear-gradient(145deg, #252528 0%, #111113 58%, #0a0a0c 100%)",
           border: "1.4px solid rgba(255, 255, 255, 0.16)",
           boxShadow:
-            "0 20px 38px rgba(0, 0, 0, 0.85), inset 0 1px 1px rgba(255, 255, 255, 0.25), inset 0 -2px 6px rgba(0, 0, 0, 0.65)",
+            "0 20px 42px rgba(0, 0, 0, 0.88), inset 0 1px 1px rgba(255, 255, 255, 0.24), inset 0 -2px 6px rgba(0, 0, 0, 0.65)",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
@@ -419,89 +433,90 @@ export const ContributorPosterCanvas = React.forwardRef<
             width: 74,
             height: 74,
             objectFit: "contain",
-            filter: "drop-shadow(0 4px 12px rgba(0, 155, 255, 0.38))",
+            filter: "drop-shadow(0 4px 12px rgba(0, 155, 255, 0.4))",
           }}
         />
       </div>
 
-      {/* Left 3D Heart Puck */}
+      {/* Left 3D Tilted Heart Token */}
       <svg
-        viewBox="0 0 120 120"
+        viewBox="0 0 130 130"
         xmlns="http://www.w3.org/2000/svg"
         style={{
           position: "absolute",
-          left: -32,
-          top: 534,
-          width: 118,
-          height: 118,
+          left: -34,
+          top: 526,
+          width: 126,
+          height: 126,
           zIndex: 13,
           transform: "rotate(-18deg)",
-          filter: "drop-shadow(0 18px 26px rgba(0, 0, 0, 0.85)) blur(0.65px)",
+          filter: "drop-shadow(0 18px 26px rgba(0, 0, 0, 0.85)) blur(0.6px)",
           pointerEvents: "none",
         }}
       >
         <defs>
-          <radialGradient id={idPuckL} cx="38%" cy="28%" r="72%">
-            <stop offset="0%" stopColor="#606066" />
-            <stop offset="38%" stopColor="#222225" />
-            <stop offset="82%" stopColor="#0b0b0d" />
-            <stop offset="100%" stopColor="#45454a" />
+          <radialGradient id={idPuckL} cx="40%" cy="28%" r="70%">
+            <stop offset="0%" stopColor="#5c5c62" />
+            <stop offset="35%" stopColor="#1e1e22" />
+            <stop offset="78%" stopColor="#0a0a0c" />
+            <stop offset="100%" stopColor="#48484e" />
           </radialGradient>
           <linearGradient id={idRimL} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#ffffff" stopOpacity="0.6" />
-            <stop offset="50%" stopColor="#55555a" stopOpacity="0.16" />
+            <stop offset="0%" stopColor="#ffffff" stopOpacity="0.62" />
+            <stop offset="45%" stopColor="#4a4a50" stopOpacity="0.2" />
             <stop offset="100%" stopColor="#d4d4d8" stopOpacity="0.45" />
           </linearGradient>
           <linearGradient id={idHeartL} x1="0.2" y1="0" x2="0.8" y2="1">
-            <stop offset="0%" stopColor="#bcbcc2" />
-            <stop offset="55%" stopColor="#87878d" />
-            <stop offset="100%" stopColor="#5a5a60" />
+            <stop offset="0%" stopColor="#ababb0" />
+            <stop offset="60%" stopColor="#78787e" />
+            <stop offset="100%" stopColor="#55555a" />
           </linearGradient>
         </defs>
-        <rect x="8" y="8" width="104" height="104" rx="44" fill={`url(#${idPuckL})`} stroke={`url(#${idRimL})`} strokeWidth="2.5" />
+        <ellipse cx="62" cy="68" rx="54" ry="50" fill="rgba(0,0,0,0.65)" />
+        <rect x="10" y="10" width="106" height="106" rx="44" fill={`url(#${idPuckL})`} stroke={`url(#${idRimL})`} strokeWidth="3" />
         <path
-          d="M60 88 C60 88 28 69 28 48 C28 36 37 28 48 28 C54 28 58 31 60 35 C62 31 66 28 72 28 C83 28 92 36 92 48 C92 69 60 88 60 88 Z"
+          d="M63 92 C63 92 31 73 31 52 C31 40 40 31 51 31 C57 31 61 34 63 38 C65 34 69 31 75 31 C86 31 95 40 95 52 C95 73 63 92 63 92 Z"
           fill={`url(#${idHeartL})`}
         />
       </svg>
 
-      {/* Right 3D Heart Puck */}
+      {/* Right 3D Tilted Heart Token */}
       <svg
-        viewBox="0 0 160 160"
+        viewBox="0 0 170 170"
         xmlns="http://www.w3.org/2000/svg"
         style={{
           position: "absolute",
-          right: -30,
+          right: -28,
           top: 472,
           width: 174,
           height: 174,
           zIndex: 13,
-          transform: "rotate(18deg)",
-          filter: "drop-shadow(0 22px 32px rgba(0, 0, 0, 0.9)) blur(0.7px)",
+          transform: "rotate(15deg)",
+          filter: "drop-shadow(0 22px 32px rgba(0, 0, 0, 0.9)) blur(0.6px)",
           pointerEvents: "none",
         }}
       >
         <defs>
-          <radialGradient id={idPuckR} cx="35%" cy="26%" r="72%">
-            <stop offset="0%" stopColor="#76767d" />
-            <stop offset="34%" stopColor="#252529" />
-            <stop offset="78%" stopColor="#0a0a0b" />
-            <stop offset="100%" stopColor="#56565d" />
+          <radialGradient id={idPuckR} cx="38%" cy="24%" r="72%">
+            <stop offset="0%" stopColor="#72727a" />
+            <stop offset="32%" stopColor="#222226" />
+            <stop offset="76%" stopColor="#0a0a0c" />
+            <stop offset="100%" stopColor="#58585f" />
           </radialGradient>
           <linearGradient id={idRimR} x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#ffffff" stopOpacity="0.72" />
-            <stop offset="45%" stopColor="#525258" stopOpacity="0.2" />
-            <stop offset="100%" stopColor="#e4e4e7" stopOpacity="0.58" />
+            <stop offset="0%" stopColor="#ffffff" stopOpacity="0.78" />
+            <stop offset="45%" stopColor="#4e4e54" stopOpacity="0.22" />
+            <stop offset="100%" stopColor="#e4e4e7" stopOpacity="0.6" />
           </linearGradient>
           <radialGradient id={idHeartR} cx="42%" cy="35%" r="68%">
             <stop offset="0%" stopColor="#ffffff" />
-            <stop offset="55%" stopColor="#ececef" />
-            <stop offset="100%" stopColor="#b4b4ba" />
+            <stop offset="60%" stopColor="#ececef" />
+            <stop offset="100%" stopColor="#bdbdc4" />
           </radialGradient>
         </defs>
-        <rect x="10" y="10" width="140" height="140" rx="58" fill={`url(#${idPuckR})`} stroke={`url(#${idRimR})`} strokeWidth="3" />
+        <rect x="12" y="12" width="144" height="144" rx="58" fill={`url(#${idPuckR})`} stroke={`url(#${idRimR})`} strokeWidth="3.2" />
         <path
-          d="M80 116 C80 116 38 91 38 64 C38 48 50 37 64 37 C72 37 77 41 80 46 C83 41 88 37 96 37 C110 37 122 48 122 64 C122 91 80 116 80 116 Z"
+          d="M84 121 C84 121 40 95 40 67 C40 51 52 40 67 40 C75 40 81 44 84 49 C87 44 93 40 101 40 C116 40 128 51 128 67 C128 95 84 121 84 121 Z"
           fill={`url(#${idHeartR})`}
         />
       </svg>
@@ -512,7 +527,7 @@ export const ContributorPosterCanvas = React.forwardRef<
           position: "absolute",
           left: 0,
           right: 0,
-          top: 658,
+          top: 660,
           zIndex: 15,
           textAlign: "center",
           pointerEvents: "none",
@@ -521,19 +536,18 @@ export const ContributorPosterCanvas = React.forwardRef<
       >
         <div
           style={{
-            fontFamily: "'Grenze', Georgia, serif",
-            fontWeight: 900,
+            fontFamily: "'Germania One', Georgia, serif",
+            fontWeight: 400,
             fontSize: 70,
-            lineHeight: 0.9,
-            letterSpacing: "0.015em",
+            lineHeight: 0.92,
+            letterSpacing: "0.02em",
             textTransform: "uppercase",
-            background: "linear-gradient(180deg, #fff5e3 0%, #ecd9bc 55%, #cbb595 100%)",
+            background: "linear-gradient(180deg, #fff5e2 0%, #ebdcc1 58%, #ccb99c 100%)",
             WebkitBackgroundClip: "text",
             backgroundClip: "text",
             color: "transparent",
-            filter: "drop-shadow(0 4px 10px rgba(0, 0, 0, 0.95))",
+            filter: "drop-shadow(0 5px 12px rgba(0, 0, 0, 0.95))",
             display: "inline-block",
-            transform: "scaleX(0.95)",
           }}
         >
           {config.roleTop}
@@ -541,17 +555,17 @@ export const ContributorPosterCanvas = React.forwardRef<
         <div
           style={{
             marginTop: 2,
-            fontFamily: "'Grenze', Georgia, serif",
-            fontWeight: 900,
+            fontFamily: "'Germania One', Georgia, serif",
+            fontWeight: 400,
             fontSize: 48,
-            lineHeight: 0.94,
-            letterSpacing: "0.025em",
+            lineHeight: 0.95,
+            letterSpacing: "0.03em",
             textTransform: "uppercase",
-            background: "linear-gradient(180deg, #fdf0da 0%, #e5d2b5 60%, #c8b191 100%)",
+            background: "linear-gradient(180deg, #fcf0da 0%, #e4d3b6 60%, #c6b194 100%)",
             WebkitBackgroundClip: "text",
             backgroundClip: "text",
             color: "transparent",
-            filter: "drop-shadow(0 4px 10px rgba(0, 0, 0, 0.95))",
+            filter: "drop-shadow(0 5px 12px rgba(0, 0, 0, 0.95))",
           }}
         >
           {config.roleBot}
@@ -561,9 +575,9 @@ export const ContributorPosterCanvas = React.forwardRef<
             marginTop: 4,
             fontFamily: "'Montserrat', sans-serif",
             fontWeight: 600,
-            fontSize: 20,
+            fontSize: 21,
             lineHeight: 1.2,
-            letterSpacing: "0.015em",
+            letterSpacing: "0.01em",
             color: "#dfd0ba",
             textShadow: "0 2px 8px rgba(0, 0, 0, 0.85)",
           }}
@@ -578,13 +592,13 @@ export const ContributorPosterCanvas = React.forwardRef<
           position: "absolute",
           left: 41,
           right: 41,
-          top: 853,
+          top: 854,
           height: 74,
           zIndex: 16,
           borderRadius: 24,
-          border: "1.5px solid #bfa994",
-          background: "linear-gradient(180deg, rgba(16, 16, 18, 0.94) 0%, rgba(10, 10, 12, 0.97) 100%)",
-          boxShadow: "0 12px 30px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.06)",
+          border: "1.4px solid #b5a592",
+          background: "linear-gradient(180deg, #101012 0%, #0b0b0c 100%)",
+          boxShadow: "0 12px 30px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.05)",
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
@@ -682,15 +696,15 @@ export const ContributorPosterCanvas = React.forwardRef<
         style={{
           position: "absolute",
           left: "50%",
-          top: 805,
-          width: 168,
+          top: 806,
+          width: 170,
           height: 142,
           transform: "translateX(-50%)",
           zIndex: 18,
-          borderRadius: 22,
-          border: "1.5px solid #aa9988",
-          background: "radial-gradient(circle at 50% 34%, #242427 0%, #141416 65%, #0c0c0e 100%)",
-          boxShadow: "0 18px 38px rgba(0, 0, 0, 0.92), inset 0 1px 1px rgba(255, 255, 255, 0.16)",
+          borderRadius: 24,
+          border: "1.4px solid #9e8f7e",
+          background: "radial-gradient(circle at 50% 34%, #222225 0%, #121214 65%, #0b0b0d 100%)",
+          boxShadow: "0 18px 38px rgba(0, 0, 0, 0.94), inset 0 1px 1px rgba(255, 255, 255, 0.16)",
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
@@ -744,9 +758,9 @@ export const ContributorPosterCanvas = React.forwardRef<
           left: 0,
           right: 0,
           bottom: 0,
-          height: 56,
+          height: 55,
           zIndex: 20,
-          background: "linear-gradient(180deg, #ccb9a6 0%, #c3ae97 100%)",
+          background: "linear-gradient(180deg, #ccb8a4 0%, #c1ac95 100%)",
           boxShadow: "0 -2px 12px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.35)",
           display: "flex",
           alignItems: "center",
@@ -775,7 +789,7 @@ export const ContributorPosterCanvas = React.forwardRef<
             transform: "translateX(-50%)",
             display: "flex",
             alignItems: "center",
-            gap: 20,
+            gap: 24,
           }}
         >
           <div

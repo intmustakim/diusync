@@ -34,9 +34,9 @@ interface ContributorPosterModalProps {
   initialContributor?: Contributor | null;
 }
 
-const POSTER_FONTS_LINK_ID = "diusync-poster-studio-fonts";
+const POSTER_FONTS_LINK_ID = "diusync-poster-studio-fonts-v2";
 const POSTER_FONTS_URL =
-  "https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Grenze:wght@800;900&family=Montserrat:wght@400;500;600;700;800&display=swap";
+  "https://fonts.googleapis.com/css2?family=Germania+One&family=Montserrat:wght@400;500;600;700;800&family=Six+Caps&display=swap";
 
 function slugifyName(name: string): string {
   return (
@@ -80,12 +80,15 @@ export function ContributorPosterModal({
   // Inject poster Google Fonts dynamically when studio opens
   useEffect(() => {
     if (!isOpen) return;
-    if (!document.getElementById(POSTER_FONTS_LINK_ID)) {
+    const existing = document.getElementById(POSTER_FONTS_LINK_ID) as HTMLLinkElement | null;
+    if (!existing) {
       const link = document.createElement("link");
       link.id = POSTER_FONTS_LINK_ID;
       link.rel = "stylesheet";
       link.href = POSTER_FONTS_URL;
       document.head.appendChild(link);
+    } else if (existing.href !== POSTER_FONTS_URL) {
+      existing.href = POSTER_FONTS_URL;
     }
 
     // Preload DIUSync & DIU emblem data URIs for inline HTML & crisp canvas export
