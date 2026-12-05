@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getSweSeatplan, getSweSubjects } from "@/lib/swe-exam-service";
+import { getSweSeatplan, getSweSubjects, getSweExamMeta } from "@/lib/swe-exam-service";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 60;
@@ -25,6 +25,17 @@ export async function GET(
         status: 200,
         headers: {
           "Cache-Control": "public, s-maxage=300, stale-while-revalidate=600",
+        },
+      });
+    }
+
+    // 1b. Live exam term metadata: /api/seatplan/meta
+    if (batch_section.toLowerCase() === "meta") {
+      const meta = await getSweExamMeta();
+      return NextResponse.json(meta, {
+        status: 200,
+        headers: {
+          "Cache-Control": "public, s-maxage=120, stale-while-revalidate=300",
         },
       });
     }

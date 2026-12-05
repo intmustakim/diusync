@@ -108,13 +108,22 @@ export default function Home({ initialTab = "class" }: { initialTab?: "class" | 
   // 2. Exam Routine Data (strictly isolated & guarded by examMode)
   const { versionId: examVersionId } = useActiveExamVersionId(department.id);
   const { directory: examDirectory } = useDirectory(isExamEnabled ? examVersionId : null);
-  const { directory: sweExamDir } = useSweExamDirectory({ enabled: isExamEnabled });
+  const { directory: sweExamDir, examTerm: sweExamTerm } = useSweExamDirectory({ enabled: isExamEnabled });
+  const isSweDept = department.id.toLowerCase() === "swe";
   const effectiveExamDirectory =
-    isExamEnabled && department.id.toLowerCase() === "swe" ? sweExamDir : examDirectory;
+    isExamEnabled && isSweDept ? sweExamDir : examDirectory;
   const { data: examMeta } = useDbValue<RoutineVersionMeta>(
     isExamEnabled && examVersionId ? `routines/versions/${examVersionId}/metadata` : null
   );
-  const examLabel = examMeta?.examTerm === "final" ? "Final exam" : "Mid exam";
+  const examLabel = isSweDept
+    ? sweExamTerm === "mid"
+      ? "Mid exam"
+      : sweExamTerm === "final"
+      ? "Final exam"
+      : "Exam"
+    : examMeta?.examTerm === "final"
+    ? "Final exam"
+    : "Mid exam";
   const examBatches =
     isExamEnabled && Object.keys(effectiveExamDirectory).length > 0
       ? Object.keys(effectiveExamDirectory).sort(

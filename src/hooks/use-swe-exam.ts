@@ -38,19 +38,42 @@ export interface SweExamDirectory {
   [batch: string]: string[];
 }
 
+export interface SweExamMetaSummary {
+  term: string;
+  semester: string;
+  examType: "mid" | "final";
+}
+
 // In-memory module cache to prevent redundant fetches
 let cachedDirectory: SweExamDirectory | null = null;
-let directoryFetchPromise: Promise<SweExamDirectory> | null = null;
+let cachedSweMeta: SweExamMetaSummary | null = null;
+let directoryFetchPromise: Promise<{ directory: SweExamDirectory; meta: SweExamMetaSummary | null }> | null = null;
 
-export async function fetchSweExamDirectory(): Promise<SweExamDirectory> {
-  if (cachedDirectory) return cachedDirectory;
+export async function fetchSweExamDirectory(): Promise<{
+  directory: SweExamDirectory;
+  meta: SweExamMetaSummary | null;
+}> {
+  if (cachedDirectory && cachedSweMeta) {
+    return { directory: cachedDirectory, meta: cachedSweMeta };
+  }
   if (directoryFetchPromise) return directoryFetchPromise;
 
   directoryFetchPromise = (async () => {
     try {
-      const res = await fetch("/api/seatplan/subjects");
-      if (!res.ok) throw new Error("Failed to fetch subjects");
-      const subjects: Array<{ sections?: string[] }> = await res.json();
+      const [subjRes, metaRes] = await Promise.all([
+        fetch("/api/seatplan/subjects"),
+        fetch("/api/seatplan/meta").catch(() => null),
+      ]);
+
+      if (metaRes && metaRes.ok) {
+        const parsedMeta = await metaRes.json().catch(() => null);
+        if (parsedMeta && (parsedMeta.examType === "mid" || parsedMeta.examType === "final")) {
+          cachedSweMeta = parsedMeta;
+        }
+      }
+
+      if (!subjRes.ok) throw new Error("Failed to fetch subjects");
+      const subjects: Array<{ sections?: string[] }> = await subjRes.json();
 
       const dir: Record<string, Set<string>> = {};
       for (const subj of subjects) {
@@ -76,7 +99,7 @@ export async function fetchSweExamDirectory(): Promise<SweExamDirectory> {
       }
 
       cachedDirectory = result;
-      return result;
+      return { directory: result, meta: cachedSweMeta };
     } catch (err) {
       console.error("Error fetching SWE exam directory:", err);
       // Fallback default batches & sections for SWE
@@ -93,7 +116,7 @@ export async function fetchSweExamDirectory(): Promise<SweExamDirectory> {
         "49": ["A", "B", "C", "D", "E", "F", "G", "H", "I"],
       };
       cachedDirectory = fallback;
-      return fallback;
+      return { directory: fallback, meta: cachedSweMeta };
     } finally {
       directoryFetchPromise = null;
     }
@@ -105,18 +128,21 @@ export async function fetchSweExamDirectory(): Promise<SweExamDirectory> {
 export function useSweExamDirectory(options: { enabled?: boolean } = {}) {
   const enabled = options.enabled ?? true;
   const [directory, setDirectory] = useState<SweExamDirectory>(() => (enabled && cachedDirectory ? cachedDirectory : {}));
+  const [sweMeta, setSweMeta] = useState<SweExamMetaSummary | null>(() => (enabled ? cachedSweMeta : null));
   const [loading, setLoading] = useState<boolean>(() => (enabled ? !cachedDirectory : false));
 
   useEffect(() => {
     if (!enabled) {
       setDirectory({});
+      setSweMeta(null);
       setLoading(false);
       return;
     }
     let mounted = true;
-    fetchSweExamDirectory().then((dir) => {
+    fetchSweExamDirectory().then(({ directory: dir, meta }) => {
       if (mounted) {
         setDirectory(dir);
+        setSweMeta(meta);
         setLoading(false);
       }
     });
@@ -125,7 +151,7 @@ export function useSweExamDirectory(options: { enabled?: boolean } = {}) {
     };
   }, [enabled]);
 
-  return { directory, loading };
+  return { directory, loading, examTerm: sweMeta?.examType ?? null, sweMeta };
 }
 
 export function formatSweRooms(rooms?: SweExamApiRoom[]): string {

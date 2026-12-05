@@ -430,6 +430,19 @@ export async function getSweSeatplan(section: string): Promise<SweExamApiItem[]>
   return finalItems;
 }
 
+export async function getSweExamMeta(): Promise<{
+  term: string;
+  semester: string;
+  examType: "mid" | "final";
+}> {
+  const catalog = await getSweRoutineCatalog();
+  return {
+    term: catalog.term,
+    semester: catalog.semester,
+    examType: catalog.examType,
+  };
+}
+
 export async function getSweSubjects(): Promise<any[]> {
   if (subjectsCache && Date.now() - subjectsCache.timestamp < CACHE_TTL_SUBJECTS) {
     return subjectsCache.data;
