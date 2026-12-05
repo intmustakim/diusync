@@ -372,6 +372,9 @@ export function buildContributorPosterHtml(
     portraitDataUrl: string;
     diusyncLogoUri: string;
     diuCrestUri: string;
+    appTileUri?: string;
+    heartLeftUri?: string;
+    heartRightUri?: string;
   }
 ): string {
   const safeTitle = escapeHtml(
@@ -394,6 +397,18 @@ export function buildContributorPosterHtml(
     ? `<div class="name-pill bot">${escapeHtml(config.nameBot)}</div>`
     : "";
 
+  const leftTileHtml = assets.appTileUri
+    ? `<img class="floating-app-tile-img" src="${assets.appTileUri}" alt="DIUSync" />`
+    : `<div class="floating-app-tile"><img src="${assets.diusyncLogoUri}" alt="DIUSync Icon" /></div>`;
+
+  const leftHeartHtml = assets.heartLeftUri
+    ? `<img class="heart-left-img" src="${assets.heartLeftUri}" alt="" />`
+    : "";
+
+  const rightHeartHtml = assets.heartRightUri
+    ? `<img class="heart-right-img" src="${assets.heartRightUri}" alt="" />`
+    : "";
+
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -412,7 +427,6 @@ export function buildContributorPosterHtml(
 
     :root {
       --cream: #dfd2be;
-      --cream-bright: #f2e5cf;
       --footer-bg-top: #ccb8a4;
       --footer-bg-bot: #c1ac95;
       --ink-dark: #191715;
@@ -433,7 +447,7 @@ export function buildContributorPosterHtml(
       width: 764px;
       height: 1024px;
       overflow: hidden;
-      background: #09090a;
+      background: #080809;
       box-shadow: 0 30px 90px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.06);
       flex: none;
       user-select: none;
@@ -444,8 +458,8 @@ export function buildContributorPosterHtml(
       inset: 0;
       z-index: 1;
       background:
-        radial-gradient(ellipse 68% 54% at 50% 42%, rgba(46, 45, 48, 0.42) 0%, rgba(11, 11, 13, 0.94) 72%, #060607 100%),
-        linear-gradient(132deg, #17171a 0%, #09090a 28%, #161619 52%, #080809 76%, #131316 100%);
+        radial-gradient(ellipse 68% 54% at 50% 42%, rgba(44, 43, 46, 0.42) 0%, rgba(10, 10, 12, 0.94) 72%, #060607 100%),
+        linear-gradient(132deg, #17171a 0%, #080809 28%, #151518 52%, #070708 76%, #131316 100%);
     }
 
     .deco-svg {
@@ -461,7 +475,7 @@ export function buildContributorPosterHtml(
       position: absolute;
       inset: 0;
       z-index: 3;
-      opacity: 0.045;
+      opacity: 0.04;
       pointer-events: none;
     }
 
@@ -582,27 +596,36 @@ export function buildContributorPosterHtml(
       position: absolute;
       left: 0;
       right: 0;
-      top: 615px;
-      height: 215px;
+      top: 620px;
+      height: 210px;
       z-index: 11;
-      background: linear-gradient(180deg, rgba(9, 9, 10, 0) 0%, rgba(9, 9, 10, 0.52) 32%, rgba(9, 9, 10, 0.94) 68%, rgba(9, 9, 10, 1) 100%);
+      background: linear-gradient(180deg, rgba(8, 8, 9, 0) 0%, rgba(8, 8, 9, 0.5) 34%, rgba(8, 8, 9, 0.94) 68%, rgba(8, 8, 9, 1) 100%);
+      pointer-events: none;
+    }
+
+    .floating-app-tile-img {
+      position: absolute;
+      left: 68px;
+      top: 200px;
+      width: 112px;
+      height: 111px;
+      z-index: 13;
+      border-radius: 22px;
+      box-shadow: 0 22px 44px rgba(0, 0, 0, 0.88);
       pointer-events: none;
     }
 
     .floating-app-tile {
       position: absolute;
       left: 68px;
-      top: 196px;
+      top: 200px;
       width: 112px;
-      height: 112px;
+      height: 111px;
       z-index: 13;
       border-radius: 22px;
       background: linear-gradient(145deg, #252528 0%, #111113 58%, #0a0a0c 100%);
       border: 1.4px solid rgba(255, 255, 255, 0.16);
-      box-shadow:
-        0 20px 42px rgba(0, 0, 0, 0.88),
-        inset 0 1px 1px rgba(255, 255, 255, 0.24),
-        inset 0 -2px 6px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 20px 42px rgba(0, 0, 0, 0.88);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -612,30 +635,25 @@ export function buildContributorPosterHtml(
       width: 74px;
       height: 74px;
       object-fit: contain;
-      filter: drop-shadow(0 4px 12px rgba(0, 155, 255, 0.4));
     }
 
-    .heart-left {
+    .heart-left-img {
       position: absolute;
-      left: -34px;
-      top: 526px;
-      width: 126px;
-      height: 126px;
+      left: 0;
+      top: 455px;
+      width: 124px;
+      height: 157px;
       z-index: 13;
-      transform: rotate(-18deg);
-      filter: drop-shadow(0 18px 26px rgba(0, 0, 0, 0.85)) blur(0.6px);
       pointer-events: none;
     }
 
-    .heart-right {
+    .heart-right-img {
       position: absolute;
-      right: -28px;
-      top: 472px;
-      width: 174px;
-      height: 174px;
+      right: 0;
+      top: 414px;
+      width: 140px;
+      height: 214px;
       z-index: 13;
-      transform: rotate(15deg);
-      filter: drop-shadow(0 22px 32px rgba(0, 0, 0, 0.9)) blur(0.6px);
       pointer-events: none;
     }
 
@@ -653,9 +671,9 @@ export function buildContributorPosterHtml(
     .role-title {
       font-family: 'Germania One', Georgia, serif;
       font-weight: 400;
-      font-size: 70px;
+      font-size: 74px;
       line-height: 0.92;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.015em;
       text-transform: uppercase;
       background: linear-gradient(180deg, #fff5e2 0%, #ebdcc1 58%, #ccb99c 100%);
       -webkit-background-clip: text;
@@ -671,7 +689,7 @@ export function buildContributorPosterHtml(
       font-weight: 400;
       font-size: 48px;
       line-height: 0.95;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.025em;
       text-transform: uppercase;
       background: linear-gradient(180deg, #fcf0da 0%, #e4d3b6 60%, #c6b194 100%);
       -webkit-background-clip: text;
@@ -684,7 +702,7 @@ export function buildContributorPosterHtml(
       margin-top: 4px;
       font-family: 'Montserrat', sans-serif;
       font-weight: 600;
-      font-size: 21px;
+      font-size: 20.5px;
       line-height: 1.2;
       letter-spacing: 0.01em;
       color: #dfd0ba;
@@ -695,17 +713,17 @@ export function buildContributorPosterHtml(
       position: absolute;
       left: 41px;
       right: 41px;
-      top: 854px;
+      top: 853px;
       height: 74px;
       z-index: 16;
-      border-radius: 24px;
+      border-radius: 22px;
       border: 1.4px solid #b5a592;
-      background: linear-gradient(180deg, #101012 0%, #0b0b0c 100%);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      background: linear-gradient(180deg, #131315 0%, #0b0b0d 100%);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.82), inset 0 1px 0 rgba(255, 255, 255, 0.05);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 18px;
+      padding: 0 16px;
     }
 
     .action-side {
@@ -743,27 +761,28 @@ export function buildContributorPosterHtml(
       white-space: nowrap;
     }
 
-    .tg-circle {
+    .cream-badge-sq {
       width: 38px;
       height: 38px;
-      border-radius: 50%;
-      background: #ddd0be;
+      border-radius: 10px;
+      background: #dfd1bd;
       display: grid;
       place-items: center;
       flex: none;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
     }
 
     .center-bank-card {
       position: absolute;
       left: 50%;
-      top: 806px;
-      width: 170px;
-      height: 142px;
+      top: 818px;
+      width: 172px;
+      height: 128px;
       transform: translateX(-50%);
       z-index: 18;
-      border-radius: 24px;
-      border: 1.4px solid #9e8f7e;
-      background: radial-gradient(circle at 50% 34%, #222225 0%, #121214 65%, #0b0b0d 100%);
+      border-radius: 22px;
+      border: 1.4px solid #a69785;
+      background: radial-gradient(circle at 50% 34%, #222225 0%, #131315 65%, #0c0c0e 100%);
       box-shadow:
         0 18px 38px rgba(0, 0, 0, 0.94),
         inset 0 1px 1px rgba(255, 255, 255, 0.16);
@@ -771,15 +790,15 @@ export function buildContributorPosterHtml(
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 10px 8px 12px;
+      padding: 8px 8px 10px;
       text-align: center;
     }
 
     .center-bank-card img {
-      width: 46px;
-      height: 46px;
+      width: 44px;
+      height: 44px;
       object-fit: contain;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       filter: drop-shadow(0 3px 8px rgba(0, 145, 255, 0.4));
     }
 
@@ -793,9 +812,9 @@ export function buildContributorPosterHtml(
     }
 
     .center-bank-card .bank-sub {
-      margin-top: 3px;
+      margin-top: 2px;
       font-family: 'Montserrat', sans-serif;
-      font-size: 10.2px;
+      font-size: 10px;
       font-weight: 600;
       letter-spacing: 0.08em;
       color: #cfc0ad;
@@ -809,6 +828,8 @@ export function buildContributorPosterHtml(
       bottom: 0;
       height: 55px;
       z-index: 20;
+      border-top-left-radius: 26px;
+      border-top-right-radius: 26px;
       background: linear-gradient(180deg, var(--footer-bg-top) 0%, var(--footer-bg-bot) 100%);
       box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.35);
       display: flex;
@@ -866,17 +887,16 @@ export function buildContributorPosterHtml(
   <main class="poster" aria-label="DIUSync Contributor Poster">
     <div class="bg-drape"></div>
 
-    <!-- Silk Curtain Folds + Radial Halftone Corner Textures + Cream Sweeping Arcs -->
     <svg class="deco-svg" viewBox="0 0 764 1024" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <filter id="silkBlur">
           <feGaussianBlur stdDeviation="24" />
         </filter>
-        <pattern id="halftoneGrid" width="6" height="6" patternUnits="userSpaceOnUse">
-          <circle cx="2.5" cy="2.5" r="1.45" fill="#d9cbb7" opacity="0.62" />
+        <pattern id="halftoneGrid" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <circle cx="3" cy="3" r="1.45" fill="#d9cbb7" opacity="0.52" />
         </pattern>
-        <pattern id="softDots" width="5" height="5" patternUnits="userSpaceOnUse">
-          <circle cx="2" cy="2" r="1.1" fill="#e5d7c4" opacity="0.45" />
+        <pattern id="softDots" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <circle cx="2" cy="2" r="1.2" fill="#231f1b" opacity="0.28" />
         </pattern>
         <linearGradient id="creamArcGrad" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stop-color="#e3d5c3" />
@@ -887,22 +907,22 @@ export function buildContributorPosterHtml(
           <stop offset="0%" stop-color="#f2e6d4" stop-opacity="0.16" />
           <stop offset="100%" stop-color="#f2e6d4" stop-opacity="0" />
         </radialGradient>
-        <radialGradient id="cornerDotsBL" cx="6%" cy="92%" r="24%">
-          <stop offset="0%" stop-color="#fff" stop-opacity="0.92" />
-          <stop offset="55%" stop-color="#fff" stop-opacity="0.4" />
+        <radialGradient id="cornerDotsBL" cx="3%" cy="94%" r="23%">
+          <stop offset="0%" stop-color="#fff" stop-opacity="0.85" />
+          <stop offset="60%" stop-color="#fff" stop-opacity="0.32" />
           <stop offset="100%" stop-color="#fff" stop-opacity="0" />
         </radialGradient>
-        <radialGradient id="cornerDotsBR" cx="94%" cy="92%" r="24%">
-          <stop offset="0%" stop-color="#fff" stop-opacity="0.92" />
-          <stop offset="55%" stop-color="#fff" stop-opacity="0.4" />
+        <radialGradient id="cornerDotsBR" cx="97%" cy="92%" r="23%">
+          <stop offset="0%" stop-color="#fff" stop-opacity="0.85" />
+          <stop offset="60%" stop-color="#fff" stop-opacity="0.32" />
           <stop offset="100%" stop-color="#fff" stop-opacity="0" />
         </radialGradient>
-        <radialGradient id="flankDotsL" cx="0%" cy="55%" r="30%">
-          <stop offset="0%" stop-color="#fff" stop-opacity="0.65" />
+        <radialGradient id="flankDotsL" cx="0%" cy="58%" r="22%">
+          <stop offset="0%" stop-color="#fff" stop-opacity="0.55" />
           <stop offset="100%" stop-color="#fff" stop-opacity="0" />
         </radialGradient>
-        <radialGradient id="flankDotsR" cx="100%" cy="48%" r="30%">
-          <stop offset="0%" stop-color="#fff" stop-opacity="0.65" />
+        <radialGradient id="flankDotsR" cx="100%" cy="48%" r="22%">
+          <stop offset="0%" stop-color="#fff" stop-opacity="0.55" />
           <stop offset="100%" stop-color="#fff" stop-opacity="0" />
         </radialGradient>
         <mask id="maskCornerBL"><rect width="764" height="1024" fill="url(#cornerDotsBL)" /></mask>
@@ -912,34 +932,34 @@ export function buildContributorPosterHtml(
       </defs>
 
       <!-- Diagonal dark silk curtain folds -->
-      <g filter="url(#silkBlur)" opacity="0.55">
+      <g filter="url(#silkBlur)" opacity="0.56">
         <path d="M -40 160 Q 170 240 310 520 L 180 560 Q 60 320 -60 260 Z" fill="#232225" />
         <path d="M 810 120 Q 600 220 460 510 L 620 560 Q 720 340 830 260 Z" fill="#262528" />
         <path d="M -30 420 Q 120 450 220 710 L 70 760 Q -20 580 -50 510 Z" fill="#1e1d20" />
         <path d="M 800 390 Q 650 430 550 710 L 700 760 Q 790 570 830 490 Z" fill="#222124" />
       </g>
 
-      <!-- Radial Halftone Texture Sweeps on Left, Right, and Lower Corners -->
-      <rect width="764" height="1024" fill="url(#halftoneGrid)" mask="url(#maskFlankL)" opacity="0.28" />
-      <rect width="764" height="1024" fill="url(#halftoneGrid)" mask="url(#maskFlankR)" opacity="0.28" />
-      <rect width="764" height="1024" fill="url(#halftoneGrid)" mask="url(#maskCornerBL)" opacity="0.48" />
-      <rect width="764" height="1024" fill="url(#halftoneGrid)" mask="url(#maskCornerBR)" opacity="0.48" />
+      <!-- Subtle angled halftone dot texture strictly in outer edges & lower corners -->
+      <rect width="764" height="1024" fill="url(#halftoneGrid)" mask="url(#maskFlankL)" opacity="0.22" />
+      <rect width="764" height="1024" fill="url(#halftoneGrid)" mask="url(#maskFlankR)" opacity="0.22" />
+      <rect width="764" height="1024" fill="url(#halftoneGrid)" mask="url(#maskCornerBL)" opacity="0.34" />
+      <rect width="764" height="1024" fill="url(#halftoneGrid)" mask="url(#maskCornerBR)" opacity="0.34" />
 
-      <!-- Soft top center ambient glow & faint concentric rings -->
+      <!-- Soft top center ambient glow & outer rings -->
       <ellipse cx="382" cy="18" rx="220" ry="150" fill="url(#topCenterGlow)" />
       <circle cx="382" cy="-26" r="256" fill="none" stroke="rgba(225,213,195,0.06)" stroke-width="2" />
       <circle cx="382" cy="-26" r="322" fill="none" stroke="rgba(225,213,195,0.04)" stroke-width="1.5" />
 
-      <!-- Top center cream arc with halftone dot overlay -->
-      <circle cx="382" cy="-26" r="196" fill="none" stroke="url(#creamArcGrad)" stroke-width="19" opacity="0.9" />
-      <circle cx="382" cy="-26" r="196" fill="none" stroke="url(#softDots)" stroke-width="19" opacity="0.58" />
+      <!-- Top center cream arc with fine halftone perforation -->
+      <circle cx="382" cy="-26" r="196" fill="none" stroke="url(#creamArcGrad)" stroke-width="19" opacity="0.92" />
+      <circle cx="382" cy="-26" r="196" fill="none" stroke="url(#softDots)" stroke-width="19" opacity="0.55" />
 
-      <!-- Lower curved arcs that sweep cleanly behind left & right edges of bottom pill card -->
-      <path d="M -20 792 Q 96 826 202 976" fill="none" stroke="url(#creamArcGrad)" stroke-width="19" stroke-linecap="round" opacity="0.92" />
-      <path d="M -20 792 Q 96 826 202 976" fill="none" stroke="url(#softDots)" stroke-width="19" opacity="0.45" />
+      <!-- Exact lower curved arcs matching reference symmetry -->
+      <path d="M -12 780 Q 105 852 162 974" fill="none" stroke="url(#creamArcGrad)" stroke-width="24" stroke-linecap="round" opacity="0.94" />
+      <path d="M -12 780 Q 105 852 162 974" fill="none" stroke="url(#softDots)" stroke-width="24" opacity="0.6" />
 
-      <path d="M 784 762 Q 668 812 558 976" fill="none" stroke="url(#creamArcGrad)" stroke-width="19" stroke-linecap="round" opacity="0.92" />
-      <path d="M 784 762 Q 668 812 558 976" fill="none" stroke="url(#softDots)" stroke-width="19" opacity="0.45" />
+      <path d="M 780 788 Q 645 835 542 974" fill="none" stroke="url(#creamArcGrad)" stroke-width="32" stroke-linecap="round" opacity="0.94" />
+      <path d="M 780 788 Q 645 835 542 974" fill="none" stroke="url(#softDots)" stroke-width="32" opacity="0.6" />
     </svg>
 
     <svg class="bg-grain" viewBox="0 0 764 1024" xmlns="http://www.w3.org/2000/svg">
@@ -949,14 +969,13 @@ export function buildContributorPosterHtml(
       <rect width="764" height="1024" filter="url(#filmNoise)" />
     </svg>
 
-    <!-- Tall Skinny Six Caps Background Watermark -->
     <svg class="watermark-wrap" viewBox="0 0 764 1024" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <linearGradient id="syncGrad" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stop-color="#dfd2bd" stop-opacity="0.88" />
           <stop offset="56%" stop-color="#cdc0aa" stop-opacity="0.68" />
           <stop offset="88%" stop-color="#9e927f" stop-opacity="0.3" />
-          <stop offset="100%" stop-color="#09090a" stop-opacity="0.02" />
+          <stop offset="100%" stop-color="#080809" stop-opacity="0.02" />
         </linearGradient>
         <pattern id="syncDots" width="5" height="5" patternUnits="userSpaceOnUse">
           <circle cx="2" cy="2" r="1.2" fill="#181715" opacity="0.34" />
@@ -983,58 +1002,9 @@ export function buildContributorPosterHtml(
     ${portraitBlock}
     <div class="lower-fade"></div>
 
-    <div class="floating-app-tile">
-      <img src="${assets.diusyncLogoUri}" alt="DIUSync Icon" />
-    </div>
-
-    <!-- Left 3D Tilted Metallic Chrome Heart -->
-    <svg class="heart-left" viewBox="0 0 130 130" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <radialGradient id="puckL" cx="40%" cy="28%" r="70%">
-          <stop offset="0%" stop-color="#5c5c62" />
-          <stop offset="35%" stop-color="#1e1e22" />
-          <stop offset="78%" stop-color="#0a0a0c" />
-          <stop offset="100%" stop-color="#48484e" />
-        </radialGradient>
-        <linearGradient id="rimL" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.62" />
-          <stop offset="45%" stop-color="#4a4a50" stop-opacity="0.2" />
-          <stop offset="100%" stop-color="#d4d4d8" stop-opacity="0.45" />
-        </linearGradient>
-        <linearGradient id="heartFillL" x1="0.2" y1="0" x2="0.8" y2="1">
-          <stop offset="0%" stop-color="#ababb0" />
-          <stop offset="60%" stop-color="#78787e" />
-          <stop offset="100%" stop-color="#55555a" />
-        </linearGradient>
-      </defs>
-      <ellipse cx="62" cy="68" rx="54" ry="50" fill="rgba(0,0,0,0.65)" />
-      <rect x="10" y="10" width="106" height="106" rx="44" fill="url(#puckL)" stroke="url(#rimL)" stroke-width="3" />
-      <path d="M63 92 C63 92 31 73 31 52 C31 40 40 31 51 31 C57 31 61 34 63 38 C65 34 69 31 75 31 C86 31 95 40 95 52 C95 73 63 92 63 92 Z" fill="url(#heartFillL)" />
-    </svg>
-
-    <!-- Right 3D Tilted Metallic Chrome Heart -->
-    <svg class="heart-right" viewBox="0 0 170 170" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <radialGradient id="puckR" cx="38%" cy="24%" r="72%">
-          <stop offset="0%" stop-color="#72727a" />
-          <stop offset="32%" stop-color="#222226" />
-          <stop offset="76%" stop-color="#0a0a0c" />
-          <stop offset="100%" stop-color="#58585f" />
-        </radialGradient>
-        <linearGradient id="rimR" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.78" />
-          <stop offset="45%" stop-color="#4e4e54" stop-opacity="0.22" />
-          <stop offset="100%" stop-color="#e4e4e7" stop-opacity="0.6" />
-        </linearGradient>
-        <radialGradient id="heartGlowR" cx="42%" cy="35%" r="68%">
-          <stop offset="0%" stop-color="#ffffff" />
-          <stop offset="60%" stop-color="#ececef" />
-          <stop offset="100%" stop-color="#bdbdc4" />
-        </radialGradient>
-      </defs>
-      <rect x="12" y="12" width="144" height="144" rx="58" fill="url(#puckR)" stroke="url(#rimR)" stroke-width="3.2" />
-      <path d="M84 121 C84 121 40 95 40 67 C40 51 52 40 67 40 C75 40 81 44 84 49 C87 44 93 40 101 40 C116 40 128 51 128 67 C128 95 84 121 84 121 Z" fill="url(#heartGlowR)" />
-    </svg>
+    ${leftTileHtml}
+    ${leftHeartHtml}
+    ${rightHeartHtml}
 
     <section class="role-block">
       <h1 class="role-title">${escapeHtml(config.roleTop)}</h1>
@@ -1044,14 +1014,16 @@ export function buildContributorPosterHtml(
 
     <div class="action-bar-frame">
       <a class="action-side" href="${escapeHtml(config.websiteHref)}" target="_blank" rel="noopener">
-        <svg width="38" height="38" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="19" cy="19" r="15.5" stroke="#ddd0be" stroke-width="2" />
-          <ellipse cx="19" cy="19" rx="7.5" ry="15.5" stroke="#ddd0be" stroke-width="1.8" />
-          <line x1="19" y1="3.5" x2="19" y2="34.5" stroke="#ddd0be" stroke-width="1.8" />
-          <line x1="3.5" y1="19" x2="34.5" y2="19" stroke="#ddd0be" stroke-width="1.8" />
-          <path d="M6 12 H32" stroke="#ddd0be" stroke-width="1.6" />
-          <path d="M6 26 H32" stroke="#ddd0be" stroke-width="1.6" />
-        </svg>
+        <div class="cream-badge-sq">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="12" cy="12" r="9.5" stroke="#161513" stroke-width="1.9" />
+            <ellipse cx="12" cy="12" rx="4.5" ry="9.5" stroke="#161513" stroke-width="1.6" />
+            <line x1="12" y1="2.5" x2="12" y2="21.5" stroke="#161513" stroke-width="1.6" />
+            <line x1="2.5" y1="12" x2="21.5" y2="12" stroke="#161513" stroke-width="1.6" />
+            <path d="M4 7.8 H20" stroke="#161513" stroke-width="1.4" />
+            <path d="M4 16.2 H20" stroke="#161513" stroke-width="1.4" />
+          </svg>
+        </div>
         <div class="action-meta">
           <small>${escapeHtml(config.websiteLabel)}</small>
           <strong>${escapeHtml(config.websiteValue)}</strong>
@@ -1063,8 +1035,8 @@ export function buildContributorPosterHtml(
           <small>${escapeHtml(config.ctaLabel)}</small>
           <strong>${escapeHtml(config.ctaValue)}</strong>
         </div>
-        <div class="tg-circle">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="#141416" xmlns="http://www.w3.org/2000/svg">
+        <div class="cream-badge-sq">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="#161513" xmlns="http://www.w3.org/2000/svg">
             <path d="M21.8 4.2L2.6 11.6c-1.3.5-1.3 1.3-.2 1.6l4.9 1.5 11.4-7.2c.5-.3 1-.1.6.2L10 16l-.4 5.1c.6 0 .9-.3 1.2-.6l2.4-2.3 4.9 3.6c.9.5 1.5.2 1.8-.8l3.2-15.1c.3-1.3-.5-1.9-1.3-1.7z" />
           </svg>
         </div>
